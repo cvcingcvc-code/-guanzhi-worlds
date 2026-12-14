@@ -74,10 +74,10 @@ def palette():
         ice=surface('积雪 · 冻层','9daebf',.62,0,'e3ebf1',2.4,.012,35),
         bark=surface('冬木 · 树皮','190f12',.87,0,'564138',3.4,.024,19,(2,2,.6)),
         far=surface('远木 · 灰紫','403a46',.84),
-        silk=surface('绢面 · 朱灯','fa4522',.6,0,emit=('ff4513',2.9)),
-        heart=surface('绢面 · 灯芯','ff8744',.47,0,emit=('ff7a25',5.5)),
-        paper=surface('窗纸 · 琥珀光','e89953',.74,0,emit=('ff9849',.72)),
-        paper2=surface('窗纸 · 暗格','b45028',.77,0,emit=('ff7827',.32)),
+        silk=surface('绢面 · 朱灯','fa4522',.6,0,emit=('ff3f0e',1.45)),
+        heart=surface('绢面 · 灯芯','ff8744',.47,0,emit=('ff6818',3.5)),
+        paper=surface('窗纸 · 琥珀光','a1744b',.74,0,emit=('ffaf67',.25)),
+        paper2=surface('窗纸 · 暗格','793e2e',.77,0,emit=('ff9245',.096)),
         flake=surface('空中雪 · 散射','ecf7ff',.8,0,emit=('b8d5ff',.32)),
         rope=surface('流苏 · 绛红','9d180f',.52,0,'d93410',8))
 
@@ -114,13 +114,13 @@ def sky(s,cfg):
     ramp=add('ValToRGB',-260,150)
     cs=ramp.color_ramp.elements
     cs[0].color=rgb('9896a7')
-    cs[1].color=rgb('3e5781')
-    for t,c in [(.16,'ffd6b4'),(.28,'afbfd9'),(.44,'809cc6'),(.69,'5677a6')]:
+    cs[1].color=rgb('243858')
+    for t,c in [(.16,'edbea7'),(.28,'94aeda'),(.44,'607fae'),(.69,'3d628b')]:
         cs.new(t).color=rgb(c)
     link(h,ramp.inputs[0])
     link(ramp.outputs[0],bg.inputs[0])
     w.mist_settings.start=16
-    w.mist_settings.depth=52
+    w.mist_settings.depth=32
     w.mist_settings.falloff='QUADRATIC'
     s.view_layers[0].use_pass_mist=True
     s.use_nodes=True
@@ -128,20 +128,15 @@ def sky(s,cfg):
     tree.nodes.clear()
     rl=tree.nodes.new('CompositorNodeRLayers')
     mix=tree.nodes.new('CompositorNodeMixRGB')
-    mix.inputs[2].default_value=(.30,.405,.57,1)
+    mix.inputs[2].default_value=(.262,.344,.48,1)
     mix.location=(270,0)
     out=tree.nodes.new('CompositorNodeComposite')
     out.location=(540,0)
-    mask=tree.nodes.new('CompositorNodeMath')
-    mask.operation='LESS_THAN'
-    mask.inputs[1].default_value=.9999
-    mask.location=(-50,-260)
     haze=tree.nodes.new('CompositorNodeMath')
     haze.operation='MULTIPLY'
     haze.location=(80,-170)
-    tree.links.new(rl.outputs['Mist'],mask.inputs[0])
     tree.links.new(rl.outputs['Mist'],haze.inputs[0])
-    tree.links.new(mask.outputs[0],haze.inputs[1])
+    haze.inputs[1].default_value=.48
     tree.links.new(haze.outputs[0],mix.inputs[0])
     tree.links.new(rl.outputs['Image'],mix.inputs[1])
     tree.links.new(mix.outputs[0],out.inputs[0])

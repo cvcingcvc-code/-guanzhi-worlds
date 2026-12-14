@@ -27,8 +27,8 @@ def lantern(g,L,M,p,scale,light):
         t=j*TAU/12
         B.rod(a(.078*cos(t),.078*sin(t),-1.04-.03*sin(7*t)),a(.035*cos(t),.035*sin(t),-.674),.009*s,M['rope'],5)
     B.finish('悬灯 · 绢面铜箍与流苏',g)
-    lamp(L,'灯笼 · 返照',a(0,.535,0),(1,.245,.062),128*s*s*light,.41*s)
-    lamp(L,'灯笼 · 檐下暖光',a(0,0,.617),(1,.29,.076),54*s*s*light,.31*s)
+    lamp(L,'灯笼 · 返照',a(0,.535,0),(1,.245,.062),115*s*s*light,.56*s)
+    lamp(L,'灯笼 · 檐下暖光',a(0,0,.617),(1,.29,.076),39*s*s*light,.434*s)
 
 def grid(g,M,cx,cy):
     B=Mesh()
