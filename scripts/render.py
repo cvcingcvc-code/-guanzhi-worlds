@@ -17,7 +17,7 @@ def memory_mib():
         stats=Stats()
         stats.cb=ctypes.sizeof(Stats)
         if ctypes.windll.psapi.GetProcessMemoryInfo(
-                ctypes.windll.kernel32.GetCurrentProcess(),ctypes.byref(stats),stats.cb):
+                ctypes.c_void_p(-1),ctypes.byref(stats),stats.cb):
             return round(stats.peak/1048576,1)
     elif sys.platform == 'linux':
         import resource
@@ -35,6 +35,7 @@ def run():
     parser.add_argument('--step',type=int,default=1)
     parser.add_argument('--device',choices=['CUDA','OPTIX','CPU'],default='CUDA')
     parser.add_argument('--clear',action='store_true',help='Disable falling snow and compositing')
+    parser.add_argument('--gpu-denoise',action='store_true')
     parser.add_argument('--no-denoise',action='store_true')
     parser.add_argument('--resume',action='store_true')
     parser.add_argument('--bounces',type=int,default=3)
@@ -61,7 +62,7 @@ def run():
     s.cycles.use_animated_seed=False
     s.cycles.samples=a.samples
     s.cycles.use_denoising=not a.no_denoise
-    s.cycles.denoiser='OPENIMAGEDENOISE'
+    s.cycles.denoiser='OPTIX' if a.gpu_denoise else 'OPENIMAGEDENOISE'
     s.cycles.max_bounces=a.bounces
     s.cycles.diffuse_bounces=min(2,a.bounces)
     s.cycles.glossy_bounces=min(2,a.bounces)
@@ -84,7 +85,7 @@ def run():
               backend=a.device, gpu=devices, camera=a.camera, fps=s.render.fps,
               size=[a.width,s.render.resolution_y],seed=s.cycles.seed,
               samples=a.samples,bounces=a.bounces,denoise=s.cycles.use_denoising,
-              clear=a.clear,missing_images=missing,exposure=s.view_settings.exposure,
+              denoiser=s.cycles.denoiser,clear=a.clear,missing_images=missing,exposure=s.view_settings.exposure,
               view=s.view_settings.view_transform,look=s.view_settings.look)
     print('SETTINGS',json.dumps(info),flush=True)
     for i in range(a.frame,(a.last or a.frame)+1,a.step):

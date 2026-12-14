@@ -22,7 +22,7 @@ def roof(g,M,x0,y0,e,w,d,rise,label,detail=True,lift=.74):
         return ((1 if k==1 else -1)*(r+d*t),u*d*t)
     for k in range(4):
         count=(round((w if k%2==0 else d)*2/.206) if detail else 23)
-        seg=16 if detail else 8
+        seg=38 if detail else 8
         def curve(t,h,n=32):
             return [pt(*side(k,2*j/n-1,t),h) for j in range(n+1)]
         def layer(lo,hi,offset,m):
@@ -32,7 +32,7 @@ def roof(g,M,x0,y0,e,w,d,rise,label,detail=True,lift=.74):
         for h,rad,m in [(-.219,.066,'red'),(-.12,.035,'gold'),(-.05,.07,'slate')]:
             base.tube(curve(1,h),rad,M[m],8)
         rows=[]
-        across=2*count if detail else count
+        across=5*count if detail else count
         for j in range(seg+2):
             row=[]
             for a in range(across+1):
@@ -42,11 +42,14 @@ def roof(g,M,x0,y0,e,w,d,rise,label,detail=True,lift=.74):
                 if j>=seg:
                     t=1-(.017+.011*sin(x*3+y*6)+.007*sin(x*14+y*17)) if detail else 1
                     x,y=side(k,u,t)
-                h=.127+.017*sin(4*x+2*y)+.008*sin(8*y-2*x)
+                h=.196+.019*sin(3*x+2*y)+.008*sin(8*y-2*x)
                 if detail:
-                    h+=.018*cos(2*pi*(x if k%2==0 else y)/.206)
+                    lane=(x if k%2==0 else y)
+                    h+=.015*cos(2*pi*(lane/(2*(w if k%2==0 else d)/count)+count/2))
+                    h-=.082*max(0,(t-.53)/.47)**1.4*(.57+.43*sin(lane*2.2+1.7*y))
+                    h-=.039*max(0,sin(lane*1.71+y+.45))**5
                 if j>seg:
-                    h=.045
+                    h=.063
                 row.append(pt(x,y,h))
             rows.append(row if k<2 else row[::-1])
         snow.strip(rows,M['snow'],smooth=True)

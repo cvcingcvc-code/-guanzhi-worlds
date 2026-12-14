@@ -56,12 +56,12 @@ def platform(g,M):
         z=1-i/7
         y=-4.296-(i+.5)*.343
         for j in range(5):
-            B.block(((j-2)*1.065,y,z-.12),(1.06,.355,.24),M['stone' if j!=2 else 'ash'])
+            B.block(((j-2)*1.065,y,z-.12),(1.06,.355,.24),M['stone' if j!=2 or i%2 else 'ash'])
         for s in [-1,1]:
-            a=rng.uniform(.64,1.82)
+            a=rng.uniform(.85,2.24)
             snow.ball((s*(2.58-a/2),y,z+.012),(a/2+.087,.172,.044+rng.uniform(0,.023)),M['snow'],12,5)
             for _ in range(5):
-                snow.ball((s*rng.uniform(.45,2.64),y+.094,z+.008),(.23,.074,.019),M['snow'],8,4)
+                snow.ball((s*rng.uniform(.03,2.64),y+.094,z+.008),(.23,.074,.019),M['snow'],8,4)
     B.finish('七级踏跺 · 条石',g,.012)
     snow.finish('槛边与踏面 · 雪窝',g)
 

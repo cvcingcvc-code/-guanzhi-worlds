@@ -20,13 +20,13 @@ def tree(g,M,origin,scale,seed,mirror=1,far=False):
                 a=pts[j]
                 b=pts[j+1]
                 v=(b-a).normalized()
-                if abs(v.z)>.83 or rng.random()<.22:
+                if abs(v.z)>.88 or rng.random()<.12:
                     continue
                 up=(Z-v*v.z).normalized()
                 a=a+up*radii[j]*.89
                 b=b+up*radii[j+1]*.89
                 snow.tube([a,a.lerp(b,.37)+Z*.013*scale,b],
-                          [radii[j]*.36,radii[j]*.578,radii[j+1]*.39],M['snow'],6)
+                          [radii[j]*.57,radii[j]*.759,radii[j+1]*.568],M['snow'],6)
         if depth<1:
             return
         for j in range(3 if depth>1 else rng.choice([2,3])):
@@ -52,7 +52,7 @@ def tree(g,M,origin,scale,seed,mirror=1,far=False):
         twig(main[i],(a*mirror,b,h),length*scale,r*scale,2 if far else 4)
     trunk.finish('远树 · '+str(seed) if far else '冬树 · 盘枝 '+str(seed),g)
     if not far:
-        snow.ball(pt(0,0,.12),(.85*scale,.62*scale,.24*scale),M['snow'],12,6)
+        snow.ball(pt(0,0,.12),(1.06*scale,.92*scale,.31*scale),M['snow'],12,6)
         snow.finish('枝头雪 · '+str(seed),g)
 
 def garden(g,M,back):
