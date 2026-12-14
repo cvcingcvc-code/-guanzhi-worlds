@@ -1,8 +1,10 @@
-# 从 S02 接续制作
+# P1 远程恢复与 S03 重设计交接
+
+先读[进度与验收清单](roadmap.md)及[创作方向](vision.md)。**S02 用户未验收，保留对照。** 完成恢复只能证明旧工程可用。旧版关于优先修枝的建议已被最新反馈取代。
 
 ## 给云端任务的指令
 
-> 仅在 Codex Cloud 或已授权远程机器工作。检出 https://github.com/cvcingcvc-code/-guanzhi-worlds 的 codex/snow-courtyard 最新提交，先读 AGENTS.md 与 docs/handoff.md。核验远端资源，恢复并校验 S02，后台重开、小尺寸复渲染并实际读图。按 docs/review.md 与 docs/new-references.md 继续雪景第 3 轮，先处理枝檐重叠。完成主视角、两辅图、无飘雪检查和 6 至 10 秒实渲运镜，保存工程、参数、耗时、画面、连续验片与中文记录。再用验证过的流程做江南。禁止回退本机、购买资源、合并或公开部署。可以推送相关分支和更新草稿 PR。
+> 仅在核实后的 Codex Cloud 或用户已授权的远端工作。检出 https://github.com/cvcingcvc-code/-guanzhi-worlds 的 codex/snow-courtyard 最新提交，先读 AGENTS.md、docs/roadmap.md 和 docs/vision.md。按 docs/handoff.md 做 P1，验证真实执行器、S02 校验与复开、小图实渲、读图和持久保存。S02 用户未验收，保留对照。P1 通过后，独立制作 S03 宫门与主画面灰模，先验证前后两层空间、建筑比例和偏轴取景，保留旧审查机位。首轮五次中已用两次。保存真实对照与取舍，每轮结束更新进度。按 P2 雪景、P3 雪景 Web 原型、P4 江南的顺序推进。禁止回退本机、新增付费、合并、公开部署或发 npm 包。远端不可用时止于交接。
 
 ## 交接点
 
@@ -10,7 +12,7 @@
 
 仓库最初为空。main 仅初始化说明，起点 88a19a0。源码和进度在 codex/snow-courtyard，S02 生成代码对应 ba7f7a7。快照分支 codex/snow-checkpoints 固定在 [449909e](https://github.com/cvcingcvc-code/-guanzhi-worlds/tree/449909eca8684b9b1d2df6f5a0db350d15124a3e/checkpoints)。[清单](checkpoints.json)列出每个工程的来源、大小、Git 对象和 SHA-256。不要覆盖快照。
 
-## 在远程终端执行
+## 仅在核实后的远程终端执行
 
 1. 先由云端任务界面或执行器信息确认这是获授权的远端。记录机器类型、CPU 核数与配额、内存上限、磁盘、GPU、工具和网络。只看到 Linux 或显卡不能证明是远程。先检查现有检出和未提交内容。下面的命令用于全新远端工作区。
 
@@ -34,14 +36,18 @@ blender -b --factory-startup checkpoints/S02.blend -t 4 --python-exit-code 1 -P 
 
 打开 build/remote-probe/0001.png，检查灯、门窗、屋雪、丢失的资源、材质和构图，再读 frames.jsonl。若有经核实的 CUDA 设备，可用 --device CUDA 另测。CPU 预览仍太重时，进一步降低采样或分辨率并记录实测。不要自动租卡或回到用户电脑。以上是远程操作说明，非运行结果。
 
-3. **先保全再修改**。固定相机和参数重渲基线。在 scenes/snow/config.json 递增 revision 后运行生成入口，保留 S02 原工程。生成脚本会新建空场景并写到 build/版本号.blend，只能在独立后台进程执行。每次将实验图、日志和代码一起保存。
+P1 完成前，把工程、PNG、参数和环境记录存到获授权的持久位置，重新取回并对照校验值。记录位置、提交和可读性，更新 [P1 清单](roadmap.md)。缺任一项就注明待验证。
+
+3. **进入 P2 后独立做 S03**。保留 S00 至 S02 与固定机位。另建版本，重新设计主门体量和前后空间，安排偏轴取景。先交低清灰模，旧机位对照与新构图分开展示。旧生成逻辑只改 revision 仍会得到旧设计。
+
+下列命令仅示意远端接好新版生成逻辑、设置 S03 版本号和审查相机后如何出图。当前代码尚未实现新版。生成入口会清空进程中的当前场景并写入 build/版本号.blend，使用独立后台进程并避免覆盖已有工程。
 
 ```sh
 blender -b --factory-startup --python-exit-code 1 -P scripts/build.py
 blender -b --factory-startup build/S03.blend --python-exit-code 1 -P scripts/render.py -- --device CPU --width 960 --samples 12 --camera Main --frame 1 --output build/S03-review
 ```
 
-与 S02 同条件比较。更换设备时同一远端先重渲 S02，保留已有的本机对照图。--clear 会同时关空中雪与合成雾，当前没有显著泛光节点，所以该图仅作结构检查。Main 首图目标 1920 × 1080，Gallery 看侧向和梁架，Threshold 看门灯与窗格。先验收三张图。运动预览先做少量连续帧，实测后决定分辨率和采样，再按顺序渲染。
+用原 Main 相机比较新旧建筑，另存偏轴镜头，注明机位、光照与灰模材质差异。更换设备时在同一远端先重渲 S02，保留已有的本机对照图。--clear 会同时关空中雪与合成雾，当前没有显著泛光节点，所以该图仅作结构检查。Main 首图目标 1920 × 1080，Gallery 看侧向和梁架，Threshold 看门灯与窗格。先验收三张图。运动预览先做少量连续帧，实测后决定分辨率和采样，再按顺序渲染。
 
 4. 渲染器支持 --frame 1 --last 144 --resume，默认逐帧。不同设置使用不同输出目录。脚本的续跑检查只查 PNG 末尾标志，不能代替验片。实际帧数和 fps 要与编码参数一致。示例按现有工程 144 帧、24 fps。
 
@@ -50,4 +56,4 @@ python3 scripts/encode.py build/take previews/snow.mp4 --fps 24 --count 144
 python3 scripts/check_motion.py previews/snow.mp4 build/motion.json
 ```
 
-检查编码文件是否完整解码，回看开头、中间、结尾及亮度突变点的连续片段。留意树枝穿插、檐铃和窗格闪烁、近雪跳变、亮度与速度。统计量只用于定位。之后再做江南，补水线、船行与波纹的连续性检查。更多要求见[创作约定](brief.md)。
+检查编码文件是否完整解码，回看开头、中间、结尾及亮度突变点的连续片段。留意树枝穿插、檐铃和窗格闪烁、近雪跳变、亮度与速度。统计量只用于定位。汇总 1 主图、2 辅图和 6 至 10 秒样片，记录验收结论。通过后先做 P3 雪景 Web 原型，再到 P4 江南补水线、船行与波纹连续性检查。保留[原评审规则](brief.md)，收尾回写[执行总纲](roadmap.md)。
