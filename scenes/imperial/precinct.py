@@ -11,10 +11,26 @@ def railing(mesh,m,a,b,step=2.12):
     angle=math.atan2(b.y-a.y,b.x-a.x)
     for j in range(n+1):
         p=a.lerp(b,j/n)
+        key=tuple(round(v,3) for v in p)
+        if not hasattr(mesh,'posts'):
+            mesh.posts=set()
+        if key in mesh.posts:
+            continue
+        mesh.posts.add(key)
         mesh.block(p+Z*.62,(.28,.28,1.24),m['stone'],angle)
+        for z,w,h in [(.16,.366,.24),(.322,.316,.055),(1.075,.337,.056),(1.165,.358,.086)]:
+            mesh.block(p+Z*z,(w,w,h),m['stone'],angle)
         mesh.turn(p,[(.22,1.16),(.16,1.26),(.115,1.30),(.194,1.43),(.152,1.50),(.0,1.56)],m['snow'],8)
-    for z,r,M in [(.15,.15,'stone'),(.44,.181,'stone'),(.81,.087,'stone'),(.93,.115,'snow')]:
-        mesh.rod(a+z*Z,b+z*Z,r,m[M],6)
+    normal=V((-sin(angle),cos(angle),0))
+    for z,w,h,M in [(.024,.137,.16,'stone'),(.18,.084,.414,'stone'),(.58,.121,.075,'stone'),
+                    (.65,.062,.13,'stone'),(.774,.105,.115,'stone'),(.888,.10,.092,'snow')]:
+        mesh.strip([[p+normal*dx+Z*(z+dz) for dx,dz in [(-w,0),(w,0),(w,h),(-w,h)]]
+                    for p in [a,b]],m[M],True)
+    for j in range(n):
+        p=a.lerp(b,(j+.5)/n)
+        for s in (-1,1):
+            p0=p+Z*.39+s*.09*normal
+            mesh.ball(p0,(.13,.13,.142),m['stone'],7,4)
 
 def stairs(g,m):
     for i in range(3):
@@ -33,13 +49,27 @@ def stairs(g,m):
         for x,half in [(-30,5),(0,10),(30,5)]:
             for k in range(18):
                 p=(x,-d-(k+.5)*.32,h-.15*k-.11)
-                base.block(p,(half*2,.341,.22),m['stone'])
+                base.block(p,(half*2,.341,.22),m['ashlar' if k%3==0 else 'stone'])
+                base.block((x,p[1]-.148,p[2]+.101),(half*2,.102,.039),m['snow'])
             for s in [-1,1]:
                 x1=x+s*(half-.16)
                 railing(stone,m,(x1,-d-5.76,h-2.7),(x1,-d,h),1.55)
                 if x==0:
                     railing(stone,m,(s*2.66,-d-5.76,h-2.7),(s*2.66,-d,h),1.55)
         base.strip([[(-2.58,y,z),(2.58,y,z)] for y,z in [(-d-5.76,h-2.53),(-d,h+.15)]],m['snow'])
+        # Stylised cloud scrolls on the snow-filled ramp. Raised above the inclined plane.
+        def relief(u,v):
+            return V((u,-d-5.76+v,h-2.53+v*2.68/5.76+.052))
+        for s in [-1,1]:
+            for u in [2.15,2.32]:
+                base.rod(relief(s*u,0),relief(s*u,5.76),.074,m['stone'],7)
+            for j in range(3):
+                ans=[]
+                for l in range(34):
+                    t=l/33
+                    r=.805*(1-t)+.032
+                    ans.append(relief(s*(1.091+r*cos(9.78*t)),j*1.78+1.07+r*sin(9.78*t)))
+                base.tube(ans,.066,m['stone'],7)
         base.finish('须弥座与阶道 %d'%(i+1),g)
         stone.finish('望柱栏板 %d'%(i+1),g)
     vessels=Mesh()
@@ -128,14 +158,14 @@ def court(g,m):
     for x,w in [(0,6.74),(-20,4.7),(20,4.7)]:
         bridge=Mesh()
         def point(s,j):
-            return V((x+w*s,-75+10*j,1.46*(1-j*j)+.045))
+            return V((x+w*s,-75+10*j,1.46*(1-j*j)**1.28+.045))
         for s in [-1,1]:
             path=[point(s,j/10) for j in range(-10,11)]
             bridge.strip([[v,v-Z*.92] for v in path],m['stone'])
             for j in range(0,20,2):
                 railing(bridge,m,path[j],path[j+2],2.6)
-        bridge.strip([[point(-1,j/10),point(1,j/10)] for j in range(-10,11)],m['snow'])
-        bridge.strip([[point(-.81,j/10)+.01*Z,point(.81,j/10)+.01*Z] for j in range(-10,11)],m['road'])
+        bridge.strip([[point(-1,j/48),point(1,j/48)] for j in range(-48,49)],m['snow'],smooth=True)
+        bridge.strip([[point(-.855,j/48)+.012*Z,point(.855,j/48)+.012*Z] for j in range(-48,49)],m['road'],smooth=True)
         for s in [-1,1]:
             bridge.block((x,-75+8.95*s,-.95),(2*w,2.23,2),m['stone'])
         bridge.finish('三桥 · %s'%x,g)

@@ -23,6 +23,7 @@ def canopy(g,m,p,width,depth,rise,title,detail=1,skirt=False,gable=False):
     face=Mesh()
     ridge=Mesh()
     tiles=Mesh()
+    sides=[]
     steps=[5,10,18][detail]
     n=[10,20,40][detail]
     for i in range(4):
@@ -31,15 +32,19 @@ def canopy(g,m,p,width,depth,rise,title,detail=1,skirt=False,gable=False):
             line=[point(i,t,2*j/n-1,v) for j in range(n+1)]
             return line if i in [2,3] else line[::-1]
         face.strip([row(t0+(1-t0)*k/steps) for k in range(steps+1)],m['powder'],smooth=True)
+        sides.extend([i]*(len(face.f)-len(sides)))
         timber.strip([row(t0+(1-t0)*k/steps,-.42*scale)[::-1] for k in range(steps+1)],m['soffit'],smooth=True)
         timber.strip([row(1,-.46*scale),row(1,-.095*scale)],m['wood'])
-        for off,rad,mat in [(-.45,.095,'green'),(-.24,.079,'wood'),(-.108,.11,'tile'),(.0,.061,'powder')]:
+        for off,rad,mat in [(-.45,.095,'green'),(-.24,.079,'wood'),(-.108,.11,'tile'),(.0,.061,'snow')]:
             timber.tube(row(1,off*scale),rad*scale,m[mat],7)
         if gable and i%2:
             for side in [-1,1]:
                 r=[point(i,t0,side*j/steps) for j in range(steps+1)]
                 t=[point(i,.52*j/steps,side) for j in range(steps+1)]
-                timber.strip([r,t],m['soffit'])
+                timber.strip([r,t],m['wood'])
+                timber.tube(r,.107*scale,m['green'],7)
+                for j in range(1,steps,2):
+                    timber.rod(r[j],t[j],.053*scale,m['green'],5)
                 ridge.tube(t,.165*scale,m['tile'])
         if detail>=1:
             count=round((width if i%2==0 else depth)/max(.23,.325*scale))
@@ -60,7 +65,7 @@ def canopy(g,m,p,width,depth,rise,title,detail=1,skirt=False,gable=False):
     if not skirt:
         mid=w-(.48 if gable else 1)*d
         mid=max(.01,mid)
-        for v,r,material in [(.14,.315,'tile'),(.52,.17,'tile'),(.689,.129,'powder')]:
+        for v,r,material in [(.14,.315,'tile'),(.52,.17,'tile'),(.689,.129,'snow')]:
             a=V((x0,y0,h+rise+v*scale))
             ridge.rod(a-mid*X,a+mid*X,r*scale,m[material],10)
         for side in (-1,1):
@@ -77,7 +82,7 @@ def canopy(g,m,p,width,depth,rise,title,detail=1,skirt=False,gable=False):
                 return point(i,t,sign,scale*(.17+.45*max(0,(t-.85)/.15)**2.6))
             line=[corner(top+(1-top)*j/steps) for j in range(steps+1)]
             ridge.tube(line,.194*scale,m['tile'],8)
-            ridge.tube([q+.166*scale*Z for q in line],.111*scale,m['powder'],7)
+            ridge.tube([q+.166*scale*Z for q in line],.111*scale,m['snow'],7)
             if detail>0:
                 f=V((1 if i==1 else -1,sign,0)).normalized()
                 for j in range(6 if detail==2 else 4):
@@ -87,7 +92,14 @@ def canopy(g,m,p,width,depth,rise,title,detail=1,skirt=False,gable=False):
                     ridge.ball(a,(r,r,r*1.17),m['tile'],7,4)
                     ridge.rod(a+f*.66*r,a+f*r+Z*2.14*r,(r*.66,r*.27),m['tile'],6)
                     ridge.rod(a-f*r*.6,a-f*r*1.62+Z*r*1.28,(r*.55,r*.052),m['gold'],5)
-    face.finish(title+' · 屋坡',g)
+    roof=face.finish(title+' · 屋坡',g)
+    # U follows the eave, V measures inwards from the drip line, both in metres.
+    me=roof.data
+    uv=me.uv_layers.new(name='Tiles')
+    for poly,side in zip(me.polygons,sides):
+        for index in poly.loop_indices:
+            x,y,z=face.v[me.loops[index].vertex_index]
+            uv.data[index].uv=(y-y0,w-abs(x-x0)) if side%2 else (x-x0,d-abs(y-y0))
     timber.finish(title+' · 翼角与封檐',g)
     tiles.finish(title+' · 瓦当与椽端',g)
     ridge.finish(title+' · 脊线与吻兽轮廓',g)

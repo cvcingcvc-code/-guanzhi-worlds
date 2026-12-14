@@ -78,7 +78,7 @@ def save_and_check(label):
     bpy.ops.wm.save_as_mainfile(filepath=str(path),compress=True)
     bpy.ops.wm.open_mainfile(filepath=str(path),load_ui=False)
     sc=bpy.context.scene
-    assert sc.camera and all(bpy.data.objects[n].type=='CAMERA' for n in cameras)
+    assert sc.camera.name=='A' and all(bpy.data.objects[n].type=='CAMERA' for n in cameras)
     assert not bpy.data.libraries and not [i for i in bpy.data.images if i.source=='FILE' and i.filepath and not i.packed_file]
     return dict(file=path.name,bytes=path.stat().st_size,objects=len(sc.objects),external_files=0,reopened=True)
 
@@ -108,6 +108,7 @@ def render(label,which):
     return data
 
 from daylight import daylight,depth
+from flurries import flurry
 def take(revision,grey_shots,day_shots):
     info=dict(source=os.environ['GITHUB_SHA'],version=bpy.app.version_string,shots=[],files=[])
     if grey_shots:
@@ -123,18 +124,30 @@ def take(revision,grey_shots,day_shots):
             bpy.ops.wm.open_mainfile(filepath=os.environ['INPUT_GREY'],load_ui=False)
         t0=time.perf_counter()
         daylight(bpy.context.scene)
+        flurry(bpy.context.scene)
         info['files'].append(save_and_check(revision+'-day'))
         info['light_save_reopen_s']=round(time.perf_counter()-t0,3)
         print('SETTINGS',info['files'][-1],flush=True)
         for k in day_shots:
             depth(bpy.context.scene,k)
             info['shots'].append(render(k+'-day',k))
+        sc=bpy.context.scene
+        depth(sc,'A')
+        for ob in sc.objects:
+            if ob.get('weather',False):
+                ob.hide_render=False
+                ob.hide_viewport=False
+        info['shots'].append(render('A-snow','A'))
+        sc.render.resolution_x=1920
+        sc.render.resolution_y=1080
+        sc.cycles.samples=12
+        info['shots'].append(render('A-snow-HD','A'))
     (out/'frames.json').write_text(json.dumps(info,indent=2)+'\n')
 
 revision,mode,*note=(root/'remote'/'take.txt').read_text().strip().split()
-if revision=='S04' and mode=='pair':
-    take('S04',['A','B','C'],['A','B','C','B2'])
-elif revision=='S03':
-    raise ValueError('Replay S03 with its archived source revision')
+if revision=='S05' and mode=='pair':
+    take('S05',['A','B2','C'],['A','B','C','B2'])
+elif revision in ('S03','S04'):
+    raise ValueError('Use the archived source revision for this take')
 else:
     raise ValueError('Unknown take')
