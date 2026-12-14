@@ -1,0 +1,70 @@
+{
+  "file": "S03-day.blend",
+  "bytes": 7732710,
+  "objects": 1406,
+  "external_files": 0,
+  "reopened": true,
+  "create_save_reopen_s": 0.283,
+  "source": "5a984b6d77177ed60425d841dae1e9ae9337c178",
+  "version": "4.5.17 LTS",
+  "frames": [
+    {
+      "image": "A-day.png",
+      "camera": "A",
+      "eye": [
+        0.0,
+        -468.0,
+        116.0
+      ],
+      "lens": 68.0,
+      "rotation_xyz": [
+        1.3379199504852295,
+        -0.0,
+        0.0
+      ],
+      "frame": 1,
+      "size": [
+        960,
+        540
+      ],
+      "samples": 5,
+      "seed": 731,
+      "bounces": 2,
+      "engine": "CYCLES",
+      "device": "CPU",
+      "denoise": "OPENIMAGEDENOISE",
+      "seconds": 6.561,
+      "bytes": 678599,
+      "peak_rss_mib": 1013.8
+    },
+    {
+      "image": "B-day.png",
+      "camera": "B",
+      "eye": [
+        102.0,
+        -227.0,
+        60.0
+      ],
+      "lens": 48.0,
+      "rotation_xyz": [
+        1.3150566816329956,
+        2.605952431622427e-08,
+        0.550284743309021
+      ],
+      "frame": 1,
+      "size": [
+        960,
+        540
+      ],
+      "samples": 5,
+      "seed": 731,
+      "bounces": 2,
+      "engine": "CYCLES",
+      "device": "CPU",
+      "denoise": "OPENIMAGEDENOISE",
+      "seconds": 5.984,
+      "bytes": 675181,
+      "peak_rss_mib": 1032.1
+    }
+  ]
+}
