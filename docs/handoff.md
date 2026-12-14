@@ -1,59 +1,42 @@
-# P1 远程恢复与 S03 重设计交接
+# 远程接续 · V1.1
 
-先读[进度与验收清单](roadmap.md)及[创作方向](vision.md)。**S02 用户未验收，保留对照。** 完成恢复只能证明旧工程可用。旧版关于优先修枝的建议已被最新反馈取代。
+先读 [AGENTS.md](../AGENTS.md)、[阶段进度](roadmap.md)、[创作方向](vision.md)与[本次评审](imperial-review.md)。此前的[交接说明 V1.0](https://github.com/cvcingcvc-code/-guanzhi-worlds/blob/6f3490eb1c072a12212abee78f45fedd069b9b59/docs/handoff.md)留档。
 
-## 给云端任务的指令
+**位置与权限**　桌面会话的执行器标识为 local。本机只用于轻量文本交接、Git 和原样读取证据。用户明确授权本公开仓库在功能分支触发免费 GitHub 托管标准 Ubuntu 运行器。[计费说明](https://docs.github.com/en/billing/concepts/product-billing/github-actions)。不使用付费机型、计费存储、部署或发包。无授权远端就停在交接点。Windows、WSL、本机容器不做制作计算或找登录入口。
 
-> 仅在核实后的 Codex Cloud 或用户已授权的远端工作。检出 https://github.com/cvcingcvc-code/-guanzhi-worlds 的 codex/snow-courtyard 最新提交，先读 AGENTS.md、docs/roadmap.md 和 docs/vision.md。按 docs/handoff.md 做 P1，验证真实执行器、S02 校验与复开、小图实渲、读图和持久保存。S02 用户未验收，保留对照。P1 通过后，独立制作 S03 宫门与主画面灰模，先验证前后两层空间、建筑比例和偏轴取景，保留旧审查机位。首轮五次中已用两次。保存真实对照与取舍，每轮结束更新进度。按 P2 雪景、P3 雪景 Web 原型、P4 江南的顺序推进。禁止回退本机、新增付费、合并、公开部署或发 npm 包。远端不可用时止于交接。
+## 从哪一版继续
 
-## 交接点
+- 功能分支 codex/snow-courtyard，保留 [草稿 PR #1](https://github.com/cvcingcvc-code/-guanzhi-worlds/pull/1)。代码和精选图在功能分支，工程与原始记录在 codex/s03-evidence 的不同提交。每个作业生成独立目录。见[逐版清单](imperial-checkpoints.json)。S00 至 S02 仍在[原分支](https://github.com/cvcingcvc-code/-guanzhi-worlds/tree/449909eca8684b9b1d2df6f5a0db350d15124a3e/checkpoints)。
+- **P1 已通过**。[作业](https://github.com/cvcingcvc-code/-guanzhi-worlds/actions/runs/49279570210)从[旧版清单](checkpoints.json)取回 S02 并实渲，检查了实图和第二份独立检出。S02 用户未验收。后续以万重宫阙的实图为准。
+- [生成与渲染入口](../remote/palace.py)包含镜头和灰模设置。[场地](../scenes/imperial/precinct.py)管理桥、院、台阶、楼群分布。[殿身](../scenes/imperial/halls.py)与[屋顶](../scenes/imperial/vaulted.py)管理构件。[白昼](../scenes/imperial/daylight.py)控制色样、材质和分机位雾深。旧版的 [meshkit](../scenes/snow/meshkit.py) 与 [冬枝](../scenes/snow/garden.py)复用。直接修改旧脚本里的版本号不会出现新建筑。
+- 编辑主工程时按集合选择。远景复用同一网格，改一个实例前按需将数据独立。分镜的距离雾参数写在 daylight.depth，手动换相机还须同步更换。S05-day 默认相机为 A，保存时雪幕关闭，当前无连续动画。需要实图验证的下一项见[进度表](roadmap.md)。
 
-此前命令执行器是本机，桌面会话 hostId 为 local，Windows 本地固定盘上的 Blender 4.5.17 LTS 进程与渲染日志相符。主机 i7-9750H、系统可见内存约 7.8 GiB，检查时约 0.72 GiB 可用。GPU 为 6 GiB GTX 1660 Ti Max-Q。已有两次视觉修改。用户更新执行要求前已发出 S02 任务，结束后停止本机制作。未做云端渲染验证，不能把这些数据外推到云端。
+## 在获授权托管任务中恢复和复渲
 
-仓库最初为空。main 仅初始化说明，起点 88a19a0。源码和进度在 codex/snow-courtyard，S02 生成代码对应 ba7f7a7。快照分支 codex/snow-checkpoints 固定在 [449909e](https://github.com/cvcingcvc-code/-guanzhi-worlds/tree/449909eca8684b9b1d2df6f5a0db350d15124a3e/checkpoints)。[清单](checkpoints.json)列出每个工程的来源、大小、Git 对象和 SHA-256。不要覆盖快照。
+[工作流](../.github/workflows/palace-study.yml)只接受本公开仓库指定功能分支对 remote/take.txt 或工作流自身的 push。运行器固定 ubuntu-24.04，核验 GITHUB_ACTIONS、RUNNER_ENVIRONMENT、仓库、分支和系统。不要在个人电脑仿造这些环境变量。每次从[准备脚本](../remote/setup.sh)记录资源并校验 Blender 4.5.17 Linux x64 的 SHA-256。依赖只有 Blender 内置 Python、Git、Bash 和运行器自带工具。检出后不保留 Git 凭据，只有最后的保存脚本显式接收本仓库临时令牌。
 
-## 仅在核实后的远程终端执行
-
-1. 先由云端任务界面或执行器信息确认这是获授权的远端。记录机器类型、CPU 核数与配额、内存上限、磁盘、GPU、工具和网络。只看到 Linux 或显卡不能证明是远程。先检查现有检出和未提交内容。下面的命令用于全新远端工作区。
-
-```sh
-git clone --single-branch --branch codex/snow-courtyard https://github.com/cvcingcvc-code/-guanzhi-worlds.git guanzhi
-cd guanzhi
-git status -sb
-git rev-parse HEAD
-git ls-remote origin refs/heads/codex/snow-courtyard
-python3 scripts/restore.py S02
-```
-
-恢复入口只读固定快照并校验，已有文件不符时拒绝覆盖。若仓库读取受限，使用已授权的 GitHub 连接。也可从[固定地址](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/449909eca8684b9b1d2df6f5a0db350d15124a3e/checkpoints/S02.blend)获取文件，按清单校验后放到 checkpoints/S02.blend。
-
-2. 优先用 Blender 4.5.17 LTS，[依赖与校验](assets.md)。先做小尺寸测试。本机旧记录的 [320 × 180 探针](../evidence/probe/probe.json)只验证过简单立方体保存、重开及 CUDA 渲染。远程可直接用小尺寸 S02 完成更有意义的复开检查。
+1. **取回原件**。在已核实的远端任务中，检出源码分支后，按下列方式读取指定版本。使用新目录防止覆盖。若仅希望查看成图，无需启动任何任务，直接打开[评审](imperial-review.md)。
 
 ```sh
-blender --version
-blender -b --factory-startup checkpoints/S02.blend -t 4 --python-exit-code 1 -P scripts/render.py -- --device CPU --width 320 --samples 2 --output build/remote-probe
+set -eu
+test "$RUNNER_ENVIRONMENT" = github-hosted
+git fetch --no-tags --depth=1 origin fa2074e51b8294473fd8bc8b1c4ddbaeb83b0091
+dir=$(mktemp -d)
+rel=evidence/remote/49282493614-1
+git archive FETCH_HEAD "$rel" | tar -x -C "$dir"
+( cd "$dir/$rel" && sha256sum -c SHA256SUMS )
 ```
 
-打开 build/remote-probe/0001.png，检查灯、门窗、屋雪、丢失的资源、材质和构图，再读 frames.jsonl。若有经核实的 CUDA 设备，可用 --device CUDA 另测。CPU 预览仍太重时，进一步降低采样或分辨率并记录实测。不要自动租卡或回到用户电脑。以上是远程操作说明，非运行结果。
-
-P1 完成前，把工程、PNG、参数和环境记录存到获授权的持久位置，重新取回并对照校验值。记录位置、提交和可读性，更新 [P1 清单](roadmap.md)。缺任一项就注明待验证。
-
-3. **进入 P2 后独立做 S03**。保留 S00 至 S02 与固定机位。另建版本，重新设计主门体量和前后空间，安排偏轴取景。先交低清灰模，旧机位对照与新构图分开展示。旧生成逻辑只改 revision 仍会得到旧设计。
-
-下列命令仅示意远端接好新版生成逻辑、设置 S03 版本号和审查相机后如何出图。当前代码尚未实现新版。生成入口会清空进程中的当前场景并写入 build/版本号.blend，使用独立后台进程并避免覆盖已有工程。
+2. **精确复渲已有主机位**。同一作业中先核验 Blender 为 4.5.17，再读工程自身保存的 Cycles 参数。使用 CPU、4 线程和工程内的 A 相机，输出路径与原件分开。其他版本用清单中的 commit、路径及对应文件名替换。要重现 S05 高清飘雪静帧，开启 08 集合内三组带 weather 标记物体的渲染可见性和视图可见性，设 1920 × 1080 和 12 采样，保留 A 的雾值及种子。完整顺序见入口 take。
 
 ```sh
-blender -b --factory-startup --python-exit-code 1 -P scripts/build.py
-blender -b --factory-startup build/S03.blend --python-exit-code 1 -P scripts/render.py -- --device CPU --width 960 --samples 12 --camera Main --frame 1 --output build/S03-review
+blender -b --factory-startup "$dir/$rel/S05-day.blend" -t 4 -o "$dir/recheck/####" -f 1
 ```
 
-用原 Main 相机比较新旧建筑，另存偏轴镜头，注明机位、光照与灰模材质差异。更换设备时在同一远端先重渲 S02，保留已有的本机对照图。--clear 会同时关空中雪与合成雾，当前没有显著泛光节点，所以该图仅作结构检查。Main 首图目标 1920 × 1080，Gallery 看侧向和梁架，Threshold 看门灯与窗格。先验收三张图。运动预览先做少量连续帧，实测后决定分辨率和采样，再按顺序渲染。
+3. **从源码生成**。S05 以 008cf55c86b7ccbc97d2749e37aa7a1eb710ceda 为复现版本。在 GitHub 托管任务内，准备步骤结束后由 [run.sh](../remote/run.sh) 读取版本并调用后台 Blender。若需要在现有功能分支重放，保留 remote/take.txt 头两个字段 S05 pair，仅变更末尾试次标记后提交并推送。只想复开工程无需整批重跑。S04 以 6f4a2057cbb88939315ac16bc95ed22b36aefda3 为复现版本。旧 S04-day 保存时会继承 C 相机并使用 A 的雾值，出图脚本逐镜设定了对应雾深与机位，S05 已显式重置为 A。S03 的 grey 与 day 分别按清单中的冻结源码执行，day 脚本会先按哈希读回对应灰模。新实验须另立编号，保留旧源和结果。
 
-4. 渲染器支持 --frame 1 --last 144 --resume，默认逐帧。不同设置使用不同输出目录。脚本的续跑检查只查 PNG 末尾标志，不能代替验片。实际帧数和 fps 要与编码参数一致。示例按现有工程 144 帧、24 fps。
+4. **持久保存**。[save.sh](../remote/save.sh) 为本轮生成 SHA256SUMS，以独立 Git 索引在证据分支追加快照，普通推送后另行检出并校验。当前只适合小型压缩工程与有限审查帧。不要将高清帧序列或大量贴图写入 Git。对将来超过此范围的资源，先确认获授权的持久介质和成本。原始文件未完成移交验证前不可清理。
 
-```sh
-python3 scripts/encode.py build/take previews/snow.mp4 --fps 24 --count 144
-python3 scripts/check_motion.py previews/snow.mp4 build/motion.json
-```
+## 后续
 
-检查编码文件是否完整解码，回看开头、中间、结尾及亮度突变点的连续片段。留意树枝穿插、檐铃和窗格闪烁、近雪跳变、亮度与速度。统计量只用于定位。汇总 1 主图、2 辅图和 6 至 10 秒样片，记录验收结论。通过后先做 P3 雪景 Web 原型，再到 P4 江南补水线、船行与波纹连续性检查。保留[原评审规则](brief.md)，收尾回写[执行总纲](roadmap.md)。
+优先解决评审中保留的问题。三幅静帧选定后再补横移和推进。在授权托管作业中核验 FFmpeg、ffprobe、NumPy 后再用 [编码](../scripts/encode.py)与[检查](../scripts/check_motion.py)入口。对连续段逐帧看穿插、闪烁、亮度、雪和速度。P2 验收后依次做 P3 雪景 Web、P4 江南。不要把旧工程关键帧当作新片的进度。每轮回写总纲。

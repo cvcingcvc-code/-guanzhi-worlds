@@ -18,4 +18,4 @@ V1.1 · 用户已明确授权本公开仓库在功能分支触发免费的标准
 
 **S02 用户未验收，保留对照。** [P1 已完成](https://github.com/cvcingcvc-code/-guanzhi-worlds/actions/runs/49279570210)。P2 采用《雪落京华·万重宫阙》，A 中轴远景、B 高位斜俯、C 御道仰视，白昼优先。旧偏轴小院方案已被取代。见[核心参考](docs/imperial-references.md)。雪景验收后先做 P3 雪景 Web 原型，再进 P4 江南。
 
-保留[原 RSI 规则](docs/brief.md)。首轮最多五次视觉修改，S00 是基线，S01、S02 已用两次，重设计不重置计数。用真实画面和连续片段举证，未实测的项目明确标注。
+保留[原 RSI 规则](docs/brief.md)。首轮最多五次视觉修改，S00 是基线，S01 至 S05 已用五次，重设计不重置计数。先查看[实图复评与遗留问题](docs/imperial-review.md)及[工程清单](docs/imperial-checkpoints.json)，保留全部工程。当前主视觉待用户评审。用真实画面和连续片段举证，未实测的项目明确标注。

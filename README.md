@@ -4,15 +4,26 @@
 
 **接续入口**　[项目进度与阶段验收](docs/roadmap.md) · [创作方向与用户反馈](docs/vision.md) · [执行边界](AGENTS.md) · [远程恢复](docs/handoff.md)
 
-## 现在从哪里开始
+## 雪落京华 · 万重宫阙
 
-**P1 等待核实授权远端。** 先取回原工程、重开并渲染小图，实际读图，再验证持久保存。本机只做轻量记录与交接。每轮先读进度，结束时更新。
+**P2 · 首轮静帧，待用户评审**　用户认为 S02 体量偏小、空间局促。新方案用前门、折廊、三桥、御道、高台与后殿排出一条中轴。保留 S00 至 S02。白昼先行，暮色和运镜后置。S01 至 S05 已用完本轮五次视觉修改。
 
-**S02 用户未验收，保留对照。** P1 验证通过后，S03 将独立重做建筑与主画面。先用灰模检查门洞进深、屋顶和台基比例，以及从前院能否看见门后第二层空间。保留旧机位，另试有纵深的偏轴取景。新设计尚未生成。
+![万重宫阙 · A](evidence/S05/A-snow.png)
+
+[1920 × 1080 实渲试片](evidence/S05/A-snow-HD.png) · [可编辑日景工程](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/fa2074e51b8294473fd8bc8b1c4ddbaeb83b0091/evidence/remote/49282493614-1/S05-day.blend) · [无特效灰模工程](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/fa2074e51b8294473fd8bc8b1c4ddbaeb83b0091/evidence/remote/49282493614-1/S05-grey.blend) · [试验与已知问题](docs/imperial-review.md) · [版本校验单](docs/imperial-checkpoints.json)
+
+| A 万重宫阙 | B2 风雪皇城 | C 宫阙深处 |
+|---|---|---|
+| ![正轴](evidence/S05/A.png) | ![斜俯](evidence/S05/B2.png) | ![御道](evidence/S05/C.png) |
+| ![正轴日景](evidence/S05/A-day.png) | ![斜俯日景](evidence/S05/B2-day.png) | ![御道日景](evidence/S05/C-day.png) |
+
+- [两条 S 级参考与尺度来源](docs/imperial-references.md) · [S02 至 S05 的变化与取舍](docs/imperial-review.md) · [参数记录](evidence/S05/frames.json)
+- [建筑与场地生成](scenes/imperial/) · [相机、保存与实渲](remote/palace.py) · [托管作业](.github/workflows/palace-study.yml) · [远程运行记录](https://github.com/cvcingcvc-code/-guanzhi-worlds/actions/runs/49282493614)
+- P1 已恢复 S02、复渲、查图、校验独立快照。本轮建模与渲染仅使用已授权的免费标准 GitHub 托管 Ubuntu 运行器。本机限轻量交接。静态飘雪只验证画面密度，未验证运动。用户未验收主图或成片。
 
 ## 历史试渲与工程
 
-下列三张是 Main 第 1 帧的同机位对比，均为 960 × 540 的 Cycles 实渲。高清主图、两个辅助视角、结构检查和连续运镜均待验证。江南暂存[方向配置](scenes/jiangnan/config.json)。
+下列三张是 Main 第 1 帧的同机位对比，均为 960 × 540 的 Cycles 实渲。这些旧图不属于新三机位。江南暂存[方向配置](scenes/jiangnan/config.json)。
 
 [下载旧版 S02 对照工程](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/449909eca8684b9b1d2df6f5a0db350d15124a3e/checkpoints/S02.blend) · [实图评审与测量](docs/review.md) · [草稿 PR #1](https://github.com/cvcingcvc-code/-guanzhi-worlds/pull/1)
 
@@ -26,4 +37,4 @@
 
 - [原始目标与评审规则](docs/brief.md) · [最初参考](docs/references.md) · [新增原视频分析](docs/new-references.md) · [V1.0 归档](https://github.com/cvcingcvc-code/-guanzhi-worlds/commit/e486504d25b43b9005e6241f24064b3ea333fbd6)
 - [素材、依赖与许可](docs/assets.md) · [工程校验清单](docs/checkpoints.json) · [原始工程快照](https://github.com/cvcingcvc-code/-guanzhi-worlds/tree/449909eca8684b9b1d2df6f5a0db350d15124a3e/checkpoints)
-- [相机、天气与灯光配置](scenes/snow/config.json) · [分部件代码](scenes/snow/) · [生成](scripts/build.py) · [渲染](scripts/render.py) · [编码](scripts/encode.py) · [验片](scripts/check_motion.py)
+- [旧版相机、天气与灯光配置](scenes/snow/config.json) · [分部件代码](scenes/snow/) · [生成](scripts/build.py) · [渲染](scripts/render.py) · [编码](scripts/encode.py) · [验片](scripts/check_motion.py)
