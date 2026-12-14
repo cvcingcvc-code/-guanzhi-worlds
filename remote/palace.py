@@ -106,12 +106,23 @@ def render(label,which):
     print('FRAME',json.dumps(data),flush=True)
     return data
 
+from daylight import daylight,depth
 t0=time.perf_counter()
-make_grey()
-info=save_and_check('S03-grey')
-info['build_save_reopen_s']=round(time.perf_counter()-t0,3)
+mode=(root/'remote'/'take.txt').read_text().strip().split()[1]
+if mode=='day':
+    bpy.ops.wm.open_mainfile(filepath=os.environ['INPUT_GREY'],load_ui=False)
+    daylight(bpy.context.scene)
+    info=save_and_check('S03-day')
+else:
+    make_grey()
+    info=save_and_check('S03-grey')
+info['create_save_reopen_s']=round(time.perf_counter()-t0,3)
 info['source']=os.environ['GITHUB_SHA']
 info['version']=bpy.app.version_string
 print('SETTINGS',info,flush=True)
-info['frames']=[render(k,k) for k in cameras]
+info['frames']=[]
+for k in (['A','B'] if mode=='day' else cameras):
+    if mode=='day':
+        depth(bpy.context.scene,k)
+    info['frames'].append(render(k+('-day' if mode=='day' else ''),k))
 (out/'frames.json').write_text(json.dumps(info,indent=2)+'\n')
