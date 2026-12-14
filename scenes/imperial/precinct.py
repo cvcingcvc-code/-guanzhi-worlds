@@ -12,8 +12,8 @@ def railing(mesh,m,a,b,step=2.12):
     for j in range(n+1):
         p=a.lerp(b,j/n)
         mesh.block(p+Z*.62,(.28,.28,1.24),m['stone'],angle)
-        mesh.turn(p,[(.22,1.16),(.16,1.26),(.115,1.30),(.194,1.43),(.152,1.50),(.0,1.56)],m['powder'],8)
-    for z,r,M in [(.15,.15,'stone'),(.44,.181,'stone'),(.81,.087,'stone'),(.93,.115,'powder')]:
+        mesh.turn(p,[(.22,1.16),(.16,1.26),(.115,1.30),(.194,1.43),(.152,1.50),(.0,1.56)],m['snow'],8)
+    for z,r,M in [(.15,.15,'stone'),(.44,.181,'stone'),(.81,.087,'stone'),(.93,.115,'snow')]:
         mesh.rod(a+z*Z,b+z*Z,r,m[M],6)
 
 def stairs(g,m):
@@ -49,7 +49,7 @@ def stairs(g,m):
             vessels.turn(p,[(1,0),(1,.3),(.87,.42),(.86,.71)],m['stone'])
             vessels.turn(p,[(.66,.68),(.44,1.09),(.65,1.18),(1.03,1.76),(1,1.98),
                             (1.15,2.1),(.97,2.21),(.72,2.48),(.27,2.6),(.17,2.97),(.0,3.07)],m['bronze'])
-            vessels.turn(p,[(1.02,2.2),(.72,2.54),(.28,2.66)],m['powder'])
+            vessels.turn(p,[(1.02,2.2),(.72,2.54),(.28,2.66)],m['snow'])
             for side in (-1,1):
                 vessels.tube([p+side*X*a+Z*b for a,b in [(.9,1.8),(1.32,1.8),(1.42,2.48),(1.27,2.52)]],.065,m['bronze'])
     vessels.finish('台上铜炉',g)
@@ -83,6 +83,12 @@ def gates(g,m):
             trim.block((*p,.47),(w+.42,d+.43,.94),m['ashlar'])
         railing(trim,m,(s*33,y-5.7,7.83),(s*55,y-5.7,7.83))
         railing(trim,m,(s*71.56,y-11,7.88),(s*71.56,y-39,7.88))
+    for s in (-1,1):
+        for y0 in (-160.1,-151.9):
+            for x0 in (22.9,27.2,31.6):
+                trim.rod((s*x0,y0,8.73),(s*x0,y0,12.85),.25,m['red'])
+        trim.block((s*27.25,y,12.78),(13,9.25,.52),m['green'])
+        canopy(g,m,(s*27.25,y,13.12),14.6,10.8,3.09,'掖廊',0,False,True)
     wall.finish('三券门与折翼城台',g)
     trim.finish('券石与雉堞',g)
     repeat(g,m,'阙门',[(0,y,8.68,0)],38,15,15.15,7,4,True,1)
@@ -96,11 +102,11 @@ def court(g,m):
     p=Mesh()
     # Winding stream cuts through the stone apron. Three segmental bridge decks.
     def bed(x):
-        return -75+.0045*max(0,abs(x)-20)**2
+        return -75+.00236*max(0,abs(x)-20)**2
     p.block((0,90,-2.45),(1400,1500,.5),m['ground'])
     p.block((0,-73,-1.4),(176,55,.6),m['water'])
     for s in [-1,1]:
-        p.block((0,(-282 if s<0 else 239),-1.123),(1600,(357 if s<0 else 569),2.20),m['court'])
+        p.block((0,(-282 if s<0 else 232.3),-1.123),(1600,(357 if s<0 else 575),2.20),m['court'])
         p.block((s*444,-79.5,-1.135),(720,52,2.20),m['court'])
         edge=[(x,bed(x)+s*8) for x in range(-84,85)]
         p.strip([[(x,y,0),(x,(-105 if s<0 else -55),0)] for x,y in edge],m['court'])
@@ -109,12 +115,15 @@ def court(g,m):
             for x in range(a,b,4):
                 v=min(x+4,b)
                 railing(p,m,(x,bed(x)+s*8,.04),(v,bed(v)+s*8,.04))
-        for a,b,half in [(-278,-85,6),(-65,-44,6)]:
+        for a,b,half in [(-278,-158,6),(-158,-85,6),(-65,-44.7,6)]:
             for x in [0,s*20] if s<0 else [s*20]:
                 wide=half if x==0 else 3.95
-                p.block((x,(a+b)/2,.008),(wide*2,b-a,.054),m['road' if x==0 else 'snow'])
+                xa,xb=(x*.65,x*.65) if b<-100 else (x*.65,x) if a<-100 else (x,1.5*x)
+                def slab(lo,hi,z,material):
+                    p.strip([[(xx+lo,yy,z),(xx+hi,yy,z)] for xx,yy in [(xa,a),(xb,b)]],m[material])
+                slab(-wide,wide,.035,'road' if x==0 else 'snow')
                 for dx in [-wide,wide]:
-                    p.block((x+dx,(a+b)/2,.052),(.29,b-a,.082),m['stone'])
+                    slab(dx-.145,dx+.145,.093,'stone')
     p.finish('雪庭 · 水道与御路',g)
     for x,w in [(0,6.74),(-20,4.7),(20,4.7)]:
         bridge=Mesh()
@@ -139,22 +148,22 @@ def horizon(g,m):
             bases.block((x,y,z-.11),(w+5.64,d+5.64,.25),m['snow'],a)
         repeat(g,m,title,spots,w,d,h,bays,4,double,level,gable)
     pair=lambda x,y,z,angle=0:[(s*x,y,z,-s*angle) for s in (-1,1)]
-    row('朝房',pair(76,-108,1.42,pi/2)+pair(76,-38,1.42,pi/2),40,15,13.26,9,False,1)
-    row('配殿',pair(77,9,3.1,pi/2),36,20,18.76,7,True,1)
-    row('通廊',pair(89,-62,.81,pi/2),157,6.54,7.72,35)
-    row('轴殿 · 二进',[(0,84,6,0)],55,30,24.1,9,True,0,False)
-    row('轴殿 · 三进',[(0,170,5,0),(0,318,4,0)],45,22,20.86,9,True)
-    row('后殿',[(0,240,8.5,0),(0,436,7,0)],72,30,26.03,11,True,0,False)
-    row('夹庑',pair(47,45,2.2)+pair(50,137,1.7)+pair(61,211,1.84),47,10,11.04,9)
-    row('角亭',pair(84,44,3.6)+pair(105,162,5)+pair(71,282,5.8),16,14.8,17.3,5,True)
+    row('朝房',pair(76,-108,1.42,pi/2)+pair(76,-38,1.42,pi/2),40,15,11.16,9,False,1,False)
+    row('配殿',pair(76,9,3.1),29,17,16.35,7,True,1)
+    row('通廊',pair(89,-62,.81,pi/2),151,6.54,7.38,35)
+    row('轴门 · 二进',[(0,62,1.7,0)],27,12,11.5,7,False,0,False)
+    row('轴殿 · 三进',[(0,225,4.5,0)],48,23,21.3,9,True)
+    row('后殿',[(0,393,7,0)],63,30,25.03,11,True,0,False)
+    row('夹庑',pair(58,43,2.2)+pair(53,137,1.7)+pair(61,211,1.84),34,10,9.63,9)
+    row('角亭',pair(91,44,3.6)+pair(105,162,5)+pair(71,282,5.8),16,14.8,17.3,5,True)
     row('回廊',pair(91,111,1.,pi/2)+pair(98,245,1.,pi/2),94,6.3,7.74,23)
-    row('东西别殿',pair(114,-111,3.2)+pair(126,-9,2.9)+pair(131,85,4.34)+pair(142,189,3.5),43,20,19.61,7,True)
-    row('侧院',pair(111,-61,1.6,pi/2)+pair(58,91,1.84,pi/2)+pair(61,174,2,pi/2)
-        +pair(142,35,2.7)+pair(147,252,1.93),42,13.2,14.74,7)
+    row('东西别殿',pair(125,-108,2.5)+pair(137,-9,1.6)+pair(130,85,4.34)+pair(142,189,3.5),43,20,19.61,7,True)
+    row('侧院',pair(119,-58,1.6)+pair(66,94,1.84,pi/2)+pair(62,174,2)
+        +pair(142,35,2.7)+pair(147,252,1.93),42,13.2,12.74,7,False,0,False)
     rng=Random(476)
     for j,(w,d,h) in enumerate([(41,17,16),(31,19,18.7),(47,16,13.3)]):
         spots=[]
-        for k in range(18):
+        for k in range(13):
             for x in [193,252,318,381]+([66,129] if k>9 else []):
                 for side in [-1,1]:
                     if rng.randrange(4)!=j: continue
@@ -167,7 +176,7 @@ def horizon(g,m):
         for s in [-1,1]:
             a=(w-16)*.5
             fence.block((s*(8+a/2),y,h/2),(a,d,h),m['red'])
-            fence.block((s*(8+a/2),y,h),(a,d+.56,.53),m['powder'])
+            fence.block((s*(8+a/2),y,h),(a,d+.56,.53),m['snow'])
     fence.finish('分院朱垣',g)
 
 def markers(g,m):
@@ -181,6 +190,31 @@ def markers(g,m):
         ob.ball(p+Z*1.59,(.107,.113,.13),m['bronze'])
         ob.finish('尺度 1.72 m',g)
 
+def winter(g,m):
+    from garden import tree
+    rng=Random(63)
+    # Two rows of trees just outside the ceremonial axis, plus staggered groups.
+    for i in range(5):
+        tree(g,dict(far=m['bronze'],bark=m['bronze']),(0,0,0),1,908+i,1,True)
+    originals=[(o,o.location.copy()) for o in g.objects]
+    spots=[]
+    for side in (-1,1):
+        for x,y,n,s in [(56,-121,4,1.27),(48,-94,3,1.12),(57,-23,2,1.04),(60,27,3,1.59),
+                        (27,61,5,1.24),(97,-40,4,1.6),(99,-127,4,1.22),(83,75,4,1.79),
+                        (32,103,5,1.48),(88,173,4,1.9),(55,237,6,2.06),(120,128,6,1.89),
+                        (157,-65,7,1.77),(177,27,7,1.36),(34,324,5,2.24)]:
+            for j in range(n):
+                spots.append((side*(x+rng.uniform(-3.3,3.3)),y+(j-n/2)*4.32+rng.uniform(-1,1),s*rng.uniform(.83,1.34)))
+    for j,(x,y,sz) in enumerate(spots):
+        src,origin=originals[j%len(originals)]
+        ob=src if j<len(originals) else src.copy()
+        if ob!=src:
+            g.objects.link(ob)
+        a=rng.random()*TAU
+        ob.scale=(sz,sz,sz)
+        ob.rotation_euler[2]=a
+        ob.location=(Matrix.Rotation(a,3,'Z')@origin)*sz+V((x,y,0))
+
 def build(m):
     g=group('01 · 皇极台')
     stairs(g,m)
@@ -189,3 +223,4 @@ def build(m):
     court(group('04 · 桥与御道'),m)
     horizon(group('05 · 配殿及远景联动件'),m)
     markers(group('06 · 尺度参照'),m)
+    winter(group('07 · 冬林'),m)

@@ -1,4 +1,4 @@
-"""GitHub-hosted Blender entry point for the S03 16:9 composition study."""
+"""GitHub-hosted Blender entry point for the imperial 16:9 composition study."""
 import os, sys, time, json, resource
 from pathlib import Path
 if os.environ.get('RUNNER_ENVIRONMENT')!='github-hosted':
@@ -15,12 +15,13 @@ grey=dict(ground=.46,water=.17,arch=.18,powder=.72,snow=.71,court=.58,road=.34,
           door=.14,tile=.32,soffit=.17,gold=.50)
 cameras={'A':((0,-468,116),(0,0,5),68),
          'B':((102,-227,60),(2,-64,10),48),
-         'C':((-3.2,-75,3.16),(0,-8,14.2),34)}
+         'C':((-2.65,-80.8,2.7),(0,-9,12.85),24.2),
+         'B2':((117,-248,55),(9,-83,8),49)}
 
-def make_grey():
+def make_grey(revision):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc=bpy.context.scene
-    sc.name='S03 · 万重宫阙'
+    sc.name=revision+' · 万重宫阙'
     sc.render.engine='CYCLES'
     sc.render.resolution_x=960
     sc.render.resolution_y=540
@@ -107,22 +108,33 @@ def render(label,which):
     return data
 
 from daylight import daylight,depth
-t0=time.perf_counter()
-mode=(root/'remote'/'take.txt').read_text().strip().split()[1]
-if mode=='day':
-    bpy.ops.wm.open_mainfile(filepath=os.environ['INPUT_GREY'],load_ui=False)
-    daylight(bpy.context.scene)
-    info=save_and_check('S03-day')
+def take(revision,grey_shots,day_shots):
+    info=dict(source=os.environ['GITHUB_SHA'],version=bpy.app.version_string,shots=[],files=[])
+    if grey_shots:
+        t0=time.perf_counter()
+        make_grey(revision)
+        info['files'].append(save_and_check(revision+'-grey'))
+        info['create_save_reopen_s']=round(time.perf_counter()-t0,3)
+        print('SETTINGS',info,flush=True)
+        for k in grey_shots:
+            info['shots'].append(render(k,k))
+    if day_shots:
+        if not grey_shots:
+            bpy.ops.wm.open_mainfile(filepath=os.environ['INPUT_GREY'],load_ui=False)
+        t0=time.perf_counter()
+        daylight(bpy.context.scene)
+        info['files'].append(save_and_check(revision+'-day'))
+        info['light_save_reopen_s']=round(time.perf_counter()-t0,3)
+        print('SETTINGS',info['files'][-1],flush=True)
+        for k in day_shots:
+            depth(bpy.context.scene,k)
+            info['shots'].append(render(k+'-day',k))
+    (out/'frames.json').write_text(json.dumps(info,indent=2)+'\n')
+
+revision,mode,*note=(root/'remote'/'take.txt').read_text().strip().split()
+if revision=='S04' and mode=='pair':
+    take('S04',['A','B','C'],['A','B','C','B2'])
+elif revision=='S03':
+    raise ValueError('Replay S03 with its archived source revision')
 else:
-    make_grey()
-    info=save_and_check('S03-grey')
-info['create_save_reopen_s']=round(time.perf_counter()-t0,3)
-info['source']=os.environ['GITHUB_SHA']
-info['version']=bpy.app.version_string
-print('SETTINGS',info,flush=True)
-info['frames']=[]
-for k in (['A','B'] if mode=='day' else cameras):
-    if mode=='day':
-        depth(bpy.context.scene,k)
-    info['frames'].append(render(k+('-day' if mode=='day' else ''),k))
-(out/'frames.json').write_text(json.dumps(info,indent=2)+'\n')
+    raise ValueError('Unknown take')

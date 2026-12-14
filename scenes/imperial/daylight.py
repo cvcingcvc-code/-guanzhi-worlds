@@ -72,7 +72,7 @@ def surface(mat,k):
 
 def depth(sc,eye):
     mist=sc.world.mist_settings
-    mist.start,mist.depth={'A':(347,404),'B':(143,285),'C':(62,362)}[eye]
+    mist.start,mist.depth={'A':(347,404),'B':(143,285),'C':(62,362),'B2':(172,285)}[eye]
     mist.falloff='QUADRATIC'
 
 def daylight(sc):
