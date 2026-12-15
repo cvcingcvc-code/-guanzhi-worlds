@@ -68,3 +68,4 @@
 - 2026-12-15 · P7 [J72](jiangnan.md) · J56 已有[高清原图](showcase/stills/river/J56/J-stern.png)、[同位灰模](showcase/breakdown/river/)，J70 复核 168 帧的拱内斗笠与脚下余量，J72 分层测雾保留杯沿蒸汽。 [工程](snapshots/J72.json)
 - 2026-12-15 · P7 [第三十五次复盘](jiangnan.md)，[东廊试片与对照](motion-river.md)。同步试做 P8 [WebGL 原型](realtime.md)，仅云端实测，尚未公开部署。
 - 2026-12-15 · P7 [暗木与拱桥实图](../showcase/stills/#听雨桥--桨声过拱)，恢复脚本 reassemble.py 通过首批 22 帧的二次取回。P8 [W01–W05 复盘](realtime.md)，保留双镜头光色。
+- 2026-12-15 · P7 [第三十六次复盘](jiangnan.md)与 [J80 工程](snapshots/J80.json)。修茶盘格角、远处虚焦噪点。J72 高清保留作对照。

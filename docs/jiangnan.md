@@ -424,3 +424,7 @@ scripts/cloud.sh scripts/tea_review.py build/check-lip 79 lip
 scripts/cloud.sh scripts/tea_review.py build/check-pier 80 pier
 scripts/cloud.sh scripts/river.py build/tea-screen J-after --id J80 --revision 80 --width 640 --samples 6 --bounces 3 --sky brook --base J72 --station -8.28 --save --frames 84
 ```
+
+### 第三十六次复盘 · 一处收光，一处留缝
+
+J76–78 的 R04 更适合拱下的黑木。与东岸远景相比，船头近很多，船舷能看清两三块板的厚度会影响体量感。J79、J80 在同一茶席上分别解决木工接头和散点。回到[原 J72](../evidence/jiangnan/J72/J-after.png)的 640 × 360、6 样、3 次反弹做[复开整幅](../evidence/jiangnan/J80/J-after.png)。斜缝清楚，石栏虚化时仍有起伏，杯口以上那缕白气和盘上水滴都留着。[工程](snapshots/J80.json)已在远端回读。取 J80 为茶席的出片工程，高清原图出来后检查茶和倒影相对主镜头是否过暖。之后只在实际画面需要时改色。
