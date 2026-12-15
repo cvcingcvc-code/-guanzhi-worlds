@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { projectBake } from '../src/projection'
 import { lightModel } from '../src/shading'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'meshoptimizer'
@@ -22,7 +23,9 @@ async function render() {
   new T.Matrix4().set(...ref.matrix.flat() as Parameters<T.Matrix4['set']>).decompose(camera.position,camera.quaternion,camera.scale)
   camera.updateMatrixWorld(true)
   if(!camera.matrixWorld.elements.every(Number.isFinite))throw new Error("Non-finite reference pose")
-  if(params.get('mode')!=='palette') lightModel(model,camera,spec.project.startsWith('J'))
+  const mode=params.get('mode')
+  const bake=mode==='art'?projectBake(gpu,view,camera,await new T.TextureLoader().loadAsync('/art.webp'),1536):undefined
+  if(mode!=='palette') lightModel(model,camera,spec.project.startsWith('J'),bake)
   const pivot=camera.position.clone().addScaledVector(camera.getWorldDirection(new T.Vector3()),ref.focus)
   const start=camera.position.clone()
   const poses=[[0,0,0],[-.89,.47,.43],[.89,-.64,-.69]]

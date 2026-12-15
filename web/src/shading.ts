@@ -1,10 +1,11 @@
 import * as T from 'three'
+import type { projectBake } from './projection'
 
 /** The colour-only GLB remains useful as a standalone model. Render its geometry in world space here. */
-export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:boolean) {
+export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:boolean,bake?:ReturnType<typeof projectBake>) {
   const uniforms={
     uClock:{value:0},uRiver:{value:river?1:0},uWeather:{value:1},
-    uEye:{value:camera.position.clone()}
+    uEye:{value:camera.position.clone()},...bake?.uniforms
   }
   const replaced=new Set<T.Material>()
   const shared=new Map<number,T.ShaderMaterial>()
@@ -14,19 +15,31 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
     const prev=Array.isArray(node.material)?node.material:[node.material]
     prev.forEach(mat=>replaced.add(mat))
     if(!shared.has(kind))shared.set(kind,new T.ShaderMaterial({
-      vertexColors:true,side:T.DoubleSide,uniforms:{...uniforms,uKind:{value:kind}},
+      defines:bake?{HAS_PLATE:1}:{},vertexColors:true,side:T.DoubleSide,uniforms:{...uniforms,uKind:{value:kind}},
       vertexShader:`
+        #ifdef HAS_PLATE
+        varying vec4 uvz;
+        uniform mat4 uVP;
+        #endif
         varying vec3 paint;
         varying vec3 world;
         void main(){
           vec4 p=modelMatrix*vec4(position,1.);
           world=p.xyz;
+          #ifdef HAS_PLATE
+          uvz=uVP*p;
+          #endif
           paint=color;
           gl_Position=projectionMatrix*viewMatrix*p;
         }`,
       fragmentShader:`
         uniform float uRiver,uWeather,uClock,uKind;
         uniform vec3 uEye;
+        #ifdef HAS_PLATE
+        varying vec4 uvz;
+        uniform sampler2D uPlate,uZ;
+        uniform float uNear,uFar;
+        #endif
         varying vec3 paint;
         varying vec3 world;
         float fog(float d){
@@ -54,6 +67,16 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
           }
           if(river)lit=mix(lit,vec3(.447,.584,.625),fog(d)*(.51+.49*uWeather));
           else lit=mix(lit,vec3(.819,.714,.582),1.-exp(-.0024*max(0.,d-277.)));
+          #ifdef HAS_PLATE
+          vec3 coord=uvz.xyz/uvz.w*.5+.5;
+          vec2 bounds=min(coord.xy,1.-coord.xy);
+          float inside=smoothstep(.0,.015,min(bounds.x,bounds.y))*step(.0,uvz.w);
+          float z=texture2D(uZ,coord.xy).r;
+          float gap=abs(coord.z-z)/max(.00001,1.-coord.z+uNear/(uFar-uNear));
+          float mask=inside*(1.-smoothstep(.004,.019,gap));
+          vec3 art=texture2D(uPlate,coord.xy).rgb;
+          lit=mix(lit,art,mask);
+          #endif
           gl_FragColor=vec4(lit,1.);
           #include <colorspace_fragment>
         }`
