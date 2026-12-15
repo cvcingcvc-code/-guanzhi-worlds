@@ -258,3 +258,5 @@ scripts/cloud.sh scripts/plates.py build/riverlight/J50.blend build/off --mode c
 ```bash
 scripts/cloud.sh scripts/receive.py J50 49544811295 88dee9d250c66ac8a4270d9826a72ec6d73bc104
 ```
+
+**J52 · 出桥看两岸**　原固定机位会切船头，西岸茶寮在边缘，灯笼和柱的相对位置没有变化。把过桥后的第二条轨道放在东廊旁，先看[近灯和船头](../evidence/jiangnan/J52/J-stern-0001.png)，从[主画面](../evidence/jiangnan/J52/J-stern-0084.png)经过，退到[茶寮与左岸](../evidence/jiangnan/J52/J-stern-0168.png)展开。左侧前进方向留白最小仍有 21.6%，[船和画框](../evidence/jiangnan/J52/voyage.json)及[相机路径](../evidence/jiangnan/J52/trajectory.json)检查通过。但最后右侧还剩小半盏灯，远楼似乎要压到桥栏，茶寮左边刚好收住。留前半段，改后半段的抬高和向左转幅。代码同时登记两条待对比的跟拍候选。
