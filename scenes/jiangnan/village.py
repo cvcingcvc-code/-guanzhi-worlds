@@ -140,7 +140,10 @@ def build(b,g,m,revision):
                 frontage(b,g,m,upper,front,floor,ceiling)
             else:simple_bay(b,wood,m,upper,front,floor,ceiling,revision)
     shell.block((0,d*.5,f+.166),(w+.097,d+.095,.366),m['stone'])
-    if b.gallery:
+    if b.gallery and revision>=30:
+        from .gallery import gallery
+        gallery(b,g,m)
+    elif b.gallery:
         near=-b.jetty-b.gallery*.77
         wood.block((0,near*.5,b.split-.12),(w+.272,-near+.303,.21),m['timber'])
         wood.block((0,near,b.split+.71),(w+.08,.086,.104),m['timber'])

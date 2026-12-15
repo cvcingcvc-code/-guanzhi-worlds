@@ -132,3 +132,18 @@ scripts/cloud.sh scripts/clothqa.py build/west-gable/cloth-qa.json
 **J28 · 雨歇**　J27 的台阶两边没有生活尺度，窗下缺阴影，右窗空。屋檐下放榉木小案、矮凳、提梁壶、三盏和高低一叶兰。[正面](../evidence/jiangnan/J28/J-tea.png)两边压住了门槛高差，仍有完整的登阶空位。[侧面](../evidence/jiangnan/J28/J-quay.png)不抢行船位置，近岸整排长窗却过于简单。[靠近壶嘴](../evidence/jiangnan/J28/J-pour.png)能看出小件和格扇之间的距离，板面光滑、缺木纹的问题暴露得更明显。先用这一组门窗的分件方式做相邻住家。
 
 **J29 · 邻里**　西三长窗一片通亮，东西岸无门，室外的脚线没有接到住户。沿用茶铺格扇的收边与三种格心，为靠水的住家按进深、开间宽度与上下层选窗数。只有茶铺保留开门的完整室内。重看[西埠](../evidence/jiangnan/J29/J-quay.png)、[东阁](../evidence/jiangnan/J29/J-court.png)、[顺水](../evidence/jiangnan/J29/J-lane.png)和[东廊](../evidence/jiangnan/J29/J-back.png)，迎光窗下半能读出板心，楼下开门的位置不同。东阁亮度太低，原六根立柱压到部分门扇，二层栏板仍然成块。先处理廊下的受力与出入。
+
+**J30 · 悬廊落柱**　旧廊柱重复遮门，柱脚与开间没有关系，楼上是大块平板。取门窗开间的交界点复算柱位，给柱脚、石墩和防潮铜箍共用同一放样，增挑梁、牛腿、搁栅和透空长栏。对照[西三](../evidence/jiangnan/J30b/J-quay.png)和[东岸](../evidence/jiangnan/J30b/J-court.png)，都能从门走到台阶和柱间。[顺水](../evidence/jiangnan/J30/J-lane.png)右上两个木廊也分得开了。[东廊](../evidence/jiangnan/J30b/J-back.png)最右的柱间依然偏暗。保留几何，接下来专门处理石面、潮木和门内光。
+
+## 第二十六次复盘 · J26–J30
+
+| 西四旧窗 | 进深与门槛 | 枕河茶寮 |
+|---|---|---|
+| ![](../evidence/jiangnan/J25c/J-tea.png) | ![](../evidence/jiangnan/J26/J-tea.png) | ![](../evidence/jiangnan/J28/J-tea.png) |
+
+先做一间再复用有效。看得见内部的空间只做到茶寮后架，从两岸远看的其余格扇背后保留封闭墙，优先把计算花在驳岸、近檐、湿石和前景。新近机能看出墙角接触、地面发灰和台边整齐划一。下轮沿用 J30 封存工程，提高雨后各类材质的辨识度。
+
+```bash
+scripts/cloud.sh scripts/river.py build/porch J-lane --revision 30 --sky jade --save
+scripts/cloud.sh scripts/river.py build/west-shop J-court J-quay J-back --revision 30 --sky jade
+```

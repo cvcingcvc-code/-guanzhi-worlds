@@ -235,7 +235,7 @@ def compose(sc,revision,m):
         distant(group("06 · 里巷"),m)
     if revision>=4:
         from .quay import build as stones
-        stones(quay,m)
+        stones(quay,m,revision)
     hull(boat,m,revision)
     if revision>=5:
         from .stream import river

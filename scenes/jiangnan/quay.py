@@ -6,7 +6,7 @@ from palette import finish
 from .village import Lot,HOUSES
 
 
-def build(g,m):
+def build(g,m,revision):
     tones=[(.125,.137,.131),(.213,.209,.186),(.274,.265,.238),(.187,.195,.198),(.145,.135,.129)]
     m['bank']=[finish('驳岸石 · '+str(i),c,.478) for i,c in enumerate(tones)]
     m['wet']=[finish('浸润石 · '+str(i),tuple(v*.566 for v in c),.294) for i,c in enumerate(tones)]
@@ -76,8 +76,9 @@ def build(g,m):
                 peg(-half+.685,-.444,1.27,.078)
             if b.gallery:
                 edge=b.front-b.jetty-.77*b.gallery
-                for k in range(6):
-                    x=(k/5-.5)*(b.w-.18)
+                from .gallery import stations
+                xs=stations(b) if revision>=30 else [(k/5-.5)*(b.w-.18) for k in range(6)]
+                for k,x in enumerate(xs):
                     mat=m['bank'][1 if k%2 else 0]
                     posts.block((x,edge,.804),(.27,.285,.692),mat)
                     posts.block((x,edge,1.132),(.293,.316,.126),m['cap'])
