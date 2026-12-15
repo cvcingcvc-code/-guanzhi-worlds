@@ -4,6 +4,10 @@
 
 画面只支持在已测试的镜头附近环顾、推拉。不提供任意方向漫游。相机移到范围边缘可能露出色块和轮廓碎点。改变降水强度会影响动态粒子与水面，已落的雪、建筑受光、倒影和天空保留原有时刻。实时版不重算 Cycles 光路。浏览器中舟身随水起伏，完整行船和摇橹动作见离线运镜。
 
+## 直接使用组件包
+
+将组件包里的 `guanzhi` 文件夹放在授权测试站点的静态资源目录。在浏览器里经 HTTP 或 HTTPS 访问 `/guanzhi/` 可以并排操作两种接入方式。把整套目录放在更深的路径下也可以，按实际位置修改宿主页的相对链接。模块和 GLB 需要浏览器按 URL 加载，双击磁盘上的 HTML 可能触发浏览器的跨域限制。单独的组件包包含接入示例、类型文件、完整六镜头资源和许可。影片和答辩页可从完整的展示站构建获得。
+
 ## 构建
 
 在授权的 Codex Cloud 或已有远端，从仓库根运行。Node.js 至少 22，使用 npm 锁。运行时无需 NPM 账号、网络字体、CDN 或 API 密钥。
@@ -141,3 +145,17 @@ frame.src = url.href
 ### 固定机位的耗时
 
 `engine:'cpu'` 使用 WebAssembly 光栅化，自动模式在浏览器报告纯软件驱动时会优先尝试此路径。灯廊和风雪长廊在手动固定机位下复用未叠雪的颜色和深度。此时 `getState().raster?.reused` 为真，`triangles` 为这一次实绘的主体三角形数量，可以为零。天气仍会重算。恢复自动、调整位置或改变尺寸会重新绘制。中轴手动定点时保留建筑的底色和深度，雁群、飞雪仍逐帧计算。江南在固定机位暂存静止网格的深度和材质，固定表面取光后保留颜色。水面、船和柳丝会一起改变遮挡，始终重算。[同画面对照](../docs/realtime.md#w41--相机停下雪继续下)仅适用于固定机位，设备选择请参照完整播放测试。
+
+
+## 从构建目录制作便携包
+
+在授权云端的仓库根目录先完成构建，再使用新路径打包。脚本核对资源清单、源文件和示例，按固定顺序写入 ZIP。重新打开后逐项解压，比对每个文件的内容。解压目录外层的 `package.json` 是交付校验清单，不参与 npm 安装。
+
+```bash
+python3 web/tools/portable.py build/viewer.zip build/viewer-copy
+node web/tests/portable.mjs build/viewer-copy
+python3 web/tools/portable.py build/viewer.zip build/viewer-second --check
+cmp build/viewer-copy/package.json build/viewer-second/package.json
+```
+
+浏览器只访问解压后的目录，在 `/guanzhi/` 子路径检验同页实例与 iframe 独立换镜，检查两边都能绘制，六个 GLB 都有真实请求记录。所有命令都不发布包或启动对外站点。
