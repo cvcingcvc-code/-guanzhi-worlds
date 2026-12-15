@@ -80,6 +80,10 @@ def take(sc,opts,key):
                  direct=(1,.645,.333),size=1.991,roll=146.,depth=.00331,EV=.127,
                  veil=(.742,.696,.661))
         if key=='A-rise':cut=453
+    if opts.test==15 and opts.sky=='Sun':
+        w.update(sky=(.197,.302,.484),power=8.362,elevation=12.41,azimuth=-66.42,
+                 direct=(1,.634,.328),size=3.81,roll=122.,depth=.00358,EV=.181,
+                 windows=.618,gate=.396,veil=(.814,.717,.64))
     lightstudy.apply(sc,w,cut,opts.clear)
     cloud=None
     if opts.test>=13 and opts.sky=='Sun':
