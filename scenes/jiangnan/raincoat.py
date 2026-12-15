@@ -62,6 +62,7 @@ def drape(sc,revision):
             light.data.size=1.096
         aim(light,(-.092,-2.234,1.722))
         settings['bounce']=dict(position=list(light.location),diameter=light.data.size,watts=light.data.energy,rgb=list(light.data.color))
+    if revision>=131:settings["fringe"]=fringe(sc,revision)
     return settings
 
 
@@ -198,3 +199,57 @@ def cuffs(sc):
     keys.animation_data_create()
     keys.animation_data.action=motion.action
     keys.animation_data.action_slot=motion.action_slot
+
+
+def fringe(sc,revision):
+    """Blend the smooth lower edge into uneven, rain-heavy sheaves, with the original body motion."""
+    from math import sin,cos,floor
+    from random import Random
+    from meshkit import Mesh,V,Z,TAU,bpy
+    from .scull import shape
+    source=sc.objects['舟子 · 蓑衣内胎']
+    rest=source.data.shape_keys.key_blocks['静止']
+    points=[pt.co+source.location for pt in rest.data]
+    if len(points)!=4*54:raise ValueError('Unexpected mantle construction')
+    def along(row,angle):
+        f=54*angle/TAU
+        k=floor(f)
+        return points[k%54+row*54].lerp(points[(k+1)%54+row*54],f-k)
+    rng=Random(719)
+    tints=[bpy.data.materials['蓑衣 · '+str(i)] for i in range(4)]
+    straw=Mesh()
+    for i in range(123):
+        start=TAU*(i+rng.uniform(-.27,.27))/123
+        fall=.064+.012*sin(13*start)+.011*cos(8*start)+rng.uniform(-.023,.019)
+        swing=rng.uniform(-.017,.017)
+        for j in range(rng.randint(3,6)):
+            a=start+rng.uniform(-.024,.024)
+            n=V((cos(a),sin(a),.18))
+            side=V((-sin(a),cos(a),0.))
+            end=along(0,a)
+            high=along(1,a-.016)
+            pull=(end-high).normalized()
+            d=rng.uniform(.004,.018)
+            edge=end+d*n+side*swing*.5
+            size=fall*rng.uniform(.55,1.27)
+            widths=[.002,.0053,.0042,.0029,.00056]
+            if revision>=132:
+                # The bundles converge while wet. Let occasional individual fibres hang free.
+                size*=.742+.142*cos(5*a+.76)+.091*sin(37*a)+.248*(j==2)
+                if j!=2:swing*=.871
+                edge+=side*(start-a)*.175-n*(d-.007)*.27
+                widths=[.0019,.0043,.0039,.00213,.00031]
+            tip=edge+(pull*.595-Z*.55)*size+side*(swing+rng.uniform(-.008,.008))
+            path=[high-n*.012,high.lerp(end,.66)+n*(d+.006),edge,
+                  edge.lerp(tip,.629)+n*.0021,tip]
+            straw.tube(path,widths,rng.choice(tints),4)
+    ob=straw.finish('舟子 · 蓑脚',source.users_collection[0])
+    ob.parent=source.parent
+    ob.shape_key_add(name='静止',from_mix=False)
+    for sign in (-1,1):shape(ob,sign)
+    keys=ob.data.shape_keys
+    motion=source.data.shape_keys.animation_data
+    keys.animation_data_create()
+    keys.animation_data.action=motion.action
+    keys.animation_data.action_slot=motion.action_slot
+    return dict(name=ob.name,seed=719,strands=len(straw.v)//20)

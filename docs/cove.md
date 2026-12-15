@@ -418,3 +418,15 @@ scripts/cloud.sh scripts/mantle_qa.py checkpoints/J117P.blend build/inward.json 
 |![宽窄袖褶](../evidence/jiangnan/J128/J-weir.png)|![太亮](../evidence/jiangnan/J129/J-weir.png)|![减光](../evidence/jiangnan/J130/J-weir.png)|
 
 近岸原图揭示的穿插在[东廊](../showcase/stills/river/J91print/J-stern.png)和[拱下](../showcase/stills/river/J92print/J-archway.png)的 1080p 版也可见。为这两条运动镜头独立转用 J124 修正，保留各自已验证的 AOV、袖口、船与相机曲线和原主光。远镜编号 J133、J134，近岸仍用 J131、J132 作最后的对照。
+
+**J131**　蓑衣内胎的下沿切成一条弧线，背面露出整块黑色衬里，肘部和衣袖的交接处偏硬。在下摆两个已有环之间插值，从靠内一环长出 123 束草，每束各有三至六根独立的梢，向外弯折，再顺重力向下。每根都跟随移重的两套形态键。右肩的轮廓有了变化，但前面的尖梢过于齐长，几乎盖住袖子，后尾也像一排长刺。
+
+**J132**　保持原束数、间距、雨向和肩宽，把相邻湿草梢向束心收紧，减小尖端截面，留几根伸出。背后只剩窄窄的黑内衬。靠双手的蓝袖重新露出来，肘弯和腿褶也能分开。
+
+|J130|J131|J132|
+|---|---|---|
+|![整块](../evidence/jiangnan/J130/J-weir.png)|![长尾](../evidence/jiangnan/J131/J-weir.png)|![收细](../evidence/jiangnan/J132/J-weir.png)|
+
+### 第八次南岸复盘
+
+近岸保留 J128 的挽袖、J130 的柔光和 J132 的蓑脚。头巾下的脸仍偏暗，角色只承担河上的生活与尺度参照。没有为了照亮面部再加大原来的反光。与两条远镜共用 J124 的肩袖修正，近岸两幅的补光和草束单独保存。检查 800 宽全幅后，以同角度 1920 宽回看披肩、倒影和山脊。
