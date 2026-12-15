@@ -36,13 +36,30 @@ scripts/cloud.sh scripts/plates.py checkpoints/S55.blend build/gallery --mode be
 scripts/cloud.sh scripts/audit_frames.py build/gallery
 ```
 
-### C · 宫灯初上 · 原 S68
+### C · 宫灯初上
+
+[下载 1920×1080 原图](snow/C/C-lantern.png) · [参数](snow/C/run.json) · [可编辑 S82](../../docs/snapshots/S82.json) · [原图同位置对比](snow/C/fixed.json)
+
+![朱漆廊柱、六角提灯与透雕铜炉](snow/C/C-lantern.png)
+
+门扇和朱柱把光线切成交替的明暗。沿扫过的雪向前，第一盏宫灯仍然能看清金箍和梅花。最右侧台阶的第一块石板升高 6 mm 后，压着阴影的黑块消失，白石边与雪都在。与 S68 同时刻、同机位、同采样，右下裁切区与其余区域平均绝对色差分别为 2.49/255 与 0.016/255。[六帧复查](../../evidence/motion/S82/treads.png)也保留了这个变化。右上斗栱在逆光中仍暗，檐柱间的窄条透天光由实景遮挡形成。
+
+C-lantern 第 84 帧，38.41 mm，f/3.78，对焦 18.96 m，40 样、4 次反弹。拍摄静帧关闭运动模糊。并行计算墙钟时间 2180.766 秒，峰值 RSS 5274.16 MiB。
+
+```bash
+python3 scripts/restore.py S82
+scripts/cloud.sh scripts/plates.py checkpoints/S82.blend build/porch82 --mode beauty --frame 84 --width 1920 --samples 40 --bounces 4 --no-blur
+scripts/cloud.sh scripts/audit_frames.py build/porch82
+scripts/cloud.sh scripts/compare_region.py showcase/stills/snow/C68 build/porch82 1671 758 1793 869 84
+```
+
+#### 灯廊原 S68 · 定位问题的对照
 
 右下首级与台缘同高的黑块已在 [S82 试片](../../evidence/v3/S82/C-lantern-0084.png)修正。保留这张原图用于回溯。
 
-[下载 1920×1080 原图](snow/C/C-lantern.png) · [原始参数](snow/C/run.json) · [可编辑 S68](../../docs/snapshots/S68.json) · [像素与构件对应](snow/C/surfaces.json)
+[下载 1920×1080 原图](snow/C68/C-lantern.png) · [原始参数](snow/C68/run.json) · [可编辑 S68](../../docs/snapshots/S68.json) · [像素与构件对应](snow/C68/surfaces.json)
 
-![六方宫灯、窗棂、铜炉与雪地](snow/C/C-lantern.png)
+![六方宫灯、窗棂、铜炉与雪地](snow/C68/C-lantern.png)
 
 镜头贴着承霁殿前檐向东看。第一盏宫灯的梅纹与穗子在门扇的暗部前停住，第二盏开始与暖窗相叠。沿一侧扫开的湿石板，能看到炉脚、雪堆、石础和栏杆在不同距离的遮挡。柱漆上宽亮带和铜箍的窄反光都能辨认。檐下斗栱最深处仍偏暗，远排灯具的规律性较强。
 

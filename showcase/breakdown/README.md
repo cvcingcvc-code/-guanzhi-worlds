@@ -26,7 +26,7 @@ S55 同一轨道的第 84 帧。前方雁翼楼切进画角，三道门上方屋
 |---|---|
 | ![灯廊中灰](snow/porch/C-lantern.png) | ![灯廊原材质](snow/tiles/C-lantern.png) |
 
-窗棂、斗栱、飞椽和炉身都保留了立体投影。灯绢和透光窗改变视线的落点，檐下最深处的斗栱在彩色版略难分辨。右下有一块很黑的窄面，中灰覆盖后仍能看见。[射线](../stills/snow/C/surfaces.json)给出了两个物体的命中点，台缘雪面与首级踏步顶面恰好同高。[S82 中灰复查](../../evidence/v3/S82/clay/C-lantern.png)与[同帧彩色复拍](../../evidence/v3/S82/C-lantern-0084.png)确认抬高首级 6 mm 后消失。原图保留作定位记录。
+窗棂、斗栱、飞椽和炉身都保留了立体投影。灯绢和透光窗改变视线的落点，檐下最深处的斗栱在彩色版略难分辨。右下有一块很黑的窄面，中灰覆盖后仍能看见。[射线](../stills/snow/C68/surfaces.json)给出了两个物体的命中点，台缘雪面与首级踏步顶面恰好同高。[S82 中灰复查](../../evidence/v3/S82/clay/C-lantern.png)与[同帧彩色复拍](../../evidence/v3/S82/C-lantern-0084.png)确认抬高首级 6 mm 后消失。原图保留作定位记录。
 
 [单间木构拆解](../../docs/structure.md) · [原项目材质试样](../../docs/materials.md) · [静帧](../stills/)
 
