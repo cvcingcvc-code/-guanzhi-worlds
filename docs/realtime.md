@@ -578,3 +578,24 @@ node web/tests/flight-back.mjs build/back-again build/W41.js
 ```
 
 另抽[两档降雪下的 42 幅画面](../evidence/web/hold/W43-loop.json)，逐点比对旧版，覆盖第 8 秒离开、第 21 秒回到可绘范围和第 29、58 秒两次回环。图像和天气覆盖均无差异。回看无雪 0、8、26 秒的宫门和屋脊，雁群离开后没有残影。
+
+## W44 · 逆光柳梢进入浏览器
+
+东廊柳枝边缘有青点，靠近远山的枝叶断开，移动相机后天空和叶片的接缝可能加重。把离线相机已验证的[逐样雾量](air.md)带回投影贴图，先只替换正面光照。用 J91 取 1664 × 936、20 样、3 次反弹的[固定光照](../evidence/web/light/J91front/)。组件用原 W43 构建和同一组 GLB。雨量、时刻、视域、相机位移、渲染方式和三角形数相同。先用旧资源正常加载，第二次只拦截清单上的指定 WebP 请求，用新贴图应答。
+
+|左、中、右，同一机位上旧下新|实际浏览器局部，无缩放|
+|---|---|
+|[CPU 轻量 896 × 504](../evidence/web/W44a/relight.json)|![轻量柳树](../evidence/web/W44a/crops.png)|
+|[WebGL 标准 960 × 540](../evidence/web/W44b/relight.json)|![标准柳树](../evidence/web/W44b/crops.png)|
+
+标准档中间的柳丝靠向天光处从浅青回到灰绿，尖端仍有点状缺口，远山、屋脊与近树的距离更容易分辨。轻量档枝梢短碎，主干、桥栏和船灯保留下来。轻量贴图增加 1,218 字节，标准档减少 1,626 字节。选择新的前层。两档均为云端 Chromium 156.0.8078.79，强制 WebGL 使用软件实现。
+
+```bash
+scripts/cloud.sh web/tools/texture.py J91 evidence/web/light/J91front build/airmaps/J91 front --profile R02
+node web/tests/relight.mjs build/W44a stern build/airmaps/J91 cpu light 896 front
+node web/tests/relight.mjs build/W44b stern build/airmaps/J91 webgl standard 960 front
+python3 web/tools/layer_review.py build/W44a build/crops44a 133 0 306 185
+python3 web/tools/layer_review.py build/W44b build/crops44b 144 0 327 196
+```
+
+对比时 `web/dist` 对应 3f70062 的旧资产和组件。[测量脚本](../web/tools/layer_review.py)的差值按 RGB8 显示数据计算，仅用来定位改动，不能说明哪一版更好。

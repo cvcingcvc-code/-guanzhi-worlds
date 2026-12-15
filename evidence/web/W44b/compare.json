@@ -1,0 +1,35 @@
+{
+  "region": [
+    144,
+    0,
+    327,
+    196
+  ],
+  "comparisons": [
+    {
+      "side": "left",
+      "screen_rgb_mae": 0.5925019290123457,
+      "crop_rgb_mae": 1.1490981713786432,
+      "crop_pixels": 64092,
+      "rgb_max_difference_gte_20": 1119
+    },
+    {
+      "side": "mid",
+      "screen_rgb_mae": 0.6183384773662551,
+      "crop_rgb_mae": 1.1502059539412095,
+      "crop_pixels": 64092,
+      "rgb_max_difference_gte_20": 1107
+    },
+    {
+      "side": "right",
+      "screen_rgb_mae": 0.6015940072016461,
+      "crop_rgb_mae": 1.2051946160727287,
+      "crop_pixels": 64092,
+      "rgb_max_difference_gte_20": 1194
+    }
+  ],
+  "columns": "left mid right",
+  "rows": "old candidate",
+  "screen": "RGB8 display bytes",
+  "sha256": "254eb3e932f75be546ef9a79d13c9ec42f8b3aba22574b845a0edab49f90f18f"
+}
