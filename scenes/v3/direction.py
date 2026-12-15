@@ -35,6 +35,19 @@ def take(sc,opts,key):
         if opts.sky=='Frost':
             w.update(sky=(.456,.616,.838),power=2.42,elevation=24,azimuth=121,size=8.36,
                      windows=.243,gate=.218,EV=.239,depth=.00348,veil=(.578,.708,.832))
+    if opts.test>=2:
+        if opts.sky=='Sun':
+            w.update(sky=(.224,.341,.516),power=5.81,elevation=13.9,azimuth=-119.,size=2.43,
+                     windows=.59,gate=.323,EV=.098,depth=.00334,roll=196.,
+                     direct=(1,.709,.433),veil=(.706,.69,.678))
+        if opts.sky=='Twilight':
+            w.update(sky=(.115,.192,.321),power=1.786,elevation=9.8,azimuth=-99.,size=4.19,
+                     windows=1.138,gate=.687,lantern=2.76,EV=.511,depth=.00371,
+                     direct=(1,.541,.266),veil=(.239,.324,.476))
+        if opts.sky=='Squall':
+            w.update(sky=(.328,.427,.631),power=1.541,elevation=25,azimuth=-112.,size=14.87,
+                     windows=.897,gate=.486,lantern=2.073,EV=.101,depth=.00518,roll=201.,
+                     veil=(.512,.639,.788))
     lightstudy.apply(sc,w,cut,opts.clear)
     sc['settings']=json.dumps(dict(sky=w,cut=cut,clear=opts.clear,flakes=opts.flakes,land=opts.land,
                       grey=opts.grey,test=opts.test,film=opts.film,fps=opts.fps,blur=opts.blur))
@@ -46,3 +59,21 @@ def take(sc,opts,key):
         if opts.snow_layer:
             from snowfall import layer
             layer(sc,cell,opts)
+
+SHOTS.update({
+    'Long':((8.412,-551,154),(.37,-48,6.659),89.6),
+    'Gatefold':((-13.7,-451,125),(0,-55,6.97),70.7),
+    'Rise':((5.69,-437,127),(1.15,-57,6.31),64.5),
+    'Three':((-7.68,-593,162),(-.73,-53,5.98),106),
+    'Past':((18,-517,145),(-2.3,-71,7.09),86),
+    'West':((-72,-203,33),(-4,-126,16),44),
+    'Wall':((68,-241,34),(-11,-148,15.5),44),
+    'Rim':((-101.6,-232.5,49),(-14,-97,13),45),
+    'Fork':((32.13,-184.78,26.89),(4,-89,12.97),48.4),
+    'Flight':((-63,-173,35.5),(18,-43,10.57),45.65),
+    'Climb':((103,-260,42),(-2,-119,14.4),53.2),
+    'Court':((53.74,-237.1,26.61),(-4.39,-137,19.74),53),
+    'Frame':((-3.5,-137.86,10.68),(4,-25,11.51),49),
+})
+DEF_CUT.update(Long=498,Gatefold=393,Rise=378,Three=538,Past=464,
+               West=67,Wall=73,Rim=111,Fork=61,Flight=84,Climb=122,Court=54,Frame=62)
