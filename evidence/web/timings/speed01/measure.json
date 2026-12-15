@@ -1,0 +1,1032 @@
+{
+  "platform": "linux",
+  "release": "6.18.64",
+  "os": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"",
+  "date": "2026-12-15T14:37:16.426Z",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "quota": "400000 100000",
+  "memoryLimit": "34359738368",
+  "startLoad": [
+    18.92,
+    18.34,
+    17.5
+  ],
+  "browser": "156.0.8078.79",
+  "argv": [
+    "build/speed01",
+    "axis",
+    "light",
+    "640",
+    "6",
+    "2"
+  ],
+  "viewport": {
+    "width": 640,
+    "height": 514
+  },
+  "simulatedTouch": false,
+  "shot": "axis",
+  "quality": "light",
+  "bundle": "fcb3dd920388f44200e80da433366c60d62909f20556f9e8546284dfda695a7f",
+  "manifest": "a8c7360462f79b08e587ca28e7dd5138097be3e3d421cc9d8dbfc55e5cf0c627",
+  "runs": [
+    {
+      "pass": "new context",
+      "first": {
+        "loaded": 545.2999999970198,
+        "mounted": 6406.39999999851,
+        "submit": 8999.29999999702,
+        "firstPixel": 16802,
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "attributes": {
+          "alpha": false,
+          "antialias": true,
+          "depth": true,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "high-performance",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "hardwareConcurrency": 5,
+        "dpr": 1,
+        "state": {
+          "phase": "ready",
+          "shot": "axis",
+          "scene": "snow",
+          "quality": "light",
+          "level": "light",
+          "auto": true,
+          "paused": true,
+          "weather": 0,
+          "time": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "milestones": {
+            "fetch": 1148.8999999985099,
+            "parseMesh": 1201.8999999985099,
+            "decodeMaps": 1382.8999999985099,
+            "prepareDepth": 2260.10000000149,
+            "setup": 2290.2999999970198
+          },
+          "frames": 1,
+          "visible": true,
+          "width": 640,
+          "height": 360,
+          "bytes": 731724,
+          "calls": 12,
+          "triangles": 96624,
+          "geometries": 13,
+          "textures": 8,
+          "programs": 3
+        },
+        "resources": [
+          {
+            "file": "/viewer.css",
+            "bytes": 5218,
+            "transfer": 5518,
+            "decoded": 5218,
+            "start": 73.39999999850988,
+            "end": 165.39999999850988,
+            "duration": 92
+          },
+          {
+            "file": "/index.js",
+            "bytes": 677803,
+            "transfer": 678103,
+            "decoded": 677803,
+            "start": 247.5,
+            "end": 308.8999999985099,
+            "duration": 61.399999998509884
+          },
+          {
+            "file": "/assets/snow/axis-light.glb",
+            "bytes": 500320,
+            "transfer": 500620,
+            "decoded": 500320,
+            "start": 6401.79999999702,
+            "end": 6431.5,
+            "duration": 29.700000002980232
+          },
+          {
+            "file": "/assets/snow/axis-front-light.webp",
+            "bytes": 132086,
+            "transfer": 132386,
+            "decoded": 132086,
+            "start": 6402.29999999702,
+            "end": 6442.89999999851,
+            "duration": 40.600000001490116
+          },
+          {
+            "file": "/assets/snow/axis-back-light.webp",
+            "bytes": 41384,
+            "transfer": 41684,
+            "decoded": 41384,
+            "start": 6402.70000000298,
+            "end": 6443.20000000298,
+            "duration": 40.5
+          },
+          {
+            "file": "/assets/snow/flock.bin",
+            "bytes": 57934,
+            "transfer": 58234,
+            "decoded": 57934,
+            "start": 6406.20000000298,
+            "end": 6463.79999999702,
+            "duration": 57.599999994039536
+          },
+          {
+            "file": "/assets/snow/axis.webp",
+            "bytes": 323630,
+            "transfer": 323930,
+            "decoded": 323630,
+            "start": 6406.60000000149,
+            "end": 6465.29999999702,
+            "duration": 58.69999999552965
+          }
+        ],
+        "heap": 8475192
+      },
+      "totals": {
+        "assets": 1055354,
+        "body": 1738375,
+        "transferred": 1740475,
+        "assetTransfer": 1056854
+      },
+      "playback": {
+        "after": {
+          "phase": "ready",
+          "shot": "axis",
+          "scene": "snow",
+          "quality": "light",
+          "level": "light",
+          "auto": true,
+          "paused": true,
+          "weather": 0,
+          "time": 41.41496800000001,
+          "pose": {
+            "x": 0.1555241400850572,
+            "y": 0.31305604960469113,
+            "z": -0.5644101920747097
+          },
+          "milestones": {
+            "fetch": 1148.8999999985099,
+            "parseMesh": 1201.8999999985099,
+            "decodeMaps": 1382.8999999985099,
+            "prepareDepth": 2260.10000000149,
+            "setup": 2290.2999999970198
+          },
+          "frames": 8,
+          "visible": true,
+          "width": 640,
+          "height": 360,
+          "bytes": 731724,
+          "calls": 11,
+          "triangles": 87464,
+          "geometries": 13,
+          "textures": 8,
+          "programs": 3
+        },
+        "heap": 7158142,
+        "samples": [
+          {
+            "now": 16802,
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "time": 0,
+            "frame": 1,
+            "rgba": [
+              111,
+              110,
+              114,
+              255
+            ],
+            "triangles": 96624,
+            "calls": 12
+          },
+          {
+            "now": 27024.20000000298,
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "time": 0,
+            "frame": 2,
+            "rgba": [
+              111,
+              110,
+              114,
+              255
+            ],
+            "triangles": 96624,
+            "calls": 12
+          },
+          {
+            "now": 36954.39999999851,
+            "pose": {
+              "x": 0.40934712700202225,
+              "y": -0.029275765316938297,
+              "z": -0.03441076276061431
+            },
+            "time": 9.399667999999998,
+            "frame": 3,
+            "rgba": [
+              122,
+              119,
+              122,
+              255
+            ],
+            "triangles": 87464,
+            "calls": 11
+          },
+          {
+            "now": 42832.79999999702,
+            "pose": {
+              "x": 0.013263442318978122,
+              "y": 0.04748535653621185,
+              "z": 0.6096807298617251
+            },
+            "time": 19.299167999999998,
+            "frame": 4,
+            "rgba": [
+              111,
+              110,
+              114,
+              255
+            ],
+            "triangles": 87464,
+            "calls": 11
+          },
+          {
+            "now": 48127.5,
+            "pose": {
+              "x": -0.32506839485947014,
+              "y": 0.3421457993512402,
+              "z": 0.37174447222185547
+            },
+            "time": 25.182368000000004,
+            "frame": 5,
+            "rgba": [
+              99,
+              99,
+              105,
+              255
+            ],
+            "triangles": 96624,
+            "calls": 12
+          },
+          {
+            "now": 53851.20000000298,
+            "pose": {
+              "x": -0.4010574279482514,
+              "y": -0.2172165946734334,
+              "z": -0.12670769931891648
+            },
+            "time": 30.548768,
+            "frame": 6,
+            "rgba": [
+              102,
+              102,
+              107,
+              255
+            ],
+            "triangles": 96624,
+            "calls": 12
+          },
+          {
+            "now": 59048.89999999851,
+            "pose": {
+              "x": -0.17584940226565937,
+              "y": -0.2437990382171961,
+              "z": -0.5510444203442141
+            },
+            "time": 36.248568000000006,
+            "frame": 7,
+            "rgba": [
+              109,
+              108,
+              113,
+              255
+            ],
+            "triangles": 96624,
+            "calls": 12
+          },
+          {
+            "now": 66871.79999999702,
+            "pose": {
+              "x": 0.1555241400850572,
+              "y": 0.31305604960469113,
+              "z": -0.5644101920747097
+            },
+            "time": 41.41496800000001,
+            "frame": 8,
+            "rgba": [
+              111,
+              109,
+              113,
+              255
+            ],
+            "triangles": 87464,
+            "calls": 11
+          }
+        ],
+        "disposed": {
+          "phase": "destroyed",
+          "shot": "axis",
+          "scene": "snow",
+          "quality": "light",
+          "level": "light",
+          "auto": true,
+          "paused": true,
+          "weather": 0,
+          "time": 41.41496800000001,
+          "pose": {
+            "x": 0.1555241400850572,
+            "y": 0.31305604960469113,
+            "z": -0.5644101920747097
+          },
+          "milestones": {},
+          "frames": 8,
+          "visible": true,
+          "width": 640,
+          "height": 360,
+          "bytes": 0,
+          "calls": 0,
+          "triangles": 0,
+          "geometries": 0,
+          "textures": 0,
+          "programs": 0
+        },
+        "errors": []
+      },
+      "ms": {
+        "median": 5801.05,
+        "p95": 9930.2,
+        "max": 9930.2
+      },
+      "fps": 0.151,
+      "memory": {
+        "before": {
+          "sumRssMiB": 396.488,
+          "processes": [
+            {
+              "type": "browser",
+              "rssKiB": 125220,
+              "cpuSeconds": 1.58
+            },
+            {
+              "type": "renderer",
+              "rssKiB": 34740,
+              "cpuSeconds": 0.03
+            },
+            {
+              "type": "renderer",
+              "rssKiB": 49380,
+              "cpuSeconds": 0.08
+            },
+            {
+              "type": "renderer",
+              "rssKiB": 61804,
+              "cpuSeconds": 0.39
+            },
+            {
+              "type": "GPU",
+              "rssKiB": 50672,
+              "cpuSeconds": 0.1
+            },
+            {
+              "type": "network.mojom.NetworkService",
+              "rssKiB": 61536,
+              "cpuSeconds": 0.13
+            },
+            {
+              "type": "storage.mojom.StorageService",
+              "rssKiB": 22652,
+              "cpuSeconds": 0.02
+            }
+          ]
+        },
+        "prepared": {
+          "sumRssMiB": 571.734,
+          "processes": [
+            {
+              "type": "browser",
+              "rssKiB": 131020,
+              "cpuSeconds": 2.16
+            },
+            {
+              "type": "renderer",
+              "rssKiB": 34380,
+              "cpuSeconds": 0.08
+            },
+            {
+              "type": "renderer",
+              "rssKiB": 104208,
+              "cpuSeconds": 1.16
+            },
+            {
+              "type": "renderer",
+              "rssKiB": 91940,
+              "cpuSeconds": 1.62
+            },
+            {
+              "type": "GPU",
+              "rssKiB": 135864,
+              "cpuSeconds": 9.41
+            },
+            {
+              "type": "network.mojom.NetworkService",
+              "rssKiB": 65004,
+              "cpuSeconds": 0.19
+            },
+            {
+              "type": "storage.mojom.StorageService",
+              "rssKiB": 23040,
+              "cpuSeconds": 0.02
+            }
+          ]
+        },
+        "disposed": {
+          "sumRssMiB": 523.723,
+          "processes": [
+            {
+              "type": "browser",
+              "rssKiB": 131528,
+              "cpuSeconds": 3.28
+            },
+            {
+              "type": "renderer",
+              "rssKiB": 34388,
+              "cpuSeconds": 0.13
+            },
+            {
+              "type": "renderer",
+              "rssKiB": 94256,
+              "cpuSeconds": 3.68
+            },
+            {
+              "type": "renderer",
+              "rssKiB": 84332,
+              "cpuSeconds": 2.08
+            },
+            {
+              "type": "GPU",
+              "rssKiB": 103824,
+              "cpuSeconds": 54.28
+            },
+            {
+              "type": "network.mojom.NetworkService",
+              "rssKiB": 64964,
+              "cpuSeconds": 0.36
+            },
+            {
+              "type": "storage.mojom.StorageService",
+              "rssKiB": 23000,
+              "cpuSeconds": 0.09
+            }
+          ]
+        }
+      },
+      "server": [
+        {
+          "path": "/probe.html",
+          "size": 316,
+          "cross": false
+        },
+        {
+          "path": "/viewer.css",
+          "size": 5218,
+          "cross": false
+        },
+        {
+          "path": "/index.js",
+          "size": 677803,
+          "cross": false
+        },
+        {
+          "path": "/assets/snow/axis-light.glb",
+          "size": 500320,
+          "cross": false
+        },
+        {
+          "path": "/assets/snow/axis-front-light.webp",
+          "size": 132086,
+          "cross": false
+        },
+        {
+          "path": "/assets/snow/axis-back-light.webp",
+          "size": 41384,
+          "cross": false
+        },
+        {
+          "path": "/assets/snow/flock.bin",
+          "size": 57934,
+          "cross": false
+        },
+        {
+          "path": "/assets/snow/axis.webp",
+          "size": 323630,
+          "cross": false
+        }
+      ]
+    },
+    {
+      "pass": "same-context reload",
+      "first": {
+        "loaded": 489.30000000447035,
+        "mounted": 2957.5,
+        "submit": 7209,
+        "firstPixel": 18306,
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "attributes": {
+          "alpha": false,
+          "antialias": true,
+          "depth": true,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "high-performance",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "hardwareConcurrency": 5,
+        "dpr": 1,
+        "state": {
+          "phase": "ready",
+          "shot": "axis",
+          "scene": "snow",
+          "quality": "light",
+          "level": "light",
+          "auto": true,
+          "paused": true,
+          "weather": 0,
+          "time": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "milestones": {
+            "fetch": 101.90000000596046,
+            "parseMesh": 153,
+            "decodeMaps": 323.30000000447035,
+            "prepareDepth": 2940.2000000029802,
+            "setup": 2958.2000000029802
+          },
+          "frames": 1,
+          "visible": true,
+          "width": 640,
+          "height": 360,
+          "bytes": 731724,
+          "calls": 12,
+          "triangles": 96624,
+          "geometries": 13,
+          "textures": 8,
+          "programs": 3
+        },
+        "resources": [
+          {
+            "file": "/viewer.css",
+            "bytes": 5218,
+            "transfer": 5518,
+            "decoded": 5218,
+            "start": 83.60000000149012,
+            "end": 96.90000000596046,
+            "duration": 13.300000004470348
+          },
+          {
+            "file": "/index.js",
+            "bytes": 677803,
+            "transfer": 678103,
+            "decoded": 677803,
+            "start": 331.40000000596046,
+            "end": 380.40000000596046,
+            "duration": 49
+          },
+          {
+            "file": "/assets/snow/axis-light.glb",
+            "bytes": 500320,
+            "transfer": 0,
+            "decoded": 500320,
+            "start": 2956.5,
+            "end": 2987.7000000029802,
+            "duration": 31.200000002980232
+          },
+          {
+            "file": "/assets/snow/axis-front-light.webp",
+            "bytes": 132086,
+            "transfer": 0,
+            "decoded": 132086,
+            "start": 2956.7000000029802,
+            "end": 2986.8000000044703,
+            "duration": 30.100000001490116
+          },
+          {
+            "file": "/assets/snow/axis-back-light.webp",
+            "bytes": 41384,
+            "transfer": 0,
+            "decoded": 41384,
+            "start": 2956.9000000059605,
+            "end": 2980.60000000149,
+            "duration": 23.69999999552965
+          },
+          {
+            "file": "/assets/snow/flock.bin",
+            "bytes": 57934,
+            "transfer": 0,
+            "decoded": 57934,
+            "start": 2957.4000000059605,
+            "end": 2981,
+            "duration": 23.599999994039536
+          },
+          {
+            "file": "/assets/snow/axis.webp",
+            "bytes": 323630,
+            "transfer": 0,
+            "decoded": 323630,
+            "start": 2957.60000000149,
+            "end": 2987.3000000044703,
+            "duration": 29.700000002980232
+          }
+        ],
+        "heap": 7008786
+      },
+      "totals": {
+        "assets": 1055354,
+        "body": 1738375,
+        "transferred": 683621,
+        "assetTransfer": 0
+      },
+      "playback": {
+        "after": {
+          "phase": "ready",
+          "shot": "axis",
+          "scene": "snow",
+          "quality": "light",
+          "level": "light",
+          "auto": true,
+          "paused": true,
+          "weather": 0,
+          "time": 40.065044,
+          "pose": {
+            "x": 0.07000571539175447,
+            "y": 0.1931419432016385,
+            "z": -0.6010422350334738
+          },
+          "milestones": {
+            "fetch": 101.90000000596046,
+            "parseMesh": 153,
+            "decodeMaps": 323.30000000447035,
+            "prepareDepth": 2940.2000000029802,
+            "setup": 2958.2000000029802
+          },
+          "frames": 8,
+          "visible": true,
+          "width": 640,
+          "height": 360,
+          "bytes": 731724,
+          "calls": 11,
+          "triangles": 87464,
+          "geometries": 13,
+          "textures": 8,
+          "programs": 3
+        },
+        "heap": 8323819,
+        "samples": [
+          {
+            "now": 18306,
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "time": 0,
+            "frame": 1,
+            "rgba": [
+              111,
+              110,
+              114,
+              255
+            ],
+            "triangles": 96624,
+            "calls": 12
+          },
+          {
+            "now": 23967.90000000596,
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "time": 0,
+            "frame": 2,
+            "rgba": [
+              111,
+              110,
+              114,
+              255
+            ],
+            "triangles": 96624,
+            "calls": 12
+          },
+          {
+            "now": 29125.60000000149,
+            "pose": {
+              "x": 0.2522398398898142,
+              "y": 0.3744102486067932,
+              "z": -0.4698803111571691
+            },
+            "time": 4.183144,
+            "frame": 3,
+            "rgba": [
+              113,
+              111,
+              115,
+              255
+            ],
+            "triangles": 96624,
+            "calls": 12
+          },
+          {
+            "now": 36083.60000000149,
+            "pose": {
+              "x": 0.4090748551493063,
+              "y": -0.021124117955675734,
+              "z": -0.04095553873632484
+            },
+            "time": 9.332944,
+            "frame": 4,
+            "rgba": [
+              122,
+              119,
+              122,
+              255
+            ],
+            "triangles": 87464,
+            "calls": 11
+          },
+          {
+            "now": 42772.70000000298,
+            "pose": {
+              "x": 0.20217085607071314,
+              "y": -0.2832934152293597,
+              "z": 0.530683430249088
+            },
+            "time": 16.299344,
+            "frame": 5,
+            "rgba": [
+              119,
+              117,
+              120,
+              255
+            ],
+            "triangles": 87464,
+            "calls": 11
+          },
+          {
+            "now": 51726.30000000447,
+            "pose": {
+              "x": -0.22000924180972703,
+              "y": 0.3683766064535372,
+              "z": 0.5147373429197559
+            },
+            "time": 23.015744,
+            "frame": 6,
+            "rgba": [
+              102,
+              102,
+              107,
+              255
+            ],
+            "triangles": 96624,
+            "calls": 12
+          },
+          {
+            "now": 59822.40000000596,
+            "pose": {
+              "x": -0.35729347376762355,
+              "y": -0.35624021481859813,
+              "z": -0.29919816617001865
+            },
+            "time": 32.432044,
+            "frame": 7,
+            "rgba": [
+              103,
+              103,
+              108,
+              255
+            ],
+            "triangles": 96624,
+            "calls": 12
+          },
+          {
+            "now": 67887.5,
+            "pose": {
+              "x": 0.07000571539175447,
+              "y": 0.1931419432016385,
+              "z": -0.6010422350334738
+            },
+            "time": 40.065044,
+            "frame": 8,
+            "rgba": [
+              109,
+              108,
+              112,
+              255
+            ],
+            "triangles": 87464,
+            "calls": 11
+          }
+        ],
+        "disposed": {
+          "phase": "destroyed",
+          "shot": "axis",
+          "scene": "snow",
+          "quality": "light",
+          "level": "light",
+          "auto": true,
+          "paused": true,
+          "weather": 0,
+          "time": 40.065044,
+          "pose": {
+            "x": 0.07000571539175447,
+            "y": 0.1931419432016385,
+            "z": -0.6010422350334738
+          },
+          "milestones": {},
+          "frames": 8,
+          "visible": true,
+          "width": 640,
+          "height": 360,
+          "bytes": 0,
+          "calls": 0,
+          "triangles": 0,
+          "geometries": 0,
+          "textures": 0,
+          "programs": 0
+        },
+        "errors": []
+      },
+      "ms": {
+        "median": 7511.55,
+        "p95": 8953.6,
+        "max": 8953.6
+      },
+      "fps": 0.137,
+      "memory": {
+        "before": {
+          "sumRssMiB": 524.438,
+          "processes": [
+            {
+              "type": "browser",
+              "rssKiB": 131528,
+              "cpuSeconds": 3.28
+            },
+            {
+              "type": "renderer",
+              "rssKiB": 34388,
+              "cpuSeconds": 0.13
+            },
+            {
+              "type": "renderer",
+              "rssKiB": 94988,
+              "cpuSeconds": 3.7
+            },
+            {
+              "type": "renderer",
+              "rssKiB": 84332,
+              "cpuSeconds": 2.08
+            },
+            {
+              "type": "GPU",
+              "rssKiB": 103824,
+              "cpuSeconds": 54.29
+            },
+            {
+              "type": "network.mojom.NetworkService",
+              "rssKiB": 64964,
+              "cpuSeconds": 0.36
+            },
+            {
+              "type": "storage.mojom.StorageService",
+              "rssKiB": 23000,
+              "cpuSeconds": 0.09
+            }
+          ]
+        },
+        "prepared": {
+          "sumRssMiB": 570.23,
+          "processes": [
+            {
+              "type": "browser",
+              "rssKiB": 131748,
+              "cpuSeconds": 3.56
+            },
+            {
+              "type": "renderer",
+              "rssKiB": 34384,
+              "cpuSeconds": 0.13
+            },
+            {
+              "type": "renderer",
+              "rssKiB": 104036,
+              "cpuSeconds": 4.59
+            },
+            {
+              "type": "renderer",
+              "rssKiB": 82340,
+              "cpuSeconds": 2.1
+            },
+            {
+              "type": "GPU",
+              "rssKiB": 143360,
+              "cpuSeconds": 61.8
+            },
+            {
+              "type": "network.mojom.NetworkService",
+              "rssKiB": 65028,
+              "cpuSeconds": 0.38
+            },
+            {
+              "type": "storage.mojom.StorageService",
+              "rssKiB": 23020,
+              "cpuSeconds": 0.09
+            }
+          ]
+        },
+        "disposed": {
+          "sumRssMiB": 527.781,
+          "processes": [
+            {
+              "type": "browser",
+              "rssKiB": 132148,
+              "cpuSeconds": 4.2
+            },
+            {
+              "type": "renderer",
+              "rssKiB": 34384,
+              "cpuSeconds": 0.13
+            },
+            {
+              "type": "renderer",
+              "rssKiB": 91292,
+              "cpuSeconds": 7.66
+            },
+            {
+              "type": "renderer",
+              "rssKiB": 82320,
+              "cpuSeconds": 2.16
+            },
+            {
+              "type": "GPU",
+              "rssKiB": 112296,
+              "cpuSeconds": 100.55
+            },
+            {
+              "type": "network.mojom.NetworkService",
+              "rssKiB": 64992,
+              "cpuSeconds": 0.43
+            },
+            {
+              "type": "storage.mojom.StorageService",
+              "rssKiB": 23016,
+              "cpuSeconds": 0.12
+            }
+          ]
+        }
+      },
+      "server": [
+        {
+          "path": "/probe.html",
+          "size": 316,
+          "cross": false
+        },
+        {
+          "path": "/viewer.css",
+          "size": 5218,
+          "cross": false
+        },
+        {
+          "path": "/index.js",
+          "size": 677803,
+          "cross": false
+        }
+      ]
+    }
+  ],
+  "load": [
+    16.6,
+    18.12,
+    17.54
+  ]
+}

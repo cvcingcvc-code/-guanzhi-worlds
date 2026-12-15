@@ -159,9 +159,10 @@ export function initialize(host:HTMLElement,o:Options={}) {
     try{
       if(lost)throw new Error('WebGL unavailable')
       if(!gpu){
-        const context=canvas.getContext('webgl2',{alpha:false,antialias:true,stencil:false,powerPreference:'high-performance'})
+        const antialias=state.level==='standard'
+        const context=canvas.getContext('webgl2',{alpha:false,antialias,stencil:false,powerPreference:'high-performance'})
         if(!context)throw new Error('WebGL 2 unavailable')
-        gpu=new WebGLRenderer({canvas,context,alpha:false,antialias:true})
+        gpu=new WebGLRenderer({canvas,context,alpha:false,antialias})
       }
       fit()
       const made=await loadWorld(gpu,assets,id,state.level,task.signal,v=>{ui.progress.value=v})
