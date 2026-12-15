@@ -50,13 +50,13 @@ async function portrait(name,width,height,touch=false){
       await click('#links a[href="#gallery"]')
       assert.equal(await $('.menu').getAttribute('aria-expanded'),'false')
     }
-    assert.equal(await $('.picture').count(),9)
+    assert.equal(await $('.picture').count(),11)
     await jump('#gallery')
     await settle('.picture:first-child img')
     await settle('.picture:nth-child(2) img')
     await shot('art')
     await click('[data-group="river"]')
-    assert.equal(await $('.picture').count(),3)
+    assert.equal(await $('.picture').count(),5)
     await click('.picture:first-child')
     await settle('#content img')
     assert.equal(await $('#page-title').textContent(),'东廊听雨')
@@ -67,8 +67,35 @@ async function portrait(name,width,height,touch=false){
     await settle('#content img')
     report.plate=await verify('plate','.reader')
     await shot('plate')
+    report.river=[]
+    for(const [id,label] of [['bend','水巷回望'],['landing','一橹近岸']]){
+      await click('#following')
+      assert.equal(await $('#page-title').textContent(),label)
+      assert.ok(await $('#see').isHidden())
+      await settle('#content img')
+      const metrics=await $('#content img').evaluate(img=>{
+        const {naturalWidth:w,naturalHeight:h,clientWidth:boxW,clientHeight:boxH}=img
+        const scale=Math.min(boxW/w,boxH/h)
+        return {file:img.getAttribute('src'),size:[w,h],box:[boxW,boxH],fit:getComputedStyle(img).objectFit,
+          visible:[w*scale,h*scale]}
+      })
+      assert.equal(metrics.file,'./plates/'+id+'.webp')
+      assert.deepEqual(metrics.size,[1600,900])
+      assert.equal(metrics.fit,'contain')
+      assert.ok(metrics.visible[0]>250&&metrics.visible[1]>140)
+      report.river.push({id,metrics,...await verify(id,'.reader')})
+      await shot(id)
+    }
+    await click('#following')
+    assert.equal(await $('#page-title').textContent(),'东廊听雨')
+    assert.ok(await $('#see').isVisible())
+    await page.keyboard.press('ArrowLeft')
+    assert.equal(await $('#page-title').textContent(),'一橹近岸')
     await page.keyboard.press('Escape')
     await $('.reader').waitFor({state:'hidden'})
+    await jump('[data-print="landing"]')
+    await settle('[data-print="landing"] img')
+    await shot('landing-grid')
     await click('[data-group="snow"]')
     assert.equal(await $('.picture').count(),6)
     await click('.picture:last-child')

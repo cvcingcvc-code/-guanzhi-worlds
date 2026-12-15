@@ -43,11 +43,13 @@ for(const [id,entry] of Object.entries(shots)){
   assert.ok(manifest[file],file)
   artwork[id]={name,scene,description,shot:true,src:'./assets/'+file}
 }
-for(const [id,name,description] of [
+for(const [id,name,description,scene] of [
+  ['bend','水巷回望','从楼上回望，河边的橘筐、封火墙与远山围出一道弯水。','river'],
+  ['landing','一橹近岸','蓝印花布垂在楼外。橹叶划开灯影，船正靠近石阶。','river'],
   ['sign','承霁殿','抬头看重檐下的一方匾额，朱柱与蓝绿彩画分出明暗。'],
   ['crown','引凤','近看檐脊上的引凤与走兽，沿釉面寻找残雪的边界。'],
   ['walking','御桥霏雪','青衣人撑伞过桥。飞雪里的一点朱红，与远处的宫墙相接。']
-])artwork[id]={name,description,scene:'snow',shot:false,src:'./plates/'+id+'.webp'}
+])artwork[id]={name,description,scene:scene??'snow',shot:false,src:'./plates/'+id+'.webp'}
 for(const suffix of ['-light','']){
   const costs=Object.entries(shots).flatMap(([id,s])=>{
     const name=s.scene+'/'+id
@@ -86,7 +88,7 @@ await mkdir(join(target,'films'),{recursive:true})
 if(study)await movie('reel','雁过宫门 · 七秒试片','../evidence/motion/S70')
 else{
   await movie('reel','观止·山河','../showcase/films/reel')
-  for(const [key,id] of Object.entries({A:'axis',B:'gallery',C:'lantern',J90:'tea',J92:'arch',J91:'stern'})){
+  for(const [key,id] of Object.entries({A:'axis',B:'gallery',C:'lantern',J90:'tea',J134:'arch',J133:'stern'})){
     await movie(id,artwork[id].name,'../showcase/films/'+key)
   }
 }

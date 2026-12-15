@@ -120,7 +120,7 @@ function illustration(src,description,lazy=false){
   img.alt=description
   return img
 }
-const order=['axis','stern','gallery','arch','lantern','tea','sign','crown','walking']
+const order=['axis','stern','gallery','arch','lantern','tea','sign','bend','crown','landing','walking']
 let plates=order,position=0
 function showPlate(index){
   position=(index+plates.length)%plates.length
@@ -146,6 +146,7 @@ function gallery(group){
     const p=artwork[id],button=element('button','picture')
     button.type='button'
     button.setAttribute('aria-label','查看'+p.name)
+    button.dataset.print=id
     const frame=element('span','print')
     const image=illustration(p.src,p.description,true)
     image.width=1600

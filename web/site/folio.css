@@ -82,6 +82,11 @@ h3{font-size:clamp(24px,2.1vw,36px)}
 .picture:hover svg{color:var(--red);transform:translate(2px,-2px)}
 .picture:last-child:nth-child(odd){grid-column:span 2}
 .picture:last-child:nth-child(odd) img{aspect-ratio:2.5;object-position:50% 45%}
+@media (min-width:761px){
+  .picture[data-print="walking"]:last-child:nth-child(odd) img{aspect-ratio:21/10;object-position:50% 64%}
+  /* Leave the end of the oar and its ripples in view when the river filter is active. */
+  .picture[data-print="landing"]:last-child:nth-child(odd) img{aspect-ratio:11/5;object-position:50% 84%}
+}
 .cinema{color:var(--light);background:#141c1e}
 .cinema .part{color:#e0bd8b}
 .sub,#weights{font-size:14px;letter-spacing:.065em;color:#bec2bc}

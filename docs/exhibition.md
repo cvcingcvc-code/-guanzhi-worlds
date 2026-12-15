@@ -78,3 +78,33 @@
 旧版把放映页音频写死为无声，把镜头成本写成固定两张贴图，原生视频也一直静音。现在按文件清单逐段查验解码格式和时长。合辑入口只在用户点击后开始播放，单镜头和结构短片保持无声。过桥、东廊和檐下灯包含附加光照层，中轴另有雁群动画数据，一并计入各镜头按需加载的体积。数字不含封面、代码和界面。
 
 [试片构建](../evidence/web/folio/cinema/check.json)在[桌面](../evidence/web/folio/cinema/desk.json)和[模拟手机](../evidence/web/folio/cinema/pocket.json)都走完画廊、结构片、试片、交互切景和关闭。[无声试片](../evidence/web/folio/cinema/pocket-film.png)与[技术说明](../evidence/web/folio/cinema/pocket-access.png)实测可见。当时用的是 S70，合辑完成后另测声画和七个放映入口。
+
+### F08 · 两个水面的高度
+
+画廊原先缺南岸，近水与登楼的尺度缺对照，筛选器也只列出江南三张。加入 J132P 与当时的楼上版本 J132H，两景合计十一幅。按名称打开、按方向翻页和分别筛选，核对真实文件与画廊顺序。[内测页面](../evidence/web/folio/framing/F08.json)、[桌面](../evidence/web/folio/framing/desk.json)、[窄屏](../evidence/web/folio/framing/pocket.json)留有记录。此时试片仍用 S70，播放器仍是前一批资产。缩略图检查暴露两个新的问题。
+
+### F09 · 让橹叶留在水里
+
+江南筛选后，最后一张落单横跨两栏。默认取景切掉水中的橹叶，石阶正好落在裁边处，船身以下没有水纹。先让橹完整。仅当此图占据整行且视口宽度至少 761 像素，图框由 2.5 改为 11 比 5，纵向取 84%。[桌面源图的可见范围](../evidence/web/folio/framing/F09.json)从约 117–757 行移到 145–872 行。失去少量上端的粉墙，桥洞和水中末端都能读到。其他图框不动。
+
+![左原稿，右保留橹叶与绕开的水纹](../evidence/web/folio/framing/landing.jpg)
+
+### F10 · 衣摆与雪地
+
+全部图片中，压轴的红伞近下缘，衣摆被切断，脚下雪地缺少接触影。将这一张的跨列框单独改为 21 比 10，纵向取 64%。[相同三种视口复查](../evidence/web/folio/framing/F10.json)。桌面取到第 89–850 行，檐脊、衣摆和一段雪地都在。844×390 横屏也能看到脚下的暗部。390×844 竖屏沿用全图，两次更改前后对应截图逐字节一致。
+
+![左原稿，右版仍能看到屋脊，人物落回雪地](../evidence/web/folio/framing/walking.jpg)
+
+### 展页第二次五轮复盘 · F06–F10
+
+保留窄横屏读图、按媒体数据生成放映信息、双景十一幅和这两个独立的构图例外。用户打开原图始终能看到完整构图。早期用 SwiftShader 反复截取同一张静态缩略图，未换样式的个别像素仍有差别，一次窄屏读图连续四次未稳定。静态试验改让 Chromium 关闭 GPU 栅格化，仍需连续两次一致才落图。两次独立的 F10 各 12 份 PNG 全部相同。F09 与 F10 的船图六次截取也相同。以上配图缩放排版，报告存原始截取的签名。完整站点和三维组件的测试仍在原有浏览器配置运行。F10 后更新为 S105P 和 J139P，不更换两张参与裁切的源图。
+
+可在功能分支根目录构建试片站后，重做两个布局试验。对照样式从相册增加两图前的提交中读取。图片、展示站、视口与字体在每次比较中不变。
+
+```bash
+node web/tools/site.mjs --study
+git show 6998181:web/site/folio.css >build/F08.css
+sed '/.picture\[data-print="walking"\]:last-child/d' web/site/folio.css >build/F09.css
+node web/tests/landing.mjs build/landing-first web/study build/F09.css boat build/F08.css
+node web/tests/landing.mjs build/landing-final web/study web/site/folio.css both build/F08.css
+```

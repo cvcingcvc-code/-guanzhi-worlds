@@ -8,9 +8,11 @@ sys.path.insert(0,str(ROOT/'scripts'))
 from audit_frames import inspect
 
 PLATES={
+    'bend':('stills/river/J139Pprint','J-porcelain.png',1600),
+    'landing':('stills/river/J132Pprint','J-weir.png',1600),
     'crown':('stills/snow/D','D-sky.png',1600),
     'walking':('stills/snow/E','C.png',1600),
-    'sign':('stills/snow/P','C-plaque.png',1600),
+    'sign':('stills/snow/P2','C-plaque.png',1600),
     'court-old':('breakdown/snow/old','A-rise-study.png',1280),
     'court-model':('breakdown/snow/model','A-rise.png',1280),
     'canal-old':('breakdown/river/J00-clay','J-stern-study.png',1280),
@@ -55,7 +57,7 @@ def stage(destination):
         files[name]=dict(size=size,alpha=alpha,bytes=len(data),sha256=hashlib.sha256(data).hexdigest(),
                          source=str(path.relative_to(ROOT)),png=row['sha256'])
     checks=[]
-    for prefix,plate in [('court','snow/Aprint'),('canal','river/J91print')]:
+    for prefix,plate in [('court','snow/Aprint'),('canal','river/J133print')]:
         finished,=inspect(ROOT/'showcase/stills'/plate)
         for kind in ('old','model'):
             key=prefix+'-'+kind
