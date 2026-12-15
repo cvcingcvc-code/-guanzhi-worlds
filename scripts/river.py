@@ -9,6 +9,9 @@ from jiangnan.blocks import catalogue,compose
 
 
 SHOTS={
+    "J-wash":((3.986,-5.614,3.044),(1.316,-1.068,.113),31.11),
+    "J-fair":((-3.584,-10.132,3.653),(.53,-3.371,.872),33.91),
+    "J-scull":((.484,-9.732,4.718),(1.007,-2.177,.941),29.62),
     "J-through":((-2.876,-6.551,1.166),(.098,3.413,1.685),34.9),
     "J-row":((4.521,-4.6,2.077),(1.976,-1.19,1.251),40.28),
     "J-hat":((4.337,-3.826,1.748),(1.986,-1.277,1.273),45.12),
@@ -86,6 +89,9 @@ def create(opts):
         from jiangnan.voyage import set_boat
         set_boat(sc,opts.station)
         settings["station"]=opts.station
+    if opts.revision>=21:
+        from jiangnan.wake import build as wake
+        wake(sc)
     sc['settings']=json.dumps(settings,ensure_ascii=False)
     if opts.grey:
         from plates import clay
