@@ -142,7 +142,8 @@ def build(b,g,m,revision):
     if revision>=24:
         from .gables import gables
         gables(b,g,m)
-    b.fit(shell,'粉墙与封火山墙',g)
+    exterior=b.fit(shell,'粉墙与封火山墙',g)
+    if revision>=25:exterior.color=(b.h/12.,1.,1.,1.)
     b.fit(wood,'檐廊与牖',g)
     b.fit(roof,'屋瓦与长脊',g)
 
@@ -159,6 +160,9 @@ def window(b,j,upper,m):
 
 
 def village(g,m,revision):
+    if revision>=25:
+        from .lime import plaster
+        plaster(m)
     if revision>=9:
         from palette import finish
         m['lit']=[finish('温纸 · '+str(i),(.996,.352+.062*i,.081+.021*i),.63,0,p)

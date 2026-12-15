@@ -108,3 +108,19 @@ scripts/cloud.sh scripts/waveqa.py build/live/J20.blend build/live/waves.json
 **J23 · 橹花**　J22 入水点的明暗与橹不相干，帘顶缺吊点，水阁山墙太空。先把橹轴和水平面的交点记成独立水纹坐标，按行程和攻角改变置换。在弯撑上系住新帘。[取中位看水纹](../evidence/jiangnan/J23/J-wash-0084.png)，长橹末端旁有一对弯折短反光，比[静波](../evidence/jiangnan/J22/J-wash.png)更清楚，推回两端的纹路随位置转移。[五个时刻回读](../evidence/jiangnan/J23/wavecheck.json)，坐标距橹轴和静水面交点小于 0.001 mm。水体表面有波高，实际波峰位置并不严格落在这一点上。远处采样与基础波面偏差小于 0.032 mm。[东廊](../evidence/jiangnan/J23b/J-back.png)和[西山墙](../evidence/jiangnan/J23b/J-patio.png)显示最迫切的问题转为浅墙空置，先停在这版水形。
 
 **J24 · 山墙里见花**　J23 西面露出一大块墙面，左右轮廓近似，封火墙压顶只有水平板。先给西侧加圆形砖套和八瓣木花窗，东侧做一对高窄窗，上层开小气孔。压顶逐段排小青瓦并转起角。[西墙近景](../evidence/jiangnan/J24/J-patio.png)的花格能读出内外两圈，[东廊](../evidence/jiangnan/J24/J-back.png)中圆窗仍可辨认。[顺水](../evidence/jiangnan/J24/J-lane.png)下半被临河低檐挡住，东岸窄窗位置能区分两侧。保留这种不对称。最抢眼的是新墙的干净表面。
+
+**J25 · 雨痕留白**　圆窗周围缺少尺度线索，墙顶与底部干湿相同，泥灰没有层次。按各地块实际檐高和脚线算两道受水范围，叠加垂直细纹、砂粒和少量露底。近看[新西墙](../evidence/jiangnan/J25b/J-patio.png)，水痕在分层线下拉长，花窗下还有完整的灰白，远看[东廊](../evidence/jiangnan/J25/J-back.png)没有压过斗笠和船火。保留。水痕形成于指定檐线而非每个压顶的实际落水点，局部还需结合屋面调整。
+
+## 第二十五次复盘 · J21–J25
+
+| 上一组的墙 | 砖套与盖瓦 | 雨痕 |
+|---|---|---|
+| ![](../evidence/jiangnan/J23b/J-patio.png) | ![](../evidence/jiangnan/J24/J-patio.png) | ![](../evidence/jiangnan/J25b/J-patio.png) |
+
+船行波和橹花用作近景细节，桥与船的中远机保留。布帘旧穿插经几何和实图双查，已通过。[顺水](../evidence/jiangnan/J25b/J-lane.png)的重点移到两侧。对准[西四茶铺](../evidence/jiangnan/J25c/J-tea.png)、[西三河埠](../evidence/jiangnan/J25c/J-quay.png)和[东岸](../evidence/jiangnan/J25c/J-court.png)都看到同样的问题，薄窗悬在墙上，没有通到屋内的门，台基也没有与巷道接上。先打通一间沿河茶铺。
+
+```bash
+scripts/cloud.sh scripts/river.py build/west-gable J-back --revision 25 --sky jade --save
+scripts/cloud.sh scripts/wakeqa.py build/west-gable/J25.blend build/west-gable/wake-qa.json
+scripts/cloud.sh scripts/clothqa.py build/west-gable/cloth-qa.json
+```
