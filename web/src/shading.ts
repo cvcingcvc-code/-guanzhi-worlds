@@ -2,12 +2,12 @@ import * as T from 'three'
 import type { projectBake } from './projection'
 
 /** The colour-only GLB remains useful as a standalone model. Render its geometry in world space here. */
-export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:boolean,bake?:ReturnType<typeof projectBake>) {
+export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:boolean,bake?:ReturnType<typeof projectBake>,fog?:[number,number,number]) {
   const fogSettings=camera.far<850?new T.Vector3(5.86,.01854,49.66)
       :camera.getFocalLength()>60?new T.Vector3(453,.00278,146)
       :camera.position.y>40?new T.Vector3(157,.00478,201):new T.Vector3(2.4,.003279,87)
   const uniforms={
-    uCut:{value:fogSettings},
+    uCut:{value:fog?new T.Vector3(...fog):fogSettings},
     uClock:{value:0},uRiver:{value:river?1:0},uWeather:{value:1},
     uEye:{value:camera.position.clone()},...bake?.uniforms
   }
@@ -15,7 +15,7 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
   const shared=new Map<number,T.ShaderMaterial>()
   root.traverse(node=>{
     if(!(node instanceof T.Mesh))return
-    const kind=node.name==='water'?1:node.name==='lantern'?2:node.name==='hills'?3:node.name==='winter'?4:node.name==='geese'?5:0
+    const kind=node.name==='water'?1:node.name==='lantern'?2:node.name==='hills'?3:node.name==='winter'?4:node.name==='geese'?5:node.name==='boat'?6:node.name==='willow'?7:0
     const prev=Array.isArray(node.material)?node.material:[node.material]
     prev.forEach(mat=>replaced.add(mat))
     const back=!!bake?.fill&&!bake.fill.includes(node.name)
@@ -26,6 +26,7 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
         #ifdef HAS_PLATE
         varying vec4 uvz;
         uniform mat4 uVP;
+        uniform float uKind,uClock,uWeather;
         #endif
         varying vec3 paint;
         varying vec3 world;
@@ -33,7 +34,20 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
           vec4 p=modelMatrix*vec4(position,1.);
           world=p.xyz;
           #ifdef HAS_PLATE
+          // Keep light coordinates in the rest pose; move the mesh itself below.
           uvz=uVP*p;
+          if(uKind==1.){
+            p.y+=.0057*sin(2.35*p.x+1.85*p.z-2.53*uClock)+.0032*sin(-2.15*p.x+3.96*p.z+2.05*uClock);
+          } else if(uKind==6.){
+            float roll=.0031*sin(1.59*uClock);
+            p.y+=.011*sin(1.27*uClock)+roll*p.x;
+            p.x+=.014*sin(.741*uClock)-roll*p.y;
+            p.z+=.021*sin(.59*uClock);
+          } else if(uKind==7.){
+            float breeze=(.013+.015*uWeather)*(.64*sin(uClock*1.52+world.y*.93)+.35*cos(uClock*2.01+world.x));
+            p.x+=breeze;
+            p.z+=.27*breeze;
+          }
           #endif
           paint=color;
           gl_Position=projectionMatrix*viewMatrix*p;
@@ -52,6 +66,19 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
         #endif
         varying vec3 paint;
         varying vec3 world;
+        float rainRing(vec2 p){
+          vec2 cell=floor(p);
+          vec3 jitter=fract(vec3(cell.xyx)*vec3(.1031,.11369,.13787));
+          jitter+=dot(jitter,jitter.yzx+19.19);
+          jitter=fract((jitter.xxy+jitter.yzz)*jitter.zyx);
+          float t=fract(.697*uClock+jitter.z);
+          float r=length(fract(p)-.5-(jitter.xy-.5)*.46);
+          float d=r-.26*t;
+          float outer=exp(-9000.*d*d);
+          float inner=exp(-5700.*(d+.036)*(d+.036));
+          float envelope=smoothstep(.026,.139,t)*(1.-smoothstep(.32,.94,t));
+          return (outer-.57*inner)*envelope;
+        }
         float fog(float d){
           float a=max(d-uCut.x,0.);
           return 1.-exp(-uCut.y*a*a/(a+uCut.z));
@@ -94,7 +121,19 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
           float z=texture2D(uZ,coord.xy).r;
           float gap=abs(coord.z-z)/max(.00001,1.-coord.z+uNear/(uFar-uNear));
           float mask=inside*(1.-smoothstep(.004,.019,gap));
-          vec3 art=texture2D(uPlate,coord.xy).rgb;
+          vec2 drift=vec2(0.);
+          float impact=0.;
+          if(uKind==1.){
+            vec2 p=world.xz;
+            vec2 wave=vec2(sin(dot(p,vec2(7.1,19.43))-4.72*uClock),cos(dot(p,vec2(-8.3,13.1))+4.12*uClock));
+            wave+=.32*sin(p.yx*25.32+wave.yx+3.74*uClock);
+            impact=uWeather*rainRing(p*1.91)*(1.-smoothstep(8.,20.,d));
+            drift=vec2(.00134,.00256)*(wave+vec2(0.,1.65*impact))*min(1.,10./d);
+            // A reflected highlight can move on the canal, but may not borrow light from a nearby hull.
+            float edge=texture2D(uZ,coord.xy+drift).r;
+            drift*=1.-smoothstep(.052,.126,abs(coord.z-edge)/max(.00001,1.-coord.z+uNear/(uFar-uNear)));
+          }
+          vec3 art=texture2D(uPlate,coord.xy+drift).rgb;
           #if HAS_FILL == 1
           vec2 secondary=(coord.xy-.5)*uBackScale+.5;
           vec2 pad=min(secondary,1.-secondary);
@@ -107,9 +146,10 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
                           min(texture2D(uZ,coord.xy+opposite).r,texture2D(uZ,coord.xy-opposite).r));
           float hidden=(coord.z-edgeZ)/max(.00001,1.-coord.z+uNear/(uFar-uNear));
           mask*=1.-smoothstep(.062,.122,hidden)*secondaryMatch;
-          lit=mix(lit,texture2D(uBack,secondary).rgb,secondaryMatch);
+          lit=mix(lit,texture2D(uBack,secondary+uBackScale*drift).rgb,secondaryMatch);
           #endif
           lit=mix(lit,art,mask);
+          if(uKind==1.)lit=max(vec3(.001),lit+impact*vec3(.063,.079,.079));
           #endif
           gl_FragColor=vec4(lit,1.);
           #include <colorspace_fragment>

@@ -111,3 +111,13 @@ scripts/cloud.sh web/tools/flock.py build/birds
 node web/tests/flock.mjs build/geo/S85 build/birds/flock.bin build/flight-check.json
 node web/tests/study.mjs web/assets/snow/axis.glb build/W08 flight 1024 showcase/stills/snow/Aprint/A-rise.png evidence/web/light/S85B/radiance.png web/assets/snow/flock.bin
 ```
+
+### W09 · 水动而雨没有落下
+
+上一轮水中灯影静止，风吹柳梢没有变化，船也缺少浮力。水面长短波在实际顶点上叠加两列扰动。船体随水线轻微起伏和横摇，柳叶加入两种不同速度的摆动。水上投影按局部波向和雨点环改变反射取样，不能跨到近船上。搭配世界空间体积中的雨线实例。测试用 J56 的 1080p 原图，里面仍有少量离线的雨丝。下图为同机位三次渲染，变化的是时钟和雨量，文件名沿用机位测试的命名。
+
+|0 秒，雨量 0|0.65 秒，雨量 0.52|1.30 秒，雨量 0.98|
+|---|---|---|
+|![无](../evidence/web/W09/mid.png)|![小](../evidence/web/W09/left.png)|![大](../evidence/web/W09/right.png)|
+
+先看水中间的灯影与船艏，图案随时间改变。再看旁边，水面出现大量黑圈，雨量接近最大也看不见下落的雨线。检查[绘制](../evidence/web/W09/browser.json)开雨后确实多了一次调用。把正面的矩形换到雨线坐标时切线方向写反，背面朝向镜头，正面测试直接剔除。下一轮修正几何朝向、压低波谷并让近水套环稀疏些。
