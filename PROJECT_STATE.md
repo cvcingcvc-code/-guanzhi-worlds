@@ -18,5 +18,5 @@ scripts/setup-cloud.sh S85 S55 S82 S95 S100 S105P J90 J133 J134 J139P J132P
 python3 scripts/take_status.py build/reel-A build/reel-B build/reel-C3 --verify
 ```
 
-2. [雪景三镜](docs/motion.md)云端续算 A、B、C3，用 T05、T04、T02 印片，C 与 C2 的旧石阶有问题。以 [江南接片表](docs/motion-river.md#分段回读)和验证过的实收帧为准。J133 实收 1–33 帧，用 R02，J134 用 R04。J90 已收 1–67、96–168 帧，用 R02。两机的茶席先分开回读，留意[转焦](docs/motion-river.md#一秒的转焦回放)。同一轨不混用不同项目。
+2. [雪景三镜](docs/motion.md)云端续算 A、B、C3，用 T05、T04、T02 印片，C 与 C2 的旧石阶有问题。以 [江南接片表](docs/motion-river.md#分段回读)和验证过的实收帧为准。J133 实收 1–59 帧，用 R02，J134 用 R04。J90 已收 1–67、96–168 帧，用 R02。两机的茶席先分开回读，留意[转焦](docs/motion-river.md#一秒的转焦回放)。同一轨不混用不同项目。
 3. 六条运镜各核 168 帧。复查材质与接缝，合成 45 秒展示短片。更新网站、实测、答辩和求职版，验证交付与恢复。历史交接细节见[上版记录](https://github.com/cvcingcvc-code/-guanzhi-worlds/blob/55c411b1b7a71b33d88b01aa90c82fe72d461b0f/PROJECT_STATE.md)。
