@@ -41,6 +41,9 @@ def stage(sc,opts):
     if opts.test>=18:
         import rubbed
         rubbed.lacquer()
+    if opts.test>=20:
+        import abutment
+        abutment.install()
     cameras({k:v for k,v in SHOTS.items() if k not in sc.objects})
 
 def take(sc,opts,key):

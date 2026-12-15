@@ -3,6 +3,20 @@ import argparse, fcntl, json, os, shutil, sys, time
 from pathlib import Path
 from studio import reopen, capture, sha, bpy
 from cinema import frames
+from restore import catalog
+
+
+def same_source(project,digest,header):
+    provided=header.get('sha256') or header.get('input_sha256')
+    if provided==digest:return True
+    # A recovered delta materializes a BLENDER file. Before accepting an earlier
+    # pilot from the compressed .blend, require BOTH hashes from its named record.
+    versions=catalog().get(project.stem,[])
+    if len(versions)!=1:return False
+    entry=versions[0]
+    encoded=entry.get('delta',{}).get('compressed_sha256')
+    return bool(encoded and entry.get('independent_fetch') and
+                entry['sha256']==digest and encoded==provided)
 
 
 def write(file,data):
@@ -76,7 +90,7 @@ def main():
         done[row['frame']]=row
     for src in a.include:
         header=json.loads((src/'run.json').read_text())
-        if digest not in (header.get('sha256'),header.get('input_sha256')):raise ValueError('Different source file')
+        if not same_source(a.project,digest,header):raise ValueError('Different source file')
         if header.get('scene')!=sc.name:raise ValueError('Different Blender scene')
         for line in (src/'frames.jsonl').read_text().splitlines():
             row=json.loads(line)
@@ -88,12 +102,16 @@ def main():
             if target.exists():raise FileExistsError(target)
             with path.open('rb') as reader,target.open('xb') as out:shutil.copyfileobj(reader,out)
             row['reused_from']=str(src)
+            row['reused_digest']=header.get('sha256') or header.get('input_sha256')
             write(receipts/f'frame-{f:04}.json',row)
             done[f]=row
     save_log()
     print('READY',key,'reuse',len(done),'pending',len(set(chosen)-set(done)),flush=True)
     for f in chosen:
         if f in done:continue
+        if (folder/'finish-current').is_file():
+            print('CLOSED after verified frames:',len(done),flush=True)
+            return
         stem=f'{key}-{f:04}'
         png=folder/(stem+'.png')
         if png.exists():
