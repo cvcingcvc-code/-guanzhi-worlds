@@ -174,3 +174,5 @@ scripts/cloud.sh scripts/river.py build/hearth J-back --revision 35 --sky jade -
 **J36 · 临水一株**　上轮桥畔天空太空，房屋轮廓过直，茶铺和桥之间缺少承接。用实际枝杈截面、下垂软梢和脊状叶片做一株试植。[顺水](../evidence/jiangnan/J36/J-lane.png)的树能压住桥头，[西埠](../evidence/jiangnan/J36/J-quay.png)有了与木柱不同的线条。退回[东廊](../evidence/jiangnan/J36/J-back.png)主干正好穿过圆窗，且细叶在天光下离散得像噪点。保持根部位置，改主干倾角与枝叶密度。
 
 **J37 · 增叶与倾身**　首株太疏，树干挡窗，梢头细碎。保持根盘不动，主干向河上斜出，外枝每束增加两股不同长度的垂梢。[东廊](../evidence/jiangnan/J37/J-back.png)里主干终于避开圆窗，低处一团叶却遮得更实。[顺水](../evidence/jiangnan/J37/J-lane.png)上部较松，垂枝落到拱心左侧，有几束不知会不会穿栏。保留倾角，分枝修改，另查几何。
+
+**J38 · 剪出一方白墙**　新增低叶遮窗，梢头扫进桥栏，天光下的树冠太小。保留右倾树干，提左分枝，缩短靠近石桥的披垂部分。用同一 J35 在 84 帧验交，[原版记录](../evidence/jiangnan/J38/old-tree.json)确实有垂枝和叶片穿过券石、栏杆与踏步，[新一轮](../evidence/jiangnan/J38/open-tree.json)对包围盒重叠的 64 组几何检查没有检出相交。[东廊](../evidence/jiangnan/J38/J-back.png)还留一根细枝经过花窗，能看清圆形，桥名和船夫都在。[顺水](../evidence/jiangnan/J38/J-lane.png)有几条在桥前的枝仍与弧线重叠。先保留，后面改善远处亮天与水面接缝。

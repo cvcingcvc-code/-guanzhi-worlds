@@ -24,7 +24,7 @@ def add_layers(sc,old,opts):
         chandlers()
     if old<36<=rev:
         from .willow import first
-        first(rev>=37)
+        first(rev>=37,rev>=38)
 
 
 def apply(sc,opts,shots,base,signature):
