@@ -204,6 +204,10 @@ def compose(sc,revision,m):
         from .quay import build as stones
         stones(quay,m)
     hull(boat,m)
+    if revision>=5:
+        from .stream import river
+        river(wave,m)
+        return
     k=Mesh()
     k.block((0,9,-.142),(38,116,.284),m['water'])
     k.finish('水面 · 高水位',wave)
