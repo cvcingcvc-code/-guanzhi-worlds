@@ -31,6 +31,15 @@ scripts/cloud.sh scripts/pick.py build/reel-J56 build/test-J56 {68..89}
 scripts/print-take.sh build/test-J56 build/test-issue build/test-grade evidence/jiangnan/J56/qa/trajectory.json evidence/motion/surfaces/anchors/J56.json R02 river-test 68 22
 ```
 
+### 从快照复原
+
+已在独立目录实测，首批 22 帧与首次接收的 PNG 清单逐字节相等。这个方法不依赖 Actions 的在线记录，使用 Git 中保存的只读快照。只在云端执行。仅列清单可省略 `--to`，要选一批用 `--runs` 后跟运行编号。原始取回的摘要对应的提交仍在证据分支的历史中。
+
+```bash
+git fetch --no-tags origin refs/heads/codex/s03-evidence:refs/remotes/origin/codex/s03-evidence
+scripts/cloud.sh scripts/reassemble.py J56 --to build/recovered-J56
+```
+
 ## 分段回读
 
 |镜头|实收帧|回读与逐帧摘要|

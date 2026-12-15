@@ -389,3 +389,15 @@ scripts/cloud.sh scripts/archtop.py checkpoints/J70.blend build/recheck-J70
 ### 第三十五次复盘 · 蒸汽和灯影
 
 J71、J72 保留独立测雾，茶不需要再加白色亮点。J73、J74 用一张底片分别看偏青和蓝灰，在两种显示尺度下选 R02。J75 的八处局部没有明显重影，湿石上微弱反射和水波的颜色没有变成同一片黑。下一步用过桥和茶席各自的原图比较，色调取舍按镜头决定。网页与离线分开[审图](realtime.md)。
+
+### J76–J78 · 暗处的木头
+
+**J76**　[桥下相机原图](../showcase/stills/river/J70/J-archway.png)的桥额、斗笠和水中船首都完整。右岸墙纹偏暖，天空灰平，近侧船舷一片黑。沿用东廊同一曲线做[首版](../evidence/jiangnan/J76/J-archway.png)。水雾与东廊衔接更顺，桥下却比东廊暗，最下面两片船板几乎并在一起。
+
+**J77**　左上枝叶发闷，拱下蓑衣与布帘不分，船底细节尤其少。把曝光中心移到船身一侧，稍微抬起暗部并减小暗角，[R03](../evidence/jiangnan/J77/J-archway.png)恢复榫接高光，斗笠后面更透，黑木内部仍需要辨认。
+
+**J78**　再整体变亮会削弱水流的白亮反光，增加天光会让檐内发蓝，直接加饱和会使篷灯偏橘。对低亮度里微偏红的木色提高输出，明度越高、越接近中性色提升越少。同时稍降原先暖色的增量。[R04](../showcase/stills/river/J70print/J-archway.png)船身的两道板缝和船首竖材可以分开，船底仍与自己的影子相接。暖木与灯在近处同色，远处的窗偏白。定为这一个镜头的静帧版。后续还要检查色彩选择在连续帧中是否引出噪点。
+
+|东廊用色|抬起近处|保留黑水|
+|---|---|---|
+|![R02](../evidence/jiangnan/J76/J-archway.png)|![R03](../evidence/jiangnan/J77/J-archway.png)|![R04](../showcase/stills/river/J70print/J-archway.png)|

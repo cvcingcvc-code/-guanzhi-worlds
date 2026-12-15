@@ -54,6 +54,12 @@ def print_color(frame,params):
         t=np.clip((base[:,:,0]-base[:,:,2]+3.)/43.,0.,1.)
         t=(t*t*(3-2*t))[:,:,None]
         warmer=base*np.array(params['warm'],dtype='float32')
+        if 'wood' in params:
+            # Lift the weak red-brown side boards. Preserve wet black on the water and bright window light.
+            lift=np.clip(1.-base[:,:,0:1]/101.,0.,1.)**2
+            warm_mask=np.clip((base[:,:,0:1]-base[:,:,2:3]-.5)/12.,0.,1.)
+            warmer+=warm_mask*lift*np.array(params['wood'],dtype='float32')
+            t=np.maximum(t,.81*warm_mask*lift)
         rgb+=t*(warmer-rgb)
     y=cv2.transform(rgb,np.array([[.2126,.7152,.0722]],dtype='float32'))
     x0,y0=params['centre']
@@ -66,6 +72,16 @@ def print_color(frame,params):
 
 
 PROFILES={
+    'R04':dict(mix=.409,gate=19.,limit=8.,protection=.675,
+               curves=[[4,15,35,64,104,159,211,243,255],
+                       [6,19,43,75,116,167,211,241,254],
+                       [11,25,48,81,121,165,207,234,250]],
+               centre=[.55,.568],corners=.157,saturation=.898,warm=[1.066,1.034,1.007],wood=[18.2,10.44,7.1]),
+    'R03':dict(mix=.409,gate=19.,limit=8.,protection=.675,
+               curves=[[4,15,35,64,104,159,211,243,255],
+                       [6,19,43,75,116,167,211,241,254],
+                       [11,25,48,81,121,165,207,234,250]],
+               centre=[.55,.568],corners=.157,saturation=.898,warm=[1.087,1.039,1.004]),
     'R02':dict(mix=.4,gate=20.,limit=8.,protection=.71,
                curves=[[2,11,32,60,101,158,209,243,255],
                        [4,16,39,71,114,166,211,241,254],
