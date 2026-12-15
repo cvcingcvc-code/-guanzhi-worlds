@@ -1,5 +1,9 @@
 # 观止·山河 Guanzhi Worlds
 
+**P6 · 雪落京华**　[最新接续点](PROJECT_STATE.md) · [风雪轨道与审片](docs/motion.md) · [实图制作日志](docs/production.md) · [S55 可编辑工程](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/3f5844435525c0d9d902b418de2e521a798f7a94/evidence/v3/S55.blend)
+
+![西城台 · 第 84 帧](evidence/v3/S55/B-gallery-0084.png)
+
 **P3 · 正殿、台基、宫门和三桥**　[结构工程](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/9683633e60fdc45a70bd5fe6d9833ce3f7870baa/evidence/v3/S20.blend) · [实图与复盘](docs/production.md) · [当前状态](PROJECT_STATE.md)
 
 ![承霁殿檐下](evidence/v3/S20/D.png)

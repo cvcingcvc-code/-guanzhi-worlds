@@ -40,3 +40,4 @@
 - 2026-12-15 · P5 [固定机位冷暖与风雪](production.md) 及 [S37 雪粒分层校验](../evidence/v3/S37/compare.json)。晴光、风雪各有用途，继续调取景。
 - 2026-12-15 · P5 [S38–S45 选镜和关闭效果测试](production.md)，工程按 [S30](snapshots/S30.json) 加脚本重现。P6 先完善远景、测轨道和成本，保留可编辑关键帧。
 - 2026-12-15 · P6 [S46–S50](production.md) 松林、关键帧与山花，[雪层误报复核](motion.md)及[真实重渲比较](../evidence/v3/S48/replay-check.json)。镜头与成片状态见进度。
+- 2026-12-15 · P6 [S51–S55](production.md) 山面与雪片，保留可编辑的 [B-gallery 实片轨道](snapshots/S55.json)，持续检查连帧。

@@ -40,3 +40,7 @@ scripts/cloud.sh scripts/flow.py build/probe-cut/b-probe.mp4 build/probe-cut/flo
 ```
 
 master.py 要求 PNG 与全部帧记录逐项匹配，限定时基、相机、焦距、曝光、样本量和雪层数，检查每层持续下落，随后对实编文件解码。verify_take.py 再次核对成片大小和哈希，将保存的 Euler 角转换成单位四元数，与在 Blender 独立求值的轨道逐帧比较，并检查镜头位置、对焦、逐帧时间戳和速度。ffprobe 读取原始时间戳整数和分数时基，逐帧以有理数核对采样间距。flow.json 中坐标为去掉四周各 8 像素后 16×9 分块中从 0 开始的块索引。这里只做定位，动感与细节稳定性还要看连续画面。
+
+[西城台 S55 完整压缩工程](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/3f5844435525c0d9d902b418de2e521a798f7a94/evidence/v3/S55.blend) · [清单](snapshots/S55.json) · [轨道](../evidence/v3/S55/trajectory.json) · [S54 高速段](../evidence/motion/S54/before.mp4)。使用 `python3 scripts/restore.py S55` 即可得到独立可编辑文件。87,584,240 字节，GitHub 报超过建议的 50 MiB，已独立拉取并按 SHA-256 核验。仅对选定的成片底本使用完整快照。
+
+需从正在写入的序列中提取已完成的序列时，`scripts/cloud.sh scripts/pick.py build/reel-B build/S55-trim 82 83 84 85 86 87` 只读已完成的回执，核对文件哈希，拷贝至独立目录，原序列继续渲染。若任何一帧未完成，等待对应帧后再执行。

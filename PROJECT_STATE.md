@@ -1,6 +1,6 @@
 # 观止·山河 · V3.0 接续点
 
-- 2026-12-15，P6 取景、轨道与连续性。用户确认 S05 皇家建筑方向，成片待验收。在 codex/snow-courtyard 续作，[草稿 #1](https://github.com/cvcingcvc-code/-guanzhi-worlds/pull/1)。先读 [AGENTS.md](AGENTS.md) 和[总纲](docs/roadmap.md)。
-- [9 次复盘及逐轮对照](docs/production.md)。S10 明间、S15 重檐台基、S20 宫门角楼与三桥、S25 冬榆与风积、[S30](docs/snapshots/S30.json) 六方灯、河冰、铜炉均已回读。A-rise 晴雪、B-gallery 西侧风雪、C-plaque 题字和 C-window 柱廊。S45 无雾雪对照，S47 调松林，S48 [验证雪层位移](docs/motion.md)。S50 山花封板，S51 固定泥金卷纹，S52 试风蚀。
-- 核实 Codex Cloud 后在根目录运行 `scripts/setup-cloud.sh S30`，再以新目录运行 `scripts/cloud.sh scripts/cinema.py build/recheck B-gallery --id S50 --test 8 --land 1 --sky Squall --width 960 --samples 10 --bounces 3 --film 168 --fps 24 --frames 84 --blur .41 --flakes 1.89 --snow-layer --save`。见[远程恢复](docs/handoff.md)。
-- 下一步 S53 检查山面背风处的留雪，再做西城台轨道两端与短连续帧。出 1080p 静帧和实渲运镜，完整可靠样片后做 P7。每五轮复盘继续，无总上限。
+- 2026-12-15，P6 静帧和运镜。用户确认 S05 皇城方向，成片待验收。功能分支 codex/snow-courtyard，[草稿 #1](https://github.com/cvcingcvc-code/-guanzhi-worlds/pull/1)。先读 [AGENTS.md](AGENTS.md) 和[总纲](docs/roadmap.md)。
+- [10 次复盘与对照](docs/production.md)。S10 明间、S15 重檐台基、S20 宫门角楼三桥、S25 风积、S30 宫灯与河冰、S54 西城台、[S55 风雪运镜独立工程](docs/snapshots/S55.json) 均已回读。S55 为 B-gallery 最佳底本，A-rise 和 C-window、C-plaque 正在改日光和轨道。
+- 经核实的 Codex Cloud 中运行 `scripts/setup-cloud.sh S30 S55`。若 build/reel-B 已存在，先看进程、帧日志和回执。仅当没有实例正在写入时用 `scripts/cloud.sh scripts/take.py checkpoints/S55.blend build/reel-B` 续渲 1280×720、24 fps、168 帧。新机器没有序列时将从头渲。[检查方法](docs/motion.md)与[恢复说明](docs/handoff.md)。
+- [S54 六帧试片](evidence/motion/S54/before.mp4) 仅 0.25 秒。S55 全段在渲染，需核对 82–87 帧，完成 HD 静帧、全片编码、回看与技术验证，可靠样片后开始 P7。
