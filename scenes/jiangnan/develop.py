@@ -76,6 +76,17 @@ def apply(sc,opts,shots,base,signature):
         cam.data.clip_end=350.
         cam.location=eye
         aim(cam,target)
+    for key in ['J-sip','J-seat']:
+        if key not in opts.shots:continue
+        from meshkit import V
+        from .village import Lot
+        cam=sc.objects[key]
+        pot=Lot(-1,4).point(1.836,-.339,1.983)
+        axis=cam.rotation_euler.to_matrix() @ V((0,0,-1))
+        cam.data.dof.use_dof=True
+        cam.data.dof.focus_distance=(pot-cam.location).dot(axis)
+        cam.data.dof.aperture_fstop=4.67
+        cam.data.dof.aperture_blades=8
     sc.camera=sc.objects[opts.shots[0]]
     if opts.sky and opts.sky!=settings['sky']:
         settings['sky']=opts.sky
