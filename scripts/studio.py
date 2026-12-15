@@ -82,7 +82,9 @@ def capture(sc,folder,stem,log):
     sc.render.filepath=str(path)
     weather=weather_at(sc) if 'aux_scene' in sc else None
     start=time.perf_counter()
+    cpu_start=time.process_time()
     bpy.ops.render.render(write_still=True)
+    cpu_elapsed=time.process_time()-cpu_start
     elapsed=time.perf_counter()-start
     img=bpy.data.images.load(str(path),check_existing=False)
     size=list(img.size)
@@ -95,7 +97,7 @@ def capture(sc,folder,stem,log):
              mist=[mist.start,mist.depth,mist.falloff] if sc.render.use_compositing else None,
              samples=sc.cycles.samples,seed=sc.cycles.seed,bounces=sc.cycles.max_bounces,
              denoise=sc.cycles.denoiser if sc.cycles.use_denoising else None,engine=sc.render.engine,
-             device=sc.cycles.device,threads=sc.render.threads,seconds=round(elapsed,3),
+             device=sc.cycles.device,threads=sc.render.threads,seconds=round(elapsed,3),cpu_seconds=round(cpu_elapsed,3),
              rss_mib=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024,2),
              bytes=path.stat().st_size,sha256=sha(path))
     if sc.render.use_motion_blur:

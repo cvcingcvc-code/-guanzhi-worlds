@@ -224,3 +224,7 @@ scripts/cloud.sh scripts/berthqa.py build/banks/J45.blend build/banks/seat.json
 **J47 · 雨痕跟着流向走**　上一轮近处的环间距太大，细雨只有一种尺寸、同一扩散周期，倒影边少了被扰动的痕迹。第二组以 0.979 s 周期和更短的波长错开。固定镜位看 [80 帧](../evidence/jiangnan/J47b/J-drops-0080.png)、[84 帧](../evidence/jiangnan/J47/J-drops.png) 和 [88 帧](../evidence/jiangnan/J47b/J-drops-0088.png)。中间一滴从小圈扩成大环，中心跟着水流微移，桩子的黑影依然完整。保留这一版。[船边](../evidence/jiangnan/J47/J-wash.png)可见散点，[远处](../evidence/jiangnan/J47/J-back.png)仍很轻。下一步试空中细雨。
 
 **J48 · 细雨落入镜头**　上一轮近水已有雨圈，离开水面仍觉空气静止，石桥画面也缺少前景的运动。沿直河段做三组轻微倾斜、速度各异的立体雨丝，让它们在水面前淡出，避开桥洞和船篷。看[东廊](../evidence/jiangnan/J48/J-back.png)右下和[舟边](../evidence/jiangnan/J48/J-wash.png)橹上方，前者在深水上过亮，后者近看像白短棒。看过[固定种子差分](../evidence/jiangnan/J48/streaks.json)后，保留三维运动和遮挡，下一步缩短、减淡并略加密度。一并将船、延迟尾迹和橹花重定位到同一段水巷的上游，以复查桥下对比。
+
+**J49 · 余雨渐歇**　上一版右下有一根很亮的雨丝，[桥拱前](../evidence/jiangnan/J48b/J-through.png)恰好有一条直指斗笠，船尾出现高反差白点。把最近一段淡出，快门等效长度减到 9.6–16.7 ms，稀疏的大雨滴换成更多短雨。看[东廊](../evidence/jiangnan/J49/J-back.png)、[船边](../evidence/jiangnan/J49/J-wash.png)、[过桥](../evidence/jiangnan/J49b/J-through.png)和[同裁区](../evidence/jiangnan/J49/streaks.json)，亮点少了，水圈还在，取 J49。气氛偏暗，另试两种天光。
+
+在 J48b 的 -6.43 m 航程上重开复核。[雨时钟与三组速度](../evidence/jiangnan/J48b/rain.json)在整段连续，桥洞区没有雨片，船舱的遮雨渐隐绑在船体的局部坐标上。遮雨近似采用包围区，水圈按着色计算，逐滴与雨丝没有强制一一配对。[五帧水面检查](../evidence/jiangnan/J48b/wake.json)通过，近处橹花随轴心移动。[168 帧](../evidence/jiangnan/J48b/voyage.json)与内缩的桥洞净距最小 0.557 m。右边缘到最后会裁入约 22% 画宽的船组范围，包含橹和水下点。后面需要真正移机跟随。从本轮起逐次诊断记录额外的进程 CPU 时间，不把并发耗时当作独占耗时。

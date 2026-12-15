@@ -45,7 +45,7 @@ def add_layers(sc,old,opts):
         rings(sc,rev>=47)
     if old<48<=rev:
         from .rain import drizzle
-        drizzle(sc)
+        drizzle(sc,rev>=49)
 
 
 def apply(sc,opts,shots,base,signature):

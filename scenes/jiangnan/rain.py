@@ -80,7 +80,7 @@ def rings(sc,shower=False):
     mat['rain']='wavefront in metres, seconds keyed at 24 fps'
 
 
-def streak_material(sc,strength):
+def streak_material(sc,strength,short):
     from palette import finish
     mat=finish('雨丝 · 水天',(.454,.56,.61),.24)
     mat.cycles.emission_sampling='NONE'
@@ -101,7 +101,7 @@ def streak_material(sc,strength):
     camera=a.create('CameraData',-1710,-416)
     # Let individual drops disappear at the water, before the lens and inside the cabin.
     ground=remap(a,z.outputs[2],.041,.235,0.,1.,-1098,644)
-    close=remap(a,camera.outputs['View Distance'],.946,2.481,.0,1.,-1061,-266)
+    close=remap(a,camera.outputs['View Distance'],1.669 if short else .946,3.613 if short else 2.481,.0,1.,-1061,-266)
     far=remap(a,camera.outputs['View Distance'],14.71,31.,1.,0.,-1055,-583)
     bounds=a.math('MULTIPLY',close,far,-689,-482)
     boat=a.create('TexCoord',-1940,1300)
@@ -122,14 +122,15 @@ def streak_material(sc,strength):
     return mat
 
 
-def drizzle(sc,strength=.176,density=.279):
+def drizzle(sc,short=False):
     """An open-air curtain downriver and beyond the bridge. No film-plane overlay."""
     from meshkit import X,Y,Z,V,group,Mesh
     from random import Random
     from math import sin,cos
     g=group('93 · 细雨')
     rng=Random(45508)
-    mat=streak_material(sc,strength)
+    strength,density,exposure=(.106,.478,(.0096,.0167)) if short else (.176,.279,(.015,.024))
+    mat=streak_material(sc,strength,short)
     for i,(vx,vz) in enumerate([(.537,-3.46),(.438,-4.311),(.664,-4.62)]):
         velocity=V((vx,0.,vz))
         k=Mesh()
@@ -141,7 +142,7 @@ def drizzle(sc,strength=.176,density=.279):
                 ground=rng.uniform(-reach,reach)
                 z=rng.uniform(0.,height)
                 p=V((ground+z*vx/vz,y,z))
-                tail=velocity*rng.uniform(.015,.024)
+                tail=velocity*rng.uniform(*exposure)
                 theta=rng.uniform(-1.026,1.16)
                 side=(X*cos(theta)+Y*sin(theta))*rng.uniform(.0027,.0059)
                 k.strip([[p+tail*t-side*w,p+tail*t+side*w] for t,w in
@@ -149,7 +150,7 @@ def drizzle(sc,strength=.176,density=.279):
         ob=k.finish('余雨 · 斜丝 '+str(i+1),g,center=False)
         ob['air_effect']=True
         ob['speed_mps']=list(velocity)
-        ob['exposure_approx_s']=[.015,.024]
+        ob['exposure_approx_s']=list(exposure)
         ob.visible_diffuse=False
         ob.visible_glossy=False
         ob.visible_shadow=False
