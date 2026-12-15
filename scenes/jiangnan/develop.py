@@ -156,6 +156,12 @@ def apply(sc,opts,shots,base,signature):
         light(sc,{},sc.objects["斜照"],settings)
     settings.update(base=base,source_sha256=signature,revision=opts.revision)
     add_layers(sc,old,opts)
+    if old<96<=opts.revision:
+        from .south import farther
+        settings['south']=farther(sc)
+    if old<97<=opts.revision:
+        from .south import distances
+        settings['hill_height']=distances(sc)
     if sc.camera.name in ('J-archway','J-stern'):
         from .glide import animate
         animate(sc,opts)

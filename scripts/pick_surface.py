@@ -20,6 +20,12 @@ def trace(asset,folder,pixels,frame,through_steam=False):
                 vapour.active_material.name=='白气 · 水汽' and vapour.display_type=='WIRE'):
             raise ValueError('Expected the volumetric steam container in the tea camera')
         vapour.hide_set(True)
+    return cast(sc,image,sha(asset),pixels,through_steam)
+
+
+def cast(sc,image,signature,pixels,through_steam=False):
+    frame=sc.frame_current
+    if frame!=image['frame']:raise ValueError('Changed frame')
     w,h=image['size']
     sc.render.resolution_x,sc.render.resolution_y=w,h
     sc.render.resolution_percentage=100
@@ -50,7 +56,7 @@ def trace(asset,folder,pixels,frame,through_steam=False):
                     info['material']=ob.material_slots[slot].material.name
         print(x,y,info.get('object','sky'),info.get('material',''),round(info.get('distance',0),2))
         readings.append(info)
-    result=dict(scene=sc.name,asset=sha(asset),image=image['sha256'],frame=frame,size=[w,h],
+    result=dict(scene=sc.name,asset=signature,image=image['sha256'],frame=frame,size=[w,h],
                 method='perspective centre rays, viewport dependency graph, no DOF or compositor',points=readings)
     if through_steam:
         result.update(omitted=[vapour.name],note='Ray tests skip the transparent steam boundary. Rendered frames retain scattering.')

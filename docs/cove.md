@@ -22,3 +22,40 @@
 scripts/cloud.sh scripts/river.py build/shores J-rooftop J-headland J-turn J-rainwall J-cove --base J91 --revision 93 --width 496 --samples 4
 scripts/cloud.sh scripts/river.py build/high-bank J-rainwall J-tiles J-upriver J-bight --base J91 --revision 94 --width 496 --samples 4 --station -15.862
 ```
+
+## J95 · 转弯的岸线
+
+前几次升高使屋脊占到了画面中央，远窗像一堵墙，船还被截了一半。先把船、人、橹影放回画内。用 J94 的同一路径与第 84 帧，和 J93 比较。
+
+|原船位|船灯移到桥前|
+|---|---|
+|![旧位](../evidence/jiangnan/J93/J-cove.png)|![新位](../evidence/jiangnan/J95/J-cove.png)|
+
+右幅能顺着左侧粉墙向右读到灯笼，视线再移到船。窗后有光，近埠的石阶也留住了。比较[正对桥孔](../evidence/jiangnan/J95/J-oxbow.png)、[偏西檐下](../evidence/jiangnan/J95/J-north.png)和[更紧焦段](../evidence/jiangnan/J95/J-lintels.png)。第二个机位近柱和前檐太重，第三个在下沿截掉橹，先留 J-cove 和 J-oxbow。
+
+回到 J-cove 复建相同场景、相机、焦距、船和帧号，[测 13 条针孔射线](../evidence/jiangnan/J95/hits.json)。右侧天空之下 328、69 和 349、72 两条正好落在南岸联排窗，距摄影机约 64 米。上方 344、55 落在同一物件的瓦面。左上 102、55 则落在正对镜头的东六房粉墙上，距镜头 20.01 米。沿用原场景材质，先调整更显眼的远岸。
+
+## J96 · 南埠茶棚
+
+桥后楼顶齐平，灯窗像矩形开孔，天际线空白。先改南岸。将原来的远景单体留在文件内、在此分镜隐藏。按河岸错开八座小楼与茶棚，临水设柱，出挑的坡顶让墙面有深浅。后面复用三个山体网格，转向水巷南侧。其余物件、曝光、同一雾量节点、船路和时间不变。
+
+|原版|南埠|
+|---|---|
+|![旧河湾](../evidence/jiangnan/J95/J-cove.png)|![南岸新屋](../evidence/jiangnan/J96/J-cove.png)|
+|![旧正桥](../evidence/jiangnan/J95/J-oxbow.png)|![远灯入拱](../evidence/jiangnan/J96/J-oxbow.png)|
+
+远屋的坡线和亮窗有了错位，屋顶落在前后两层，第一组桥拱内多了断续的灯影，岸后不再是一面白屏。但新山在第一组冲出上边，在第二组几乎占满天空。保留水埠，继续降低南岭。
+
+```bash
+scripts/cloud.sh scripts/river.py build/j95audit J-cove J-oxbow J-north J-lintels --base J91 --revision 95 --width 496 --samples 4 --station -15.862
+scripts/cloud.sh scripts/recce.py evidence/jiangnan/J95 J-cove build/cove-recheck.json 28,43 102,55 104,112 166,187 328,69 349,72 344,55 310,54 342,31 270,95 389,115 450,144 241,266
+scripts/cloud.sh scripts/river.py build/j96audit J-cove J-oxbow --base J91 --revision 96 --width 496 --samples 4 --station -15.862
+```
+
+## J97 · 把天还给白墙
+
+J96 新山压顶，东六房白墙太整，船和拱仍有同心感。先处理山线。只改新复制的三块山网格的转向和垂直比例，分别降至 59%、65%、68.8%。[河湾](../evidence/jiangnan/J97/J-cove.png)左侧的马头墙重新能和天空分开，山凹承接茶棚的坡顶。[正桥](../evidence/jiangnan/J97/J-oxbow.png)最高处仍顶着上边，右侧建筑暗，船与桥在同一轴上。选前者，补东六侧墙。重现时将 J96 命令的版本改为 97，另指定空目录。
+
+### 反向取景第一次复盘 · J93–J97
+
+船原来在桥后，只露半边篷。先升高再后撤会截掉船尾。J95 放低后，画面两侧从近处窗口和埠头读到桥洞，又能看到船。通过射线定位旧简模后，临水茶棚比一排窗更能延续住宅沿岸的层次。J97 留足亮天，保留该高度。接下来把精力放在画左大墙、近岸和手摇橹的行进方向。三架主运动相机不随这项试验变化。
