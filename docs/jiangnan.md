@@ -126,3 +126,5 @@ scripts/cloud.sh scripts/clothqa.py build/west-gable/cloth-qa.json
 ```
 
 **J26 · 西四一间**　原茶铺的门只是亮片，地台与岸石断开，窗棂整面一个式样。先把这间挖空，换双层推扇、三扇格窗、横披、槛墙和低石阶，室内做铺板、穿堂与后架。固定[茶铺](../evidence/jiangnan/J26/J-tea.png)和[河埠](../evidence/jiangnan/J26/J-quay.png)，从门缝能看见后架，开门一侧的拉环和两边格心能分开。[东廊](../evidence/jiangnan/J26/J-back.png)左侧却损失了一片有用的暖反射，右窗和店内都太空。先用檐下低灯测试水面。
+
+**J27 · 枕河茶寮**　J26 推门后损失水中灯火，架上空置，檐下没有可以识别的店面。先在檐下悬两盏朱纸灯，补原创店号和盛茶陶罐，四字从右至左。试装时茶罐脚本先取用了还未建立的船木材质，已换成独立的陶色，失败时没有成图。[近看](../evidence/jiangnan/J27/J-tea.png)能见白罐与一排小坛，[从河埠](../evidence/jiangnan/J27/J-quay.png)看招牌轮廓尚能分开。[东廊](../evidence/jiangnan/J27/J-back.png)水面左下重新接住一点暖反射。右灯与墙面略贴，门前缺使用痕迹。

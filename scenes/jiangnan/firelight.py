@@ -14,6 +14,10 @@ def supplies(m):
 
 
 def paper(k,w,p,r,h,m,hue=0):
+    if "silk" not in m:supplies(m)
+    if "joint" not in m:
+        m["joint"]=finish("灯篾",(.417,.227,.086),.534)
+        m["reed"]=finish("迎客 · 竹筋",(.16,.063,.017),.45)
     p=V(p)
     def circle(t):
         r0=r*(.572+.428*sin(pi*t)**.66)
@@ -52,7 +56,7 @@ def paper(k,w,p,r,h,m,hue=0):
 
 
 def bow(g,m):
-    supplies(m)
+    if "silk" not in m:supplies(m)
     rack,skin,trim=Mesh(),Mesh(),Mesh()
     p=V((-.891,1.572,1.071))
     base=V((-.653,1.588,.423))
