@@ -58,6 +58,11 @@ def take(sc,opts,key):
                      windows=.734,gate=.525)
         if opts.sky=='Sun':
             w.update(windows=.481,gate=.302)
+    if opts.test>=4:
+        if opts.sky=='Sun':
+            w.update(sky=(.223,.34,.505),power=5.37,elevation=12.72,azimuth=-114.28,
+                     direct=(1,.674,.406),size=2.95,roll=136.,depth=.00386,
+                     veil=(.784,.723,.646))
     lightstudy.apply(sc,w,cut,opts.clear)
     sc['settings']=json.dumps(dict(sky=w,cut=cut,clear=opts.clear,flakes=opts.flakes,land=opts.land,
                       grey=opts.grey,test=opts.test,film=opts.film,fps=opts.fps,blur=opts.blur))
@@ -110,3 +115,22 @@ SHOTS.update({
     'Gates':((-95.233,-227.81,38.33),(-15.713,-128.932,12.82),41.235),
 })
 DEF_CUT.update(Landing=93,Eave=85,Procession=186,Northward=173,Passage=156,Gates=126)
+
+SHOTS.update({
+    'A-hall':((6.82,-539.12,144.63),(.376,-51.21,7.367),83.68),
+    'A-flight':((-3.991,-495.2,134.186),(-.017,-48.62,8.681),73.842),
+    'A-rise':((3.07,-503.147,139.253),(.984,-50.127,9.238),76.38),
+    'C-window':((-29.18,-28.21,12.179),(-12.318,-20.74,12.46),41.59),
+    'C-beam':((16.146,-39.27,11.49),(1.19,-16.62,17.172),43.034),
+    'C-plaque':((-12.686,-43.93,11.189),(-.15,-16.78,17.616),44.412),
+    'C-column':((-29.623,-24.427,11.828),(-13.491,-19.371,13.033),40.194),
+})
+DEF_CUT.update({'A-hall':467,'A-rise':433,'A-flight':423})
+
+SHOTS.update({
+    'B-blizzard':((33.04,-184.18,27.29),(5.123,-88.85,14.972),43.84),
+    'B-gallery':((-113.645,-258.61,50.03),(-7.677,-108.416,15.28),41.231),
+    'B-city':((113.14,-268.78,54.73),(8.337,-115.581,15.047),46.783),
+    'B-shadow':((103.15,-265.75,52.019),(6.369,-101.227,14.39),46.293),
+})
+DEF_CUT.update({'B-blizzard':87,'B-gallery':157,'B-city':173,'B-shadow':173})
