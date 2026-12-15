@@ -153,3 +153,50 @@ def passage(b,shell,g,m):
     b.fit(k,'格扇与横披',g,.0041)
     b.fit(steps,'槛窗与上巷踏步',g,.011)
     b.fit(room,'穿堂、座板与后架',g,.005)
+
+
+def frontage(b,g,m,upper,front,floor,ceiling):
+    from .village import window
+    k,steps,body=Mesh(),Mesh(),Mesh()
+    n=3 if b.w<6.78 else 4
+    unit=(b.w-.406)/n
+    index=0 if b.key in [(-1,3),(1,1),(1,4),(-1,7)] else min(n-1,2 if b.key in [(1,2),(-1,8)] else 1)
+    close=b.i in (2,3,4,6,7)
+    z0=floor+(.274 if upper else .348)
+    top=ceiling-(.375 if upper else .396)
+    y=front-.127
+    for j in range(n):
+        door=not upper and index==j
+        x=unit*(j+.5-n*.5)
+        width=unit-(.195 if door else .239)
+        if upper and b.h<5.74:width*=.856
+        base=z0+(.077 if door else min(.518,(top-z0)*(.21 if not upper else .157)))
+        if upper and top-base<.85:base=top-.85
+        end=top
+        light=window(b,j,upper,m)
+        style=(b.seed*13+int(upper))%3
+        if door:style=(style+1)%3
+        cnt=2 if door or width<1.26 else (3 if width<1.767 else 4)
+        if top-base>2.19:
+            end=top-.316
+            k.block((x,y+.061,top-.14),(width,.039,.277),light)
+            k.block((x,y,end),(width+.18,.109,.064),m['stile'])
+            for i in range(1,9):
+                k.block((x+width*(i/9-.5),y,top-.135),(.021,.043,.243),m['lath'])
+        # Fixed jambs are deeper than the screen. All doors meet the raised landing.
+        for s in (-1,1):
+            k.block((x+s*(width+.091)*.5,y+.038,(base+top)*.5),(.096,.217,top-base+.133),m['stile'])
+            if close:k.block((x+s*(width+.15)*.5,y-.076,(base+top)*.5),(.022,.031,top-base+.126),m['panel'])
+        k.block((x,y+.047,top+.034),(width+.227,.231,.086),m['stile'])
+        k.block((x,y+.029,base-.053),(width+.243,.278,.11),m['stile'])
+        if not door:
+            k.block((x,y+.053,base-.146),(width+.107,.173,.081),m['panel'])
+        else:
+            steps.block((x,-.176,z0-.086),(width+.282,.365,.177),m['granite'])
+            steps.block((x,-.315,z0-.248),(width+.312,.581,.157),m['mortar'])
+        for i in range(cnt):
+            xi=x+width*((i+.5)/cnt-.5)
+            leaf(body,m,xi,y,width/cnt-.004,base,end,light,style,door,1 if i==0 else -1,close)
+    b.fit(k,('楼' if upper else '街')+' · 抱框与槛',g,.0047 if close else 0.)
+    b.fit(body,('楼' if upper else '街')+' · 槅扇',g,.0021 if close else 0.)
+    b.fit(steps,'街 · 踏垛',g,.009)

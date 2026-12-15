@@ -134,7 +134,11 @@ def build(b,g,m,revision):
         wood.block((0,front-.037,ceiling-.214),(w+.11,.246,.228),m['timber'])
         if upper:
             wood.block((0,-b.jetty-.066,floor+.114),(w+.124,.263,.196),m['timber'])
-        if not shop:simple_bay(b,wood,m,upper,front,floor,ceiling,revision)
+        if not shop:
+            if revision>=29 and b.i<=8:
+                from .shan import frontage
+                frontage(b,g,m,upper,front,floor,ceiling)
+            else:simple_bay(b,wood,m,upper,front,floor,ceiling,revision)
     shell.block((0,d*.5,f+.166),(w+.097,d+.095,.366),m['stone'])
     if b.gallery:
         near=-b.jetty-b.gallery*.77
