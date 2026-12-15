@@ -43,3 +43,6 @@ def develop(sc,rev):
     if rev>=17:
         from gatehouse import linxiao
         linxiao(m)
+    if rev>=18:
+        from watchtowers import towers
+        towers(m)
