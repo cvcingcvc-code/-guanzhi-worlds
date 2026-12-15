@@ -36,7 +36,10 @@ def add_layers(sc,old,opts):
         biofilm()
     if old<43<=rev:
         from .shore import goods
-        goods(rev>=44)
+        goods(rev>=44,rev>=45)
+    if old<45<=rev:
+        from .shore import patina
+        patina()
 
 
 def apply(sc,opts,shots,base,signature):

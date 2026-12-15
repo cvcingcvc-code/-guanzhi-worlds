@@ -1,0 +1,74 @@
+{
+  "args": [
+    "build/J45",
+    "J-back",
+    "--id",
+    "J45",
+    "--revision",
+    "45",
+    "--width",
+    "608",
+    "--samples",
+    "5",
+    "--bounces",
+    "3",
+    "--sky",
+    "jade",
+    "--base",
+    "J40",
+    "--save"
+  ],
+  "scene": "J45 · 烟雨江南",
+  "blender": "4.5.17 LTS",
+  "build": "2f5ec98689b8",
+  "settings": {
+    "revision": 45,
+    "fps": 24,
+    "grey": false,
+    "sky": "jade",
+    "weather": {
+      "key": "Jade",
+      "sky": [
+        0.237,
+        0.35,
+        0.387
+      ],
+      "elevation": 23.16,
+      "azimuth": 141.1,
+      "direct": [
+        1.0,
+        0.85,
+        0.693
+      ],
+      "power": 1.652,
+      "size": 29.0,
+      "EV": 0.503,
+      "high": [
+        0.111,
+        0.231,
+        0.278
+      ],
+      "horizon": [
+        0.769,
+        0.866,
+        0.846
+      ],
+      "depth": 0.0175,
+      "roll": 63.65,
+      "veil": [
+        0.536,
+        0.708,
+        0.73
+      ]
+    },
+    "cut": 5.86,
+    "station": 0,
+    "base": "J40",
+    "source_sha256": "4041dca5e3e0739adbf0208245679b214218bc2230af693d14e40261deffe406"
+  },
+  "sha256": "016d28598fa7de3a94de2fa44bc5e439649822e618ec14eef0686cd80a2c254a",
+  "bytes": 55937191,
+  "reopened": true,
+  "external_files": 0,
+  "build_seconds": 20.045
+}

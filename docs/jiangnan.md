@@ -202,3 +202,19 @@ scripts/cloud.sh scripts/arborqa.py build/wind/J40.blend build/wind/tree.json
 **J43 · 浣衣和早市**　新拍的[西埠](../evidence/jiangnan/J42b/J-washday.png)与[东埠](../evidence/jiangnan/J42b/J-citrus.png)除了木桩很难区分，石板空，近机缺少日常器物提供尺度。西侧放洗衣的[木盆和蓝布](../evidence/jiangnan/J43/J-washday.png)，东侧加一大一小两篓和[几层柑子](../evidence/jiangnan/J43/J-citrus.png)。在[主画面](../evidence/jiangnan/J43/J-back.png)中小小一篮从柱旁露出，和船头的暖色相呼应。取用。新问题是桩上粗绳太光滑，绕法对不上，盆和杆也显新。
 
 **J44 · 三股缆**　木桩原来只有浅色圆环，缆绳断开，果篮挤到缆圈。去掉这两处的旧圆环，按弧长连续绞合三股麻绳，从木桩绕到石板上。比较[西侧](../evidence/jiangnan/J44/J-washday.png)的窄阴影与[东侧](../evidence/jiangnan/J44/J-citrus.png)的线头，选绞合式。用 J40 单独重建道具后做[几何复核](../evidence/jiangnan/J44/seat.json)。绕线撞到木桩和石面，最低处压进石面约 3.3 mm，蓝布与横杆最近还有 6.47 mm。下轮修正这些接触。
+
+**J45 · 落地**　绳圈压进石板，横杆与布脱离，木质和棉布光泽过于相似。把桩的斜度写进缠绕轴，改为转角处贴杆、垂下时起褶。调整竹箍和棉线粗糙度。[第一轮量测](../evidence/jiangnan/J45/probe45.json)虽然解开绳圈与石面，布依然与杆相交。改半径后[第二次](../evidence/jiangnan/J45/probe45a.json)和[第三次](../evidence/jiangnan/J45/probe45b.json)仍有交点，转而约束绕杆段的形变，限制折皱只在垂段加深。[第四次](../evidence/jiangnan/J45/probe45c.json)与[保存重开](../evidence/jiangnan/J45/seat.json)都没查到上述交叠。绳底离石面 0.073 和 0.106 mm，布上采样点与杆最近 0.629 mm。保留[手巾](../evidence/jiangnan/J45b/J-washday.png)和[柑篓](../evidence/jiangnan/J45b/J-citrus.png)的湿光，右侧布角现在稍低。调整也影响到[船上的细竹篾](../evidence/jiangnan/J45b/J-wash.png)，箍条依然可辨。
+
+## 第二十九次复盘 · J41–J45
+
+| 空埠 | 清晨洗衣 | 桩上绞缆 |
+|---|---|---|
+| ![](../evidence/jiangnan/J42b/J-washday.png) | ![](../evidence/jiangnan/J43/J-washday.png) | ![](../evidence/jiangnan/J45b/J-washday.png) |
+
+选 [J45](../evidence/jiangnan/J45/J-back.png)。生活器物集中在靠岸的两组空位，从远处只露出一小篮，保留洁净的水上行船通道。下一步在[静水反射](../evidence/jiangnan/J45b/J-drops.png)中做余雨，比较反射的完整程度与涟漪能见度。
+
+```bash
+python3 scripts/restore.py J40
+scripts/cloud.sh scripts/river.py build/banks J-back --revision 45 --base J40 --sky jade --save
+scripts/cloud.sh scripts/berthqa.py build/banks/J45.blend build/banks/seat.json
+```

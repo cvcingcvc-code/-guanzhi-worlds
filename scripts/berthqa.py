@@ -1,4 +1,4 @@
-"""Measure seated dressing against stone tops and the moving-axis iron hoops in the saved scene."""
+"""Measure seated dressing against stone tops and the tilted iron-bound posts in the saved scene."""
 import sys,json
 from pathlib import Path
 from studio import bpy,reopen,sha,ROOT
@@ -15,7 +15,7 @@ def read(path,probe=False):
     town_plan()
     if probe:
         from jiangnan.shore import goods
-        goods(True)
+        goods(True,probe=='fine')
         bpy.context.view_layer.update()
     deps=bpy.context.evaluated_depsgraph_get()
     def read_obj(label):
@@ -42,10 +42,14 @@ def read(path,probe=False):
             row.update(towel_pole_gap_mm=round(min(box.find_nearest(point)[3] for point in towel)*1000,3),
                        cloth_overlaps=len(cloth.overlap(box)))
         results.append(row)
-    return dict(asset=sha(path),rebuilt_props=probe,results=results)
+    passed=all(not any(r.get(k) for k in ('line_against_stone','line_against_props','line_against_post','cloth_overlaps'))
+               and max(abs(r['base_error_mm']),abs(r['line_min_mm']),r['seated_line_gap_mm'],r.get('towel_pole_gap_mm',0))<1
+               for r in results)
+    return dict(asset=sha(path),rebuilt_props=probe,results=results,passed=passed)
 
 
 if __name__=='__main__':
-    result=read(Path(sys.argv[1]),'--probe' in sys.argv)
+    result=read(Path(sys.argv[1]),'fine' if '--fine' in sys.argv else '--probe' in sys.argv)
     print(result['results'],flush=True)
     with Path(sys.argv[2]).open('x') as fp:print(json.dumps(result,ensure_ascii=False,indent=2),file=fp)
+    if not result['rebuilt_props'] and not result['passed']:raise ValueError("Check seating and overlaps")
