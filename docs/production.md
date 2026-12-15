@@ -146,3 +146,16 @@ P3 的主要增益在近景承托、檐口、柱后门扇、石作和通道。�
 **S38 · 中轴长焦**　S34 中轴稍显平，窗亮度显眼，High 与 Forecourt 底部切门。收暖窗、改太阳方位和雾色。五组新位与 A 同设 640×360、4 采样，比较取景，不和 S34 比清晰度。[Long](../evidence/v3/S38/Long.png) 和 [Gatefold](../evidence/v3/S38/Gatefold.png) 门、桥和主殿三级完整，后墙快贴上边缘。[Rise](../evidence/v3/S38/Rise.png) 留白足，主殿稍小；[Three](../evidence/v3/S38/Three.png) 挤掉天际；[Past](../evidence/v3/S38/Past.png) 侧移令中轴偏折。保留 Long 的门殿比例与 Rise 的桥头，待合成一版位姿。近门露瓦像滴蜡，前庭过空，后殿屋顶缩短，另做实物与取景复查。
 
 **S39 · 风雪斜线**　固定中性风雪天光，先关粒子，比较十处取景。目标是减少 B2 前景下沿空白、护住主殿翼角、建立大于中轴横移的视差。[West](../evidence/v3/S39/West.png)、[Flight](../evidence/v3/S39/Flight.png) 和 [Court](../evidence/v3/S39/Court.png) 切主殿；[Ridges](../evidence/v3/S39/Ridges.png) 有桥但无墙；[First](../evidence/v3/S39/First.png) 天际的山像剪纸；[Wall](../evidence/v3/S39/Wall.png) 大红台和连廊完整。[Fork](../evidence/v3/S39/Fork.png) 近脊有识别度，[Rim](../evidence/v3/S39/Rim.png) 与 [Climb](../evidence/v3/S39/Climb.png) 有城台斜线，但前两者各有半截下缘。暂留 B2、Fork 和 Rim 继续，拉开山体和天空的过渡，补墙和瓦雪。
+
+**S40 · 檐下十机位**　S34 D 缺柱础与铜炉、亮窗太平、吊灯被截。降窗光，同一暖阳测试。近处 [Hanging](../evidence/v3/S40/Hanging.png) 见梅花但柱子高光过白；[Drip](../evidence/v3/S40/Drip.png) 见翼角但背景山有硬边；[Bronze](../evidence/v3/S40/Bronze.png) 截炉身；[Relief](../evidence/v3/S40/Relief.png) 匾在边缘。[Threshold](../evidence/v3/S40/Threshold.png) 和 Ember 纵深强，仰角把字压扁。[TabletWide](../evidence/v3/S40/TabletWide.png) 过正。优先 [Upward](../evidence/v3/S40/Upward.png) 与 [D](../evidence/v3/S40/D.png) 的匾、灯和檐下彩绘。[Porch](../evidence/v3/S40/Porch.png) 完整交代炉、柱、灯、栏杆，可用于运镜。
+
+### 第七次复盘 · S36–S40
+
+| 比较 | 前 | 后 |
+|---|---|---|
+| 粒子穿过雾层 | ![S35](../evidence/v3/S35/B2.png) | ![S37](../evidence/v3/S37/B2.png) |
+| 主殿与三桥 | ![A](../evidence/v3/S38/A.png) | ![Long](../evidence/v3/S38/Long.png) |
+| 斜向纵深 | ![B2](../evidence/v3/S39/B2.png) | ![Fork](../evidence/v3/S39/Fork.png) |
+| 承霁殿两种景别 | ![Upward](../evidence/v3/S40/Upward.png) | ![Porch](../evidence/v3/S40/Porch.png) |
+
+第一行保留同机位和风场，差别为雪粒明暗、覆盖与雾的合成次序。余下三行各行内固定光照，改变相机。A 要能从中门一路走到台基，B 要有足够的近檐视差与负空间，C 的静帧看匾和灯，运镜加铜炉与柱后层次。下一步合并三桥和中门的取景优点，处理山顶硬边和露瓦的重复，确认故意关闭雪、雾、辉光后的表现。成片不沿用测试图的低采样作为验收依据。
