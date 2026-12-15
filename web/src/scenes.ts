@@ -3,6 +3,13 @@ export type ShotId = 'axis'|'gallery'|'lantern'|'stern'|'arch'|'tea'
 export type Quality = 'auto'|'standard'|'light'
 export type Level = Exclude<Quality,'auto'>
 
+export type Pose = {x:number; y:number; z:number}
+export type Phase='loading'|'ready'|'fallback'|'destroyed'
+export type UiState={
+  phase:Phase; scene:SceneId; shot:ShotId; quality:Quality; level:Level
+  auto:boolean; paused:boolean; weather:number
+}
+
 export const scenes: Record<SceneId,{title:string; shots: ShotId[]}> = {
   snow:{title:'雪落京华',shots:['axis','gallery','lantern']},
   river:{title:'烟雨江南',shots:['stern','arch','tea']}

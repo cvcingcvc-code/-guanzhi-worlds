@@ -46,6 +46,11 @@ const result=await build({
   legalComments:'eof',metafile:true,outdir:out
 })
 for(const [name,info] of Object.entries(result.metafile.outputs))console.log(name,info.bytes)
-const files=['embed.html','embed.js','THIRD_PARTY.md','example.html','example.js']
+if(!partial)for(const stem of ['index','scenes']){
+  const file=stem+'.d.ts'
+  await cp(join(root,'.artifacts/types',file),join(out,file))
+}
+const files=['embed.html','embed.js','THIRD_PARTY.md','example.html','example.js','example.css']
 for(const name of files)await cp(join(root,name),join(out,name))
+await cp(join(root,'example.html'),join(out,'index.html'))
 console.log(entries.size,'verified assets. Combined bytes',Object.values(manifest).reduce((n,f)=>n+f.bytes,0))

@@ -1,9 +1,9 @@
 import { WebGLRenderer } from 'three'
 import { scenes,shots,assetStem,validQuality,validScene,validShot,
-  type ShotId,type SceneId,type Quality,type Level } from './scenes'
-import { controls,type UiState } from './chrome'
+  type ShotId,type SceneId,type Quality,type Level,type UiState,type Pose } from './scenes.js'
+import { controls } from './chrome'
 import { limit,dolly } from './path'
-import { loadWorld,type Pose,type World } from './world'
+import { loadWorld,type World } from './world'
 
 export {scenes,shots}
 export type {ShotId,SceneId,Quality,Level,Pose,UiState}
@@ -66,7 +66,8 @@ function mount(host:HTMLElement,o:Options) {
   let time=0,track=0,last=0,token=0,frames=0
   let visible=true,lost=false
   let failedPoster=''
-  let drag:{id:number;x:number;y:number;start:Pose}|undefined
+  const points=new Map<number,{x:number;y:number}>()
+  let drag:{x:number;y:number;gap:number;start:Pose}|undefined
   let notice=0
 
   const current=()=>{if(state.phase==='destroyed')throw new Error('Viewer already disposed')}
@@ -105,7 +106,8 @@ function mount(host:HTMLElement,o:Options) {
   }
   function clear(){
     stop()
-    if(drag&&canvas.hasPointerCapture(drag.id))canvas.releasePointerCapture(drag.id)
+    for(const id of points.keys())if(canvas.hasPointerCapture(id))canvas.releasePointerCapture(id)
+    points.clear()
     drag=undefined
     world?.dispose()
     world=undefined
@@ -306,18 +308,33 @@ function mount(host:HTMLElement,o:Options) {
     e.preventDefault()
     setPose(p)
   },subscription)
+  function fingers(){
+    const [a,b]=points.values()
+    return b?{x:(a.x+b.x)/2,y:(a.y+b.y)/2,gap:Math.hypot(a.x-b.x,a.y-b.y)}:{...a,gap:0}
+  }
+  function lift(e:PointerEvent){
+    if(!points.delete(e.pointerId))return
+    drag=points.size?{...fingers(),start:{...pose}}:undefined
+  }
   canvas.addEventListener('pointerdown',e=>{
-    if(!e.isPrimary||e.button!==0||state.phase!=='ready')return
+    if(e.button!==0||state.phase!=='ready'||points.size>=2)return
+    if(points.size&&e.pointerType!=='touch')return
     canvas.setPointerCapture(e.pointerId)
-    drag={id:e.pointerId,x:e.clientX,y:e.clientY,start:{...pose}}
+    points.set(e.pointerId,{x:e.clientX,y:e.clientY})
+    drag={...fingers(),start:{...pose}}
   },subscription)
   canvas.addEventListener('pointermove',e=>{
-    if(!drag||drag.id!==e.pointerId)return
-    const dx=(e.clientX-drag.x)/canvas.clientWidth
-    const dy=(e.clientY-drag.y)/canvas.clientHeight
-    if(Number.isFinite(dx+dy))setPose({x:drag.start.x-dx*3.4,y:drag.start.y+dy*2.8,z:drag.start.z})
+    if(!drag||!points.has(e.pointerId))return
+    points.set(e.pointerId,{x:e.clientX,y:e.clientY})
+    const pos=fingers()
+    const dx=(pos.x-drag.x)/canvas.clientWidth
+    const dy=(pos.y-drag.y)/canvas.clientHeight
+    const zoom=(pos.gap-drag.gap)/canvas.clientWidth
+    if([dx,dy,zoom].every(Number.isFinite))
+      setPose({x:drag.start.x-dx*3.4,y:drag.start.y+dy*2.8,z:drag.start.z-zoom*2.48})
   },subscription)
-  canvas.addEventListener('lostpointercapture',e=>{if(e.pointerId===drag?.id)drag=undefined},subscription)
+  for(const event of ['pointerup','pointercancel','lostpointercapture'] as const)
+    canvas.addEventListener(event,lift,subscription)
   canvas.addEventListener('dblclick',reset,subscription)
   reduced.addEventListener('change',e=>{if(e.matches){setAuto(false);pause()}},subscription)
   const ready=load(first)

@@ -1,7 +1,8 @@
 import {initialize} from './index.js'
 
 const host=document.querySelector('#component')
-const output=document.querySelector('output')
+const output=document.querySelector('#js-status')
+const linked=document.querySelector('#frame-status')
 let player=initialize(host,{scene:'snow'})
 for(const b of document.querySelectorAll('[data-command]'))b.onclick=async()=>{
   const {command,value}=b.dataset
@@ -22,9 +23,8 @@ url.search=new URLSearchParams({scene:'river',parent:location.origin})
 let counter=0
 window.addEventListener('message',e=>{
   if(e.origin!==url.origin||e.source!==frame.contentWindow||e.data?.channel!=='guanzhi/1')return
-  if(e.data.event==='height'&&Number.isFinite(e.data.height))frame.height=String(e.data.height)
   if(e.data.event==='height'&&Number.isFinite(e.data.height))frame.style.height=Math.max(1,e.data.height)+'px'
-  if(e.data.event==='result')output.value='子页 · '+(e.data.ok?e.data.state.phase:'调用未完成')
+  if(e.data.event==='result'||e.data.event==='ready')linked.value='子页 · '+(e.data.ok?e.data.state.phase:'调用未完成')
 })
 frame.src=url.href
 for(const b of document.querySelectorAll('[data-frame]'))b.onclick=()=>{

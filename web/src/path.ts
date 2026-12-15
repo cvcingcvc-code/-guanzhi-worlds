@@ -1,5 +1,4 @@
-import type {Pose} from './world'
-import type {ShotId} from './scenes'
+import type {Pose,ShotId} from './scenes'
 
 const paths:Record<ShotId,readonly [number,number,number,number]>={
   axis:[39,.41,.38,.61],

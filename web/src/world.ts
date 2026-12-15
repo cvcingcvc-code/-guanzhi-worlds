@@ -7,13 +7,12 @@ import { projectBake } from './projection'
 import { lightModel } from './shading'
 import { precipitation } from './weather'
 import { flight } from './flock'
-import { assetStem, shots, type Level, type ShotId } from './scenes'
+import { assetStem, shots, type Level, type ShotId, type Pose } from './scenes'
 
 type Lens = {mm:number; sensor:number; matrix:number[][]; clip:[number,number];focus:number;frame:number}
 type Reference = {project:string; quality:string; camera:Lens; range:[number,number,number]}
 const ASP=16/9
 
-export type Pose = {x:number; y:number; z:number}
 export type World = Awaited<ReturnType<typeof loadWorld>>
 function checkCurrent(signal:AbortSignal) {
   if(signal.aborted)throw new DOMException('Camera request superseded','AbortError')

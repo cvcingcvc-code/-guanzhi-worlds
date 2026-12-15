@@ -1,4 +1,4 @@
-import { scenes, shots, type Quality, type ShotId, type SceneId, type Level } from './scenes'
+import { scenes, shots, type Quality, type ShotId, type SceneId, type UiState, type Level } from './scenes'
 
 const glyph={
   play:'M6.5 4.5v15l13-7.5z',
@@ -40,12 +40,6 @@ function group(name:string,cl:string) {
   e.setAttribute('role','group')
   e.setAttribute('aria-label',name)
   return e
-}
-
-export type Phase='loading'|'ready'|'fallback'|'destroyed'
-export type UiState={
-  phase:Phase; scene:SceneId; shot:ShotId; quality:Quality; level:Level
-  auto:boolean; paused:boolean; weather:number
 }
 
 export function controls(host:HTMLElement,enabled:boolean) {
@@ -139,7 +133,7 @@ export function controls(host:HTMLElement,enabled:boolean) {
     poster.setAttribute('aria-hidden',String(ready))
     canvas.setAttribute('aria-hidden',String(!ready))
     canvas.tabIndex=ready?0:-1
-    canvas.setAttribute('aria-label',name+'。拖动或用方向键观察，加减键推拉，Home 复位，空格暂停或播放。')
+    canvas.setAttribute('aria-label',name+'。拖动或用方向键观察，双指或加减键推拉，Home 复位，空格暂停或播放。')
     type.textContent=s.scene==='snow'?'雪量':'雨量'
     weather.value=String(Math.round(s.weather*100))
     weather.setAttribute('aria-valuetext',weather.value+'%')

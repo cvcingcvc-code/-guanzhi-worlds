@@ -230,10 +230,26 @@ try{
     assert.equal(changed.auto,false)
     await page.getByRole('button',{name:'回到机位'}).tap()
     assert.deepEqual((await signals(page)).pose,{x:0,y:0,z:0})
+    const pinch=(type,gap)=>p.send('Input.dispatchTouchEvent',{type,touchPoints:
+      gap==null?[]:[-1,1].map((dir,i)=>({x:rect.x+(.5+dir*gap)*rect.width,y:rect.y+rect.height*.5,id:i+1}))})
+    await pinch('touchStart',.09)
+    await pinch('touchMove',.18)
+    await pinch('touchMove',.26)
+    await pinch('touchEnd')
+    const closer=(await signals(page)).pose
+    assert.ok(closer.z<-.65&&Math.abs(closer.x)<.035&&Math.abs(closer.y)<.035)
+    await pinch('touchStart',.3)
+    await pinch('touchMove',.16)
+    await pinch('touchMove',.064)
+    await pinch('touchEnd')
+    const farther=(await signals(page)).pose
+    assert.ok(farther.z>.15&&Math.abs(farther.x)<.035&&Math.abs(farther.y)<.035)
+    await page.getByRole('button',{name:'回到机位'}).tap()
+    assert.deepEqual((await signals(page)).pose,{x:0,y:0,z:0})
     await page.getByRole('button',{name:'风雪长廊'}).tap()
     await ready(page,'gallery')
     await page.locator('.gz-viewer').screenshot({path:join(out,'touch.png')})
-    return {simulated:true,dpr:await page.evaluate(()=>devicePixelRatio),state,changed,...await dispose(page)}
+    return {simulated:true,dpr:await page.evaluate(()=>devicePixelRatio),state,changed,closer,farther,...await dispose(page)}
   },{viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true})
   await check('foreign',async page=>{
     await page.goto(primary.origin+'/foreign.html')

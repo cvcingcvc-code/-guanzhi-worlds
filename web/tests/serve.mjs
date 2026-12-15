@@ -8,16 +8,17 @@ export const base=fileURLToPath(new URL('../dist',import.meta.url))
 const mime={'.css':'text/css','.html':'text/html; charset=utf-8','.js':'application/javascript',
   '.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.glb':'model/gltf-binary',
   '.bin':'application/octet-stream','.mp4':'video/mp4','.json':'application/json','.md':'text/plain; charset=utf-8',
-  '.woff2':'font/woff2'}
+  '.woff':'font/woff','.woff2':'font/woff2'}
 export async function local(options={}) {
   const requests=[],missing=new Set()
+  const directory=options.directory??base
   const server=createServer(async(req,res)=>{
     try{
       const url=new URL(req.url,'http://127.0.0.1')
       const path=decodeURIComponent(url.pathname)
       if(!['GET','HEAD'].includes(req.method))throw Error('Method')
-      const file=resolve(base,'.'+(path.endsWith('/')?path+'index.html':path))
-      if(!file.startsWith(base+sep))throw Error('Invalid path')
+      const file=resolve(directory,'.'+(path.endsWith('/')?path+'index.html':path))
+      if(!file.startsWith(directory+sep))throw Error('Invalid path')
       const cross=options.origin&&req.headers.origin===options.origin
       if(cross){
         res.setHeader('Access-Control-Allow-Origin',options.origin)
