@@ -1,0 +1,2388 @@
+{
+  "summary": {
+    "opencv": "4.11.0",
+    "frames": 168,
+    "fps": 24.0,
+    "size": [
+      768,
+      432
+    ],
+    "grid": [
+      16,
+      9
+    ],
+    "excludes_border_px": 8,
+    "methods": "DIS medium, luma, no modification of source",
+    "mean_abs": {
+      "median": 1.5098,
+      "peak": 2.053,
+      "peak_frame": 93,
+      "peak_tile": [
+        13,
+        6
+      ]
+    },
+    "fraction_over25": {
+      "median": 0.001509,
+      "peak": 0.002666,
+      "peak_frame": 113,
+      "peak_tile": [
+        13,
+        6
+      ]
+    },
+    "hotspot": {
+      "median": 5.2467500000000005,
+      "peak": 6.6337,
+      "peak_frame": 85,
+      "peak_tile": [
+        12,
+        6
+      ]
+    },
+    "median_speed_px": {
+      "median": 0.14329999999999998,
+      "peak": 0.2448,
+      "peak_frame": 98,
+      "peak_tile": [
+        13,
+        6
+      ]
+    },
+    "speed_p95_px": {
+      "median": 0.4195,
+      "peak": 0.6506,
+      "peak_frame": 103,
+      "peak_tile": [
+        13,
+        6
+      ]
+    }
+  },
+  "neighbours": [
+    {
+      "frame": 2,
+      "time_s": 0.0417,
+      "median_speed_px": 0.056,
+      "speed_p95_px": 0.1733,
+      "mean_abs": 0.7269,
+      "p99": 7.0,
+      "fraction_over25": 4.8e-05,
+      "hotspot": 2.6806,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 3,
+      "time_s": 0.0833,
+      "median_speed_px": 0.088,
+      "speed_p95_px": 0.2598,
+      "mean_abs": 0.9972,
+      "p99": 9.5,
+      "fraction_over25": 0.000256,
+      "hotspot": 3.6057,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 4,
+      "time_s": 0.125,
+      "median_speed_px": 0.087,
+      "speed_p95_px": 0.2553,
+      "mean_abs": 1.0084,
+      "p99": 10.5,
+      "fraction_over25": 0.000435,
+      "hotspot": 4.2011,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 5,
+      "time_s": 0.1667,
+      "median_speed_px": 0.1178,
+      "speed_p95_px": 0.3209,
+      "mean_abs": 1.3081,
+      "p99": 11.0,
+      "fraction_over25": 0.00055,
+      "hotspot": 4.7377,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 6,
+      "time_s": 0.2083,
+      "median_speed_px": 0.1112,
+      "speed_p95_px": 0.3344,
+      "mean_abs": 1.1463,
+      "p99": 11.0,
+      "fraction_over25": 0.00047,
+      "hotspot": 4.6355,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 7,
+      "time_s": 0.25,
+      "median_speed_px": 0.0984,
+      "speed_p95_px": 0.2871,
+      "mean_abs": 1.196,
+      "p99": 11.0,
+      "fraction_over25": 0.000524,
+      "hotspot": 4.8519,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 8,
+      "time_s": 0.2917,
+      "median_speed_px": 0.0829,
+      "speed_p95_px": 0.257,
+      "mean_abs": 1.0316,
+      "p99": 10.5,
+      "fraction_over25": 0.000543,
+      "hotspot": 4.637,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 9,
+      "time_s": 0.3333,
+      "median_speed_px": 0.0882,
+      "speed_p95_px": 0.2322,
+      "mean_abs": 1.211,
+      "p99": 10.5,
+      "fraction_over25": 0.000473,
+      "hotspot": 4.4541,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 10,
+      "time_s": 0.375,
+      "median_speed_px": 0.0748,
+      "speed_p95_px": 0.2419,
+      "mean_abs": 0.9632,
+      "p99": 9.5,
+      "fraction_over25": 0.000304,
+      "hotspot": 3.5977,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 11,
+      "time_s": 0.4167,
+      "median_speed_px": 0.0725,
+      "speed_p95_px": 0.2239,
+      "mean_abs": 1.021,
+      "p99": 9.5,
+      "fraction_over25": 0.000281,
+      "hotspot": 4.3255,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 12,
+      "time_s": 0.4583,
+      "median_speed_px": 0.0666,
+      "speed_p95_px": 0.2174,
+      "mean_abs": 0.9208,
+      "p99": 9.5,
+      "fraction_over25": 0.00032,
+      "hotspot": 3.6892,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 13,
+      "time_s": 0.5,
+      "median_speed_px": 0.0789,
+      "speed_p95_px": 0.2235,
+      "mean_abs": 1.1525,
+      "p99": 10.0,
+      "fraction_over25": 0.000297,
+      "hotspot": 4.0268,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 14,
+      "time_s": 0.5417,
+      "median_speed_px": 0.0811,
+      "speed_p95_px": 0.2459,
+      "mean_abs": 0.9736,
+      "p99": 10.0,
+      "fraction_over25": 0.000243,
+      "hotspot": 4.1326,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 15,
+      "time_s": 0.5833,
+      "median_speed_px": 0.0793,
+      "speed_p95_px": 0.2654,
+      "mean_abs": 1.0713,
+      "p99": 10.0,
+      "fraction_over25": 0.000473,
+      "hotspot": 4.6538,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 16,
+      "time_s": 0.625,
+      "median_speed_px": 0.0761,
+      "speed_p95_px": 0.256,
+      "mean_abs": 1.0095,
+      "p99": 10.5,
+      "fraction_over25": 0.000438,
+      "hotspot": 4.3766,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 17,
+      "time_s": 0.6667,
+      "median_speed_px": 0.0924,
+      "speed_p95_px": 0.2566,
+      "mean_abs": 1.2243,
+      "p99": 10.5,
+      "fraction_over25": 0.000438,
+      "hotspot": 4.3997,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 18,
+      "time_s": 0.7083,
+      "median_speed_px": 0.0903,
+      "speed_p95_px": 0.2642,
+      "mean_abs": 1.0281,
+      "p99": 10.0,
+      "fraction_over25": 0.00046,
+      "hotspot": 4.0299,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 19,
+      "time_s": 0.75,
+      "median_speed_px": 0.093,
+      "speed_p95_px": 0.2663,
+      "mean_abs": 1.1163,
+      "p99": 10.5,
+      "fraction_over25": 0.000505,
+      "hotspot": 4.6457,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 20,
+      "time_s": 0.7917,
+      "median_speed_px": 0.0816,
+      "speed_p95_px": 0.255,
+      "mean_abs": 1.0272,
+      "p99": 10.5,
+      "fraction_over25": 0.00047,
+      "hotspot": 4.5989,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 21,
+      "time_s": 0.8333,
+      "median_speed_px": 0.0957,
+      "speed_p95_px": 0.2834,
+      "mean_abs": 1.2341,
+      "p99": 10.5,
+      "fraction_over25": 0.000473,
+      "hotspot": 4.5165,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 22,
+      "time_s": 0.875,
+      "median_speed_px": 0.09,
+      "speed_p95_px": 0.2904,
+      "mean_abs": 1.061,
+      "p99": 10.5,
+      "fraction_over25": 0.000448,
+      "hotspot": 4.3443,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 23,
+      "time_s": 0.9167,
+      "median_speed_px": 0.0954,
+      "speed_p95_px": 0.2696,
+      "mean_abs": 1.1354,
+      "p99": 10.5,
+      "fraction_over25": 0.000416,
+      "hotspot": 4.4271,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 24,
+      "time_s": 0.9583,
+      "median_speed_px": 0.0883,
+      "speed_p95_px": 0.2556,
+      "mean_abs": 1.0619,
+      "p99": 10.5,
+      "fraction_over25": 0.00055,
+      "hotspot": 4.2124,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 25,
+      "time_s": 1.0,
+      "median_speed_px": 0.0958,
+      "speed_p95_px": 0.2729,
+      "mean_abs": 1.2735,
+      "p99": 11.0,
+      "fraction_over25": 0.000486,
+      "hotspot": 4.3585,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 26,
+      "time_s": 1.0417,
+      "median_speed_px": 0.0987,
+      "speed_p95_px": 0.2926,
+      "mean_abs": 1.0589,
+      "p99": 10.5,
+      "fraction_over25": 0.00047,
+      "hotspot": 4.2541,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 27,
+      "time_s": 1.0833,
+      "median_speed_px": 0.0945,
+      "speed_p95_px": 0.2763,
+      "mean_abs": 1.1604,
+      "p99": 11.0,
+      "fraction_over25": 0.000537,
+      "hotspot": 4.4254,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 28,
+      "time_s": 1.125,
+      "median_speed_px": 0.0938,
+      "speed_p95_px": 0.2905,
+      "mean_abs": 1.0685,
+      "p99": 10.5,
+      "fraction_over25": 0.000495,
+      "hotspot": 4.1239,
+      "tile_xy": [
+        12,
+        7
+      ]
+    },
+    {
+      "frame": 29,
+      "time_s": 1.1667,
+      "median_speed_px": 0.1026,
+      "speed_p95_px": 0.2735,
+      "mean_abs": 1.3172,
+      "p99": 11.5,
+      "fraction_over25": 0.000585,
+      "hotspot": 4.8577,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 30,
+      "time_s": 1.2083,
+      "median_speed_px": 0.0926,
+      "speed_p95_px": 0.2976,
+      "mean_abs": 1.1132,
+      "p99": 11.0,
+      "fraction_over25": 0.000617,
+      "hotspot": 4.5697,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 31,
+      "time_s": 1.25,
+      "median_speed_px": 0.0973,
+      "speed_p95_px": 0.3282,
+      "mean_abs": 1.2013,
+      "p99": 11.0,
+      "fraction_over25": 0.000614,
+      "hotspot": 4.5579,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 32,
+      "time_s": 1.2917,
+      "median_speed_px": 0.0956,
+      "speed_p95_px": 0.2874,
+      "mean_abs": 1.1236,
+      "p99": 11.5,
+      "fraction_over25": 0.000678,
+      "hotspot": 5.0842,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 33,
+      "time_s": 1.3333,
+      "median_speed_px": 0.1105,
+      "speed_p95_px": 0.3245,
+      "mean_abs": 1.3612,
+      "p99": 12.0,
+      "fraction_over25": 0.000668,
+      "hotspot": 5.2675,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 34,
+      "time_s": 1.375,
+      "median_speed_px": 0.1088,
+      "speed_p95_px": 0.3059,
+      "mean_abs": 1.1587,
+      "p99": 11.5,
+      "fraction_over25": 0.000543,
+      "hotspot": 4.6364,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 35,
+      "time_s": 1.4167,
+      "median_speed_px": 0.103,
+      "speed_p95_px": 0.3195,
+      "mean_abs": 1.2518,
+      "p99": 11.5,
+      "fraction_over25": 0.000694,
+      "hotspot": 5.1342,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 36,
+      "time_s": 1.4583,
+      "median_speed_px": 0.1064,
+      "speed_p95_px": 0.3138,
+      "mean_abs": 1.1842,
+      "p99": 12.0,
+      "fraction_over25": 0.000761,
+      "hotspot": 5.0271,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 37,
+      "time_s": 1.5,
+      "median_speed_px": 0.1141,
+      "speed_p95_px": 0.3068,
+      "mean_abs": 1.4023,
+      "p99": 12.0,
+      "fraction_over25": 0.000758,
+      "hotspot": 5.3237,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 38,
+      "time_s": 1.5417,
+      "median_speed_px": 0.107,
+      "speed_p95_px": 0.311,
+      "mean_abs": 1.1802,
+      "p99": 11.5,
+      "fraction_over25": 0.000575,
+      "hotspot": 4.8646,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 39,
+      "time_s": 1.5833,
+      "median_speed_px": 0.1112,
+      "speed_p95_px": 0.3375,
+      "mean_abs": 1.2927,
+      "p99": 12.0,
+      "fraction_over25": 0.000828,
+      "hotspot": 5.3628,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 40,
+      "time_s": 1.625,
+      "median_speed_px": 0.1188,
+      "speed_p95_px": 0.3585,
+      "mean_abs": 1.2068,
+      "p99": 12.0,
+      "fraction_over25": 0.000758,
+      "hotspot": 4.6578,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 41,
+      "time_s": 1.6667,
+      "median_speed_px": 0.1266,
+      "speed_p95_px": 0.3423,
+      "mean_abs": 1.4505,
+      "p99": 12.5,
+      "fraction_over25": 0.000761,
+      "hotspot": 5.1053,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 42,
+      "time_s": 1.7083,
+      "median_speed_px": 0.1276,
+      "speed_p95_px": 0.3619,
+      "mean_abs": 1.2575,
+      "p99": 12.0,
+      "fraction_over25": 0.000719,
+      "hotspot": 5.0651,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 43,
+      "time_s": 1.75,
+      "median_speed_px": 0.1147,
+      "speed_p95_px": 0.3521,
+      "mean_abs": 1.3458,
+      "p99": 12.0,
+      "fraction_over25": 0.000729,
+      "hotspot": 5.5164,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 44,
+      "time_s": 1.7917,
+      "median_speed_px": 0.1241,
+      "speed_p95_px": 0.3737,
+      "mean_abs": 1.2422,
+      "p99": 12.0,
+      "fraction_over25": 0.000745,
+      "hotspot": 5.3231,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 45,
+      "time_s": 1.8333,
+      "median_speed_px": 0.1209,
+      "speed_p95_px": 0.3709,
+      "mean_abs": 1.4819,
+      "p99": 12.5,
+      "fraction_over25": 0.00086,
+      "hotspot": 5.5973,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 46,
+      "time_s": 1.875,
+      "median_speed_px": 0.1203,
+      "speed_p95_px": 0.3832,
+      "mean_abs": 1.2773,
+      "p99": 12.5,
+      "fraction_over25": 0.000937,
+      "hotspot": 4.949,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 47,
+      "time_s": 1.9167,
+      "median_speed_px": 0.1262,
+      "speed_p95_px": 0.3561,
+      "mean_abs": 1.3749,
+      "p99": 12.5,
+      "fraction_over25": 0.000927,
+      "hotspot": 5.2045,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 48,
+      "time_s": 1.9583,
+      "median_speed_px": 0.1273,
+      "speed_p95_px": 0.3687,
+      "mean_abs": 1.2975,
+      "p99": 12.5,
+      "fraction_over25": 0.001151,
+      "hotspot": 5.3104,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 49,
+      "time_s": 2.0,
+      "median_speed_px": 0.1336,
+      "speed_p95_px": 0.3534,
+      "mean_abs": 1.5502,
+      "p99": 13.0,
+      "fraction_over25": 0.001183,
+      "hotspot": 5.4663,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 50,
+      "time_s": 2.0417,
+      "median_speed_px": 0.1359,
+      "speed_p95_px": 0.4058,
+      "mean_abs": 1.3368,
+      "p99": 12.5,
+      "fraction_over25": 0.001084,
+      "hotspot": 5.3907,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 51,
+      "time_s": 2.0833,
+      "median_speed_px": 0.1327,
+      "speed_p95_px": 0.3805,
+      "mean_abs": 1.4355,
+      "p99": 13.0,
+      "fraction_over25": 0.000978,
+      "hotspot": 5.8012,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 52,
+      "time_s": 2.125,
+      "median_speed_px": 0.1342,
+      "speed_p95_px": 0.3823,
+      "mean_abs": 1.3507,
+      "p99": 13.0,
+      "fraction_over25": 0.001173,
+      "hotspot": 5.0594,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 53,
+      "time_s": 2.1667,
+      "median_speed_px": 0.1443,
+      "speed_p95_px": 0.4321,
+      "mean_abs": 1.6174,
+      "p99": 14.0,
+      "fraction_over25": 0.001506,
+      "hotspot": 5.5555,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 54,
+      "time_s": 2.2083,
+      "median_speed_px": 0.1379,
+      "speed_p95_px": 0.4333,
+      "mean_abs": 1.4124,
+      "p99": 13.5,
+      "fraction_over25": 0.001291,
+      "hotspot": 5.1314,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 55,
+      "time_s": 2.25,
+      "median_speed_px": 0.1487,
+      "speed_p95_px": 0.4253,
+      "mean_abs": 1.5255,
+      "p99": 13.5,
+      "fraction_over25": 0.001378,
+      "hotspot": 5.7833,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 56,
+      "time_s": 2.2917,
+      "median_speed_px": 0.1309,
+      "speed_p95_px": 0.4387,
+      "mean_abs": 1.4327,
+      "p99": 14.0,
+      "fraction_over25": 0.001621,
+      "hotspot": 5.2682,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 57,
+      "time_s": 2.3333,
+      "median_speed_px": 0.1489,
+      "speed_p95_px": 0.4436,
+      "mean_abs": 1.6702,
+      "p99": 14.0,
+      "fraction_over25": 0.001601,
+      "hotspot": 6.0571,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 58,
+      "time_s": 2.375,
+      "median_speed_px": 0.1471,
+      "speed_p95_px": 0.4427,
+      "mean_abs": 1.4493,
+      "p99": 14.0,
+      "fraction_over25": 0.001512,
+      "hotspot": 5.506,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 59,
+      "time_s": 2.4167,
+      "median_speed_px": 0.1439,
+      "speed_p95_px": 0.4324,
+      "mean_abs": 1.5629,
+      "p99": 14.0,
+      "fraction_over25": 0.001499,
+      "hotspot": 5.987,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 60,
+      "time_s": 2.4583,
+      "median_speed_px": 0.157,
+      "speed_p95_px": 0.4191,
+      "mean_abs": 1.4829,
+      "p99": 14.0,
+      "fraction_over25": 0.001538,
+      "hotspot": 5.4104,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 61,
+      "time_s": 2.5,
+      "median_speed_px": 0.1597,
+      "speed_p95_px": 0.4456,
+      "mean_abs": 1.7391,
+      "p99": 14.5,
+      "fraction_over25": 0.001947,
+      "hotspot": 5.8356,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 62,
+      "time_s": 2.5417,
+      "median_speed_px": 0.1598,
+      "speed_p95_px": 0.4558,
+      "mean_abs": 1.4981,
+      "p99": 14.0,
+      "fraction_over25": 0.001694,
+      "hotspot": 6.1059,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 63,
+      "time_s": 2.5833,
+      "median_speed_px": 0.1584,
+      "speed_p95_px": 0.4952,
+      "mean_abs": 1.6072,
+      "p99": 14.0,
+      "fraction_over25": 0.001646,
+      "hotspot": 5.772,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 64,
+      "time_s": 2.625,
+      "median_speed_px": 0.1581,
+      "speed_p95_px": 0.4522,
+      "mean_abs": 1.5031,
+      "p99": 14.5,
+      "fraction_over25": 0.001787,
+      "hotspot": 5.3525,
+      "tile_xy": [
+        12,
+        7
+      ]
+    },
+    {
+      "frame": 65,
+      "time_s": 2.6667,
+      "median_speed_px": 0.1691,
+      "speed_p95_px": 0.5022,
+      "mean_abs": 1.7738,
+      "p99": 15.0,
+      "fraction_over25": 0.001966,
+      "hotspot": 5.9481,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 66,
+      "time_s": 2.7083,
+      "median_speed_px": 0.1637,
+      "speed_p95_px": 0.5056,
+      "mean_abs": 1.5508,
+      "p99": 14.5,
+      "fraction_over25": 0.001832,
+      "hotspot": 5.5109,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 67,
+      "time_s": 2.75,
+      "median_speed_px": 0.1666,
+      "speed_p95_px": 0.4609,
+      "mean_abs": 1.663,
+      "p99": 14.5,
+      "fraction_over25": 0.001953,
+      "hotspot": 6.427,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 68,
+      "time_s": 2.7917,
+      "median_speed_px": 0.156,
+      "speed_p95_px": 0.5126,
+      "mean_abs": 1.5894,
+      "p99": 15.0,
+      "fraction_over25": 0.002407,
+      "hotspot": 5.6765,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 69,
+      "time_s": 2.8333,
+      "median_speed_px": 0.1741,
+      "speed_p95_px": 0.4945,
+      "mean_abs": 1.8397,
+      "p99": 15.5,
+      "fraction_over25": 0.00219,
+      "hotspot": 6.514,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 70,
+      "time_s": 2.875,
+      "median_speed_px": 0.1793,
+      "speed_p95_px": 0.5303,
+      "mean_abs": 1.6096,
+      "p99": 15.0,
+      "fraction_over25": 0.002183,
+      "hotspot": 5.8886,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 71,
+      "time_s": 2.9167,
+      "median_speed_px": 0.1746,
+      "speed_p95_px": 0.5233,
+      "mean_abs": 1.7067,
+      "p99": 14.5,
+      "fraction_over25": 0.001742,
+      "hotspot": 5.861,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 72,
+      "time_s": 2.9583,
+      "median_speed_px": 0.1747,
+      "speed_p95_px": 0.5312,
+      "mean_abs": 1.5961,
+      "p99": 15.0,
+      "fraction_over25": 0.001928,
+      "hotspot": 5.7191,
+      "tile_xy": [
+        12,
+        7
+      ]
+    },
+    {
+      "frame": 73,
+      "time_s": 3.0,
+      "median_speed_px": 0.1878,
+      "speed_p95_px": 0.5348,
+      "mean_abs": 1.8635,
+      "p99": 15.5,
+      "fraction_over25": 0.002343,
+      "hotspot": 6.4287,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 74,
+      "time_s": 3.0417,
+      "median_speed_px": 0.1943,
+      "speed_p95_px": 0.5423,
+      "mean_abs": 1.6501,
+      "p99": 15.0,
+      "fraction_over25": 0.002196,
+      "hotspot": 6.0261,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 75,
+      "time_s": 3.0833,
+      "median_speed_px": 0.1899,
+      "speed_p95_px": 0.5465,
+      "mean_abs": 1.7468,
+      "p99": 15.0,
+      "fraction_over25": 0.002119,
+      "hotspot": 5.8788,
+      "tile_xy": [
+        12,
+        7
+      ]
+    },
+    {
+      "frame": 76,
+      "time_s": 3.125,
+      "median_speed_px": 0.1944,
+      "speed_p95_px": 0.5111,
+      "mean_abs": 1.6475,
+      "p99": 15.0,
+      "fraction_over25": 0.002142,
+      "hotspot": 6.1407,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 77,
+      "time_s": 3.1667,
+      "median_speed_px": 0.1921,
+      "speed_p95_px": 0.5551,
+      "mean_abs": 1.8939,
+      "p99": 15.5,
+      "fraction_over25": 0.002241,
+      "hotspot": 6.5285,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 78,
+      "time_s": 3.2083,
+      "median_speed_px": 0.1967,
+      "speed_p95_px": 0.5381,
+      "mean_abs": 1.6493,
+      "p99": 15.0,
+      "fraction_over25": 0.001928,
+      "hotspot": 5.7083,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 79,
+      "time_s": 3.25,
+      "median_speed_px": 0.2039,
+      "speed_p95_px": 0.6022,
+      "mean_abs": 1.7789,
+      "p99": 15.0,
+      "fraction_over25": 0.002218,
+      "hotspot": 5.8529,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 80,
+      "time_s": 3.2917,
+      "median_speed_px": 0.2023,
+      "speed_p95_px": 0.5855,
+      "mean_abs": 1.6482,
+      "p99": 15.0,
+      "fraction_over25": 0.002094,
+      "hotspot": 5.5463,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 81,
+      "time_s": 3.3333,
+      "median_speed_px": 0.2108,
+      "speed_p95_px": 0.548,
+      "mean_abs": 1.9081,
+      "p99": 15.5,
+      "fraction_over25": 0.002164,
+      "hotspot": 5.6933,
+      "tile_xy": [
+        12,
+        7
+      ]
+    },
+    {
+      "frame": 82,
+      "time_s": 3.375,
+      "median_speed_px": 0.2048,
+      "speed_p95_px": 0.5526,
+      "mean_abs": 1.714,
+      "p99": 15.5,
+      "fraction_over25": 0.002308,
+      "hotspot": 5.8347,
+      "tile_xy": [
+        12,
+        7
+      ]
+    },
+    {
+      "frame": 83,
+      "time_s": 3.4167,
+      "median_speed_px": 0.2133,
+      "speed_p95_px": 0.5763,
+      "mean_abs": 1.8325,
+      "p99": 15.5,
+      "fraction_over25": 0.0025,
+      "hotspot": 6.1634,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 84,
+      "time_s": 3.4583,
+      "median_speed_px": 0.2081,
+      "speed_p95_px": 0.6019,
+      "mean_abs": 1.7176,
+      "p99": 15.5,
+      "fraction_over25": 0.002461,
+      "hotspot": 6.0209,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 85,
+      "time_s": 3.5,
+      "median_speed_px": 0.2047,
+      "speed_p95_px": 0.5481,
+      "mean_abs": 1.9463,
+      "p99": 16.0,
+      "fraction_over25": 0.002602,
+      "hotspot": 6.6337,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 86,
+      "time_s": 3.5417,
+      "median_speed_px": 0.2142,
+      "speed_p95_px": 0.5808,
+      "mean_abs": 1.6908,
+      "p99": 15.0,
+      "fraction_over25": 0.001963,
+      "hotspot": 5.6002,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 87,
+      "time_s": 3.5833,
+      "median_speed_px": 0.2224,
+      "speed_p95_px": 0.5932,
+      "mean_abs": 1.8468,
+      "p99": 15.5,
+      "fraction_over25": 0.002151,
+      "hotspot": 5.5842,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 88,
+      "time_s": 3.625,
+      "median_speed_px": 0.2237,
+      "speed_p95_px": 0.5718,
+      "mean_abs": 1.7553,
+      "p99": 15.5,
+      "fraction_over25": 0.002346,
+      "hotspot": 5.9297,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 89,
+      "time_s": 3.6667,
+      "median_speed_px": 0.2192,
+      "speed_p95_px": 0.6208,
+      "mean_abs": 1.9985,
+      "p99": 16.0,
+      "fraction_over25": 0.002385,
+      "hotspot": 5.5049,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 90,
+      "time_s": 3.7083,
+      "median_speed_px": 0.2282,
+      "speed_p95_px": 0.6277,
+      "mean_abs": 1.7401,
+      "p99": 15.0,
+      "fraction_over25": 0.001982,
+      "hotspot": 5.417,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 91,
+      "time_s": 3.75,
+      "median_speed_px": 0.2109,
+      "speed_p95_px": 0.5796,
+      "mean_abs": 1.894,
+      "p99": 16.0,
+      "fraction_over25": 0.002186,
+      "hotspot": 5.4369,
+      "tile_xy": [
+        12,
+        7
+      ]
+    },
+    {
+      "frame": 92,
+      "time_s": 3.7917,
+      "median_speed_px": 0.2224,
+      "speed_p95_px": 0.6243,
+      "mean_abs": 1.7559,
+      "p99": 15.5,
+      "fraction_over25": 0.00217,
+      "hotspot": 5.5378,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 93,
+      "time_s": 3.8333,
+      "median_speed_px": 0.2231,
+      "speed_p95_px": 0.5892,
+      "mean_abs": 2.053,
+      "p99": 16.5,
+      "fraction_over25": 0.00256,
+      "hotspot": 6.1268,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 94,
+      "time_s": 3.875,
+      "median_speed_px": 0.2302,
+      "speed_p95_px": 0.6226,
+      "mean_abs": 1.7619,
+      "p99": 15.5,
+      "fraction_over25": 0.002161,
+      "hotspot": 5.2748,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 95,
+      "time_s": 3.9167,
+      "median_speed_px": 0.236,
+      "speed_p95_px": 0.607,
+      "mean_abs": 1.8874,
+      "p99": 15.5,
+      "fraction_over25": 0.002068,
+      "hotspot": 5.6914,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 96,
+      "time_s": 3.9583,
+      "median_speed_px": 0.2336,
+      "speed_p95_px": 0.5878,
+      "mean_abs": 1.7649,
+      "p99": 15.5,
+      "fraction_over25": 0.002244,
+      "hotspot": 5.7245,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 97,
+      "time_s": 4.0,
+      "median_speed_px": 0.2406,
+      "speed_p95_px": 0.6011,
+      "mean_abs": 2.0174,
+      "p99": 16.0,
+      "fraction_over25": 0.002372,
+      "hotspot": 5.4828,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 98,
+      "time_s": 4.0417,
+      "median_speed_px": 0.2448,
+      "speed_p95_px": 0.6301,
+      "mean_abs": 1.7861,
+      "p99": 16.0,
+      "fraction_over25": 0.002497,
+      "hotspot": 5.5651,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 99,
+      "time_s": 4.0833,
+      "median_speed_px": 0.2292,
+      "speed_p95_px": 0.6274,
+      "mean_abs": 1.9107,
+      "p99": 15.5,
+      "fraction_over25": 0.002308,
+      "hotspot": 5.2034,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 100,
+      "time_s": 4.125,
+      "median_speed_px": 0.2371,
+      "speed_p95_px": 0.5991,
+      "mean_abs": 1.7741,
+      "p99": 15.5,
+      "fraction_over25": 0.002059,
+      "hotspot": 5.5109,
+      "tile_xy": [
+        12,
+        6
+      ]
+    },
+    {
+      "frame": 101,
+      "time_s": 4.1667,
+      "median_speed_px": 0.2336,
+      "speed_p95_px": 0.628,
+      "mean_abs": 2.037,
+      "p99": 16.5,
+      "fraction_over25": 0.002522,
+      "hotspot": 5.6854,
+      "tile_xy": [
+        14,
+        6
+      ]
+    },
+    {
+      "frame": 102,
+      "time_s": 4.2083,
+      "median_speed_px": 0.2425,
+      "speed_p95_px": 0.6139,
+      "mean_abs": 1.7734,
+      "p99": 15.5,
+      "fraction_over25": 0.002231,
+      "hotspot": 6.1397,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 103,
+      "time_s": 4.25,
+      "median_speed_px": 0.2218,
+      "speed_p95_px": 0.6506,
+      "mean_abs": 1.8631,
+      "p99": 15.5,
+      "fraction_over25": 0.002055,
+      "hotspot": 5.1377,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 104,
+      "time_s": 4.2917,
+      "median_speed_px": 0.235,
+      "speed_p95_px": 0.6085,
+      "mean_abs": 1.7839,
+      "p99": 15.5,
+      "fraction_over25": 0.002423,
+      "hotspot": 5.2875,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 105,
+      "time_s": 4.3333,
+      "median_speed_px": 0.2375,
+      "speed_p95_px": 0.5786,
+      "mean_abs": 2.022,
+      "p99": 16.0,
+      "fraction_over25": 0.002426,
+      "hotspot": 5.7249,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 106,
+      "time_s": 4.375,
+      "median_speed_px": 0.2442,
+      "speed_p95_px": 0.6086,
+      "mean_abs": 1.7551,
+      "p99": 15.0,
+      "fraction_over25": 0.001979,
+      "hotspot": 5.5564,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 107,
+      "time_s": 4.4167,
+      "median_speed_px": 0.2325,
+      "speed_p95_px": 0.5957,
+      "mean_abs": 1.8823,
+      "p99": 15.5,
+      "fraction_over25": 0.002004,
+      "hotspot": 5.6266,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 108,
+      "time_s": 4.4583,
+      "median_speed_px": 0.2242,
+      "speed_p95_px": 0.5457,
+      "mean_abs": 1.7853,
+      "p99": 15.5,
+      "fraction_over25": 0.002238,
+      "hotspot": 5.5895,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 109,
+      "time_s": 4.5,
+      "median_speed_px": 0.2211,
+      "speed_p95_px": 0.5854,
+      "mean_abs": 2.009,
+      "p99": 16.0,
+      "fraction_over25": 0.002359,
+      "hotspot": 5.7491,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 110,
+      "time_s": 4.5417,
+      "median_speed_px": 0.2272,
+      "speed_p95_px": 0.5803,
+      "mean_abs": 1.7472,
+      "p99": 15.5,
+      "fraction_over25": 0.002385,
+      "hotspot": 5.2196,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 111,
+      "time_s": 4.5833,
+      "median_speed_px": 0.2177,
+      "speed_p95_px": 0.5956,
+      "mean_abs": 1.8837,
+      "p99": 16.0,
+      "fraction_over25": 0.002362,
+      "hotspot": 5.5314,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 112,
+      "time_s": 4.625,
+      "median_speed_px": 0.23,
+      "speed_p95_px": 0.5825,
+      "mean_abs": 1.7135,
+      "p99": 15.0,
+      "fraction_over25": 0.002087,
+      "hotspot": 5.036,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 113,
+      "time_s": 4.6667,
+      "median_speed_px": 0.2388,
+      "speed_p95_px": 0.5652,
+      "mean_abs": 1.9965,
+      "p99": 16.0,
+      "fraction_over25": 0.002666,
+      "hotspot": 5.5354,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 114,
+      "time_s": 4.7083,
+      "median_speed_px": 0.2099,
+      "speed_p95_px": 0.5537,
+      "mean_abs": 1.7492,
+      "p99": 15.5,
+      "fraction_over25": 0.002273,
+      "hotspot": 5.4921,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 115,
+      "time_s": 4.75,
+      "median_speed_px": 0.2036,
+      "speed_p95_px": 0.5529,
+      "mean_abs": 1.8494,
+      "p99": 15.5,
+      "fraction_over25": 0.002282,
+      "hotspot": 5.2422,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 116,
+      "time_s": 4.7917,
+      "median_speed_px": 0.2174,
+      "speed_p95_px": 0.5184,
+      "mean_abs": 1.7208,
+      "p99": 15.5,
+      "fraction_over25": 0.002465,
+      "hotspot": 5.3949,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 117,
+      "time_s": 4.8333,
+      "median_speed_px": 0.2226,
+      "speed_p95_px": 0.5308,
+      "mean_abs": 1.974,
+      "p99": 16.0,
+      "fraction_over25": 0.002314,
+      "hotspot": 5.7111,
+      "tile_xy": [
+        14,
+        6
+      ]
+    },
+    {
+      "frame": 118,
+      "time_s": 4.875,
+      "median_speed_px": 0.2008,
+      "speed_p95_px": 0.5552,
+      "mean_abs": 1.6993,
+      "p99": 15.5,
+      "fraction_over25": 0.002292,
+      "hotspot": 5.1576,
+      "tile_xy": [
+        14,
+        6
+      ]
+    },
+    {
+      "frame": 119,
+      "time_s": 4.9167,
+      "median_speed_px": 0.199,
+      "speed_p95_px": 0.5961,
+      "mean_abs": 1.8182,
+      "p99": 15.0,
+      "fraction_over25": 0.002234,
+      "hotspot": 5.0866,
+      "tile_xy": [
+        14,
+        6
+      ]
+    },
+    {
+      "frame": 120,
+      "time_s": 4.9583,
+      "median_speed_px": 0.2065,
+      "speed_p95_px": 0.5168,
+      "mean_abs": 1.6976,
+      "p99": 15.0,
+      "fraction_over25": 0.002033,
+      "hotspot": 5.2687,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 121,
+      "time_s": 5.0,
+      "median_speed_px": 0.1932,
+      "speed_p95_px": 0.5188,
+      "mean_abs": 1.9289,
+      "p99": 15.0,
+      "fraction_over25": 0.001921,
+      "hotspot": 5.4171,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 122,
+      "time_s": 5.0417,
+      "median_speed_px": 0.1979,
+      "speed_p95_px": 0.4703,
+      "mean_abs": 1.6616,
+      "p99": 15.0,
+      "fraction_over25": 0.00188,
+      "hotspot": 5.2899,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 123,
+      "time_s": 5.0833,
+      "median_speed_px": 0.1912,
+      "speed_p95_px": 0.5091,
+      "mean_abs": 1.7795,
+      "p99": 14.5,
+      "fraction_over25": 0.002014,
+      "hotspot": 4.9521,
+      "tile_xy": [
+        14,
+        6
+      ]
+    },
+    {
+      "frame": 124,
+      "time_s": 5.125,
+      "median_speed_px": 0.1944,
+      "speed_p95_px": 0.5136,
+      "mean_abs": 1.6228,
+      "p99": 14.5,
+      "fraction_over25": 0.002126,
+      "hotspot": 5.1106,
+      "tile_xy": [
+        14,
+        6
+      ]
+    },
+    {
+      "frame": 125,
+      "time_s": 5.1667,
+      "median_speed_px": 0.1886,
+      "speed_p95_px": 0.4686,
+      "mean_abs": 1.8975,
+      "p99": 15.0,
+      "fraction_over25": 0.002174,
+      "hotspot": 5.662,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 126,
+      "time_s": 5.2083,
+      "median_speed_px": 0.1781,
+      "speed_p95_px": 0.5042,
+      "mean_abs": 1.5943,
+      "p99": 14.5,
+      "fraction_over25": 0.001905,
+      "hotspot": 4.8116,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 127,
+      "time_s": 5.25,
+      "median_speed_px": 0.1837,
+      "speed_p95_px": 0.447,
+      "mean_abs": 1.7276,
+      "p99": 14.5,
+      "fraction_over25": 0.002059,
+      "hotspot": 5.4284,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 128,
+      "time_s": 5.2917,
+      "median_speed_px": 0.1735,
+      "speed_p95_px": 0.4577,
+      "mean_abs": 1.5828,
+      "p99": 14.5,
+      "fraction_over25": 0.001892,
+      "hotspot": 5.188,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 129,
+      "time_s": 5.3333,
+      "median_speed_px": 0.17,
+      "speed_p95_px": 0.5041,
+      "mean_abs": 1.8439,
+      "p99": 14.5,
+      "fraction_over25": 0.001985,
+      "hotspot": 5.4516,
+      "tile_xy": [
+        14,
+        6
+      ]
+    },
+    {
+      "frame": 130,
+      "time_s": 5.375,
+      "median_speed_px": 0.157,
+      "speed_p95_px": 0.4583,
+      "mean_abs": 1.5495,
+      "p99": 14.0,
+      "fraction_over25": 0.001758,
+      "hotspot": 4.8844,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 131,
+      "time_s": 5.4167,
+      "median_speed_px": 0.1693,
+      "speed_p95_px": 0.481,
+      "mean_abs": 1.6812,
+      "p99": 14.0,
+      "fraction_over25": 0.001899,
+      "hotspot": 5.2561,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 132,
+      "time_s": 5.4583,
+      "median_speed_px": 0.1658,
+      "speed_p95_px": 0.4138,
+      "mean_abs": 1.5283,
+      "p99": 14.0,
+      "fraction_over25": 0.001688,
+      "hotspot": 5.1991,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 133,
+      "time_s": 5.5,
+      "median_speed_px": 0.1703,
+      "speed_p95_px": 0.4743,
+      "mean_abs": 1.7791,
+      "p99": 14.0,
+      "fraction_over25": 0.001755,
+      "hotspot": 5.7678,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 134,
+      "time_s": 5.5417,
+      "median_speed_px": 0.1553,
+      "speed_p95_px": 0.4467,
+      "mean_abs": 1.5243,
+      "p99": 13.5,
+      "fraction_over25": 0.001707,
+      "hotspot": 5.2375,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 135,
+      "time_s": 5.5833,
+      "median_speed_px": 0.1543,
+      "speed_p95_px": 0.4199,
+      "mean_abs": 1.6243,
+      "p99": 14.0,
+      "fraction_over25": 0.001758,
+      "hotspot": 5.1701,
+      "tile_xy": [
+        14,
+        6
+      ]
+    },
+    {
+      "frame": 136,
+      "time_s": 5.625,
+      "median_speed_px": 0.1475,
+      "speed_p95_px": 0.4371,
+      "mean_abs": 1.4758,
+      "p99": 13.5,
+      "fraction_over25": 0.001672,
+      "hotspot": 5.085,
+      "tile_xy": [
+        14,
+        1
+      ]
+    },
+    {
+      "frame": 137,
+      "time_s": 5.6667,
+      "median_speed_px": 0.1499,
+      "speed_p95_px": 0.388,
+      "mean_abs": 1.7285,
+      "p99": 14.0,
+      "fraction_over25": 0.001614,
+      "hotspot": 5.2513,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 138,
+      "time_s": 5.7083,
+      "median_speed_px": 0.1376,
+      "speed_p95_px": 0.4287,
+      "mean_abs": 1.463,
+      "p99": 13.5,
+      "fraction_over25": 0.001541,
+      "hotspot": 4.4288,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 139,
+      "time_s": 5.75,
+      "median_speed_px": 0.1395,
+      "speed_p95_px": 0.3963,
+      "mean_abs": 1.5635,
+      "p99": 13.5,
+      "fraction_over25": 0.001608,
+      "hotspot": 5.089,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 140,
+      "time_s": 5.7917,
+      "median_speed_px": 0.1342,
+      "speed_p95_px": 0.3725,
+      "mean_abs": 1.4074,
+      "p99": 13.0,
+      "fraction_over25": 0.001307,
+      "hotspot": 5.013,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 141,
+      "time_s": 5.8333,
+      "median_speed_px": 0.1334,
+      "speed_p95_px": 0.3717,
+      "mean_abs": 1.6598,
+      "p99": 13.5,
+      "fraction_over25": 0.001295,
+      "hotspot": 5.2096,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 142,
+      "time_s": 5.875,
+      "median_speed_px": 0.1427,
+      "speed_p95_px": 0.377,
+      "mean_abs": 1.3788,
+      "p99": 13.0,
+      "fraction_over25": 0.001311,
+      "hotspot": 4.9443,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 143,
+      "time_s": 5.9167,
+      "median_speed_px": 0.1246,
+      "speed_p95_px": 0.3434,
+      "mean_abs": 1.4901,
+      "p99": 13.0,
+      "fraction_over25": 0.001282,
+      "hotspot": 5.1643,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 144,
+      "time_s": 5.9583,
+      "median_speed_px": 0.1282,
+      "speed_p95_px": 0.3234,
+      "mean_abs": 1.337,
+      "p99": 12.5,
+      "fraction_over25": 0.001157,
+      "hotspot": 4.9969,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 145,
+      "time_s": 6.0,
+      "median_speed_px": 0.1279,
+      "speed_p95_px": 0.3382,
+      "mean_abs": 1.5942,
+      "p99": 13.0,
+      "fraction_over25": 0.001164,
+      "hotspot": 5.3455,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 146,
+      "time_s": 6.0417,
+      "median_speed_px": 0.1129,
+      "speed_p95_px": 0.318,
+      "mean_abs": 1.3014,
+      "p99": 12.0,
+      "fraction_over25": 0.000809,
+      "hotspot": 4.5832,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 147,
+      "time_s": 6.0833,
+      "median_speed_px": 0.1157,
+      "speed_p95_px": 0.3248,
+      "mean_abs": 1.3934,
+      "p99": 12.0,
+      "fraction_over25": 0.000742,
+      "hotspot": 4.926,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 148,
+      "time_s": 6.125,
+      "median_speed_px": 0.1132,
+      "speed_p95_px": 0.3368,
+      "mean_abs": 1.2623,
+      "p99": 11.5,
+      "fraction_over25": 0.000751,
+      "hotspot": 4.6246,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 149,
+      "time_s": 6.1667,
+      "median_speed_px": 0.1234,
+      "speed_p95_px": 0.3335,
+      "mean_abs": 1.5165,
+      "p99": 12.5,
+      "fraction_over25": 0.00071,
+      "hotspot": 4.9525,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 150,
+      "time_s": 6.2083,
+      "median_speed_px": 0.1165,
+      "speed_p95_px": 0.3189,
+      "mean_abs": 1.2646,
+      "p99": 12.0,
+      "fraction_over25": 0.00071,
+      "hotspot": 4.7928,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 151,
+      "time_s": 6.25,
+      "median_speed_px": 0.1055,
+      "speed_p95_px": 0.2992,
+      "mean_abs": 1.3787,
+      "p99": 12.0,
+      "fraction_over25": 0.000738,
+      "hotspot": 4.8625,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 152,
+      "time_s": 6.2917,
+      "median_speed_px": 0.1079,
+      "speed_p95_px": 0.289,
+      "mean_abs": 1.2383,
+      "p99": 11.5,
+      "fraction_over25": 0.000655,
+      "hotspot": 4.9227,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 153,
+      "time_s": 6.3333,
+      "median_speed_px": 0.1105,
+      "speed_p95_px": 0.2856,
+      "mean_abs": 1.4801,
+      "p99": 12.0,
+      "fraction_over25": 0.000694,
+      "hotspot": 5.4888,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 154,
+      "time_s": 6.375,
+      "median_speed_px": 0.1024,
+      "speed_p95_px": 0.2877,
+      "mean_abs": 1.2103,
+      "p99": 11.5,
+      "fraction_over25": 0.000515,
+      "hotspot": 4.5545,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 155,
+      "time_s": 6.4167,
+      "median_speed_px": 0.0981,
+      "speed_p95_px": 0.2869,
+      "mean_abs": 1.2915,
+      "p99": 11.5,
+      "fraction_over25": 0.000489,
+      "hotspot": 4.932,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 156,
+      "time_s": 6.4583,
+      "median_speed_px": 0.0941,
+      "speed_p95_px": 0.2641,
+      "mean_abs": 1.1636,
+      "p99": 11.0,
+      "fraction_over25": 0.000412,
+      "hotspot": 4.6015,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 157,
+      "time_s": 6.5,
+      "median_speed_px": 0.0947,
+      "speed_p95_px": 0.2577,
+      "mean_abs": 1.3863,
+      "p99": 11.5,
+      "fraction_over25": 0.00055,
+      "hotspot": 5.1712,
+      "tile_xy": [
+        13,
+        8
+      ]
+    },
+    {
+      "frame": 158,
+      "time_s": 6.5417,
+      "median_speed_px": 0.0858,
+      "speed_p95_px": 0.2693,
+      "mean_abs": 1.1029,
+      "p99": 10.5,
+      "fraction_over25": 0.000419,
+      "hotspot": 4.3689,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 159,
+      "time_s": 6.5833,
+      "median_speed_px": 0.0897,
+      "speed_p95_px": 0.2504,
+      "mean_abs": 1.2013,
+      "p99": 10.5,
+      "fraction_over25": 0.000374,
+      "hotspot": 4.9005,
+      "tile_xy": [
+        13,
+        8
+      ]
+    },
+    {
+      "frame": 160,
+      "time_s": 6.625,
+      "median_speed_px": 0.0928,
+      "speed_p95_px": 0.2654,
+      "mean_abs": 1.1001,
+      "p99": 10.5,
+      "fraction_over25": 0.000358,
+      "hotspot": 4.5386,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 161,
+      "time_s": 6.6667,
+      "median_speed_px": 0.1025,
+      "speed_p95_px": 0.3005,
+      "mean_abs": 1.4283,
+      "p99": 11.5,
+      "fraction_over25": 0.00062,
+      "hotspot": 5.1165,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 162,
+      "time_s": 6.7083,
+      "median_speed_px": 0.1125,
+      "speed_p95_px": 0.3056,
+      "mean_abs": 1.223,
+      "p99": 11.5,
+      "fraction_over25": 0.000601,
+      "hotspot": 4.9699,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 163,
+      "time_s": 6.75,
+      "median_speed_px": 0.1195,
+      "speed_p95_px": 0.3738,
+      "mean_abs": 1.4272,
+      "p99": 12.5,
+      "fraction_over25": 0.000812,
+      "hotspot": 5.3619,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 164,
+      "time_s": 6.7917,
+      "median_speed_px": 0.1219,
+      "speed_p95_px": 0.3313,
+      "mean_abs": 1.3231,
+      "p99": 12.5,
+      "fraction_over25": 0.000853,
+      "hotspot": 5.298,
+      "tile_xy": [
+        13,
+        8
+      ]
+    },
+    {
+      "frame": 165,
+      "time_s": 6.8333,
+      "median_speed_px": 0.0836,
+      "speed_p95_px": 0.2845,
+      "mean_abs": 1.4694,
+      "p99": 12.5,
+      "fraction_over25": 0.000706,
+      "hotspot": 5.356,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 166,
+      "time_s": 6.875,
+      "median_speed_px": 0.0674,
+      "speed_p95_px": 0.245,
+      "mean_abs": 1.1897,
+      "p99": 11.0,
+      "fraction_over25": 0.000406,
+      "hotspot": 4.6662,
+      "tile_xy": [
+        13,
+        6
+      ]
+    },
+    {
+      "frame": 167,
+      "time_s": 6.9167,
+      "median_speed_px": 0.0369,
+      "speed_p95_px": 0.1137,
+      "mean_abs": 0.9266,
+      "p99": 9.0,
+      "fraction_over25": 0.000157,
+      "hotspot": 4.1182,
+      "tile_xy": [
+        13,
+        8
+      ]
+    }
+  ]
+}

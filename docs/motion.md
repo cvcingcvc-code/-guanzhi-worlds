@@ -266,3 +266,26 @@ scripts/print-take.sh build/series-A build/copy-A build/graded-A evidence/v3/S85
 | [C](../evidence/finish/paired-C/lantern.mp4) · [来源](../evidence/finish/paired-C/receipt.json) | 0.146 → 0.201 | 6.52 → 6.23 |
 
 均为 0–255 码值，三条原片和三条发行版的 H.264、BT.709 标记与时间戳已经核对，无重复帧。六帧试验中，A、C 的局部峰值下降，相邻平均亮度最大变化却略高，尤其需检查首尾过渡。B 只调色，朱墙前的雪迹仍存在。跟随相机观察的窗口、檐雪、朱漆与炉铜等局部见 [A](../evidence/finish/paired/surfaces/patches.png)、[B](../evidence/finish/paired-B/surfaces/patches.png)、[C](../evidence/finish/paired-C/surfaces/patches.png)。原片和发行版都可以从各自目录查看。后续完整运镜的统计单列。
+
+## 第一条完整七秒小样 · S70
+
+[在线观看或下载 MP4](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/codex/snow-courtyard/evidence/motion/S70/flight.mp4) · [逐帧记录](../evidence/motion/S70/frames.jsonl) · [实际轨迹](../evidence/motion/surfaces/S70/trajectory.json) · [核验](../evidence/motion/S70/check.json) · [解码](../evidence/motion/S70/decode.json) · [局部变化](../evidence/motion/S70/flow.json)
+
+![首尾、等距补帧位与峰值处抽图](../evidence/motion/S70/review/time.jpg)
+
+相机在 7 秒内移动 43.99 米，先缓后快，在临近中轴时再放缓。首段前门占据较多画面，随着相机升起，桥面与月台之间的积雪庭院显露出来。首只雁在左上方入画，最靠后的雁在右上方离开。首尾均有无雁的净画面可供剪辑。第 46–153 帧之间有雁体中心进入画幅。[入画](../evidence/motion/S70/first.png)、[出画](../evidence/motion/S70/last.png)为实片连续裁切。翼尖比中心更早出现或稍晚离开。
+
+- Cycles CPU，768×432，5 样、两次反弹、运动模糊快门 0.41，24 fps。168 个唯一原帧与 168 个镜头位置，解码时间戳每帧恰为 1/24 秒，未出现相邻重复。H.264 文件 3,594,311 字节。全程未做时间处理和额外调色。单帧并行环境下墙钟中位 54.965 秒，峰值 RSS 4164.07 MiB，包含其他并发任务的竞争。
+- 与工程独立复开后的位置和焦点一致，转角最大差约 0.000012°，速度 1.02–8.78 m/s。曝光恒定，连续相机位置间线段未穿过几何体。近裁面 0.1 米，抽样射线最近命中约 312.72 米。仅能反映所采路径与射线。
+- 全画面平均亮度变化最大 0.247/255，发生在第 113 帧，[此处的连续原图裁切](../evidence/motion/S70/review/contrast.png)可见雁掠过浅色远殿，裁切左上为 (389,20)，每格 142×80，110–115 帧。没有整幅突闪。第 85 帧右侧的[冬树与瓦](../evidence/motion/S70/review/motion.png)局部补偿残差 6.63/255，树梢仍有轻微跳动。[六处表面](../evidence/motion/S70/surfaces/patches.png)全部跟踪了 168 帧，泥金竖线峰值 3.25/255，其余小于 1/255。
+- 这条晴雪机位没有下落的粒子，降雪另由 B 检查。小样用于确认轨迹与节奏，低采样的檐线和雁翼仍偏软。完整小样通过内部复核，进入 P7。S85 中轴、S55 西城、S82 灯廊三个 720p 母片继续实渲。
+
+```bash
+python3 scripts/restore.py S70
+scripts/cloud.sh scripts/take.py checkpoints/S70.blend build/axis-test --width 768 --samples 5 --bounces 2 --frames 82:87,1:81,88:168
+track=evidence/motion/surfaces/S70/trajectory.json
+scripts/cloud.sh scripts/master.py build/axis-test build/flight flight 168 --trajectory "$track"
+scripts/cloud.sh scripts/verify_take.py build/flight flight.mp4 "$track" --out build/flight/check.json
+scripts/cloud.sh scripts/flow.py build/flight/flight.mp4 build/flight/flow.json
+scripts/cloud.sh scripts/timegrid.py build/flight build/flight/review
+```
