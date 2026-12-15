@@ -38,7 +38,7 @@ def towel(k,m,start,reach):
         previous=row
 
 
-def goods():
+def goods(strands=False):
     g=group('47 · 埠上人家')
     data=bpy.data.materials
     m={key:data[name] for key,name in [('reed','箍篾 · 老竹'),('joint','箍篾 · 淡竹'),('rope','竹篾'),
@@ -46,6 +46,9 @@ def goods():
     m['blue']=finish('蓝印 · 花布',(.012,.052,.094),.771)
     m['cotton']=finish('蓝印 · 棉线',(.452,.557,.513),.647)
     hemp=finish('苎麻缆',(.207,.115,.046),.723)
+    if strands:
+        hemp=[finish('苎麻缆 · '+str(j),rgb,.676) for j,rgb in enumerate(
+               [(.187,.084,.032),(.365,.196,.081),(.252,.145,.059)])]
     citrus=[finish('柑'+str(j),color,.419) for j,color in enumerate(
         [(.433,.112,.011),(.782,.236,.014),(.461,.213,.028),(.636,.17,.005)])]
     for key in ((1,4),(-1,3)):
@@ -73,9 +76,9 @@ def goods():
             towel(w,m,p+X*.041,.422)
             basket(k,m,c+Y*1.293,.195,.147)
         else:
-            box=c+Y*.552
+            box=c+Y*(.635 if strands else .552)
             basket(k,m,box,.266,.244)
-            basket(k,m,c+Y*1.016+X*.099,.148,.266,False)
+            basket(k,m,c+Y*(1.112 if strands else 1.016)+X*.099,.148,.266,False)
             rng=Random(3991)
             for n,r,z in [(12,.201,.232),(7,.126,.283),(3,.053,.326)]:
                 for j in range(n):
@@ -84,15 +87,70 @@ def goods():
                     k.ball(box+V((r*cos(t),r*sin(t),z+rng.uniform(-.014,.014))),(rad,rad,rad*.916),
                            rng.choice(citrus),11,7)
         pile=c+X*(s*.203)-Y*.168
-        # Continue from the last existing turn above the water onto the bullnose of the quay.
-        path=[pile+V((.126*cos(t),.126*sin(t),.128+.006*t)) for t in (TAU*j/21 for j in range(22))]
-        catch=c-X*.056*s+Y*.204
-        path.extend([c+V((.127,.008,.092)),c+V((.082,.091,.036)),c+V((.069,.182,.019))])
-        for j in range(297):
-            t=TAU*j/37
-            r=.092+.00325*t
-            path.append(catch+V((r*cos(t),r*.738*sin(t),.015+.003*sin(3*t))))
-        cord.tube(path,.0091,hemp,7)
+        if strands:
+            rig(b,g,pile,key,hemp)
+        else:
+            # Continue from the last existing turn above the water onto the bullnose of the quay.
+            path=[pile+V((.126*cos(t),.126*sin(t),.128+.006*t)) for t in (TAU*j/21 for j in range(22))]
+            catch=c-X*.056*s+Y*.204
+            path.extend([c+V((.127,.008,.092)),c+V((.082,.091,.036)),c+V((.069,.182,.019))])
+            for j in range(297):
+                t=TAU*j/37
+                r=.092+.00325*t
+                path.append(catch+V((r*cos(t),r*.738*sin(t),.015+.003*sin(3*t))))
+            cord.tube(path,.0091,hemp,7)
         b.place(k.finish(b.prefix+'扁担、盆箍与笸箩',g))
         b.place(w.finish(b.prefix+'蓝布手巾',g))
         b.place(cord.finish(b.prefix+'桩脚盘缆',g))
+
+
+def twisted(k,path,mats):
+    # Use arclength, a transported frame and a near-constant lay length.
+    import numpy as np
+    pts=np.array(path)
+    s=np.r_[0.,np.cumsum(np.linalg.norm(np.diff(pts,axis=0),axis=1))]
+    u=np.linspace(0.,s[-1],int(s[-1]/.006)+1)
+    smooth=np.stack([np.interp(u,s,pts[:,j]) for j in range(3)],axis=1)
+    for _ in range(5):smooth[1:-1]=smooth[1:-1]*.51+.245*(smooth[:-2]+smooth[2:])
+    centres=[V(p) for p in smooth]
+    strands=[[] for _ in range(3)]
+    v=Z.copy()
+    for i,c in enumerate(centres):
+        d=(centres[min(i+1,len(centres)-1)]-centres[max(i-1,0)]).normalized()
+        v=(v-d*v.dot(d)).normalized()
+        w=d.cross(v)
+        for j,line in enumerate(strands):
+            theta=TAU*(j/3+u[i]/.084)
+            line.append(c+.0056*(v*cos(theta)+w*sin(theta)))
+    for j,line in enumerate(strands):k.tube(line,.00594,mats[j],6)
+
+
+def rig(b,g,pile,key,hemp):
+    import bmesh
+    post=bpy.data.objects[b.prefix+'系舟 · 桩与墩']
+    mesh=bmesh.new()
+    mesh.from_mesh(post.data)
+    slot=post.data.materials.find('竹篾')
+    remove={v for f in mesh.faces if f.material_index==slot for v in f.verts}
+    if len(remove)!=324:raise ValueError((b.prefix,len(remove)))
+    bmesh.ops.delete(mesh,geom=list(remove),context='VERTS')
+    mesh.to_mesh(post.data)
+    mesh.free()
+    # Fang and heel overlap above and below, with the irons free of the cable.
+    c,r=V(pile),.124
+    path=[c+V((.201,-.132,.138)),c+V((.159,-.1,.16)),c+V((.126,-.043,.174))]
+    for j in range(209):
+        t=TAU*(j/48)
+        path.append(c+V((r*cos(t),r*sin(t),.177-.024*j/48)))
+    start=path[-1]
+    p=V((c.x-.203*key[0],c.y+.36,c.z+.012))
+    for j in range(1,18):
+        v=j/18
+        path.append(start.lerp(p+X*.064,v)+Z*(.017*sin(pi*v)))
+    for j in range(217):
+        t=TAU*j/36
+        r=.064+.00423*t
+        path.append(p+V((r*cos(t),r*.899*sin(t),.004*sin(3*t))))
+    cord=Mesh()
+    twisted(cord,path,hemp)
+    b.place(cord.finish(b.prefix+'系舟 · 三股苎麻',g))

@@ -200,3 +200,5 @@ scripts/cloud.sh scripts/arborqa.py build/wind/J40.blend build/wind/tree.json
 **J42 · 潮间藓**　J41 踏步的草重复，水位与石缝脱节，远看草根漂在黑水上。按各自的湿度与缝宽保留两处缺口，沿潮线混合粗、细藓斑，在原石材节点后叠加。看[西侧](../evidence/jiangnan/J42/J-steps.png)第一段石阶与[东侧](../evidence/jiangnan/J42/J-tide.png)高差最明显的一级，现在能从干石读到潮湿处。[固定相机裁区](../evidence/jiangnan/J42/steps.json)外变化极小。[东廊](../evidence/jiangnan/J42/J-back.png)仍能辨认三座远灯。选这一版，西岸绿色在近景略亮，下一步核对与器物的关系。
 
 **J43 · 浣衣和早市**　新拍的[西埠](../evidence/jiangnan/J42b/J-washday.png)与[东埠](../evidence/jiangnan/J42b/J-citrus.png)除了木桩很难区分，石板空，近机缺少日常器物提供尺度。西侧放洗衣的[木盆和蓝布](../evidence/jiangnan/J43/J-washday.png)，东侧加一大一小两篓和[几层柑子](../evidence/jiangnan/J43/J-citrus.png)。在[主画面](../evidence/jiangnan/J43/J-back.png)中小小一篮从柱旁露出，和船头的暖色相呼应。取用。新问题是桩上粗绳太光滑，绕法对不上，盆和杆也显新。
+
+**J44 · 三股缆**　木桩原来只有浅色圆环，缆绳断开，果篮挤到缆圈。去掉这两处的旧圆环，按弧长连续绞合三股麻绳，从木桩绕到石板上。比较[西侧](../evidence/jiangnan/J44/J-washday.png)的窄阴影与[东侧](../evidence/jiangnan/J44/J-citrus.png)的线头，选绞合式。用 J40 单独重建道具后做[几何复核](../evidence/jiangnan/J44/seat.json)。绕线撞到木桩和石面，最低处压进石面约 3.3 mm，蓝布与横杆最近还有 6.47 mm。下轮修正这些接触。
