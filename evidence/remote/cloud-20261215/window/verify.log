@@ -1,0 +1,81 @@
+OK [0.90ms] parts=4
+- jambs: V=16 F=12 WT=ok NM=0 B=0 g=0 vol=0.047 bbox=[-0.72,-0.06,0.00]..[0.72,0.06,2.16] size=[1.44,0.12,2.16]
+  tags: back(2) bottom(2) front(2) left(2) right(2) top(2)
+- rails: V=16 F=12 WT=ok NM=0 B=0 g=0 vol=0.027 bbox=[-0.63,-0.06,0.00]..[0.63,0.06,2.16] size=[1.26,0.12,2.16]
+  tags: back(2) bottom(2) front(2) left(2) right(2) top(2)
+- rungs: V=64 F=48 WT=ok NM=0 B=0 g=0 vol=0.016 bbox=[-0.63,0.00,0.29]..[0.63,0.04,1.87] size=[1.26,0.04,1.58]
+  tags: back(8) bottom(8) front(8) left(8) right(8) top(8)
+- stiles: V=40 F=30 WT=ok NM=0 B=0 g=0 vol=0.016 bbox=[-0.44,-0.04,0.09]..[0.44,0.00,2.07] size=[0.88,0.04,1.98]
+  tags: back(5) bottom(5) front(5) left(5) right(5) top(5)
+diff: +jambs (vol=0.047); +rails (vol=0.027); +rungs (vol=0.016); +stiles (vol=0.016)
+meshkit create ms 1.385
+INFO Draco mesh compression is available, use library at /workspace/scratch/bpy45/lib/python3.11/site-packages/bpy/4.5/scripts/addons_core/io_scene_gltf2/libextern_draco.so
+04:54:05 | INFO: Starting glTF 2.0 export
+04:54:05 | INFO: Extracting primitive: jambs
+04:54:05 | INFO: Primitives created: 1
+04:54:05 | INFO: Extracting primitive: rails
+04:54:05 | INFO: Primitives created: 1
+04:54:05 | INFO: Extracting primitive: stiles
+04:54:05 | INFO: Primitives created: 1
+04:54:05 | INFO: Extracting primitive: rungs
+04:54:05 | INFO: Primitives created: 1
+04:54:05 | INFO: Finished glTF 2.0 export in 0.006296634674072266 s
+
+OK [1.60ms] parts=4
+- jambs: V=16 F=12 WT=ok NM=0 B=0 g=0 vol=0.047 bbox=[-0.72,-0.06,0.00]..[0.72,0.06,2.16] size=[1.44,0.12,2.16]
+  tags: back(2) bottom(2) front(2) left(2) right(2) top(2)
+- rails: V=16 F=12 WT=ok NM=0 B=0 g=0 vol=0.027 bbox=[-0.63,-0.06,0.00]..[0.63,0.06,2.16] size=[1.26,0.12,2.16]
+  tags: back(2) bottom(2) front(2) left(2) right(2) top(2)
+- rungs: V=64 F=48 WT=ok NM=0 B=0 g=0 vol=0.016 bbox=[-0.63,0.00,0.29]..[0.63,0.04,1.87] size=[1.26,0.04,1.58]
+  tags: back(8) bottom(8) front(8) left(8) right(8) top(8)
+- stiles: V=40 F=30 WT=ok NM=0 B=0 g=0 vol=0.016 bbox=[-0.44,-0.04,0.09]..[0.44,0.00,2.07] size=[0.88,0.04,1.98]
+  tags: back(5) bottom(5) front(5) left(5) right(5) top(5)
+diff: +jambs (vol=0.047); +rails (vol=0.027); +rungs (vol=0.016); +stiles (vol=0.016)
+meshkit create ms 1.138
+INFO Draco mesh compression is available, use library at /workspace/scratch/bpy45/lib/python3.11/site-packages/bpy/4.5/scripts/addons_core/io_scene_gltf2/libextern_draco.so
+04:54:05 | INFO: Starting glTF 2.0 export
+04:54:05 | INFO: Extracting primitive: jambs
+04:54:05 | INFO: Primitives created: 1
+04:54:05 | INFO: Extracting primitive: rails
+04:54:05 | INFO: Primitives created: 1
+04:54:05 | INFO: Extracting primitive: stiles
+04:54:05 | INFO: Primitives created: 1
+04:54:05 | INFO: Extracting primitive: rungs
+04:54:05 | INFO: Primitives created: 1
+04:54:05 | INFO: Finished glTF 2.0 export in 0.007401943206787109 s
+
+OK [2.65ms] parts=4
+- jambs: V=16 F=12 WT=ok NM=0 B=0 g=0 vol=0.047 bbox=[-0.72,-0.06,0.00]..[0.72,0.06,2.16] size=[1.44,0.12,2.16]
+  tags: back(2) bottom(2) front(2) left(2) right(2) top(2)
+- rails: V=16 F=12 WT=ok NM=0 B=0 g=0 vol=0.027 bbox=[-0.63,-0.06,0.00]..[0.63,0.06,2.16] size=[1.26,0.12,2.16]
+  tags: back(2) bottom(2) front(2) left(2) right(2) top(2)
+- rungs: V=64 F=48 WT=ok NM=0 B=0 g=0 vol=0.016 bbox=[-0.63,0.00,0.29]..[0.63,0.04,1.87] size=[1.26,0.04,1.58]
+  tags: back(8) bottom(8) front(8) left(8) right(8) top(8)
+- stiles: V=40 F=30 WT=ok NM=0 B=0 g=0 vol=0.016 bbox=[-0.44,-0.04,0.09]..[0.44,0.00,2.07] size=[0.88,0.04,1.98]
+  tags: back(5) bottom(5) front(5) left(5) right(5) top(5)
+diff: +jambs (vol=0.047); +rails (vol=0.027); +rungs (vol=0.016); +stiles (vol=0.016)
+meshkit create ms 1.224
+INFO Draco mesh compression is available, use library at /workspace/scratch/bpy45/lib/python3.11/site-packages/bpy/4.5/scripts/addons_core/io_scene_gltf2/libextern_draco.so
+04:54:06 | INFO: Starting glTF 2.0 export
+04:54:06 | INFO: Extracting primitive: jambs
+04:54:06 | INFO: Primitives created: 1
+04:54:06 | INFO: Extracting primitive: rails
+04:54:06 | INFO: Primitives created: 1
+04:54:06 | INFO: Extracting primitive: stiles
+04:54:06 | INFO: Primitives created: 1
+04:54:06 | INFO: Extracting primitive: rungs
+04:54:06 | INFO: Primitives created: 1
+04:54:06 | INFO: Finished glTF 2.0 export in 0.01217198371887207 s
+
+04:54:07 | INFO: Data are loaded, start creating Blender stuff
+04:54:07 | INFO: Blender create Mesh node jambs
+04:54:07 | INFO: Blender create Mesh node rails
+04:54:07 | INFO: Blender create Mesh node rungs
+04:54:07 | INFO: Blender create Mesh node stiles
+04:54:07 | INFO: glTF import finished in 0.01s
+04:54:07 | INFO: Data are loaded, start creating Blender stuff
+04:54:07 | INFO: Blender create Mesh node jambs
+04:54:07 | INFO: Blender create Mesh node rails
+04:54:07 | INFO: Blender create Mesh node stiles
+04:54:07 | INFO: Blender create Mesh node rungs
+04:54:07 | INFO: glTF import finished in 0.02s

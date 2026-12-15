@@ -1,0 +1,70 @@
+{
+  "sculta": [
+    {
+      "ms": 3.316,
+      "rss_mib": 15.98
+    },
+    {
+      "ms": 4.046,
+      "rss_mib": 15.98
+    },
+    {
+      "ms": 7.14,
+      "rss_mib": 15.98
+    }
+  ],
+  "meshkit": [
+    {
+      "ms": 737.978,
+      "rss_mib": 326.12
+    },
+    {
+      "ms": 647.375,
+      "rss_mib": 330.3
+    },
+    {
+      "ms": 750.758,
+      "rss_mib": 330.09
+    }
+  ],
+  "sculta_version": "sculta 0.4.7",
+  "blender": "4.5.17 LTS",
+  "bytes": {
+    "meshkit": 13700,
+    "sculta": 14336
+  },
+  "lint": {
+    "boolean_approximate": false,
+    "clean": true,
+    "contacts": [
+      {
+        "a": "jambs",
+        "b": "rails",
+        "kind": "FlushContact",
+        "min_distance": 0.0
+      },
+      {
+        "a": "jambs",
+        "b": "rungs",
+        "kind": "FlushContact",
+        "min_distance": 0.0
+      },
+      {
+        "a": "rails",
+        "b": "stiles",
+        "kind": "FlushContact",
+        "min_distance": 0.0
+      },
+      {
+        "a": "rungs",
+        "b": "stiles",
+        "kind": "FlushContact",
+        "min_distance": 0.0
+      }
+    ],
+    "findings": [],
+    "warnings": []
+  },
+  "matched_unique_world_positions": 136,
+  "triangles": 204
+}
