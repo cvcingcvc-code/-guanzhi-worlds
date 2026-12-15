@@ -219,3 +219,56 @@ zstd -dc build/j112-saved/J112P.blend | cmp - checkpoints/J112P.blend
 |![瓷白](../evidence/jiangnan/J112P/R02/J-porcelain.png)|![暖纸色](../evidence/jiangnan/J112P/R04/J-porcelain.png)|
 
 R04 在甲板和瓦面留下较多暖色，左侧白墙也偏黄。选 R02，明处保留雨天暖灰，右边青蓝水面和灯影分开。在近岸仍然能辨出果篮边和栏杆绞纹，白墙上的细流痕、石阶和橹尖转入高清审图。
+
+## J113 · 舟子回到近处
+
+J109 左缘有一截悬空的廊柱，南岸灯窗少了一段，橹尖离下沿太近。先降低相机，向水里移出半步。以下五轮保持 J91 的原航道、南岸新屋、方位 19.74°、第 84 帧、496 × 279、4 样、3 次反弹，改变的量在每轮单列。
+
+|[原机位](../evidence/jiangnan/J109/frames.jsonl)|[水边](../evidence/jiangnan/J113/frames.jsonl)|[纤道](../evidence/jiangnan/J113/J-towpath.png)|
+|---|---|---|
+|![原](../evidence/jiangnan/J109/J-starboard.png)|![低机位](../evidence/jiangnan/J113/J-weir.png)|![纤道](../evidence/jiangnan/J113/J-towpath.png)|
+
+水边没有左侧断柱，橹尖下面的水面也多了。纤道低处仍然太贴边。原来另选的一个相机名 J-scull 与旧分镜重名，读回发现[实际用了旧机位](../evidence/jiangnan/J113/J-scull.png)，这幅不能当新机位对照。
+
+## J114 · 抬头能否看清山
+
+低处的桥背有些平，山只露出一角，斗笠和窗柱还相接。补拍上轮因重名漏掉的斜角。新机位 [J-sweep](../evidence/jiangnan/J114/J-sweep.png) 高 2.322 米，左侧多出两层山脊，代价是船夫的头和石桥的下坡方向重叠，脚下水面变少。暂保留两个角度查光。
+
+## J115 · 降低斜照功率
+
+重点是船板沿篷边的橘色过强，其次是桥背受光连成一段，右边墙面亮过后窗。只降物理光源功率 2.784 → 2.021，曝光不变。
+
+|高度|修改前|修改后|
+|---|---|---|
+|1.591 米|![原](../evidence/jiangnan/J113/J-weir.png)|![改](../evidence/jiangnan/J115/J-weir.png)|
+|2.322 米|![原](../evidence/jiangnan/J114/J-sweep.png)|![改](../evidence/jiangnan/J115/J-sweep.png)|
+
+两张船篷的褐色都降下来，暖窗占得住右边。高角度还是把橹尖压向下边，低位留下更长的倒影。取低位。
+
+## J116 · 从左岸和右岸再各移一步
+
+剩下的问题是斗笠和檐柱粘连，桥洞偏左，船尾与石桩撞在同一条线上。先从机位找空隙。
+
+|[向左](../evidence/jiangnan/J116/frames.jsonl)|[向右](../evidence/jiangnan/J116/frames.jsonl)|
+|---|---|
+|![近湾](../evidence/jiangnan/J116/J-creek.png)|![码头](../evidence/jiangnan/J116/J-wharf.png)|
+
+向左，桥洞被切得更多，斗笠仍有竖线。向右，石阶退到画外，橹的位置反而更低。两张都没有超过 J115。改动船而保留水边的岸线。
+
+## J117 · 顺航道等船
+
+仍是檐柱贴帽顶，船头灯刚擦过柳梢，船侧与石桩太近。保留 J115 的相机和光线，沿原曲线将起始偏移从 −15.862 米移至 −16.573 米，同时更新尾迹与橹叶切水点。两幅都在同一帧截取。
+
+|J115|J117|
+|---|---|
+|![原](../evidence/jiangnan/J115/J-weir.png)|![船靠近](../evidence/jiangnan/J117/J-weir.png)|
+
+斗笠移到柱间，左窗后的暗面使帽沿轮廓更清楚。船头灯比原来靠右，留下一条较完整的金色反光。代价是橹尖离下沿略近，船尾衣服和背后的木墙都偏暗。
+
+### 第五次复盘 · J113–J117
+
+取 J117 的水边，和 J112P 的高处一起看。前者说明人、橹与石阶的大小，后者能看出河湾如何变窄。试拍证实左右换机位会牺牲船头或石阶。在同机位上调整船经过檐柱的时刻，比继续换相机更合适。转入高分辨率后检查握橹、瓦面、阶角和倒影。既有运镜的航速和相位未改。
+
+```bash
+scripts/cloud.sh scripts/river.py build/j117-saved J-weir --base J91 --revision 117 --id J117P --frames 84 --width 800 --samples 10 --bounces 3 --station -16.573 --save
+```

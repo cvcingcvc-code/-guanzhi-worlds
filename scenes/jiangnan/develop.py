@@ -176,9 +176,13 @@ def apply(sc,opts,shots,base,signature):
         from .south import stair_light
         settings['keeper']=stair_light(sc,opts.revision)
     if old<108<=opts.revision:settings['south']['lattice']=True
-    if old<opts.revision and opts.revision in (107,109,110,111,112):
+    azimuth={107:149.54,109:19.74,110:-152.1,111:-8.38,112:-15.74}
+    if old<opts.revision and (opts.revision in azimuth or opts.revision>=113):
         from .south import raking
-        settings['rake']=raking(sc,settings,{107:149.54,109:19.74,110:-152.1,111:-8.38,112:-15.74}[opts.revision])
+        settings['rake']=raking(sc,settings,azimuth.get(opts.revision,19.74))
+    if old<115<=opts.revision:
+        sc.objects['斜照'].data.energy=2.021
+        settings['weather']['power']=2.021
     if sc.camera.name in ('J-archway','J-stern'):
         from .glide import animate
         animate(sc,opts)
