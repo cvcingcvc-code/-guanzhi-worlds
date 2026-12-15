@@ -4,11 +4,15 @@
 
 ![万重宫阙](showcase/stills/snow/A/A-rise.png)
 
-[高清静帧](showcase/stills/) · [结构拆解](docs/structure.md) · [S70 中轴雁行](docs/snapshots/S70.json) · [S68 灯廊](docs/snapshots/S68.json)
+[高清静帧](showcase/stills/) · [结构拆解](docs/structure.md) · [材质拆解](docs/materials.md) · [S70 中轴雁行](docs/snapshots/S70.json) · [S68 灯廊](docs/snapshots/S68.json)
 
-| 西城台 · 试拍 | 承霁殿灯廊 · 试拍 |
+| 西城台 · 高清 | 承霁殿灯廊 · 试拍 |
 |---|---|
-| ![](evidence/v3/S55/B-gallery-0084.png) | ![](evidence/v3/S68/C-lantern-0082.png) |
+| ![](showcase/stills/snow/B/B-gallery.png) | ![](evidence/v3/S68/C-lantern-0082.png) |
+
+| [引凤与琉璃](docs/snapshots/S80.json) | [同模材质](docs/materials.md) |
+|---|---|
+| ![](evidence/v3/S80/D-sky.png) | ![](evidence/studies/palette/v3/Enamel.png) |
 
 **P3 · 正殿、台基、宫门和三桥**　[结构工程](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/9683633e60fdc45a70bd5fe6d9833ce3f7870baa/evidence/v3/S20.blend) · [实图与复盘](docs/production.md) · [当前状态](PROJECT_STATE.md)
 

@@ -26,3 +26,19 @@
 | ![旧灯位](../evidence/v3/S27/Gallery.png) | ![按柱网定位](../evidence/v3/S28/Gallery.png) | 依照开间和灯冠半径重排，留下雀替余量 |
 
 近处积雪使用有厚度的网格。扫过的路径、背风的柱脚与阶石各有边界。远屋沿用独立的[坡面程序](../scenes/v3/outer_snow.py)，中轴片中另对十片屋面作[差异调整](../scenes/v3/snowpatch.py)。这套做法是为指定镜头控制形状，没有求解整片皇城的积雪物理。灯廊近景、远眺与坐兽插镜分别保留各自版本。
+
+## 三张试样
+
+| 初试 | 同光换型 | 只调曝光 |
+|---|---|---|
+| ![](../evidence/studies/palette/v1/Enamel.png) | ![](../evidence/studies/palette/v2/Enamel.png) | ![](../evidence/studies/palette/v3/Enamel.png) |
+
+各轮用 640×360、8 样、5 次反弹和同一个随机种子。第一张的外圈过浅，雪高光接近白板，铜和金釉在照灯处略显类似。第二张在中间隆起和唇口之间做凹槽，把十六片外瓣抬起，暗缝已经能读，铜斑也与金釉有所区别。雪和离灯较近的瓦釉偏亮，灰石的差别靠近小图的分辨限。第三张只改相机曝光，从 +0.013 EV 收到 −0.365 EV，保留了雪面亮部，代价是炉铜下半面更暗。留第三张的布光与型面。继续放大判断。
+
+试样由脚本 `scripts/swatches.py` 独立生成，没有把原建筑重新上色。以下命令可在授权云端用已恢复的 S68 复查。
+
+```bash
+python3 scripts/restore.py S68
+scripts/cloud.sh scripts/swatches.py build/relief --variant 3 --width 1536 --samples 20 --save
+scripts/cloud.sh scripts/audit_frames.py build/relief
+```

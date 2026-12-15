@@ -45,3 +45,4 @@
 - 2026-12-15 · P6 [S61–S65](production.md) 风摆、移轨、檐下扫雪、朱柱与铺地。保留 [S65](snapshots/S65.json)。
 - 2026-12-15 · P6 [S66–S70](production.md) 雁群振翼、阶梯承托、单独调整十片雪网。[S68](snapshots/S68.json) 取代 S65，动镜选 [S70](snapshots/S70.json)。[当前静帧](../showcase/stills/)。
 - 2026-12-15 · P6 [S71–S75](production.md) 新制引凤、六兽和接缝套口，南檐另测[瓦当近景](../evidence/v3/S76/D-petal.png)。[高清 A 和 B](../showcase/stills/) 与[灯廊连帧证据](motion.md)。
+- 2026-12-15 · P6 [S76–S80](production.md) 瓦当尖垂、檐冰、引凤云托，[S80 工程](snapshots/S80.json)和 [S68 八种材质](materials.md)。三机位都已核验真实六帧，连续片状态见[接续点](../PROJECT_STATE.md)。
