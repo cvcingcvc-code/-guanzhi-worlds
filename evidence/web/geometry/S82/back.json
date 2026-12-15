@@ -1,0 +1,52 @@
+{
+  "project": "S82",
+  "asset": "21d4927c81fcbe09ea3812537c8870e4b79c52a33b3c35841e03ddbae088d4c6",
+  "frame": 84,
+  "camera": "C-lantern",
+  "eye": [
+    -32.595645904541016,
+    -28.305965423583984,
+    12.70932388305664
+  ],
+  "rotation": [
+    1.5239022970199585,
+    -8.781648119793317e-08,
+    -1.0865600109100342
+  ],
+  "focal_mm": 30.72800064086914,
+  "input_image": "8cd628d97958d7e267243a4f7db73ae47a02638e12a4b8b8d95a513b9dd5e8cc",
+  "scale": 0.8,
+  "omitted": [
+    "lantern",
+    "ice"
+  ],
+  "source": "build/radiance/S82",
+  "version": null,
+  "grade": null,
+  "pillow": "13.0.0",
+  "libwebp": "1.6.0",
+  "files": {
+    "back": {
+      "size": [
+        1024,
+        576
+      ],
+      "q": 90,
+      "bytes": 83700,
+      "sha256": "4203bf4cd9124ecf58106240939a9bbda74a370c7c30ddf96e5d2a09c8776f56",
+      "mean_absolute_error": 1.8295,
+      "p99": 10
+    },
+    "back-light": {
+      "size": [
+        688,
+        387
+      ],
+      "q": 82,
+      "bytes": 30814,
+      "sha256": "222d395a61a5225fd7f7d1672e2e09ec149f82a2590a8becc0a06157b5dad53a",
+      "mean_absolute_error": 2.6836,
+      "p99": 14
+    }
+  }
+}

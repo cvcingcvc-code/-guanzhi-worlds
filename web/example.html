@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>双景接入示例 | 观止·山河</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./viewer.css">
+  <style>
+    body{margin:auto;padding:1.2rem;max-width:1060px;background:#f2ede2;color:#2d3130;font:16px/1.7 system-ui,sans-serif}
+    h1,h2{font-family:"Noto Serif CJK SC",serif;font-weight:600;letter-spacing:.12em}
+    nav{display:flex;flex-wrap:wrap;gap:.5em;margin:1.4em 0}
+    nav button{background:transparent;color:inherit;font:inherit;padding:.32em .82em;border:1px solid #87724d80;cursor:pointer}
+    nav button:hover{background:#e4d7c2}
+    iframe{display:block;border:0;width:100%;height:660px}
+    a{color:#874631}
+  </style>
+</head>
+<body>
+  <a href="./">返回画卷</a>
+  <h1>双景接入示例</h1>
+  <h2>一 · JavaScript 组件</h2>
+  <div id="component"></div>
+  <nav aria-label="组件调用">
+    <button data-command="setScene" data-value="river">切到水乡</button>
+    <button data-command="setShot" data-value="lantern">看檐下灯</button>
+    <button data-command="setQuality" data-value="light">轻量画质</button>
+    <button data-command="pause">暂停</button><button data-command="resume">继续</button>
+    <button data-command="destroy">销毁</button><button data-command="mount">重新挂载</button>
+  </nav>
+  <h2>二 · 独立 iframe</h2>
+  <iframe title="烟雨江南三维展示" allow="fullscreen" allowfullscreen></iframe>
+  <nav aria-label="子页面调用">
+    <button data-frame="setScene" data-value="snow">切到京华</button>
+    <button data-frame="setShot" data-value="arch">看听雨桥</button>
+    <button data-frame="setQuality" data-value="standard">标准画质</button>
+    <button data-frame="pause">暂停</button><button data-frame="resume">继续</button>
+    <button data-frame="destroy">销毁</button><button data-frame="mount">重新挂载</button>
+  </nav>
+  <output aria-live="polite"></output>
+  <script type="module" src="./example.js"></script>
+</body>
+</html>

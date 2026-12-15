@@ -1,0 +1,290 @@
+import { WebGLRenderer } from 'three'
+import { scenes,shots,assetStem,validQuality,validScene,validShot,
+  type ShotId,type SceneId,type Quality,type Level } from './scenes'
+import { controls,type UiState } from './chrome'
+import { limit,dolly } from './path'
+import { loadWorld,type Pose,type World } from './world'
+
+export {scenes,shots}
+export type {ShotId,SceneId,Quality,Level,Pose,UiState}
+
+export interface Options {
+  assets?:string|URL
+  scene?:SceneId
+  shot?:ShotId
+  quality?:Quality
+  weather?:number
+  auto?:boolean
+  paused?:boolean
+  controls?:boolean
+}
+const active=new WeakSet<HTMLElement>()
+const origin=()=>({x:0,y:0,z:0})
+const amount=(x:number)=>Math.max(0,limit(x))
+
+/** Mount immediately. Await .ready or any async switch to observe its first drawn frame. */
+export function initialize(host:HTMLElement,o:Options={}) {
+  if(!(host instanceof HTMLElement)||active.has(host))throw new TypeError('Expected an unused host element')
+  const assets=o.assets===undefined?new URL('./assets/',import.meta.url):new URL(o.assets,document.baseURI)
+  if(!assets.pathname.endsWith('/'))assets.pathname+='/'
+  if(o.scene!==undefined&&!validScene(o.scene))throw new RangeError('Unknown scene')
+  const first=o.shot??scenes[o.scene??'snow'].shots[0]
+  if(!validShot(first)||o.scene&&shots[first].scene!==o.scene)throw new RangeError('Mismatched shot and scene')
+  const quality=o.quality??'auto'
+  if(!validQuality(quality))throw new RangeError('Unknown quality')
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)')
+  const state:UiState={phase:'loading',shot:first,scene:shots[first].scene,quality,level:'light',
+    auto:o.auto??!reduced.matches,paused:o.paused??reduced.matches,weather:amount(o.weather??shots[first].weather)}
+  const ui=controls(host,o.controls!==false)
+  active.add(host)
+  const {canvas,poster,stage,container}=ui
+  const events=new AbortController(), subscription={signal:events.signal}
+  let controller:AbortController|undefined
+  let gpu:WebGLRenderer|undefined
+  let world:World|undefined
+  let pose=origin(),base=origin()
+  let time=0,track=0,last=0,token=0,frames=0
+  let visible=true,lost=false
+  let drag:{id:number;x:number;y:number;start:Pose}|undefined
+  let notice=0
+
+  const current=()=>{if(state.phase==='destroyed')throw new Error('Viewer already disposed')}
+  function stats(){
+    const info=gpu?.info
+    return { ...state,time,pose:{...pose},milestones:{...world?.milestones},frames,visible:document.visibilityState!=='hidden'&&visible,
+      width:canvas.width,height:canvas.height,bytes:world?.bytes??0,
+      calls:world?info?.render.calls??0:0,triangles:world?info?.render.triangles??0:0,
+      geometries:info?.memory.geometries??0,textures:info?.memory.textures??0,programs:info?.programs?.length??0 }
+  }
+  const broadcast=()=>host.dispatchEvent(new CustomEvent('gz:state',{detail:stats()}))
+  function update(){ui.update(state);broadcast()}
+  function choose():Level {
+    if(state.quality!=='auto')return state.quality
+    const connection=(navigator as Navigator&{connection?:{saveData:boolean}}).connection
+    return connection?.saveData||stage.clientWidth<=690||(navigator.hardwareConcurrency||8)<=4?'light':'standard'
+  }
+  function fit(){
+    if(!gpu)return
+    const light=state.level==='light'
+    const width=Math.max(16,Math.round(Math.min(light?896:1792,stage.clientWidth*Math.min(devicePixelRatio,light?1.45:1.8))/16)*16)
+    if(canvas.width!==width||canvas.height!==width*9/16)gpu.setSize(width,width*9/16,false)
+  }
+  function stop(){
+    if(token)cancelAnimationFrame(token)
+    token=0
+    last=0
+  }
+  function clear(){
+    stop()
+    if(drag&&canvas.hasPointerCapture(drag.id))canvas.releasePointerCapture(drag.id)
+    drag=undefined
+    world?.dispose()
+    world=undefined
+    gpu?.renderLists.dispose()
+  }
+  function fail(error:unknown){
+    controller?.abort()
+    clear()
+    state.phase='fallback'
+    update()
+    host.dispatchEvent(new CustomEvent('gz:error',{detail:{error,shot:state.shot}}))
+  }
+  function draw(){
+    if(!world||lost)return
+    try{
+      world.frame(time,state.weather,pose)
+      ++frames
+    }catch(e){fail(e)}
+  }
+  function schedule(){
+    if(!token&&world&&!lost&&state.phase==='ready'&&!state.paused&&visible&&!document.hidden)
+      token=requestAnimationFrame(tick)
+  }
+  function tick(now:number) {
+    token=0
+    const dt=last?Math.max(0,(now-last)/1000):0
+    last=now
+    time+=dt
+    if(state.auto)pose=dolly(state.shot,track+=dt,base)
+    draw()
+    schedule()
+  }
+  function watch(){
+    if(document.hidden||!visible)stop()
+    else schedule()
+  }
+  const size=new ResizeObserver(()=>{fit();draw()})
+  size.observe(stage)
+  const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;watch()})
+  observer.observe(stage)
+  document.addEventListener('visibilitychange',watch,subscription)
+  document.addEventListener('fullscreenchange',ui.fullState,subscription)
+  canvas.addEventListener('webglcontextlost',e=>{
+    e.preventDefault()
+    lost=true
+    fail(new Error('WebGL context lost'))
+  },subscription)
+  canvas.addEventListener('webglcontextrestored',()=>{
+    lost=false
+    // Three resets its own capabilities in its listener on the same event.
+    queueMicrotask(()=>{if(state.phase==='fallback')void load(state.shot)})
+  },subscription)
+  poster.addEventListener('error',()=>{
+    if(state.phase==='fallback')ui.message.textContent='场景暂不可用'
+  },subscription)
+
+  async function load(id:ShotId):Promise<boolean> {
+    current()
+    if(!validShot(id))throw new RangeError('Unknown shot')
+    controller?.abort()
+    const task=controller=new AbortController()
+    clear()
+    if(state.shot!==id){
+      state.shot=id
+      state.scene=shots[id].scene
+      state.weather=shots[id].weather
+      pose=origin()
+      time=0
+    }
+    frames=0
+    state.level=choose()
+    state.phase='loading'
+    ui.progress.value=0
+    base={...pose}
+    track=0
+    const src=new URL(assetStem(id)+'.webp',assets).href
+    if(poster.src!==src)poster.src=src
+    update()
+    if(task.signal.aborted)return false
+    try{
+      if(lost)throw new Error('WebGL unavailable')
+      if(!gpu){
+        const context=canvas.getContext('webgl2',{alpha:false,antialias:true,stencil:false,powerPreference:'high-performance'})
+        if(!context)throw new Error('WebGL 2 unavailable')
+        gpu=new WebGLRenderer({canvas,context,alpha:false,antialias:true})
+      }
+      fit()
+      const made=await loadWorld(gpu,assets,id,state.level,task.signal,v=>{ui.progress.value=v})
+      if(task.signal.aborted){made.dispose();return false}
+      world=made
+      draw()
+      if(task.signal.aborted)return false
+      state.phase='ready'
+      ui.progress.value=1
+      schedule()
+      update()
+      return !task.signal.aborted
+    }catch(e){
+      if(!task.signal.aborted)fail(e)
+      return false
+    }
+  }
+  function setScene(id:SceneId){
+    current()
+    if(!validScene(id))throw new RangeError('Unknown scene')
+    return setShot(state.scene===id?state.shot:scenes[id].shots[0])
+  }
+  function setShot(id:ShotId):Promise<boolean>{
+    current()
+    return state.shot===id&&state.phase==='ready'?Promise.resolve(true):load(id)
+  }
+  function setQuality(q:Quality){
+    current()
+    if(!validQuality(q))throw new RangeError('Unknown quality')
+    state.quality=q
+    if(state.level!==choose()||state.phase!=='ready')return load(state.shot)
+    update()
+    return Promise.resolve(true)
+  }
+  function setWeather(value:number){current();state.weather=amount(value);draw();update()}
+  function pause(){current();state.paused=true;stop();update()}
+  function resume(){current();state.paused=false;schedule();update()}
+  function setAuto(on:boolean){
+    current()
+    state.auto=!!on
+    track=0
+    base={...pose}
+    update()
+  }
+  function setPose(p:Pose){
+    current()
+    pose={x:limit(p.x),y:limit(p.y),z:limit(p.z)}
+    state.auto=false
+    draw()
+    update()
+  }
+  function reset(){setPose(origin())}
+  function destroy(){
+    if(state.phase==='destroyed')return
+    events.abort()
+    controller?.abort()
+    size.disconnect()
+    observer.disconnect()
+    clear()
+    clearTimeout(notice)
+    gpu?.dispose()
+    gpu?.forceContextLoss()
+    gpu=undefined
+    poster.removeAttribute('src')
+    container.remove()
+    active.delete(host)
+    state.phase='destroyed'
+    broadcast()
+  }
+
+  function toggle(){if(state.paused)resume();else pause()}
+  function fullscreen(){
+    current()
+    return document.fullscreenElement===container?document.exitFullscreen():container.requestFullscreen()
+  }
+  ui.full.addEventListener('click',()=>{
+    fullscreen().catch(()=>{
+      ui.notice.textContent='浏览器未允许全屏'
+      clearTimeout(notice)
+      notice=window.setTimeout(()=>ui.notice.textContent='',3200)
+    })
+  },subscription)
+  for(const {id,tab} of ui.tabs)tab.addEventListener('click',()=>void setScene(id),subscription)
+  for(const {id,tab} of ui.lenses)tab.addEventListener('click',()=>void setShot(id),subscription)
+  ui.play.addEventListener('click',toggle,subscription)
+  ui.auto.addEventListener('click',()=>{setAuto(!state.auto);if(state.auto&&state.paused)resume()},subscription)
+  ui.home.addEventListener('click',reset,subscription)
+  ui.retry.addEventListener('click',()=>void load(state.shot),subscription)
+  ui.quality.addEventListener('change',()=>void setQuality(ui.quality.value as Quality),subscription)
+  ui.weather.addEventListener('input',()=>setWeather(ui.weather.valueAsNumber/100),subscription)
+  canvas.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey)return
+    const p={...pose},speed=e.shiftKey?.32:.12
+    switch(e.key) {
+      case 'ArrowRight':p.x+=speed;break
+      case 'ArrowLeft':p.x-=speed;break
+      case 'ArrowUp':p.y+=speed;break
+      case 'ArrowDown':p.y-=speed;break
+      case '=':case '+':p.z-=speed;break
+      case '-':p.z+=speed;break
+      case ' ':e.preventDefault();toggle();return
+      case 'Home':e.preventDefault();reset();return
+      default:return
+    }
+    e.preventDefault()
+    setPose(p)
+  },subscription)
+  canvas.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary||e.button!==0||state.phase!=='ready')return
+    canvas.setPointerCapture(e.pointerId)
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,start:{...pose}}
+  },subscription)
+  canvas.addEventListener('pointermove',e=>{
+    if(!drag||drag.id!==e.pointerId)return
+    const dx=(e.clientX-drag.x)/canvas.clientWidth
+    const dy=(e.clientY-drag.y)/canvas.clientHeight
+    if(Number.isFinite(dx+dy))setPose({x:drag.start.x-dx*3.4,y:drag.start.y+dy*2.8,z:drag.start.z})
+  },subscription)
+  canvas.addEventListener('lostpointercapture',e=>{if(e.pointerId===drag?.id)drag=undefined},subscription)
+  canvas.addEventListener('dblclick',reset,subscription)
+  reduced.addEventListener('change',e=>{if(e.matches){setAuto(false);pause()}},subscription)
+  const ready=load(first)
+  return {ready,setScene,setShot,setQuality,setWeather,pause,resume,setAuto,setPose,reset,fullscreen,
+          retry:()=>load(state.shot),getState:stats,destroy}
+}
+export type Viewer=ReturnType<typeof initialize>

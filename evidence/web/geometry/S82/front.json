@@ -1,0 +1,49 @@
+{
+  "project": "S82",
+  "asset": "21d4927c81fcbe09ea3812537c8870e4b79c52a33b3c35841e03ddbae088d4c6",
+  "frame": 84,
+  "camera": "C-lantern",
+  "eye": [
+    -32.595645904541016,
+    -28.305965423583984,
+    12.70932388305664
+  ],
+  "rotation": [
+    1.5239022970199585,
+    -8.781648119793317e-08,
+    -1.0865600109100342
+  ],
+  "focal_mm": 38.40999984741211,
+  "input_image": "e5c9645a79d96178ce5833a78b63afcf177117f7efc08d99ce1aba899c061d52",
+  "scale": 1.0,
+  "omitted": [],
+  "source": "showcase/stills/snow/C",
+  "version": null,
+  "grade": null,
+  "pillow": "13.0.0",
+  "libwebp": "1.6.0",
+  "files": {
+    "front": {
+      "size": [
+        1792,
+        1008
+      ],
+      "q": 94,
+      "bytes": 296426,
+      "sha256": "d91560a34e537b7a98b6fa988218797342f105ac1dd23876f6a884f07605f95d",
+      "mean_absolute_error": 1.4806,
+      "p99": 10
+    },
+    "front-light": {
+      "size": [
+        1024,
+        576
+      ],
+      "q": 87,
+      "bytes": 85612,
+      "sha256": "80cd5aa76084df5815f0ffa117c1971733360b360d2423270b3c2cf7b379a3a2",
+      "mean_absolute_error": 2.2949,
+      "p99": 15
+    }
+  }
+}

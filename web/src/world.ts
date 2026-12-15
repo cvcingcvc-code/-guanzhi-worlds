@@ -48,6 +48,9 @@ async function decode(data:ArrayBuffer) {
 
 export async function loadWorld(gpu:T.WebGLRenderer,assets:URL,id:ShotId,level:Level,signal:AbortSignal,
                                 progress:(value:number)=>void) {
+  const start=performance.now()
+  const milestones:Record<string,number>={}
+  const mark=(key:string)=>{milestones[key]=performance.now()-start}
   const meta=shots[id],stem=assetStem(id)
   const small=level==='light'
   const variant=small?'-light':''
@@ -69,8 +72,10 @@ export async function loadWorld(gpu:T.WebGLRenderer,assets:URL,id:ShotId,level:L
       return bytes
     }))
     checkCurrent(signal)
+    mark('fetch')
     const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
     const asset=await loader.parseAsync(data[0],'')
+    mark('parseMesh')
     const model=asset.scene
     owned.push(()=>release(model))
     checkCurrent(signal)
@@ -93,12 +98,14 @@ export async function loadWorld(gpu:T.WebGLRenderer,assets:URL,id:ShotId,level:L
     const secondary=await decode(data[2])
     owned.push(()=>secondary.dispose())
     checkCurrent(signal)
+    mark('decodeMaps')
     progress(.83)
     checkCurrent(signal)
     // projectBake takes ownership of both textures, even if target creation fails.
     owned.splice(-2)
     const bake=projectBake(gpu,view,lens,primary,small?960:1536,{texture:secondary,omitted:meta.hidden,scale:meta.scale})
     owned.push(()=>bake.dispose())
+    mark('prepareDepth')
     const water=meta.scene==='river'
     const material=lightModel(model,lens,water,bake,meta.fog)
     const weather=precipitation(lens,water,level,ref.focus)
@@ -130,7 +137,8 @@ export async function loadWorld(gpu:T.WebGLRenderer,assets:URL,id:ShotId,level:L
     }
     progress(.94)
     checkCurrent(signal)
-    return {frame,dispose,id,level,bytes,camera}
+    mark('setup')
+    return {frame,dispose,id,level,bytes,camera,milestones}
   } catch(e) {
     dispose()
     throw e

@@ -135,3 +135,23 @@ W09 同一张图里有三处不协调，雨线背面被剔除，亮灯旁的黑�
 ### Web 第二次五轮复盘 · W06–W10
 
 保留雪景背阴面、双层取光、按原集合合批、飞雁实例与 W10 的水面和雨。暂不扩大观察范围，机位两侧会暴露取光盲区。继续检查六个实机镜头的遮挡边缘、动态天气关闭、低档减面和清晰度变化。运行时只请求选中的机位和档位。导出分别保留原工程指纹、相机位姿、压缩前后的检查与两档三角形数，见[逐镜头数据](../evidence/web/geometry/)。
+
+### W11 · 在组件里转过檐柱
+
+原型仍用无压缩原图，加载原型时看不到进度，灯廊机位还没有在封装后的渲染器中核过。把中轴和灯廊的两张取光图各分两档转为 WebP，加入镜头选择和有界观察。跨越资源边界时核对着色与 GLB 参考姿态，启动时只取当前镜头的几何、光照和必要动画。实际测试从云端回环 HTTP 服务运行压缩后的发布模块。浏览器截取画布和控件，记录原始输入，截取完成后释放。
+
+|中轴|灯廊|
+|---|---|
+|![中轴](../evidence/web/W11/component.png)|![宫灯](../evidence/web/W11C/component.png)|
+|![偏移](../evidence/web/W11/right.png)|![偏移](../evidence/web/W11C/right.png)|
+|[原机位 A](../showcase/stills/snow/Aprint/A-rise.png) · [记录](../evidence/web/W11/browser.json)|[原机位 C](../showcase/stills/snow/C/C-lantern.png) · [记录](../evidence/web/W11C/browser.json)|
+
+灯笼和朱柱有不同的横向位移，透过流苏可以看到后面的窗格，背后没有留下第二盏灯。标准档的白石栏杆比静帧软，柱边和树梢有细亮点。中轴右移并大幅推进时，两只雁从画面上缘出去。中心视图用原来 16:9 画幅，画质可用。启动试验中滚动写盘、另四个离线任务和软件 WebGL 同用 CPU，需要独立测量帧完成时间。首次送给渲染器的时间不等于已显示帧的时间。
+
+```bash
+node web/tools/build.mjs --study
+node web/tests/inspect.mjs build/view-a axis standard 1024
+node web/tests/inspect.mjs build/view-c lantern standard 1024
+```
+
+该阶段 `--study` 仅采集资源齐全的机位。两份脚本均未向外提供服务。真实站点打包会检查完整清单。
