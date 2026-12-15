@@ -74,3 +74,4 @@
 - 2026-12-15 · P8 [W11–15 复盘](realtime.md)保留双档 WebGL 和 CPU 光栅器，校核三雪景。P9 [江南材质](materials.md)独立复拍通过，[工程](snapshots/PaletteJ.json)可恢复。
 - 2026-12-15 · P7 [茶席高清](../showcase/stills/#隔水问茶--雨后茶席)，[J81–82 补光复查](jiangnan.md)。P9 [M01–M05 复盘](structure.md)，七组小船构件在原位和拆开后通过边界检查。
 - 2026-12-15 · P7 [J82](snapshots/J82.json) 过桥首尾和 [J83](snapshots/J83.json) 茶席复核。P8 [第四次五轮复盘](realtime.md)，修远山、提梁与杯口遮挡。P9 [乌篷船](structure.md)的[独立工程](snapshots/Skiff.json)与两幅透明图均已回读。
+- 2026-12-15 · P8 [W21–23](realtime.md) 杯缘与东廊补图。嵌入组件的[释放记录](../evidence/web/contract/browser04/release.json)通过。P7 [J82 九项检查](motion-river.md)与旧轨道相符。
