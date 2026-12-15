@@ -79,7 +79,7 @@ def apply(sc,opts,shots,base,signature):
         cam.data.clip_end=350.
         cam.location=eye
         aim(cam,target)
-    for key in ['J-sip','J-seat']:
+    for key in ['J-sip','J-seat','J-willow']:
         if key not in opts.shots:continue
         from meshkit import V
         from .village import Lot
