@@ -4,13 +4,18 @@ Coordinates are world-fixed on static structures, object-local for moving props.
 import bpy
 
 class Surface:
-    def __init__(self,mat):
+    def __init__(self,mat,extend=False):
         self.mat=mat
         tree=mat.node_tree
         self.tree=tree
         self.nodes=tree.nodes
-        self.nodes.clear()
         self.link=tree.links.new
+        if extend:
+            self.bs=next(n for n in self.nodes if n.type=='BSDF_PRINCIPLED')
+            self.geo=next(n for n in self.nodes if n.type=='NEW_GEOMETRY')
+            self.pt=self.geo.outputs['Position']
+            return
+        self.nodes.clear()
         out=self.create('OutputMaterial',1200,40)
         self.bs=self.create('BsdfPrincipled',870,40)
         self.link(self.bs.outputs[0],out.inputs['Surface'])

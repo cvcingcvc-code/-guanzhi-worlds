@@ -30,7 +30,10 @@ def add_layers(sc,old,opts):
         distant()
     if old<41<=rev:
         from .banks import plant
-        plant()
+        plant(rev>=42)
+    if old<42<=rev:
+        from .banks import biofilm
+        biofilm()
 
 
 def apply(sc,opts,shots,base,signature):

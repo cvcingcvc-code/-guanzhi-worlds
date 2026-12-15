@@ -196,3 +196,5 @@ scripts/cloud.sh scripts/arborqa.py build/wind/J40.blend build/wind/tree.json
 ```
 
 **J41 · 石缝菖蒲**　[西阶原片](../evidence/jiangnan/J40b/J-steps.png)石面太齐、低处暗成一条线，木桩缺少使用痕迹。用有折面的窄叶试做水边菖蒲。重看[西阶](../evidence/jiangnan/J41/J-steps.png)有草从水平灰缝探出，但[对岸](../evidence/jiangnan/J41/J-tide.png)能看出每级一簇的重复规律。远退至[顺水](../evidence/jiangnan/J41/J-lane.png)只影响近处的埠头。留岸脚，台阶改为只在少数大灰缝留草，并让潮线连起来。
+
+**J42 · 潮间藓**　J41 踏步的草重复，水位与石缝脱节，远看草根漂在黑水上。按各自的湿度与缝宽保留两处缺口，沿潮线混合粗、细藓斑，在原石材节点后叠加。看[西侧](../evidence/jiangnan/J42/J-steps.png)第一段石阶与[东侧](../evidence/jiangnan/J42/J-tide.png)高差最明显的一级，现在能从干石读到潮湿处。[固定相机裁区](../evidence/jiangnan/J42/steps.json)外变化极小。[东廊](../evidence/jiangnan/J42/J-back.png)仍能辨认三座远灯。选这一版，西岸绿色在近景略亮，下一步核对与器物的关系。
