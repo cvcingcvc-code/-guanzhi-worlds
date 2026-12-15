@@ -65,3 +65,4 @@
 - 2026-12-15 · P7 [J61](jiangnan.md) · 东廊 J56 与桥下 J57 已通过相机、船体、桨手与雨线检查。J60 茶案入镜，J61 重做提梁与杯盏。 [工程](snapshots/J61.json)
 - 2026-12-15 · P7 [J65](jiangnan.md) · 东廊高清和桥下对照图已回读。J65 选带柳枝刻纹的茶席。发现 J57 的 81 帧桥头石球擦边，主轨正修正。 [工程](snapshots/J65.json)
 - 2026-12-15 · P7 [J70](jiangnan.md) · J70 已给桥顶留白，J56 取东廊，J68 茶席保留。J69 的亮点已在 J71 通过独立雾距层消除。 [工程](snapshots/J70.json)
+- 2026-12-15 · P7 [J72](jiangnan.md) · J56 已有[高清原图](showcase/stills/river/J56/J-stern.png)、[同位灰模](showcase/breakdown/river/)，J70 复核 168 帧的拱内斗笠与脚下余量，J72 分层测雾保留杯沿蒸汽。 [工程](snapshots/J72.json)
