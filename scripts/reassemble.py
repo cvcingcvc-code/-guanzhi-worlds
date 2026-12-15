@@ -13,13 +13,19 @@ def plan(name):
     def file_hash(p):
         return hashlib.sha256(p.read_bytes()).hexdigest()
     covered=set()
-    for f in sorted(path.glob('*/remote.json')):
+    for f in sorted([*path.glob('*/remote.json'),*path.glob('*/cloud.json')]):
         hdr=json.loads(f.read_text())
         first,last=hdr['first'],hdr['last']
-        run=int(f.parent.name)
-        if (not 1<=first<=last<=168 or hdr['asset']!=entry['sha256'] or
-                hdr['url']!=f'https://github.com/cvcingcvc-code/-guanzhi-worlds/actions/runs/{run}'):
-            raise ValueError('Invalid recorded source '+str(f))
+        if not 1<=first<=last<=168 or hdr['asset']!=entry['sha256']:
+            raise ValueError('Bad frame range or asset '+str(f))
+        if f.name=='cloud.json':
+            run=f'cloud-{first:04}-{last:04}'
+            if (f.parent.name!=run or hdr['host']!='Codex Cloud' or
+                    hdr['path']!=f'evidence/cloud/{name}/{run}'):raise ValueError('Invalid cloud source')
+        else:
+            run=int(f.parent.name)
+            if hdr['url']!=f'https://github.com/cvcingcvc-code/-guanzhi-worlds/actions/runs/{run}':
+                raise ValueError('Invalid recorded source '+str(f))
         ids=set(range(first,last+1))
         if ids&covered:raise ValueError('Overlapping records')
         covered|=ids
@@ -41,7 +47,10 @@ def gitblob(snapshot,location):
 def materialize(name,entry,dest):
     run=entry['run']
     prefix=entry['path']
-    if not prefix.startswith('evidence/remote/'+str(run)+'-') or not prefix.split('-')[-1].isdecimal():
+    if isinstance(run,str):
+        if prefix!=f"evidence/cloud/{name}/cloud-{entry['first']:04}-{entry['last']:04}":
+            raise ValueError('Bad cloud transfer path')
+    elif not prefix.startswith('evidence/remote/'+str(run)+'-') or not prefix.split('-')[-1].isdecimal():
         raise ValueError('Bad transfer path')
     def read(path):
         return gitblob(entry['snapshot'],prefix+'/'+path)
@@ -69,15 +78,15 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('name',choices=['S55','S82','S85','J56','J70','J82','J90','J91','J92'])
     parser.add_argument('--to',type=Path,help='Offline, requires a fetched codex/s03-evidence ref')
-    parser.add_argument('--runs',nargs='+',type=int)
+    parser.add_argument('--runs',nargs='+',help='Actions run IDs or cloud-NNNN-NNNN')
     args=parser.parse_args()
     data=plan(args.name)
     if not args.to:print(json.dumps(data,indent=2))
     else:
         if not data['entries']:raise ValueError('No archived clips for this project')
-        wanted=set(args.runs or [r['run'] for r in data['entries']])
-        if wanted-{r['run'] for r in data['entries']}:raise ValueError('Unknown run')
+        wanted=set(args.runs or [str(r['run']) for r in data['entries']])
+        if wanted-{str(r['run']) for r in data['entries']}:raise ValueError('Unknown run')
         args.to.parent.mkdir(exist_ok=True,parents=True)
         for row in data['entries']:
-            if row['run'] in wanted:materialize(args.name,row,args.to)
+            if str(row['run']) in wanted:materialize(args.name,row,args.to)
         print(json.dumps(examine(args.to,True)))

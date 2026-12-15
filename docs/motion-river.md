@@ -162,3 +162,14 @@ scripts/cloud.sh scripts/pick_surface.py checkpoints/J90.blend build/reel-J90 bu
 scripts/cloud.sh scripts/pick_surface.py checkpoints/J56.blend build/reel-J56 build/step-check.json 105 {1253,1255,1257,1259,1261,1263},{475,477,479,481,483}
 scripts/print-take.sh build/reel-J56 build/test-issue-J56 build/test-grade-J56 evidence/jiangnan/J56/qa/trajectory.json evidence/motion/surfaces/anchors/J56.json R02 river-stern
 ```
+
+## 两种云端的无损片段
+
+托管运行器只传输自己实际完成的连续帧。对由 Codex Cloud 承担的茶席中间段，保留原机位、帧记录与压缩为一条 RGB 样片的独立证据。先用第 96–98 帧在临时目录试装、回读，三帧逐像素相同，片段 2,135,465 字节，不上传三帧试件。接片程序仍能从旧 Git 批次 49606085343 单独恢复听雨桥 1–25 帧，25 张 PNG 与原接收结果逐字节相同。
+
+```bash
+scripts/cloud.sh scripts/cloud_clip.py J90 build/reel-J90 96 98 build/check-pack
+scripts/cloud.sh scripts/reassemble.py J82 --to build/readback-first --runs 49606085343
+```
+
+只在本项目已有的云端授权内操作。打包命令默认只在 build 中写文件。指定 `--archive` 时只允许江南未归档的短片段，拒绝带有远端或复用标记的帧，追加到现有证据分支并在独立镜像取回校验。Codex Cloud 记录为 cloud-起帧-止帧，与托管作业 ID 分开。不得将临时测试当成正式移交。
