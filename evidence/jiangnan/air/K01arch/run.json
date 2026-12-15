@@ -1,0 +1,92 @@
+{
+  "scene": "J82 · 烟雨江南",
+  "input_sha256": "312679abd146887522ee08f167814ef61a1bcd11543877bc33398abb85d69453",
+  "blender": "4.5.17 LTS",
+  "build": "2f5ec98689b8",
+  "camera": "J-archway",
+  "materials": 138,
+  "seed": 3527,
+  "samples": 7,
+  "frames": [
+    84
+  ],
+  "width": 704,
+  "rect": [
+    0,
+    0,
+    704,
+    396
+  ],
+  "argv": [
+    "checkpoints/J82.blend",
+    "build/K01arch",
+    "--frames",
+    "84",
+    "--crop",
+    "0",
+    "0",
+    "704",
+    "396",
+    "--width",
+    "704",
+    "--samples",
+    "7"
+  ],
+  "dof": true,
+  "settings": {
+    "revision": 82,
+    "fps": 24,
+    "grey": false,
+    "sky": "brook",
+    "weather": {
+      "key": "Brook",
+      "sky": [
+        0.213,
+        0.319,
+        0.377
+      ],
+      "elevation": 27.63,
+      "azimuth": -30.87,
+      "direct": [
+        1.0,
+        0.709,
+        0.428
+      ],
+      "power": 2.784,
+      "size": 13.07,
+      "EV": 0.561,
+      "high": [
+        0.088,
+        0.179,
+        0.273
+      ],
+      "horizon": [
+        0.954,
+        0.88,
+        0.753
+      ],
+      "depth": 0.01854,
+      "roll": 49.66,
+      "veil": [
+        0.356,
+        0.569,
+        0.636
+      ]
+    },
+    "cut": 5.86,
+    "station": -6.43,
+    "base": "J70",
+    "source_sha256": "bf92da05ea61463b260f64cc7a1231d01c4c3dbd1df36566a29c74a7ce408d9f",
+    "dolly": "J-archway",
+    "bounce": {
+      "position": [
+        -0.9779999852180481,
+        -1.5740000009536743,
+        1.8459999561309814
+      ],
+      "diameter": 0.9229999780654907,
+      "watts": 5.843999862670898,
+      "hidden": false
+    }
+  }
+}

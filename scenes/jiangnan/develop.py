@@ -71,6 +71,22 @@ def apply(sc,opts,shots,base,signature):
     old=settings['revision']
     if old<30 or old>opts.revision or settings['grey'] or sc.name.split(' ')[0]!=base:
         raise ValueError((sc.name,base,old))
+    if opts.revision in (91,92):
+        from .air import link
+        expected=('J56','J-stern') if opts.revision==91 else ('J82','J-archway')
+        if ((base,sc.camera.name)!=expected or opts.shots!=[expected[1]] or settings['station']!=opts.station or
+            opts.sky not in (None,settings['sky'])):raise ValueError('Expected original lens, boat and sky')
+        effect=link(sc)
+        sc.name=opts.id+' · 烟雨江南'
+        sc.render.resolution_x=opts.width
+        sc.render.resolution_y=round(opts.width*9/16)
+        sc.cycles.samples=opts.samples
+        sc.cycles.max_bounces=opts.bounces
+        sc.render.use_persistent_data=True
+        settings.update(base=base,source_sha256=signature,revision=opts.revision,air=effect)
+        sc['settings']=json.dumps(settings,ensure_ascii=False)
+        bpy.context.view_layer.update()
+        return sc
     if opts.revision in (81,82,83):
         # Preserve the exact camera/action data from the inspected 32-frame take.
         expected=('J80','J-after') if opts.revision==83 else ('J70','J-archway')
