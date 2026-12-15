@@ -34,6 +34,9 @@ def add_layers(sc,old,opts):
     if old<42<=rev:
         from .banks import biofilm
         biofilm()
+    if old<43<=rev:
+        from .shore import goods
+        goods()
 
 
 def apply(sc,opts,shots,base,signature):
