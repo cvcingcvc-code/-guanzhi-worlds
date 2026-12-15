@@ -1,0 +1,28 @@
+# 运动检查方法
+
+- 在生成器中以米为单位设置真实摄影机和观察点的行程，固定实体焦距，插入位置、朝向及对焦距离的 Bézier 关键帧。运镜是在每一帧的三维场景中重采样。保存完整轨道、帧率、色彩管理、曝光与快门。检查起、中、止姿态及前景与后景各自的视差。
+- 通过 Blender 场景求值逐帧检查相机中心的轨迹，按间隔对四角、四边和中心采样射线，另查相邻相机位置之间的运动线段。记录可见最近交点、轨迹长度、速度、角速度、焦距和曝光。射线只是采样，不能代替连续画面检查。
+- 风雪按空间层分配真实的六顶点小颗粒。由完整轨迹的视锥反向扫过风场生成一次，固定种子。按层保存风速、相位和动画曲线。独立透明 Cycles 场景共用相机。深度来自覆盖率加权的 View Distance，除以透明度后与主场景 Z 比较。单层内的距离是平均值，遮挡轮廓、亚像素粒子和离焦边缘需要看图。
+- 编码前核对原帧和日志一一对应、尺寸、帧号、样本和哈希，FFmpeg 逐帧编码，ffprobe 验证时长和实际帧数，完整解码再查相邻绝对差和亮度突变。按变化峰值、起中止时间码及相邻帧查看画面，区分天气、遮挡、反光、去噪和曝光问题。指标不作视觉质量打分。
+
+### 云端工具
+
+除渲染依赖外使用 FFmpeg 7.1.5、ffprobe 和 Python OpenCV 4.11.0.86（Python 包装 MIT、OpenCV 库 Apache 2.0，随包 LICENSE.txt 与 LICENSE-3RD-PARTY.txt）。只使用当前实例已有系统编码器和项目虚拟环境分析帧。不分发这些二进制，也不借助算法补帧。DIS 光流将相邻两帧的亮度临时对齐到中间帧，仅计算残差，原片保持不变；雨雪、运动遮挡、反光和细格都可能带来高值，需要回看原图。
+
+### S48 多场景的取值陷阱
+
+在主场景调用 `fx.frame_set(84)` 后直接读另一个场景的 `object.location`，第 1 组会一直得到 z=0。查看对应动画曲线与临时切入该场景依赖图的求值位置，第 84 帧为 −2.57665 m，第 168 帧为 −5.18333 m。现在在 `temp_override` 中取该图的世界变换并核对两台共享相机的位置，逐帧检查每层下降。保留 S48 原始 frames.jsonl 的错误 wind 字段以备查错，不用其风场日志合片。修正后同一份工程第 84 帧重新渲染，PNG 元数据不同，[解码 RGB 逐像素相同](../evidence/v3/S48/replay-check.json)。另保留[三帧透明雪层及覆盖测量](../evidence/v3/S48/wind/report.json)。
+
+### 渲染、恢复与审查命令
+
+对带轨道的工程，以未占用的输出目录运行下面操作。只要项目 SHA-256、渲染规格与现有帧回执一致，中断后可以重复 take 命令。已有日志与 PNG 会先逐一核对。未完成回执的孤立图像保留在 receipts。带 `--include build/试拍目录` 的首次运行将从同一工程、同一规格的试拍拷贝已验证帧。不要从不同文件打包方式的工程中混取。已恢复的增量工程与原压缩工程的文件哈希不同，选定一份后完整跑完。片段目录只提交 MP4、日志和抽查证据，不上传全序列。
+
+```bash
+scripts/cloud.sh scripts/motionqa.py checkpoints/镜头.blend build/轨迹.json
+scripts/cloud.sh scripts/take.py checkpoints/镜头.blend build/序列 --frames 1:6,84,168
+scripts/cloud.sh scripts/take.py checkpoints/镜头.blend build/序列
+scripts/cloud.sh scripts/master.py build/序列 build/片段 sample 168
+scripts/cloud.sh scripts/flow.py build/片段/sample.mp4 build/片段/flow.json
+```
+
+有独立雪层时另可运行 `scripts/cloud.sh scripts/snowcheck.py checkpoints/镜头.blend build/雪层 --frames 83:85`。透明 PNG 用 Alpha 通道检查前后粒子的相对变化。主画面仍以合成器遮挡后的最终实帧为准。

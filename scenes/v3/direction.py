@@ -32,6 +32,9 @@ def stage(sc,opts):
     cameras({k:v for k,v in SHOTS.items() if k not in sc.objects})
 
 def take(sc,opts,key):
+    if opts.film:
+        from moves import TRACKS, key_track
+        key_track(sc,sc.camera,SHOTS[key],TRACKS[key],opts.film,opts.fps)
     w=lightstudy.MOODS[opts.sky].copy()
     cut=DEF_CUT.get(key,2.4)
     if opts.test>=1:

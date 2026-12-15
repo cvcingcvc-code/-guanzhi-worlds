@@ -61,12 +61,26 @@ def reopen(path):
         raise RuntimeError('Unpacked dependencies')
     return sc
 
+def weather_at(sc):
+    """Evaluate the linked camera and falling cells in the auxiliary scene's own graph."""
+    fx=bpy.data.scenes[sc['aux_scene']]
+    with bpy.context.temp_override(scene=fx,view_layer=fx.view_layers[0]):
+        fx.frame_set(sc.frame_current,subframe=sc.frame_subframe)
+        graph=bpy.context.evaluated_depsgraph_get()
+        objects=[o for o in fx.objects if o.get('weather')]
+        positions=[list(o.evaluated_get(graph).matrix_world.translation) for o in objects]
+        if fx.camera!=sc.camera or not positions:raise ValueError('Weather pass is disconnected')
+        if (fx.camera.evaluated_get(graph).matrix_world.translation-sc.camera.location).length>1e-4:
+            raise ValueError('Weather camera out of sync')
+        return dict(scene=fx.name,frame=fx.frame_current,samples=fx.cycles.samples,wind=positions)
+
 def capture(sc,folder,stem,log):
     c=sc.camera
     path=folder/(stem+'.png')
     if path.exists():
         raise FileExistsError(path)
     sc.render.filepath=str(path)
+    weather=weather_at(sc) if 'aux_scene' in sc else None
     start=time.perf_counter()
     bpy.ops.render.render(write_still=True)
     elapsed=time.perf_counter()-start
@@ -84,6 +98,11 @@ def capture(sc,folder,stem,log):
              device=sc.cycles.device,threads=sc.render.threads,seconds=round(elapsed,3),
              rss_mib=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024,2),
              bytes=path.stat().st_size,sha256=sha(path))
+    if sc.render.use_motion_blur:
+        rec['shutter']=sc.render.motion_blur_shutter
+    if c.data.dof.use_dof:
+        rec.update(focus=c.data.dof.focus_distance,fstop=c.data.dof.aperture_fstop)
+    if weather:rec['weather']=weather
     print(json.dumps(rec),file=log,flush=True)
     print('FRAME',stem,rec['seconds'],rec['rss_mib'],flush=True)
 

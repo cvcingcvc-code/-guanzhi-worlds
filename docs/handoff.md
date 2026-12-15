@@ -7,7 +7,7 @@ git fetch --no-tags origin refs/heads/codex/snow-courtyard
 git switch --no-track -c codex/snow-courtyard FETCH_HEAD
 ```
 
-2. 读根目录 PROJECT_STATE.md。云端 Python 3、uv、Git、Noto Serif CJK Bold 字库与 4 核 CPU。安装脚本仅在项目虚拟环境中安装 bpy 和 Pillow，恢复 S05 日景和所选快照。底层是 Blender 4.5.17，勿用系统 4.3.2 改写。以 S10 为例，三个输出目录应未使用过。
+2. 读根目录 PROJECT_STATE.md。云端 Python 3、uv、Git、Noto Serif CJK Bold 字库与 4 核 CPU。安装脚本仅在项目虚拟环境中安装 bpy、Pillow、NumPy 与无界面 OpenCV，恢复 S05 日景和所选快照。底层是 Blender 4.5.17，勿用系统 4.3.2 改写。以 S10 为例，三个输出目录应未使用过。
 
 ```bash
 scripts/setup-cloud.sh S10

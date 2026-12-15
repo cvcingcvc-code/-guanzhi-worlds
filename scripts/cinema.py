@@ -81,6 +81,10 @@ def main():
                 sc.render.resolution_y=round(opts.width*9/16)
                 sc.cycles.samples=opts.samples
                 sc.cycles.max_bounces=opts.bounces
+            if 'aux_scene' in sc:
+                aux=bpy.data.scenes[sc['aux_scene']]
+                aux.render.resolution_x=sc.render.resolution_x
+                aux.render.resolution_y=sc.render.resolution_y
             sc.render.use_persistent_data=True
             if opts.save: sc=save(sc,opts,meta,folder)
             meta['settings'][key]=json.loads(sc.get('settings','{}'))
