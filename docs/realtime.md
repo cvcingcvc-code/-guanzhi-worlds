@@ -451,7 +451,7 @@ W35 侧移时远柱间有一条亮缝，炉侧卷耳消失，台座和地面交�
 
 [浏览器读取](../web/tests/measure.mjs)实测绘制时的镜头、裁面和反深度，[重放](../web/tools/gaps.py)同一姿态的所有原始三角形。两档与两次修改分别回放，三处原始深度摘要逐一相同。并排图从左到右为成像、原始深度与简化深度，蓝色表示没有命中。表格列出左上角 399,106 起 305 × 220 内原始深度约 21 米以内、简化后远了三成以上或落空的像素数，包含炉旁的栏杆和地面。只能诊断几何差异，不能当成颜色正确的证据。
 
-轻量档恢复了右移时铜炉右侧的弧度，炉盖不再被削成平直折线，标准档保住耳部缺口。这次只增加两个小文件的体积，保留。向左右移时炉身仍有一圈断续的暗边，透雕上还能看见地面的浅色斑点。下一轮重新渲染被遮挡的石面。
+轻量档恢复了右移时铜炉右侧的弧度，炉盖不再被削成平直折线，标准档保住耳部缺口。这次只增加两档模型的体积，保留。向左右移时炉身仍有一圈断续的暗边，透雕上还能看见地面的浅色斑点。下一轮重新渲染被遮挡的石面。
 
 ```bash
 # 在 build/geo/S82 为同一工程的未简化导出，且已编译 build/visibility.so 后运行
@@ -478,3 +478,31 @@ scripts/cloud.sh web/tools/texture.py S82 build/bare-stone build/verified-bake b
 node web/tests/inspect.mjs build/porch-gl lantern light 704 dolly webgl
 node web/tests/inspect.mjs build/porch-large lantern standard 912 dolly webgl
 ```
+
+## W38–W40 · 望柱前后
+
+|W37 → W38 独立简化|W38 → W39 让开栏杆|W39 → W40 补看栏板|
+|---|---|---|
+|![比形](../evidence/web/censer/W38/rail38.png)|![取地](../evidence/web/censer/W39/rail39.png)|![补细节](../evidence/web/censer/W40/rail40.png)|
+
+三组软件路径的实测截图均取自 704 × 396，左上角 518,200 起 186 × 166。每组第一行轻量修改前，第二行修改后，第三与第四行用相同顺序展示标准档。左移、中位、右移的相机与 W36 相同。
+
+- **W38**。轻量档望柱积雪被削掉一边，柱间远石变成亮点，台阶栏板的灰色压进地面。先拆出原来三层台基的九个望柱、积雪和栏板网格，把石头的几何预算多分给前景。中位的圆头完整了些，轻量档左移时近处漏深由 553 处降到 396 处，仍能看见一圈黑白点。两档 GLB 分别增加 10836、14908 字节，保留。分档记录见[轻量](../evidence/web/censer/W38/light.json)与[标准](../evidence/web/censer/W38/standard.json)。
+- **W39**。望柱左侧碎点、远栏下沿串色、台阶侧面留影。以 W38 为对照，辅助相机再隐去栏板与望柱，重新出[取光原片](../evidence/web/light/S82rail/radiance.png)。近景望柱的雪不再带黑边。退步出现在画面最右，远处立柱的侧面露出底色，浮雕失去明暗，向左拖动时尤其明显。
+- **W40**。保留 W39 新露出的踏步和阴影，栏杆自己另读 W37 的无炉石面，给栏杆专用的深度只恢复这一组构件。复用 W37 的两张 WebP，根据画质只传一张。两档三处姿态的主绘制反深度与 W38、W39 完全相同，差异集中在受遮挡位置的取色。远处格纹恢复，近处雪顶保留。轻量档最右上端很细的栏板还有散点。保留两层。
+
+![WebGL 复核，轻量与标准均为上 W39，下 W40](../evidence/web/censer/W40/webgl.png)
+
+WebGL 保留默认雪量 0.13，轻量取左上 518,200，标准的 912 × 513 取 726,238，各 186 × 166。实测灯廊请求中的模型与取光图合计从 402352 增到 432440 字节，[标准](../evidence/web/censer/W40/full.json)从 1082508 增到 1164112 字节，均未计脚本、海报和 HTTP 首部。只有灯廊镜头加载这张附加图。可从 [W39](../evidence/web/censer/W39/) 和 [W40](../evidence/web/censer/W40/) 对照实测。
+
+```bash
+scripts/cloud.sh web/tools/light_pass.py S82 build/bare-steps --scale .8 --width 1024 --samples 12 --open-censer --open-rail
+scripts/cloud.sh web/tools/texture.py S82 evidence/web/light/S82rail build/steps back
+scripts/cloud.sh web/tools/texture.py S82 evidence/web/light/S82stone build/rails back
+# 另在 build/steps 按原流程制作 front 与 poster，两者来自 showcase/stills/snow/C
+scripts/cloud.sh web/tools/collect.py S82 build/geo38 build/steps --detail build/rails --assets build/matching/assets --evidence build/matching/geometry
+```
+
+### Web 第八次五轮复盘 · W36–W40
+
+远柱亮缝与原景相同，不封堵。把预算留给炉盖、卷耳和望柱雪顶。相同模型侧移后的深度对照能区分轮廓和色彩，辅助投影必须同时保留被遮挡的石面和遮挡物本身。已保留 W40。下一步核实固定机位下是否可以只更新飞雪，切换、自动运镜与动态物件仍需重画。
