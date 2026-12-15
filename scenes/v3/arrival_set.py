@@ -35,7 +35,7 @@ def garments():
              boot=finish('靴 · 皂',(.018,.012,.011),.551),skin=finish('肤 · 背光',(.45,.246,.164),.634))
 
 
-def figure(o,m,g):
+def figure(o,m,g,step):
     """From the back, gazing up. One hand steadies the shaft, the other rests in the left sleeve."""
     body,coat,silk,trim,hair=Mesh(),Mesh(),Mesh(),Mesh(),Mesh()
     rng=Random(617)
@@ -44,8 +44,11 @@ def figure(o,m,g):
         y=.093*s
         z=deck(o.y+y)-o.z
         shoe=o+V((x,y,z))
-        body.rod(shoe,shoe+V((-.012*s,.013,.433)),(.054,.077),m['boot'],14)
-        body.ball(shoe+V((.009*s,.059,.046)),(.063,.147,.053),m['boot'],16,9)
+        if step>=4:
+            boots(body,m,shoe,s)
+        else:
+            body.rod(shoe,shoe+V((-.012*s,.013,.433)),(.054,.077),m['boot'],14)
+            body.ball(shoe+V((.009*s,.059,.046)),(.063,.147,.053),m['boot'],16,9)
         hip=o+V((.087*s,.003,.876))
         knee=shoe+V((.012*s,.022,.488))
         body.tube([shoe+Z*.283,knee,hip],[.071,.086,.122],m['ink'],16)
@@ -165,7 +168,7 @@ def install(sc,step):
     x,y=1.473,-70.413
     if step>=2:x,y=.721,-73.468
     base=V((x,y,deck(y)))
-    crown=figure(base,m,g)
+    crown=figure(base,m,g,step)
     layout=parasol(base,m,g)
     layout.update(base=list(base),crown=list(crown),variant=step)
     if step>=3:layout['bridge']=bridge(sc)
@@ -250,3 +253,33 @@ def bridge(sc):
             slush.strip([[loc(q,u,z) for q in edge] for u,z in [(1.,-.008),(.821,.063*w),(.03,.006+w*.169)]],snow,True,True)
     slush.finish('扫痕 · 凝泥与碎雪',g)
     return dict(pavers=24*8,original=old.name,top_normals=min(f.normal.z for i,f in enumerate(obj.data.polygons) if i%6==2))
+
+def boots(body,m,shoe,s):
+    """Thin snow boot sole, following the stone course even at the raised toe."""
+    x,y,z=shoe
+    def outline(theta,shrink,rise):
+        # The ankle is set back from centre. Both toes point slightly out.
+        forward=.061+.139*shrink*sin(theta)
+        u=.059*shrink*cos(theta)*(1+.081*sin(theta))
+        a,b=x+u+s*.119*forward,y+forward-.119*s*u
+        up=deck(b)+.00013+rise+max(0.,forward-.134)**2*4.307
+        return V((a,b,up))
+    for colour,lo,hi in [('dark',(.962,0.),(1.,.014)),('boot',(1.,.014),(.979,.024))]:
+        rows=[[outline(TAU*i/28,*k) for i in range(28)] for k in (lo,hi)]
+        start=len(body.v)
+        body.strip(rows,m[colour],True,True)
+        if not lo[1]:body.face(tuple(reversed(range(start,start+28))),m[colour])
+    rows=[]
+    for j in range(12):
+        t=j/11
+        row=[]
+        for i in range(28):
+            a=TAU*i/28
+            foot=outline(a,.979,.024)
+            shaft=shoe+V((.058*cos(a),.066*sin(a),.149))
+            p=foot.lerp(shaft,t*t)
+            p.z+=.018*sin(t*TAU*.5)
+            row.append(p)
+        rows.append(row)
+    body.strip(rows,m['boot'],True,True)
+    body.rod(shoe+Z*.093,shoe+V((-.012*s,.013,.433)),(.052,.077),m['boot'],21)
