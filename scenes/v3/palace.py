@@ -37,3 +37,6 @@ def develop(sc,rev):
     if rev>=14:
         import wing
         wing.woodwork(m)
+    if rev>=15:
+        from terrace import terrace
+        terrace(m)

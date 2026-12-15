@@ -34,3 +34,16 @@
 **S13 · 正脊、垂脊与背风雪**　比较 [A](../evidence/v3/S13/A.png) 和 [B2](../evidence/v3/S13/B2.png)，收住坡中碎斑，露瓦集中在上缘。对 [Chi](../evidence/v3/S13/Chi.png) 的鱼龙脊吻补口、须、鳍、雪帽与鳞，脊筒穿入口部；[Hip](../evidence/v3/S13/Hip.png) 新增脊座和坐兽。优先处理翼角下黑色空洞、上檐柱头过简、吻鳞局部沉入及匾下沿遮挡。留当前大块雪，后续需再弱化上缘等距梳齿。
 
 **S14 · 翼角与上檐**　[Hip](../evidence/v3/S14/Hip.png) 角梁开始托住外挑，旧直椽端仍在扇形区出现一条水平线，转角后侧的次要立面仅简化处理。[D](../evidence/v3/S14/D.png) 上下檐现在都有出挑，前移匾额后题字不再被下檐遮住；[Tablet](../evidence/v3/S14/Tablet.png) 可见吊木；[Chi](../evidence/v3/S14/Chi.png) 鳞纹更完整，尚有端部鳞片略突出。御道 [C](../evidence/v3/S14/C.png) 下半幅石栏、台阶、涡卷的简化程度已跟不上殿身。先改石作，再收角椽和材质。
+
+**S15 · 三层台基**　[Steps](../evidence/v3/S15/Steps.png) 与 [S05c](../evidence/v3/S05c/Steps.png) 相比，栏杆增加通透缝、柱头莲苞和手扶横材，十八级踏步分块，基座分层收分。[C](../evidence/v3/S15/C.png) 两侧露出须弥座和阶石接缝，中心三段浮雕读成同一波线，近景躯干像绳，雪分布仍均匀，需继续。A 与 B2 的前门和前侧屋顶仍是主要矛盾。
+
+### 第二次复盘 · S11–S15
+
+| 比较 | 早期 | 当前 |
+|---|---|---|
+| 檐下 | ![单间](../evidence/v3/S10/D.png) | ![重檐](../evidence/v3/S14/D.png) |
+| 脊吻 | ![旧吻](../evidence/v3/S05c/Chi.png) | ![鱼龙](../evidence/v3/S14/Chi.png) |
+| 台阶 | ![初版](../evidence/v3/S05c/Steps.png) | ![石作](../evidence/v3/S15/Steps.png) |
+| 中轴 | ![风蚀试验](../evidence/v3/S12/A.png) | ![留用](../evidence/v3/S15/A.png) |
+
+留 S15 的构架与基座，S12 的主坡碎斑不再采用。前景门户、翼角直椽、丹陛与桥栏继续。S15 近景支持深化，尚不能交付。Blender 4.5.17 LTS，Cycles CPU，S15 四图 800×450 各 6 采样。
