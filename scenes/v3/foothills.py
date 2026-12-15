@@ -5,7 +5,7 @@ from math import exp
 from palette import finish
 from pigments import Surface
 
-def land():
+def land(wide=False):
     col=group('27 · 燕山余脉')
     for i,(distance,top,mean) in enumerate([(539,51,.091),(726,77,.076),(978,123,.079)]):
         mat=finish('山影 %02d'%i,(mean*.67,mean*.79,mean),.922)
@@ -28,7 +28,11 @@ def land():
             def f(scale):
                 return noise.noise((x*scale,y*scale,5854+i*.162))
             z=mass*(1+.791*f(.008)+.361*f(.023)+.164*f(.074)+.071*f(.156))
+            if wide:
+                z*=.697
+                y+=max(0,abs(u)-1.083)**2*122
             return (x,y,-12.6+z*(1-v*v))
-        rows=[[hill((j-240)/155,(k-20)/20) for j in range(481)] for k in range(41)]
+        nx=394 if wide else 240
+        rows=[[hill((j-nx)/155,(k-20)/20) for j in range(nx*2+1)] for k in range(41)]
         mesh.strip(rows,mat,smooth=True)
         mesh.finish('山岗 · '+str(i+1),col)

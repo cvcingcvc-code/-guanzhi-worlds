@@ -22,7 +22,10 @@ DEF_CUT={'A':353.,'B2':108.,'Silhouette':118.,'Axis':226.,'High':274.,'Forecourt
 def stage(sc,opts):
     if opts.land:
         from foothills import land
-        land()
+        land(opts.test>=3)
+    if opts.test>=3:
+        import afterwind
+        afterwind.freeze(sc)
     cameras({k:v for k,v in SHOTS.items() if k not in sc.objects})
 
 def take(sc,opts,key):
@@ -48,6 +51,13 @@ def take(sc,opts,key):
             w.update(sky=(.328,.427,.631),power=1.541,elevation=25,azimuth=-112.,size=14.87,
                      windows=.897,gate=.486,lantern=2.073,EV=.101,depth=.00518,roll=201.,
                      veil=(.512,.639,.788))
+    if opts.test>=3:
+        w['horizon']=tuple(.76*a+.24*b for a,b in zip(w['veil'],w['horizon']))
+        if opts.sky=='Squall':
+            w.update(veil=(.498,.587,.712),horizon=(.629,.707,.81),depth=.00478,
+                     windows=.734,gate=.525)
+        if opts.sky=='Sun':
+            w.update(windows=.481,gate=.302)
     lightstudy.apply(sc,w,cut,opts.clear)
     sc['settings']=json.dumps(dict(sky=w,cut=cut,clear=opts.clear,flakes=opts.flakes,land=opts.land,
                       grey=opts.grey,test=opts.test,film=opts.film,fps=opts.fps,blur=opts.blur))
@@ -90,3 +100,13 @@ SHOTS.update({
     'Upward':((18.427,-39.17,12.14),(1.532,-16.31,17.334),47.75),
 })
 DEF_CUT.update(Coronation=477,Royal=415,Lateral=360)
+
+SHOTS.update({
+    'Landing':((34.47,-185.622,27.156),(5.811,-87.46,15.46),45.74),
+    'Eave':((31.848,-183.479,27.612),(2.706,-91.81,15.235),42.726),
+    'Procession':((119,-271,54.62),(6,-116,15.136),51.25),
+    'Northward':((97.64,-259,51.7),(6.388,-100.689,13.33),50.73),
+    'Passage':((-112.247,-251.86,47.5),(-8.559,-111.924,15.55),45.97),
+    'Gates':((-95.233,-227.81,38.33),(-15.713,-128.932,12.82),41.235),
+})
+DEF_CUT.update(Landing=93,Eave=85,Procession=186,Northward=173,Passage=156,Gates=126)
