@@ -37,6 +37,13 @@ SHOTS={
 
 def create(opts):
     if bpy.app.version_string!='4.5.17 LTS':raise RuntimeError(bpy.app.version_string)
+    if opts.base:
+        from restore import catalog,restore
+        from studio import reopen
+        from jiangnan.develop import apply
+        base,=catalog()[opts.base]
+        sc=reopen(restore(base))
+        return apply(sc,opts,SHOTS,opts.base,base['sha256'])
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc=bpy.context.scene
     sc.name=opts.id+' · 烟雨江南'
@@ -121,9 +128,12 @@ def main():
     cli.add_argument('--width',type=int,default=608)
     cli.add_argument('--samples',type=int,default=5)
     cli.add_argument('--bounces',type=int,default=3)
+    cli.add_argument('--base')
     cli.add_argument('--save',action='store_true')
     cli.add_argument('--grey',action='store_true')
     opts=cli.parse_args()
+    if opts.revision>=31 and not opts.base:cli.error('Choose a verified checkpoint, e.g. --base J30')
+    if opts.base and opts.grey:cli.error('Use scripts/plates.py to generate matched clay passes')
     opts.id=opts.id or f'J{opts.revision:02d}'
     if len(opts.shots)>1 and opts.save:cli.error('One active camera per archived project')
     directory=opts.out.resolve()

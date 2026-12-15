@@ -147,3 +147,5 @@ scripts/cloud.sh scripts/clothqa.py build/west-gable/cloth-qa.json
 scripts/cloud.sh scripts/river.py build/porch J-lane --revision 30 --sky jade --save
 scripts/cloud.sh scripts/river.py build/west-shop J-court J-quay J-back --revision 30 --sky jade
 ```
+
+**J31 · 雨落在阶上**　J30 岸石干湿混成平板，阶前无灯光，上下水线缺落差。改为回读已验过的 J30 工程后叠加材质，保持摄影数据。按高程控制水脚的浸润，铺面改用低处积水的连续遮罩，每块石材的亮点和凹坑另算。[河埠近处](../evidence/jiangnan/J31/J-quay.png)下层明显变深，接水的一面有了潮带。[茶铺](../evidence/jiangnan/J31/J-tea.png)前灯光成了断续的几点，[东廊](../evidence/jiangnan/J31/J-back.png)左岸不再发白。茶铺第二级仍用原灰泥，过平。邻近门窗和茶案没有相称的旧痕。

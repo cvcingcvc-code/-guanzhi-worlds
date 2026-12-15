@@ -1,0 +1,46 @@
+"""Develop a named, verified river checkpoint without rebuilding finished architecture."""
+import json
+from meshkit import bpy,attach,aim
+from .village import town_plan
+from .monsoon import light
+
+
+def add_layers(sc,old,opts):
+    rev=opts.revision
+    if old<31<=rev:
+        from .soak import pavement
+        pavement()
+
+
+def apply(sc,opts,shots,base,signature):
+    settings=json.loads(sc['settings'])
+    old=settings['revision']
+    if old<30 or old>opts.revision or settings['grey'] or sc.name.split(' ')[0]!=base:
+        raise ValueError((sc.name,base,old))
+    if opts.station!=settings['station']:
+        raise ValueError('Base pose on a different reach of the canal')
+    town_plan()
+    sc.name=opts.id+' · 烟雨江南'
+    sc.render.resolution_x=opts.width
+    sc.render.resolution_y=round(opts.width*9/16)
+    sc.cycles.samples=opts.samples
+    sc.cycles.max_bounces=opts.bounces
+    sc.render.use_persistent_data=True
+    for name,(eye,target,lens) in shots.items():
+        if name in sc.objects:continue
+        cam=attach(name,bpy.data.cameras.new(name),bpy.data.collections['91 · 分镜'])
+        cam.data.sensor_width=36
+        cam.data.lens=lens
+        cam.data.clip_start=.067
+        cam.data.clip_end=350.
+        cam.location=eye
+        aim(cam,target)
+    sc.camera=sc.objects[opts.shots[0]]
+    if opts.sky!=settings['sky']:
+        settings['sky']=opts.sky
+        light(sc,{},sc.objects["斜照"],settings)
+    settings.update(base=base,source_sha256=signature,revision=opts.revision)
+    add_layers(sc,old,opts)
+    sc['settings']=json.dumps(settings,ensure_ascii=False)
+    bpy.context.view_layer.update()
+    return sc
