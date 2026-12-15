@@ -198,3 +198,15 @@ python3 scripts/restore.py J92 J133 J134
 scripts/river-dailies.sh J133 build/east-dailies
 scripts/river-dailies.sh J134 build/arch-dailies
 ```
+
+## 跨片段的画面连续性
+
+先用已完成的 J56 验证审片工具。逐一配对远程批次清单与各帧镜头参数、图像摘要，核对已编码的两份短片共 336 帧及各自的解码记录。每行四帧，中间留一道较宽的间隙标出分段点。每组上排为源片，下排为调色片，两排都显示调色片中光流残差较大的同一处。用同片其他帧间的变化作参照，保留每个接缝的亮度和画面变化记录。
+
+[J56 接缝参数](../evidence/motion/seams/J56/seams.json) · [六个位置的未缩放画面](../evidence/motion/seams/J56/cuts.png)
+
+六处分段起点为第 29、56、68、90、110、138 帧。前三处看到的是灯笼倒影和短浪。90 帧在水上，最大整幅平均亮度变化约 0.173 码值。后两处都是旧版逆光柳梢，仍然可见树叶边的淡青闪点。原版为历史对照，更新雾量后的画面需单独检查。
+
+```bash
+scripts/cloud.sh scripts/seams.py J56 build/review-J56-seams
+```

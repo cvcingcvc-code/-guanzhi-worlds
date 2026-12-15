@@ -447,3 +447,15 @@ python3 scripts/restore.py J117P J122P
 scripts/cloud.sh scripts/river.py build/landing-low J-weir --base J117P --revision 132 --id J132P --station -16.573 --frames 84 --width 800 --samples 10 --bounces 3 --save
 scripts/cloud.sh scripts/river.py build/landing-high J-porcelain --base J122P --revision 132 --id J132H --station -15.862 --frames 84 --width 800 --samples 10 --bounces 3 --save
 ```
+
+**复开检查**　用恢复后的两个工程，分别复算 168 个整数帧的肩面、橹轴、袖口和脚底，再用每帧 385 个样本检查随船的反光盘。两机位的发光面都在桥身范围之外。近岸检查没有覆盖洞内的行船状态，过拱的判断仍以[实际过桥镜头](motion-river.md)为准。[低位](../evidence/jiangnan/J132P/qa/landing.json)与[高位](../evidence/jiangnan/J132H/qa/landing.json)的蓑脚都与披肩内胎共用动作，膝褶与短褐同样。两处肩面受检区域的最小内向余量均约 4.153 毫米。
+
+```bash
+python3 scripts/restore.py J132P J132H
+for p in J132P J132H
+do
+  mkdir "build/bearing-$p"
+  scripts/cloud.sh scripts/mantle_qa.py "checkpoints/$p.blend" "build/bearing-$p/mantle.json" --check
+  scripts/cloud.sh scripts/landing_qa.py "$p" "build/bearing-$p"
+done
+```
