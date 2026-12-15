@@ -3,7 +3,11 @@ import type { projectBake } from './projection'
 
 /** The colour-only GLB remains useful as a standalone model. Render its geometry in world space here. */
 export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:boolean,bake?:ReturnType<typeof projectBake>) {
+  const fogSettings=camera.far<850?new T.Vector3(5.86,.01854,49.66)
+      :camera.getFocalLength()>60?new T.Vector3(453,.00278,146)
+      :camera.position.y>40?new T.Vector3(157,.00478,201):new T.Vector3(2.4,.003279,87)
   const uniforms={
+    uCut:{value:fogSettings},
     uClock:{value:0},uRiver:{value:river?1:0},uWeather:{value:1},
     uEye:{value:camera.position.clone()},...bake?.uniforms
   }
@@ -11,7 +15,7 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
   const shared=new Map<number,T.ShaderMaterial>()
   root.traverse(node=>{
     if(!(node instanceof T.Mesh))return
-    const kind=node.name==='water'?1:node.name==='lantern'?2:node.name==='hills'?3:0
+    const kind=node.name==='water'?1:node.name==='lantern'?2:node.name==='hills'?3:node.name==='winter'?4:node.name==='geese'?5:0
     const prev=Array.isArray(node.material)?node.material:[node.material]
     prev.forEach(mat=>replaced.add(mat))
     const back=!!bake?.fill&&!bake.fill.includes(node.name)
@@ -36,7 +40,7 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
         }`,
       fragmentShader:`
         uniform float uRiver,uWeather,uClock,uKind;
-        uniform vec3 uEye;
+        uniform vec3 uEye,uCut;
         #ifdef HAS_PLATE
         varying vec4 uvz;
         uniform sampler2D uPlate,uZ;
@@ -49,8 +53,8 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
         varying vec3 paint;
         varying vec3 world;
         float fog(float d){
-          float a=max(d-5.86,0.);
-          return 1.-exp(-.01854*a*a/(a+49.66));
+          float a=max(d-uCut.x,0.);
+          return 1.-exp(-uCut.y*a*a/(a+uCut.z));
         }
         void main(){
           vec3 normal=normalize(cross(dFdx(world),dFdy(world)));
@@ -72,7 +76,17 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
             lit=vec3(.007,.025,.026)+reflection*(.059+streak)*vec3(.453,.754,.899);
           }
           if(river)lit=mix(lit,vec3(.447,.584,.625),fog(d)*(.51+.49*uWeather));
-          else lit=mix(lit,vec3(.819,.714,.582),1.-exp(-.0024*max(0.,d-277.)));
+          else {
+            bool storm=uCut.x>100.&&uCut.x<200.;
+            vec3 ambient=storm?vec3(.189,.245,.362):vec3(.14,.196,.31);
+            vec3 ray=storm?vec3(.102,.14,.198):vec3(.64,.39,.184);
+            vec3 fogColor=storm?vec3(.31,.434,.591):vec3(.549,.475,.429);
+            ambient*=.527+.473*elevation;
+            if(uKind==4.)ray*=.46;
+            lit=paint*(ambient+ray*key);
+            if(uKind==5.)lit=paint*.219;
+            lit=mix(lit,fogColor,fog(d)*(.65+.35*uWeather));
+          }
           #ifdef HAS_PLATE
           vec3 coord=uvz.xyz/uvz.w*.5+.5;
           vec2 bounds=min(coord.xy,1.-coord.xy);
