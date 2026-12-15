@@ -553,3 +553,7 @@ done
 scripts/cloud.sh scripts/tea_compare.py build/compare-porcelain
 scripts/cloud.sh scripts/river.py build/window-take J-after --id J90 --revision 90 --width 640 --samples 7 --bounces 3 --sky brook --base J83 --frames 1,84,168 --save
 ```
+
+## 过桥后的取景
+
+东廊 J91 与听雨桥 J92 解决同一个[雾量问题](air.md)，相机及航速与原版一致。新增的[南岸河湾](cove.md)是独立的反向构图，先看山墙与屋面，再看船灯位置。原始北向轨道独立保留。
