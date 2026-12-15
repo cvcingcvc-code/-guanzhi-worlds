@@ -287,3 +287,16 @@ R04 中衣袖与木板的暗部稍松，水中倒影偏黄。R02 在右下橹头
 python3 scripts/restore.py J117P
 zstd -dc build/j117-saved/J117P.blend | cmp - checkpoints/J117P.blend
 ```
+
+## 南埠高位 · J112P 高清
+
+[相机输出](../showcase/stills/river/J112P/J-porcelain.png) · [R02](../showcase/stills/river/J112Pprint/J-porcelain.png) · [逐帧参数](../showcase/stills/river/J112P/frames.jsonl) · [复算](../showcase/stills/river/J112Pprint/receipt.json)
+
+在云端重开 J112P，第 84 帧，35.12 毫米，1920 × 1080，36 样、4 次反弹，无运动模糊。并发运行，耗时 1,601.221 秒，CPU 累计 1,221.616 秒，最高驻留 3,299.89 MiB。核对原始 PNG 和调色回执。高处可以同时看到水中被船尾打断的灯影、右岸石阶与左下提篮。远处层叠的屋顶有了窗户的疏密变化。原尺寸下山顶线转折很硬，坡面像一块蓝纸，右侧伸出的梁头也偏方。优先调整上沿的山。
+
+```bash
+python3 scripts/restore.py J112P
+scripts/cloud.sh scripts/plates.py checkpoints/J112P.blend build/porcelain --mode beauty --width 1920 --frame 84 --samples 36 --bounces 4 --no-blur
+scripts/cloud.sh scripts/finish.py build/porcelain build/porcelain-print R02 --still
+scripts/cloud.sh scripts/verify_print.py build/porcelain build/porcelain-print build/porcelain-print/receipt.json
+```
