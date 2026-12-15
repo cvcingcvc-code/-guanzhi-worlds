@@ -85,6 +85,7 @@ def figure(o,m,g,step):
         coat.strip(rows,m[['trim','band','ink','band','ink'][min(j,4)]],True,True)
     for j in (1,4):
         trim.tube([fold(*hem[j],i/152) for i in range(153)],.0033,m['trim'],5)
+    if step>=7:shoulder_layer(o,m,g,fold,hem)
     # The double fall of the collar leaves the bun and gold pin visible.
     for number in range(2):
         points=[]
@@ -311,3 +312,64 @@ def return_light(o,receiver):
                             receiver=receiver.name if receiver else 'all',
                             spill=spill.data.energy if receiver else 0.))
     return records
+
+
+def shoulder_layer(o,m,g,fold,hem):
+    """A scalloped silk layer above the large pleats, stitched on the bias."""
+    cape,edge,embroidery=Mesh(),Mesh(),Mesh()
+    def radius(z):
+        for (r0,h0,v0),(r1,h1,v1) in zip(hem,hem[1:]):
+            if h0<=z<=h1:
+                t=(z-h0)/(h1-h0)
+                return r0*(1-t)+r1*t,v0*(1-t)+v1*t
+        raise ValueError(z)
+    def drape(q,t,bump=0.):
+        a=q*TAU
+        lobes=.5+.5*cos(10*a)
+        h=1.398-(.232+.036*lobes+.081*max(0,-sin(a))**8+.019*cos(a-1.8))*t
+        r,v=radius(h)
+        w=(.012+.027*t**2+.008*t*sin(15*a)+bump)
+        return fold(r+w,h,v+w,q)
+    width=200
+    for t0,t1,key in [(1.015,.965,'trim'),(.965,.814,'band'),(.814,.795,'trim'),(.795,0.,'ink')]:
+        size=int(2+24*(t0-t1))
+        rows=[[drape(i/width,t0+(t1-t0)*j/size) for i in range(width)] for j in range(size+1)]
+        cape.strip(rows,m[key],True,True)
+    for t,r,key in [(1.013,.0049,'band'),(.953,.0021,'trim')]:
+        edge.tube([drape(i/width,t) for i in range(width+1)],r,m[key],6)
+    # Small paired leaves woven along the wide hem.
+    def low(q,h):
+        r,v=radius(h)
+        return fold(r+.004,h,v+.004,q)
+    for j in range(18):
+        q=j/18
+        for s in (-1,1):
+            for k in range(2):
+                path=[]
+                for i in range(11):
+                    t=i/10
+                    u=q+s*((.016+.005*k)*t+.0044*sin(TAU*t))
+                    h=.211+.052*t+.017*k+.018*sin(TAU*t)
+                    path.append(low(u,h))
+                embroidery.tube(path,[.0023+.0018*sin(i/20*TAU) for i in range(11)],m['trim' if not k else 'band'],5)
+        embroidery.ball(low(q,.269),.008,m['trim'],8,5)
+    # Two little tassels trail down from a woven knot between the shoulder blades.
+    clasp=drape(.75,.851,.005)
+    embroidery.ball(clasp,(.032,.012,.03),m['band'],20,11)
+    embroidery.ball(clasp-Y*.012,(.015,.006,.017),m['trim'],14,8)
+    for s in (-1,1):
+        p=clasp+X*.017*s
+        q=clasp+V((.047*s+.039,.013,-.27-.049*s))
+        path=[]
+        for i in range(16):
+            t=i/15
+            path.append(p.lerp(q,t)+V((-.031*sin(4.6*t),-.026*sin(5*t),0)))
+        embroidery.tube(path,.0043,m['thread'],8)
+        q=path[-1]
+        embroidery.ball(q,.011,m['trim'],11,7)
+        for j in range(8):
+            a=TAU*j/8
+            embroidery.rod(q,q+V((.011*cos(a)+.013,.012*sin(a),-.086)),(.0042,.0017),m['thread'],6)
+    cape.finish('鹤氅 · 织锦披肩',g)
+    edge.finish('鹤氅 · 滚边',g)
+    embroidery.finish('鹤氅 · 织花与双穗',g)
