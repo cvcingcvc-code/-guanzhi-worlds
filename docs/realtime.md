@@ -391,3 +391,17 @@ scripts/cloud.sh web/tools/texture.py J82 evidence/web/light/J82sky build/maps/J
 # 另存目标可避免覆盖已验资产。J82quay 目录里使用新远岸，J82 的 back 恢复桥石。
 scripts/cloud.sh web/tools/collect.py J82 build/geo/J82 build/maps/J82quay --detail build/maps/J82 --sky build/maps/J82sky --assets build/check/assets --evidence build/check/logs
 ```
+
+### W33 · 柳丝与山尖
+
+![标准档，W32 上与 W33 下](../evidence/web/W33Stern/sky.png)
+
+![轻量档，W32 上与 W33 下](../evidence/web/W33SternG/sky.png)
+
+东廊的右移上方有四五条蓝色柳枝残影，左移时山体分叉、塔尖旁的天光有方块。按 W32 方法从 [J56 单独渲染天空](../evidence/web/light/J56sky/)，沿用 R02 调色，用 4874 字节的同一张图覆盖两个档位。山脊变回一条，塔角与屋檐都清楚了。远塔细杆仍可能在轻量档丢失一两像素，硬件端的抗锯齿另测。保留。左、右两端的时间均为零。标准档从 301,0 裁 459 × 116，轻量档从 170,0 裁 352 × 88。
+
+```bash
+scripts/cloud.sh web/tools/light_pass.py J56 build/radiance/J56sky --layer sky --width 416 --scale .8 --samples 4
+scripts/cloud.sh web/tools/texture.py J56 evidence/web/light/J56sky build/maps/J56sky sky --profile R02
+scripts/cloud.sh web/tools/collect.py J56 build/geo/J56B build/maps/J56B --sky build/maps/J56sky --assets build/check/assets --evidence build/check/logs
+```

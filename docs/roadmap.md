@@ -80,3 +80,4 @@
 - 2026-12-16 · P7 [J70 与 J82 同秒实拍对照](motion-river.md#j82-同一秒复验)，右拱白斑消失，J56 连续收回 1–109 帧。P8 [W26](realtime.md) 实测雨圈，六个机位首轮全量构建通过。
 - 2026-12-16 · P7 [J83 高清](../showcase/stills/river/J83print/J-after.png)与 [W27 实测](realtime.md)。P9 明间做完 [M06–M09](structure.md)，[F04](exhibition.md) 用真实双实例复核挂载。
 - 2026-12-16 · P8 [W28–W30 及第六次复盘](realtime.md)，J82 近灯石面与桥后远岸分开取光。P9 [明间工程](snapshots/Mingjian.json)异目录重开，[末帧复算](../showcase/breakdown/mingjian/verify.json)通过。
+- 2026-12-16 · P8 [W31–W33](realtime.md)，过桥与东廊独立渲染天光。证据中保留石望柱虚边、柳丝和远山重影的原始对照。

@@ -431,7 +431,7 @@ try{
     })
     assert.ok(await page.evaluate(()=>player.ready))
     visits.push(await inspect())
-    for(const shot of ['gallery','tea','axis','tea','stern','tea']){
+    for(const shot of ['gallery','tea','axis','tea','stern','arch','tea','arch','tea']){
       const ok=await page.evaluate(key=>player.setShot(key),shot)
       assert.ok(ok)
       const row=await inspect()
