@@ -6,11 +6,29 @@
 
 ### A · 万重宫阙
 
-[下载 1920×1080 原图](snow/A/A-rise.png) · [原始参数](snow/A/run.json) · [可编辑 S59](../../docs/snapshots/S59.json)
+[1920×1080 展示版](snow/Aprint/A-rise.png) · [相机原图](snow/A/A-rise.png) · [原始参数](snow/A/run.json) · [调色凭据](snow/Aprint/receipt.json) · [可编辑 S85](../../docs/snapshots/S85.json)
 
-![承霁殿主轴、三桥和临霄门](snow/A/A-rise.png)
+![雪后，雁群穿过内苑上空](snow/Aprint/A-rise.png)
 
-S59 镜头第 84 帧，76.38 mm，f/8。40 样、4 次反弹，定格快门关闭运动模糊，保留场景原有薄雾。检查了主殿翼角、牌匾、三路台阶、中桥与侧墙。金瓦在山面与檐口断开露出，两段阴影把前门压低。两座前阙屋面的雪斑轮廓仍偏相似，正在另测风积。云端 4 核配额与其他作业并行，单帧墙钟时间约 999.81 秒，峰值 RSS 5236 MiB。
+晨光照到重檐与汉白玉台，御道的暗面穿过三券门，与中桥相接。五只雁从左侧暖雾中经过，最下一只靠近檐角。相比 S59，前门正脊两侧露出的金瓦长度不同，东西两侧的前阙各有风积，后院的台阶与曲折回廊接入视线。远殿轮廓仍较密，最远端的窗扇只读得到明暗关系。T05 展示版保留阴影冷色，使迎光积雪偏暖，压低边角。静帧没有时间平滑。
+
+S85 第 84 帧，76.38 mm，对焦距离 471.44 米，f/8，40 样、4 次反弹，静帧关闭快门模糊。并行环境中墙钟时间 2604.334 秒，峰值 RSS 5215.55 MiB。
+
+```bash
+python3 scripts/restore.py S85
+scripts/cloud.sh scripts/plates.py checkpoints/S85.blend build/axis85 --mode beauty --frame 84 --width 1920 --samples 40 --bounces 4 --no-blur
+scripts/cloud.sh scripts/audit_frames.py build/axis85
+scripts/cloud.sh scripts/finish.py build/axis85 build/axis-print T05 --still
+scripts/cloud.sh scripts/verify_print.py build/axis85 build/axis-print build/axis-print/receipt.json
+```
+
+#### 中轴旧版 S59 · 风积调整之前
+
+[下载 1920×1080 原图](snow/A59/A-rise.png) · [原始参数](snow/A59/run.json) · [可编辑 S59](../../docs/snapshots/S59.json)
+
+![承霁殿主轴、三桥和临霄门](snow/A59/A-rise.png)
+
+S59 镜头第 84 帧，76.38 mm，f/8。40 样、4 次反弹，定格快门关闭运动模糊，保留场景原有薄雾。检查了主殿翼角、牌匾、三路台阶、中桥与侧墙。金瓦在山面与檐口断开露出，两段阴影把前门压低。两座前阙屋面的雪斑轮廓仍偏相似，后续在 S69–S70 调整了风积。云端 4 核配额与其他作业并行，单帧墙钟时间约 999.81 秒，峰值 RSS 5236 MiB。
 
 ```bash
 python3 scripts/restore.py S59

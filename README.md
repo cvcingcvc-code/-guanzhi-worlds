@@ -2,7 +2,7 @@
 
 **P6 · 雪落京华**　[最新接续点](PROJECT_STATE.md) · [风雪轨道与审片](docs/motion.md) · [实图制作日志](docs/production.md) · [S55 可编辑工程](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/3f5844435525c0d9d902b418de2e521a798f7a94/evidence/v3/S55.blend)
 
-![万重宫阙](showcase/stills/snow/A/A-rise.png)
+![万重宫阙](showcase/stills/snow/Aprint/A-rise.png)
 
 [高清静帧](showcase/stills/) · [灰模对照](showcase/breakdown/) · [结构拆解](docs/structure.md) · [材质拆解](docs/materials.md) · [S85 中轴雁行](docs/snapshots/S85.json) · [S82 灯廊](docs/snapshots/S82.json) · [正檐题额](showcase/stills/snow/P/C-plaque.png)
 

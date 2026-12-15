@@ -1,7 +1,7 @@
 {
   "args": [
-    "checkpoints/S59.blend",
-    "build/HA",
+    "checkpoints/S85.blend",
+    "build/HA2",
     "--mode",
     "beauty",
     "--frame",
@@ -14,10 +14,10 @@
     "4",
     "--no-blur"
   ],
-  "scene": "S59 · 雪落京华",
+  "scene": "S85 · 雪落京华",
   "blender": "4.5.17 LTS",
   "build": "2f5ec98689b8",
-  "input_sha256": "9a14a887ae60e935df764f15c9abd10ad2657818526fa9e31366d013288e57fc",
+  "input_sha256": "cd182bea6f3e8f12872ebfa4f2699e6f61750fe384b5be85cfa1d4e53bcabb21",
   "mode": "beauty",
   "settings": {
     "sky": {
@@ -42,7 +42,7 @@
         0.696,
         0.661
       ],
-      "depth": 0.00331,
+      "depth": 0.00278,
       "lantern": 0.784,
       "windows": 0.481,
       "gate": 0.302,
@@ -73,8 +73,11 @@
     "test": 14,
     "film": 168,
     "fps": 24,
-    "blur": 0.41
+    "blur": 0.41,
+    "breeze": false
   },
   "post": true,
-  "build_seconds": 9.515
+  "motion_blur": false,
+  "shutter": null,
+  "build_seconds": 17.896
 }
