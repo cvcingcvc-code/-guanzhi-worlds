@@ -14,15 +14,16 @@
     -0.26978570222854614
   ],
   "focal_mm": 25.874399185180664,
-  "input_image": "25966b6d07b504e8e525c63de24b19c7917a5c0bc52c2989a26d277b05633316",
+  "input_image": "d16bddd650f4c72d2d3d4ac1799ce364d0d66be61aa6e657e874556b81e9cb43",
   "scale": 0.8,
   "omitted": [
     "boat",
     "willow",
     "lantern",
-    "wares"
+    "wares",
+    "bridge"
   ],
-  "source": "build/radiance/J82",
+  "source": "evidence/web/light/J82quay",
   "version": "R04",
   "grade": {
     "mix": 0.409,
@@ -90,9 +91,9 @@
         576
       ],
       "q": 90,
-      "bytes": 75630,
-      "sha256": "6ecd9d799a7f5fbdca1e5bf8d43da8064916642b2942cde1907b952bce5d99c5",
-      "mean_absolute_error": 1.6352,
+      "bytes": 69092,
+      "sha256": "1a6ee75ee383b142a2d35d388e097be8832321ee2db3683bdfa9dbbb2c8a0c8d",
+      "mean_absolute_error": 1.563,
       "p99": 9
     },
     "back-light": {
@@ -101,9 +102,9 @@
         387
       ],
       "q": 82,
-      "bytes": 27718,
-      "sha256": "04dcf37b86a023878c293dcd3c3bb9b35e30be21b7fe68a78848e35e5861947d",
-      "mean_absolute_error": 2.2852,
+      "bytes": 24706,
+      "sha256": "6a0ff1a56a134a7db4de265aa775a114e80e3a9264f25451d38349e19e0da261",
+      "mean_absolute_error": 2.1729,
       "p99": 12
     }
   }

@@ -337,3 +337,18 @@ J56 横移时右侧漏色、天空矩形接缝、桨后细线都很明显。先�
 依次取左、中、右，上排 J70，下排 J82。姿态同 W27。旧版主画面中船篷上有一条浅亮痕，左右转角都能看到拱边的平面色块，灯架尖有碎点。先把 [J82 的船灯位置](motion-river.md)同步到高低两档模型、[前层取光](../evidence/web/light/J82front/)、[后层](../evidence/web/light/J82/)和海报。第 84 帧的石缝、船灯与暗篷仍连在一起，亮痕消失但差异较小。保留修灯，接着解决露出的河岸。标准档每块 202 × 190，左上角 525,166。轻量档每块 160 × 145，左上角 356,108。[画面左端](../evidence/web/W28Arch/left.png)和[右端](../evidence/web/W28Arch/right.png)保留可见问题。
 
 组件与展示站开始共用 [scenes.ts](../web/src/scenes.ts) 清单。每次构建核对各自的资产来源、焦距比例、可见性分组与散列。初次检查发现中轴主层和补层使用不同的雁群规则。按 W07 的制作记录核对，第一层保留静态雁用于深度测试，补层中才移除雁与树。按实际分层核对后整套构建通过。
+
+### W29 · 让桥后的河岸露出来
+
+|标准档，最右与正中|轻量档，最右与最左|
+|---|---|
+|![补出左拱外](../evidence/web/W29Arch/quay.png)|![轻量档同组检查](../evidence/web/W29ArchG/quay.png)|
+
+沿用 W28 的位置、天气与时刻，图上为原版，下为新补图。问题是右移左拱边有棕色断块，左移右拱有细白线，近灯附近能看到几粒色点。先补拱后远景。保留桥投影和反射，仅在次级取光相机隐藏石桥。对照[原补图](../evidence/web/light/J82/radiance.png)与[新补图](../evidence/web/light/J82quay/radiance.png)，最明显的是左侧河岸的立柱与窗户连回来了。CPU 标准档极右端退回色块的像素从 6985 降至 2801，左端从 4624 降至 3353。裁片位置分别为 148,160 的 334 × 225 与 95,126 的 240 × 148。
+
+代价在[灯的左侧](../evidence/web/W29Arch/left.png)。当船、船灯和桥一起从次级相机里隐去，重新露出的桥面也失去了取光来源，留下几小块明亮碎片。保留河岸补图和 [W28 灯后桥石的参数](../evidence/web/W28Arch/lighting/back.json)，分开用。
+
+```bash
+scripts/cloud.sh web/tools/light_pass.py J82 build/radiance/J82quay --scale .8 --width 1024 --samples 12 --open-arch
+scripts/cloud.sh web/tools/texture.py J82 build/radiance/J82quay build/quay-light back --profile R04
+```

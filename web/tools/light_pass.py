@@ -24,7 +24,7 @@ HIDE={
 }
 
 
-def main(name,out,scale,width,samples,layer):
+def main(name,out,scale,width,samples,layer,open_arch):
     path=ROOT/'checkpoints'/(name+'.blend')
     src,=catalog()[name]
     verify(path,src)
@@ -44,6 +44,9 @@ def main(name,out,scale,width,samples,layer):
     else:cam.data.dof.use_dof=False
     if layer=='ground' and name!='S85':raise ValueError('Only the axis contains the animated flock')
     omitted=HIDE[name] if layer=='behind' else ['geese'] if layer=='ground' else []
+    if open_arch:
+        if name!='J82' or layer!='behind':raise ValueError('Requires the behind layer of J82')
+        omitted=omitted+['bridge']
     changed=[]
     for ob in sc.objects:
         if ob.get('air_effect') or ob.get('weather'):
@@ -93,6 +96,7 @@ if __name__=='__main__':
     parser.add_argument('--width',default=1024,type=int)
     parser.add_argument('--samples',default=12,type=int)
     parser.add_argument('--layer',choices=['full','behind','ground'],default='behind')
+    parser.add_argument('--open-arch',action='store_true',help='Also recover the quay behind the near stone arch')
     args=parser.parse_args()
     if args.width%16 or not .6<=args.scale<=1.:parser.error('Require a 16:9 width and .6 to 1 focal scale')
     main(**vars(args))
