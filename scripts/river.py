@@ -81,6 +81,10 @@ def create(opts):
     if opts.revision>=6:
         from jiangnan.monsoon import light
         light(sc,mats,day,settings)
+    if opts.revision>=19:
+        from jiangnan.voyage import set_boat
+        set_boat(sc,opts.station)
+        settings["station"]=opts.station
     sc['settings']=json.dumps(settings,ensure_ascii=False)
     if opts.grey:
         from plates import clay
@@ -96,6 +100,7 @@ def main():
     cli.add_argument('--revision',type=int,default=0)
     cli.add_argument('--id')
     cli.add_argument('--sky',default='pearl')
+    cli.add_argument('--station',type=float,default=0)
     cli.add_argument('--frames',default='84')
     cli.add_argument('--width',type=int,default=608)
     cli.add_argument('--samples',type=int,default=5)
