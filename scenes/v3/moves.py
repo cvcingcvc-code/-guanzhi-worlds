@@ -62,3 +62,4 @@ TRACKS.update({
     'B-city':TRACKS['Procession'],
     'B-shadow':TRACKS['Northward'],
 })
+TRACKS['C-lantern']=((3.751,1.423,.165),(1.78,.483,.067),(.058,.114,-.033),3.78)
