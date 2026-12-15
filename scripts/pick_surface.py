@@ -54,7 +54,16 @@ if __name__=='__main__':
     p.add_argument('folder',type=Path)
     p.add_argument('out',type=Path)
     p.add_argument('frame',type=int)
-    p.add_argument('points',nargs='+',help='x,y in final image from upper left')
+    p.add_argument('--repick',type=Path,help='Ray-cast the pixel coordinates recorded for an earlier render')
+    p.add_argument('points',nargs='*',help='x,y in final image from upper left')
     a=p.parse_args()
-    result=trace(a.asset,a.folder,[map(int,t.split(',')) for t in a.points],a.frame)
+    if bool(a.repick)==bool(a.points):p.error('Provide coordinates or --repick')
+    if a.repick:
+        ref=json.loads(a.repick.read_text())
+        if ref['frame']!=a.frame:raise ValueError('Use the same reference frame')
+        pixels=[p['xy'] for p in ref['points']]
+    else:pixels=[map(int,t.split(',')) for t in a.points]
+    result=trace(a.asset,a.folder,pixels,a.frame)
+    if a.repick and any(result[k]!=ref[k] for k in ['scene','size','asset']):
+        raise ValueError('Use the same original project, scene and pixel dimensions')
     with a.out.open('x') as fp:print(json.dumps(result,indent=2,ensure_ascii=False),file=fp)

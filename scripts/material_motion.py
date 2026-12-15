@@ -28,7 +28,13 @@ def audit(folder,rig,anchors,out,side=80):
         or picks['size']!=meta['size'] or track['camera']!=meta['camera']):
         raise ValueError('Mismatched video, track, camera or resolution')
     reference=picks['frame']
-    if picks['image']!=log[reference]['sha256']:raise ValueError('Incorrect reference frame')
+    if 'finishing' in meta:
+        receipt=load(folder/'receipt.json')
+        if receipt['print_receipts']!=digest(folder/'frames.jsonl') or receipt['movies'][-1]['sha256']!=check['sha256']:
+            raise ValueError('Verify the source and presentation copies first')
+        original=log[reference]['source_png']
+    else:original=log[reference]['sha256']
+    if picks['image']!=original:raise ValueError('Incorrect reference frame')
     if any(max(map(abs,r['shift']))>1.e-6 for r in log.values()):raise ValueError('Only centred cameras')
     points=picks['points']
     if any(not v.get('hit') or v.get('hidden_render') for v in points):raise ValueError('Choose visible hits')

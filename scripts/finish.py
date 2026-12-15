@@ -84,7 +84,7 @@ PROFILES={
 }
 
 
-def process(src,target,profile,proof=None):
+def process(src,target,profile,proof=None,still=False):
     started=time.perf_counter()
     records=inspect(src)
     meta=json.loads((src/'run.json').read_text())
@@ -94,13 +94,14 @@ def process(src,target,profile,proof=None):
     cv2.ocl.setUseOpenCL(False)
     config=PROFILES[profile]
     if proof is not None and proof not in [r['frame'] for r in records]:raise ValueError('No such frame')
-    temporal='mix' in config
+    if still and (len(records)!=1 or 'curves' not in config):raise ValueError('One still and a colour profile required')
+    temporal='mix' in config and not still
     if temporal and len(records)<3:raise ValueError('Refinement requires neighbouring renders')
     w,h=records[0]['size']
     dis=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
     grid=np.stack(np.meshgrid(np.arange(w),np.arange(h)),axis=-1).astype('float32')
     target.mkdir(parents=True,exist_ok=False)
-    meta.update(finishing=dict(version=profile,proof=proof,parameters=config,pipeline_sha256=digest(Path(__file__)),
+    meta.update(finishing=dict(version=profile,proof=proof,still=still,parameters=config,pipeline_sha256=digest(Path(__file__)),
                 input_log=digest(src/'frames.jsonl'),opencv=cv2.__version__,numpy=np.__version__,
                 temporal='DIS medium, cubic, two adjacent samples. Unfiltered endpoints.' if temporal else None))
     (target/'run.json').write_text(json.dumps(meta,indent=2,ensure_ascii=False)+'\n')
@@ -132,5 +133,6 @@ if __name__=='__main__':
     p.add_argument('target',type=Path)
     p.add_argument('profile',choices=PROFILES)
     p.add_argument('--proof',type=int,help='Only print this original frame number to a proof directory')
+    p.add_argument('--still',action='store_true',help='Grade a single original without temporal filtering')
     a=p.parse_args()
-    process(a.src,a.target,a.profile,a.proof)
+    process(a.src,a.target,a.profile,a.proof,a.still)

@@ -237,3 +237,22 @@ scripts/cloud.sh scripts/flow.py build/test-A/geese.mp4 build/test-A/flow.json
 scripts/cloud.sh scripts/review_track.py build/test-A geese.mp4 build/test-A/wing.png wing 82 87 --columns 3 --size 128 88 --track evidence/v3/S85/restored-flock.json
 scripts/cloud.sh scripts/material_motion.py evidence/motion/S85 evidence/v3/S85/restored-trajectory.json evidence/motion/surfaces/anchors/A.json build/test-A-surfaces
 ```
+
+## 展示版与原片对应
+
+T01 至 T05 是基于真实帧同一机位的[后期试验](production.md)。重新渲染已核验的图像时，可用原字节的输入重算后期，避免重复光线追踪。保留 B 的风雪细节，不对它做时间平滑。中轴和灯廊按 T02 规则处理相邻两张，用原片估计的 DIS 稠密光流决定是否参与。超出速度、色差或转向容差的地方以当前帧为主，全段首尾不用邻帧。T05 在此基础上为中轴增加一条静态调色曲线。T04、T05 的单帧版本均使用 `--still` 关闭时域步骤。
+
+每张发行帧的 `source_png`、`neighbours` 及其原始 `frame`、相机、采样、耗时可查。同一张第 84 帧单独试色时，结果与重新处理完整 82–87 帧中取出的该帧字节相同，T04 和 T05 都重新核对。A 和 C 不能把六帧的首尾补入整段，正式处理时要使用真正的前后帧。使用 `scripts/verify_print.py` 校验来源、邻接关系、相机、时间戳和视频哈希。不把降噪和调色算成新的渲染。
+
+```bash
+scripts/cloud.sh scripts/pick.py build/reel-A build/series-A {82..87}
+scripts/cloud.sh scripts/finish.py build/series-A build/study-T02 T02
+scripts/cloud.sh scripts/finish_check.py build/series-A build/study-T02 build/delta-T02
+scripts/cloud.sh scripts/finish.py build/series-A build/study-T05 T05 --proof 84
+scripts/cloud.sh scripts/pick_surface.py checkpoints/S85.blend build/series-A build/re-picked.json 84 --repick evidence/motion/surfaces/anchors/A.json
+scripts/print-take.sh build/series-A build/copy-A build/graded-A evidence/v3/S85/restored-trajectory.json build/re-picked.json T05 axis 82 6
+```
+
+上述采样文件包含输入 PNG 的哈希，必须与本次 take 的第 84 帧一致。独立复渲时 PNG 的元数据会随时间变化，需按该文件每个 points 的 xy 再次用 `pick_surface.py` 读取本次帧。例见前节。原始序列、处理目录与输出目录彼此分开。
+
+[六帧双版本试验](../evidence/finish/paired/receipt.json)保存了原片与发行版，两份均从 PNG 重新计算，复查轨迹和时间戳。首次跟踪程序把调色后文件的哈希与原始射线参考帧直接比较而中止。现先核对发行文件、帧清单签名与两份影片的对应记录，随后用 source_png 比对射线参考。两份六帧的表面测试均已通过。重新拾取的六处点和原记录逐字节相同。

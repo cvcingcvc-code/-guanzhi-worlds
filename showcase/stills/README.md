@@ -1,6 +1,6 @@
 # 主画面与辅助静帧
 
-每个目录保存相机直接写出的 PNG、执行参数 run.json 与帧凭据 frames.jsonl。尺寸、帧号、位置、焦距、色彩管理、采样、反弹、耗时与 SHA-256 可查。图中的光影、天气和运动都来自实际场景。静帧与运镜输出分开。
+原图目录保存相机直接写出的 PNG、执行参数 run.json 与帧凭据 frames.jsonl。尺寸、帧号、位置、焦距、色彩管理、采样、反弹、耗时与 SHA-256 可查。图中的光影、天气和运动都来自实际场景。静帧与运镜输出分开。带 print 后缀的目录为静帧调色，保留输入签名与处理参数，不会覆盖相机原图。
 
 ## 雪落京华
 
@@ -24,7 +24,11 @@ scripts/cloud.sh scripts/audit_frames.py build/axis
 
 [下载 1920×1080 原图](snow/B/B-gallery.png) · [原始参数](snow/B/run.json) · [可编辑 S55](../../docs/snapshots/S55.json)
 
-![转过城台看三桥与远殿](snow/B/B-gallery.png)
+[T04 调色版 1920×1080](snow/Bprint/B-gallery.png) · [处理记录](snow/Bprint/receipt.json)
+
+![转过城台看三桥与远殿，T04](snow/Bprint/B-gallery.png)
+
+展示版使用固定冷调曲线，暖窗与朱墙按平滑色差权重保留，未做时域处理。上方链接可切换到中灰偏暖的原图。
 
 S55 第 84 帧，城墙从左下推向右上，暖窗收在中景。远山被压到很浅的灰蓝，皇城远处的屋面也因此失去一部分轮廓。镜头前雪片、背后的匾额和山花一起检查，靠近镜头的雪有沿风向的短尾，瓦当和暖窗没有被全屏雾盖住。为保留 B 轨道一致性，本张采用 S55 的雪形，后续的分屋调整只用于 A。
 
@@ -34,6 +38,8 @@ S55 第 84 帧，城墙从左下推向右上，暖窗收在中景。远山被压
 python3 scripts/restore.py S55
 scripts/cloud.sh scripts/plates.py checkpoints/S55.blend build/gallery --mode beauty --frame 84 --width 1920 --samples 36 --bounces 4
 scripts/cloud.sh scripts/audit_frames.py build/gallery
+scripts/cloud.sh scripts/finish.py build/gallery build/gallery-print T04 --still
+scripts/cloud.sh scripts/verify_print.py build/gallery build/gallery-print build/gallery-print/receipt.json
 ```
 
 ### C · 宫灯初上
@@ -88,4 +94,18 @@ scripts/cloud.sh scripts/pick_surface.py checkpoints/S68.blend build/porch build
 python3 scripts/restore.py S30
 scripts/cloud.sh scripts/cinema.py build/plaque C-plaque --id S56P --sky Sun --base checkpoints/S30.blend --land 1 --test 13 --width 1920 --samples 36 --bounces 4 --save
 scripts/cloud.sh scripts/audit_frames.py build/plaque
+```
+
+### D · 引凤
+
+[1920×1080 原图](snow/D/D-sky.png) · [实拍参数](snow/D/run.json) · [S80 工程](../../docs/snapshots/S80.json)
+
+![琥珀釉引凤与座下卷草](snow/D/D-sky.png)
+
+S80 第 1 帧，60.79 mm，焦点约 7.42 米，f/2.82。36 样、4 次反弹，关闭运动模糊。云端并行墙钟时间 1839.31 秒，峰值 RSS 5281.37 MiB。暖釉上的反光与雪沿能分开，金色翼筋和颈羽在灰白天空前能读出来。高清图也暴露了新的问题。末端三枚莲瓣当面比同排其余的简单，右侧脊口有突出的棱角，头颈起伏之间还有一道硬边。这张留作进一步修改的起点。
+
+```bash
+python3 scripts/restore.py S80
+scripts/cloud.sh scripts/plates.py checkpoints/S80.blend build/finch --mode beauty --frame 1 --width 1920 --samples 36 --bounces 4 --no-blur
+scripts/cloud.sh scripts/audit_frames.py build/finch
 ```
