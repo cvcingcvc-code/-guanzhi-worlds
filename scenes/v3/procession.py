@@ -193,6 +193,17 @@ def install(sc,variant):
     old.hide_render=old.hide_viewport=True
     m={key:bpy.data.materials[name] for key,name in
        [('honey','琥珀釉'),('ochre','深赭釉'),('topaz','明黄釉'),('dark','瓦胎'),('snow','snow')]}
+    if variant>=3:
+        from kiln import glazed
+        old_glaze=m.copy()
+        m=glazed(m)
+        ridge=bpy.data.objects['下檐 · 脊筒与脊座']
+        for slot in ridge.material_slots:
+            for k in ('honey','ochre','topaz'):
+                if slot.material==old_glaze[k]:
+                    slot.link='OBJECT'
+                    slot.material=m[k]
+                    break
     g=group('38 · 脊上行列')
     f=V((1,-1,0)).normalized()
     pitch=Pitch()
