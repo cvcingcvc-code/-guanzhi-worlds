@@ -53,3 +53,4 @@
 - 2026-12-15 · P6 [S91–S95](production.md) 靴底、披风、返光和稀雪。独立恢复 [S95](snapshots/S95.json)，[开机测量](../evidence/v3/S95/recovered.json)与云端原压缩存档一致。[S82 灯廊台缘连续六帧复拍](motion.md)。
 - 2026-12-15 · P6 [S96–S100](production.md) 脊端收口、引凤颌羽和釉色。[S100](snapshots/S100.json) 与 [S80 同条件高清](../showcase/stills/#d--引凤)比较，取 S100。
 - 2026-12-15 · P7 [J00–J10](jiangnan.md) 自弯水和券桥放样至北埠。保留 [J00 灰模](snapshots/J00.json)、[J05 波面](snapshots/J05.json)、[J10 后街](snapshots/J10.json)。
+- 2026-12-15 · P7 [J15](jiangnan.md) · 完成杉木船板、三段篾篷、提灯、系帘和橘筐。 [工程](snapshots/J15.json)
