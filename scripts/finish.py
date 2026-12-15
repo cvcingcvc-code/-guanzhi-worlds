@@ -49,6 +49,12 @@ def print_color(frame,params):
     h,w=frame.shape[:2]
     table=np.stack([np.interp(np.arange(256),STOPS,line) for line in params['curves']],axis=1).astype('float32')
     rgb=cv2.LUT(frame,table.reshape(256,1,3))
+    if 'warm' in params:
+        base=frame.astype('float32')
+        t=np.clip((base[:,:,0]-base[:,:,2]+3.)/43.,0.,1.)
+        t=(t*t*(3-2*t))[:,:,None]
+        warmer=base*np.array(params['warm'],dtype='float32')
+        rgb+=t*(warmer-rgb)
     y=cv2.transform(rgb,np.array([[.2126,.7152,.0722]],dtype='float32'))
     x0,y0=params['centre']
     dx=((np.arange(w,dtype='float32')+.5)/w-x0)*2
@@ -60,6 +66,10 @@ def print_color(frame,params):
 
 
 PROFILES={
+    'T04':dict(curves=[[2,12,28,54,92,144,201,237,253],
+                       [6,17,37,66,108,160,211,239,254],
+                       [9,22,43,76,119,172,218,240,254]],
+               centre=[.43,.50],corners=.19,saturation=.94,warm=[1.06,1.048,.975]),
     'T03':dict(curves=[[2,10,25,51,89,140,196,232,253],
                        [5,16,36,65,107,157,208,235,254],
                        [10,24,47,78,121,174,218,239,254]],
