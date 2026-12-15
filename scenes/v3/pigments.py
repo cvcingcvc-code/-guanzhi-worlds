@@ -98,7 +98,7 @@ def timber():
         mat=bpy.data.materials.get(key)
         if mat is None: continue
         a=Surface(mat)
-        gloss=key in ('朱髹','丹砂','door','wood')
+        gloss=key in ('朱髹','丹砂','wood')
         vertical=key in ('朱髹','door','绛木','wood')
         mat.diffuse_color=(*rgb,1)
         stain=a.field(.78,738,5,(1.61,1.61,.632),.195)
@@ -125,8 +125,50 @@ def timber():
     exposure=a.math('SUBTRACT',normal.outputs[2],fade,-493,-324)
     shadow=a.ramp(exposure,[(.014,(.442,.453,.526)),(.928,(1,1,1))],-219,-247,'墙脚潮痕')
     stain=a.mix(wash,runoff,.312,-834,622)
-    colors=a.ramp(stain,[(.242,(.112,.009,.007)),(.736,(.436,.063,.032)),(.494,(.285,.032,.02))],
+    colors=a.ramp(stain,[(.242,(.162,.013,.010)),(.736,(.367,.052,.027)),(.494,(.285,.032,.02))],
                   -531,573,'朱砂灰泥')
     wall=a.mix(colors,shadow,1,-30,386,'MULTIPLY')
     grit=a.mix(plaster,sand,.47,-327,-774)
     a.complete(wall,grit,runoff,.791,.0142,.493)
+
+def mineral():
+    # Vitrified glaze contains small variations in the firing. Warm ridges
+    # stay brighter, but the specular lobe is dielectric rather than metallic.
+    for key,rgb in [('琥珀釉',(.393,.144,.021)),('深赭釉',(.233,.074,.009)),
+                    ('明黄釉',(.544,.261,.038)),('tile',(.312,.115,.017))]:
+        m=bpy.data.materials[key]
+        m.diffuse_color=(*rgb,1)
+        a=Surface(m)
+        firing=a.field(1.87,566,4,(1,1,.74))
+        flaws=a.field(16.147,186,6,(1,1,1),.271)
+        pits=a.field(114.7,-246,2)
+        specks=a.ramp(flaws,[(.606,(.0,)*3),(.732,(.71,)*3)],-710,173)
+        col=a.ramp(firing,[(.292,scale(rgb,.52)),(.7,scale(rgb,1.37))],-722,578)
+        col=a.mix(col,(.135,.048,.012,1),specks,-184,484)
+        h=a.mix(flaws,pits,.622,-269,-307)
+        a.complete(col,h,flaws,.277,.0031,.289,.361)
+    for key,color,metal,patina in [
+        ('鎏金',(.798,.469,.102),.798,(.171,.049,.012)),
+        ('泥金',(.632,.362,.082),.548,(.165,.068,.023)),
+        ('gold',(.557,.278,.059),.732,(.079,.048,.018)),
+        ('bronze',(.124,.073,.031),.703,(.024,.098,.079))]:
+        m=bpy.data.materials[key]
+        a=Surface(m)
+        tarnish=a.field(8.3,581,5,(1.27,1.27,.875),.381)
+        scuff=a.field(53.4,117,4,(1,1,.317))
+        grain=a.field(252,-267,2)
+        stain=a.mix(tarnish,scuff,.262,-721,512)
+        col=a.ramp(stain,[(.384,scale(color,1.166)),(.662,patina),(.538,color)],-377,521,'金属氧化')
+        height=a.mix(scuff,grain,.563,-402,-241)
+        a.complete(col,height,stain,.38 if key!='鎏金' else .269,.00251,.315,.043,metal)
+    # Soft, uneven backing in a few shades, independent of the wooden grid.
+    for m in list(bpy.data.materials):
+        if not any(k in m.name for k in ('窗纱','茶绢','青纱','素纱','门楼 · ','暮纱 · ')): continue
+        rgb=list(m.diffuse_color)[:3]
+        a=Surface(m)
+        fibres=a.field(27.6,9,3,(1.27,.63,.46))
+        shade=a.field(.746,544,3,(1.4,.7,.6))
+        col=a.ramp(shade,[(.291,scale(rgb,.542)),(.697,scale(rgb,1.114))],-721,536)
+        a.complete(col,fibres,shade,.761,.0017,.187)
+        a.feed(a.bs,'Emission Color',col)
+        a.feed(a.bs,'Emission Strength',.129)
