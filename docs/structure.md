@@ -42,3 +42,26 @@ scripts/cloud.sh scripts/audit_frames.py build/layers build/assembled
 两图共用 S10 与正交视向，各自按边界取景。为展示构件剥离了殿身、墙体、相邻开间与背景。背面露空、隔扇居后和筒瓦层的缝隙可直接查看。列出的时间是有其他云端渲染并行时的单帧墙钟时间，不能按比例推算独占机器时的速度。原图包含透明通道。
 
 [实物表面与同形试样](materials.md) · [主静帧](../showcase/stills/)
+
+## 江南乌篷船 · 拆件与复装
+
+取 [J56](snapshots/J56.json) 第 84 帧。东岸的廊柱与水面遮住了船底，剥离环境后才能看清搭板、舷边和桨的关系。[独立脚本](../scripts/skiff_study.py)在依赖图求值后把实际网格、材质、安装矩阵转到船身坐标。装配时保留船头灯、系绳和一筐橘子。七个空物体分别控制船壳与铆钉、舱骨与舷边、脚板与横凳、缆桩与提灯、弯弓与系帘、黑油篾席与里衬、长橹与舵枕。各组保留网格和材质可单独改。舟子、原场景的潮汐和橹的动作仍在母工程中。这里的分件表达设计关系，不能用作造船图。
+
+|M03 初分|M04 扩间距|M05 复核款|
+|---|---|---|
+|![](../evidence/studies/skiff/first/skiff-48.png)|![](../evidence/studies/skiff/clear/skiff-48.png)|![](../evidence/studies/skiff/rigged/skiff-48.png)|
+
+- M03 首次按临时包围盒求取景，检查时发现一侧超出 27.7%，在开拍前中止。改用重载后实顶点，同镜向、同布光，按装配与拆件联合外框确定正交比例。首图船骨与壳体叠、上边空、灯架离开系缆点过远。先拉开竖向间距。
+- M04 撑篷弯弓能看到内外两层，绑绳与缆桩回到前板边。长橹上端擦着篷架、手把有一块肤色、船壳纵向仍密。以接触部位辨识为先。检查[角色源文件](../scenes/jiangnan/ferryman.py)和材质，名为“摇橹 · 把手”的网格实际是握住柄的手指。
+- M05 排除手指前校验舟子肤色，将橹朝船尾再推 36.2 厘米、提高 10.7 厘米。篷和橹之间可见空隙，灯和绳没有脱离。装配图上方留空偏多，为了在同镜头中看到连续拆解保留这个间距。关键帧 1、7 原位，42、48 完全分开，24 fps。[复开检查](../evidence/studies/skiff/rigged/run.json)含 23 件原始网格、局部矩阵、位移、材质和边界，首尾最大安装误差均为 0，三帧最小画边余量约 3.5%。
+
+### P9 第一次复盘 · M01–M05
+
+[材质组图 M01 与 M02](materials.md)固定球体形状让侧光显出起伏，拆船 M03–05 固定方向看构件承接。保留同一帧的材质和网格，先在独立小工程复开核对，再收录高清图。后续答辩图要把船的挂灯和竹篾放回河道里看，避免分件图离开原画以后无法说明用途。
+
+```bash
+python3 scripts/restore.py J56
+scripts/cloud.sh scripts/skiff_study.py build/skiff-compare --variant 3 --frames 1 48
+scripts/cloud.sh scripts/skiff_study.py build/skiff-plates --variant 3 --width 1280 --samples 20 --frames 1 48
+scripts/cloud.sh scripts/audit_frames.py build/skiff-compare build/skiff-plates
+```
