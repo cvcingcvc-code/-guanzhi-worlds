@@ -556,3 +556,25 @@ node web/tests/switch.mjs build/switch-touch touch auto auto 12
 移动灯廊仍慢，匾额暗字和石雕边缘不能糊成一块，定点飞雪容易使差分误判。尝试在贴图未用的第四通道记下深度邻域是否平稳，在内部跳过八邻域判断。[实验源码](../evidence/web/kernel/W42/edge-study.c)和[首次测试](../evidence/web/kernel/W42/test.json)可复查。中间机位出现 148 个不同像素。用原版对自身跑[空白对照](../evidence/web/kernel/W42/control.json)重现同样偏差。回放时漏掉了 JS 恢复雪前底图的步骤，在同一底图上累加了两次雪。改成同一组静态指令只留最后的降雪。
 
 复验 704 × 396 轻量灯廊，三机位飞雪、柱脚和檐下暗部与 W41 [逐像素相同](../evidence/web/kernel/W42/images.json)。交错的整幅绘制命令回放每次线程耗时从 50.02 增至 51.26 毫秒，[增幅 2.48%](../evidence/web/kernel/W42/fixed.json)未显示收益。只保留校正后的检测脚本。分支和预处理的成本值得关注，继续测其他环节。
+
+## W43 · 飞过中轴的雁
+
+原中轴镜头在五只雁变化时依然重算整个皇城。复用整幅会把雁印在天空，去除深度又可能让鸟盖住屋脊或让雪穿过翅膀。保留无鸟、无雪的建筑底色和它的逆深度。在这两张干净缓冲上，单独更新雁的五套骨架变换和翼面插值，再用同一深度比较绘制雪。雁群原有的平涂色直接进入输出，建筑光照统计现在只计建筑层。手动机位复用，其余运镜照常重绘。
+
+|同一相机连续定位 16 次|原版每次线程耗时|W43 每次线程耗时|两版自动运镜耗时|新增 Wasm 字节|
+|---|---:|---:|---:|---:|
+|轻量 704 × 396|[32.294 ms](../evidence/web/hold/W41-light-axis.json)|[1.330 ms](../evidence/web/hold/W43-light-axis.json)|32.088 / 36.674 ms|1,114,112|
+|标准 960 × 540|[73.783 ms](../evidence/web/hold/W41-standard-axis.json)|[1.516 ms](../evidence/web/hold/W43-standard-axis.json)|70.815 / 68.975 ms|2,097,152|
+
+云端 Chromium 软件渲染，与离线片共用 CPU。各 25 组等价画面，包括两侧移动后的定点、飞雪、关闭、再开、缩放、自动。像素 SHA-256 和天气覆盖数逐一相符。[另取 24 个时刻](../evidence/web/hold/W43-profile.json)，只在有鸟的 19 个时刻绘制这一组模型，未调用建筑的清空、着色。保留固定机位收益。轻量档自动运镜这次偏慢约 4.6 ms，后续整段实测单列。新增深度缓存只在中轴分配。
+
+```bash
+# W41 的 index.js 来自 3e5587e 对应构建。两次使用同一组资产。
+node web/tests/static.mjs build/before-axis axis light 704 16 build/W41.js
+node web/tests/static.mjs build/after-axis axis light 704 16
+node web/tests/static-compare.mjs build/before-axis/test.json build/after-axis/test.json
+node web/tests/profile.mjs build/held-sequence axis light 704 24 manual
+node web/tests/flight-back.mjs build/back-again build/W41.js
+```
+
+另抽[两档降雪下的 42 幅画面](../evidence/web/hold/W43-loop.json)，逐点比对旧版，覆盖第 8 秒离开、第 21 秒回到可绘范围和第 29、58 秒两次回环。图像和天气覆盖均无差异。回看无雪 0、8、26 秒的宫门和屋脊，雁群离开后没有残影。

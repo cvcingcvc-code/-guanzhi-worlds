@@ -12,7 +12,7 @@ assert.ok(out && width>255 && width%16===0 && Number.isInteger(count) && count>=
 const bytes=await readFile(original||join(base,'index.js'))
 const hash=data=>createHash('sha256').update(data).digest('hex')
 const http=await local({files:fixture()}),browser=await launch()
-const held=['lantern','gallery'].includes(shot)
+const held=['axis','lantern','gallery'].includes(shot)
 await mkdir(out,{recursive:true})
 try{
   const page=await browser.newPage({viewport:{width,height:width*9/16+178}})
@@ -60,7 +60,8 @@ try{
     assert.ok(redraw.triangles>0)
     for(const row of [again,dry,back,next]){
       assert.equal(!!row.raster.reused,reuse)
-      assert.equal(row.triangles===0,reuse)
+      if(reuse&&shot==='axis')assert.equal(row.triangles,5*5496/3)
+      else assert.equal(row.triangles===0,reuse)
       assert.equal(row.raster.rasterBytes,redraw.raster.rasterBytes)
     }
     assert.equal(again.hash,redraw.hash)

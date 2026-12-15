@@ -107,7 +107,12 @@ export async function raster(ctx:CanvasRenderingContext2D,model:T.Object3D,lens:
   const proxy=flock?new T.Mesh(flock.geometry,flock.material):undefined
   const rotation=new T.Matrix4()
   const liveGroups=groups.filter(g=>g.kind!==5)
-  if(birds)liveGroups.push(birds)
+  // Active geese use an unlit colour. Draw them directly to the finished
+  // colour buffer and the same depth field before precipitation.
+  if(birds){
+    const a=new Uint32Array(k.memory.buffer,birds.pos,birds.vertices*4)
+    for(let i=3;i<a.length;i+=4)a[i]|=0xff000000
+  }
   const scratch=space(largest*12)
   const cell=put(weather.mesh.geometry.getAttribute('cell').array)
   const life=put(weather.mesh.geometry.getAttribute('life').array)
@@ -131,12 +136,12 @@ export async function raster(ctx:CanvasRenderingContext2D,model:T.Object3D,lens:
   const report=space(16)
   const fixed=cursor
   const eye=new T.Matrix4(),world=new T.Matrix4(),transform=new T.Matrix4()
-  // Gallery and lantern have static solids. A flock, moving water or leaves need a fresh draw.
+  // Only static snow architecture can keep a depth-tested base between frames.
   const immobile=meta.scene==='snow'&&liveGroups.every(g=>g.kind===0||g.kind===8)
   const heldMatrix=new T.Matrix4()
   let held=false
   const metrics={reused:false,calls:0,triangles:0,rasterBytes:k.memory.buffer.byteLength,weatherPixels:0,primary:0,neighbours:0,back:0,unlit:0}
-  let z=0,color=0,rgba=0,w=0,h=0,target:ImageData
+  let z=0,ground=0,color=0,rgba=0,w=0,h=0,target:ImageData
   function frame(camera:T.PerspectiveCamera,time:number,rain:number,manual=false){
     const canvas=ctx.canvas
     if(w!==canvas.width||h!==canvas.height){
@@ -144,6 +149,7 @@ export async function raster(ctx:CanvasRenderingContext2D,model:T.Object3D,lens:
       w=canvas.width; h=canvas.height
       cursor=fixed
       z=space(w*h*4)
+      if(birds)ground=space(w*h*4)
       color=space(w*h*4)
       rgba=space(w*h*4)
       target=new ImageData(new Uint8ClampedArray(k.memory.buffer,rgba,w*h*4),w,h)
@@ -154,7 +160,9 @@ export async function raster(ctx:CanvasRenderingContext2D,model:T.Object3D,lens:
     metrics.reused=held&&manual&&camera.matrixWorld.equals(heldMatrix)
     if(metrics.reused){
       // Restore the clean pixels before compositing the new particles into RGBA.
-      new Uint8Array(k.memory.buffer).copyWithin(rgba,color,color+4*w*h)
+      const memory=new Uint8Array(k.memory.buffer)
+      memory.copyWithin(rgba,color,color+4*w*h)
+      if(ground)memory.copyWithin(z,ground,ground+4*w*h)
     }else{
       held=false
       eye.multiplyMatrices(flip,camera.matrixWorldInverse)
@@ -163,22 +171,7 @@ export async function raster(ctx:CanvasRenderingContext2D,model:T.Object3D,lens:
       matrix(toWorld,world)
       matrix(relative,transform.multiplyMatrices(basis,world))
       k.clear(z,color,w*h)
-      if(birds&&flock?.visible&&proxy){
-        flock.updateMatrixWorld(true)
-        const a=new Float32Array(k.memory.buffer,birds.pos,birds.vertices*4)
-        const n=flock.geometry.getAttribute('position').count
-        for(let i=0;i<flock.count;i++){
-          flock.getMatrixAt(i,rotation)
-          rotation.premultiply(flock.matrixWorld)
-          flock.getMorphAt(i,proxy)
-          for(let j=0;j<n;j++){
-            proxy.getVertexPosition(j,p)
-            p.applyMatrix4(rotation).toArray(a,(i*n+j)*4)
-          }
-        }
-      }
       for(const g of liveGroups){
-        if(g===birds&&!flock?.visible)continue
         k.draw(g.pos,g.vertices,g.index,g.faces,scratch,live,w,h,w*fx,lens.near,z,color,g.kind,time,rain)
         metrics.triangles+=g.faces
         metrics.calls++
@@ -193,10 +186,29 @@ export async function raster(ctx:CanvasRenderingContext2D,model:T.Object3D,lens:
       metrics.unlit=read[3]
       if(manual&&immobile){
         // After shading, the albedo buffer is scratch space. Depth is still needed for flakes.
-        new Uint8Array(k.memory.buffer).copyWithin(color,rgba,rgba+4*w*h)
+        const memory=new Uint8Array(k.memory.buffer)
+        memory.copyWithin(color,rgba,rgba+4*w*h)
+        if(ground)memory.copyWithin(ground,z,z+4*w*h)
         heldMatrix.copy(camera.matrixWorld)
         held=true
       }
+    }
+    if(birds&&flock?.visible&&proxy){
+      flock.updateMatrixWorld(true)
+      const a=new Float32Array(k.memory.buffer,birds.pos,birds.vertices*4)
+      const n=flock.geometry.getAttribute('position').count
+      for(let i=0;i<flock.count;i++){
+        flock.getMatrixAt(i,rotation)
+        rotation.premultiply(flock.matrixWorld)
+        flock.getMorphAt(i,proxy)
+        for(let j=0;j<n;j++){
+          proxy.getVertexPosition(j,p)
+          p.applyMatrix4(rotation).toArray(a,(i*n+j)*4)
+        }
+      }
+      k.draw(birds.pos,birds.vertices,birds.index,birds.faces,scratch,live,w,h,w*fx,lens.near,z,rgba,birds.kind,time,rain)
+      metrics.triangles+=birds.faces
+      metrics.calls++
     }
     metrics.weatherPixels=0
     if(weather.mesh.visible){

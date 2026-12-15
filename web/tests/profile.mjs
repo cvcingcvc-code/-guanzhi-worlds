@@ -68,8 +68,11 @@ try{
   const cost=method=>mean(r=>r.events.filter(e=>e.method===method).reduce((s,e)=>s+e.ms,0))
   for(const row of rows){
     const reuse=!!row.raster.reused
-    if(reuse)assert.ok(mode!=='auto'&&['gallery','lantern'].includes(shot))
-    assert.equal(row.events.some(e=>e.method==='draw'),!reuse)
+    if(reuse)assert.ok(mode!=='auto'&&['gallery','lantern','axis'].includes(shot))
+    const draws=row.events.filter(e=>e.method==='draw')
+    if(shot==='axis'&&reuse){
+      assert.deepEqual(draws.map(e=>e.kind),Math.abs(((row.t+9)%29+29)%29-9)<8?[5]:[])
+    }else assert.equal(draws.length>0,!reuse)
     assert.equal(row.events.filter(e=>e.method==='shade').length,reuse?0:1)
   }
   const summary={ms:mean(r=>r.ms),cpuMs:Math.round(1e6*(end.ThreadTime-start.ThreadTime)/count)/1000,

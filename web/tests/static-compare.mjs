@@ -15,7 +15,10 @@ const compare=async(a,b)=>{
   assert.equal(pairs.length,25)
   for(const [first,second] of pairs){
     for(const k of ['time','pose','w','h','hash'])assert.deepEqual(first[k],second[k],k)
-    for(const k of ['rasterBytes','weatherPixels'])assert.equal(first.raster[k],second.raster[k],k)
+    assert.equal(first.raster.weatherPixels,second.raster.weatherPixels)
+    const extra=second.raster.rasterBytes-first.raster.rasterBytes
+    if(now.shot==='axis')assert.ok(extra>=0&&extra<=4*now.width*now.width*9/16+65536)
+    else assert.equal(extra,0)
   }
   console.log(now.shot,now.quality,pairs.length,'matches')
 }
