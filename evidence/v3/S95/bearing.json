@@ -1,0 +1,37 @@
+{
+  "sha256": "d6632923994b0cb28afa2174090bfeb0fd75b30dd6a85f1afd1fb892372b0ff0",
+  "camera": "C",
+  "frame": 84,
+  "limits": "Transformed vertices of named meshes; supporting triangle surfaces. Not cloth or character simulation.",
+  "cloak_lowest_m": {
+    "signed_lowest_m": 0.0705338716506958,
+    "within_4mm": 0,
+    "sampled_vertices": 1377,
+    "missed_vertices": 65
+  },
+  "shoes": {
+    "left": {
+      "signed_lowest_m": 0.00012958049774169922,
+      "within_4mm": 21,
+      "sampled_vertices": 469,
+      "missed_vertices": 0
+    },
+    "right": {
+      "signed_lowest_m": 0.00012958049774169922,
+      "within_4mm": 20,
+      "sampled_vertices": 451,
+      "missed_vertices": 18
+    }
+  },
+  "height_to_hair_m": 1.7339999675750732,
+  "hair_to_paper_m": 0.3007819354534149,
+  "hair_to_shaft_m": 0.10235452414769165,
+  "grip_to_peak_m": 1.0437988556774747,
+  "projected_bounds_top_left_bottom_right": [
+    0.731382429599762,
+    0.524105578660965,
+    0.8656652569770813,
+    0.8801659047603607
+  ],
+  "camera_height_above_deck_m": 1.7915167808532715
+}

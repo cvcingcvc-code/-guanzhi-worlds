@@ -22,12 +22,13 @@ def main():
     parser.add_argument('--width',type=int,default=640)
     parser.add_argument('--samples',type=int,default=4)
     parser.add_argument('--bounces',type=int,default=3)
+    parser.add_argument('--snow',type=float,default=0.)
     parser.add_argument('--step',type=int,default=0)
     parser.add_argument('--light',choices=['Sun','Dusk','Winter'],default='Sun')
     parser.add_argument('--save',action='store_true')
     parser.add_argument('--frame',type=int,default=84)
     a=parser.parse_args()
-    if a.save and len(a.shots)!=1:raise ValueError('Store one camera')
+    if (a.save or a.snow) and len(a.shots)!=1:raise ValueError('Store one camera')
     folder=a.out.resolve()
     folder.mkdir(exist_ok=False)
     t=time.perf_counter()
@@ -79,6 +80,14 @@ def main():
                 dof.focus_distance=24.
             sc.frame_set(a.frame)
             bpy.context.view_layer.update()
+            if a.snow:
+                from types import SimpleNamespace
+                from snowfall import passes,layer,soften
+                cell=passes(sc,a.snow,w['key'],1,sc.render.fps,0,1.75)
+                layer(sc,cell,SimpleNamespace(sky=w['key'],blur=0))
+                soften(sc)
+                settings.update(flakes=a.snow,still_snow=True)
+                sc['settings']=json.dumps(settings,ensure_ascii=False)
             if a.save:sc=save(sc,a,meta,folder)
             meta['settings'][key]=settings
             meta.setdefault('build_seconds',round(time.perf_counter()-t,3))
