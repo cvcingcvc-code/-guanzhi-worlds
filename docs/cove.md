@@ -272,3 +272,18 @@ J109 左缘有一截悬空的廊柱，南岸灯窗少了一段，橹尖离下沿
 ```bash
 scripts/cloud.sh scripts/river.py build/j117-saved J-weir --base J91 --revision 117 --id J117P --frames 84 --width 800 --samples 10 --bounces 3 --station -16.573 --save
 ```
+
+## 水边复开 · J117P
+
+[可编辑工程](snapshots/J117P.json)从 J45 做单次差分，3,081,447 字节。经另一份 Git 库取回后独立还原，和本次原件解压后 152,947,268 字节一致。没有外部依赖。[800 × 450 原帧](../evidence/jiangnan/J117P/J-weir.png)可见右手落在橹上，袖角没有穿过船舷，远处桥洞留有暖窗。
+
+|R02|R04|
+|---|---|
+|![近岸灰蓝](../evidence/jiangnan/J117P/R02/J-weir.png)|![近岸浅金](../evidence/jiangnan/J117P/R04/J-weir.png)|
+
+R04 中衣袖与木板的暗部稍松，水中倒影偏黄。R02 在右下橹头保留了更暗的水，竹篾与水面的明暗更分明。取 R02。小尺寸不能确认手指与系绳的细节，另出高清核对。
+
+```bash
+python3 scripts/restore.py J117P
+zstd -dc build/j117-saved/J117P.blend | cmp - checkpoints/J117P.blend
+```
