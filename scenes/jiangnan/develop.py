@@ -175,9 +175,10 @@ def apply(sc,opts,shots,base,signature):
     if old<104<=opts.revision:
         from .south import stair_light
         settings['keeper']=stair_light(sc,opts.revision)
-    if old<107<=opts.revision:
+    if old<108<=opts.revision:settings['south']['lattice']=True
+    if old<opts.revision and opts.revision in (107,109,110,111,112):
         from .south import raking
-        settings['rake']=raking(sc,settings,149.54)
+        settings['rake']=raking(sc,settings,{107:149.54,109:19.74,110:-152.1,111:-8.38,112:-15.74}[opts.revision])
     if sc.camera.name in ('J-archway','J-stern'):
         from .glide import animate
         animate(sc,opts)

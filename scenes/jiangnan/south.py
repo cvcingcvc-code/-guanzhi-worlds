@@ -24,7 +24,7 @@ def roofs(k,x,y,z,w,reach,h,mat,ridge,hip=.16,up=.47):
     k.tube([pt(i/10,0,1)+Z*.187 for i in range(-10,11)],.166,ridge,8)
 
 
-def waterfront(k,m,x,y,w,depth,upper,shade,portico,quiet=False):
+def waterfront(k,m,x,y,w,depth,upper,shade,portico,quiet=False,lattice=False):
     h=upper
     t=m['临河杉木']
     dark=m['旧杉 · 扇梃']
@@ -52,6 +52,11 @@ def waterfront(k,m,x,y,w,depth,upper,shade,portico,quiet=False):
             for s in (-1,1):
                 k.block((a+s*.22*room,y+.099,bottom+.58*(top-bottom)),(.376*room,.064,.632*(top-bottom)),pane)
                 k.block((a+s*.22*room,y+.143,bottom+.78*(top-bottom)),(.377*room,.039,.038),t)
+                if lattice and glowing:
+                    # Narrow lights with a low rail in front of the warm paper.
+                    k.block((a+s*.22*room,y+.146,bottom+.58*(top-bottom)),(.063,.036,.631*(top-bottom)),t)
+                    k.block((a+s*.22*room,y+.159,bottom+.418*(top-bottom)),(.376*room,.032,.069),t)
+                    k.block((a+s*.22*room,y+.16,bottom+.683*(top-bottom)),(.376*room,.028,.048),t)
             k.block((a,y+.144,.5*(bottom+top)),(.065,.048,top-bottom),t)
     if portico:
         for i in range(count+1):
@@ -74,7 +79,7 @@ def farther(sc,revision):
         (-2.91,-31.62,6.218,4.9,4.54,2,False),(4.148,-29.351,7.82,6.121,6.87,3,True),
         (11.76,-30.184,7.22,5.136,5.189,7,False),(18.492,-31.481,6.068,5.047,7.088,1,True),
         (-7.28,-41.763,7.364,5.86,8.293,1,False),(.912,-44.166,8.669,5.74,6.835,4,True)]:
-        waterfront(shapes,m,*spec,quiet=revision>=106)
+        waterfront(shapes,m,*spec,quiet=revision>=106,lattice=revision>=108)
     shapes.block((.43,-36.982,.10),(43,8.417,1.542),m['驳岸石 · 0'])
     shapes.finish('小埠 · 临水茶棚与两进后街',g,.0)
     # The northern hills already have the verified air output. Instance only mesh data.

@@ -171,3 +171,34 @@ scripts/cloud.sh scripts/river.py build/j107check J-porcelain J-starboard --base
 ### 第三次复盘 · J103–J107
 
 实测地面位置后，果篮、青盆让视线从街道进到河湾。J104 的暗桩和流苏远处几乎粘成一体，重开网格才证实相交，J105 已修。J106 的远窗亮度让出船灯。高处选 J106，贴水选 J107 继续。两个角度都要留一段清楚的橹和水，加窗格并调整照射方向，优先确认高位的白墙、桥、船能否同时保留质感。
+
+## J108 · 让光穿过窗棂
+
+远窗空、岸灯和木窗挤、转身看斗笠时左界有半根柱子。先解决南埠。回到 J106 的 −30.87° 光角，给每片亮窗补一竖两横。岸上[白墙左面的两处亮点](../evidence/jiangnan/J108/J-porcelain.png)有了深浅。近水角度正对[拱内](../evidence/jiangnan/J108/J-starboard.png)，能看出一竖把原先的纸分开，保留。准备时一次试算仍用了 J107 的设置，复核两图解码后和 J107 完全相同，记作[空白对照](../evidence/jiangnan/J108/control.json)，不计迭代。正式记录的目录名为 J108v，设置含 `lattice`。
+
+## J109–J112 · 桥的两面
+
+比较同一方向的街巷与船侧。每组左边为瓷白，右边为贴水。除太阳方位角和同步转动的天空高光外，光能、色温、云、雾、种子、采样、相机、水面、船位和时间不变。
+
+|试拍|高位|贴水|
+|---|---|---|
+|J109，19.74°|![J109](../evidence/jiangnan/J109/J-porcelain.png)|![贴水 J109](../evidence/jiangnan/J109/J-starboard.png)|
+|J110，−152.10°|![J110](../evidence/jiangnan/J110/J-porcelain.png)|![贴水 J110](../evidence/jiangnan/J110/J-starboard.png)|
+|J111，−8.38°|![J111](../evidence/jiangnan/J111/J-porcelain.png)|![贴水 J111](../evidence/jiangnan/J111/J-starboard.png)|
+|J112，−15.74°|![J112](../evidence/jiangnan/J112/J-porcelain.png)|![贴水 J112](../evidence/jiangnan/J112/J-starboard.png)|
+
+- J109。J108 的右边暗，蓑衣没有细节，人物和肩后屋檐连在一起。先把光转向右岸。亮檐下能看清茶色的蓑衣、靛青裤脚和竹篷骨。青盆沉进阴影，留作贴水首选。
+- J110。前一轮船沿偏亮，水面缺少天光，左侧地面暗。试从桥后给船轮廓光。水面和篷顶有了亮边。但橹下冒出一小块近白的光，石阶与桥都没入暗部。退回。
+- J111。要保住石拱厚度、斗笠和水面，优先把陡峭逆光改成沿水道的顺光。近壁上的窗纹、石栏和斗笠都容易读。中间桥拱的亮面连成一整片，左下篮子仍有点暗。
+- J112。还差东岸的木色、石面和果篮的区分。小幅转向 J108。花窗下落地处的铺地重新亮起来，船夫斗笠依旧分明，桥右侧见阴影。贴水机位的斗笠下又开始发暗。
+
+### 第四次复盘 · J108–J112
+
+高位选择 J112。画面左侧的窗格、篮与盆和桥面都能读到，右侧留一架小灯。按 800 × 450、10 样复查。船侧选 J109，继续处理左沿的半根暗柱、右下的橹尖余量和船篷橙色过亮的问题。没有将几套不同光照拼接到一幅画里。
+
+```bash
+for i in 108 109 110 111 112; do
+  scripts/cloud.sh scripts/river.py "build/j${i}check" J-porcelain J-starboard --base J91 --revision "$i" --width 496 --samples 4 --station -15.862
+done
+scripts/cloud.sh scripts/river.py build/j112-saved J-porcelain --base J91 --revision 112 --id J112P --frames 84 --width 800 --samples 10 --bounces 3 --station -15.862 --save
+```
