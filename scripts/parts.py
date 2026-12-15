@@ -16,6 +16,17 @@ LAYERS=[
 ]
 
 
+def ornament_groups(obj,part):
+    offsets=[]
+    for v in obj.data.vertices:
+        p=obj.matrix_world@v.co
+        child=part if p.z<16.35 else '飞椽与瓦口木' if p.y<-21.0 else '斗栱与拽枋'
+        offsets.append(child)
+    if any(len({offsets[i] for i in f.vertices})!=1 for f in obj.data.polygons):
+        raise ValueError('Separation would distort a face')
+    return offsets
+
+
 def isolate(sc,amount):
     index={key:layer for layer in LAYERS for key in layer[2]}
     visible={}
@@ -34,13 +45,7 @@ def isolate(sc,amount):
         if short in ('额枋与雀替','旋云与团花'):
             # End bosses, rafter flowers and the upper rails are part of one
             # material batch in the source. Keep them on their bearings.
-            offsets=[]
-            for v in obj.data.vertices:
-                p=obj.matrix_world@v.co
-                child=part if p.z<16.35 else '飞椽与瓦口木' if p.y<-21.0 else '斗栱与拽枋'
-                offsets.append(child)
-            if any(len({offsets[i] for i in f.vertices})!=1 for f in obj.data.polygons):
-                raise ValueError('Separation would distort a face')
+            offsets=ornament_groups(obj,part)
             inv=obj.matrix_world.inverted().to_3x3()
             for v,label in zip(obj.data.vertices,offsets):
                 v.co+=inv@(move[label]-shift)

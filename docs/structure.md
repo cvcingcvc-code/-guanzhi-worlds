@@ -84,3 +84,34 @@ scripts/cloud.sh scripts/skiff_view.py build/check-boat
 scripts/cloud.sh scripts/audit_frames.py build/check-boat
 scripts/cloud.sh scripts/verify_pixels.py showcase/breakdown/skiff/skiff-48.png build/check-boat/skiff-48.png build/check-boat/verify.json
 ```
+
+## 让明间逐层展开 · M06–M09
+
+从 [S10](snapshots/S10.json) 接续。旧图分别给出装合、拆散两端。两端独立取景，切换时比例会跳，檐下彩画难以追到所属构件，顶上两层瓦在展开前又几乎重合。先在一个可编辑场景里完成全部动作。按 [parts.py](../scripts/parts.py) 的高度和出檐距离拆分额枋与彩画，同一多边形所有顶点必须随同一个空物体移动。按来源核对 16 个原件拆为 19 块后的顶点数和面数，保留门框、额枋、斗栱、拽枋的倒角修改器。每层有独立集合、轴心和位移动画。时间轴为 48 帧，24 fps，前后各留六帧不动。
+
+|M06 合拢|中途|展开|
+|---|---|---|
+|![底部留位](../evidence/studies/palace/motion1/bay-01.png)|![半程](../evidence/studies/palace/motion1/bay-24.png)|![末段](../evidence/studies/palace/motion1/bay-48.png)|
+
+M06 试装保住了椽花、侧面的雀替和门扇，能分辨谁连着谁。几何位置未变，原来靠同一材质合批的细节改为随各自的层运动。下列对照均用 354 × 512，6 样，4 次反弹，透明通道保留。小图会丢失窄小金线，最后要看高清。
+
+|同样的第 24 帧|展开后的第 48 帧|
+|---|---|
+|![移背光](../evidence/studies/palace/motion2/bay-24.png)|![移到侧面的背光](../evidence/studies/palace/motion2/bay-48.png)|
+
+M07 板瓦中间的高光太白，筒瓦根部接近背景亮度，抬升中屋面和下层同步，缺少停顿。优先移灯。把后上方的圆盘灯移到侧面，扩大灯面、降功率，保留其他灯位和曝光。板瓦现在能看清一行行金色的凹面，底部偏暗，飞椽与斗栱之间的前后层次更清楚。保留。
+
+|第 14 帧|第 24 帧|第 34 帧|
+|---|---|---|
+|![先起筒瓦](../evidence/studies/palace/motion3/bay-14.png)|![再提椽架](../evidence/studies/palace/motion3/bay-24.png)|![梁枋与隔扇离开](../evidence/studies/palace/motion3/bay-34.png)|
+|![移近](../evidence/studies/palace/motion4/bay-14.png)|![跟随梁枋](../evidence/studies/palace/motion4/bay-24.png)|![逐渐拉开](../evidence/studies/palace/motion4/bay-34.png)|
+
+M08 同步起落显得机械，中段瓦层交叠，门扇先于屋面抢眼。改成最高的筒瓦先抬起，下面各层依次延迟 2、4、6、9 帧，石础从开头向下退。第 24 帧的两层瓦交叠减少，柱头与额枋仍靠近原位。几何顺序更好读，前段仍偏下。
+
+M09 前半段偏下、门格细、分件图最后要和印刷图接上。先改相机。正交尺度从 17.968 米放至 27.729 米，并同时沿相机局部竖向跟随屋顶和石础的中点，开头不再为尚未抬起的屋顶留出整片空白。[第 1 帧](../evidence/studies/palace/motion4/bay-01.png)隔扇、柱箍、椽花都比首版清楚。尾部回到既定全景，逐帧把每块网格投影回相机，最小留边约 3.53%。这组用来讲拆解顺序，尺寸对照仍看固定相机的 M08 与原件坐标。
+
+```bash
+python3 scripts/restore.py S10
+scripts/cloud.sh scripts/bay_study.py build/follow --height 512 --samples 6 --variant 4 --frames 1 14 24 34
+scripts/cloud.sh scripts/audit_frames.py build/follow
+```
