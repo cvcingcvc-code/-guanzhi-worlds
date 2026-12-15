@@ -93,3 +93,21 @@ W06 向左观察能看到两拨雁，雾里留下不动的深点，部分翼片�
 |![W06](../evidence/web/W06/left.png)|![W07](../evidence/web/W07/left.png)|![另一侧](../evidence/web/W07/right.png)|
 
 多出来的雁群消失。右移时有雁飞出画框，空里没有多一组同位翅膀。[正位](../evidence/web/W07/mid.png)前门、宫墙与冬树仍可分辨。极端机位仍有侧面缺色，飞鸟太小，靠近树梢时容易混在一起。下一步在同一份场景中直接调用飞行动画，让翼尖有独立动作。保留[静态 GLB](../web/assets/snow/axis.glb)中的第 84 帧作为独立查看器的默认姿态。
+
+### W08 · 雁行在动
+
+静态模型转头时只有相机在动，原导出没有逐雁振翅，直接复制五套动画还会重复相同的局部网格。取回 S85 的一个身体、左右翼各 12 组翼位和 5 条飞行路径。先比较五只雁全部局部几何及翼形数据。只有完全相等才共用一份顶点数据。导出每只的频率、起相、尺度和 58 个位置与朝向关键点。网页用 Three.js InstancedMesh 与每个实例独立的形态键权重，在一次绘制里呈现五只雁。
+
+|时钟 −1.291 秒，左移|参考时钟 0，正位|时钟 +1.291 秒，右移|
+|---|---|---|
+|![开始](../evidence/web/W08/left.png)|![中](../evidence/web/W08/mid.png)|![末](../evidence/web/W08/right.png)|
+
+实测三次均为 12 次绘制，包含替换掉的静态一组。静态雁网格只在投影深度准备时保留。实时振翅与背景分开，可辨几只雁从左上檐口穿过。右移时雁群前部越出上沿，因此实际自动运镜要减小上下摆幅。Web 时钟每 29 秒安排一次飞越，进入与离开离线七秒范围后，位置按首尾速度延伸到画面以外，方向停在最近一帧。网页没有照搬离线的相机路径。
+
+[动画数据](../web/assets/snow/flock.bin) 57,934 字节，包含一份翼形和 5 个实例的路径。第 84 帧用网页运行的实际姿态和 Blender 求值的 15 个网格逐点核对，6,030 个顶点的最大位置差约 0.039 毫米。168 × 5 个位置和翼形权重均独立，所有翼形权重求和接近 1。[源清单](../evidence/web/flock/flock.json) · [比对](../evidence/web/flock/flight-check.json) · [WebGL 记录](../evidence/web/W08/browser.json)。这里的实例化节约了重复的翼形与轨道绑定，也让各只可以分开飞。与 W07 的合批相比没有减少绘制次数，不能据此声称帧率上升。
+
+```bash
+scripts/cloud.sh web/tools/flock.py build/birds
+node web/tests/flock.mjs build/geo/S85 build/birds/flock.bin build/flight-check.json
+node web/tests/study.mjs web/assets/snow/axis.glb build/W08 flight 1024 showcase/stills/snow/Aprint/A-rise.png evidence/web/light/S85B/radiance.png web/assets/snow/flock.bin
+```

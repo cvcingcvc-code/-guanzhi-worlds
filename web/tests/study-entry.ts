@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { flight } from '../src/flock'
 import { projectBake } from '../src/projection'
 import { lightModel } from '../src/shading'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
@@ -25,10 +26,16 @@ async function render() {
   if(!camera.matrixWorld.elements.every(Number.isFinite))throw new Error("Non-finite reference pose")
   const mode=params.get('mode')
   const texture=new T.TextureLoader()
-  const extra=mode==='layered'?await fetch('/fill.json').then(r=>r.json()):undefined
+  const layered=mode==='layered'||mode==='flight'
+  const extra=layered?await fetch('/fill.json').then(r=>r.json()):undefined
   const fill=extra?{texture:await texture.loadAsync('/fill.webp'),scale:extra.scale,omitted:extra.hidden}:undefined
-  const bake=(mode==='art'||mode==='layered')?projectBake(gpu,view,camera,await texture.loadAsync('/art.webp'),1536,fill):undefined
+  const bake=(mode==='art'||layered)?projectBake(gpu,view,camera,await texture.loadAsync('/art.webp'),1536,fill):undefined
   if(mode!=='palette') lightModel(model,camera,spec.project.startsWith('J'),bake)
+  const birds=mode==='flight'?flight(await (await fetch('/flock.bin')).arrayBuffer()):undefined
+  if(birds){
+    model.getObjectByName('geese')!.visible=false
+    view.add(birds.flock)
+  }
   const pivot=camera.position.clone().addScaledVector(camera.getWorldDirection(new T.Vector3()),ref.focus)
   const start=camera.position.clone()
   const poses=[[0,0,0],[-.89,.47,.43],[.89,-.64,-.69]]
@@ -38,9 +45,11 @@ async function render() {
     u.transformDirection(new T.Matrix4().fromArray(new T.Matrix4().set(...ref.matrix.flat() as Parameters<T.Matrix4['set']>).elements)).multiplyScalar(Math.hypot(p[0]*spec.range[0],p[1]*spec.range[1],p[2]*spec.range[2]))
     camera.position.copy(start).add(u)
     if(p[0]) camera.lookAt(pivot)
+    birds?.position(p[0]*1.45)
     gpu.render(view,camera)
-    shots.push({p,image:gpu.domElement.toDataURL(),calls:gpu.info.render.calls,triangles:gpu.info.render.triangles})
+    shots.push({p,flightSeconds:birds?p[0]*1.45:undefined,image:gpu.domElement.toDataURL(),calls:gpu.info.render.calls,triangles:gpu.info.render.triangles})
   }
+  birds?.dispose()
   return { gpu:dbg?gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL):'masked',three:T.REVISION,source:spec.source,
     width,height,shader:params.get('mode'),shots }
 }

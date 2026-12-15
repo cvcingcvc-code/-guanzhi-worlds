@@ -4,7 +4,7 @@ import { build } from 'esbuild'
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { resolve,join,basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
-const [asset,out,mode='palette',width='1024',photo,back]=process.argv.slice(2)
+const [asset,out,mode='palette',width='1024',photo,back,actors]=process.argv.slice(2)
 const here=fileURLToPath(new URL('.',import.meta.url))
 const code=(await build({entryPoints:[join(here,'study-entry.ts')],bundle:true,format:'esm',write:false,
                           minify:true,platform:'browser'})).outputFiles[0].contents
@@ -18,6 +18,7 @@ if(back) {
   files.set('/fill.webp',['image/'+(back.endsWith('.png')?'png':'webp'),await readFile(back)])
   files.set('/fill.json',['application/json',await readFile(join(back,'..','run.json'))])
 }
+if(actors)files.set('/flock.bin',['application/octet-stream',await readFile(actors)])
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM??'/usr/bin/chromium',
           args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']})
 try {
