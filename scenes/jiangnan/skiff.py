@@ -72,7 +72,6 @@ def keel(g,m):
             cap.rod(a,b,.033,m['rib'],8)
     for side in [-1,1]:
         bands=[[plank(side,h,s) for s in (side,-side)] for h in heights]
-        cap.strip(bands,m['plank'][1])
         for j in range(len(bands)-1):
             a,b=bands[j:j+2]
             pts=[*a,*b[::-1]]
@@ -102,3 +101,68 @@ def keel(g,m):
     cap.finish('篷船 · 舷边、首尾板与舱骨',g,.0062)
     deck.finish('篷船 · 脚板与横凳',g,.0047)
     fasten.finish('篷船 · 铆钉与包头',g)
+
+
+# Start, end, crown above sill, beam inset, black tar colour.
+SHELTERS=((-1.742,-.493,1.008,.077,0),(-.548,.361,.935,.138,2),(.298,1.099,1.112,.038,1))
+
+
+def arch(y,a,rise,inset,p=0):
+    t=y/HALF
+    sill=plank(t,1)
+    radius=sill.x-inset
+    return V(((radius+p)*cos(a),y,sill.z+.015+(rise+p)*sin(a)**.954))
+
+
+def shelter(g,m):
+    m['wicker']=finish('篾毡 · 内衬',(.267,.143,.041),.703)
+    m['joint']=finish('箍篾 · 淡竹',(.431,.234,.091),.546)
+    m['reed']=finish('箍篾 · 老竹',(.149,.062,.014),.437)
+    tar=[finish('乌篷 · 油篾'+str(j),c,.468) for j,c in enumerate(
+        [(.021,.023,.022),(.031,.032,.028),(.043,.041,.036)])]
+    m['tar']=tar
+    for no,(a,b,rise,inset,color) in enumerate(SHELTERS):
+        k,batten,tie=Mesh(),Mesh(),Mesh()
+        for j in range(2):
+            y0=a if j==0 else b
+            # A bent bamboo hoop with an inset reed lining and dark exterior return.
+            def arc(y,offset=0,n=48):
+                return [arch(y,pi*i/n,rise,inset,offset) for i in range(n+1)]
+            k.strip([arc(y0,-.024),arc(y0)],m['reed'])
+            batten.tube(arc(y0,.002),.031,m['reed'],10)
+            batten.tube(arc(y0,.029),.006,m['joint'],7)
+            batten.tube(arc(y0,-.03),.008,m['joint'],7)
+        pickets=[a+(b-a)*i/30 for i in range(31)]
+        for offset,mat in [(0,tar[color]),(-.023,m['wicker'])]:
+            rows=[arc(y,offset-.0036*sin(pi*i/5)**2) for i,y in enumerate(pickets)]
+            k.strip(rows[::-1] if offset==0 else rows,mat,False,True)
+        # Narrow lacing runs alongside paired hoops. Raise the leading mat above the middle.
+        for j in range(1,4):
+            y=a+(b-a)*j/4
+            batten.tube(arc(y,.005),.0133,m['reed'],8)
+            batten.tube(arc(y+.022,.006),.0069,tar[1],7)
+            batten.tube(arc(y,-.025),.0135,m['reed'],7)
+        for i in range(35):
+            angle=pi*i/34
+            if not i%3:
+                batten.tube([arch(y,angle,rise,inset,-.023) for y in pickets],.0063,m['joint'],5)
+            if i in (0,1,33,34,7,27):
+                batten.tube([arch(y,angle,rise,inset,.005) for y in pickets],
+                            .017 if i in (0,34) else .007,m['reed'],7)
+            if i%2==0:
+                for u in [a,b]:
+                    v=angle-.012 if i else angle
+                    w=angle+.012 if i!=34 else angle
+                    p=arch(u,v,rise,inset,.028)
+                    q=arch(u,w,rise,inset,.028)
+                    tie.rod(p,q,.009,m['joint'],6)
+        for s in (-1,1):
+            for y in [a+.07,b-.07]:
+                p=plank(y/HALF,1,s,.02)
+                q=arch(y,.111 if s>0 else pi-.111,rise,inset,.012)
+                for yoff in (-.012,.012):
+                    tie.rod(p+Y*yoff,q-Y*yoff,.009,m['rope'],6)
+        name=('艄','中','艏')[no]+'篷 · '
+        k.finish(name+'黑油篾席与里衬',g)
+        batten.finish(name+'弯弓与压边',g)
+        tie.finish(name+'缀绳',g)

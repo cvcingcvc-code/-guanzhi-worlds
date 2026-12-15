@@ -183,7 +183,10 @@ def hull(g,m,revision):
         palette(m)
         keel(g,m)
     else:prototype(g,m)
-    old_cover(g,m)
+    if revision>=12:
+        from .skiff import shelter
+        shelter(g,m)
+    else:old_cover(g,m)
     root=attach('乌篷 · 船体轴',None,g)
     for ob in g.objects:
         if ob!=root:ob.parent=root
