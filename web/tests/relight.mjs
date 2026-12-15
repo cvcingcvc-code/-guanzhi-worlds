@@ -7,9 +7,12 @@ import {local,launch,base,fixture,diagnostics,open} from './serve.mjs'
 
 const [out,shot,maps,platform='cpu',quality='light',w='896',...layers]=process.argv.slice(2)
 const width=Number(w)
+// A different visibility list must be paired with its own program as well as the supplied maps.
+const variant=process.env.GZ_COMPARE_BUNDLE
+const js=variant?await readFile(variant):null
 assert(out&&['arch','stern'].includes(shot)&&maps&&['cpu','webgl'].includes(platform))
 assert(['light','standard'].includes(quality)&&width%16===0&&width>=320)
-assert(layers.length && layers.every(v=>['front','back','detail','sky'].includes(v))&&new Set(layers).size===layers.length)
+assert((js||layers.length) && layers.every(v=>['front','back','detail','sky'].includes(v))&&new Set(layers).size===layers.length)
 const digest=v=>createHash('sha256').update(v).digest('hex')
 const alt=quality==='light'?'-light':''
 const routes={}
@@ -17,20 +20,29 @@ for(const layer of layers){
   const opt=layer==='sky'?'':alt
   const name=shot+'-'+layer+opt+'.webp'
   const path=layer==='detail'?join(maps,'detail','back'+opt+'.webp'):join(maps,layer+opt+'.webp')
-  const a=await readFile(join(base,'assets/river',name)),b=await readFile(path)
-  routes[name]={path,old:digest(a),candidate:digest(b),size:[a.length,b.length]}
+  const a=await readFile(join(base,'assets/river',name)).catch(e=>{
+    if(js&&layer==='detail'&&e.code==='ENOENT')return null
+    throw e
+  })
+  const b=await readFile(path)
+  routes[name]={path,old:a?digest(a):null,candidate:digest(b),size:[a?.length??0,b.length]}
 }
 const host=await local({files:fixture()})
 const browser=await launch()
 try{
   const analysis={date:new Date(),browser:browser.version(),shot,platform,quality,width,
     bundle:digest(await readFile(join(base,'index.js'))),glb:digest(await readFile(join(base,'assets/river',shot+alt+'.glb'))),
-    routes,passes:{}}
+    routes,...(js?{variant:digest(js)}:{}),passes:{}}
   await mkdir(out,{recursive:true})
   for(const mode of ['old','candidate']){
     const page=await browser.newPage({viewport:{width,height:width*9/16+157}})
     const errors=diagnostics(page)
     const switched=[]
+    let program=0
+    if(js&&mode==='candidate')await page.route('**/index.js',r=>{
+      program++
+      return r.fulfill({body:js,contentType:'text/javascript'})
+    })
     if(mode==='candidate')for(const [name,source] of Object.entries(routes)){
       await page.route('**/river/'+name,async r=>{
         switched.push(name)
@@ -39,6 +51,7 @@ try{
     }
     const ready=await open(page,host.origin,{shot,quality,engine:platform,auto:false,paused:true})
     assert(ready.ok,JSON.stringify(ready.errors))
+    assert.equal(program,js&&mode==='candidate'?1:0)
     assert.deepEqual(switched.sort(),mode==='old'?[]:Object.keys(routes).sort())
     const frames={}
     for(const [label,x,y,z] of [['mid',0,0,0],['left',-1,.62,.45],['right',1,-.81,-.86]]){

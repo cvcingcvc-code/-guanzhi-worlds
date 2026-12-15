@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build one or more reference layers sequentially. No external resources or submissions.
 set -euo pipefail
-if (( $# < 2 ));then echo 'Usage: web/tools/relight.sh build/lights J56B J56front J56sky J82 J82front J82quay J82sky J83 S55 S55front S82stone S82rail S85B' >&2;exit 2;fi
+if (( $# < 2 ));then echo 'Usage: web/tools/relight.sh build/lights J56B J56front J56sky J91front J91sky J91 J91quay J92front J92sky J92 J92quay J82 J82front J82quay J82sky J83 S55 S55front S82stone S82rail S85B' >&2;exit 2;fi
 out="$1"
 shift
 mkdir -p "$out"
@@ -14,6 +14,7 @@ for plate in "$@";do
     J83) project=J83;params=(--scale .8 --width 1024 --samples 18) ;;
     J56|J56B|J91) project="${plate%B}";params=(--scale .8 --width 1088 --samples 12) ;;
     J56sky|J82sky|J91sky|J92sky) project="${plate%sky}";params=(--layer sky --scale .8 --width 416 --samples 4) ;;
+    J91quay) project=J91;params=(--scale .8 --width 1088 --samples 12 --open-arch) ;;
     J82quay|J92quay) project="${plate%quay}";params=(--scale .8 --width 1024 --samples 12 --open-arch) ;;
     S82stone) project=S82;params=(--scale .8 --width 1024 --samples 12 --open-censer) ;;
     S82|S82rail) project=S82;params=(--scale .8 --width 1024 --samples 12 --open-censer --open-rail) ;;

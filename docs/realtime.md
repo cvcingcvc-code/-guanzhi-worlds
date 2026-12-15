@@ -696,3 +696,26 @@ web/tools/relight.sh build/new-river J91front J92front J91sky J92sky J91 J92 J92
 node web/tests/relight.mjs build/W48a stern build/airmaps/J91 cpu standard 960 front back sky
 node web/tests/relight.mjs build/W49b arch build/airmaps/J92 webgl light 704 front back detail sky
 ```
+
+## W50 · 悬空的第二道桥拱
+
+W48 显示三个问题。向左右移动，拱下的黑点连成弧线。石栏上方的房子粘着一段轮廓，右边的船桨旁也有细线。先试最大的双拱。用 J91 第 84 帧再渲染[一张不含桥的后景](../evidence/web/light/J91quay/)，1088 × 612，12 样，焦距比 0.8。其余光照和几何原样保留，原有带桥的宽幅只供桥石着色。对照时沿用 W49 全部相机和运动条件，在同一页面的两次载入中只换可见组设置和对应两层。
+
+|[960 像素标准档软件](../evidence/web/W50a/relight.json)|[704 像素轻档 WebGL](../evidence/web/W50b/relight.json)|
+|---|---|
+|![软件分桥](../evidence/web/W50a/crops.png)|![WebGL 分桥](../evidence/web/W50b/crops.png)|
+
+对照图的下排在左端与右端都只留一道拱，右上方虚浮的石栏边也消失。桥洞略有提亮，题字和砖缝仍在。船夫身边的短线在两档中都看得到，下一轮要分开检查水、墙与天空的来源。增加 81,782 字节或 28,294 字节的后景和一张离屏深度图，只在东廊载入。双档构建共 51 项，12,602,940 字节。SDK 构建与试验版的 JS 摘要相同。
+
+```bash
+web/tools/relight.sh build/behind-east J91quay
+# W49 作为 dist，候选脚本为 W50，保留同一网格和前层。
+GZ_COMPARE_BUNDLE=build/W50.js node web/tests/relight.mjs build/W50a stern build/glow91 cpu standard 960 back detail
+GZ_COMPARE_BUNDLE=build/W50.js node web/tests/relight.mjs build/W50b stern build/glow91 webgl light 704 back detail
+python3 web/tools/layer_review.py build/W50a evidence/web/W50a 415 159 343 255
+python3 web/tools/layer_review.py build/W50b evidence/web/W50b 308 114 248 194
+```
+
+### Web 第十次五轮复盘 · W46–W50
+
+保留固定机位复用的岸墙遮挡与着色。自动运动的速度未见一致改善。两镜新光照减少了柳梢亮边，不能消除投影溢出。回到原工程拍出桥后真实背景才解决了两侧的第二道拱。接下来先追踪橹杆外侧取样的深度，避免用模糊覆盖细节。

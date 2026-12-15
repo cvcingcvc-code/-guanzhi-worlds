@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-15T19:41:25.688Z",
+  "browser": "156.0.8078.79",
+  "shot": "stern",
+  "platform": "webgl",
+  "quality": "light",
+  "width": 704,
+  "bundle": "b20570ebe2590749bfba4fee975b3bff0ba91161372cbd6fb933c6f9241f8b04",
+  "glb": "1e97a0d0964185d83a00702a7cf3a9f83a541fc5ac025aceea9d329445770b39",
+  "routes": {
+    "stern-back-light.webp": {
+      "path": "build/glow91/back-light.webp",
+      "old": "1113007083ee729703edfb81ef441ea7e633fc081a6b0687690f3b6e55f029c3",
+      "candidate": "36e4bb50793cb3c8fa955e4466441275b419900d6b116243fc0373a788b8ddc4",
+      "size": [
+        29398,
+        28294
+      ]
+    },
+    "stern-detail-light.webp": {
+      "path": "build/glow91/detail/back-light.webp",
+      "old": null,
+      "candidate": "1113007083ee729703edfb81ef441ea7e633fc081a6b0687690f3b6e55f029c3",
+      "size": [
+        0,
+        29398
+      ]
+    }
+  },
+  "variant": "8dd69860c0c50e32d8b2c0cb3163f128536d6b52dd8424c3beb7c49ec45fd054",
+  "passes": {
+    "old": {
+      "mid": {
+        "file": "old-mid.png",
+        "sha256": "077f866cf59908b492c643179162949912fbef05405b181daef406d658f69dcf",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "weather": 0.36,
+          "level": "light",
+          "engine": "webgl",
+          "triangles": 71248,
+          "width": 704,
+          "height": 396
+        }
+      },
+      "left": {
+        "file": "old-left.png",
+        "sha256": "8ac372e1d4fe61458ec477a601f8cbcd3059d61dc4b94567470647a955939093",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": -1,
+            "y": 0.62,
+            "z": 0.45
+          },
+          "weather": 0.36,
+          "level": "light",
+          "engine": "webgl",
+          "triangles": 71248,
+          "width": 704,
+          "height": 396
+        }
+      },
+      "right": {
+        "file": "old-right.png",
+        "sha256": "74336c83052d4142b3f4aa2fc8d5904f095034d1148fde33f7644ae2a54c6b7f",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": 1,
+            "y": -0.81,
+            "z": -0.86
+          },
+          "weather": 0.36,
+          "level": "light",
+          "engine": "webgl",
+          "triangles": 71248,
+          "width": 704,
+          "height": 396
+        }
+      }
+    },
+    "candidate": {
+      "mid": {
+        "file": "candidate-mid.png",
+        "sha256": "37c0c5f408d5ff19b75501e0223e623d7dab90a1a5bda154f7b5823dee203dbb",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "weather": 0.36,
+          "level": "light",
+          "engine": "webgl",
+          "triangles": 71248,
+          "width": 704,
+          "height": 396
+        }
+      },
+      "left": {
+        "file": "candidate-left.png",
+        "sha256": "42a8355b8bdbc1840fd765f3c27d71f8965dcfc69e5cca93f7b0f4966953ca03",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": -1,
+            "y": 0.62,
+            "z": 0.45
+          },
+          "weather": 0.36,
+          "level": "light",
+          "engine": "webgl",
+          "triangles": 71248,
+          "width": 704,
+          "height": 396
+        }
+      },
+      "right": {
+        "file": "candidate-right.png",
+        "sha256": "6d05b84fae6ba9373158903f5d8b6aa3931cd0a91c0fd6a10101df8fce159cdb",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": 1,
+            "y": -0.81,
+            "z": -0.86
+          },
+          "weather": 0.36,
+          "level": "light",
+          "engine": "webgl",
+          "triangles": 71248,
+          "width": 704,
+          "height": 396
+        }
+      }
+    }
+  }
+}
