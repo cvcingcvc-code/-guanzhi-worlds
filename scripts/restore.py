@@ -38,6 +38,29 @@ def verify(path, entry):
         raise ValueError(f"Size or SHA-256 mismatch. Preserving existing data: {path}")
 
 
+def decode(entry, data):
+    """Verify packed blob and its reconstructed, uncompressed editable project."""
+    spec=entry.get("delta")
+    check=spec or entry
+    if len(data)!=check["bytes"] or hashlib.sha256(data).hexdigest()!=check["sha256"]:
+        raise ValueError("Invalid blob " + entry["asset"])
+    if spec:
+        import tempfile
+        original,=catalog()[spec["base"]]
+        if "delta" in original:
+            raise ValueError("A delta base must be self-contained")
+        base=restore(original)
+        with tempfile.TemporaryDirectory() as tmp:
+            raw=Path(tmp)/"base.blend"
+            subprocess.run(["zstd","-dq",str(base),"-o",str(raw)],check=True)
+            data=subprocess.run(["zstd","-dcq","--long=29","--patch-from="+str(raw)],
+                                input=data,stdout=subprocess.PIPE,check=True).stdout
+        if (not data.startswith(b"BLENDER") or len(data)!=entry["bytes"]
+                or hashlib.sha256(data).hexdigest()!=entry["sha256"]):
+            raise ValueError("Corrupt project " + entry["asset"])
+    return data
+
+
 def restore(entry):
     commit = entry["snapshot"]
     if git("rev-parse", "--verify", "--quiet", commit + "^{commit}", check=False).returncode:
@@ -46,12 +69,10 @@ def restore(entry):
     oid = git("rev-parse", ref).stdout.decode().strip()
     if "blob" in entry and oid != entry["blob"]:
         raise ValueError("Unexpected blob " + oid)
-    dest = ROOT / "checkpoints" / Path(entry["asset"]).name
+    dest = ROOT / "checkpoints" / Path(entry["asset"]).name.removesuffix(".zst")
     dest.parent.mkdir(exist_ok=True)
     if not dest.exists():
-        data = git("cat-file", "blob", ref).stdout
-        if len(data) != entry["bytes"] or hashlib.sha256(data).hexdigest() != entry["sha256"]:
-            raise ValueError("Invalid snapshot " + ref)
+        data = decode(entry, git("cat-file", "blob", ref).stdout)
         with dest.open("xb") as out:
             out.write(data)
     verify(dest, entry)

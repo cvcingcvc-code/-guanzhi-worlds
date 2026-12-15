@@ -24,6 +24,12 @@ scripts/cloud.sh scripts/studio.py build/from-source Full A --revision 10 --save
 
 <a name="cloud-v2"></a>
 
+### 大型检查点的增量保存
+
+为免多次存放同一批高模，S25 起部分快照只对**单个完整工程**做 zstd 29 位窗口增量。要使用带 delta 字段的存档，云端需有 zstd 命令。运行 `python3 scripts/restore.py S25` 自动校验底本、读出补丁、校验哈希、重组并核验原始 BLENDER 字节，在 checkpoints/S25.blend 得到可直接打开的**未压缩**工程。不用手动拼接，不能把 .zst 直接交给 Blender。原始压缩工程的哈希见 delta.compressed_sha256 和 run.json。独立快照沿用先前方式，无需额外参考文件。
+
+在已获授权的云端保存新版本，用 `--save` 生成并复开工程，核查真实输出、清单与源码，正常提交推送后，以 `python3 scripts/snapshot.py --relative S20 build/S25/S25.blend` 为例，新编号只执行一次。工具拒绝二跳增量，先本地还原、再从远端独立仓库回读检验，记录 docs/snapshots。将清单提交至功能分支。最终交付优先留独立工程。
+
 ## Codex Cloud 复开已保存的宫城
 
 2026-12-15。请先核实执行器由平台标记为 cloud、状态为 running / connected，当前观察有效，且环境标识匹配。以下仅限已获授权的云端 Linux。上一轮 GitHub 托管作业另有身份校验，切勿在云端伪装运行器。使用现有检出，核实本地改动和远端 PR #1。主分支只有项目说明，作品在 codex/snow-courtyard。

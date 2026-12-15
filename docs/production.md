@@ -78,3 +78,16 @@ P3 的主要增益在近景承托、檐口、柱后门扇、石作和通道。�
 **S23 · 石与榫口**　S22 门裙四角有黑块，S20 桥面双重缝线、汉白玉和雪亮度相近。先改门板压边实长，收掉 38.2 mm 的共面搭头，再把桥铺从砖线节点改回按实物分块，以石英颗粒、湿痕和微坑区分御路与石栏。对照 [S22](../evidence/v3/S22/Knocker.png) / [S23](../evidence/v3/S23/Knocker.png) 黑块消失；[桥旧](../evidence/v3/S20/Bridge.png) / [桥新](../evidence/v3/S23/Bridge.png) 留一套石缝。[低机位](../evidence/v3/S23/C.png) 的路仍过于笔直干净，台阶边、基座和宫门根缺过渡，下一轮做风积雪。
 
 **S24 · 阴阶与墙根**　按每级踏面、平台、基座和御路分别铺带厚度的风积网面。雪材混合米级暗部、厘米硬皮和毫米颗粒，雪下散射尺度 9 mm。对照 [旧阶](../evidence/v3/S23/Steps.png) / [新阶](../evidence/v3/S24/Steps.png)，靠栏杆雪更厚，台阶露石。A 不再有通长白边，仍有等距白条；[C](../evidence/v3/S24/C.png) 近端雪线偏锐；[Grove](../evidence/v3/S24/Grove.png) 侧院空，远树像铜材。[Gate](../evidence/v3/S24/Gate.png) 未覆盖墙脚，补 Street 视点检查。
+
+**S25 · 冬榆**　S24 的远树误用参照铜材，侧院缺局部尺度，路上人形只供量高。原集合保留，关闭人形渲染。远树换有纵皮的材质，着霜按向上法线与斑驳决定；近景六株各自生枝，沿较粗且平缓的枝段建实雪帽。[Elm](../evidence/v3/S25/Elm.png) 能看清局部雪脊和露皮；[Street](../evidence/v3/S25/Street.png) 看到门根积雪也暴露了浮起的白边。[B2](../evidence/v3/S25/B2.png) 的远殿退得过快，前檐只是几块白面，后续重选取景。[D](../evidence/v3/S25/D.png) 匾下暗部层次不足。保留冬树，先改道路两侧的过渡。
+
+### 第四次复盘 · S21–S25
+
+| 局部 | 前 | 后 |
+|---|---|---|
+| 铺首与门板 | ![S21](../evidence/v3/S21/Knocker.png) | ![S23](../evidence/v3/S23/Knocker.png) |
+| 风积与石阶 | ![S23](../evidence/v3/S23/Steps.png) | ![S24](../evidence/v3/S24/Steps.png) |
+| 院落 | ![S24](../evidence/v3/S24/Grove.png) | ![S25](../evidence/v3/S25/Grove.png) |
+| 中轴 | ![S20](../evidence/v3/S20/A.png) | ![S25](../evidence/v3/S25/A.png) |
+
+保留 S25 作为可复开的材料阶段。门、梁、瓦、玉石与树枝的光泽分开了，积雪按部位变化，侧院出现两层景深。树梢有硬折，地面湿痕偏干净，暖灯与天光还没有形成冷暖层次。用 S26 校正路面，接下来做可调灯具和水岸。

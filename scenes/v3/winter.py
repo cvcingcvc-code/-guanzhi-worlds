@@ -14,3 +14,8 @@ def finish(sc,rev):
         drifts.scattered(sc)
         from studio import cameras
         cameras({'Grove': ((-34,-69,4.1),(-45,-55,6.05),34)})
+    if rev>=25:
+        import orchard
+        orchard.plant(sc)
+        cameras({'Street': ((-3.8,-196,2.06),(-9,-166,3.42),38),
+                 'Elm': ((-39.74,-61.68,4.82),(-44,-55.13,6.38),42)})
