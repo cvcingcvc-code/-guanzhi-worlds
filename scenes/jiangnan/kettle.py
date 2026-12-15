@@ -80,8 +80,12 @@ def close_up(sc,revision):
     celadon=finish('杯釉 · 梅子青',(.483,.634,.561),.182)
     cobalt=finish('盏缘 · 青花',(.011,.043,.121),.219)
     tint=finish('茶汤 · 琥珀色',(.169,.059,.0048),.109)
-    for x,y,level in CUPS:
-        q=TRAY+V((x,y,0.))
+    single=revision>=64
+    if single:
+        tidy(sc,lot)
+        saucer(lot,g,TRAY+V((-.213,-.043,0)),bronze)
+    for x,y,level in ([(-.213,-.043,.0337)] if single else CUPS):
+        q=TRAY+V((x,y,.004 if single else 0.))
         cups.turn(q,profile([(0,3),(14,3),(15,0),(17,0),(17.5,3),(17,5),(18,6),
                   (23,8),(28,12),(32,18),(35,26),(37.3,36),(39,43),(40,45),
                   (39.7,46),(38,46.1),(37.4,45),(35,36),(33,27),(29,20),(23,14),
@@ -91,8 +95,8 @@ def close_up(sc,revision):
         r=.026+level*.285
         brew.turn(q,[(.011,.007),(r-.001,level+.001),(r,level+.0009),
                      (r-.003,level+.00026),(r-.005,level),(.0,level)],tint,56)
-    lot.fit(cups,'梅子青 · 三只敞口杯',g)
-    lot.fit(brew,'斟茶 · 三处液面',g)
+    lot.fit(cups,'梅子青 · 敞口杯' if single else '梅子青 · 三只敞口杯',g)
+    lot.fit(brew,'斟茶 · 余温' if single else '斟茶 · 三处液面',g)
     if revision>=62:
         from meshkit import lamp
         # Model the warm door on the left and daylight from the open canal.
@@ -105,10 +109,10 @@ def close_up(sc,revision):
         rim.data.shape='RECTANGLE'
         rim.data.size_y=1.08
     if revision>=63:
-        material_study(sc,lot,g,clay,celadon,reed,bronze,tint)
+        material_study(sc,lot,g,clay,celadon,reed,bronze,tint,single)
 
 
-def material_study(sc,lot,g,clay,glaze,reed,bronze,tea):
+def material_study(sc,lot,g,clay,glaze,reed,bronze,tea,single):
     from pigments import Surface
     from .soak import tint
     # A sparse scattering of buff grog, ring grain and a slightly burnished skin.
@@ -123,7 +127,7 @@ def material_study(sc,lot,g,clay,glaze,reed,bronze,tea):
     a=Surface(glaze)
     pool=a.field(93.,813,4,(1.32,1.16,1.719),.154)
     grain=a.field(394.,380,3)
-    a.complete(tint(a,pool,(.464,.616,.551),[(.224,.677),(.562,1.051),(.843,1.197)],-610,541,'积釉'),
+    a.complete(tint(a,pool,(.464,.616,.551),[(.224,.893 if single else .677),(.562,1.027 if single else 1.051),(.843,1.096 if single else 1.197)],-610,541,'积釉'),
                grain,pool,.202,.000104,.191,.339)
     a.feed(a.bs,'Coat Roughness',.125)
     for mat,rough,metal in [(reed,.454,0.),(bronze,.284,.832)]:
@@ -150,3 +154,42 @@ def material_study(sc,lot,g,clay,glaze,reed,bronze,tea):
         fibre=a.field(325.73,249,3,(.081,2.607,2.61),.651)
         col=tint(a,flute,wood.diffuse_color[:3],[(.234,.311),(.457,.702),(.713,2.171)],-401,738,'乌榉')
         a.complete(col,fibre,flute,.346,.00047,.391,.213)
+
+
+def saucer(lot,g,centre,bronze):
+    k=Mesh()
+    base=finish('茶托 · 乌木',(.031,.013,.009),.273)
+    outlines=[(0,.0013),(.017,.0013),(.018,0),(.023,0),(.024,.0019),(.028,.003),
+              (.038,.004),(.045,.006),(.051,.010),(.052,.012),(.051,.013),(.047,.0125),
+              (.043,.011),(.039,.009),(.031,.007),(.023,.006),(.021,.005),(.019,.004),(.0,.004)]
+    def arc(r,z):
+        return [centre+(X*cos(a)+Y*sin(a))*r*(1+.083*sin(8*a+.61)*min(1.,r/.052)**4)+Z*z
+                for a in (TAU*j/136 for j in range(136))]
+    k.strip([arc(r,z) for r,z in outlines],base,True,True)
+    k.strip([arc(.0522,.0115),arc(.0516,.01267)],bronze,True,True)
+    k.strip([arc(.0413,.01045),arc(.0407,.01022)],bronze,True,True)
+    lot.fit(k,'一人席 · 八瓣铜边茶托',g)
+    # A small film still clings to the tea tray after the second cup was lifted.
+    mark=Mesh()
+    wet=finish('茶渍 · 水膜',(.053,.017,.004),.131)
+    p=TRAY+X*.193-Y*.037
+    for i in range(89):
+        a=TAU*i/89
+        if .62<a<1.34 or 2.781<a<2.924 or a>6.1:continue
+        u=X*cos(a)+Y*sin(a)
+        mark.ball(p+u*(.0191+.00039*sin(5*a)),(.00156,.00161,.000175),wet,7,4)
+    for x,y,r in [(-.14,-.064,.002),(-.156,-.049,.00381),(-.157,-.036,.00161),
+                  (.184,-.064,.00186),(-.187,.047,.0051),(-.21,.051,.0016)]:
+        mark.ball(TRAY+X*x+Y*y,(r,r*.91,r*.263),wet,14,7)
+    lot.fit(mark,'一人席 · 留水圈与余滴',g)
+
+
+def tidy(sc,lot):
+    # Scale only the potted foliage to the right of the teahouse, grouping all leaves with its pot.
+    obj=sc.objects[lot.prefix+'阶前 · 一叶兰']
+    inv=obj.matrix_world.inverted().to_3x3()
+    base=lot.point(2.696,-.246,1.102)
+    for point in obj.data.vertices:
+        world=obj.matrix_world@point.co
+        if (world-lot.o).dot(lot.u)>1.1:point.co+=inv@((base-world)*.347)
+    obj.data.update()
