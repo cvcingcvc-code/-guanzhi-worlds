@@ -62,3 +62,31 @@ scripts/cloud.sh scripts/ray_mist.py checkpoints/J56.blend build/ray-eight --fra
 scripts/cloud.sh scripts/willow_review.py build/ray-eight build/ray-tracked
 scripts/cloud.sh scripts/ray_mist.py checkpoints/J56.blend build/ray-surface --frames 155 156 157 --premix --keep-lights
 ```
+
+## K05 · 全幅取舍
+
+升到全幅检查窗格、斗笠、船篷轮廓。优先排除局部的柳枝改善伤到主角的可能。两组均用第 84 帧、704 × 396、7 样、3 次反弹、种子 3527。两列都用真三维求值。光照和取景相同，右侧改变了材质通路，所以随机采样的光路和降噪条件会有差异。
+
+|只增加雾量通道|相机着色阶段混合|
+|---|---|
+|![拱下左](../evidence/jiangnan/air/K01arch/weighted-0084.png)|![拱下右](../evidence/jiangnan/air/K05/ray-0084.png)|
+|![东廊左](../evidence/jiangnan/air/K05base/weighted-0084.png)|![东廊右](../evidence/jiangnan/air/K05river/ray-0084.png)|
+
+放大比较，右版远山交界更柔和，但后巷窗口附近多出明灭细线，船夫斗笠的尖顶和斗笠右沿比左侧软，篷架亮边也更模糊。左版的船、桥洞、远处牌楼和暖窗更稳。保留左版。现阶段不把拍摄相机专用颜色接到材质表面。两版都保留手工设定的原雾色曲线，不改变时间、镜头或航线。
+
+```bash
+scripts/cloud.sh scripts/ray_mist.py checkpoints/J82.blend build/arch-premix --frames 84 --width 704 --crop 0 0 704 396 --samples 7 --premix --keep-lights
+scripts/cloud.sh scripts/ray_mist.py checkpoints/J56.blend build/stern-weight --frames 84 --width 704 --crop 0 0 704 396 --samples 7
+scripts/cloud.sh scripts/ray_mist.py checkpoints/J56.blend build/stern-premix --frames 84 --width 704 --crop 0 0 704 396 --samples 7 --premix --keep-lights
+```
+
+## 雾量第一轮五次复盘 · K01–K05
+
+两个原镜头的柳梢、栏板、瓦线都出现过异常浅边。K01 与 K03 找到并隔离非线性消光引起的边缘跳变，逐帧点位资料和无雾图都保留。K02 与 K04 的相机着色路线虽有局部优势，仍会改动表面路径，保留代码作对照。K05 将权重通道定为新片路线。代价是需要重出使用本合成的画面，无法从旧 PNG 精确分离各深度的样本。J90 使用独立的茶汽和焦外雾量逻辑，不将它套到这套配置中。
+
+J91 从 J56、J92 从 J82 直接继承镜头。恢复原版后按下列命令生成新文件，旧版和新工程的同名帧不能混放。各材质中新增两个数值输出，在同一份“从水面到远山”节点组内修改透视。合成器保留原始 Mist 分支，便于 A/B 检查。改雾色时同时检查天光混合与两支的颜色常量。
+
+```bash
+scripts/cloud.sh scripts/river.py build/arcade91 J-stern --id J91 --revision 91 --sky brook --base J56 --frames 84 --width 704 --samples 7 --bounces 3 --save
+scripts/cloud.sh scripts/river.py build/arch92 J-archway --id J92 --revision 92 --sky brook --base J82 --frames 84 --width 704 --samples 7 --bounces 3 --save
+```
