@@ -843,3 +843,5 @@ scripts/cloud.sh web/tools/bank_review.py build/right-arc build/right-arc-review
 **W63**　远墙的细竖线处不足两个纹素宽，常规底图邻近搜索要求纹素两侧都支持同一深度，落空后会拉到廊柱的棕色。还需保护亮窗与屋顶剪影。遇到常规搜索落空的远处静态建筑，在底图 5 × 5 内按逆深度 1.5% 的偏差寻找至少两个样本，才可使用平均色。选样时没有按画面坐标写特例。[同窗复查](../evidence/web/bank/W63/edge.json)暗点合计 2 → 0。原先近黑的位置变成浅青，左边仍能看见雾里微暗的细线，不扩大清除范围。[过桥](../evidence/web/W63d/crops.png)远阁有零星像素变化，窗条还在。[东廊](../evidence/web/W63a/crops.png)看桥顶栏杆后方，细暗边变短，栏洞依然通透。仅对这 13 个姿态的指定小窗报告暗点数量。
 
 ![软件路径合片](../evidence/web/bank/W63/bank.png)
+
+**W63 回归**　[Chromium 156.0.8078.79](../evidence/web/contract/browser11/viewer.json) 的九组检查均通过。构建入口 718,102 字节，与 W63 对照测试使用的入口逐字节相同。51 项资产共 12,602,940 字节，清单仍为 W50 的摘要。两套 TypeScript 导入及[十次初始化和释放](../evidence/web/contract/browser11/release.json)通过。此轮用原两条江南 GLB，在改换蓑衣之后另测。
