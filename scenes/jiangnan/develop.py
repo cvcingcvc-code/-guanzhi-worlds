@@ -19,6 +19,9 @@ def add_layers(sc,old,opts):
     if old<34<=rev:
         from .carving import cartouche
         cartouche()
+    if old<35<=rev:
+        from .hearth import chandlers
+        chandlers()
 
 
 def apply(sc,opts,shots,base,signature):

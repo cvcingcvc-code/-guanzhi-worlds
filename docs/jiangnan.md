@@ -155,3 +155,18 @@ scripts/cloud.sh scripts/river.py build/west-shop J-court J-quay J-back --revisi
 **J33 · 石色下沉**　桥面浅色块过硬，拱脚和栏杆没有干湿差，茶寮下一级踏步仍过平。收敛相邻块石的基色，按离水高度改变粗糙度，加入低处的苔色和不规则砂眼。固定[桥洞](../evidence/jiangnan/J33/J-portal.png)、[桥心](../evidence/jiangnan/J33/J-brow.png)、[茶寮](../evidence/jiangnan/J33/J-tea.png)和[东廊](../evidence/jiangnan/J33/J-back.png)，下游桥脚终于能贴着水暗下去，踏面湿痕连上了。桥下暗区稍重，栏杆中央还有一段平直的灰面。下一步在合拢石上方试石刻桥名。
 
 **J34 · 听雨桥**　原合拢石上方的灰缝太黑，近栏单一，茶寮以外没有地名线索。先在桥心压一方石额，加一组线脚和四档石圈。对照 [J33](../evidence/jiangnan/J33/J-brow.png) 和 [J34](../evidence/jiangnan/J34/J-brow.png)，三字从右读，后侧栏杆有透气感。题额近看的厚度稍大，[拱洞](../evidence/jiangnan/J34/J-portal.png)上方有了明确中心，[东廊](../evidence/jiangnan/J34/J-back.png)远处只留一个低对比标记。采用此版，等高清检查。右岸开间仍成片发黑，接下来补稀疏照明。
+
+**J35 · 灯下湿木**　J34 右岸近景成了黑框，窄窗下没有光，远处住家仿佛停业。按地块挑六处檐灯，补四处门内返光。重看[东廊](../evidence/jiangnan/J35/J-back.png)最右门框、柱脚与街沿，三者分开了，一盏近灯留在右上。[顺水](../evidence/jiangnan/J35b/J-lane.png)右下多了一道弱反光，[东侧近机](../evidence/jiangnan/J35b/J-court.png)远端门扇不再消失，[西埠](../evidence/jiangnan/J35b/J-quay.png)灯架与檐下牛腿有承接。东廊的近灯在小图上有些抢，留到薄雾与树影试验中比较。
+
+## 第二十七次复盘 · J31–J35
+
+| 干石与平光 | 湿石与旧杉 | 进深与返光 |
+|---|---|---|
+| ![](../evidence/jiangnan/J30b/J-quay.png) | ![](../evidence/jiangnan/J32/J-quay.png) | ![](../evidence/jiangnan/J35b/J-quay.png) |
+
+选用近房的雨中材质和桥题，保留 J30 的可回退构架。从 J31 起可用 `--base` 读回已验过的 .blend。接缝、木纹与暖反射在近机有效，桥肩低处还有点暗，人家临水处缺少自然生长的痕迹。后续先做桥畔垂柳与河埠植被，控制遮挡。
+
+```bash
+python3 scripts/restore.py J30
+scripts/cloud.sh scripts/river.py build/hearth J-back --revision 35 --sky jade --base J30 --save
+```
