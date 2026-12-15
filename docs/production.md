@@ -234,3 +234,14 @@ P3 的主要增益在近景承托、檐口、柱后门扇、石作和通道。�
 **S58 · 试逆光**　S57 侧廊朱漆夺色、灯格少层次、铜炉偏亮，换低角度侧逆光。对照 [A-rise](../evidence/v3/S58/A-rise.png)，东翼廊檐的亮边很薄，殿面三层台阶全转冷蓝，主次丢失，A 沿用 S57。[C-window](../evidence/v3/S58/C-window.png) 灯笼内部花纹和绢底首度明显，代价是近柱与铜炉变成剪影，保留为光照对照，近景另寻侧光。
 
 **S59 · 御道归中**　S57 静态中轴太正，左右侧楼近边，无法预判末端宫门的裁切。把 S57 放到固定 76.38 mm 摄影机上，从右上斜向中轴推进，保持殿身在画幅上部。[1](../evidence/v3/S59/A-rise-0001.png) → [84](../evidence/v3/S59/A-rise-0084.png) → [168](../evidence/v3/S59/A-rise-0168.png) 中宫门沿画幅向右下滑，正殿稳定，前门券口下缘在最后已贴近底边。保留此路线，封面取中段。静态 S57 是 4 采样 2 反弹，轨道探针加了真实对焦、快门和 3 反弹，不据此评材质改善。轨迹 43.99 m，最近采样点 312.72 m，无相机线段交点。
+
+**S60 · 檐下的光**　S57 柱身亮红、S58 炉身失去反射、近灯下丝线发暗。调至 −99.45° 侧光，降低直射强度，复看 [C-window](../evidence/v3/S60/C-window.png) 和 [C-plaque](../evidence/v3/S60/C-plaque.png)。这样铜炉和近柱各有一道亮边，灯绢有梅纹，匾额上方梁架却较暗。另看 [C-wick](../evidence/v3/S60/C-wick.png)、[C-flame](../evidence/v3/S60/C-flame.png)、[C-lintel](../evidence/v3/S60/C-lintel.png) 和 [C-rake](../evidence/v3/S60/C-rake.png)。前两张切到左灯，C-lintel 有明确的近灯，铜炉底部靠边，C-rake 的题字刚好被下檐压住。留 C-window 的前后关系与 C-lintel 的第一盏灯作为取景依据。匾额近景继续使用 S56 正面光。
+
+### 第十一次复盘 · S56–S60
+
+| 镜位 | 正面直射 | 云影斜照 | 逆光或侧光 |
+|---|---|---|---|
+| 中轴 | ![](../evidence/v3/S56a/A-rise.png) | ![](../evidence/v3/S57/A-rise.png) | ![](../evidence/v3/S58/A-rise.png) |
+| 廊下 | ![](../evidence/v3/S56a/C-window.png) | ![](../evidence/v3/S57/C-window.png) | ![](../evidence/v3/S60/C-window.png) |
+
+A 采用 S59 中段作为静帧，保留 S57 的光带。C 分开处理匾与灯，主运镜测试宫灯轻摆。B 最初 82–87 帧与[改后片段](../evidence/motion/S55/after.mp4)已逐帧核对，详见[时码与残差](motion.md)。下一项是廊下镜头两端的裁切、出画和光色，以及高分辨率下柱漆和横枋的真实感。

@@ -84,6 +84,10 @@ def take(sc,opts,key):
         w.update(sky=(.197,.302,.484),power=8.362,elevation=12.41,azimuth=-66.42,
                  direct=(1,.634,.328),size=3.81,roll=122.,depth=.00358,EV=.181,
                  windows=.618,gate=.396,veil=(.814,.717,.64))
+    if opts.test==16 and opts.sky=='Sun':
+        w.update(sky=(.219,.31,.477),power=5.833,elevation=11.32,azimuth=-99.45,
+                 direct=(1,.672,.397),size=3.41,roll=87.,depth=.003279,EV=.162,
+                 windows=.536,gate=.339,lantern=1.094,veil=(.762,.744,.721))
     lightstudy.apply(sc,w,cut,opts.clear)
     cloud=None
     if opts.test>=13 and opts.sky=='Sun':
@@ -167,3 +171,10 @@ SHOTS.update({
 DEF_CUT.update({'B-blizzard':87,'B-gallery':157,'B-city':173,'B-shadow':173})
 SHOTS.update({'Pine':((-32.765,-181.42,4.589),(-45.7,-171.61,7.619),31.8)})
 SHOTS.update({'Gable':((-82.78,-213.11,25.515),(-70.89,-204.3,21.31),54.42)})
+
+SHOTS.update({
+    'C-wick':((-24.8,-24.31,12.71),(-9.14,-18.4,13.36),48.1),
+    'C-flame':((-21.87,-22.94,12.34),(-12,-17.9,13.953),41.),
+    'C-lintel':((-34.34,-24.67,12.835),(-20.881,-18.643,13.364),44.73),
+    'C-rake':((-9.97,-34.27,10.17),(1.079,-16.6,17.38),33.68),
+})
