@@ -103,20 +103,21 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
         #endif
         varying vec3 paint;
         varying vec3 world;
-        float rainRing(vec2 p){
+        float rainRing(vec2 p,float distanceToEye){
           vec2 cell=floor(p);
           vec3 jitter=fract(vec3(cell.xyx)*vec3(.1031,.11369,.13787));
           jitter+=dot(jitter,jitter.yzx+19.19);
           jitter=fract((jitter.xxy+jitter.yzz)*jitter.zyx);
           float t=fract((.875+.4*jitter.y)*uClock+jitter.z);
-          float r=length(fract(p)-.5-(jitter.xy-.5)*.46);
-          float d=r-(.116+.108*jitter.y)*sqrt(t);
-          float outer=exp(-4860.*d*d);
-          float inner=exp(-5700.*(d+.036)*(d+.036));
-          float envelope=smoothstep(.026,.139,t)*(1.-smoothstep(.32,.94,t));
-          float sparse=smoothstep(.51,.84,jitter.x);
-          float light=.5+.5*sin(12.*p.x+4.36*p.y+2.3*t);
-          return (outer-.113*inner)*envelope*sparse*(.29+.71*light);
+          vec2 delta=fract(p)-.5-(jitter.xy-.5)*.38;
+          float d=length(delta)-(.146+.096*jitter.y)*sqrt(t);
+          float band=clamp(.0056*distanceToEye,.033,.064);
+          float outer=1.-smoothstep(0.,band,abs(d));
+          float inner=1.-smoothstep(0.,band,abs(d+.063));
+          float envelope=smoothstep(.009,.135,t)*(1.-smoothstep(.25,.94,t));
+          float sparse=smoothstep(.21,.56,jitter.x);
+          float light=.63+.37*sin(15.7*delta.x+6.2*delta.y+21.5*jitter.z);
+          return (outer-.09*inner)*envelope*sparse*light;
         }
         float fog(float d){
           float a=max(d-uCut.x,0.);
@@ -207,8 +208,8 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
             vec2 p=world.xz;
             vec2 wave=vec2(sin(dot(p,vec2(7.1,19.43))-4.72*uClock),cos(dot(p,vec2(-8.3,13.1))+4.12*uClock));
             wave+=.32*sin(p.yx*25.32+wave.yx+3.74*uClock);
-            impact=uWeather*rainRing(p*1.583)*(1.-smoothstep(8.,20.,d));
-            drift=vec2(.00134,.00256)*(wave+vec2(0.,1.2*impact))*min(1.,10./d);
+            impact=uWeather*rainRing(p*1.43,d)*(1.-smoothstep(8.,20.,d));
+            drift=vec2(.00134,.00256)*(wave+vec2(0.,1.65*impact))*min(1.,10./d);
             // A reflected highlight can move on the canal, but may not borrow light from a nearby hull.
             float edge=texture2D(uZ,coord.xy+drift).r;
             drift*=1.-smoothstep(.052,.126,abs(coord.z-edge)/max(.00001,1.-coord.z+uNear/(uFar-uNear)));
@@ -232,7 +233,7 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
             if(onSurface(coord,divisor,closest)){art=closest;mask=inside;}
           }
           lit=mix(lit,art,mask);
-          if(uKind==1.)lit=max(vec3(.001),lit+impact*vec3(.021,.031,.035));
+          if(uKind==1.)lit=max(vec3(.001),lit+impact*vec3(.039,.055,.065));
           #endif
           #endif
           gl_FragColor=vec4(lit,1.);

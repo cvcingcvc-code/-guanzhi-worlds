@@ -1,0 +1,353 @@
+{
+  "browser": "156.0.8078.79",
+  "config": {
+    "shot": "stern",
+    "engine": "cpu",
+    "quality": "standard",
+    "weather": 1,
+    "auto": false,
+    "paused": true
+  },
+  "width": 960,
+  "first": {
+    "ok": true,
+    "elapsed": 7974.30000000447,
+    "phase": "ready",
+    "shot": "stern",
+    "scene": "river",
+    "quality": "standard",
+    "level": "standard",
+    "auto": false,
+    "paused": true,
+    "weather": 1,
+    "engine": "cpu",
+    "time": 0,
+    "pose": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "milestones": {
+      "fetch": 1694.5,
+      "parseMesh": 1818.4000000059605,
+      "decodeMaps": 2126.10000000149,
+      "prepareDepth": 6442.10000000149,
+      "setup": 6443.4000000059605
+    },
+    "frames": 1,
+    "visible": true,
+    "width": 960,
+    "height": 540,
+    "bytes": 1469902,
+    "calls": 14,
+    "triangles": 215249,
+    "raster": {
+      "calls": 14,
+      "triangles": 215249,
+      "rasterBytes": 31064064,
+      "weatherPixels": 10977,
+      "primary": 440967,
+      "neighbours": 13051,
+      "back": 22782,
+      "unlit": 249
+    },
+    "geometries": 0,
+    "textures": 0,
+    "programs": 0,
+    "errors": []
+  },
+  "frames": [
+    {
+      "t": 0,
+      "file": "000.png",
+      "sha256": "e7293296245a2931f0b5ba511b3c80c2d03628fb5ee4b5f0ec489d086d600828",
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "triangles": 215249,
+      "calls": 14,
+      "raster": {
+        "calls": 14,
+        "triangles": 215249,
+        "rasterBytes": 31064064,
+        "weatherPixels": 10977,
+        "primary": 440967,
+        "neighbours": 13051,
+        "back": 22782,
+        "unlit": 249
+      }
+    },
+    {
+      "t": 0.0625,
+      "file": "001.png",
+      "sha256": "bdef79d11d31904fdefd4a897346715e7da35f4d5dcdc3e9424a9caa0d6ae1b0",
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "triangles": 215249,
+      "calls": 14,
+      "raster": {
+        "calls": 14,
+        "triangles": 215249,
+        "rasterBytes": 31064064,
+        "weatherPixels": 11329,
+        "primary": 441034,
+        "neighbours": 13031,
+        "back": 22683,
+        "unlit": 237
+      }
+    },
+    {
+      "t": 0.125,
+      "file": "002.png",
+      "sha256": "a79d4b32d226c97969f192ba9e1403c2775a2e86eb177d166f11f2dd199a03da",
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "triangles": 215249,
+      "calls": 14,
+      "raster": {
+        "calls": 14,
+        "triangles": 215249,
+        "rasterBytes": 31064064,
+        "weatherPixels": 10980,
+        "primary": 441174,
+        "neighbours": 13073,
+        "back": 22618,
+        "unlit": 236
+      }
+    },
+    {
+      "t": 0.1875,
+      "file": "003.png",
+      "sha256": "257ddcd03896551eb7a560a169eb8fc2e2da0c2686a286a990241ef5622e7f1d",
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "triangles": 215249,
+      "calls": 14,
+      "raster": {
+        "calls": 14,
+        "triangles": 215249,
+        "rasterBytes": 31064064,
+        "weatherPixels": 11986,
+        "primary": 441226,
+        "neighbours": 13089,
+        "back": 22560,
+        "unlit": 236
+      }
+    },
+    {
+      "t": 0.25,
+      "file": "004.png",
+      "sha256": "9fa599b715fbbe992b89260001d165f5ea0fc229b2f1cde7b91fb79db6a0ab3c",
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "triangles": 215249,
+      "calls": 14,
+      "raster": {
+        "calls": 14,
+        "triangles": 215249,
+        "rasterBytes": 31064064,
+        "weatherPixels": 12209,
+        "primary": 441196,
+        "neighbours": 13093,
+        "back": 22607,
+        "unlit": 217
+      }
+    },
+    {
+      "t": 0.3125,
+      "file": "005.png",
+      "sha256": "01391517047d2355801ad453618b319e66dc9bcdc2b1d2555f0c2ab74549e38d",
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "triangles": 215249,
+      "calls": 14,
+      "raster": {
+        "calls": 14,
+        "triangles": 215249,
+        "rasterBytes": 31064064,
+        "weatherPixels": 12463,
+        "primary": 441188,
+        "neighbours": 13008,
+        "back": 22604,
+        "unlit": 219
+      }
+    },
+    {
+      "t": 0.375,
+      "file": "006.png",
+      "sha256": "6f5c42933ca33394c93358402541a5c150f79cf2574990a596e9265f3116906a",
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "triangles": 215249,
+      "calls": 14,
+      "raster": {
+        "calls": 14,
+        "triangles": 215249,
+        "rasterBytes": 31064064,
+        "weatherPixels": 12390,
+        "primary": 441134,
+        "neighbours": 12986,
+        "back": 22668,
+        "unlit": 222
+      }
+    },
+    {
+      "t": 0.4375,
+      "file": "007.png",
+      "sha256": "51b88761579cd549200c85f2bd47c3b6cc7b0d81be8f673d3d6d3ac6de278728",
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "triangles": 215249,
+      "calls": 14,
+      "raster": {
+        "calls": 14,
+        "triangles": 215249,
+        "rasterBytes": 31064064,
+        "weatherPixels": 12143,
+        "primary": 441119,
+        "neighbours": 13007,
+        "back": 22673,
+        "unlit": 201
+      }
+    },
+    {
+      "t": 0.5,
+      "file": "008.png",
+      "sha256": "2411673f24b9cc882117bed32a56c0074c9d6264ab9136c1d1d4ffd94caf5dd7",
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "triangles": 215249,
+      "calls": 14,
+      "raster": {
+        "calls": 14,
+        "triangles": 215249,
+        "rasterBytes": 31064064,
+        "weatherPixels": 11773,
+        "primary": 441088,
+        "neighbours": 13006,
+        "back": 22688,
+        "unlit": 217
+      }
+    },
+    {
+      "t": 0.5625,
+      "file": "009.png",
+      "sha256": "7a7b6b5e6b857a1cf57c2085dd891f8f3b79c43ed059f769c5a4d264ad425cbc",
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "triangles": 215249,
+      "calls": 14,
+      "raster": {
+        "calls": 14,
+        "triangles": 215249,
+        "rasterBytes": 31064064,
+        "weatherPixels": 11876,
+        "primary": 441164,
+        "neighbours": 12912,
+        "back": 22663,
+        "unlit": 222
+      }
+    },
+    {
+      "t": 0.625,
+      "file": "010.png",
+      "sha256": "4c27d1169e994a67770eea2b00bd752e97b573bd05fbb26d57a13a41c883d664",
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "triangles": 215249,
+      "calls": 14,
+      "raster": {
+        "calls": 14,
+        "triangles": 215249,
+        "rasterBytes": 31064064,
+        "weatherPixels": 11257,
+        "primary": 441176,
+        "neighbours": 12954,
+        "back": 22662,
+        "unlit": 222
+      }
+    },
+    {
+      "t": 0.6875,
+      "file": "011.png",
+      "sha256": "81a1bda99afd8ea68cdcf4541eb56dcc39b89a24cb5eb2317cb77b8ddaabc767",
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "triangles": 215249,
+      "calls": 14,
+      "raster": {
+        "calls": 14,
+        "triangles": 215249,
+        "rasterBytes": 31064064,
+        "weatherPixels": 11318,
+        "primary": 441169,
+        "neighbours": 12984,
+        "back": 22681,
+        "unlit": 207
+      }
+    },
+    {
+      "t": 0.75,
+      "file": "012.png",
+      "sha256": "672e9aa8f2b678c2885c6419899bfb3e0da0da810d3fcfc3b58e57635c608ce4",
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "triangles": 215249,
+      "calls": 14,
+      "raster": {
+        "calls": 14,
+        "triangles": 215249,
+        "rasterBytes": 31064064,
+        "weatherPixels": 11697,
+        "primary": 441142,
+        "neighbours": 12886,
+        "back": 22691,
+        "unlit": 204
+      }
+    }
+  ],
+  "bundle": "90341612671d66233b20378bd15b41bd7d7990b0dba39c952b984e22d9fdb02a",
+  "assets": "517977f7d29435922f79cfb5d844b1f77e43ade145ef86dd5e926fb25842ea91",
+  "repeated": {
+    "t": 0,
+    "sha256": "e7293296245a2931f0b5ba511b3c80c2d03628fb5ee4b5f0ec489d086d600828"
+  }
+}

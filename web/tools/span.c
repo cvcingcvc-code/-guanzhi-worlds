@@ -158,25 +158,30 @@ static inline int relight(const Lamp *m,float x,float y,float z,u32 *out) {
     return 0;
 }
 
-static inline float ring(float x,float y,float t){
+// Filter a world-space crest as its projected ellipse narrows at grazing angles.
+static inline float ring(float x,float y,float z,float t){
     float a=fract(__builtin_floorf(x)*.1031f);
     float b=fract(__builtin_floorf(y)*.11369f);
     float seed=fract((a*37.73f+b*9.19f)*(a+b+.271f));
-    if(seed<.55f)return 0;
+    if(seed<.31f)return 0;
     float n=fract(t*(.83f+seed*.35f)+fract(seed*11.47f));
-    float u=fract(x)-.5f-(a-.5f)*.46f,v=fract(y)-.5f-(b-.5f)*.46f;
-    float d=__builtin_sqrtf(u*u+v*v)-(.116f+.108f*b)*__builtin_sqrtf(n);
-    return clip(1.f-48*__builtin_fabsf(d))*clip(8*n)*(1-n);
+    float u=fract(x)-.5f-(fract(a+seed*.9f)-.5f)*.38f;
+    float v=fract(y)-.5f-(fract(b+seed*3.4f)-.5f)*.38f;
+    float d=__builtin_sqrtf(u*u+v*v)-(.146f+.096f*b)*__builtin_sqrtf(n);
+    float band=small(.064f,big(.033f,.0056f/z));
+    float q=clip(1.f-__builtin_fabsf(d)/band);
+    float light=.63f+.37f*wave(u*15.7f+v*6.2f+seed*21.5f);
+    return q*q*(3-2*q)*clip(9*n)*clip(1.32f-1.4f*n)*light;
 }
 static inline u32 water(const Lamp *img,float a,float b,float z,float x,float y,float t,float rain) {
     float fade=clip(z*11.f);
-    float k=rain*ring(x*1.583f,y*1.583f,t)*clip((z-.048f)*16);
+    float k=rain>0?rain*ring(x*1.43f,y*1.43f,z,t)*clip((z-.048f)*16):0.f;
     float dx=wave(7.1f*x+19.43f*y-4.72f*t);
     float dy=wave(-8.3f*x+13.1f*y+4.12f*t+1.5708f);
     float sx=a+img->w*.00134f*fade*(dx+.32f*wave(y*25.32f+dy+3.74f*t));
-    float sy=b-img->h*.00256f*fade*(dy+.32f*wave(x*25.32f+dx+3.74f*t)+1.2f*k);
+    float sy=b-img->h*.00256f*fade*(dy+.32f*wave(x*25.32f+dx+3.74f*t)+1.65f*k);
     if(!valid(img,sx,sy,z,.13f)){sx=a;sy=b;}
-    return mix(linear(img,sx,sy),0xc8bbaa,(u32)(k*55));
+    return mix(linear(img,sx,sy),0xc8bbaa,(u32)(k*77));
 }
 
 static inline P world(float u,float v,float z,const float *r) {
