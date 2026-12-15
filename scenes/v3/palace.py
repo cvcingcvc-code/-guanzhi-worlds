@@ -10,3 +10,9 @@ def develop(sc,rev):
         import carpentry as wood
         wood.expose(wood.BAY)
         wood.bay(wood.group('11 · 明间木构'),m)
+    if rev>=9:
+        import joinery
+        g=wood.group('12 · 明间装修')
+        wood.ties(g,m)
+        joinery.sockets(g,m,[-wood.BAY/2,wood.BAY/2])
+        joinery.doors(g,m)

@@ -155,3 +155,12 @@ def bay(g,m,xc=0,w=BAY,y=-17.9,z=18.13,tag='承霁',right=True,detail=True):
     for mesh,name,b in [(frame,'额枋与雀替',.009),(brackets,'柱头平身科',.005),
                         (paint,'旋云与团花',0),(rafters,'飞椽',0)]:
         mesh.finish(tag+' · '+name,g,b)
+
+def ties(g,m,w=BAY,y=-17.9,z=18.13):
+    mesh=Mesh()
+    for level in range(3):
+        v=.18+level*.655
+        h=-1.67+.362*level+.352
+        for dz,t,d,paint in [(.104,.216,.208,'green'),(.035,.023,.222,'gold'),(.192,.044,.229,'wood')]:
+            mesh.block((0,y-v,z+h+dz),(w,d,t),m[paint])
+    mesh.finish('承霁 · 拽枋',g,.006)
