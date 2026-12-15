@@ -1,0 +1,115 @@
+{
+  "asset": "Skiff",
+  "movie_sha256": "c07bc4faf30ca6e0a40b75f8029f9f220d26f49880de82575c2800677ad3483e",
+  "print_sha256": "73e79a1913f0f6d2d26f7fd18d7e2aaa32f48a65fc7a90dd1693ef68c6b6a594",
+  "webp_sha256": "86f3ad7840fe6a588587e6e610c0f419f7fa2aa9a1164c2adb20391edf8afc3e",
+  "size": [
+    800,
+    864
+  ],
+  "background": "#f4f0e7",
+  "grid": [
+    "24 dark",
+    "24 light",
+    "48 H264",
+    "48 poster"
+  ],
+  "error": "All RGB components at video size. Different samples and anti-aliasing expected.",
+  "measurements": [
+    {
+      "frame": 1,
+      "source": 7,
+      "decode_error": {
+        "mean": 0.5749,
+        "p95": 2,
+        "peak": 44
+      },
+      "paper_rgb": [
+        243,
+        240,
+        231
+      ],
+      "compared_to_print": {
+        "mean": 0.8506,
+        "p95": 3,
+        "peak": 106
+      }
+    },
+    {
+      "frame": 7,
+      "source": 7,
+      "decode_error": {
+        "mean": 0.5701,
+        "p95": 2,
+        "peak": 43
+      },
+      "paper_rgb": [
+        243,
+        240,
+        231
+      ],
+      "hold": {
+        "mean": 0.1945,
+        "p95": 2,
+        "peak": 34
+      }
+    },
+    {
+      "frame": 24,
+      "source": 24,
+      "decode_error": {
+        "mean": 0.9914,
+        "p95": 5,
+        "peak": 48
+      },
+      "paper_rgb": [
+        243,
+        240,
+        231
+      ]
+    },
+    {
+      "frame": 42,
+      "source": 42,
+      "decode_error": {
+        "mean": 1.0912,
+        "p95": 5,
+        "peak": 65
+      },
+      "paper_rgb": [
+        243,
+        240,
+        231
+      ]
+    },
+    {
+      "frame": 48,
+      "source": 42,
+      "decode_error": {
+        "mean": 0.7995,
+        "p95": 3,
+        "peak": 58
+      },
+      "paper_rgb": [
+        243,
+        240,
+        231
+      ],
+      "compared_to_print": {
+        "mean": 1.6704,
+        "p95": 9,
+        "peak": 103
+      },
+      "hold": {
+        "mean": 0.7724,
+        "p95": 4,
+        "peak": 32
+      },
+      "compared_to_webp": {
+        "mean": 1.6336,
+        "p95": 8,
+        "peak": 88
+      }
+    }
+  ]
+}

@@ -115,3 +115,25 @@ python3 scripts/restore.py S10
 scripts/cloud.sh scripts/bay_study.py build/follow --height 512 --samples 6 --variant 4 --frames 1 14 24 34
 scripts/cloud.sh scripts/audit_frames.py build/follow
 ```
+
+## M10 · 把分件放回展页
+
+![乌篷船的第 24 帧，两种底色，以及第 48 帧的影片和展图](../evidence/motion/studies/skiff/handoff.png)
+
+黑底看不清船底与橹梢，最后一格切回静帧时会有轻微锐度变化，透明细边在视频里容易混色。先确定底色。同一透明渲染分别覆在网页深灰与纸色上，暗色舱底和橹身在浅底分得开，篾条仍能看到亮面。影片用与展页相同的 #f4f0e7。右两格对照，展开件的相对位置一致，高清 WebP 上的舱骨更细。保留纸色和透明母版。
+
+[七组构件的 48 帧位姿](../evidence/motion/studies/Skiff.json)从重新下载的 [Skiff.blend](snapshots/Skiff.json) 逐格求值。前 7 帧完全静止，42–48 帧也完全静止。中间 35 个帧间隔都发生真实运动。只渲第 7–42 帧的 36 张不同 RGBA，片头尾各延续 6 帧，未插帧。原件在 800 × 864、每像素 12 样、4 次反弹下渲出。[拆解片](../showcase/films/studies/skiff/skiff.mp4)按 24 帧/秒播放。[五格选帧](../showcase/films/studies/skiff/strip.png)从成片解码。首版 FFmpeg 输出没有保留原色和传递函数标记，已在滤镜输出明确设定，重编后 BT.709 三项、限幅、48 个时间戳和回读均通过。
+
+### 第二次分件复盘 · M06–M10
+
+明间先分出八层，移开高光，再调整升降次序，最后相机跟随。船的七组分件与明间沿用同样的浅底和独立时间轴。保持下载的工程可复开，讲解时先看合拢和交接，再停在展开图说明上下关系。第 42–43 帧的源图完全相同，但视频在最后一次切关键帧时有一次轻微的细节变化，继续对比编码位置。
+
+```bash
+python3 scripts/restore.py Skiff Mingjian
+scripts/cloud.sh scripts/hold_check.py checkpoints/Skiff.blend build/Skiff-check.json
+scripts/cloud.sh scripts/assembly_view.py build/Skiff-move --asset-id Skiff --frames 7:42 --width 800 --samples 12
+scripts/cloud.sh scripts/assemble_study.py build/Skiff-move build/Skiff-check.json build/ship-skiff skiff
+scripts/cloud.sh scripts/study_compare.py skiff build/Skiff-move build/print-check
+```
+
+复算时使用空的输出目录。study_compare.py 检查仓库内的实际发布片和同一批运动帧，需原图摘要吻合。不同环境重渲产生的 PNG 文件摘要可能变化，换机应先对照各自的日志与解码图像。

@@ -1,0 +1,37 @@
+{
+  "scene": "烟雨江南 · 乌篷船分解",
+  "input_sha256": "715227e1ec8acc3f07ac590400bc3bea9144d574f65a16a2668db5131703c336",
+  "assembly": [
+    {
+      "frame": 1,
+      "margin": 0.03531594345562228,
+      "max_drift_m": 0.0
+    },
+    {
+      "frame": 24,
+      "margin": 0.03531594345562228,
+      "max_drift_m": null
+    },
+    {
+      "frame": 48,
+      "margin": 0.03531594345562228,
+      "max_drift_m": 0.0
+    }
+  ],
+  "receipt": "68674cb4846d1b84ab7dc51f3889f8dd4a701325616783ddcfd576346e1b2460",
+  "args": [
+    "build/Skiff-move",
+    "--frames",
+    "7:42",
+    "--width",
+    "800",
+    "--samples",
+    "12"
+  ],
+  "blender": "4.5.17 LTS",
+  "build": "2f5ec98689b8",
+  "fps": 24,
+  "reopened": true,
+  "external_files": 0,
+  "ortho": 9.519352912902832
+}

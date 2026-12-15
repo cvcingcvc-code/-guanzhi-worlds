@@ -7,7 +7,8 @@ from contextlib import contextmanager
 import numpy as np
 
 RATE=24
-MATRIX='scale=out_color_matrix=bt709:flags=lanczos+accurate_rnd+full_chroma_int,format=yuv420p'
+MATRIX=('scale=out_color_matrix=bt709:flags=lanczos+accurate_rnd+full_chroma_int,format=yuv420p,'
+        'setparams=range=limited:color_primaries=bt709:color_trc=bt709:colorspace=bt709')
 BT=['-color_range','tv','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709']
 
 
@@ -23,7 +24,7 @@ def probe(path,count,fps=RATE,expected_size=None,audio=False):
     video=streams[0]
     keys=['width','height','codec_name','pix_fmt','color_space','color_range','color_transfer',
           'color_primaries','time_base','avg_frame_rate']
-    stream={k:video[k] for k in keys}
+    stream={k:video.get(k) for k in keys}
     if [stream[k] for k in keys[2:-2]]!=['h264','yuv420p','bt709','tv','bt709','bt709']:
         raise ValueError(stream)
     if expected_size and (stream['width'],stream['height'])!=tuple(expected_size):
