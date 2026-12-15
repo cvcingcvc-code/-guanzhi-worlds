@@ -99,3 +99,5 @@ P3 的主要增益在近景承托、檐口、柱后门扇、石作和通道。�
 **S27 · 梅花六方灯试装**　以 S26 柱列单调、深檐下无层次和铜炉过硬为起点。先原创六面柿绢、双圈梅花、回纹、翘顶、璎珞和分束穗。灯的织纹、渐变和实际暖光分开调。[Lamp](../evidence/v3/S27/Lamp.png) 梅花和镂边在中距离可辨，[D](../evidence/v3/S27/D.png) 不挡匾，C 屋檐下出现节奏；[Gallery](../evidence/v3/S27/Gallery.png) 外组直接穿柱，中组贴雀替，Gate 也过近。**灯位退回**，保留造型，下一轮按柱距计算侧向安全余量。
 
 **S28 · 灯位与初冰**　S27 穿柱、灯顶与雀替相切、S26 水面像实板。按 68/11 m 与 38/7 m 的柱列重新布灯，计入 1.46 m 雀替及灯冠包络半径。最小横向余量保存在每件灯的 minimum_clearance_m。固定 [Gallery](../evidence/v3/S28/Gallery.png)、[Gate](../evidence/v3/S28/Gate.png)、[Lamp](../evidence/v3/S28/Lamp.png)、[D](../evidence/v3/S28/D.png) 复查，灯在开间内，吊梗连到梁底。另在 S05 水道保留未冻的中流，岸线实铺薄冰、浮雪。对照 [S26](../evidence/v3/S26/Water.png) / [S28](../evidence/v3/S28/Water.png)，桥下有水光和细波，保留。[Vessel](../evidence/v3/S28/Vessel.png) 旧炉多边形、盖雪均匀、耳部是折管，优先重建。
+
+**S29 · 熏炉与透雕**　对照 [旧炉](../evidence/v3/S28/Vessel.png) / [新炉](../evidence/v3/S29/Vessel.png)。改建莲座、收腰、分节炉腹、双耳、镂空缠枝和含苞宝顶。迎风侧露铜，氧化层分不同尺度。保留 [Porch](../evidence/v3/S29/Porch.png) 的前后呼应；雪面半径超过盖沿，盖下多出白带。[Sunward](../evidence/v3/S29/Sunward.png) 近瓦像梳齿，远屋和[低轴](../evidence/v3/S29/Silhouette.png) 的后墙齐平。先收炉盖，随后改屋面露瓦。
