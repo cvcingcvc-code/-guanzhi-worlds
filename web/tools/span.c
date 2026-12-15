@@ -312,10 +312,10 @@ api void shade(int w,int h,float f,const float *depth,const u32 *paint,u32 *fram
                     ++edgeHit;
                 }
             }
-            // A bilinear footprint around the kettle can contain both its bright rim and a far wall.
+            // Both the moving water and the far wall can share a footprint with a foreground edge.
             // Use the wider lens only if it can see the background at the measured distance.
             int close=z>.31f;
-            if(ok&&(!hidden||close)&&kind!=1&&x0>=2&&y0>=2&&x0<mw-2&&y0<mh-2){
+            if(ok&&(!hidden||close)&&x0>=2&&y0>=2&&x0<mw-2&&y0<mh-2){
                 int ix=(int)y0*mw+(int)x0;
                 float limit=z*(close?1.047f:1.16f);
                 if(first[ix]>limit||first[ix-1]>limit||first[ix+1]>limit||

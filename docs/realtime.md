@@ -719,3 +719,23 @@ python3 web/tools/layer_review.py build/W50b evidence/web/W50b 308 114 248 194
 ### Web 第十次五轮复盘 · W46–W50
 
 保留固定机位复用的岸墙遮挡与着色。自动运动的速度未见一致改善。两镜新光照减少了柳梢亮边，不能消除投影溢出。回到原工程拍出桥后真实背景才解决了两侧的第二道拱。接下来先追踪橹杆外侧取样的深度，避免用模糊覆盖细节。
+
+## W51 · 真实的橹与另一支虚影
+
+W50 消去了桥拱，仍有船旁的斜线、远水的水平纹和斗笠后面少数暗点。优先看具有明确轮廓的斜线。临时把软件绘制的材料编号、深度吻合和取光路径写进不同颜色通道。右端 960 × 540 视口左上为零，点 (602,327)、(605,329)、(611,337) 都是水，主层和后层都能取样，实际使用了主层。船已经离开，贴近橹杆边的水却在双线性过滤时混入了颜色。软件绘制把水纳入已有的近物遮挡检查，后层与实际距离吻合才切换。在轻量 WebGL 另试补查上下左右各一个深度点。
+
+|[东廊标准档软件](../evidence/web/W51a/compare.json)|[东廊轻档 WebGL](../evidence/web/W51b/compare.json)|
+|---|---|
+|![原图和候选，左中右三处](../evidence/web/W51a/crops.png)|![轻档](../evidence/web/W51b/crops.png)|
+
+上排原版，下排修改。右移时软件图中橹杆外的斜线消失，杆与水接触处保留。复核[轻档过桥](../evidence/web/W51c/crops.png)和[标准茶席](../evidence/web/W51d/crops.png)，水的亮部仍连着，过桥远处还有几条横线。保留软件修改。WebGL 同一测试几乎没有变化，三个局部都没有单通道差达到 20 的像素，仍能看见远水横纹，放弃该修改，改查水面本身的采样位置。
+
+```bash
+# 用 W50 的 dist 对照。在已经编译工具链的云端重建 CPU 版本。
+bash web/tools/compile-span.sh
+GZ_COMPARE_BUNDLE=build/W51.js node web/tests/relight.mjs build/W51a stern . cpu standard 960
+GZ_COMPARE_BUNDLE=build/W51.js node web/tests/relight.mjs build/W51c arch . cpu light 704
+GZ_COMPARE_BUNDLE=build/W51.js node web/tests/relight.mjs build/W51d tea . cpu standard 960
+```
+
+W51 的实测构建还包含未保留的 WebGL 尝试。这一处对软件绘制没有作用。测试的实际脚本摘要和输入资源分别保存在每组 relight.json。

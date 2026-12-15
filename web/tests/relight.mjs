@@ -10,7 +10,7 @@ const width=Number(w)
 // A different visibility list must be paired with its own program as well as the supplied maps.
 const variant=process.env.GZ_COMPARE_BUNDLE
 const js=variant?await readFile(variant):null
-assert(out&&['arch','stern'].includes(shot)&&maps&&['cpu','webgl'].includes(platform))
+assert(out&&['arch','stern','tea'].includes(shot)&&maps&&['cpu','webgl'].includes(platform))
 assert(['light','standard'].includes(quality)&&width%16===0&&width>=320)
 assert((js||layers.length) && layers.every(v=>['front','back','detail','sky'].includes(v))&&new Set(layers).size===layers.length)
 const digest=v=>createHash('sha256').update(v).digest('hex')
