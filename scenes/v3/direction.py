@@ -86,6 +86,9 @@ def take(sc,opts,key):
         if opts.snow_layer:
             from snowfall import layer
             layer(sc,cell,opts)
+            if opts.test>=12:
+                from snowfall import soften
+                soften(sc)
 
 SHOTS.update({
     'Long':((8.412,-551,154),(.37,-48,6.659),89.6),

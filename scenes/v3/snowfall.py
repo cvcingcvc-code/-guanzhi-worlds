@@ -176,3 +176,30 @@ def layer(sc,cell,opts):
     tree.links.new(over.outputs[0],end.inputs[0])
     aux.frame_set(sc.frame_current)
     sc['aux_scene']=aux.name
+
+
+def soften(sc):
+    """Integrate the subpixel coverage of snow only, after testing scene depth."""
+    tree=sc.node_tree
+    compositor=next(n for n in tree.nodes if n.type=='COMPOSITE')
+    over=next(n for n in tree.nodes if n.type=='ALPHAOVER')
+    near=over.inputs[0].links[0]
+    raw=over.inputs[2].links[0]
+    apply=tree.nodes.new('CompositorNodeSetAlpha')
+    apply.mode='APPLY'
+    apply.label='以实景遮挡雪层'
+    apply.location=1218,-318
+    tree.links.new(raw.from_socket,apply.inputs['Image'])
+    tree.links.new(near.from_socket,apply.inputs['Alpha'])
+    tree.links.remove(near)
+    over.inputs[0].default_value=1.
+    blur=tree.nodes.new('CompositorNodeBlur')
+    blur.name='Snow footprint'
+    blur.label='仅平滑雪片的覆盖率'
+    blur.filter_type='GAUSS'
+    blur.location=1420,-211
+    blur.inputs['Size'].default_value=(2.2,2.2)
+    tree.links.new(apply.outputs[0],blur.inputs['Image'])
+    over.location=1660,88
+    compositor.location=1927,88
+    tree.links.new(blur.outputs['Image'],over.inputs[2])
