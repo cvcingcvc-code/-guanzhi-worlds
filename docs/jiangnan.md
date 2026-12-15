@@ -479,3 +479,9 @@ scripts/cloud.sh scripts/river.py build/tea-lamp J-after --id J83 --revision 83 
 ![J80 与 J83 同位置比较，窗顶白斑消失](../evidence/jiangnan/J83/hd/window.png)
 
 两次均为第 84 帧，1920 × 1080，36 样、4 次反弹。逐字段核对两次拍摄，除计时、内存和图像文件信息外，帧日志完全一致。上图从 R02 展示版各取左上角 1120,0，406 × 318 像素。白角从窗顶消失，拱底回到暗处，远窗、柳叶、篷顶与茶席层次仍在。近处壶身刻柳与提梁的清晰度保持，杯中茶汤略虚，壶口为合焦主体。保留 J83。
+
+**J82 高清回读**　[原片](../showcase/stills/river/J82/J-archway.png) · [展示版](../showcase/stills/river/J82print/J-archway.png) · [远端回读](../showcase/stills/river/J82/remote.json) · [逐帧比较](motion-river.md#j82-同一秒复验)
+
+![第 84 帧，左为 J70，右为 J82](../evidence/jiangnan/J82/hd/stone.png)
+
+逐项对照 J70 与 J82 第 84 帧的高清拍摄日志，除了计时、内存和文件信息之外均相同。R04 展示版从 1012,294 截取 398 像素见方。船篷到券石上一道斜向亮痕消失，拱内的石纹更加连续，船灯还能看清纸肋。近景水面仍有一块亮倒影，位置在船下方，未遮住橹叶。保留 J82，与茶席采用同一套灯光修正。

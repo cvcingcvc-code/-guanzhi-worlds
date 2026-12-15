@@ -183,3 +183,17 @@ scripts/cloud.sh scripts/audit_frames.py build/bridge-print
 - 原始序列只在计算节点和取回后的工作目录。短片转运用 `scripts/rgbclip.py` 给出 RGB 无损视频与每帧 RGB 哈希，编码前后的像素必须完全一致，检查帧序、源文件哈希、解码帧数及文件体积。仅用于交接，不供网页播放。先以真实 S85 的 82–87 帧测试，运行器同版编码工具生成 6,639,246 字节的片段，云端解码与原始 RGB 逐字节一致。二次取回不会重复写帧，错误来源和跨批覆盖均拒绝。
 - 取回指定已完成片段可执行 `scripts/cloud.sh scripts/receive_clip.py 工程编号 运行编号 源提交哈希 build/reel-工程编号`。先查 Actions 来源，再校验文件清单和解码像素。取回的新 PNG 使用独立的压缩方式，哈希区分原始 PNG、RGB 像素、新 PNG。时间轴和渲染参数仍逐帧对应。交接回执在 evidence/motion/transfers。镜头出片后另查相机轨道、光流、材质锚点和时码。不要把压缩包字节数、取回耗时或试片速度当作完整渲染性能。
 - 工具来源为 [imageio-ffmpeg 0.6.0](https://pypi.org/project/imageio-ffmpeg/0.6.0/) 的 Linux x86_64 轮包，哈希见 [remote/encoder.txt](../remote/encoder.txt)。包装库 BSD-2-Clause，内含的 FFmpeg 7.0.2 静态程序启用了 libx264rgb，按带 GPL 编码器的 [FFmpeg 许可](https://ffmpeg.org/legal.html)处理。仅在授权计算节点用作命令行工具，仓库不分发程序、轮包或库。
+
+### 双景复核与网页构建
+
+Codex Cloud 的环境草稿把 Python 包限制在项目虚拟环境内，只在生产分支已有 Web 清单且缺少模块时用锁文件装依赖。环境初始检出仍可能为 main。按本页第一项进入功能分支后，在根目录按任务选择所需命令。无需新开工作树。现有模块不一致时先查版本、锁文件与运行中的测试，保留现场。
+
+```bash
+scripts/setup-cloud.sh S85 S55 S82 J56 J82 J83
+scripts/cloud.sh scripts/audit_frames.py evidence/v3/S85 evidence/jiangnan/J82
+scripts/cloud.sh scripts/bridge_review.py
+scripts/setup-web.sh
+npm --prefix web test
+```
+
+第二行核对三张中轴、四张听雨桥实拍图，第三行从试片日志复核 24 帧交集。Web 在 Node 24.22.3、系统 Chromium 156 与 g++ 14.2.0 的云容器中验证，TypeScript 5.9.3 的 Bundler 和 NodeNext 均实际导入类型。组件构建读取已交付的 GLB、WebP 与雁群数据，不用重新算三维。浏览器测试只监听环回地址。另见 [组件文档](../web/README.md)、[展示站](exhibition.md)。

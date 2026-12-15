@@ -173,18 +173,18 @@ scripts/cloud.sh scripts/audit_frames.py build/bridge95
 
 ### 听雨桥 · 桨声过拱
 
-[1920×1080 展示版](river/J70print/J-archway.png) · [原图](river/J70/J-archway.png) · [渲染记录](river/J70/frames.jsonl) · [分色记录](river/J70print/receipt.json) · [可编辑 J70](../../docs/snapshots/J70.json)
+[1920×1080 展示版](river/J82print/J-archway.png) · [原图](river/J82/J-archway.png) · [渲染记录](river/J82/frames.jsonl) · [分色记录](river/J82print/receipt.json) · [可编辑 J82](../../docs/snapshots/J82.json)
 
-![拱石下的船夫与篷内暖光](river/J70print/J-archway.png)
+![拱石下的船夫与篷内暖光](river/J82print/J-archway.png)
 
-从河道另一侧望向桥额，题字由右向左。留出最高的石榴头，斗笠轮廓落在桥洞的亮雾里。保留 [J57 前版](river/J57/J-archway.png)检查裁边。R04 保留水面黑位，提高低亮度暖木的板缝可见度。32.343 毫米，焦点约 10.16 米，标准托管 CPU 414.91 秒，峰值 RSS 3393.59 MiB。
+从河道另一侧望向桥额，题字由右向左。留出最高的石榴头，斗笠轮廓落在桥洞的亮雾里。保留 [J57 前版](river/J57/J-archway.png)检查裁边。[J70 旧光位](river/J70print/J-archway.png)曾在右拱留下亮痕，现采用[同秒核过的 J82](../../docs/motion-river.md#j82-同一秒复验)。R04 保留水面黑位，提高低亮度暖木的板缝可见度。32.343 毫米，焦点约 10.16 米，标准托管 CPU 326.17 秒，峰值 RSS 3398.45 MiB。
 
 两图均按第 84 帧、36 样、4 次反弹，关闭快门模糊，未关闭景深。使用[已恢复的工程](../../docs/handoff.md)重算。不同 CPU 及降噪库可能造成微小差异。
 
 ```bash
-python3 scripts/restore.py J56 J70
+python3 scripts/restore.py J56 J82
 scripts/cloud.sh scripts/plates.py checkpoints/J56.blend build/east-gallery --frame 84 --width 1920 --samples 36 --bounces 4 --no-blur
-scripts/cloud.sh scripts/plates.py checkpoints/J70.blend build/rain-arch --frame 84 --width 1920 --samples 36 --bounces 4 --no-blur
+scripts/cloud.sh scripts/plates.py checkpoints/J82.blend build/rain-arch --frame 84 --width 1920 --samples 36 --bounces 4 --no-blur
 scripts/cloud.sh scripts/finish.py build/east-gallery build/east-print R02 --still
 scripts/cloud.sh scripts/finish.py build/rain-arch build/arch-print R04 --still
 ```
