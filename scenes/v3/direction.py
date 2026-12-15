@@ -38,3 +38,8 @@ def take(sc,opts,key):
     lightstudy.apply(sc,w,cut,opts.clear)
     sc['settings']=json.dumps(dict(sky=w,cut=cut,clear=opts.clear,flakes=opts.flakes,land=opts.land,
                       grey=opts.grey,test=opts.test,film=opts.film,fps=opts.fps,blur=opts.blur))
+    if opts.flakes and not opts.clear:
+        from snowfall import passes
+        for coll in bpy.data.collections:
+            if coll.name.startswith('28 · 飞雪 · '):coll.hide_render=True
+        passes(sc,opts.flakes,w['key'],max(1,opts.film),opts.fps,opts.blur)
