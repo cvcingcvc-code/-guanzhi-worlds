@@ -73,7 +73,7 @@ def party(b,shell,roof,m,x):
                 roof.block((x,reach+side*reach*hi,h-.236),(.31,.221,.25),m['tile'])
 
 
-def slab_roof(b,shell,roof,m):
+def slab_roof(b,shell,roof,m,revision):
     # The undersides extend beyond the front plaster; the pitch eases at the eave.
     for s in (-1,1):
         off=b.w*.5
@@ -83,8 +83,8 @@ def slab_roof(b,shell,roof,m):
             q=half*i/5
             q1=half*(i+1)/5
             l=-off
-            verts=[(l,half+s*q,b.h-.04),(l,half+s*q,b.height(q)),
-                   (l,half+s*q1,b.height(q1)),(l,half+s*q1,b.h-.04)]
+            verts=[(l,half+s*q,b.h-.21),(l,half+s*q,b.height(q)-.121),
+                   (l,half+s*q1,b.height(q1)-.121),(l,half+s*q1,b.h-.21)]
             stamp(shell,verts if s==-1 else verts[::-1],X*b.w,m['wall'])
         extra=(.79+b.gallery*.61+b.jetty if s==-1 else .54)
         span=half+extra
@@ -95,6 +95,7 @@ def slab_roof(b,shell,roof,m):
             verts=[(start,half+s*a,b.height(a)-.16),(start,half+s*c,b.height(c)-.16),
                    (start,half+s*c,b.height(c)),(start,half+s*a,b.height(a))]
             stamp(roof,verts if s>0 else verts[::-1],X*(end-start),m['tile'])
+    if revision>=3:return
     roof.rod((-b.w*.5-.32,b.depth*.5,b.height(0)+.033),(b.w*.5+.32,b.depth*.5,b.height(0)+.033),
              .136,m['tile'],12)
 
@@ -130,14 +131,21 @@ def build(b,g,m,revision):
         wood.block((0,near,b.split+.71),(w+.08,.086,.104),m['timber'])
         for k in range(6):
             u=(k/5-.5)*(w-.18)
-            wood.block((u,near,(b.h+f-.123)*.5),(.132,.147,b.h-f-.123),m['timber'])
+            head=b.height(.5*d-near)-.113
+            wood.block((u,near,(head+f)*.5),(.132,.147,head-f),m['timber'])
             if k<5:wood.block((u+(w-.18)*.1,near,b.split+.351),((w-.18)/5-.162,.072,.464),m['timber'])
-    slab_roof(b,shell,roof,m)
+    slab_roof(b,shell,roof,m,revision)
+    if revision>=3:
+        from .blacktiles import cover
+        cover(b,g,m)
     b.fit(shell,'粉墙与封火山墙',g)
     b.fit(wood,'檐廊与牖',g)
     b.fit(roof,'屋瓦与长脊',g)
 
 
 def village(g,m,revision):
+    if revision>=3:
+        from .blacktiles import materials
+        materials(m)
     for side in [-1,1]:
         for i in HOUSES[side]:build(Lot(side,i),g,m,revision)
