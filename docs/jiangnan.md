@@ -153,3 +153,5 @@ scripts/cloud.sh scripts/river.py build/west-shop J-court J-quay J-back --revisi
 **J32 · 长纹入木**　茶案侧面像一片颜色，柱与槛没有纹理方向，临水的下端过亮。先为扇梃和长板分别指定纵、横纤维，用局部坐标做木纹，世界高度决定返潮。看[门面](../evidence/jiangnan/J32/J-tea.png)与[西三](../evidence/jiangnan/J32/J-quay.png)，灯下有了方向性反光和深浅木节。[茶壶近机](../evidence/jiangnan/J32/J-pour.png)的横纹更显眼，和 J28 的这张近机相比也包括了铺地变化。瓷杯依然简略，暂不拿它做主镜。另对准[拱洞](../evidence/jiangnan/J32b/J-portal.png)、[桥心](../evidence/jiangnan/J32b/J-brow.png)和[东廊](../evidence/jiangnan/J32b/J-back.png)，桥面色块生硬，栏杆和桥墩的材质过于相似。
 
 **J33 · 石色下沉**　桥面浅色块过硬，拱脚和栏杆没有干湿差，茶寮下一级踏步仍过平。收敛相邻块石的基色，按离水高度改变粗糙度，加入低处的苔色和不规则砂眼。固定[桥洞](../evidence/jiangnan/J33/J-portal.png)、[桥心](../evidence/jiangnan/J33/J-brow.png)、[茶寮](../evidence/jiangnan/J33/J-tea.png)和[东廊](../evidence/jiangnan/J33/J-back.png)，下游桥脚终于能贴着水暗下去，踏面湿痕连上了。桥下暗区稍重，栏杆中央还有一段平直的灰面。下一步在合拢石上方试石刻桥名。
+
+**J34 · 听雨桥**　原合拢石上方的灰缝太黑，近栏单一，茶寮以外没有地名线索。先在桥心压一方石额，加一组线脚和四档石圈。对照 [J33](../evidence/jiangnan/J33/J-brow.png) 和 [J34](../evidence/jiangnan/J34/J-brow.png)，三字从右读，后侧栏杆有透气感。题额近看的厚度稍大，[拱洞](../evidence/jiangnan/J34/J-portal.png)上方有了明确中心，[东廊](../evidence/jiangnan/J34/J-back.png)远处只留一个低对比标记。采用此版，等高清检查。右岸开间仍成片发黑，接下来补稀疏照明。

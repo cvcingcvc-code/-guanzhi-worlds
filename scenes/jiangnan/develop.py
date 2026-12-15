@@ -16,6 +16,9 @@ def add_layers(sc,old,opts):
     if old<33<=rev:
         from .soak import masonry
         masonry()
+    if old<34<=rev:
+        from .carving import cartouche
+        cartouche()
 
 
 def apply(sc,opts,shots,base,signature):
