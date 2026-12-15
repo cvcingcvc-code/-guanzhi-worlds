@@ -13,6 +13,9 @@ def add_layers(sc,old,opts):
     if old<32<=rev:
         from .soak import timber
         timber()
+    if old<33<=rev:
+        from .soak import masonry
+        masonry()
 
 
 def apply(sc,opts,shots,base,signature):

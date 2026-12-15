@@ -85,3 +85,38 @@ def timber():
         a.complete(stain,height,rings,.417,.00136,.347,.196)
         a.feed(a.bs,'Roughness',remap(a,wet,.123,.9,.481,.211,418,328))
         a.feed(a.bs,'Coat Roughness',.261)
+
+
+def masonry():
+    for mat in list(bpy.data.materials):
+        if not mat.name.startswith(('桥石 ·','屋脊 · 灰泥','石缝 ·')):continue
+        a=Surface(mat)
+        rgb=mat.diffuse_color[:3]
+        if mat.name.startswith('桥石 ·'):
+            # Bring the colour steps together without erasing individual stone courses.
+            rgb=tuple(v*.697+grey*.303 for v,grey in zip(rgb,(.274,.265,.217)))
+        stain=a.field(.748,1286,4,(1.067,1.224,.991),.418)
+        running=a.field(2.998,836,4,(1.901,1.881,.413),.294)
+        erosion=a.field(13.378,376,5,(.611,1.279,1.369),.377)
+        grain=a.field(84.31,-27,3,(1.188,1.044,1.682),.438)
+        seams=a.field(37.141,-504,4)
+        z=a.create('SeparateXYZ',-1427,-851)
+        a.feed(z,0,a.pt)
+        level=a.math('ADD',z.outputs[2],a.math('MULTIPLY',running,1.637,-992,-626),-723,-811)
+        tide=remap(a,level,.99,2.413,.964,0,-495,-658)
+        face=a.mix(stain,running,.334,-832,1172)
+        mix=a.mix(face,erosion,.347,-616,948)
+        plain=tint(a,mix,rgb,[(.281,.247),(.452,.674),(.572,1.072),(.711,1.391)],-314,828,'凿痕与陈灰')
+        pits=a.mix(erosion,grain,.526,-885,319)
+        rough=tint(a,pits,rgb,[(.302,.23),(.481,.844),(.642,1.311),(.773,1.87)],-443,306,'砂石')
+        body=a.mix(plain,rough,.249,-37,827)
+        damp=a.mix(body,(.311,.372,.345,1.),tide,174,962,'MULTIPLY')
+        mask=remap(a,face,.222,.484,.947,.0,-198,1393)
+        moss=a.ramp(erosion,[(.324,(.016,.027,.011)),(.654,(.122,.154,.064))],-466,1697,'青苔底色')
+        active=a.math('MULTIPLY',mask,a.math('MAXIMUM',tide,.379,-206,1448),93,1494)
+        final=a.mix(damp,moss,active,436,1091)
+        wet=a.math('MAXIMUM',tide,remap(a,face,.367,.629,.934,.079,-274,-169),134,-261)
+        normal=a.mix(pits,seams,.286,-79,-433)
+        a.complete(final,normal,pits,.51,.0071,.463,.083)
+        a.feed(a.bs,'Roughness',remap(a,wet,.088,.974,.633,.229,454,237))
+        a.feed(a.bs,'Coat Roughness',.186)
