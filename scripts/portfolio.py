@@ -89,8 +89,8 @@ def cove(b,id,stem):
 def canal(b):
     b.new('南埠雨歇',
         '从河道的另一面回望。原来两岸整齐的一排房子，改为各自进退的茶棚和小楼。旧白墙上开一扇花窗，河埠放下一篮橘子。参照同一条船在水边和高处的大小。',
-        ['docs/cove.md','docs/snapshots/J132H.json','scenes/jiangnan/south.py'],DARK)
-    whole(b,cove(b,'J132H','J-porcelain'),'烟雨江南    /    远望','南埠雨歇','沿左岸的粉墙与雨棚向里看，亮处有桥。小船驶过，右岸湿阶刚刚露出水面。')
+        ['docs/cove.md','docs/snapshots/J139P.json','scenes/jiangnan/drip.py'],DARK)
+    whole(b,cove(b,'J139P','J-porcelain'),'烟雨江南    /    远望','南埠雨歇','沿左岸的粉墙与雨棚向里看，亮处有桥。小船驶过，右岸湿阶刚刚露出水面。')
 
     b.new('东廊听雨',
         '船灯、桥心和斗笠三处以外，让更多地方留在暗里。透过真实的拱洞看远岸，低机位保留橹划过的整段水面。柳梢和明亮天空相接的地方需要在运动中检查。',

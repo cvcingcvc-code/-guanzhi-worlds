@@ -526,3 +526,17 @@ scripts/cloud.sh scripts/river.py build/attic J-porcelain --base J132H --revisio
 python3 scripts/restore.py J132H J139P
 scripts/cloud.sh scripts/eaves_review.py checkpoints/J139P.blend build/eaves-check.json
 ```
+
+### 楼上望桥 · 高清檐口
+
+[J132H 原构件](../showcase/stills/river/J132Hprint/J-porcelain.png) · [J139P 采用图](../showcase/stills/river/J139Pprint/J-porcelain.png) · [原片](../showcase/stills/river/J139P/J-porcelain.png) · [同条件核对](../evidence/jiangnan/garment/eaves/check.json)
+
+![左边原构件，右边改完檐口与花窗](../evidence/jiangnan/garment/eaves/M05.png)
+
+用独立恢复的工程重出第 84 帧，35.12 毫米，1920×1080，种子 3527，36 样、4 次反弹。并行时墙钟 1369.011 秒，峰值 RSS 3435.99 MiB。[相机回执](../showcase/stills/river/J139P/frames.jsonl)与[分色记录](../showcase/stills/river/J139Pprint/receipt.json)分存。两边同为 R02，没在画面上补形。
+
+上排，原来压在瓦口下的平直灰板换成随檐弧抬起的木板。钉头小于瓦口，白墙上沿孤立的小灰角也消失了。中排，花瓣围住方格，窗纸与右岸长窗呼应。下排能见到瓦片往下卷、木板在下面收进去，末端投影的方向跟随翘角。缩回整幅时这扇圆窗先于盆兰引人注意，左墙的重量上升，但仍弱于船头灯和桥拱的明暗交界。采用 J139P。对岸上层和远端的檐板仍有几段较直，画幅边缘的简化留作可见限制。
+
+```bash
+scripts/cloud.sh scripts/air_prints.py build/arc-check --series eaves
+```
