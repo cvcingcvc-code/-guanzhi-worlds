@@ -193,6 +193,9 @@ def hull(g,m,revision):
     if revision>=14:
         from .provisions import stage
         stage(g,m)
+    if revision>=15:
+        from .oil import wet
+        wet(m)
     root=attach('乌篷 · 船体轴',None,g)
     for ob in g.objects:
         if ob!=root:ob.parent=root

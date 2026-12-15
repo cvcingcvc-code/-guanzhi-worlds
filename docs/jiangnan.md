@@ -59,3 +59,18 @@ scripts/cloud.sh scripts/pick_surface.py build/north/J10.blend build/north build
 **J13 · 引泊**　船舱深黑、桥与舟在远机混在一起、岸窗的倒影独占水面。把竹丝提灯挂在左舷实木支架上，内置灯光，另用微弱暖光近似篷下反射，所有灯与船共用父级。保持[东廊](../evidence/jiangnan/J13/J-east.png)的构图，篷沿和前舱地板都能分辨，[顺水](../evidence/jiangnan/J13/J-lane.png)下半画幅终于有一截漂浮的灯影。东廊裁掉了灯影，[正面](../evidence/jiangnan/J13/J-cabin.png)灯纸高亮压过竹丝，篷里还透见另一端。先补舱内的遮挡和船头物件。
 
 **J14 · 橘子与布帘**　J13 看穿了两篷的夹缝，船头和舱内没有人用过的痕迹，灯面发白。先加挡风、系帘、舱底盘绳和艏桩，船头放一只交织篾筐。[正面](../evidence/jiangnan/J14/J-cabin.png)的高处亮缝消失，中央的帘缝留一小块远岸。[东廊](../evidence/jiangnan/J14/J-east.png)里几枚橘子把船头的视线带回灯上。[新增近机](../evidence/jiangnan/J14/J-market.png)可见筐耳、压条、环与灯纸。灯的亮区已经接近一片白，篷面和木料的反光都太整。
+
+**J15 · 桐油与灯纸**　J14 灯面过白，杉板与篷面接近纯色，木料缺细纹。先在灯纸的视线斜角处加深橙色，分别设纸褶粗细、透光和边缘。湿木、篾席与帘布分别沿物体局部坐标布纹，便于随船移动。对照[原近机](../evidence/jiangnan/J14/J-market.png)和[改后](../evidence/jiangnan/J15/J-market.png)，弯篷下能见较深的横竖痕，亮面不再整块泛白，远处的[倒影](../evidence/jiangnan/J15b/J-lane.png)还在。竹箍亮处稍密，艏下船板仍暗。
+
+## 第二十三次复盘 · J11–J15
+
+| 试装 | 舱内灯 | 交织篾筐与帘 |
+|---|---|---|
+| ![](../evidence/jiangnan/J10/J-east.png) | ![](../evidence/jiangnan/J13/J-east.png) | ![](../evidence/jiangnan/J15b/J-east.png) |
+
+保留有盖篷、舱灯与橘筐的版本。船身约 6.12 米，收口沿水面以下约 0.32 米的龙骨上翻。船灯随父级移动，水面的方向与时刻目前仍固定。本轮只验了几何和静态照明。接下来试摇橹人的尺度、橹柄与手脚接触，先看轮廓和构图，保留无人物版本作为备选。后面再给建筑加细节、雨后湿痕与生活用品。
+
+```bash
+scripts/cloud.sh scripts/river.py build/skiff J-market --revision 15 --sky jade --save
+scripts/cloud.sh scripts/river.py build/skiff-wide J-east J-lane --revision 15 --sky jade
+```
