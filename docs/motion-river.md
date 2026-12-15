@@ -291,3 +291,7 @@ cmp build/anchors-east.json evidence/motion/surfaces/anchors/J133.json
 scripts/cloud.sh scripts/take_pair.py build/reel-J56 build/reel-J133 build/shoulder.png 82 87 688 329 810 445
 scripts/cloud.sh scripts/take_pair.py build/reel-J56 build/reel-J133 build/willow.png 82 87 372 0 558 137
 ```
+
+### 茶席 · 两种 PNG 记录
+
+茶席第 96–119 帧在 Codex Cloud 的首次写出与 Git 证据包的 RGB 还原使用不同的 PNG 压缩方式。逐一打开两边对应的 24 张图，在相同的 1280 × 720 RGB 排列中逐字节比较，全部相同。原始 PNG 的摘要和还原后的文件摘要分别记录，印片统一使用还原后的序列。用第 96 帧重取物面时，除图像文件 SHA-256 外，[首次写出](../evidence/motion/surfaces/anchors/J90.json)与[无损还原](../evidence/motion/surfaces/anchors/J90-rgb.json)的所有字段一致。

@@ -248,7 +248,7 @@ def inventory(files):
     return entries
 
 
-def package(files,destination,out,check=False):
+def package(files,destination,out,check=False,*,store_png=False):
     if out.exists():raise FileExistsError(out)
     check_links(files)
     entries=inventory(files)
@@ -268,9 +268,11 @@ def package(files,destination,out,check=False):
                 item.create_system=3
                 item.external_attr=0o100644<<16
                 # Files are written one at a time, with a fixed date and order.
+                native=store_png and name.endswith('.png')
                 archive.writestr(item,data if isinstance(data,bytes) else data.read_bytes(),
-                                 compress_type=zipfile.ZIP_DEFLATED,compresslevel=6)
-                print('packed',name,flush=True)
+                                 compress_type=zipfile.ZIP_STORED if native else zipfile.ZIP_DEFLATED,
+                                 compresslevel=None if native else 6)
+                if not native:print('packed',name,flush=True)
     with zipfile.ZipFile(destination) as archive:
         if archive.namelist()!=[prefix+n for n in names]:raise ValueError('Incorrect paths, order or duplicates')
         out.mkdir(exist_ok=False,parents=True)
