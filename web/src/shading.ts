@@ -15,17 +15,17 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
   const shared=new Map<number,T.ShaderMaterial>()
   root.traverse(node=>{
     if(!(node instanceof T.Mesh))return
-    const kind=node.name==='water'?1:node.name==='lantern'?2:node.name==='hills'?3:node.name==='winter'?4:node.name==='geese'?5:node.name==='boat'?6:node.name==='willow'?7:0
+    const kind=node.name==='water'?1:node.name==='lantern'?2:node.name==='hills'?3:node.name==='winter'?4:node.name==='geese'?5:node.name==='boat'?6:node.name==='willow'?7:node.name==='arcade'?9:0
     const prev=Array.isArray(node.material)?node.material:[node.material]
     prev.forEach(mat=>replaced.add(mat))
     // Only the exposed near mesh needs the extra projection. Its fragments
     // still sample at most two depth maps, regardless of how many we built.
-    const restored=bake?.detail?.name===node.name?bake.detail.maps:undefined
+    const restored=bake?.detail?.names.includes(node.name)?bake.detail.maps:undefined
     const override=restored?{uBack:{value:restored.texture},uBackZ:{value:restored.rt.depthTexture}}:{}
     const back=!!restored||!!bake?.fill&&!bake.fill.includes(node.name)
     const key=kind+(restored?20:back?10:0)
     if(!shared.has(key))shared.set(key,new T.ShaderMaterial({
-      defines:bake?{HAS_PLATE:1,HAS_FILL:back?1:0,IS_BANK:river&&back&&kind===0&&bake.detail?.name==='bridge'?1:0,QUICK:light&&kind!==1?1:0}:{},vertexColors:true,side:T.DoubleSide,uniforms:{...uniforms,...override,uKind:{value:kind}},
+      defines:bake?{HAS_PLATE:1,PAPER:kind===2&&bake.detail?.names.includes('coping')?1:0,HAS_FILL:back?1:0,IS_BANK:river&&back&&kind===0&&bake.detail?.names.includes('bridge')?1:0,QUICK:light&&kind!==1?1:0}:{},vertexColors:true,side:T.DoubleSide,uniforms:{...uniforms,...override,uKind:{value:kind}},
       vertexShader:`
         #ifdef HAS_PLATE
         varying vec4 uvz;
@@ -158,6 +158,7 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
         }
         #endif
         void main(){
+          float transfer=uKind==9.?smoothstep(1.61,2.32,world.y):1.;
           #if QUICK == 1
           // The primary camera sees almost every centre fragment. Read the clean lens only across occlusions.
           vec3 coord=uvz.xyz/uvz.w*.5+.5;
@@ -166,7 +167,8 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
           float gap=abs(coord.z-textureLod(uZ,coord.xy,0.).r);
           vec3 lit;
           bool inside=min(bounds.x,bounds.y)>.0003&&uvz.w>0.;
-          if(inside&&gap>.017*farZ){
+          bool occludedPost=uKind==9.&&gap>=.017*farZ;
+          if(transfer>0.&&inside&&gap>.017*farZ){
             // Recover thin parapets and sloping tiles on either side of the depth discontinuity.
             ivec2 size=textureSize(uZ,0);
             ivec2 at=ivec2(coord.xy*vec2(size));
@@ -195,6 +197,9 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
             vec3 mist=uRiver>.5?vec3(.447,.584,.625):
               ((uCut.x>100.&&uCut.x<200.)?vec3(.344,.433,.533):vec3(.529,.475,.429));
             lit=mix(paint*vec3(.344,.396,.476),mist,fog(distance(world,cameraPosition)));
+            #if PAPER == 1
+            if(paint.r>.8&&paint.b<.97)lit=paint;
+            #endif
             bool matched=false;
             #if HAS_FILL == 1
             vec2 secondary=(coord.xy-.5)*uBackScale+.5;
@@ -205,13 +210,17 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
             #endif
             if(!matched){
               vec3 closest;
-              if(inside&&(local||gap>=.017*farZ||spill>0.)&&onSurface(coord,farZ,closest))lit=closest;
+              if(transfer>0.&&inside&&(local||gap>=.017*farZ||spill>0.)&&onSurface(coord,farZ,closest))lit=closest;
               else if(spill==0.&&inside&&gap<.017*farZ)lit=textureLod(uPlate,coord.xy,uLevel).rgb;
             }
           }
           #if IS_BANK == 1
           if(primary&&spill>0.)lit=mix(original,lit,spill);
           #endif
+          if(occludedPost&&transfer<1.){
+            vec3 indirect=mix(paint*vec3(.344,.396,.476),vec3(.447,.584,.625),fog(distance(world,cameraPosition)));
+            lit=mix(indirect,lit,transfer);
+          }
           #else
           vec3 normal=normalize(cross(dFdx(world),dFdy(world)));
           float elevation=max(normal.y,0.);
@@ -243,6 +252,9 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
             if(uKind==5.)lit=paint*.219;
             lit=mix(lit,fogColor,fog(d)*(.65+.35*uWeather));
           }
+          #if PAPER == 1
+          if(paint.r>.8&&paint.b<.97)lit=paint;
+          #endif
           #ifdef HAS_PLATE
           vec3 coord=uvz.xyz/uvz.w*.5+.5;
           vec2 bounds=min(coord.xy,1.-coord.xy);
@@ -286,9 +298,9 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
           cleanMatch=secondaryMatch;
           lit=mix(lit,texture2D(uBack,secondary+uBackScale*drift).rgb,secondaryMatch);
           #endif
-          if(uKind!=1.&&inside>.01&&cleanMatch<.5&&(mask<.5||(uvz.w<3.23&&blocker>.047))){
+          if(transfer>0.&&uKind!=1.&&inside>.01&&cleanMatch<.5&&(mask<.5||(uvz.w<3.23&&blocker>.047))){
             vec3 closest;
-            if(onSurface(coord,divisor,closest)){art=closest;mask=inside;}
+            if(onSurface(coord,divisor,closest)){art=closest;mask=inside*transfer;}
           }
           lit=mix(lit,art,mask);
           if(uKind==1.)lit=max(vec3(.001),lit+impact*vec3(.039,.055,.065));

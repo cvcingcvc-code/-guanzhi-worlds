@@ -73,7 +73,7 @@ if __name__=='__main__':
     parser.add_argument('name',choices=NAMES)
     parser.add_argument('geometry',type=Path)
     parser.add_argument('maps',nargs='?',type=Path)
-    parser.add_argument('--detail',type=Path,help='Additional behind-layer folder for one restored mesh')
+    parser.add_argument('--detail',type=Path,help='Additional behind-layer folder for the restored meshes')
     parser.add_argument('--sky',type=Path,help='Camera rays with foreground and terrain hidden')
     parser.add_argument('--assets',type=Path,default=Path('web/assets'))
     parser.add_argument('--evidence',type=Path,default=Path('evidence/web/geometry'))

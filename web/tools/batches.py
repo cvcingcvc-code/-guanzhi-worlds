@@ -100,6 +100,55 @@ def run(folder,quality):
         uniques,index=np.unique(key.reshape(-1),return_inverse=True)
         pos=xyz[uniques//width]
         rgb=colors[uniques%width]
+        if group=='coping' and scene['project']=='J133':
+            # The stepped piers each hide the next one from both offline projectors.
+            # A damp, indirect base colour for missed texels only, estimated from the
+            # oblique Cycles reference. Keep the caps, metal and top course intact.
+            pier=np.array([m['name'] in ('驳岸石 · 0','驳岸石 · 1') for m in scene['materials']])[uniques%width]
+            if not pier.any():raise ValueError('Missing pier stone')
+            rgb[pier]*=np.array([.051,.074,.076],dtype='f')
+        if group in ('coping','arcade') and scene['project']=='J133':
+            # Median colours in deep shade from the two oblique views, for the
+            # indirect colour only. Do not spread lantern highlights behind a post.
+            swatches={'临河杉木':(26,14,9),'铜活 · 黄铜':(55,29,9),'黑漆 · 门槛':(9,9,9),
+                      '桥石 · 白麻':(40,43,38),'竹篾':(46,27,14),'桩头 · 锻铁':(17,14,13)}
+            for material,m in enumerate(scene['materials']):
+                shade=swatches.get(m['name'])
+                if shade:
+                    rgb[(uniques%width)==material]=np.maximum(1./255.,np.square(np.array(shade)/166.))
+        if group=='arcade' and scene['project']=='J133':
+            # Changes in timber value depend on where each beam lies with respect
+            # to the lamps. Retain shared vertices and the original material seams.
+            survey=Path(__file__).resolve().parents[2]/'evidence/web/W75lookup/indirect.json'
+            evidence=json.loads(survey.read_text())
+            if evidence['source']!=scene['sha256']:raise ValueError('Different gallery')
+            component=np.empty(len(uniques),dtype='<u4')
+            component[index]=np.repeat(ids[sel],3)
+            for item in evidence['arcade']:
+                mid=item['index']
+                if scene['materials'][mid]['name']!=item['material']:raise ValueError('Different palette')
+                shade=np.array(item['median'])
+                matched=(component==item['component'])&(uniques%width==mid)
+                rgb[matched]=np.maximum(1./255.,np.square(shade/166.))
+        if group=='lantern' and scene['project']=='J133':
+            # Seen only from the ends of the dolly. Blender's emission strength
+            # saturates the folded paper to white in the generic material palette.
+            paper,=(m for m in parts if m['name']=='东4 · 挑灯 · 褶纸')
+            use=((uniques//width)>=paper['v'])&((uniques//width)<paper['v']+paper['n'])
+            # Mark the affected vertices, but leave the original palette in
+            # place until simplification so nearby lamps cannot change.
+            ribs,=(m for m in parts if m['name']=='东4 · 挑灯 · 竹丝')
+            thin=((uniques//width)>=ribs['v'])&((uniques//width)<ribs['v']+ribs['n'])
+            patch=np.zeros((len(uniques),4),dtype='uint8')
+            for mid in ribs['palette']:
+                if scene['materials'][mid]['name'] in ('箍篾 · 淡竹','箍篾 · 老竹'):
+                    patch[thin&(uniques%width==mid),0]=1
+            for mid,display in zip(paper['palette'],[(238,190,155),(246,206,179)],strict=True):
+                if not scene['materials'][mid]['name'].startswith('灯衣 · '):raise ValueError('Changed lamp material')
+                shade=np.rint(255*((np.array(display)/255.+.055)/1.055)**2.4)
+                patch[use&(uniques%width==mid)]=[2,*shade]
+            if not np.any(patch[:,0]==2):raise ValueError('Missing lantern')
+            patch.tofile(out/'lantern.patch')
         np.column_stack([pos,rgb]).astype('<f4',copy=False).tofile(out/(group+'.vtx'))
         index.astype('<u4').tofile(out/(group+'.idx'))
         info=dict(group=group,faces=len(rows),vertices=len(uniques),pixel_cutoff=cutoff,

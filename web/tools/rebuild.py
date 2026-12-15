@@ -9,8 +9,8 @@ from texture import bake
 # print, clean front if different, broad background, optional object layer, sky, grade of raw plates
 SHOTS={
     'S82':('snow/C',None,'S82rail','S82stone',None,None),
-    'J92':('river/J92print','J92front','J92quay','J92','J92sky','R04'),
-    'J91':('river/J91print','J91front','J91quay','J91','J91sky','R02'),
+    'J134':('river/J134print','J134front','J134quay','J134','J134sky','R04'),
+    'J133':('river/J133print','J133front','J133quay','J133edge','J133sky','R02'),
     'J83':('river/J83print',None,'J83',None,None,'R02'),
     'S55':('snow/Bprint','S55front','S55',None,None,'T04'),
     'S85':('snow/Aprint',None,'S85B',None,None,'T05'),

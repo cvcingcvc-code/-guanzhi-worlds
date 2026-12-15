@@ -45,6 +45,24 @@ async function reduce(source){
   const weights=group==='water'||group==='hills'?[0,0,0]:[.015,.02,.01]
   const tolerance=small?.102:.04
   let [index,error]= target<faces ? simplify.simplifyWithAttributes(idx,pos,6,pos,6,[0,0,0,...weights],null,target*3,tolerance,flags) : [idx,0]
+  if(scene.project==='J133'&&group==='lantern'){
+    // The distant silk is sampled as a continuous surface beyond the two columns.
+    // Keep every other lamp on exactly the same simplification path.
+    const patch=await readFile(join(dir,'lantern.patch'))
+    if(patch.length!==vertices*4)throw Error('Unexpected lantern correction')
+    let end=0
+    for(let i=0;i<index.length;i+=3){
+      const x=index[i],y=index[i+1],z=index[i+2]
+      const omit=Number(patch[x*4]===1)+Number(patch[y*4]===1)+Number(patch[z*4]===1)
+      if(omit===3)continue
+      if(omit)throw Error('Mixed silk and bamboo')
+      index[end++]=x;index[end++]=y;index[end++]=z
+    }
+    console.log('Subpixel ribs removed after simplification:',(index.length-end)/3)
+    index=index.slice(0,end)
+    for(let i=0;i<vertices;i++)if(patch[i*4]===2)
+      for(let j=0;j<3;j++)pos[i*6+3+j]=patch[i*4+1+j]/255
+  }
   if(!index.length)return
   const [map,n]=encode.reorderMesh(index,true,true)
   const low=Array(3).fill(Infinity),high=Array(3).fill(-Infinity)

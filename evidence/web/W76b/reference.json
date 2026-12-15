@@ -1,0 +1,259 @@
+{
+  "date": "2026-12-15T22:18:32.679Z",
+  "browser": "156.0.8078.79",
+  "shot": "stern",
+  "platform": "webgl",
+  "quality": "light",
+  "width": 704,
+  "bundle": "6709d621e231424aa1e64244f3525a21beb9c622f51c75747f870e4cb1a65049",
+  "glb": "1e97a0d0964185d83a00702a7cf3a9f83a541fc5ac025aceea9d329445770b39",
+  "routes": {
+    "stern-light.glb": {
+      "path": "build/W75geo/J133/light.glb",
+      "old": "1e97a0d0964185d83a00702a7cf3a9f83a541fc5ac025aceea9d329445770b39",
+      "candidate": "84da9de00ac57bdc16c4c8a901bda93fca29af55948d9ae652a199edc532354c",
+      "size": [
+        404180,
+        411564
+      ],
+      "originalMesh": {
+        "project": "J91",
+        "source": "f7b49df9e12acb767ca01d6304d04a0322b8209720da54222328cf173625fbfa",
+        "camera": {
+          "name": "J-stern",
+          "matrix": [
+            [
+              0.981471598148346,
+              0.0027716371696442366,
+              0.1915876716375351,
+              3.305999994277954
+            ],
+            [
+              -1.0677575268402961e-8,
+              0.9998953938484192,
+              -0.014465109445154667,
+              1.774999976158142
+            ],
+            [
+              -0.19160771369934082,
+              0.01419709250330925,
+              0.981368899345398,
+              14.430000305175781
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "mm": 31.06999969482422,
+          "sensor": 36,
+          "focus": 11.024794578552246,
+          "clip": [
+            0.08299999684095383,
+            350
+          ],
+          "frame": 84
+        },
+        "quality": "light",
+        "range": [
+          0.89,
+          0.415,
+          1.064
+        ],
+        "triangles": 69340
+      },
+      "candidateMesh": {
+        "project": "J133",
+        "source": "87074880788141006ea490db385c4500be915386111a0be20d36c850a8315d49",
+        "camera": {
+          "name": "J-stern",
+          "matrix": [
+            [
+              0.981471598148346,
+              0.0027716371696442366,
+              0.1915876716375351,
+              3.305999994277954
+            ],
+            [
+              -1.0677575268402961e-8,
+              0.9998953938484192,
+              -0.014465109445154667,
+              1.774999976158142
+            ],
+            [
+              -0.19160771369934082,
+              0.01419709250330925,
+              0.981368899345398,
+              14.430000305175781
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "mm": 31.06999969482422,
+          "sensor": 36,
+          "focus": 11.024794578552246,
+          "clip": [
+            0.08299999684095383,
+            350
+          ],
+          "frame": 84
+        },
+        "quality": "light",
+        "range": [
+          0.89,
+          0.415,
+          1.064
+        ],
+        "triangles": 71073
+      }
+    },
+    "stern-front-light.webp": {
+      "path": "build/edgemaps/J133/front-light.webp",
+      "old": "1438139b35972079bbab8b8f476dfe8c78495f27df30c268fb6c3ef338ac501b",
+      "candidate": "64016d8f98015f977d1680a62046824c50b20fd7adc0f7cb242a944ecdc3e4e9",
+      "size": [
+        82640,
+        82674
+      ]
+    },
+    "stern-back-light.webp": {
+      "path": "build/edgemaps/J133/back-light.webp",
+      "old": "36e4bb50793cb3c8fa955e4466441275b419900d6b116243fc0373a788b8ddc4",
+      "candidate": "ef72c553b4acbce0cceb6cf8951f7ffec3c64c308b46882838d4a63d0fd92afa",
+      "size": [
+        28294,
+        27860
+      ]
+    },
+    "stern-detail-light.webp": {
+      "path": "build/edgemaps/J133/detail/back-light.webp",
+      "old": "1113007083ee729703edfb81ef441ea7e633fc081a6b0687690f3b6e55f029c3",
+      "candidate": "ffbc1f168733f943090931d73b0fb7afdff85f39c7221b4eb6ac78f0f4f4556b",
+      "size": [
+        29398,
+        29424
+      ]
+    }
+  },
+  "variant": "9241a7d533afd1438445a1f19077f7e31235dedfaad37f5e00bc6e1f7e8946dc",
+  "passes": {
+    "old": {
+      "mid": {
+        "file": "old-mid.png",
+        "sha256": "f85020e2d305e83d8528f2a09672bfa51353ee0cbad7d4e86c0f196f8d5fc17f",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "weather": 0.36,
+          "level": "light",
+          "engine": "webgl",
+          "width": 704,
+          "height": 396
+        },
+        "drawnTriangles": 71248
+      },
+      "left": {
+        "file": "old-left.png",
+        "sha256": "3464dc3973cf9811b84cf3e8f9028f01b97deb84e69cbcfa946703f650938902",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": -1,
+            "y": 0.62,
+            "z": 0.45
+          },
+          "weather": 0.36,
+          "level": "light",
+          "engine": "webgl",
+          "width": 704,
+          "height": 396
+        },
+        "drawnTriangles": 71248
+      },
+      "right": {
+        "file": "old-right.png",
+        "sha256": "e77555cde1d3805c7877b710ff9f8bb8869e70243053437c76d798c85013bb72",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": 1,
+            "y": -0.81,
+            "z": -0.86
+          },
+          "weather": 0.36,
+          "level": "light",
+          "engine": "webgl",
+          "width": 704,
+          "height": 396
+        },
+        "drawnTriangles": 71248
+      }
+    },
+    "candidate": {
+      "mid": {
+        "file": "candidate-mid.png",
+        "sha256": "5db7ca0a2b15ec11d4c99d6eb61f632e6551312b2340246ff8768ebcfbfd59c3",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "weather": 0.36,
+          "level": "light",
+          "engine": "webgl",
+          "width": 704,
+          "height": 396
+        },
+        "drawnTriangles": 72981
+      },
+      "left": {
+        "file": "candidate-left.png",
+        "sha256": "ec49ad60ae34a8287dd1dc018e8bbe7437b8b3bdef97a5e9dbebc377ec58313c",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": -1,
+            "y": 0.62,
+            "z": 0.45
+          },
+          "weather": 0.36,
+          "level": "light",
+          "engine": "webgl",
+          "width": 704,
+          "height": 396
+        },
+        "drawnTriangles": 72981
+      },
+      "right": {
+        "file": "candidate-right.png",
+        "sha256": "db63c0c1d310949553e3d3c59796f19e31bbc2f7d52197d744122f583688e6b5",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": 1,
+            "y": -0.81,
+            "z": -0.86
+          },
+          "weather": 0.36,
+          "level": "light",
+          "engine": "webgl",
+          "width": 704,
+          "height": 396
+        },
+        "drawnTriangles": 72981
+      }
+    }
+  }
+}

@@ -15,6 +15,6 @@ export function confirmLayer(shot,key,layer){
   assert.equal(layer.scale,['back','detail','sky'].includes(key)?shot.scale:1,shot.source+' focal ratio')
   // The axis retains its original silhouettes in the main depth pass. The wider
   // auxiliary bake omits the static flock to expose the rooftops behind it.
-  const expected=key==='sky'?['*']:key==='back'?shot.hidden:key==='detail'?shot.hidden.filter(m=>m!==shot.detail):[]
+  const expected=key==='sky'?['*']:key==='back'?shot.hidden:key==='detail'?shot.hidden.filter(m=>!shot.detail.includes(m)):[]
   assert.deepEqual([...layer.omitted].sort(),[...expected].sort(),shot.source+' '+key+' visibility')
 }

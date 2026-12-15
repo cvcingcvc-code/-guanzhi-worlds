@@ -116,7 +116,7 @@ export async function loadWorld(renderer:T.WebGLRenderer|CanvasRenderingContext2
       // projectBake takes ownership of the textures, even if target creation fails.
       owned.splice(detail?-3:-2)
       const bake=projectBake(gpu,view,lens,primary,small?960:1536,{texture:secondary,omitted:meta.hidden,
-        scale:meta.scale,detail:detail?{name:meta.detail!,texture:detail}:undefined})
+        scale:meta.scale,detail:detail?{names:meta.detail!,texture:detail}:undefined})
       owned.push(()=>bake.dispose())
       material=lightModel(model,lens,water,bake,meta.fog,small)
       const sky=skyLight(bake,clouds)

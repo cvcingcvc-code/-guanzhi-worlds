@@ -26,8 +26,8 @@ export type Shot={
   /** Focal scale of the auxiliary lens and geometry it passes through. */
   scale:number
   hidden:string[]
-  /** Bring back this group alone on a third depth-tested projection (same focal scale). */
-  detail?:string
+  /** Restore these groups together on a third depth-tested projection at the same focal scale. */
+  detail?:string[]
   /** Small environment pass, sharing the wider lens. */
   clouds?:boolean
   /** Linear colour chosen from the sky, used beyond all geometry. */
@@ -52,15 +52,15 @@ export const shots:Record<ShotId,Shot>={
   },
   lantern:{
     scene:'snow',name:'檐下灯',source:'S82',description:'檐角挑起一盏宫灯。沿着灯穗向上，可以找到覆雪的瓦口。',
-    travel:[.48,.44,.54],near:.19,scale:.8,hidden:['lantern','ice','censer','balustrade'],detail:'balustrade',sky:0xd8cbbb,weather:.13,
+    travel:[.48,.44,.54],near:.19,scale:.8,hidden:['lantern','ice','censer','balustrade'],detail:['balustrade'],sky:0xd8cbbb,weather:.13,
     fog:[2.4,.003279,87]
   },
   stern:{
-    ...canal,hidden:[...canal.hidden,'arcade','bridge'],detail:'bridge',clouds:true,scene:'river',name:'东廊听雨',source:'J91',description:'从东岸廊下望出去，灯影在橹后慢慢散开。',
+    ...canal,hidden:[...canal.hidden,'arcade','coping','bridge'],detail:['bridge','coping'],clouds:true,scene:'river',name:'东廊听雨',source:'J133',description:'从东岸廊下望出去，灯影在橹后慢慢散开。',
     travel:[.58,.44,.56],near:.12,weather:.36
   },
   arch:{
-    ...canal,hidden:[...canal.hidden,'bridge'],detail:'bridge',clouds:true,scene:'river',name:'桨声过拱',source:'J92',description:'柳梢垂到石拱上，船夫的斗笠在远窗前划出一道剪影。',
+    ...canal,hidden:[...canal.hidden,'bridge'],detail:['bridge'],clouds:true,scene:'river',name:'桨声过拱',source:'J134',description:'柳梢垂到石拱上，船夫的斗笠在远窗前划出一道剪影。',
     travel:[.64,.55,.63],near:.12,weather:.28
   },
   tea:{

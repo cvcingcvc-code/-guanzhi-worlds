@@ -2,7 +2,7 @@
 
 [当前进度](PROJECT_STATE.md) · [双景实时展示与优化记录](docs/realtime.md) · [运镜](docs/motion-river.md) · [十二份可编辑工程](showcase/editable/) · [云端恢复](docs/handoff.md)
 
-[中文答辩](docs/defense.md) · [作品集](docs/portfolio.md) · [答辩追问与个人贡献](docs/interview.md) · [组件接入](web/README.md)
+[中文答辩](docs/defense.md) · [作品集](docs/portfolio.md) · [答辩追问与个人贡献](docs/interview.md) · [组件接入](web/README.md) · [组件 ZIP](showcase/web/)
 
 **P7 · [烟雨江南](docs/jiangnan.md)**　[东廊早版运镜](showcase/films/J56/river-stern.mp4) · [三镜接片表](docs/motion-river.md) · [南岸回望](docs/cove.md)
 

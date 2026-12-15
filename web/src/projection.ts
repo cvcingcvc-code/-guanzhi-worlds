@@ -1,6 +1,6 @@
 import * as T from 'three'
 
-export type Fill = { texture:T.Texture, scale:number, omitted:string[], detail?:{name:string;texture:T.Texture} }
+export type Fill = { texture:T.Texture, scale:number, omitted:string[], detail?:{names:string[];texture:T.Texture} }
 type Maps = {texture:T.Texture,rt:T.WebGLRenderTarget}
 
 /** Render the actual reduced GLB from an offline lens so the two depth tests agree. */
@@ -59,13 +59,14 @@ export function projectBake(gpu:T.WebGLRenderer, scene:T.Scene, camera:T.Perspec
     lens.updateProjectionMatrix()
     const back=fill?layer(gpu,scene,lens,fill.texture,Math.max(512,Math.floor(width*.67/16)*16),fill.omitted):first
     if(fill)maps.push(back)
-    let detail:{name:string;maps:Maps}|undefined
+    let detail:{names:string[];maps:Maps}|undefined
     if(fill?.detail){
-      const {name,texture}=fill.detail
-      if(!fill.omitted.includes(name)||!scene.getObjectByName(name))throw new Error('Missing detail mesh')
-      const restored=layer(gpu,scene,lens,texture,back.rt.width,fill.omitted.filter(g=>g!==name))
+      const {names,texture}=fill.detail
+      if(!names.length||new Set(names).size!==names.length||
+         names.some(g=>!fill.omitted.includes(g)||!scene.getObjectByName(g)))throw new Error('Missing detail mesh')
+      const restored=layer(gpu,scene,lens,texture,back.rt.width,fill.omitted.filter(g=>!names.includes(g)))
       maps.push(restored)
-      detail={name,maps:restored}
+      detail={names,maps:restored}
     }
     return {
       fill:fill?.omitted,detail,

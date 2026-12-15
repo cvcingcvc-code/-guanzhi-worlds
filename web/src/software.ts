@@ -21,6 +21,7 @@ const flip=new T.Matrix4().makeScale(1,-1,-1)
 const word=(r:number,g:number,b:number)=>r|(g<<8)|(b<<16)
 const sky=(rgb:number)=>word(rgb>>16,rgb>>8&255,rgb&255)
 const byte=(v:number)=>Math.min(255,Math.round(Math.sqrt(v)*166))
+const emission=(v:number)=>Math.round(255*(v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055))
 const p=new T.Vector3()
 
 function pixels(texture:T.Texture){
@@ -71,7 +72,7 @@ export async function raster(ctx:CanvasRenderingContext2D,model:T.Object3D,lens:
   const dome=clear?{rgba:put(clear.bytes),w:clear.w,h:clear.h}:null
   const groups:BufferSet[]=[]
   let largest=0
-  function add(geo:T.BufferGeometry,copies:number,kind:number,hidden:boolean,matrix?:T.Matrix4){
+  function add(geo:T.BufferGeometry,copies:number,kind:number,hidden:boolean,matrix?:T.Matrix4,lantern=false){
     const xyz=geo.getAttribute('position'),col=geo.getAttribute('color'),indices=geo.getIndex()!
     const vertices=xyz.count*copies,faces=indices.count*copies/3
     if(!Number.isInteger(faces)||!col||col.count!==xyz.count)throw new Error('Inconsistent triangle attributes')
@@ -89,7 +90,8 @@ export async function raster(ctx:CanvasRenderingContext2D,model:T.Object3D,lens:
     for(let i=0;i<vertices;i++){
       const j=i%xyz.count
       if(matrix)p.fromBufferAttribute(xyz,j).applyMatrix4(matrix).toArray(coord,i*4)
-      const color=word(byte(col.getX(j)),byte(col.getY(j)),byte(col.getZ(j)))
+      const channel=lantern&&col.getX(j)>.8&&col.getZ(j)<.97?emission:byte
+      const color=word(channel(col.getX(j)),channel(col.getY(j)),channel(col.getZ(j)))
       tint[i*4+3]=(hidden?0x80000000:0)|(kind<<24)|color
     }
     return {pos,index,vertices,faces,kind,hidden}
@@ -99,8 +101,8 @@ export async function raster(ctx:CanvasRenderingContext2D,model:T.Object3D,lens:
   model.traverse(node=>{
     if(!(node instanceof T.Mesh))return
     const name=node.name
-    const kind=name==='water'?1:name==='geese'?5:name==='boat'?6:name==='willow'?7:name===meta.detail?8:0
-    groups.push(add(node.geometry,1,kind,meta.hidden.includes(name),node.matrixWorld))
+    const kind=name==='water'?1:name==='geese'?5:name==='boat'?6:name==='willow'?7:name==='arcade'?9:meta.detail?.includes(name)?8:0
+    groups.push(add(node.geometry,1,kind,meta.hidden.includes(name),node.matrixWorld,meta.source==='J133'&&name==='lantern'))
   })
   const flock=actors?.flock
   const birds=flock?add(flock.geometry,flock.count,5,true):undefined
@@ -125,22 +127,26 @@ export async function raster(ctx:CanvasRenderingContext2D,model:T.Object3D,lens:
     }
   }
   if(extra){
-    const g=groups.find(x=>x.kind===8)
-    if(!g?.hidden)throw new Error('Missing detail group')
-    // Share the exact measured occluders. Only add triangles for the recovered group.
+    const subset=groups.filter(x=>x.kind===8)
+    if(!subset.length||subset.length!==meta.detail?.length||subset.some(g=>!g.hidden))
+      throw new Error('Missing detail group')
+    // Share the original occluders and restore all objects in this lighting pass.
     new Uint8Array(k.memory.buffer,extra.z,aux.w*aux.h*4).set(new Uint8Array(k.memory.buffer,aux.z,aux.w*aux.h*4))
-    k.draw(g.pos,g.vertices,g.index,g.faces,scratch,ref,extra.w,extra.h,fx*extra.w*meta.scale,
-           lens.near,extra.z,0,g.kind,0,0)
+    for(const g of subset){
+      k.draw(g.pos,g.vertices,g.index,g.faces,scratch,ref,extra.w,extra.h,fx*extra.w*meta.scale,
+             lens.near,extra.z,0,g.kind,0,0)
+    }
   }
   const skyRGB=sky(meta.sky)
   const report=space(16)
   const fixed=cursor
   const eye=new T.Matrix4(),world=new T.Matrix4(),transform=new T.Matrix4()
-  const masonry=liveGroups.filter(g=>g.kind===0||g.kind===8)
-  const moving=liveGroups.filter(g=>g.kind!==0&&g.kind!==8)
+  const stationary=(g:BufferSet)=>g.kind===0||g.kind===8||g.kind===9
+  const masonry=liveGroups.filter(stationary)
+  const moving=liveGroups.filter(g=>!stationary(g))
   const river=meta.scene==='river'&&moving.length>0
   // The two snow layers are already shaded. Along the river only the quays stay still.
-  const immobile=meta.scene==='snow'&&liveGroups.every(g=>g.kind===0||g.kind===8)
+  const immobile=meta.scene==='snow'&&liveGroups.every(stationary)
   const heldMatrix=new T.Matrix4()
   let held=false
   const metrics={reused:false,calls:0,triangles:0,rasterBytes:k.memory.buffer.byteLength,weatherPixels:0,primary:0,neighbours:0,back:0,unlit:0}

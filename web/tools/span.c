@@ -300,6 +300,13 @@ api void shade(int w,int h,float f,const float *depth,const u32 *paint,u32 *fram
             float x=u*toRef[0]+a+z*toRef[3];
             float y=u*toRef[4]+b+z*toRef[7];
             float d=u*toRef[8]+c+z*toRef[11];
+            // Search the eaves normally, but avoid vertical colour transfers
+            // around the 1.32 m collar at the base of an east-gallery post.
+            float transfer=1.f;
+            if(kind==9){
+                float u0=clip((world(u,v,z,toWorld).y-1.61f)*(1.f/.71f));
+                transfer=u0*u0*(3-2*u0);
+            }
             P p;
             if(kind==1||kind==6||kind==7){
                 p=world(u,v,z,toWorld);
@@ -336,7 +343,11 @@ api void shade(int w,int h,float f,const float *depth,const u32 *paint,u32 *fram
                 }
             }
             int ok=valid(&main,x0,y0,mainDepth,.017f);
-            if(!ok&&kind!=1&&x0>=1&&y0>=1&&x0<mw-1&&y0<mh-1){
+            int indirectPost=kind==9&&!ok;
+            // On a newly exposed timber face a nearby texel at the same distance
+            // may be a brass ring above or below the current point. Use the measured
+            // indirect colour if the central projector cannot see the actual post.
+            if(!ok&&transfer>0.f&&kind!=1&&x0>=1&&y0>=1&&x0<mw-1&&y0<mh-1){
                 // At sub-pixel edges, ask for proof of the same depth in the surrounding footprint.
                 int ix=((int)y0)*mw+(int)x0;
                 float tolerance=.019f*z;
@@ -369,7 +380,7 @@ api void shade(int w,int h,float f,const float *depth,const u32 *paint,u32 *fram
             }else if(!hidden&&valid(fill,x1,y1,backDepth,.026f)){
                 ++secondHit;
                 color=kind==1?water(fill,x1,y1,z,p.x,p.z,clock,rain):linear(fill,x1,y1);
-            }else if(kind!=1&&((!hidden&&!close&&relight(fill,x1,y1,z,&color))||
+            }else if(transfer>0.f&&kind!=1&&((!hidden&&!close&&relight(fill,x1,y1,z,&color))||
                                (clouds&&kind==0&&!hidden&&z<1.f/33.f&&sliver(fill,x1,y1,z,&color))||
                                relight(&main,x0,y0,z,&color))){
                 ++edgeHit;
@@ -381,6 +392,8 @@ api void shade(int w,int h,float f,const float *depth,const u32 *paint,u32 *fram
                 float a=q*(1+.5f*q);
                 color=mix(color,sky,(u32)(255*a/(1+a)));
             }
+            if(indirectPost&&transfer<1.f)
+                color=mix(tint,color,(u32)(256*transfer));
             // Distant fog on the opposite bank sets a lower bound on luminance.
             // Work in display bytes here, with the same transfer curve as spillWeight in GLSL.
             if(ok&&kind==0&&!hidden&&clouds&&z>0.f&&z<1.f/33.f){
@@ -407,7 +420,7 @@ api void shade(int w,int h,float f,const float *depth,const u32 *paint,u32 *fram
             frame[k]=0xff000000u|color;
             // Save the diagnostic contributions with the colour. Some edge pixels
             // take two neighbourhood tests. Leave any early exits for the next pass.
-            if(shore&&(kind==0||kind==8)){
+            if(shore&&(kind==0||kind==8||kind==9)){
                 u32 flags=(covered-fromFront)|((secondHit-fromBack)<<1)|
                           ((edgeHit-fromEdge)<<2)|((fallback-fromFill)<<4);
                 shore[k]=(color&0xffffffu)|0x40000000u|(flags<<24);
