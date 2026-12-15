@@ -223,7 +223,7 @@ api void shade(int w,int h,float f,const float *depth,const u32 *paint,u32 *fram
           int mw,int mh,const u32 *image,const float *first,
           int bw,int bh,const u32 *clean,const float *second,float backScale,
           int sky,float clock,float rain,float fogStart,float fogGain,float fogLength,u32 *report,
-          const u32 *detail,const float *detailZ,const u32 *clouds,int cw,int ch) {
+          const u32 *detail,const float *detailZ,const u32 *clouds,int cw,int ch,u32 *shore) {
     u32 covered=0,secondHit=0,edgeHit=0,fallback=0;
     const Lamp main={mw,mh,image,first,mw*f/w};
     const Lamp back={bw,bh,clean,second,bw*f/w*backScale};
@@ -235,12 +235,24 @@ api void shade(int w,int h,float f,const float *depth,const u32 *paint,u32 *fram
         for(int i=0;i<w;i++){
             int k=j*w+i;
             float z=depth[k];
+            // Bit 30 is unused by the original materials. Only opaque static fragments
+            // carry this flag. A nearer moving triangle replaces the entire word.
+            u32 tint=paint[k];
+            if(shore&&(tint&0x40000000u)){
+                covered+=(tint>>24)&1;
+                secondHit+=(tint>>25)&1;
+                edgeHit+=(tint>>26)&3;
+                fallback+=(tint>>28)&1;
+                frame[k]=tint|0xff000000u;
+                continue;
+            }
             if(!z){
                 float u=(i+.5f-w*.5f)/f;
                 float q=1.f/(u*toRef[8]+c);
                 float x=(u*toRef[0]+a)*q,y=(u*toRef[4]+b)*q;
                 if(clouds){
                     frame[k]=0xff000000u|linear(&dome,cw*.5f+dome.scale*x,ch*.5f+dome.scale*y);
+                    if(shore)shore[k]=frame[k]&0x40ffffffu;
                     continue;
                 }
                 float ax=mw*.5f+main.scale*x,ay=mh*.5f+main.scale*y;
@@ -257,7 +269,8 @@ api void shade(int w,int h,float f,const float *depth,const u32 *paint,u32 *fram
                 frame[k]=0xff000000u|color;
                 continue;
             }
-            u32 color=paint[k];
+            u32 color=tint;
+            u32 fromFront=covered,fromBack=secondHit,fromEdge=edgeHit,fromFill=fallback;
             int kind=(color>>24)&63,hidden=color>>31;
             const Lamp *fill=&back;
             if(kind==8&&detailZ){fill=&restored;hidden=0;}
@@ -332,6 +345,13 @@ api void shade(int w,int h,float f,const float *depth,const u32 *paint,u32 *fram
                 color=mix(color,sky,(u32)(255*a/(1+a)));
             }
             frame[k]=0xff000000u|color;
+            // Save the diagnostic contributions with the colour. Some edge pixels
+            // take two neighbourhood tests. Leave any early exits for the next pass.
+            if(shore&&(kind==0||kind==8)){
+                u32 flags=(covered-fromFront)|((secondHit-fromBack)<<1)|
+                          ((edgeHit-fromEdge)<<2)|((fallback-fromFill)<<4);
+                shore[k]=(color&0xffffffu)|0x40000000u|(flags<<24);
+            }
         }
     }
     report[0]=covered;report[1]=edgeHit;report[2]=secondHit;report[3]=fallback;

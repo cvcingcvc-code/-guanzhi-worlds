@@ -639,3 +639,33 @@ python3 web/tools/layer_review.py build/W45b build/crops45b 75 0 404 162
 |茶席|标准|[73.24](../evidence/web/hold/W45-standard-tea.json)|[46.89](../evidence/web/hold/W46-standard-tea.json)|65.33|88.55|4128768|
 
 每一对都测了 25 个相同时刻或姿态，包括两端、降水变化、改变尺寸、手动与自动的切换。共 150 组记录，RGBA 画布摘要、天气覆盖、主光、邻域、补光和无匹配计数均相同。六组手动都缩短了刷新时间。自动数据有快有慢，茶席标准档这次尤其慢。下一轮把耗时占比仍大的固定表面投光也放进来一起验证。W45 组件取自 2c57d46，W46、W47 与它使用同一份资产清单。
+
+## W47 · 岸墙的颜色能保留多久
+
+上轮仍在对静止的石材逐像素投光，重复查询两个深度图，还要正确处理柳条移开后的墙面。先在已存材质的空余位上做标记。当前像素确实是固定物体时，才写下它的着色结果和各次命中的分类。若船、柳或水到了前面，深度测试后整个字都会被动态像素取代。若叶片移开，原先从未看见的地方还没有这个标记，就在这一帧按真实空间位置取色。没有保存前一时刻的船、雨点和水。自动运镜不使用这个标记。
+
+同一份 W45 对照，每个数仍为 16 次定位的平均主线程毫秒数，单位和画布见 W46。
+
+|机位|档位|复用前定点|本轮定点|复用前自动|本轮自动|新增内存字节|
+|---|---|---:|---:|---:|---:|---:|
+|东廊|轻量|[44.96](../evidence/web/hold/W45-light-stern.json)|[14.21](../evidence/web/hold/W47-light-stern.json)|43.06|39.50|2228224|
+|过桥|轻量|[42.49](../evidence/web/hold/W45-light-arch.json)|[16.44](../evidence/web/hold/W47-light-arch.json)|43.78|36.96|2228224|
+|茶席|轻量|[45.24](../evidence/web/hold/W45-light-tea.json)|[17.12](../evidence/web/hold/W47-light-tea.json)|48.40|36.53|2228224|
+|东廊|标准|[82.27](../evidence/web/hold/W45-standard-stern.json)|[36.19](../evidence/web/hold/W47-standard-stern.json)|80.36|77.53|4128768|
+|过桥|标准|[75.91](../evidence/web/hold/W45-standard-arch.json)|[34.53](../evidence/web/hold/W47-standard-arch.json)|75.46|76.94|4194304|
+|茶席|标准|[73.24](../evidence/web/hold/W45-standard-tea.json)|[23.34](../evidence/web/hold/W47-standard-tea.json)|65.33|73.68|4128768|
+
+再做 150 组核对，所有画面和分项计数都相符。标准茶席在固定相机时的第二轮收益最大。未在 W46 的缓冲之外再增内存。另取[东廊 16 帧记录](../evidence/web/hold/W47-profile.json)，每次确有船、水和柳三次几何绘制和一次着色，另有降水绘制，没有重画房屋。保留。
+
+自动定位中标准过桥和茶席偏慢。用同一进程内、同一个机位的完整绘制命令交错重放，剥离组件加载与页面开销。原版在前，改版在后。[茶席](../evidence/web/hold/W47-kernel-tea.json)从 76.29 变为 69.42 毫秒，[过桥](../evidence/web/hold/W47-kernel-arch.json)从 88.59 变为 94.86 毫秒。每幅左右端点和中位的色差像素、深度缺失都为零。两种结果不能推出自动镜头加速。接片结束后仍要在较空闲的机器上做全程实测。
+
+```bash
+# 检验相同几何、全幅像素和计数。每轮的 index.js 均由对应版本构建。
+node web/tests/static.mjs build/check45 stern light 704 16 build/W45.js
+node web/tests/static.mjs build/check47 stern light 704 16 build/W47.js candidate
+node web/tests/static-compare.mjs build/check45/test.json build/check47/test.json
+node web/tests/profile.mjs build/check47-profile stern light 704 16 manual
+# 以下命令在未应用 W46 的原版组件中运行，W47.wasm 为本轮内核。
+node web/tests/kernel.mjs build/compare47-arch build/W47.wasm arch standard 960 8
+node web/tests/kernel.mjs build/compare47-tea build/W47.wasm tea standard 960 8
+```

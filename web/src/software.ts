@@ -185,6 +185,8 @@ export async function raster(ctx:CanvasRenderingContext2D,model:T.Object3D,lens:
         k.clear(z,color,w*h)
       }
       if(river&&manual){
+        // The first pass resolves visible quay fragments into their own colour slots.
+        // Moving vertices always start against the original, unmodified quay depth.
         const mem=new Uint8Array(k.memory.buffer)
         if(metrics.reused){
           mem.copyWithin(z,ground,ground+4*w*h)
@@ -201,7 +203,7 @@ export async function raster(ctx:CanvasRenderingContext2D,model:T.Object3D,lens:
       }else draw(liveGroups)
       k.shade(w,h,w*fx,z,color,rgba,relative,toWorld,ref,
         hero.w,hero.h,hero.rgba,hero.z,aux.w,aux.h,aux.rgba,aux.z,meta.scale,skyRGB,time,rain,...meta.fog,report,extra?.rgba??0,extra?.z??0,
-        dome?.rgba??0,dome?.w??0,dome?.h??0)
+        dome?.rgba??0,dome?.w??0,dome?.h??0,manual?quay:0)
       const read=new Uint32Array(k.memory.buffer,report,4)
       metrics.primary=read[0]
       metrics.neighbours=read[1]
