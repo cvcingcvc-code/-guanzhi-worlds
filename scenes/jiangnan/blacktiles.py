@@ -11,12 +11,12 @@ def materials(m):
     m['mortar']=finish('屋脊 · 灰泥',(.159,.146,.124),.714)
 
 
-def cover(b,g,m):
+def cover(b,g,m,revision):
     k,end,bed=Mesh(),Mesh(),Mesh()
     rng=Random(b.seed+862)
     close=b.i in (2,3,4,6,7,8)
-    left=-b.w*.5-(.05 if -1 in b.wings else .252)
-    right=b.w*.5+(.05 if 1 in b.wings else .252)
+    left=-b.w*.5-((-.045 if revision>=10 else .05) if -1 in b.wings else .252)
+    right=b.w*.5+((-.045 if revision>=10 else .05) if 1 in b.wings else .252)
     half=.5*b.depth
     n=round((right-left)/.211)
     pitch=(right-left)/n

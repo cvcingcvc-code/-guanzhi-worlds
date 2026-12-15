@@ -90,8 +90,8 @@ def slab_roof(b,shell,roof,m,revision):
         span=half+extra
         for i in range(8):
             a,c=span*i/8,span*(i+1)/8
-            start=-off-(.05 if -1 in b.wings else .252)
-            end=off+(.05 if 1 in b.wings else .252)
+            start=-off-((-.036 if revision>=10 else .05) if -1 in b.wings else .252)
+            end=off+((-.036 if revision>=10 else .05) if 1 in b.wings else .252)
             verts=[(start,half+s*a,b.height(a)-.16),(start,half+s*c,b.height(c)-.16),
                    (start,half+s*c,b.height(c)),(start,half+s*a,b.height(a))]
             stamp(roof,verts if s>0 else verts[::-1],X*(end-start),m['tile'])
@@ -138,7 +138,7 @@ def build(b,g,m,revision):
     slab_roof(b,shell,roof,m,revision)
     if revision>=3:
         from .blacktiles import cover
-        cover(b,g,m)
+        cover(b,g,m,revision)
     b.fit(shell,'粉墙与封火山墙',g)
     b.fit(wood,'檐廊与牖',g)
     b.fit(roof,'屋瓦与长脊',g)

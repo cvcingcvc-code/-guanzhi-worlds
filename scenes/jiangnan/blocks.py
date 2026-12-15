@@ -200,6 +200,9 @@ def compose(sc,revision,m):
             for i in range(1,len(QUAYS)-2):
                 if i==5:continue
                 house(Bay(side,i),homes,m)
+    if revision>=10:
+        from .hinterland import distant
+        distant(group("06 · 里巷"),m)
     if revision>=4:
         from .quay import build as stones
         stones(quay,m)

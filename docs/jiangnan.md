@@ -36,3 +36,18 @@ scripts/cloud.sh scripts/river.py build/start-color J-water J-high J-cabin
 **J08 · 水汽留在第二进**　J07 中段桥肩发灰，桥洞后看不到物体，船篷内外过于接近。先把雾的衰减拉向第二进，天空改为稍冷的青灰，调整阳光强度和角度。固定[东廊](../evidence/jiangnan/J08/J-east.png)、[顺水](../evidence/jiangnan/J08/J-lane.png)与[原低机位](../evidence/jiangnan/J08/J-water.png)。桥内弧和石栏恢复层次，水底青色落得住，船头却失去一些反光，东廊正对桥后的白色破口。暂用新天光，优先试暖窗。
 
 **J09 · 窗火隔岸**　J08 两岸窗格明度相同，水面缺暖色，洞后仍有亮口。先按铺面、楼层和开间分别安排灯色与熄灯的旧窗纸。[顺水试片](../evidence/jiangnan/J09/J-lane.png)能读出桥后的倒影和左岸较早亮灯的两扇窗，另一侧沿岸只选少量窗格。[东廊](../evidence/jiangnan/J09/J-east.png)的船篷内仍然漆黑，拱洞内有一列齿状破口。暖色留在这些位置，后续用实构窗棂拆散平面。
+
+**J10 · 北埠与后街**　J09 拱洞透天，左岸近远两栋间有白缝，封火墙上跨了一条屋面暗线。沿第二道弯水布置北埠，两侧补入后街，封火墙处把瓦与檐板内收。比较[东廊](../evidence/jiangnan/J10/J-east.png)和[顺水](../evidence/jiangnan/J10b/J-lane.png)，桥弧下终于有收尾，暗线退掉。按[九条实测射线](../evidence/jiangnan/J10/rays.json)，原破口中 325–346 列的四条光线命中约 68 米外的白墙，低处落在青砖上。旁边细密的暗线是约 41 米处的西九檐廊，有些过细。白墙上空，须继续做墙面和侧窗。
+
+## 第二十二次复盘 · J06–J10
+
+| 原薄雾 | 减雾见缺口 | 后街和窗火 |
+|---|---|---|
+| ![](../evidence/jiangnan/J07/J-east.png) | ![](../evidence/jiangnan/J08/J-east.png) | ![](../evidence/jiangnan/J10/J-east.png) |
+
+保留 jade 作为制作灯位，主要从[顺水](../evidence/jiangnan/J10b/J-lane.png)和东廊看。另看[原低机](../evidence/jiangnan/J10b/J-water.png)、[向南回望](../evidence/jiangnan/J10b/J-window.png)、[船头](../evidence/jiangnan/J10b/J-cabin.png)。乌篷下是从头封至尾的整块假甲板，舷缘断开、篷身没有厚度，船与水的暗部失去层次。优先为船拆出实舱、舷板和扣篷，先让近机位成立。
+
+```bash
+scripts/cloud.sh scripts/river.py build/north J-east --revision 10 --sky jade --save
+scripts/cloud.sh scripts/pick_surface.py build/north/J10.blend build/north build/north/rays.json 84 313,171 314,172 325,171 330,173 338,176 346,179 329,196 64,161 110,82
+```
