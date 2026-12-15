@@ -75,3 +75,12 @@ scripts/cloud.sh scripts/audit_frames.py build/skiff-compare build/skiff-plates
 [可编辑 Skiff](snapshots/Skiff.json) · [分件矩阵](../showcase/breakdown/skiff/run.json) · [出图记录](../showcase/breakdown/skiff/frames.jsonl)
 
 两次 Cycles CPU 同机位各 20 样、4 次反弹。展开后能沿着船首提灯找见横桩和铜环，从船侧看到三段篷的搭接方向。输出保留透明通道，适合放在浅灰或米白纸色上。
+
+[独立回读与像素核对](../showcase/breakdown/skiff/verify.json) · 从证据分支取回 2,660,201 字节的 Skiff.blend，与生成时的工程逐字节比对，重新打开后复核装配矩阵和外框。重渲第 48 帧 1280 × 1382，PNG 文件因元数据不同而摘要不同，四通道解码后差异 0 像素。只核验了这一个高清帧的逐像素重现。
+
+```bash
+python3 scripts/restore.py Skiff
+scripts/cloud.sh scripts/skiff_view.py build/check-boat
+scripts/cloud.sh scripts/audit_frames.py build/check-boat
+scripts/cloud.sh scripts/verify_pixels.py showcase/breakdown/skiff/skiff-48.png build/check-boat/skiff-48.png build/check-boat/verify.json
+```
