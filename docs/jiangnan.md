@@ -262,3 +262,5 @@ scripts/cloud.sh scripts/receive.py J50 49544811295 88dee9d250c66ac8a4270d9826a7
 **J52 · 出桥看两岸**　原固定机位会切船头，西岸茶寮在边缘，灯笼和柱的相对位置没有变化。把过桥后的第二条轨道放在东廊旁，先看[近灯和船头](../evidence/jiangnan/J52/J-stern-0001.png)，从[主画面](../evidence/jiangnan/J52/J-stern-0084.png)经过，退到[茶寮与左岸](../evidence/jiangnan/J52/J-stern-0168.png)展开。左侧前进方向留白最小仍有 21.6%，[船和画框](../evidence/jiangnan/J52/voyage.json)及[相机路径](../evidence/jiangnan/J52/trajectory.json)检查通过。但最后右侧还剩小半盏灯，远楼似乎要压到桥栏，茶寮左边刚好收住。留前半段，改后半段的抬高和向左转幅。代码同时登记两条待对比的跟拍候选。
 
 **J53 · 让斗笠走在亮处**　J51 的斗笠叠进拱石、后段船头偏右，前后船篷一直相互遮挡。相机更快地离开西岸向河心走，后半段稍抬高。看[起](../evidence/jiangnan/J53/J-archway-0001.png)、[中](../evidence/jiangnan/J53/J-archway-0084.png)和[收](../evidence/jiangnan/J53/J-archway-0168.png)。结尾能看到船舱内的帘子和舱板，斗笠大半落在青灰色的后景中，但尖端还贴着拱石，底边几乎触到船头，右缘留下半盏灯。采用横移，进一步后退和变焦段以留出水面。
+
+**J54 · 灯出画**　J52 右上压着半盏灯，远楼首层贴着桥肩，水面在尾帧下部缺少转向的亮线。保持前半段，过了 84 帧再抬高、向左移视线。只重拍[126 帧](../evidence/jiangnan/J54/J-stern-0126.png)和[168 帧](../evidence/jiangnan/J54/J-stern-0168.png)。前一张近灯仍完整，后一张它已经退出，留下更远的檐灯。桥与楼仍在上下相接，但楼顶与天空分开，水映白墙成了从桥洞到船头的曲线。船身下方可见的水面变少。留下这个收尾，另验全段投影。
