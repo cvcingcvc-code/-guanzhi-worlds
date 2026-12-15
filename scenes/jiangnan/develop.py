@@ -49,6 +49,9 @@ def add_layers(sc,old,opts):
     if old<56<=rev:
         from .rain import fine_mist
         fine_mist(sc)
+    if old<61<=rev:
+        from .kettle import close_up
+        close_up(sc,rev)
 
 
 def apply(sc,opts,shots,base,signature):
