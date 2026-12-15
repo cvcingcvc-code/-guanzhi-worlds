@@ -52,6 +52,9 @@ def add_layers(sc,old,opts):
     if old<61<=rev:
         from .kettle import close_up
         close_up(sc,rev)
+    if old<69<=rev and opts.shots==["J-after"]:
+        from .steam import steam
+        steam(sc)
 
 
 def apply(sc,opts,shots,base,signature):
@@ -79,7 +82,7 @@ def apply(sc,opts,shots,base,signature):
         cam.data.clip_end=350.
         cam.location=eye
         aim(cam,target)
-    for key in ['J-sip','J-seat','J-willow']:
+    for key in ['J-sip','J-seat','J-willow','J-after']:
         if key not in opts.shots:continue
         from meshkit import V
         from .village import Lot

@@ -24,6 +24,9 @@ def viewpoint(shot,t,variation):
         if variation>=67:
             target.z+=.129
             lens=30.52
+        if variation>=70:
+            target.z+=.089
+            lens=32.343
     elif shot=='J-stern':
         # Opposing dolly leaves space ahead of the boat on the left of frame.
         eye=V((3.306-.887*s-.577*s*s,-14.43-.968*s-.21*s*s,1.775-.163*s))
