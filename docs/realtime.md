@@ -526,3 +526,11 @@ node web/tests/static.mjs build/fixed-hall gallery standard 848 12
 node web/tests/static-compare.mjs
 # 在最后传入旧版 index.js 路径用同一套资产复测。W40 发布输入见提交 7206bc2。
 ```
+
+### W41 回归 · 在同一份包中连续运行九组测试
+
+[入口、浏览器版本和构建摘要](../evidence/web/contract/browser08/viewer.json)中 selection 为空，表示未按用例筛选。实际使用 Chromium 156.0.8078.79，服务只监听云容器环回地址。以下测试在同一次命令中均通过。触控采用浏览器设备模拟，跨站使用本机不同源，不能据此推断真机帧率或公网下载时间。
+
+- [手动取景、天气、全屏与调整大小](../evidence/web/contract/browser08/input.json)，[切换与销毁](../evidence/web/contract/browser08/switch.json)，[无 GPU 或缺资源时退回展示图](../evidence/web/contract/browser08/fallback.json)，[双指捏合与放大](../evidence/web/contract/browser08/touch.json)。
+- [跨域加载与资源复用](../evidence/web/contract/browser08/foreign.json)，[不同源 iframe 的握手和拒绝无效指令](../evidence/web/contract/browser08/embed.json)，[JS 和 iframe 并排运行及重建](../evidence/web/contract/browser08/example.json)。
+- [离开屏幕后停止推进](../evidence/web/contract/browser08/visibility.json)，[反复换镜后的内存与释放](../evidence/web/contract/browser08/release.json)。最后清空挂载节点。浏览器自身保留的缓存和进程内存不能等同于尚存的实例。
