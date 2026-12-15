@@ -72,3 +72,4 @@
 - 2026-12-15 · P8 [W06–W10 复盘](realtime.md)。雪檐、雁群实例、水纹和雨线。完成双景六个机位的[两档模型](../web/assets/)，继续测试光色与组件。
 - 2026-12-15 · P8 [W11 实测图](realtime.md)，看中轴与灯廊的转角和光色。P7 东廊新增[第 1–28 帧](motion-river.md)。
 - 2026-12-15 · P8 [W11–15 复盘](realtime.md)保留双档 WebGL 和 CPU 光栅器，校核三雪景。P9 [江南材质](materials.md)独立复拍通过，[工程](snapshots/PaletteJ.json)可恢复。
+- 2026-12-15 · P7 [茶席高清](../showcase/stills/#隔水问茶--雨后茶席)，[J81–82 补光复查](jiangnan.md)。P9 [M01–M05 复盘](structure.md)，七组小船构件在原位和拆开后通过边界检查。

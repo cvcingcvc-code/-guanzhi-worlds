@@ -432,3 +432,22 @@ J76–78 的 R04 更适合拱下的黑木。与东岸远景相比，船头近很
 #### J80 高清复核
 
 [原图](../showcase/stills/river/J80/J-after.png)检查木盘右前角、木盘左后角、桥上栏板。斜接缝的颜色随木纹转向，桥头在焦外仍有深浅差，未发现 J72 的黑方块和密集亮粒。原图倒影稍绿，茶席、石壁、篷灯都偏暖，虚焦灯比杯盏亮。沿用[东廊 R02](../showcase/stills/river/J80print/J-after.png)后河面回蓝，壶和茶的饱和度分开，盘内暗木略深。右边的船灯仍是最亮处，顺着壶嘴能看过去，保留。光照的两档 WebP 以同一套 R02 为准，原 PNG 单独保留。
+
+## J81–82 · 让补光随船过桥
+
+[J70 的第一段连续实渲](../evidence/motion/pilots/J70/bridge-test.mp4)让右拱面突然发亮，舟子颈后与斗笠几乎同色，几帧雨线比远窗更亮。先解决随船移动的三角白斑。固定第 103 帧，1280 × 720 中取左上 (492,174) 开始的 433 × 269。12 样、3 次反弹、种子 3527，三次都用 J70 原相机和原动作。裁边会影响降噪器看得到的像素，比较只在三张相同裁边的原图间做。
+
+|J70 原布光|J81 关掉补光|J82 收小并移近|
+|---|---|---|
+|![桥边白斑](../evidence/jiangnan/light/J70/arch-0103.png)|![全关](../evidence/jiangnan/light/J81/arch-0103.png)|![收光](../evidence/jiangnan/light/J82/arch-0103.png)|
+
+- J81 只关掉父级在船上的“船尾 · 对岸漫反光”。亮斑随即消失，但帽檐、领口、肩上蓑衣几乎成一团，篷最左侧边线也淡。保留这张隔离原因，继续调整灯位。
+- J82 把直径 2.12 米、23.7 W 改成 0.923 米、5.844 W，向中线移 0.985 米同时下调 0.401 米，重新朝向舟子。石面与暗拱平顺，帽檐下留有一小道暖光，肩上的细纹更清楚。亮雾仍是轮廓最主要的衬底。保留 J82 继续校验，整段必须用同一套光。
+- 云端 [168 帧扫描](../scripts/arch_light.py)每帧测灯盘的中心和四圈共 385 个点，桥厚左右各外扩 0.224 米，两轴各向内收 0.035 米。这个距离是椭圆近似的保守余量，只反映整数帧的采样位置。[J70](../evidence/jiangnan/light/J70/sweep.json) 有 131 帧越过预留范围，不代表这 131 帧都有可见瑕疵。[J82](../evidence/jiangnan/light/J82/sweep.json) 0 帧越界，最小余量 0.169 米。[J56](../evidence/jiangnan/light/J56/sweep.json) 走另一段水路，灯盘全程在桥体范围之外，沿用原方案。
+
+```bash
+python3 scripts/restore.py J70 J56
+scripts/cloud.sh scripts/arch_light.py build/arch-local
+scripts/cloud.sh scripts/arch_light.py build/stern-local --source J56 --variants 70 --frames
+scripts/cloud.sh scripts/river.py build/through J-archway --id J82 --revision 82 --width 608 --samples 5 --bounces 3 --sky brook --base J70 --save --frames 84,103,168,1
+```

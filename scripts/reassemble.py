@@ -67,7 +67,7 @@ def materialize(name,entry,dest):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
-    parser.add_argument('name',choices=['S55','S82','S85','J56','J70'])
+    parser.add_argument('name',choices=['S55','S82','S85','J56','J70','J82'])
     parser.add_argument('--to',type=Path,help='Offline, requires a fetched codex/s03-evidence ref')
     parser.add_argument('--runs',nargs='+',type=int)
     args=parser.parse_args()

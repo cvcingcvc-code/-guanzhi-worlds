@@ -71,6 +71,24 @@ def apply(sc,opts,shots,base,signature):
     old=settings['revision']
     if old<30 or old>opts.revision or settings['grey'] or sc.name.split(' ')[0]!=base:
         raise ValueError((sc.name,base,old))
+    if opts.revision in (81,82):
+        # Preserve the exact camera/action data from the inspected 32-frame take.
+        if (base!='J70' or opts.shots!=['J-archway'] or settings['station']!=opts.station or
+            opts.sky not in (None,settings['sky'])):raise ValueError('Expected original J70 dolly and light')
+        from arch_light import adjust
+        light=adjust(sc,opts.revision)
+        sc.name=opts.id+' · 烟雨江南'
+        sc.render.resolution_x=opts.width
+        sc.render.resolution_y=round(opts.width*9/16)
+        sc.cycles.samples=opts.samples
+        sc.cycles.max_bounces=opts.bounces
+        sc.render.use_persistent_data=True
+        settings.update(base=base,source_sha256=signature,revision=opts.revision,
+            bounce=dict(position=list(light.location),diameter=light.data.size,watts=light.data.energy,
+                        hidden=light.hide_render))
+        sc['settings']=json.dumps(settings,ensure_ascii=False)
+        bpy.context.view_layer.update()
+        return sc
     if opts.station is not None and opts.station!=settings['station']:
         from .wake import restation
         restation(sc,opts.station)
