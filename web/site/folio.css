@@ -133,6 +133,7 @@ body:has(.reader[open]){overflow:hidden}
 .reader::backdrop{background:#060e10e8}
 .reader [hidden]{display:none!important}
 .read-head,.read-foot{display:flex;align-items:center;gap:18px;padding:14px 0 16px;justify-content:space-between}
+.read-head{position:sticky;top:0;z-index:6;background:#111717}
 .reader #page-title{font-size:21px}
 .reader .close,#turn button{width:40px;height:40px;display:grid;place-items:center}
 .close svg{width:22px;height:22px}
@@ -146,6 +147,17 @@ body:has(.reader[open]){overflow:hidden}
 .reader[data-kind=detail]{width:min(94vw,1220px)}
 .sheet{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:clamp(10px,3vw,52px);padding:clamp(20px,3.5vw,58px);color:var(--graphite)}
 .sheet>img{display:block;min-width:0;max-height:min(60dvh,726px);width:100%;height:auto;object-fit:contain}
+.assembly{min-width:0}
+.assembly-stage{position:relative}
+.assembly-stage img,.assembly-stage video{display:block;object-fit:contain;width:100%;height:min(56dvh,665px)}
+.assembly-stage video{position:absolute;top:0;left:0}
+.assembly-stage .conceal{visibility:hidden}
+.assembly-controls{max-width:430px;display:flex;gap:1em;align-items:center;justify-content:center;
+  padding-top:8px;margin:8px auto 0;border-top:1px solid var(--rule);min-height:42px}
+.assembly-controls button{width:5em;height:42px;color:var(--red);font-size:14px;letter-spacing:.05em;font-weight:500}
+.assembly-controls input{margin:0;width:0;flex:1;min-width:0;height:42px;accent-color:var(--red);cursor:ew-resize;touch-action:pan-y}
+.assembly-controls input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.assembly-count{font:italic 15px Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap;color:#535952}
 .sheet.material{grid-template-columns:1.8fr 1fr}
 .sheet h3{font-size:clamp(21px,2.1vw,34px);letter-spacing:.06em}
 .sheet ol{margin:1.2em 0 .5em;list-style:none;counter-reset:sections}
@@ -157,6 +169,8 @@ body:has(.reader[open]){overflow:hidden}
 @media (max-width:850px) and (orientation:portrait){
   .sheet,.sheet.material{display:block;padding:clamp(14px,4vw,26px)}
   .sheet>img{max-height:47dvh}
+  .assembly-stage img,.assembly-stage video{height:43dvh}
+  .assembly-controls{margin-top:0;gap:8px;padding-top:3px}
   .sheet figcaption{border-top:1px solid var(--rule);margin-top:1.15em;padding-top:1em}
   .sheet li{padding-bottom:.8em}
 }
@@ -256,6 +270,10 @@ body:has(.reader[open]){overflow:hidden}
   .sheet .action-link{margin-left:2.7em;font-size:13px;min-height:34px}
   .sheet>img{max-height:72dvh}
   .reader{max-height:98dvh;padding:0 10px}
+  .sheet.parts{align-items:start;grid-template-columns:1fr 1.16fr}
+  .sheet .assembly{position:sticky;top:56px}
+  .assembly-stage img,.assembly-stage video{height:52dvh}
+  .assembly-controls{margin-top:4px;padding-top:0;gap:6px}
   .read-head,.read-foot{padding:2px 0;gap:3px}
   .read-head #page-title{font-size:16px}
   .reader .read-foot #context{display:none}

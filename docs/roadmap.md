@@ -81,3 +81,4 @@
 - 2026-12-16 · P7 [J83 高清](../showcase/stills/river/J83print/J-after.png)与 [W27 实测](realtime.md)。P9 明间做完 [M06–M09](structure.md)，[F04](exhibition.md) 用真实双实例复核挂载。
 - 2026-12-16 · P8 [W28–W30 及第六次复盘](realtime.md)，J82 近灯石面与桥后远岸分开取光。P9 [明间工程](snapshots/Mingjian.json)异目录重开，[末帧复算](../showcase/breakdown/mingjian/verify.json)通过。
 - 2026-12-16 · P8 [W31–W33](realtime.md)，过桥与东廊独立渲染天光。证据中保留石望柱虚边、柳丝和远山重影的原始对照。
+- 2026-12-16 · P8 [第七次复盘](realtime.md)，六镜十八个姿态的内核输出一致。P9 [M10 分件复盘](structure.md)，[F05 首次逐帧问题与四档复测](exhibition.md)。P7 东廊已收 1–137 帧。

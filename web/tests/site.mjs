@@ -15,6 +15,7 @@ const editions=await import(new URL('catalogue.js',room))
 await mkdir(dest,{recursive:true})
 async function portrait(name,width,height,touch=false){
   const page=await browser.newPage({viewport:{width,height},isMobile:touch,hasTouch:touch,reducedMotion:'reduce',locale:'zh-CN'})
+  page.setDefaultTimeout(120000)
   const errors=diagnostics(page)
   const count=server.requests.length
   const $=id=>page.locator(id)
@@ -102,7 +103,49 @@ async function portrait(name,width,height,touch=false){
       await settle('#content img')
       assert.equal(await $('.reader').getAttribute('data-kind'),'detail')
       if(id==='skiff')await shot('skiff')
+      if(editions.studies[id]){
+        const meta=editions.studies[id]
+        const bar=$('.assembly input')
+        const seek=async key=>{
+          await bar.focus()
+          await page.keyboard.press(key)
+          await page.waitForFunction(()=>{
+            const v=document.querySelector('.assembly video')
+            const index=Number(document.querySelector('.assembly input').value)
+            return v.readyState>1&&!v.seeking&&v.paused&&Math.floor(v.currentTime*24)===index
+          })
+          return bar.inputValue()
+        }
+        assert.equal(await bar.inputValue(),'47')
+        assert.equal(await $('.assembly video').getAttribute('src'),null)
+        assert.equal(await seek('Home'),'0')
+        assert.equal(await seek('ArrowRight'),'1')
+        const reading=await $('.assembly video').evaluate(v=>[v.videoWidth,v.videoHeight,v.duration])
+        assert.deepEqual(reading,[meta.width,meta.height,2])
+        // Drag to an intermediate position without relying on real-time playback speed.
+        await bar.evaluate(e=>{e.value='23';e.dispatchEvent(new Event('input',{bubbles:true}))})
+        await page.waitForFunction(()=>{
+          const v=document.querySelector('.assembly video')
+          return !v.seeking&&v.readyState>1&&Math.floor(v.currentTime*24)===23
+        })
+        await shot(id+'-half')
+        await click('.assembly-controls button')
+        await page.waitForFunction(()=>{
+          const v=document.querySelector('.assembly video')
+          return v.ended&&v.hidden&&Number(document.querySelector('.assembly input').value)===47
+        })
+        const position=await $('.reader').evaluate(el=>{
+          el.scrollTop=el.scrollHeight
+          return {distance:el.scrollTop,close:document.querySelector('#exit').getBoundingClientRect().top}
+        })
+        assert.ok(position.close>=0&&position.close<height-20)
+        await jump('.assembly')
+        await click('.assembly-controls button')
+        await page.waitForFunction(()=>{const v=document.querySelector('.assembly video');return !v.paused&&!v.hidden})
+        ;(report.studies??=[]).push({id,reading,position})
+      }
       await close()
+      await $('#content video').waitFor({state:'detached'})
     }
     await jump('.exploded')
     await shot('breakdown')

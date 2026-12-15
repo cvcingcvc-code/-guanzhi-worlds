@@ -41,3 +41,17 @@
 用真实 [example.html](../web/example.html) 在同一个 390 × 844 浏览器窗口里挂载两个实例。首先分别等中轴和东廊可交互，再分开点击组件和 iframe 外的按钮。原例能够切换但销毁后仍留 332 像素高的黑框，状态词为英文，继续点按钮时两边的回应不一致。先收起已销毁的子页，保留控制和中文重挂提示，装回时等子页重新报告高度。
 
 [复测](../evidence/web/contract/browser07/example.json)中 JavaScript 组件从中轴切到灯廊，iframe 仍在东廊。子页切听雨桥时灯廊也不受影响。两边暂停、继续、销毁、销毁后误点、重新挂载都通过。子页销毁后高度从 332 降到 0 像素，两端重挂回到原镜头。[组件实图](../evidence/web/contract/browser07/example-js.png)与[子页实图](../evidence/web/contract/browser07/example-frame.png)。
+
+## F05 · 暂停和逐帧查看构件
+
+|首次直接拖动时的失败|同一位置的第 24 帧|
+|---|---|
+|![空白](../evidence/web/folio/seek/first-seek.png)|![第 24 帧](../evidence/web/folio/seek/desk-skiff-half.png)|
+
+单看分件图很难判断篷席怎么装回弯弓，自动播放会抢走阅读时间，竖屏要让滑杆和图同时看见。先给原图加播放、暂停、帧号和可用方向键控制的原生滑杆。用 [M10 的第一版拆解片](https://github.com/cvcingcvc-code/-guanzhi-worlds/blob/21ff641/showcase/films/studies/skiff/skiff.mp4)实测，第一次从静帧按 Home 会白屏。Chromium 的 [loadstart 后直接 suspend](../evidence/web/folio/seek/probe-study-before.log)，没有请求影片。改成首次播放或拖动时才交给浏览器加载，首帧就绪前保留大图。同样按 Home，[已解码并停在第 1 帧](../evidence/web/folio/seek/probe-study-after.log)。上图右侧继续跳至第 24 帧。片尾回到原分辨率展图，再次点击从头播放。
+
+[四档记录](../evidence/web/folio/seek/check.json)都通过了首屏无模型与影片请求、静帧选图、滑杆、Home 和右键逐帧、跳至中途、播放到尾、重播中关闭、回到三维和资源销毁。分别是 [1440 × 900](../evidence/web/folio/seek/desk.json)、[390 × 844](../evidence/web/folio/seek/pocket.json)、[320 × 700](../evidence/web/folio/seek/small.json)、[844 × 390](../evidence/web/folio/seek/wide.json)。后三项为模拟触屏。该次只接入小船与 S70 试片。明间的连续片和最后剪辑另验。
+
+### 展页第一次五轮复盘 · F01–F05
+
+首屏留给真实作品，重资源在观众操作后进入。拆解在[窄竖屏](../evidence/web/folio/seek/small-skiff-half.png)能先看运动再读文字，[横屏](../evidence/web/folio/seek/wide-skiff-half.png)无需上下找滑杆。真实点击暴露了空框与首次拖动两个问题。下一组查两项分件、切换时停止旧片、完整放映顺序与加载成本。

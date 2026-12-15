@@ -1,6 +1,6 @@
 """Derive portfolio WebPs only from verified originals. Do not modify the source folder."""
 from pathlib import Path
-import sys,json,hashlib,io
+import sys,json,hashlib,io,argparse
 from PIL import Image,features,__version__
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -15,7 +15,7 @@ PLATES={
     'court-model':('breakdown/snow/model','A-rise.png',1280),
     'canal-old':('breakdown/river/J00-clay','J-stern-study.png',1280),
     'canal-model':('breakdown/river/J56-clay','J-stern-study.png',1280),
-    'joinery':('breakdown/layers','bay.png',806),
+    'joinery':('breakdown/mingjian','bay-48.png',806),
     'skiff':('breakdown/skiff','skiff-48.png',924),
     'snow-surface':('breakdown/swatch-snow','Enamel.png',1120),
     'river-surface':('breakdown/swatch-river','Enamel.png',1120)
@@ -30,8 +30,8 @@ def publish(path,data):
         with path.open('xb') as f:f.write(data)
 
 
-def stage():
-    out=ROOT/'web/plates'
+def stage(destination):
+    out=destination/'web/plates'
     files={}
     rows={}
     for key,(src,stem,width) in PLATES.items():
@@ -65,7 +65,10 @@ def stage():
             checks.append(dict(key=key,final=finished['sha256'],source=ref['sha256'],**{
                 tag:ref[tag] for tag in ('eye','rotation','lens','shift')}))
     result=dict(pillow=__version__,libwebp=features.version('webp'),quality=91,method=5,alignment=checks,files=files)
-    publish(ROOT/'evidence/web/plates.json',(json.dumps(result,indent=2)+'\n').encode())
+    publish(destination/'evidence/web/plates.json',(json.dumps(result,indent=2)+'\n').encode())
 
 
-if __name__=='__main__':stage()
+if __name__=='__main__':
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('--destination',type=Path,default=ROOT)
+    stage(**vars(cli.parse_args()))

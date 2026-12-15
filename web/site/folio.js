@@ -1,4 +1,4 @@
-import { artwork, films, sizes, lenses } from './catalogue.js'
+import { artwork, films, sizes, lenses, studies } from './catalogue.js'
 
 const $=selector=>document.querySelector(selector)
 const all=selector=>Array.from(document.querySelectorAll(selector))
@@ -200,6 +200,91 @@ const details={
     ]
   }
 }
+// Keep the large original print until someone asks to play or seek. The two studies
+// have true static ends, so the last frame can return to the higher resolution plate.
+function assembly(poster,clip){
+  const box=element('div','assembly'),stage=element('div','assembly-stage')
+  const video=element('video'),controls=element('div','assembly-controls')
+  const play=element('button','','播放拆解')
+  const track=element('input'),counter=element('span','assembly-count')
+  const last=clip.frames-1
+  const ticket=generation
+  video.playsInline=true
+  video.muted=true
+  video.preload='none'
+  video.setAttribute('aria-label',clip.title)
+  video.hidden=true
+  track.type='range'
+  track.min='0'
+  track.max=String(last)
+  track.setAttribute('aria-label',clip.title+'逐帧查看')
+  function index(frame){
+    track.value=String(frame)
+    counter.textContent=String(frame+1).padStart(2,'0')+' / '+clip.frames
+    track.setAttribute('aria-valuetext','第 '+(frame+1)+' 帧，共 '+clip.frames+' 帧')
+  }
+  function showPrint(print){
+    poster.classList.toggle('conceal',!print)
+    video.hidden=print
+  }
+  function prepare(){
+    if(video.hasAttribute('src'))return
+    // A paused first seek must be able to decode. Do not request any bytes before intent.
+    video.preload='auto'
+    video.src=clip.src
+    video.load()
+  }
+  function seek(frame){
+    video.pause()
+    index(frame)
+    showPrint(frame===last||video.readyState<2)
+    play.textContent=frame===last?'播放拆解':'继续播放'
+    if(frame===last)return
+    prepare()
+    video.currentTime=(frame+.25)/clip.fps
+  }
+  let currentTick=0
+  function update(){
+    if(ticket!==generation||video.paused||video.ended)return
+    index(Math.min(last,Math.floor(video.currentTime*clip.fps)))
+    currentTick=requestAnimationFrame(update)
+  }
+  play.onclick=()=>{
+    if(!video.paused){
+      seek(Math.min(last,Math.floor(video.currentTime*clip.fps)))
+      return
+    }
+    prepare()
+    if(track.valueAsNumber===last)video.currentTime=0
+    if(video.readyState>1)showPrint(false)
+    video.play().catch(()=>{
+      if(ticket===generation&&!video.error)play.textContent='继续播放'
+    })
+  }
+  track.oninput=()=>seek(track.valueAsNumber)
+  video.onseeked=()=>{
+    if(ticket===generation&&track.valueAsNumber!==last)showPrint(false)
+  }
+  video.onplaying=()=>{
+    if(ticket!==generation)return
+    showPrint(false)
+    cancelAnimationFrame(currentTick)
+    play.textContent='暂停'
+    update()
+  }
+  video.onended=()=>seek(last)
+  video.onerror=()=>{
+    if(ticket!==generation)return
+    showPrint(true)
+    controls.replaceChildren(element('p','','浏览器无法播放拆解动画，现展示完整分件图。'))
+  }
+  index(last)
+  stage.append(poster,video)
+  controls.append(play,track,counter)
+  box.append(stage,controls)
+  return box
+}
+
 function detail(key){
   const entry=details[key]
   const object=!key.endsWith('-surface')
@@ -217,7 +302,8 @@ function detail(key){
   button.append(glyph('out'))
   button.onclick=()=>{detail(entry.related);$('#exit').focus()}
   caption.append(list,button)
-  sheet.append(illustration('./plates/'+key+'.webp',entry.alt),caption)
+  const plate=illustration('./plates/'+key+'.webp',entry.alt)
+  sheet.append(studies[key]?assembly(plate,studies[key]):plate,caption)
   content.append(sheet)
 }
 for(const b of all('[data-study-image]'))b.onclick=()=>detail(b.dataset.studyImage)
