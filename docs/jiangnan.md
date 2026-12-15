@@ -28,3 +28,5 @@ scripts/cloud.sh scripts/river.py build/start-color J-water J-high J-cabin
 | ![](../evidence/jiangnan/J00a/J-water.png) | ![](../evidence/jiangnan/J03/J-water.png) | ![](../evidence/jiangnan/J05/J-water.png) |
 
 留用眼平主视角和转弯后的背街，暂不沿用原来的高视点。水面有反射之后必须先解决船头过暗、白墙缺少远近和桥体压住船篷的问题，再确定灯与门窗在画面的面积。下一轮按实景相同条件加天光和薄雾，校正构图。
+
+**J06 · 雨后天光**　[原图](../evidence/jiangnan/J05/J-water.png)的桥、篷和门廊暗成一片，天色只有纯色，反射内没有高亮。用有方向的软光、分层云天及随距离衰减的水汽，镜面也接入天穹。保持相机与几何不变。[新图](../evidence/jiangnan/J06/J-water.png)的水线、桩头和拱底分开了，窗前有了天光。但桥洞后的铺面几乎被吞没，右岸太灰，桥拱和船篷轮廓相接。先用这一光线测试机位。

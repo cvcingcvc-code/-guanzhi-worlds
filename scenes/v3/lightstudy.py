@@ -22,10 +22,10 @@ MOODS={w['key']:w for w in (
     weather('Sun',(.209,.372,.649),12,-112,(1,.653,.339),6.632,2.006,.064,
             (.789,.692,.598),.00256,.784,1.149,.756,(.072,.199,.443),(.982,.739,.537)),
 )}
-def sky(sc,w):
+def sky(sc,w,key=None):
     el,az=map(radians,(w['elevation'],w['azimuth']))
     sun=V((sin(az)*cos(el),cos(az)*cos(el),sin(el)))
-    key=bpy.data.objects['Winter key']
+    if key is None:key=bpy.data.objects['Winter key']
     key.location=sun*162
     key.data.energy=w['power']
     key.data.color=w['direct']

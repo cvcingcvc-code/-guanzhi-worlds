@@ -66,7 +66,11 @@ def create(opts):
         ob.location=eye
         aim(ob,target)
     sc.camera=bpy.data.objects[opts.shots[0]]
-    sc['settings']=json.dumps(dict(revision=opts.revision,fps=24,grey=opts.grey),ensure_ascii=False)
+    settings=dict(revision=opts.revision,fps=24,grey=opts.grey,sky=opts.sky)
+    if opts.revision>=6:
+        from jiangnan.monsoon import light
+        light(sc,mats,day,settings)
+    sc['settings']=json.dumps(settings,ensure_ascii=False)
     if opts.grey:
         from plates import clay
         clay(sc,[-45.,32.])
@@ -80,6 +84,7 @@ def main():
     cli.add_argument('shots',nargs='+',choices=list(SHOTS))
     cli.add_argument('--revision',type=int,default=0)
     cli.add_argument('--id')
+    cli.add_argument('--sky',default='pearl')
     cli.add_argument('--frames',default='84')
     cli.add_argument('--width',type=int,default=608)
     cli.add_argument('--samples',type=int,default=5)
