@@ -4,7 +4,7 @@ from .kettle import TRAY
 from .village import Lot
 
 
-def steam(sc,strength=4.16):
+def steam(sc,strength=4.16,drift=False):
     m=bpy.data.materials.new('白气 · 水汽')
     m.use_nodes=True
     t=m.node_tree
@@ -45,12 +45,12 @@ def steam(sc,strength=4.16):
     offset=vector('MULTIPLY',offset,(.054,.047,.03),-1197,317)
     centre=vector('ADD',p,offset,-899,353)
     sway=node('CombineXYZ',-1326,-434)
-    feed(sway,0,math('MULTIPLY',z,-.143,-1718,-502))
-    feed(sway,1,math('MULTIPLY',math('SINE',math('MULTIPLY',z,42.,-1752,-747),0.,-1538,-726),.014,-1313,-731))
+    feed(sway,0,math('MULTIPLY',z,-.241 if drift else -.143,-1718,-502))
+    feed(sway,1,math('MULTIPLY',math('SINE',math('MULTIPLY',z,51.36 if drift else 42.,-1752,-747),0.,-1538,-726),.0172 if drift else .014,-1313,-731))
     centre=vector('ADD',centre,sway.outputs[0],-711,295)
     axis=vector('MULTIPLY',centre,(1.,1.,0.),-510,231)
     radius=vector('LENGTH',axis,None,-284,314)
-    size=math('ADD',math('MULTIPLY',z,.054,-902,-224),.021,-608,-213)
+    size=math('ADD',math('MULTIPLY',z,.0394 if drift else .054,-902,-224),.0183 if drift else .021,-608,-213)
     body=ramp(radius,.002,size,-77,288)
     lift=ramp(z,.056,.235,-227,-316)
     falloff=math('MULTIPLY',body,lift,178,86)
