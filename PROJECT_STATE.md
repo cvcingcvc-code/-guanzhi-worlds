@@ -9,6 +9,8 @@
 - [网页 W63](docs/realtime.md#小于两个采样点的远岸--w61w63)双景六镜、两档 GLB，复查软件与 WebGL 两条路径同一小窗，暗点消失。[展示站 F10](docs/exhibition.md#展页第二次五轮复盘--f06f10)十一幅，已验证跨列取景。替换了两幅静帧，最终整站需和[组件](web/README.md)联测。[W70](docs/realtime.md#第十四次五轮复盘--w66w70)已验证新的宽角投影，J133、J134 还需换入资源，复测加载和帧率。
 - [结构与灰模](showcase/breakdown/)、[材质](docs/materials.md)、[声轨](docs/music.md)、[实剪](docs/edit.md)、[答辩 D05](docs/defense.md)、[作品集 Q05](docs/portfolio.md)、[分工与追问](docs/interview.md)。两本均为可复开校样。
 
+[12 份 Blender 工程](showcase/editable/)已从独立对象库和当前检出各恢复一次，逐字节相同。[11 张直出与 1,008 个相机时间点](showcase/editable/poses.json)均已复查。
+
 ## 当前执行
 
 1. 核实实例、工作区与进程后按需恢复。已启动的电影输出先查缺帧，避免第二个进程写同一目录。

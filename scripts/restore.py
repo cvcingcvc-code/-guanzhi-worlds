@@ -38,7 +38,7 @@ def verify(path, entry):
         raise ValueError(f"Size or SHA-256 mismatch. Preserving existing data: {path}")
 
 
-def decode(entry, data):
+def decode(entry, data, *, base_path=None):
     """Verify packed blob and its reconstructed, uncompressed editable project."""
     spec=entry.get("delta")
     check=spec or entry
@@ -49,7 +49,11 @@ def decode(entry, data):
         original,=catalog()[spec["base"]]
         if "delta" in original:
             raise ValueError("A delta base must be self-contained")
-        base=restore(original)
+        if base_path is None:
+            base=restore(original)
+        else:
+            base=Path(base_path)
+            verify(base,original)
         with tempfile.TemporaryDirectory() as tmp:
             raw=Path(tmp)/"base.blend"
             subprocess.run(["zstd","-dq",str(base),"-o",str(raw)],check=True)
