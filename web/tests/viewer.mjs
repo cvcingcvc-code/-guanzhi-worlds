@@ -321,9 +321,12 @@ try{
       const level=await send('setWeather',.65)
       const auto=await send('setAuto',true)
       const pause=await send('pause')
+      const seek=await send('seek',9)
+      const again=await send('seek',9)
+      const rejected=await send('seek',-1)
       const home=await send('reset')
       const final=await send('destroy')
-      return {refuse,invalid,old,village,snow,moved,level,auto,pause,home,final,messages}
+      return {refuse,invalid,old,village,snow,moved,level,auto,pause,seek,again,rejected,home,final,messages}
     })
     assert.equal(result.refuse.ok,false)
     assert.equal(result.invalid.ok,false)
@@ -334,6 +337,9 @@ try{
     assert.equal(result.moved.state.pose.y,.12)
     assert.equal(result.level.state.weather,.65)
     assert.ok(result.auto.state.auto&&result.pause.state.paused)
+    assert.ok(result.seek.ok&&result.seek.state.paused&&result.seek.state.time===9)
+    assert.deepEqual(result.seek.state.pose,result.again.state.pose)
+    assert.ok(!result.rejected.ok&&result.rejected.state.time===9)
     assert.deepEqual(result.home.state.pose,{x:0,y:0,z:0})
     assert.equal(result.final.state.phase,'destroyed')
     assert.ok(result.messages.some(([key,,size])=>key==='height'&&size>300))

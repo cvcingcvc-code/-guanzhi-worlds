@@ -35,7 +35,7 @@ if(origin&&window.parent!==window){
           if(typeof value!=='string')throw new TypeError()
           ok=await viewer[action](value)
           break
-        case 'setWeather':if(!Number.isFinite(value))throw new TypeError();viewer.setWeather(value);break
+        case 'setWeather':case 'seek':if(!Number.isFinite(value))throw new TypeError();viewer[action](value);break
         case 'setPose':
           if(!value||![value.x,value.y,value.z].every(Number.isFinite))throw new TypeError()
           viewer.setPose(value)

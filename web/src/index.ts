@@ -251,6 +251,16 @@ function mount(host:HTMLElement,o:Options) {
     draw()
     update()
   }
+  /** Sample live effects at the supplied time. If auto is enabled, its path also starts at zero. */
+  function seek(seconds:number){
+    current()
+    if(!Number.isFinite(seconds)||seconds<0)throw new RangeError('Time must be finite and non-negative')
+    time=seconds
+    last=0
+    if(state.auto)pose=dolly(state.shot,track=seconds,base)
+    draw()
+    update()
+  }
   function reset(){setPose(origin())}
   function destroy(){
     if(state.phase==='destroyed')return
@@ -338,7 +348,7 @@ function mount(host:HTMLElement,o:Options) {
   canvas.addEventListener('dblclick',reset,subscription)
   reduced.addEventListener('change',e=>{if(e.matches){setAuto(false);pause()}},subscription)
   const ready=load(first)
-  return {ready,setScene,setShot,setQuality,setWeather,pause,resume,setAuto,setPose,reset,fullscreen,
+  return {ready,setScene,setShot,setQuality,setWeather,pause,resume,setAuto,setPose,seek,reset,fullscreen,
           retry:()=>load(state.shot),getState:stats,destroy}
 }
 type Mounted=ReturnType<typeof mount>
@@ -364,7 +374,7 @@ function handle(instance:Mounted|undefined):Viewer{
     getState:()=>instance?instance.getState():structuredClone(last!),
     setShot:shot=>live().setShot(shot),setScene:scene=>live().setScene(scene),setQuality:q=>live().setQuality(q),
     setWeather:value=>live().setWeather(value),setAuto:on=>live().setAuto(on),setPose:p=>live().setPose(p),
-    reset:()=>live().reset(),pause:()=>live().pause(),resume:()=>live().resume(),retry:()=>live().retry(),
+    seek:t=>live().seek(t),reset:()=>live().reset(),pause:()=>live().pause(),resume:()=>live().resume(),retry:()=>live().retry(),
     fullscreen:()=>live().fullscreen()
   }
 }

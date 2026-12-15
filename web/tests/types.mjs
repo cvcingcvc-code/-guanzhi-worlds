@@ -21,6 +21,7 @@ if(isReady){
   ui.setPose(frame)
   ui.setWeather(.55)
   ui.setAuto(false)
+  ui.seek(1.5)
   ui.resume()
   ui.pause()
   await ui.setScene(shots.stern.scene)
