@@ -78,3 +78,4 @@
 - 2026-12-15 · P8 [W24–25 与第五次复盘](realtime.md)，清除天色接缝，实测[双指操作](../evidence/web/contract/browser05/touch.json)。P9 [F01 展示站](exhibition.md)，双景静帧与灰模通过相机比对。
 - 2026-12-16 · P9 [F02–F03](exhibition.md) 新增分件讲解，改横屏取景和入口位置。首轮通过四档宽高，重验操作与连续画面。
 - 2026-12-16 · P7 [J70 与 J82 同秒实拍对照](motion-river.md#j82-同一秒复验)，右拱白斑消失，J56 连续收回 1–109 帧。P8 [W26](realtime.md) 实测雨圈，六个机位首轮全量构建通过。
+- 2026-12-16 · P7 [J83 高清](../showcase/stills/river/J83print/J-after.png)与 [W27 实测](realtime.md)。P9 明间做完 [M06–M09](structure.md)，[F04](exhibition.md) 用真实双实例复核挂载。

@@ -345,6 +345,59 @@ try{
     assert.ok(result.messages.some(([key,,size])=>key==='height'&&size>300))
     return {csp,distinctOrigins:true,mounted,...result}
   })
+  await check('example',async page=>{
+    await page.goto(primary.origin+'/example.html')
+    const local=page.locator('#component'),embedded=page.frameLocator('iframe')
+    const press=(prefix,control)=>page.locator('[data-'+prefix+'="'+control+'"]').click()
+    const at=async(el,shot)=>{
+      const root=el.locator('.gz-viewer[data-phase=ready]')
+      await root.locator('[data-shot="'+shot+'"][aria-pressed=true]').waitFor()
+      return root.evaluate(e=>({shot:e.querySelector('[data-shot][aria-pressed=true]').dataset.shot,
+        level:e.dataset.level,paused:!!e.querySelector('[aria-label="播放"]'),
+        width:e.clientWidth,scroll:e.scrollWidth,height:e.clientHeight}))
+    }
+    const viewport=await page.evaluate(()=>[window.innerWidth,document.documentElement.scrollWidth])
+    assert.equal(viewport[0],viewport[1])
+    const initial=[await at(local,'axis'),await at(embedded,'stern')]
+    await page.locator('#component').scrollIntoViewIfNeeded()
+    await page.screenshot({path:join(out,'example-js.png')})
+    await press('command','setShot')
+    const change=[await at(local,'lantern'),await at(embedded,'stern')]
+    await press('frame','setShot')
+    const independent=[await at(local,'lantern'),await at(embedded,'arch')]
+    await press('command','resume')
+    await local.locator('button[aria-label="暂停"]').waitFor()
+    await press('command','pause')
+    await local.locator('button[aria-label="播放"]').waitFor()
+    await press('frame','resume')
+    await embedded.locator('button[aria-label="暂停"]').waitFor()
+    await press('frame','pause')
+    await embedded.locator('button[aria-label="播放"]').waitFor()
+    await page.locator('iframe').scrollIntoViewIfNeeded()
+    await page.screenshot({path:join(out,'example-frame.png')})
+    const height=await page.locator('iframe').evaluate(el=>el.clientHeight)
+    assert.ok(Math.abs(height-independent[1].height)<4)
+    await press('command','destroy')
+    await local.locator('canvas').waitFor({state:'detached'})
+    await press('command','setScene')
+    assert.equal(await page.locator('#js-status').innerText(),'请先重新挂载组件')
+    await at(embedded,'arch')
+    await press('frame','destroy')
+    await embedded.locator('canvas').waitFor({state:'detached'})
+    await page.waitForFunction(()=>document.querySelector('#frame-status').textContent.includes('已销毁'))
+    const removed=await page.locator('iframe').evaluate(el=>el.offsetHeight)
+    assert.equal(removed,0)
+    await press('frame','setScene')
+    assert.equal(await page.locator('#frame-status').innerText(),'请先重新挂载子页')
+    await page.screenshot({path:join(out,'example-empty.png')})
+    await press('frame','mount')
+    await press('command','mount')
+    const restored=[await at(local,'axis'),await at(embedded,'stern')]
+    for(const set of [initial,change,independent,restored])for(const s of set)assert.ok(s.scroll<=s.width+1)
+    await press('command','destroy')
+    await press('frame','destroy')
+    return {viewport,initial,change,independent,height,removed,restored}
+  },{viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'})
   await check('visibility',async page=>{
     const start=await open(page,primary.origin,{shot:'tea',quality:'light',engine:'cpu',paused:false,auto:true})
     assert.ok(start.ok)

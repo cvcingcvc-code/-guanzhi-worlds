@@ -1,0 +1,236 @@
+{
+  "name": "example",
+  "metrics": {
+    "viewport": [
+      390,
+      390
+    ],
+    "initial": [
+      {
+        "shot": "axis",
+        "level": "light",
+        "paused": true,
+        "width": 352,
+        "scroll": 352,
+        "height": 332
+      },
+      {
+        "shot": "stern",
+        "level": "light",
+        "paused": true,
+        "width": 352,
+        "scroll": 352,
+        "height": 332
+      }
+    ],
+    "change": [
+      {
+        "shot": "lantern",
+        "level": "light",
+        "paused": true,
+        "width": 352,
+        "scroll": 352,
+        "height": 332
+      },
+      {
+        "shot": "stern",
+        "level": "light",
+        "paused": true,
+        "width": 352,
+        "scroll": 352,
+        "height": 332
+      }
+    ],
+    "independent": [
+      {
+        "shot": "lantern",
+        "level": "light",
+        "paused": true,
+        "width": 352,
+        "scroll": 352,
+        "height": 332
+      },
+      {
+        "shot": "arch",
+        "level": "light",
+        "paused": true,
+        "width": 352,
+        "scroll": 352,
+        "height": 332
+      }
+    ],
+    "height": 332,
+    "removed": 0,
+    "restored": [
+      {
+        "shot": "axis",
+        "level": "light",
+        "paused": true,
+        "width": 352,
+        "scroll": 352,
+        "height": 332
+      },
+      {
+        "shot": "stern",
+        "level": "light",
+        "paused": true,
+        "width": 352,
+        "scroll": 352,
+        "height": 332
+      }
+    ]
+  },
+  "requests": [
+    {
+      "path": "/example.html",
+      "size": 2839,
+      "cross": false
+    },
+    {
+      "path": "/viewer.css",
+      "size": 5218,
+      "cross": false
+    },
+    {
+      "path": "/example.css",
+      "size": 1124,
+      "cross": false
+    },
+    {
+      "path": "/example.js",
+      "size": 2058,
+      "cross": false
+    },
+    {
+      "path": "/index.js",
+      "size": 706552,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/axis-light.glb",
+      "size": 500320,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/axis-front-light.webp",
+      "size": 132086,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/axis-back-light.webp",
+      "size": 41384,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/flock.bin",
+      "size": 57934,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/axis.webp",
+      "size": 323630,
+      "cross": false
+    },
+    {
+      "path": "/embed.html",
+      "size": 591,
+      "cross": false
+    },
+    {
+      "path": "/embed.js",
+      "size": 2566,
+      "cross": false
+    },
+    {
+      "path": "/viewer.css",
+      "size": 5218,
+      "cross": false
+    },
+    {
+      "path": "/index.js",
+      "size": 706552,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/stern-light.glb",
+      "size": 404180,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/stern-front-light.webp",
+      "size": 81422,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/stern-back-light.webp",
+      "size": 29504,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/stern.webp",
+      "size": 206450,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/lantern-light.glb",
+      "size": 263696,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/lantern-front-light.webp",
+      "size": 85612,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/lantern-back-light.webp",
+      "size": 30814,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/lantern.webp",
+      "size": 196870,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/arch-light.glb",
+      "size": 344600,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/arch-front-light.webp",
+      "size": 81036,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/arch.webp",
+      "size": 207490,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/arch-back-light.webp",
+      "size": 27630,
+      "cross": false
+    },
+    {
+      "path": "/embed.html",
+      "size": 591,
+      "cross": false
+    },
+    {
+      "path": "/viewer.css",
+      "size": 5218,
+      "cross": false
+    },
+    {
+      "path": "/embed.js",
+      "size": 2566,
+      "cross": false
+    },
+    {
+      "path": "/index.js",
+      "size": 706552,
+      "cross": false
+    }
+  ],
+  "otherOrigin": []
+}

@@ -10,7 +10,7 @@ const content=path=>readFile(join(root,path))
 const json=async path=>JSON.parse(await content(path))
 const checksum=data=>createHash('sha256').update(data).digest('hex')
 const entries=new Map()
-const scenes={S85:'snow/axis',S55:'snow/gallery',S82:'snow/lantern',J56:'river/stern',J70:'river/arch',J80:'river/tea'}
+const scenes={S85:'snow/axis',S55:'snow/gallery',S82:'snow/lantern',J56:'river/stern',J70:'river/arch',J83:'river/tea'}
 for(const [id,stem] of Object.entries(scenes)){
   const get=name=>json('../evidence/web/geometry/'+id+'/'+name+'.json')
   if(partial&&!(await stat(join(root,'assets',stem+'.webp')).catch(()=>null)))continue

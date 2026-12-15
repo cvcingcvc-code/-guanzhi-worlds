@@ -60,7 +60,7 @@ export const shots:Record<ShotId,Shot>={
     travel:[.64,.55,.63],near:.12,weather:.28
   },
   tea:{
-    ...canal,scene:'river',name:'隔水问茶',source:'J80',description:'茶汤尚热，壶上的刻柳和窗外的柳枝彼此相望。',
+    ...canal,scene:'river',name:'隔水问茶',source:'J83',description:'茶汤尚热，壶上的刻柳和窗外的柳枝彼此相望。',
     travel:[.37,.34,.41],near:.067,hidden:['tea','wares','willow'],weather:.04
   }
 }

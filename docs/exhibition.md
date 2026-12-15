@@ -31,3 +31,13 @@
 |![原入口](../evidence/web/folio/before-landscape/wide-snow.png)|![新入口](../evidence/web/folio/notes/wide-snow.png)|
 
 原版能切镜但标题与入口低于首屏，右下换景图偏大，机位控制区也占了两行。横向短屏优先让建筑、标题、入口在同一屏内。保留场景名与操作，收起一句说明和过大的页眉边距。核对 [640 × 360](../evidence/web/folio/notes/narrow-river.png)、[844 × 390](../evidence/web/folio/notes/wide-river.png)、[明间读图](../evidence/web/folio/notes/wide-joinery.png)。[四档布局](../evidence/web/folio/notes/layout.json)没有横向溢出，入口可见。雁群有一只靠近上边缘。下一步再检查横屏触控、播放中途返回和接入示例。
+
+## F04 · 示例的两种挂载方式
+
+|子页销毁后保留空框|收起后仍可重新挂载|
+|---|---|
+|![旧](../evidence/web/contract/browser06/example-empty.png)|![新](../evidence/web/contract/browser07/example-empty.png)|
+
+用真实 [example.html](../web/example.html) 在同一个 390 × 844 浏览器窗口里挂载两个实例。首先分别等中轴和东廊可交互，再分开点击组件和 iframe 外的按钮。原例能够切换但销毁后仍留 332 像素高的黑框，状态词为英文，继续点按钮时两边的回应不一致。先收起已销毁的子页，保留控制和中文重挂提示，装回时等子页重新报告高度。
+
+[复测](../evidence/web/contract/browser07/example.json)中 JavaScript 组件从中轴切到灯廊，iframe 仍在东廊。子页切听雨桥时灯廊也不受影响。两边暂停、继续、销毁、销毁后误点、重新挂载都通过。子页销毁后高度从 332 降到 0 像素，两端重挂回到原镜头。[组件实图](../evidence/web/contract/browser07/example-js.png)与[子页实图](../evidence/web/contract/browser07/example-frame.png)。
