@@ -71,10 +71,11 @@ def apply(sc,opts,shots,base,signature):
     old=settings['revision']
     if old<30 or old>opts.revision or settings['grey'] or sc.name.split(' ')[0]!=base:
         raise ValueError((sc.name,base,old))
-    if opts.revision in (81,82):
+    if opts.revision in (81,82,83):
         # Preserve the exact camera/action data from the inspected 32-frame take.
-        if (base!='J70' or opts.shots!=['J-archway'] or settings['station']!=opts.station or
-            opts.sky not in (None,settings['sky'])):raise ValueError('Expected original J70 dolly and light')
+        expected=('J80','J-after') if opts.revision==83 else ('J70','J-archway')
+        if ((base,sc.camera.name)!=expected or opts.shots!=[expected[1]] or settings['station']!=opts.station or
+            opts.sky not in (None,settings['sky'])):raise ValueError('Expected original lens, boat and sky')
         from arch_light import adjust
         light=adjust(sc,opts.revision)
         sc.name=opts.id+' · 烟雨江南'
