@@ -65,7 +65,7 @@
 - 2026-12-15 · P7 [J61](jiangnan.md) · 东廊 J56 与桥下 J57 已通过相机、船体、桨手与雨线检查。J60 茶案入镜，J61 重做提梁与杯盏。 [工程](snapshots/J61.json)
 - 2026-12-15 · P7 [J65](jiangnan.md) · 东廊高清和桥下对照图已回读。J65 选带柳枝刻纹的茶席。发现 J57 的 81 帧桥头石球擦边，主轨正修正。 [工程](snapshots/J65.json)
 - 2026-12-15 · P7 [J70](jiangnan.md) · J70 已给桥顶留白，J56 取东廊，J68 茶席保留。J69 的亮点已在 J71 通过独立雾距层消除。 [工程](snapshots/J70.json)
-- 2026-12-15 · P7 [J72](jiangnan.md) · J56 已有[高清原图](showcase/stills/river/J56/J-stern.png)、[同位灰模](showcase/breakdown/river/)，J70 复核 168 帧的拱内斗笠与脚下余量，J72 分层测雾保留杯沿蒸汽。 [工程](snapshots/J72.json)
+- 2026-12-15 · P7 [J72](jiangnan.md) · J56 已有[高清原图](../showcase/stills/river/J56/J-stern.png)、[同位灰模](../showcase/breakdown/river/)，J70 复核 168 帧的拱内斗笠与脚下余量，J72 分层测雾保留杯沿蒸汽。 [工程](snapshots/J72.json)
 - 2026-12-15 · P7 [第三十五次复盘](jiangnan.md)，[东廊试片与对照](motion-river.md)。同步试做 P8 [WebGL 原型](realtime.md)，仅云端实测，尚未公开部署。
 - 2026-12-15 · P7 [暗木与拱桥实图](../showcase/stills/#听雨桥--桨声过拱)，恢复脚本 reassemble.py 通过首批 22 帧的二次取回。P8 [W01–W05 复盘](realtime.md)，保留双镜头光色。
 - 2026-12-15 · P7 [第三十六次复盘](jiangnan.md)与 [J80 工程](snapshots/J80.json)。修茶盘格角、远处虚焦噪点。J72 高清保留作对照。
@@ -109,3 +109,5 @@
 - 2026-12-16 · P7 [两份南岸服装与光路复核](cove.md#南岸双机位回读)通过，首轮[六段接缝实图](motion-river.md#跨片段的画面连续性)已逐处检查。
 - 2026-12-16 · P7 茶席 96–119 无损回读。实测 35 帧的[壶钮、茶盏与船灯](../evidence/motion/seams/J90-focus/pull.png)。
 - 2026-12-16 · P8 W61–W63 [两条路径的小窗复查](realtime.md#小于两个采样点的远岸--w61w63)，保留 W61 的 WebGL 和 W63 的软件着色。
+
+- 2026-12-16 · P9 [答辩追问、分工说明和简历文字](interview.md)，补齐文档链接检查并修正两个图像入口。
