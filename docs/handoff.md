@@ -162,3 +162,16 @@ scripts/cloud.sh scripts/motionqa.py checkpoints/S54.blend build/reopened-track.
 Debian x86_64 的 Python 3.11，uv 0.13.9。检查 `uv pip check` 返回 1，唯一提示为 bpy 的平台标签。2026-12-15 重新核对了 [PyPI 发布清单](https://pypi.org/pypi/bpy/4.5.17/json) 和[官方文件、安装后二进制与元数据摘要](bpy-4.5.17-linux.json)。官方文件名为 cp311，Requires-Python 要求 3.11，解包后 WHEEL 内部标记为 cp39。下载文件 SHA-256 与清单相符，当前虚拟环境的扩展、WHEEL、METADATA 三项都与原包按字节匹配。没有改包或降级 Python。保留这一检查警告。已用 3.11 的 bpy 核对版本与构建、复开、轨迹检查和 Cycles 实渲。
 
 重复调用 uv 安装同一版本会因标签导致重复替换。脚本现在先核对四个库版本，再按需安装，之后实际导入并验证 Blender。不要在有渲染进程运行时升级或替换环境。首次安装需要 uv 的 Python 发行源与 PyPI 可访问。虚拟环境里还需要的系统字体见[素材清单](assets.md)。
+
+### 御桥静帧与高度复核
+
+恢复 [S95](snapshots/S95.json) 后，运行下列命令。E 是展示编号，沿用 S05 的 C 摄影机，主殿匾额为“承霁殿”。不要与 S82 的 C-lantern 轨道混淆。桥面为折线拟合的实体铺石，脚与衣摆的高度为命中点的竖直差，伞与发髻用最近面和伞杆轴线计算。灯、补光关联、雪层、人物、伞均保存在工程里。雪层为这个时刻单独生成，无后续运动。
+
+```bash
+python3 scripts/restore.py S95
+scripts/cloud.sh scripts/bridgeqa.py checkpoints/S95.blend build/bridge-measure.json
+scripts/cloud.sh scripts/plates.py checkpoints/S95.blend build/bridge-print --mode beauty --frame 84 --width 1920 --samples 36 --bounces 4 --no-blur
+scripts/cloud.sh scripts/audit_frames.py build/bridge-print
+```
+
+按脚本重建可用 `scripts/cloud.sh scripts/arrival.py build/arrival C --id S95 --step 7 --light Dusk --width 640 --samples 4 --snow 1.536 --save`。此操作从还原的 S82 重新生成。带雪层的场景在此版本 Blender 退出时会报一个极小的内存块，见[连续拍摄说明](motion.md)。S95 复开后的鞋、伞、站位、画面范围与保存时按数值核对，详情见 [原测量](../evidence/v3/S95/bearing.json) 和 [复测](../evidence/v3/S95/recovered.json)。
