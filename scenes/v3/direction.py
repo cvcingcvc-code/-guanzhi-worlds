@@ -37,7 +37,7 @@ def stage(sc,opts):
         crust.clumps(sc,opts.test>=11)
     if opts.test>=17:
         import landing
-        landing.lay()
+        landing.lay(broken=opts.test>=19)
     if opts.test>=18:
         import rubbed
         rubbed.lacquer()

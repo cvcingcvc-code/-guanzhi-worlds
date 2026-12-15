@@ -7,23 +7,25 @@ from palette import finish
 from drifts import field
 
 
-def basalt(key,rgb):
+def basalt(key,rgb,broken):
+    if broken:rgb=(rgb[0]*1.13,rgb[1]*1.29,rgb[2]*1.47)
     a=Surface(finish(key,rgb))
     stone=a.field(5.43,787,6,(.84,1.,1.),.618)
     pits=a.field(124,382,2)
     water=a.field(1.35,8,5,(.72,1.,1.),.38)
     streak=a.ramp(stone,[(.253,scale(rgb,.63)),(.765,scale(rgb,1.36))],-834,638,'石英脉')
-    pool=a.ramp(water,[(.418,(.13,)*3),(.579,(.59,)*3)],-811,196,'未干的水印')
+    wet=[(.377,(.18,)*3),(.543,(.648,)*3)] if broken else [(.418,(.13,)*3),(.579,(.59,)*3)]
+    pool=a.ramp(water,wet,-811,196,'未干的水印')
     pores=a.mix(stone,pits,.36,-615,-168)
     a.complete(streak,pores,pool,.37,.004,.42,.141)
     a.feed(a.bs,'Roughness',pool)
     return a.mat
 
 
-def lay():
+def lay(broken=False):
     g=group('35 · 檐下 · 扫雪石径')
     rng=Random(63819)
-    tiles=[basalt('金砖 · '+key,c) for key,c in [
+    tiles=[basalt('金砖 · '+key,c,broken) for key,c in [
         ('银灰',(.198,.191,.182)),('黛',(.142,.139,.132)),('墨玉',(.161,.164,.157))]]
     blocks=Mesh()
     blocks.block((0,-20,8.077),(84.6,4.68,.049),finish('深灰砂浆',(.041,.041,.039),.811))
@@ -43,6 +45,14 @@ def lay():
         centre=-19.49+.18*field(x,y,.21)
         shelter=abs(centre-y)+.36*t+.22*local+.09*grit
         edge=max(shelter-(.964 if y<centre else .805),side-40.9)
+        if broken:
+            path=field(x+3,y,.173)
+            centre+=.53*path+.135*t
+            width=1.062+.527*field(x+.81,y-4.27,.297)+.14*t
+            # Tracks flare towards the sheltered side of each bay.
+            aisle=exp(-(((x+3.091)%6.182-3.091)/1.146)**2)
+            width+=.55*aisle if y>centre else -.082
+            edge=max(abs(centre-y)-width+.453*t+.247*local+.137*grit,side-40.9)
         depth=min(.062,max(-.046,.087*edge))+.021*t+.017*local+.011*grit
         # Recess in the lee of a censer, heavier deposition on the rim.
         r=hypot(min(abs(side-15),abs(side-39)),y+22)
