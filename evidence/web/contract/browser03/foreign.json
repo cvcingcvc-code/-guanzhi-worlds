@@ -1,0 +1,195 @@
+{
+  "name": "foreign",
+  "metrics": {
+    "ok": true,
+    "moved": true,
+    "back": true,
+    "old": {
+      "phase": "ready",
+      "shot": "stern",
+      "scene": "river",
+      "quality": "light",
+      "level": "light",
+      "auto": true,
+      "paused": true,
+      "weather": 0.36,
+      "engine": "cpu",
+      "time": 0,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "milestones": {
+        "fetch": 5562.10000000149,
+        "parseMesh": 5691,
+        "decodeMaps": 5856.5,
+        "prepareDepth": 8991.30000000447,
+        "setup": 9021.10000000149
+      },
+      "frames": 1,
+      "visible": true,
+      "width": 704,
+      "height": 396,
+      "bytes": 498490,
+      "calls": 13,
+      "triangles": 65408,
+      "raster": {
+        "calls": 13,
+        "triangles": 65408,
+        "rasterBytes": 13172736,
+        "weatherPixels": 489,
+        "primary": 230441,
+        "neighbours": 7416,
+        "back": 18139,
+        "unlit": 144
+      },
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    "suppliedCORS": true,
+    "cacheReuse": [
+      "/assets/river/stern-light.glb",
+      "/assets/snow/axis-light.glb"
+    ],
+    "before": {
+      "phase": "ready",
+      "shot": "stern",
+      "scene": "river",
+      "quality": "light",
+      "level": "light",
+      "auto": true,
+      "paused": true,
+      "weather": 0.36,
+      "engine": "cpu",
+      "time": 0,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "milestones": {
+        "fetch": 111.60000000149012,
+        "parseMesh": 164.39999999850988,
+        "decodeMaps": 392.1000000014901,
+        "prepareDepth": 2768.10000000149,
+        "setup": 2768.5
+      },
+      "frames": 1,
+      "visible": true,
+      "width": 704,
+      "height": 396,
+      "bytes": 498490,
+      "calls": 13,
+      "triangles": 65408,
+      "raster": {
+        "calls": 13,
+        "triangles": 65408,
+        "rasterBytes": 13172736,
+        "weatherPixels": 489,
+        "primary": 230441,
+        "neighbours": 7416,
+        "back": 18139,
+        "unlit": 144
+      },
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    "final": {
+      "phase": "destroyed",
+      "shot": "stern",
+      "scene": "river",
+      "quality": "light",
+      "level": "light",
+      "auto": true,
+      "paused": true,
+      "weather": 0.36,
+      "engine": "cpu",
+      "time": 0,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "milestones": {},
+      "frames": 1,
+      "visible": true,
+      "width": 704,
+      "height": 396,
+      "bytes": 0,
+      "calls": 0,
+      "triangles": 0,
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    "closed": true,
+    "children": 0
+  },
+  "requests": [
+    {
+      "path": "/foreign.html",
+      "size": 338,
+      "cross": false
+    }
+  ],
+  "otherOrigin": [
+    {
+      "path": "/viewer.css",
+      "size": 5218,
+      "cross": false
+    },
+    {
+      "path": "/index.js",
+      "size": 704108,
+      "cross": true
+    },
+    {
+      "path": "/assets/river/stern.webp",
+      "size": 206450,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/stern-light.glb",
+      "size": 388612,
+      "cross": true
+    },
+    {
+      "path": "/assets/river/stern-front-light.webp",
+      "size": 81422,
+      "cross": true
+    },
+    {
+      "path": "/assets/river/stern-back-light.webp",
+      "size": 28456,
+      "cross": true
+    },
+    {
+      "path": "/assets/snow/axis-front-light.webp",
+      "size": 132086,
+      "cross": true
+    },
+    {
+      "path": "/assets/snow/axis-back-light.webp",
+      "size": 41384,
+      "cross": true
+    },
+    {
+      "path": "/assets/snow/flock.bin",
+      "size": 57934,
+      "cross": true
+    },
+    {
+      "path": "/assets/snow/axis.webp",
+      "size": 323630,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/axis-light.glb",
+      "size": 500320,
+      "cross": true
+    }
+  ]
+}

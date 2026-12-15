@@ -69,6 +69,11 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
           vec2 q=p*vec2(1.,-1.);
           float nearZ=min(min(textureLod(uZ,c.xy+p,0.).r,textureLod(uZ,c.xy-p,0.).r),
                           min(textureLod(uZ,c.xy+q,0.).r,textureLod(uZ,c.xy-q,0.).r));
+          if(uvz.w<3.23){
+            vec2 m=vec2(p.x*.6,0.),n=vec2(0.,p.y*.6);
+            nearZ=min(nearZ,min(min(textureLod(uZ,c.xy+m,0.).r,textureLod(uZ,c.xy-m,0.).r),
+                                min(textureLod(uZ,c.xy+n,0.).r,textureLod(uZ,c.xy-n,0.).r)));
+          }
           return (c.z-nearZ)/divisor;
         }
         bool onSurface(vec3 c,float divisor,out vec3 colour){
@@ -83,7 +88,13 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
               vec2 bound=min(at,1.-at);
               if(min(bound.x,bound.y)<.001)continue;
               if(abs(textureLod(uZ,at,0.).r-c.z)/divisor<.0085+.0018*radius[i]){
-                colour=textureLod(uPlate,at,uLevel).rgb;return true;
+                // Reject a second mixed footprint at the far edge of the same occlusion.
+                vec2 m=vec2(pixel.x,0.),n=vec2(0.,pixel.y);
+                float spread=max(abs(textureLod(uZ,at+m,0.).r-textureLod(uZ,at-m,0.).r),
+                                 abs(textureLod(uZ,at+n,0.).r-textureLod(uZ,at-n,0.).r));
+                if(spread<.028*divisor){
+                  colour=textureLod(uPlate,at,uLevel).rgb;return true;
+                }
               }
             }
           }

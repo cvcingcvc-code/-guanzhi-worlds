@@ -1,0 +1,230 @@
+{
+  "name": "touch",
+  "metrics": {
+    "simulated": true,
+    "dpr": 2,
+    "state": {
+      "ok": true,
+      "elapsed": 3120.5999999940395,
+      "phase": "ready",
+      "shot": "lantern",
+      "scene": "snow",
+      "quality": "auto",
+      "level": "light",
+      "auto": true,
+      "paused": true,
+      "weather": 0.13,
+      "engine": "cpu",
+      "time": 0,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "milestones": {
+        "fetch": 71,
+        "parseMesh": 126.70000000298023,
+        "decodeMaps": 393.5,
+        "prepareDepth": 2526,
+        "setup": 2526.9000000059605
+      },
+      "frames": 1,
+      "visible": true,
+      "width": 560,
+      "height": 315,
+      "bytes": 380122,
+      "calls": 9,
+      "triangles": 57660,
+      "raster": {
+        "calls": 9,
+        "triangles": 57660,
+        "rasterBytes": 11599872,
+        "weatherPixels": 113,
+        "primary": 165385,
+        "neighbours": 1918,
+        "back": 3680,
+        "unlit": 13
+      },
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0,
+      "errors": []
+    },
+    "changed": {
+      "phase": "ready",
+      "shot": "lantern",
+      "scene": "snow",
+      "quality": "auto",
+      "level": "light",
+      "auto": false,
+      "paused": true,
+      "weather": 0.13,
+      "engine": "cpu",
+      "time": 0,
+      "pose": {
+        "x": 0.748000026605068,
+        "y": 0.8133903329230878,
+        "z": 0
+      },
+      "milestones": {
+        "fetch": 71,
+        "parseMesh": 126.70000000298023,
+        "decodeMaps": 393.5,
+        "prepareDepth": 2526,
+        "setup": 2526.9000000059605
+      },
+      "frames": 3,
+      "visible": true,
+      "width": 560,
+      "height": 315,
+      "bytes": 380122,
+      "calls": 9,
+      "triangles": 57660,
+      "raster": {
+        "calls": 9,
+        "triangles": 57660,
+        "rasterBytes": 11599872,
+        "weatherPixels": 124,
+        "primary": 164382,
+        "neighbours": 5186,
+        "back": 3581,
+        "unlit": 207
+      },
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    "before": {
+      "phase": "ready",
+      "shot": "gallery",
+      "scene": "snow",
+      "quality": "auto",
+      "level": "light",
+      "auto": false,
+      "paused": true,
+      "weather": 0.86,
+      "engine": "cpu",
+      "time": 0,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "milestones": {
+        "fetch": 158.29999999701977,
+        "parseMesh": 197.79999999701977,
+        "decodeMaps": 366.5,
+        "prepareDepth": 1381.0999999940395,
+        "setup": 1381.5
+      },
+      "frames": 1,
+      "visible": true,
+      "width": 560,
+      "height": 315,
+      "bytes": 592872,
+      "calls": 12,
+      "triangles": 88028,
+      "raster": {
+        "calls": 12,
+        "triangles": 88028,
+        "rasterBytes": 12451840,
+        "weatherPixels": 758,
+        "primary": 155358,
+        "neighbours": 2523,
+        "back": 5820,
+        "unlit": 18
+      },
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    "final": {
+      "phase": "destroyed",
+      "shot": "gallery",
+      "scene": "snow",
+      "quality": "auto",
+      "level": "light",
+      "auto": false,
+      "paused": true,
+      "weather": 0.86,
+      "engine": "cpu",
+      "time": 0,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "milestones": {},
+      "frames": 1,
+      "visible": true,
+      "width": 560,
+      "height": 315,
+      "bytes": 0,
+      "calls": 0,
+      "triangles": 0,
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    "closed": true,
+    "children": 0
+  },
+  "requests": [
+    {
+      "path": "/probe.html",
+      "size": 316,
+      "cross": false
+    },
+    {
+      "path": "/viewer.css",
+      "size": 5218,
+      "cross": false
+    },
+    {
+      "path": "/index.js",
+      "size": 703440,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/lantern-light.glb",
+      "size": 263696,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/lantern-front-light.webp",
+      "size": 85612,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/lantern-back-light.webp",
+      "size": 30814,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/lantern.webp",
+      "size": 196870,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/gallery-light.glb",
+      "size": 457360,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/gallery-front-light.webp",
+      "size": 99920,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/gallery-back-light.webp",
+      "size": 35592,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/gallery.webp",
+      "size": 260980,
+      "cross": false
+    }
+  ],
+  "otherOrigin": []
+}
