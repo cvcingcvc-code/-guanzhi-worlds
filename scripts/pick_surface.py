@@ -5,7 +5,7 @@ from studio import bpy,sha,reopen
 from meshkit import V
 
 
-def trace(asset,folder,pixels,frame):
+def trace(asset,folder,pixels,frame,through_steam=False):
     manifest=json.loads((folder/'run.json').read_text())
     if sha(asset) not in (manifest.get('input_sha256'),manifest.get('sha256')):
         raise ValueError('Use a matching production asset')
@@ -14,6 +14,12 @@ def trace(asset,folder,pixels,frame):
     if sha(folder/image['image'])!=image['sha256']:raise ValueError('Mismatched image receipt')
     sc=reopen(asset.resolve())
     sc.frame_set(frame)
+    if through_steam:
+        vapour=sc.objects['一盏新茶 · 白气']
+        if not (sc.camera.name=='J-after' and vapour.get('air_effect') and
+                vapour.active_material.name=='白气 · 水汽' and vapour.display_type=='WIRE'):
+            raise ValueError('Expected the volumetric steam container in the tea camera')
+        vapour.hide_set(True)
     w,h=image['size']
     sc.render.resolution_x,sc.render.resolution_y=w,h
     sc.render.resolution_percentage=100
@@ -44,8 +50,11 @@ def trace(asset,folder,pixels,frame):
                     info['material']=ob.material_slots[slot].material.name
         print(x,y,info.get('object','sky'),info.get('material',''),round(info.get('distance',0),2))
         readings.append(info)
-    return dict(scene=sc.name,asset=sha(asset),image=image['sha256'],frame=frame,size=[w,h],
-               method='perspective centre rays, viewport dependency graph, no DOF or compositor',points=readings)
+    result=dict(scene=sc.name,asset=sha(asset),image=image['sha256'],frame=frame,size=[w,h],
+                method='perspective centre rays, viewport dependency graph, no DOF or compositor',points=readings)
+    if through_steam:
+        result.update(omitted=[vapour.name],note='Ray tests skip the transparent steam boundary. Rendered frames retain scattering.')
+    return result
 
 
 if __name__=='__main__':
@@ -54,6 +63,7 @@ if __name__=='__main__':
     p.add_argument('folder',type=Path)
     p.add_argument('out',type=Path)
     p.add_argument('frame',type=int)
+    p.add_argument('--through-steam',action='store_true',help='Ignore the tea vapour bounding box when locating solids')
     p.add_argument('--repick',type=Path,help='Ray-cast the pixel coordinates recorded for an earlier render')
     p.add_argument('points',nargs='*',help='x,y in final image from upper left')
     a=p.parse_args()
@@ -63,7 +73,7 @@ if __name__=='__main__':
         if ref['frame']!=a.frame:raise ValueError('Use the same reference frame')
         pixels=[p['xy'] for p in ref['points']]
     else:pixels=[map(int,t.split(',')) for t in a.points]
-    result=trace(a.asset,a.folder,pixels,a.frame)
+    result=trace(a.asset,a.folder,pixels,a.frame,a.through_steam or bool(a.repick and ref.get('omitted')))
     if a.repick and any(result[k]!=ref[k] for k in ['scene','size','asset']):
         raise ValueError('Use the same original project, scene and pixel dimensions')
     with a.out.open('x') as fp:print(json.dumps(result,indent=2,ensure_ascii=False),file=fp)

@@ -127,3 +127,11 @@ scripts/cloud.sh scripts/tea_clearance.py checkpoints/J90.blend build/tea-reopen
 scripts/cloud.sh scripts/tea_focus.py checkpoints/J90.blend build/tea-reopen/focus.json
 scripts/cloud.sh scripts/take.py checkpoints/J90.blend build/reel-J90 --frames 96:119 --width 1280 --samples 12 --bounces 3
 ```
+
+### J90 跟踪六处实物
+
+第 96 帧拍摄时卷起的水汽包围盒覆盖了不少屏幕坐标。直接查中心射线，首个命中通常是“白气”这个透明体积的外壳。在复开的临时场景中只对定位射线隐藏这一物件，重新确认[壶身、提梁、木盘、桥石、老柳与杯釉](../evidence/motion/surfaces/anchors/J90.json)。出片不变。射线走针孔模型，画面仍包含真实景深、蒸汽和光源，焦点转动时固定点周围的颜色也会变。
+
+```bash
+scripts/cloud.sh scripts/pick_surface.py checkpoints/J90.blend build/reel-J90 build/check-tea-hits.json 96 290,420 261,209 217,608 692,178 508,124 436,602 --through-steam
+```
