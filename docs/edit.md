@@ -44,3 +44,29 @@ scripts/cloud.sh scripts/reel.py build/check-ending --closing --work build
 ```
 
 上述命令分别要求未发布的雪景第 46 帧原图和东廊调色后目录。换机器请先恢复相应原件。也可省略第二行的 `--work build`，检查原片摘要后从已经发布到功能分支的无声展示片解码另做分发版，有一次额外有损转码。片尾预演时保存的测量数组不提交，后续程序改用内存核对。[早期题字差异](../evidence/motion/edit/lettering.diff)与[片尾预演脚本差异](../evidence/motion/edit/ending/script.diff)均可复原当时的源代码。
+
+## 剪辑 05 · 可重开的四轨试片
+
+[Blender 剪辑生成与复验](../scripts/cut_project.py) · [抽帧记录](../evidence/motion/edit/vse/edit.json) · [移位回读](../evidence/motion/edit/vse/relocation.json)
+
+拆成四个通道，最下方用 48 kHz 无损母带，向上依次为原速分镜、章节印记与收暗底色、片尾题字。时间线从 1 开始，所有电影时码都加一帧。相对路径连接同一解压目录里的媒体，标题是透明 PNG，浓淡、淡出和落款亮度由原生关键帧控制。打开后把指针放在时间线上，按 Home 查看全片。题字本身用 [film_titles.py](../scripts/film_titles.py) 生成。改变文字需要重新出字图，移动或重定时可以直接在 Blender 中做。
+
+先用已完成的 J90 与早期 J56 作测试，按实际 505 和 841 帧入点拼装，其余位置留空。三个风险是画面经过二次色彩转换、相对路径随解压位置失效、转场的帧号差一。先还原 Standard 和 sRGB，在 Blender 读取原生单镜头，逐帧检查透明度，再比对 FFmpeg 独立解码与离线题字公式。下图右下留空处没有采样，不占影片时长。
+
+![江南段与落款，试用旧东廊](../evidence/motion/edit/vse/timeline.jpg)
+
+先前混音按 1024 个采样写一块，读回多了 384 个采样。试过 1000 个一块，嵌入的 FFmpeg 写 WAV 失败，弃用。保留 128 个一块，仍会在末尾多写一块，幅度不超过一个 16 位码值，单独列出。只比对 45 秒有效时间。两种解码器对有符号 16 位原声分别使用 32767 和 32768 作浮点归一除数，按各自约定还原到整数后核对左右声道的全部采样。实际工程读取原 FLAC，不使用测试 WAV。退出前由脚本释放序列编辑器资源，避免嵌入式 bpy 在工作结束后停留。
+
+打包试验发现复查器试图验证未在试片中引用的京华题字。让试片只生成并查验自身引用的素材。完整六镜另需上下两幅。试片解压到新目录后只凭相对路径读入所有镜头、章名及母带，以两个目录的完整渲染记录和时间格做字节比较。
+
+~~~bash
+scripts/cloud.sh scripts/cut_project.py build/test-edit build/test-read --trial
+scripts/cloud.sh scripts/cut_project.py build/test-edit build/test-read-again --trial --check
+cmp build/test-read/edit.json build/test-read-again/edit.json
+~~~
+
+### 第一次五轮复盘 · 剪辑 01–05
+
+保留章名第三版的留白，第四版的暗底交接和第五版的分轨。茶壶远焦时，字仍能从右侧黑木上读出，末镜压暗时没有直接跳到亮标题。相机快门、题字时长、进出点和声音保持一套参数。使用独立镜头剪辑的代价是 H.264 已经转换为 4:2:0，重复输出会再编码。正式合辑用调色后的 RGB 原帧，交给剪辑师的时间线用体积更小的单镜头。J56 仅作试验，正式东廊使用 J133。
+
+17 个时点的解码 RGB 与独立合成相比，最大平均绝对差为 0.563 码值，最大第 99 百分位为 5。Blender 写入 PNG 的时间与用时元数据会变化，逐帧取全部 RGB 字节核验，两次抽查完全相同。声轨比对全部通过。解压目录与原目录的 edit.json 及 timeline.jpg 也逐字节一致。

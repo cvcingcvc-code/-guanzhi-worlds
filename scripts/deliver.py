@@ -220,12 +220,38 @@ def process_files():
     return files
 
 
-def portfolio_files():
+def edit_files(folder,media,proof,*,trial=False):
+    """Include the compact edit and reference only its existing, verified media."""
+    entry=json.loads((proof/'edit.json').read_bytes())
+    project=folder/'edit/guanzhi.blend'
+    if (entry['trial']!=trial or entry['fps']!=24 or entry['timeline']!=[1,1080] or
+        digest(project)['sha256']!=entry['project'] or entry['script']!=digest(ROOT/'scripts/cut_project.py')['sha256'] or
+        entry['board']!=digest(proof/'timeline.jpg')['sha256'] or not entry['mix']['exact_int16'] or
+        entry['mix']['per_channel']!=2160000 or entry['mix']['hz']!=48000 or
+        [p[1] for p in entry['markers']]!=([505,841,1009] if trial else list(range(1,1010,168)))):
+        raise ValueError('Incomplete edit proof')
+    tags=['tea','stern'] if trial else ['axis','gallery','lantern','tea','arch','stern']
+    used={'exhibition/films/'+key+'.mp4' for key in tags}|{'process/wind.flac'}
+    art={'edit/'+k+'.png' for k in (['river','ink','colophon'] if trial else ['snow','river','ink','colophon'])}
+    if (len(entry['tracks'])!=len(used|art) or {x['file'] for x in entry['tracks']}!=used|art):
+        raise ValueError('Invalid edit assets')
+    files={'edit/guanzhi.blend':project,'edit/edit.json':proof/'edit.json','edit/timeline.jpg':proof/'timeline.jpg'}
+    for row in entry['tracks']:
+        name=row['file']
+        asset=media[name] if name in used else folder/name
+        if not row['relative'].startswith('//') or digest(asset)['sha256']!=row['sha256']:
+            raise ValueError('Edit source mismatch '+name)
+        if name in art:files[name]=asset
+    return files
+
+
+def portfolio_files(edit=ROOT/'build/edit-bundle'):
     files,prints=print_files()
     files.update(site_files(ROOT/'web/exhibition'))
     for book,pages in (('defense',18),('portfolio',14)):
         files.update(book_files(ROOT/'showcase'/book,book,pages))
     files.update(process_files())
+    files.update(edit_files(edit,files,ROOT/'showcase/films/edit'))
     files.update(exhibition_prints(ROOT/'showcase/panels'))
     viewer=ROOT/'showcase/web/guanzhi-viewer.zip'
     if digest(viewer)!=json.loads((ROOT/'evidence/web/portable/package.json').read_bytes())['archive']:
@@ -239,6 +265,9 @@ def portfolio_files():
            '| [万重宫阙](exhibition/films/axis.mp4) | [隔水问茶](exhibition/films/tea.mp4) |',
            '| [风雪长廊](exhibition/films/gallery.mp4) | [桨声过拱](exhibition/films/arch.mp4) |',
            '| [檐下灯](exhibition/films/lantern.mp4) | [东廊听雨](exhibition/films/stern.mp4) |','',
+           '## 重新剪辑','',
+           '[Blender 4.5 时间线](edit/guanzhi.blend) · [画面抽查](edit/timeline.jpg) · [分轨与校验](edit/edit.json)','',
+           '保留解压后的目录结构。在授权云端打开工程，鼠标停在时间线上按 Home 查看全片。第 1 轨为无损母带，第 2 轨为六段无声影片，第 3 轨为章名和片尾底色，第 4 轨为落款。渲染目标在 edit/renders。工程直接引用上面的单镜头，成片由调色 PNG 合成，重新编码会有色彩与压缩差异。','',
            '## 静帧','',
            '以下十一张 PNG 均为 1920 × 1080。相机、焦距和对应工程见 [index.json](stills/index.json)。','']
     lines+=['- [{title}]({file})　{project}'.format(**row) for row in prints]
@@ -335,7 +364,8 @@ if __name__=='__main__':
     cli.add_argument('destination',type=Path,help='Directory to hold the ZIP')
     cli.add_argument('out',type=Path,help='New directory to extract to')
     cli.add_argument('--edition',type=Path,default=ROOT/'build/from-archive',help='Verified .blend directory')
+    cli.add_argument('--edit',type=Path,default=ROOT/'build/edit-bundle',help='Verified VSE staging root')
     cli.add_argument('--check',action='store_true',help='Read back an existing archive without generating another')
     a=cli.parse_args()
-    files=scene_files(a.edition) if a.kind=='scenes' else portfolio_files()
+    files=scene_files(a.edition) if a.kind=='scenes' else portfolio_files(a.edit)
     package(files,a.destination/('guanzhi-'+a.kind+'.zip'),a.out,a.check)
