@@ -214,4 +214,7 @@ def install(sc,variant):
             g.objects.link(other)
             other.location=V((origin.x*sx,-origin.y*sy,origin.z))+rot@(ob.location-origin)
             other.rotation_euler.z=a
+    if variant>=2:
+        from rime import dust
+        dust(g)
     sc['ridge_figures']=variant
