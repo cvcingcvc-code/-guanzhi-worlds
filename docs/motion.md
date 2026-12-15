@@ -169,3 +169,19 @@ scripts/cloud.sh scripts/flock.py checkpoints/S85.blend build/axis85.json build/
 scripts/cloud.sh scripts/stairqa.py checkpoints/S85.blend build/steps85.json
 scripts/cloud.sh scripts/take.py checkpoints/S85.blend build/reel-A --width 1280 --samples 12 --bounces 3 --frames 82:87,1:81,88:168
 ```
+
+### 连续六帧核查台缘
+
+[S68](../evidence/motion/S68/lamp.mp4) 和 [S82](../evidence/motion/S82/steps.mp4) 各取真实第 82–87 帧。下图按同一分辨率从编码前的 PNG 裁取像素 (1070,481) 到 (1240,605)，上排旧阶，下排新阶。逐帧检查相机位姿、曝光、焦距、采样、反弹与种子相同。左上方踏步边缘旧版的狭长深灰块已在六张新图全部消失，栏板上的花纹与旁边阴影保持。这里是两块重叠踏面造成的异常遮挡，不是原本的石缝。每个原帧的哈希与[裁切坐标](../evidence/motion/S82/treads.json)一同留存。
+
+![台阶旧版和修订版](../evidence/motion/S82/treads.png)
+
+[同时间段的灯具](../evidence/motion/S82/swing.png)仍有细小摆动。两次取景的位置和对焦相对各自存档无误差，旋转最大差约 0.0000073°。片段全长 0.25 秒，24 fps、1280×720、12 样、3 次反弹。新片相邻画面的平均亮度最大变化为 0.146/255，无重复帧。运动补偿后第 86 帧靠近灯罩的残差峰仍在，局部均值约 6.52/255。不能由台阶修正推断整段的灯笼纹理也已稳定。
+
+```bash
+scripts/cloud.sh scripts/pick.py build/reel-C3 build/C3-trim {82..87}
+scripts/cloud.sh scripts/master.py build/C3-trim build/C3-pilot steps 6 --first 82 --trajectory evidence/v3/S82/restored-trajectory.json
+scripts/cloud.sh scripts/verify_take.py build/C3-pilot steps.mp4 evidence/v3/S82/restored-trajectory.json --out build/C3-pilot/check.json
+scripts/cloud.sh scripts/flow.py build/C3-pilot/steps.mp4 build/C3-pilot/flow.json
+scripts/cloud.sh scripts/take_pair.py build/reel-C2 build/reel-C3 build/C3-pilot/treads.png 82 87 1070 481 1240 605
+```
