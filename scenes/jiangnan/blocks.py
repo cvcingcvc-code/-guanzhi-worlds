@@ -187,6 +187,9 @@ def hull(g,m,revision):
         from .skiff import shelter
         shelter(g,m)
     else:old_cover(g,m)
+    if revision>=13:
+        from .firelight import bow
+        bow(g,m)
     root=attach('乌篷 · 船体轴',None,g)
     for ob in g.objects:
         if ob!=root:ob.parent=root

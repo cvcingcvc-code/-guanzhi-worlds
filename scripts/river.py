@@ -44,6 +44,7 @@ def create(opts):
     sc.render.resolution_x=opts.width
     sc.render.resolution_y=round(opts.width*9/16)
     sc.render.fps=24
+    sc.render.use_persistent_data=opts.revision>=13
     sc.frame_start,sc.frame_end=1,168
     sc.view_settings.view_transform='AgX'
     sc.view_settings.look='AgX - Medium High Contrast'
