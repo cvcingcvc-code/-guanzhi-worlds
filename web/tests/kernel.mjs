@@ -85,7 +85,13 @@ try{
   const rows=[],passes=[]
   await mkdir(out,{recursive:true})
   for(const [id,x,y,z] of [['mid',0,0,0],['left',-1,.62,.45],['right',1,-.81,-.86]]){
-    const result=await page.evaluate(p=>{player.setPose(p);return compare()},{x,y,z})
+    // Invalidate the held view before recording commands. This isolates the complete
+    // pass, including its static depth input, from subsequent JS memory copies.
+    const result=await page.evaluate(p=>{
+      player.setPose({...p,x:p.x>.4?-.25:.75})
+      player.setPose(p)
+      return compare()
+    },{x,y,z})
     rows.push({id,...result})
     for(const side of ['original','trial']){
       const png=await page.evaluate(b=>picture(b),side==='trial')

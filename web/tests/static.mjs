@@ -1,4 +1,4 @@
-/** A held snow shot must still animate weather. Compare a redraw and a cache hit for every pose. */
+/** A held shot must still animate weather, boats, foliage and water. Compare a redraw and a cache hit for every pose. */
 import assert from 'node:assert/strict'
 import {readFile,writeFile,mkdir} from 'node:fs/promises'
 import {join} from 'node:path'
@@ -6,13 +6,14 @@ import {createHash} from 'node:crypto'
 import os from 'node:os'
 import {local,launch,fixture,diagnostics,base,open} from './serve.mjs'
 
-const [out,shot='lantern',quality='light',w='704',loops='12',original]=process.argv.slice(2)
+const [out,shot='lantern',quality='light',w='704',loops='12',original,role]=process.argv.slice(2)
 const width=Number(w),count=Number(loops)
 assert.ok(out && width>255 && width%16===0 && Number.isInteger(count) && count>=3)
 const bytes=await readFile(original||join(base,'index.js'))
 const hash=data=>createHash('sha256').update(data).digest('hex')
 const http=await local({files:fixture()}),browser=await launch()
-const held=['axis','lantern','gallery'].includes(shot)
+const river=['stern','arch','tea'].includes(shot)
+const held=river||['axis','lantern','gallery'].includes(shot)
 await mkdir(out,{recursive:true})
 try{
   const page=await browser.newPage({viewport:{width,height:width*9/16+178}})
@@ -54,13 +55,14 @@ try{
       return shots
     })()
   })
-  const reuse=!original&&held
+  const reuse=(!original||role==='candidate')&&held
   for(const [k,{redraw,next,again,dry,back}] of poses.entries()){
     assert.equal(!!redraw.raster.reused,false)
     assert.ok(redraw.triangles>0)
     for(const row of [again,dry,back,next]){
       assert.equal(!!row.raster.reused,reuse)
       if(reuse&&shot==='axis')assert.equal(row.triangles,5*5496/3)
+      else if(reuse&&river)assert.ok(row.triangles>0&&row.triangles<redraw.triangles)
       else assert.equal(row.triangles===0,reuse)
       assert.equal(row.raster.rasterBytes,redraw.raster.rasterBytes)
     }

@@ -136,20 +136,24 @@ export async function raster(ctx:CanvasRenderingContext2D,model:T.Object3D,lens:
   const report=space(16)
   const fixed=cursor
   const eye=new T.Matrix4(),world=new T.Matrix4(),transform=new T.Matrix4()
-  // Only static snow architecture can keep a depth-tested base between frames.
+  const masonry=liveGroups.filter(g=>g.kind===0||g.kind===8)
+  const moving=liveGroups.filter(g=>g.kind!==0&&g.kind!==8)
+  const river=meta.scene==='river'&&moving.length>0
+  // The two snow layers are already shaded. Along the river only the quays stay still.
   const immobile=meta.scene==='snow'&&liveGroups.every(g=>g.kind===0||g.kind===8)
   const heldMatrix=new T.Matrix4()
   let held=false
   const metrics={reused:false,calls:0,triangles:0,rasterBytes:k.memory.buffer.byteLength,weatherPixels:0,primary:0,neighbours:0,back:0,unlit:0}
-  let z=0,ground=0,color=0,rgba=0,w=0,h=0,target:ImageData
+  let z=0,ground=0,quay=0,color=0,rgba=0,w=0,h=0,target:ImageData
   function frame(camera:T.PerspectiveCamera,time:number,rain:number,manual=false){
     const canvas=ctx.canvas
-    if(w!==canvas.width||h!==canvas.height){
+    if(w!==canvas.width||h!==canvas.height||(manual&&river&&!quay)){
       held=false
       w=canvas.width; h=canvas.height
       cursor=fixed
       z=space(w*h*4)
-      if(birds)ground=space(w*h*4)
+      quay=manual&&river?space(w*h*4):0
+      ground=birds||quay?space(w*h*4):0
       color=space(w*h*4)
       rgba=space(w*h*4)
       target=new ImageData(new Uint8ClampedArray(k.memory.buffer,rgba,w*h*4),w,h)
@@ -158,24 +162,43 @@ export async function raster(ctx:CanvasRenderingContext2D,model:T.Object3D,lens:
     camera.updateMatrixWorld(true)
     metrics.triangles=metrics.calls=0
     metrics.reused=held&&manual&&camera.matrixWorld.equals(heldMatrix)
-    if(metrics.reused){
+    if(metrics.reused&&!river){
       // Restore the clean pixels before compositing the new particles into RGBA.
       const memory=new Uint8Array(k.memory.buffer)
       memory.copyWithin(rgba,color,color+4*w*h)
       if(ground)memory.copyWithin(z,ground,ground+4*w*h)
     }else{
-      held=false
-      eye.multiplyMatrices(flip,camera.matrixWorldInverse)
-      world.multiplyMatrices(camera.matrixWorld,flip)
-      matrix(live,eye)
-      matrix(toWorld,world)
-      matrix(relative,transform.multiplyMatrices(basis,world))
-      k.clear(z,color,w*h)
-      for(const g of liveGroups){
-        k.draw(g.pos,g.vertices,g.index,g.faces,scratch,live,w,h,w*fx,lens.near,z,color,g.kind,time,rain)
-        metrics.triangles+=g.faces
-        metrics.calls++
+      function draw(items:BufferSet[]){
+        for(const g of items){
+          k.draw(g.pos,g.vertices,g.index,g.faces,scratch,live,w,h,w*fx,lens.near,z,color,g.kind,time,rain)
+          metrics.triangles+=g.faces
+          metrics.calls++
+        }
       }
+      if(!metrics.reused){
+        held=false
+        eye.multiplyMatrices(flip,camera.matrixWorldInverse)
+        world.multiplyMatrices(camera.matrixWorld,flip)
+        matrix(live,eye)
+        matrix(toWorld,world)
+        matrix(relative,transform.multiplyMatrices(basis,world))
+        k.clear(z,color,w*h)
+      }
+      if(river&&manual){
+        const mem=new Uint8Array(k.memory.buffer)
+        if(metrics.reused){
+          mem.copyWithin(z,ground,ground+4*w*h)
+          mem.copyWithin(color,quay,quay+4*w*h)
+        }else{
+          draw(masonry)
+          mem.copyWithin(ground,z,z+4*w*h)
+          mem.copyWithin(quay,color,color+4*w*h)
+          heldMatrix.copy(camera.matrixWorld)
+          held=true
+        }
+        // The boat, leaves and reflected waves must see the same depth field.
+        draw(moving)
+      }else draw(liveGroups)
       k.shade(w,h,w*fx,z,color,rgba,relative,toWorld,ref,
         hero.w,hero.h,hero.rgba,hero.z,aux.w,aux.h,aux.rgba,aux.z,meta.scale,skyRGB,time,rain,...meta.fog,report,extra?.rgba??0,extra?.z??0,
         dome?.rgba??0,dome?.w??0,dome?.h??0)
