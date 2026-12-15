@@ -1,0 +1,114 @@
+{
+  "summary": {
+    "codec_type": "video",
+    "width": 1280,
+    "height": 720,
+    "r_frame_rate": "24/1",
+    "duration": "0.250000",
+    "nb_frames": "6",
+    "largest_mean_shift": 0.15269097222221717,
+    "largest_shift_frame": 5,
+    "median_delta": 3.3093326822916667,
+    "peak_delta": 3.3888042534722222,
+    "peak_delta_frame": 2,
+    "max_changed_fraction_gt45": 0.007811414930555555,
+    "exact_repeats": 0,
+    "color": {
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_transfer": "bt709",
+      "color_primaries": "bt709"
+    },
+    "bytes": 378425,
+    "sha256": "d9772ddac4a298753197a2225b638e4a98fc7ed2dcc89d984c8cc1014f36c07e",
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "command": [
+      "ffmpeg",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-n",
+      "-threads",
+      "2",
+      "-framerate",
+      "24",
+      "-start_number",
+      "82",
+      "-i",
+      "build/short-B-png/B-gallery-%04d.png",
+      "-frames:v",
+      "6",
+      "-an",
+      "-vf",
+      "scale=out_color_matrix=bt709,format=yuv420p,setparams=range=limited:color_primaries=bt709:color_trc=bt709:colorspace=bt709",
+      "-color_range",
+      "tv",
+      "-colorspace",
+      "bt709",
+      "-color_primaries",
+      "bt709",
+      "-color_trc",
+      "bt709",
+      "-c:v",
+      "libx264",
+      "-threads",
+      "4",
+      "-preset",
+      "slow",
+      "-crf",
+      "15",
+      "-movflags",
+      "+faststart",
+      "build/short-B/gallery.mp4"
+    ],
+    "source_count": 6,
+    "start_frame": 82,
+    "verified_camera_rig": true,
+    "uncompressed_png_bytes": 8350905,
+    "render_seconds": 758.577
+  },
+  "columns": [
+    "frame",
+    "mean",
+    "mean_shift",
+    "mad",
+    "fraction_gt45"
+  ],
+  "pairs": [
+    [
+      2,
+      137.7262250434028,
+      0.10937934027779761,
+      3.3888042534722222,
+      0.007811414930555555
+    ],
+    [
+      3,
+      137.64738606770834,
+      -0.07883897569445253,
+      3.3328645833333335,
+      0.007741970486111111
+    ],
+    [
+      4,
+      137.6740017361111,
+      0.026615668402769188,
+      3.308189019097222,
+      0.007717013888888889
+    ],
+    [
+      5,
+      137.5213107638889,
+      -0.15269097222221717,
+      3.296516927083333,
+      0.0074826388888888885
+    ],
+    [
+      6,
+      137.4776095920139,
+      -0.043701171875,
+      3.3093326822916667,
+      0.007557508680555556
+    ]
+  ]
+}

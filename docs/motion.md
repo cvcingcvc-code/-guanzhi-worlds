@@ -256,3 +256,13 @@ scripts/print-take.sh build/series-A build/copy-A build/graded-A evidence/v3/S85
 上述采样文件包含输入 PNG 的哈希，必须与本次 take 的第 84 帧一致。独立复渲时 PNG 的元数据会随时间变化，需按该文件每个 points 的 xy 再次用 `pick_surface.py` 读取本次帧。例见前节。原始序列、处理目录与输出目录彼此分开。
 
 [六帧双版本试验](../evidence/finish/paired/receipt.json)保存了原片与发行版，两份均从 PNG 重新计算，复查轨迹和时间戳。首次跟踪程序把调色后文件的哈希与原始射线参考帧直接比较而中止。现先核对发行文件、帧清单签名与两份影片的对应记录，随后用 source_png 比对射线参考。两份六帧的表面测试均已通过。重新拾取的六处点和原记录逐字节相同。
+
+### 三条发行片段复核
+
+| 第 82–87 帧 | 最大相邻平均亮度变化，原片 → 发行版 | 光流补偿后局部峰值，原片 → 发行版 |
+|---|---|---|
+| [A](../evidence/finish/paired/axis.mp4) · [来源](../evidence/finish/paired/receipt.json) | 0.153 → 0.213 | 5.18 → 4.59 |
+| [B](../evidence/finish/paired-B/gallery.mp4) · [来源](../evidence/finish/paired-B/receipt.json) | 0.155 → 0.153 | 5.65 → 5.67 |
+| [C](../evidence/finish/paired-C/lantern.mp4) · [来源](../evidence/finish/paired-C/receipt.json) | 0.146 → 0.201 | 6.52 → 6.23 |
+
+均为 0–255 码值，三条原片和三条发行版的 H.264、BT.709 标记与时间戳已经核对，无重复帧。六帧试验中，A、C 的局部峰值下降，相邻平均亮度最大变化却略高，尤其需检查首尾过渡。B 只调色，朱墙前的雪迹仍存在。跟随相机观察的窗口、檐雪、朱漆与炉铜等局部见 [A](../evidence/finish/paired/surfaces/patches.png)、[B](../evidence/finish/paired-B/surfaces/patches.png)、[C](../evidence/finish/paired-C/surfaces/patches.png)。原片和发行版都可以从各自目录查看。后续完整运镜的统计单列。
