@@ -187,6 +187,16 @@ static inline u32 water(const Lamp *img,float a,float b,float z,float x,float y,
 static inline P world(float u,float v,float z,const float *r) {
     return (P){(r[0]*u+r[1]*v+r[2])/z+r[3],(r[4]*u+r[5]*v+r[6])/z+r[7],(r[8]*u+r[9]*v+r[10])/z+r[11]};
 }
+// Test the bilinear footprint, not just the centre. A depth edge may otherwise
+// contribute colour from a railing to a distant sky ray when the camera shifts.
+static inline int openSky(const Lamp *map,float x,float y){
+    if(x<0||y<0||x>=map->w||y>=map->h)return 0;
+    int i=(int)x,j=(int)y,w=map->w;
+    const float *z=map->z+w*j+i;
+    if(*z)return 0;
+    if(i<2||j<2||i>=w-2||j>=map->h-2)return 1;
+    return !(z[-1]||z[1]||z[-w]||z[w]||z[-2*w-2]||z[-2*w+2]||z[2*w-2]||z[2*w+2]);
+}
 // Reconstruct each surviving point from the current camera's reciprocal depth.
 // Only a matching surface in either reference z-buffer may contribute its illumination.
 api void shade(int w,int h,float f,const float *depth,const u32 *paint,u32 *frame,
@@ -212,10 +222,10 @@ api void shade(int w,int h,float f,const float *depth,const u32 *paint,u32 *fram
                 float ax=mw*.5f+main.scale*x,ay=mh*.5f+main.scale*y;
                 float bx=bw*.5f+back.scale*x,by=bh*.5f+back.scale*y;
                 u32 color=sky;
-                int hero=ax>=0&&ay>=0&&ax<mw&&ay<mh&&!first[(int)ay*mw+(int)ax];
+                int hero=openSky(&main,ax,ay);
                 if(hero)color=linear(&main,ax,ay);
                 float gap=small(small(ax,mw-ax)/mw,small(ay,mh-ay)/mh);
-                if((!hero||gap<.075f)&&bx>=0&&by>=0&&bx<bw&&by<bh&&!second[(int)by*bw+(int)bx]){
+                if((!hero||gap<.075f)&&openSky(&back,bx,by)){
                     u32 base=linear(&back,bx,by);
                     float t=clip(gap*(1.f/.075f));
                     color=hero?mix(base,color,(u32)(256*t*t*(3-2*t))):base;

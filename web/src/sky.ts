@@ -20,11 +20,23 @@ export function skyLight(bake:ReturnType<typeof projectBake>){
       uniform float uBackScale;
       varying vec3 skyRay;
       bool inside(vec2 v){return all(greaterThanEqual(v,vec2(0.)))&&all(lessThanEqual(v,vec2(1.)));}
+      bool openSky(sampler2D z,vec2 p){
+        if(!inside(p))return false;
+        ivec2 size=textureSize(z,0),q=min(ivec2(p*vec2(size)),size-ivec2(1));
+        if(texelFetch(z,q,0).r<.9999998)return false;
+        if(any(lessThan(q,ivec2(2)))||any(greaterThanEqual(q,size-ivec2(2))))return true;
+        // Bilinear colour may contain a dark fringe just outside a depth silhouette.
+        for(int i=-1;i<=1;i+=2)for(int j=-1;j<=1;j+=2){
+          if(texelFetch(z,q+ivec2(2*i,2*j),0).r<.9999998||
+             texelFetch(z,q+ivec2(i,j),0).r<.9999998)return false;
+        }
+        return true;
+      }
       void main(){
         vec2 p=skyRay.xy/skyRay.z*.5+.5;
         vec2 q=(p-.5)*uBackScale+.5;
-        bool hero=inside(p)&&textureLod(uZ,p,0.).r>0.9999998;
-        bool aux=inside(q)&&textureLod(uBackZ,q,0.).r>0.9999998;
+        bool hero=openSky(uZ,p);
+        bool aux=openSky(uBackZ,q);
         if(!hero&&!aux)discard;
         // Ease across the overlap of two genuine open rays. Never blend through a roof.
         vec2 e=min(p,1.-p);
