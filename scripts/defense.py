@@ -251,8 +251,17 @@ def playback(b):
     run='W41' if b.study else 'release'
     root=Path('evidence/web/switch')/run
     def visit(name):
-        data=read(root/(name+'.json'))
-        v=data['visits']
+        if b.study:
+            v=read(root/(name+'.json'))['visits']
+        else:
+            # Three fresh contexts per layout. Percentages and timing values refer to different experiments.
+            from present import sha
+            summary=read(root/(name+'-summary.json'))
+            sources=[root/(name+suffix+'.json') for suffix in ('','2','3')]
+            if (summary['recordings']!=[sha(file) for file in sources] or
+                not summary['checked_build'] or summary['intervals']!=24 or summary['profile']!=name):
+                raise ValueError('Measure this release with three complete series')
+            v=[dict(firstPixel=r['first_ms'],assetTransferred=r['asset_transfer'],**r) for r in summary['visits']]
         if len(v)!=8 or [row['shot'] for row in v[:6]]!=['axis','gallery','lantern','tea','arch','stern']:
             raise ValueError('Need a complete six-shot measurement')
         if any(row['assetTransferred']!=0 for row in v[-2:]):
@@ -271,7 +280,8 @@ def playback(b):
     size=sum(row['bytes'] for row in meta.values())/1e6
     b.new('软件绘制的性能边界',
         '数据来自同一台云机器上的 Chromium。在环回地址从冷启动到读回第一幅三维画面，接着按顺序进入六镜，再回访两镜。帧率来自连续播放中的帧读回。右表中的两档都在同一套云端处理器上运行。触屏视口是模拟，不能据此代表实际手机、用户网络或独立显卡。第一次只取选中的机位，其他镜头按需加载。低速设备可以先看短片，再按需进入三维。',
-        ['docs/realtime.md','web/tests/switch.mjs',str(root/'desktop.json'),str(root/'touch.json')])
+        ['docs/realtime.md','web/tests/switch.mjs',str(root/'desktop.json'),str(root/'touch.json')]+
+        ([] if b.study else ['web/tools/visit_report.py',str(root/'desktop-summary.json'),str(root/'touch-summary.json')]))
     b.header('实时展示    /    性能','从点击到第一幅三维画面','云端 Chromium    ·    环回 HTTP')
     b.text(f'{size:.2f} MB',70,236,519,67,INK,SERIF,True)
     b.lines([f'双景 {len(meta)} 项场景资产的文件总量。','模型按机位分档，首镜按需加载。'],75,371,520,25,43,TEAL)
@@ -289,7 +299,7 @@ def playback(b):
         b.text(f'{t:.2f} 秒',981,y+19,241,32,INK,SERIF,True)
         b.text(f'{lo:.2f}–{hi:.2f}',1230,y+19,299,32,INK,SERIF,True)
     b.block(619,650,909,1.7,b.line)
-    condition='与渲染并发的 W41 实测' if b.study else '成片完成后的测量'
+    condition='与渲染并发的 W41 实测' if b.study else '各测三次，逐镜取中位数'
     b.text(condition+'，两档均使用云端 CPU。',620,696,909,24,b.sub)
     b.foot('场景资产总量不含脚本与影片    /    触屏为浏览器模拟    /    需在目标硬件和网络上再测')
 

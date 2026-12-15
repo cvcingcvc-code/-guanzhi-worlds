@@ -232,3 +232,15 @@ W80 用当前六份工程再跑一遍以上导出与验证。[51 项合计 12,61
 独立恢复目录下 [12 份可编辑文件](../showcase/editable/edition.json)共 2,398,871,858 字节。重开时不执行内嵌脚本，拒绝外部素材依赖和链接库。核对 Cycles、场景、相机、11 张 1920×1080 直出的签名与成像参数。S105P 使用保存时的压缩文件摘要，其他帧按原输入摘要查证。[第二次只读复验](../showcase/editable/poses.json)覆盖 6 × 168 个时间点。逐帧检查位置、朝向、焦距、对焦距离、曝光、帧率和连续帧号。先校验文件再检查参数。这一过程不对画面质量或用户验收下结论。解释器退出时的微量内存告警也记入镜头目录。
 
 此组命令和稿件按 V3.0 保存。环境配置草稿第 4 版把同一套 Python、网页构建依赖、中文字体与文稿工具检查列入安装步骤。先切回功能分支再运行项目命令。制作期无需常驻进程。环境版本的发布与作品部署相互独立。
+
+### 三维组件的连续访问测量
+
+使用系统 Chromium 和锁文件安装的 Playwright，在已构建 `web/dist`、离线渲染和编码结束后，执行 [measure_release.sh](../web/tools/measure_release.sh)。每轮浏览器上下文独立。两种视口各跑三次，第二组交换顺序，最后强制 WebGL 轻量档另记一次，区分自动选择的路径和 SwiftShader。
+
+```bash
+web/tools/measure_release.sh build/measure-release
+python3 web/tools/visit_report.py desktop build/recount.json build/measure-release/desktop{,2,3}.json
+cmp build/recount.json build/measure-release/desktop-summary.json
+```
+
+[计算脚本](../web/tools/visit_report.py)重算首个可见像素的等待时间、连续 24 个间隔的帧率和第 95 百分位帧时。按资源计时记录，把三维资产、单独的静帧封面、所有响应传输量分开核对。回访若命中缓存，响应体尺寸仍存在，而传输量可以为零。不混用不同引擎、不同脚本、不同清单或重复的记录。仅在复核旧版本时加 `--historical`，历史结果不进入成片汇总。
