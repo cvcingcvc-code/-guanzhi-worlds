@@ -322,3 +322,7 @@ scripts/cloud.sh scripts/receive.py J50 49544811295 88dee9d250c66ac8a4270d9826a7
 |![原](../evidence/jiangnan/J60/J-sip.png)|![灯](../evidence/jiangnan/J62/J-sip.png)|![新](../evidence/jiangnan/J65/J-sip.png)|
 
 相同船行时刻、同相机、同采样比较，壶身、把手、茶盏有不同的光泽，桥和船透过虚焦仍可读。右下沿距杯托太近，左上留了残灯，船头灯又靠画缘。下一轮考虑构图和茶的余温。保留刻柳和无纹两版。
+
+### 上沿复核 · 石榴头
+
+[桥下 J57 原片](../showcase/stills/river/J57/J-archway.png)来自[托管作业](https://github.com/cvcingcvc-code/-guanzhi-worlds/actions/runs/49549406907)，1920×1080、36 采样、4 反弹，84 帧，f/4.5，焦距 32.41 mm。耗时 423.768 秒，进程 CPU 1674.977 秒，峰值 3382.68 MiB。船篷的压条、蓑衣、船头铜环、桥洞后的亮窗均可见。主栏顶端的石球正好顶到画外。为避免仅凭几张照片估计，将全部石榴头实际顶点投回 168 帧相机。按[逐帧结果](../evidence/jiangnan/J57/qa/headroom.json)有 81 帧超出上边缘，最差在第 55 帧，约 0.18% 画高，即 1080p 下接近 2 像素。J57 保留作对照，调整取景后再出过桥成片。
