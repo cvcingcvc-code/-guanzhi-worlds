@@ -1,0 +1,108 @@
+{
+  "summary": {
+    "codec_type": "video",
+    "width": 768,
+    "height": 432,
+    "r_frame_rate": "24/1",
+    "duration": "0.250000",
+    "nb_frames": "6",
+    "largest_mean_shift": 0.1117018711419746,
+    "largest_shift_frame": 2,
+    "median_delta": 2.5655834056712963,
+    "peak_delta": 2.6230800298996915,
+    "peak_delta_frame": 6,
+    "max_changed_fraction_gt45": 0.001992308063271605,
+    "exact_repeats": 0,
+    "bytes": 173444,
+    "sha256": "7d1a669285a9755c17bc9d76f7adb3a046d931165be68672756593ae048a2f70",
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "command": [
+      "ffmpeg",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-n",
+      "-threads",
+      "2",
+      "-framerate",
+      "24",
+      "-start_number",
+      "82",
+      "-i",
+      "build/trim-A/A-rise-%04d.png",
+      "-frames:v",
+      "6",
+      "-an",
+      "-vf",
+      "scale=out_color_matrix=bt709,format=yuv420p",
+      "-color_range",
+      "tv",
+      "-colorspace",
+      "bt709",
+      "-color_primaries",
+      "bt709",
+      "-color_trc",
+      "bt709",
+      "-c:v",
+      "libx264",
+      "-threads",
+      "4",
+      "-preset",
+      "slow",
+      "-crf",
+      "15",
+      "-movflags",
+      "+faststart",
+      "evidence/motion/S70pilot/flock.mp4"
+    ],
+    "source_count": 6,
+    "start_frame": 82,
+    "verified_camera_rig": true,
+    "uncompressed_png_bytes": 3278637,
+    "render_seconds": 595.4449999999999
+  },
+  "columns": [
+    "frame",
+    "mean",
+    "mean_shift",
+    "mad",
+    "fraction_gt45"
+  ],
+  "pairs": [
+    [
+      2,
+      123.09747841917438,
+      0.1117018711419746,
+      2.615312741126543,
+      0.001992308063271605
+    ],
+    [
+      3,
+      123.0436077353395,
+      -0.053870683834873034,
+      2.5655834056712963,
+      0.001847632137345679
+    ],
+    [
+      4,
+      123.06729239004629,
+      0.02368465470678416,
+      2.5110496238425926,
+      0.0017994068287037037
+    ],
+    [
+      5,
+      122.97736424575618,
+      -0.08992814429011275,
+      2.53076171875,
+      0.001748167438271605
+    ],
+    [
+      6,
+      122.89832597897376,
+      -0.07903826678241899,
+      2.6230800298996915,
+      0.00196216724537037
+    ]
+  ]
+}

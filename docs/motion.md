@@ -108,3 +108,22 @@ scripts/cloud.sh scripts/aisle.py build/verified-porch.json build/lamp-centre.js
 scripts/cloud.sh scripts/review_track.py evidence/motion/S68 lamp.mp4 build/lamp-strip.png lamp 82 87 --columns 3 --size 168 202 --track build/lamp-centre.json
 scripts/cloud.sh scripts/review_track.py evidence/motion/S55 after.mp4 build/spruce-strip.png hotspot 82 87 --columns 3 --size 152 92
 ```
+
+### 中轴雁行 · 小样基线
+
+为控制重拍成本，先做 768×432、5 样、2 次反弹的整段运动检查，优先从中间有飞雁的六帧开始。与拟用高清片共用同一 S70、24 fps、0.41 帧快门、三维轨道、相机焦距和机内曝光。此处是 82–87 帧的[四分之一秒片段](../evidence/motion/S70pilot/flock.mp4)，[六帧渲染回执](../evidence/motion/S70pilot/frames.jsonl)、[解码](../evidence/motion/S70pilot/decode.json)、[运动核验](../evidence/motion/S70pilot/check.json)。逐帧时间戳精确、无重复，位置无差、转角差小于 0.000007°，相邻平均亮度最大变化 0.112 / 255。
+
+| 跟随第一只雁的身体中心 | 固定局部的运动残差峰值 |
+|---|---|
+| ![](../evidence/motion/S70pilot/wing.png) | ![](../evidence/motion/S70pilot/tile.png) |
+
+翼尖有上扬、收起和向下伸展，低采样下身体附近轮廓不够连续。在第 85 帧右侧一小块深色树枝和白地的边界，光流补偿后相邻残差局部均值最高约 6.43 / 255。门檐宽面稳定，细枝仍有轻微抖动，留作后续同段比较。无插帧。
+
+```bash
+scripts/cloud.sh scripts/take.py checkpoints/S70.blend build/axis-test --width 768 --samples 5 --bounces 2 --frames 82:87,1:81,88:168
+scripts/cloud.sh scripts/pick.py build/axis-test build/trim-A 82 83 84 85 86 87
+scripts/cloud.sh scripts/master.py build/trim-A build/axis-trim flock 6 --first 82 --trajectory build/axis-rig.json
+scripts/cloud.sh scripts/verify_take.py build/axis-trim flock.mp4 build/axis-rig.json --out build/axis-trim/check.json
+scripts/cloud.sh scripts/flow.py build/axis-trim/flock.mp4 build/axis-trim/flow.json
+scripts/cloud.sh scripts/review_track.py build/axis-trim flock.mp4 build/wing.png wing 82 87 --columns 3 --size 84 56 --track build/geese.json
+```
