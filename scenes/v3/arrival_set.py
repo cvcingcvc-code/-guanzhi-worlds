@@ -163,6 +163,7 @@ def install(sc,step):
     g=group('47 · 望阙 · 桥上独立')
     m=garments()
     x,y=1.473,-70.413
+    if step>=2:x,y=.721,-73.468
     base=V((x,y,deck(y)))
     crown=figure(base,m,g)
     layout=parasol(base,m,g)
