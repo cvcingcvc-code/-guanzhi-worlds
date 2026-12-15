@@ -55,3 +55,20 @@
 ### 展页第一次五轮复盘 · F01–F05
 
 首屏留给真实作品，重资源在观众操作后进入。拆解在[窄竖屏](../evidence/web/folio/seek/small-skiff-half.png)能先看运动再读文字，[横屏](../evidence/web/folio/seek/wide-skiff-half.png)无需上下找滑杆。真实点击暴露了空框与首次拖动两个问题。下一组查两项分件、切换时停止旧片、完整放映顺序与加载成本。
+
+## F06 · 同屏看构件和用料
+
+[实测的两段拆解](../evidence/web/folio/joinery/check.json)已换为 M11 乌篷船与 M12 明间。下图分别为进入明间后主动拖到第 24 帧的截图。大画面还能看见朱柱后面的窗格，手机先展示分层动作，下方可继续翻阅图解。此时短片区仍用 7 秒试片单独测试。
+
+|桌面|竖屏|横屏|
+|---|---|---|
+|![展开](../evidence/web/folio/joinery/desk-joinery-half.png)|![竖屏说明](../evidence/web/folio/joinery/pocket-joinery-half.png)|![横屏说明](../evidence/web/folio/joinery/wide-joinery-half.png)|
+
+第 48 帧另看短横屏。初次打开时 640 × 360 需要滚动才看得全底部材质入口，末项文字贴边，左图下方却留有一段空白。保留模型高度、字号、42 像素拖动区与点击区域，在 620 像素以上、374 像素高以内的横屏压缩行距和两栏的空白。右侧文字略紧，最后一句和入口都露出。更小屏保留纵向滚动，正文可随浏览器放大。
+
+|原布局|调整后|
+|---|---|
+|![上个明间](../evidence/web/folio/joinery/before/narrow-joinery.png)|![当前明间](../evidence/web/folio/joinery/after/narrow-joinery.png)|
+|![上个船](../evidence/web/folio/joinery/before/narrow-skiff.png)|![当前船](../evidence/web/folio/joinery/after/narrow-skiff.png)|
+
+[调整前](../evidence/web/folio/joinery/before/layout.json)明间和船都在 351 高的窗口里需要 385 像素，[调整后](../evidence/web/folio/joinery/after/layout.json)均为 342。两张材质页从 364 降到 305。四处横向都不溢出。增加这一尺寸的整体高度断言。复核命令为 `node web/tests/layout.mjs build/small-screen narrow`，先按上文生成试放页。

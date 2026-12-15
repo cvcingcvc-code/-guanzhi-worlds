@@ -286,4 +286,13 @@ body:has(.reader[open]){overflow:hidden}
   .reader[data-kind=world]{width:min(96vw,max(380px,calc((96dvh - 139px) * 16 / 9 + 20px)));min-width:0}
   #content>img,#content>video{max-height:calc(94dvh - 96px)}
 }
+@media (min-width:620px) and (max-height:374px) and (orientation:landscape){
+  .sheet,.sheet.material{padding:9px 17px;gap:13px}
+  .sheet.parts{grid-template-columns:1fr 1.21fr}
+  .sheet ol{margin-top:5px}
+  .sheet li{padding-left:1.94em;padding-bottom:4px}
+  .sheet li::before,.sheet p,.sheet strong{line-height:1.44}
+  .sheet p{margin-top:1px}
+  .sheet .action-link{margin-left:2.38em}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.next svg,.action-link svg,.enter,.watch span{transition:none}}

@@ -36,6 +36,7 @@ async function check(id,width,height){
         for(const d of ['.reader','.sheet','body']){
           const r=await page.locator(d).evaluate(e=>[e.clientWidth,e.scrollWidth,e.clientHeight,e.scrollHeight])
           assert.ok(r[1]<=r[0]+1,d+' horizontal overflow')
+          if(d==='.reader'&&id==='narrow')assert.ok(r[3]<=r[2]+1,name+' link below the 640×360 sheet')
           info.sheets.push({name,d,r})
         }
         await photo(name)
