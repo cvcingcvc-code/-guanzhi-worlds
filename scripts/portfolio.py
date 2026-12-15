@@ -89,8 +89,8 @@ def cove(b,id,stem):
 def canal(b):
     b.new('南埠雨歇',
         '从河道的另一面回望。原来两岸整齐的一排房子，改为各自进退的茶棚和小楼。旧白墙上开一扇花窗，河埠放下一篮橘子。参照同一条船在水边和高处的大小。',
-        ['docs/cove.md','docs/snapshots/J112P.json','scenes/jiangnan/south.py'],DARK)
-    whole(b,cove(b,'J112P','J-porcelain'),'烟雨江南    /    远望','南埠雨歇','沿左岸的粉墙与雨棚向里看，亮处有桥。小船驶过，右岸湿阶刚刚露出水面。')
+        ['docs/cove.md','docs/snapshots/J132H.json','scenes/jiangnan/south.py'],DARK)
+    whole(b,cove(b,'J132H','J-porcelain'),'烟雨江南    /    远望','南埠雨歇','沿左岸的粉墙与雨棚向里看，亮处有桥。小船驶过，右岸湿阶刚刚露出水面。')
 
     b.new('东廊听雨',
         '船灯、桥心和斗笠三处以外，让更多地方留在暗里。透过真实的拱洞看远岸，低机位保留橹划过的整段水面。柳梢和明亮天空相接的地方需要在运动中检查。',
@@ -100,7 +100,7 @@ def canal(b):
     b.new('摇一支长橹',
         '从船壳到上层篷架，再把船灯、竹篮和缆绳放回去。右边从原始三维结构拆开七组。运动还要检查人手、橹和水面是否接触。',
         ['docs/structure.md','docs/cove.md','docs/snapshots/Skiff.json','showcase/films/studies/skiff/skiff.mp4'])
-    b.photo(cove(b,'J117P','J-weir'),0,0,792,630,anchor=(.827,.5),name='水边的舟子和橹尖')
+    b.photo(cove(b,'J132P','J-weir'),0,0,792,630,anchor=(.827,.5),name='水边的舟子和橹尖')
     b.photo(MODEL+'skiff/skiff-48.png',809,40,776,817,mode='contain',name='七组原件，包含船骨、甲板和篷架')
     b.text('船篷之下',63,674,713,46,INK,SERIF,True)
     b.lines(['沿船壳排开肋骨，弯起竹条，系牢篷布。','手扶长橹，波纹从入水的那一点散开。'],66,764,715,26,46,TEAL)

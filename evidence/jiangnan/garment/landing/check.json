@@ -1,0 +1,146 @@
+{
+  "M03": {
+    "versions": [
+      "J117P",
+      "J132P"
+    ],
+    "profile": "R02",
+    "region": [
+      {
+        "box": [
+          984,
+          443,
+          1368,
+          631
+        ],
+        "mean_abs_rgb": 3.4105625738770686,
+        "max_channel": 113
+      },
+      {
+        "box": [
+          984,
+          631,
+          1368,
+          819
+        ],
+        "mean_abs_rgb": 6.933478317080378,
+        "max_channel": 119
+      },
+      {
+        "box": [
+          1276,
+          850,
+          1660,
+          1038
+        ],
+        "mean_abs_rgb": 1.218676122931442,
+        "max_channel": 27
+      }
+    ],
+    "params": {
+      "camera": "J-weir",
+      "lens": 30.56100082397461,
+      "eye": [
+        5.4670000076293945,
+        21.832000732421875,
+        1.590999960899353
+      ],
+      "rotation": [
+        1.6046226024627686,
+        -1.0882114054311387e-07,
+        2.5681233406066895
+      ],
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "samples": 36,
+      "bounces": 4,
+      "seed": 3527,
+      "frame": 84,
+      "exposure": 0.5609999895095825,
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    "files": [
+      "eb9015d3d3447f1f3d413b691ba8f855ba8e52b113b1382b781966759368c277",
+      "eb04ab0a9e7d14c805e249ca5330ae440e78516774992cf2e73661d105380ba6"
+    ],
+    "output": "c2f7ca452cb6b8a42b5aaf570470a25b4db7b5265c9336811e7f631429bd38d0",
+    "note": "Identical sensor coordinates, no resizing. RGB differences indicate change only."
+  },
+  "M04": {
+    "versions": [
+      "J112P",
+      "J132H"
+    ],
+    "profile": "R02",
+    "region": [
+      {
+        "box": [
+          615,
+          0,
+          999,
+          188
+        ],
+        "mean_abs_rgb": 5.973436576536643,
+        "max_channel": 67
+      },
+      {
+        "box": [
+          987,
+          0,
+          1371,
+          188
+        ],
+        "mean_abs_rgb": 5.720458407210402,
+        "max_channel": 52
+      },
+      {
+        "box": [
+          1099,
+          689,
+          1483,
+          877
+        ],
+        "mean_abs_rgb": 2.3423740395981087,
+        "max_channel": 76
+      }
+    ],
+    "params": {
+      "camera": "J-porcelain",
+      "lens": 35.119998931884766,
+      "eye": [
+        4.88100004196167,
+        32.481998443603516,
+        6.1020002365112305
+      ],
+      "rotation": [
+        1.448045015335083,
+        4.691564114978064e-08,
+        3.033845901489258
+      ],
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "samples": 36,
+      "bounces": 4,
+      "seed": 3527,
+      "frame": 84,
+      "exposure": 0.5609999895095825,
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    "files": [
+      "8854ca9710f7e5e0f76f469f7c69e7f03113532af4827909da4b80a8f51f40d9",
+      "29409423aee4a15f7d6b733a5a3e996c8db35c900d6018ee178faf1cbb21b3fa"
+    ],
+    "output": "33068c74365626f547fa8777e226762139cc063e4ae3e5b560feb3e486be1969",
+    "note": "Identical sensor coordinates, no resizing. RGB differences indicate change only."
+  }
+}

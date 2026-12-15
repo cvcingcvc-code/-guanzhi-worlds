@@ -459,3 +459,17 @@ do
   scripts/cloud.sh scripts/landing_qa.py "$p" "build/bearing-$p"
 done
 ```
+
+## 从水面到楼上 · 两张 1080p
+
+从已验证的两个工程直接出图，各取第 84 帧、36 样、4 次反弹，关闭运动模糊，同用 R02 输出。印片校验完成后在 1920 × 1080 原分辨率对照。两张的[参数、各格裁切坐标和签名](../evidence/jiangnan/garment/landing/check.json)可回读。
+
+[临水原片](../showcase/stills/river/J132P/J-weir.png)里能看到系橹的绳套和转动的支点。挽袖在肘下，草束顺着肩头盖住了蓝布。没有因改衣而移动手掌或入水的橹尖。石阶在右侧停住，给橹与水波留出一条斜线。[楼上原片](../showcase/stills/river/J132H/J-porcelain.png)看桥后，最远的山脊由一条硬线变成远近交叠的树冠。前景白墙左上贴着画框有一处深色断面，需要另查。
+
+| J117P 与 J132P | J112P 与 J132H |
+|---|---|
+| ![肩与橹尖](../evidence/jiangnan/garment/landing/M03.png) | ![树梢与蓑衣](../evidence/jiangnan/garment/landing/M04.png) |
+
+```bash
+scripts/cloud.sh scripts/air_prints.py build/landing-check --series landing
+```

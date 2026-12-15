@@ -208,3 +208,28 @@ scripts/cloud.sh scripts/plates.py checkpoints/J83.blend build/tea-shot --frame 
 scripts/cloud.sh scripts/finish.py build/tea-shot build/tea-print R02 --still
 scripts/cloud.sh scripts/verify_print.py build/tea-shot build/tea-print build/tea-print/receipt.json
 ```
+
+### 临水 · 摇一支长橹
+
+[1920×1080 展示版](river/J132Pprint/J-weir.png) · [原图](river/J132P/J-weir.png) · [日志](river/J132P/frames.jsonl) · [分色记录](river/J132Pprint/receipt.json) · [工程 J132P](../../docs/snapshots/J132P.json)
+
+![橹和水线，岸上晾着蓝布](river/J132Pprint/J-weir.png)
+
+船夫转身，蓑草落在青布袖外，长橹越过船尾，入水处的一小圈亮纹正对着窗光。30.561 毫米，并行墙钟 2377.305 秒，峰值 RSS 3280.92 MiB。[原衣 J117P](river/J117Pprint/J-weir.png)。
+
+### 楼上 · 南埠雨歇
+
+[1920×1080 展示版](river/J132Hprint/J-porcelain.png) · [原图](river/J132H/J-porcelain.png) · [日志](river/J132H/frames.jsonl) · [分色记录](river/J132Hprint/receipt.json) · [工程 J132H](../../docs/snapshots/J132H.json)
+
+![两岸粉墙与远处山脊，前景是一篮橘子和盆兰](river/J132Hprint/J-porcelain.png)
+
+两排房子从近处错开，河道在桥后往一侧拐去。站在楼上，先看到一只小船，再看到河埠和桥后的房子。35.12 毫米，并行墙钟 2271.277 秒，峰值 RSS 3345.71 MiB。[早版山形 J112P](river/J112Pprint/J-porcelain.png) · [高清前后对照](../../docs/cove.md#从水面到楼上--两张-1080p)。
+
+```bash
+python3 scripts/restore.py J132P J132H
+for name in J132P J132H; do
+  scripts/cloud.sh scripts/plates.py "checkpoints/$name.blend" "build/still-$name" --frame 84 --width 1920 --samples 36 --bounces 4 --no-blur
+  scripts/cloud.sh scripts/finish.py "build/still-$name" "build/print-$name" R02 --still
+  scripts/cloud.sh scripts/verify_print.py "build/still-$name" "build/print-$name" "build/print-$name/receipt.json"
+done
+```
