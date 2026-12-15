@@ -371,3 +371,5 @@ scripts/cloud.sh scripts/voyageqa.py checkpoints/J70.blend build/recheck-J70/voy
 scripts/cloud.sh scripts/archview.py build/recheck-J70
 scripts/cloud.sh scripts/archtop.py checkpoints/J70.blend build/recheck-J70
 ```
+
+用复原的 J70 再查[船头行波](../evidence/jiangnan/J70/qa/wake.json)、[橹与持桨动作](../evidence/jiangnan/J70/qa/scull.json)、[柳枝](../evidence/jiangnan/J70/qa/arbor.json)、[雨线与时标](../evidence/jiangnan/J70/qa/rain.json)、[泊位和麻缆](../evidence/jiangnan/J70/qa/berth.json)，均通过对应检查。上述工程验证与成片的逐帧解码检查各自独立。
