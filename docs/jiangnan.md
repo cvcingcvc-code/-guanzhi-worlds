@@ -358,3 +358,16 @@ J66 的茶席重拍切到提梁，回到 J68 保留整只壶和杯托，J69 亮�
 **J71 · 分开测距**　J69 的白点、蒸汽边界断裂及误染远雾在通道检查中指向同一原因，Z 替换也没有解决。单独建立只排除茶汽的雾距视图层，三采样，固定镜头不动。原图层仍有体积散射。[重拍](../evidence/jiangnan/J71/J-after.png)杯口到壶嘴的亮点消失，茶面有朦胧的浅色。一缕白气过直、头部偏淡，试稍变方向和浓度。
 
 **J72 · 近水余温**　J71 烟气同向上升、顶部不易读，左侧刚好擦过壶流。令上升时横向漂移再偏约一厘米，收窄起始半径、增加局部密度，继续使用独立的雾距层。[仍在同一位置的杯](../evidence/jiangnan/J72/J-after.png)向石桥前送出略弯的浅色气流。没有重新出现白点，右侧船灯和左边刻柳仍然最醒目。选择 J72 作茶寮高清试印。只给这一张静帧加蒸汽，密度场没有动画。
+
+### J70 取景复核
+
+[复开轨道](../evidence/jiangnan/J70/qa/trajectory.json)后，沿 168 帧将石榴头所有顶点投影至镜头平面，另按每帧的船体包络量下沿。[原版](../evidence/jiangnan/J57/qa/headroom.json)有 81 帧裁切，[新取景](../evidence/jiangnan/J70/qa/headroom.json)没有越界。最窄的上沿在第 71 帧，3.575% 画高。末帧船在下方的余量最小，9.752% 画高。第 158 帧的[斗笠投影](../evidence/jiangnan/J70/qa/silhouette.json)离拱券内边界最近，仍在其内。主运镜取 J70，J57 的高清图保留作修正前对照。
+
+```bash
+python3 scripts/restore.py J70
+mkdir -p build/recheck-J70
+scripts/cloud.sh scripts/motionqa.py checkpoints/J70.blend build/recheck-J70/trajectory.json
+scripts/cloud.sh scripts/voyageqa.py checkpoints/J70.blend build/recheck-J70/voyage.json --frame-guide
+scripts/cloud.sh scripts/archview.py build/recheck-J70
+scripts/cloud.sh scripts/archtop.py checkpoints/J70.blend build/recheck-J70
+```
