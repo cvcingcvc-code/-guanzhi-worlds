@@ -92,3 +92,38 @@ def build(sc):
         tail.keyframe_insert('rotation_euler',index=2,frame=f)
     smooth(tail)
     stamp('尾波 · 两翼',tail,water,(2.543,3.637),transom,(304,412))
+
+
+def wash(x,y):
+    radial=np.hypot(x*(1.-.13*y),y*1.14)
+    ripples=.0128*np.cos(16.88*radial-.32*x)*np.exp(-((radial-.268)/.283)**2)
+    hollow=-.014*np.exp(-(x*x+y*y)/.0156)
+    return ripples+hollow
+
+
+def paddle(sc):
+    """Rotate a compact pressure patch at the intersection of the actual sweep and calm water."""
+    from mathutils import Euler,Matrix
+    from .ferryman import PIN,staff
+    from .scull import phase
+    water=sc.objects['河面 · 长短波']
+    root=sc.objects['乌篷 · 船体轴']
+    driver=attach('橹花 · 水线',None,water.users_collection[0])
+    mod=stamp('橹花 · 入水',driver,water,(.856,.856),wash,(104,104),.067)
+    curves=root.animation_data.action.fcurves
+    def data(prop,f):
+        return [curves.find(prop,index=i).evaluate(f) for i in range(3)]
+    for f in range(0,170):
+        r=Euler(data('rotation_euler',f),'XYZ').to_matrix()
+        angle,yaw,twist=phase(f)
+        pin=V(data('location',f))+r@PIN
+        axis=r@Matrix.Rotation(yaw,3,'Z')@(staff(1)-PIN)
+        entry=pin-axis*pin.z/axis.z
+        driver.location=entry
+        driver.rotation_euler.z=data('rotation_euler',f)[2]+yaw
+        driver.keyframe_insert('location',frame=f)
+        driver.keyframe_insert('rotation_euler',frame=f,index=2)
+        mod.strength=.065*(.654+.593*cos(angle)**2)
+        mod.keyframe_insert('strength',frame=f)
+    smooth(driver)
+    smooth(water)

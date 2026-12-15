@@ -3,6 +3,7 @@ from pathlib import Path
 import sys,json,numpy as np
 from studio import bpy,reopen,sha
 from stream import wavefield
+from meshkit import V
 
 
 def check(path,frames):
@@ -34,8 +35,15 @@ def check(path,frames):
         def peak(mask):return round(float(np.max(np.abs(dz[mask]))),8)
         rows.append(dict(frame=frame,bow_m=peak(near),trail_m=peak(tail),far_m=peak(far),
                          support_over_mm=int((np.abs(dz)>.001).sum())))
+        if '橹花 · 水线' in sc.objects:
+            driver=sc.objects['橹花 · 水线']
+            pivot=sc.objects['摇橹 · 支点']
+            axis=sc.objects['摇橹 · 长柄与橹叶'].matrix_world.to_3x3()@V(pivot['unit_axis'])
+            pos=pivot.matrix_world.translation
+            contact=pos-axis*pos.z/axis.z
+            rows[-1]['paddle_gap_m']=(driver.matrix_world.translation-contact).length
     print(stamps,rows,flush=True)
-    passed=all(.004<r['bow_m']<.046 and .004<r['trail_m']<.046 and r['far_m']<.0001 for r in rows)
+    passed=all(.004<r['bow_m']<.046 and .004<r['trail_m']<.046 and r['far_m']<.0001 and r.get('paddle_gap_m',0)<.0001 for r in rows)
     return dict(project=sha(path),passed=passed,sampled_heights=rows,packed_displacement=stamps)
 
 
