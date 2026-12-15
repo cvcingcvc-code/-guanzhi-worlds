@@ -27,3 +27,6 @@ def develop(sc,rev):
         wood.bpy.data.objects[wood.HALL+'匾额留位'].hide_render=True
         wood.bpy.data.objects[wood.HALL+'匾额留位'].hide_viewport=True
         tablet(g,m)
+    if rev>=13:
+        import crest
+        crest.ridges(m)

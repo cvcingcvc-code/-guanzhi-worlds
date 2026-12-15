@@ -135,8 +135,10 @@ def cornice(g,m,p,span,n,reach,label,step=13,hip=False):
             drift=.168+.028*sin(x*2+v*.62)+.027*cos(v*.87-2.51*x)+pocket+grain
             if hip:
                 # Windward ridge lips lose snow first. The long wave sets avalanching zones.
-                drift+=.031*sin(.278*x+.512*v)+.033*cos(.39*x-.261*v)
-                drift-=.225*max(0,(v/p.d-.55)/.45)**1.7
+                drift+=.027*sin(.174*x+.364*v)+.04*cos(.22*x-.163*v)
+                blend=min(1,max(0,(v-1.3)/1.5))
+                drift+=blend*(.036-.59*pocket+.055*noise.noise((x*.122,v*.178,3.6)))
+                drift-=.204*max(0,(v/p.d-.53)/.47)**1.58
                 drift-=.045*abs(s/p.length)**3
             edge=[.0,.27,.52,.77,.94][j+4] if j<0 else 1
             thick=.057*edge+max(-.052,drift-.048)*lip**.714
