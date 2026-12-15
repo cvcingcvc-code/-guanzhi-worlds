@@ -57,3 +57,5 @@ scripts/cloud.sh scripts/pick_surface.py build/north/J10.blend build/north build
 **J12 · 叠篷**　J11 的两个等宽等高圆顶悬出后舷，篷壁只有一层，正面成了一个黑圈。改为三段可搭扣的油篾，按舷宽逐环收分，分外席、内衬、箍弓与绳结。顺带去掉艏艉与封板重叠的面。[侧面](../evidence/jiangnan/J12/J-east.png)的前篷高、过渡篷下沉，和桥券弧度分开了。[正面](../evidence/jiangnan/J12/J-cabin.png)两篷之间还有一线空，承接处缺少衬布。船板与篷里依然太黑，先给船首加灯。
 
 **J13 · 引泊**　船舱深黑、桥与舟在远机混在一起、岸窗的倒影独占水面。把竹丝提灯挂在左舷实木支架上，内置灯光，另用微弱暖光近似篷下反射，所有灯与船共用父级。保持[东廊](../evidence/jiangnan/J13/J-east.png)的构图，篷沿和前舱地板都能分辨，[顺水](../evidence/jiangnan/J13/J-lane.png)下半画幅终于有一截漂浮的灯影。东廊裁掉了灯影，[正面](../evidence/jiangnan/J13/J-cabin.png)灯纸高亮压过竹丝，篷里还透见另一端。先补舱内的遮挡和船头物件。
+
+**J14 · 橘子与布帘**　J13 看穿了两篷的夹缝，船头和舱内没有人用过的痕迹，灯面发白。先加挡风、系帘、舱底盘绳和艏桩，船头放一只交织篾筐。[正面](../evidence/jiangnan/J14/J-cabin.png)的高处亮缝消失，中央的帘缝留一小块远岸。[东廊](../evidence/jiangnan/J14/J-east.png)里几枚橘子把船头的视线带回灯上。[新增近机](../evidence/jiangnan/J14/J-market.png)可见筐耳、压条、环与灯纸。灯的亮区已经接近一片白，篷面和木料的反光都太整。
