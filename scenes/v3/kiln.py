@@ -3,7 +3,7 @@ from pigments import Surface,scale
 from palette import finish
 
 
-def enamel(label,rgb,lustre):
+def enamel(label,rgb,lustre,fired=False):
     a=Surface(finish('琉璃 · '+label,rgb))
     bloom=a.field(4.687,1020,6,(1.1,.91,.677),.269)
     fire=a.field(16.648,591,5,(1,.909,.383),.511)
@@ -31,13 +31,28 @@ def enamel(label,rgb,lustre):
     col=a.mix(pattern,cavities,.808,395,622,'MULTIPLY')
     bumps=a.mix(pores,fire,.53,-362,-62)
     bump=a.mix(bumps,cracks,.183,-8,-614)
-    a.complete(col,bump,variation,.337,.00167,.372,lustre)
-    a.feed(a.bs,'Coat Roughness',.227)
+    if fired:
+        # Broader firing stain and a few small pits, kept independent of the fine crackle.
+        runs=a.field(23.65,-981,4,(1.09,.93,.276),.332)
+        patina=a.ramp(runs,[(.315,(.489,.312,.198)),(.636,(1.128,1.141,1.099))],
+                      -692,-991,'顺釉流痕')
+        dust=a.field(48.52,-1359,3,(.932,1.022,.83),.374)
+        pits=a.ramp(dust,[(.607,(1.,1.,1.)),(.701,(.142,.079,.048))],
+                    -719,-1365,'烧成棕眼')
+        stained=a.mix(col,patina,.673,551,795,'MULTIPLY')
+        pigment=a.mix(stained,pits,.696,770,767,'MULTIPLY')
+        detail=a.mix(bump,pits,.32,211,-626)
+        wear=a.mix(variation,runs,.48,-34,-187)
+        a.complete(pigment,detail,wear,.358,.0032,.396,lustre*.89)
+        a.feed(a.bs,'Coat Roughness',a.math('MULTIPLY',wear,.499,445,-898))
+    else:
+        a.complete(col,bump,variation,.337,.00167,.372,lustre)
+        a.feed(a.bs,'Coat Roughness',.227)
     return a.mat
 
 
-def glazed(m):
-    return dict(m,honey=enamel('金茶',(.368,.122,.012),.248),
-                topaz=enamel('藤黄',(.534,.213,.029),.369),
-                ochre=enamel('赤釉',(.212,.051,.004),.293),
-                dark=enamel('墨褐',(.057,.019,.004),.156))
+def glazed(m,fired=False):
+    return dict(m,honey=enamel('金茶',(.368,.122,.012),.248,fired),
+                topaz=enamel('藤黄',(.534,.213,.029),.369,fired),
+                ochre=enamel('赤釉',(.212,.051,.004),.293,fired),
+                dark=enamel('墨褐',(.057,.019,.004),.156,fired))

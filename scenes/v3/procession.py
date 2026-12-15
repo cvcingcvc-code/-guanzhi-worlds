@@ -240,7 +240,7 @@ def install(sc,variant):
     if variant>=3:
         from kiln import glazed
         old_glaze=m.copy()
-        m=glazed(m)
+        m=glazed(m,variant>=13)
         ridge=bpy.data.objects['下檐 · 脊筒与脊座']
         for slot in ridge.material_slots:
             for k in ('honey','ochre','topaz'):
