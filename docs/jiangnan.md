@@ -344,3 +344,13 @@ scripts/cloud.sh scripts/receive.py J50 49544811295 88dee9d250c66ac8a4270d9826a7
 |![裁边](../evidence/jiangnan/J57/J-archway-0084.png)|![广角](../evidence/jiangnan/J67/J-archway-0084.png)|![留白](../evidence/jiangnan/J70/J-archway-0084.png)|
 
 J66 的茶席重拍切到提梁，回到 J68 保留整只壶和杯托，J69 亮点失败后先做局部。过桥保留 J70、东廊保留 J56。下一步把 J70 的实际几何再投影到 168 帧，做成片，另检查水汽原像。
+
+### 蒸汽通道检查
+
+[同一次裁切](../evidence/jiangnan/J69D/run.json)，12 采样，192×270。用 `scripts/cloud.sh scripts/steamstudy.py checkpoints/J69.blend build/cup 12` 复核。最初试验用压缩的 J69.blend，归档恢复得到相同项目的解压字节。四个输出来自同一次渲染，时间只在首个文件计入，距离和雾通道是显示变换后的定位图。
+
+|未合入远雾|Mist|Z 替代 Mist 后的成图|Z 原通道预览|
+|---|---|---|---|
+|![原](../evidence/jiangnan/J69D/before-fog-0084.png)|![Mist](../evidence/jiangnan/J69D/mist-0084.png)|![Z](../evidence/jiangnan/J69D/depth-0084.png)|![Z 距离](../evidence/jiangnan/J69D/z-distance-0084.png)|
+
+原始画面已能见一缕柔和的水汽。粒状亮点在 Mist 中出现，替换成 Z 仍有。体积内发生散射时，逐样本的距离不能当作背后石桥的表面距离。停止调采样或换深度插口，改为同机位单独测不含茶汽的雾距，主图仍保留真实体积光。
