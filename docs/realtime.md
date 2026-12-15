@@ -506,3 +506,23 @@ scripts/cloud.sh web/tools/collect.py S82 build/geo38 build/steps --detail build
 ### Web 第八次五轮复盘 · W36–W40
 
 远柱亮缝与原景相同，不封堵。把预算留给炉盖、卷耳和望柱雪顶。相同模型侧移后的深度对照能区分轮廓和色彩，辅助投影必须同时保留被遮挡的石面和遮挡物本身。已保留 W40。下一步核实固定机位下是否可以只更新飞雪，切换、自动运镜与动态物件仍需重画。
+
+## W41 · 相机停下，雪继续下
+
+停在风雪长廊和灯廊时，CPU 路径仍在重复求整幅遮挡和取光。直接复用屏幕会把上一帧的雪留在画面里。沿用原深度，着色后把未叠雪的 RGBA 暂存到用过的顶点色缓冲。每次恢复干净底色，再用正在前进的时间和深度绘制粒子。只在手动固定且全部主体都静止的雪景镜头启用。尺寸变化、镜头矩阵变化、自动运镜、换景时整幅重算。中轴有雁群，江南有水波和船，都保持完整绘制。
+
+[固定机位测试](../web/tests/static.mjs)调用构建后的组件，以相同时间开雪、改天气、恢复、换姿态、变更画布宽度。[原版与改版的读回对比](../web/tests/static-compare.mjs)对两个机位各取 25 组 RGBA 摘要，包括四组不同视点的五个状态、两次计时结束的画面、尺寸变化的三个状态。逐对比时间、矩阵输入、画布大小、像素摘要、天气触及像素数、Wasm 内存，全部一致。复用时主体三角形实绘为 0，飞雪仍然在变。另查[雁行](../evidence/web/hold/W41axis.json)与[过桥](../evidence/web/hold/W41arch.json)，没有误用缓存。
+
+|CPU 路径|画布|固定机位更新次数|W40 毫秒|W41 毫秒|Wasm 字节，两版相同|
+|---|---|---:|---:|---:|---:|
+|灯廊轻量|704 × 396|10|[50.49](../evidence/web/hold/W40lamp.json)|[0.80](../evidence/web/hold/W41lamp.json)|15073280|
+|风雪长廊标准|848 × 477|12|[99.03](../evidence/web/hold/W40gallery.json)|[0.89](../evidence/web/hold/W41gallery.json)|28901376|
+
+云端 Chromium，桌面视口，软件路径。取 `Performance.getMetrics` 的渲染主线程 ThreadTime，除以固定次数的 `seek`。同期有离线渲染。只记录调用成本，不含显示器刷新与合成等待，不能用倒数替代实际帧率。自动移动的核对和计时另保留在 JSON 中。这个优化对实时相机移动的开销帮助很小。
+
+```bash
+node web/tests/static.mjs build/fixed-window lantern light 704 10
+node web/tests/static.mjs build/fixed-hall gallery standard 848 12
+node web/tests/static-compare.mjs
+# 在最后传入旧版 index.js 路径用同一套资产复测。W40 发布输入见提交 7206bc2。
+```

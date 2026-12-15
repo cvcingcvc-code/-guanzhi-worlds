@@ -67,8 +67,10 @@ try{
   const mean=fn=>Number((rows.reduce((s,r)=>s+fn(r),0)/count).toFixed(4))
   const cost=method=>mean(r=>r.events.filter(e=>e.method===method).reduce((s,e)=>s+e.ms,0))
   for(const row of rows){
-    assert.ok(row.events.some(e=>e.method==='draw'))
-    assert.equal(row.events.filter(e=>e.method==='shade').length,1)
+    const reuse=!!row.raster.reused
+    if(reuse)assert.ok(mode!=='auto'&&['gallery','lantern'].includes(shot))
+    assert.equal(row.events.some(e=>e.method==='draw'),!reuse)
+    assert.equal(row.events.filter(e=>e.method==='shade').length,reuse?0:1)
   }
   const summary={ms:mean(r=>r.ms),cpuMs:Math.round(1e6*(end.ThreadTime-start.ThreadTime)/count)/1000,
     calls:mean(r=>r.raster.calls),clear:cost('clear'),draw:cost('draw'),shade:cost('shade'),weather:cost('weather')}

@@ -131,11 +131,16 @@ export async function raster(ctx:CanvasRenderingContext2D,model:T.Object3D,lens:
   const report=space(16)
   const fixed=cursor
   const eye=new T.Matrix4(),world=new T.Matrix4(),transform=new T.Matrix4()
-  const metrics={calls:0,triangles:0,rasterBytes:k.memory.buffer.byteLength,weatherPixels:0,primary:0,neighbours:0,back:0,unlit:0}
+  // Gallery and lantern have static solids. A flock, moving water or leaves need a fresh draw.
+  const immobile=meta.scene==='snow'&&liveGroups.every(g=>g.kind===0||g.kind===8)
+  const heldMatrix=new T.Matrix4()
+  let held=false
+  const metrics={reused:false,calls:0,triangles:0,rasterBytes:k.memory.buffer.byteLength,weatherPixels:0,primary:0,neighbours:0,back:0,unlit:0}
   let z=0,color=0,rgba=0,w=0,h=0,target:ImageData
-  function frame(camera:T.PerspectiveCamera,time:number,rain:number){
+  function frame(camera:T.PerspectiveCamera,time:number,rain:number,manual=false){
     const canvas=ctx.canvas
     if(w!==canvas.width||h!==canvas.height){
+      held=false
       w=canvas.width; h=canvas.height
       cursor=fixed
       z=space(w*h*4)
@@ -145,41 +150,54 @@ export async function raster(ctx:CanvasRenderingContext2D,model:T.Object3D,lens:
       metrics.rasterBytes=k.memory.buffer.byteLength
     }
     camera.updateMatrixWorld(true)
-    eye.multiplyMatrices(flip,camera.matrixWorldInverse)
-    world.multiplyMatrices(camera.matrixWorld,flip)
-    matrix(live,eye)
-    matrix(toWorld,world)
-    matrix(relative,transform.multiplyMatrices(basis,world))
-    k.clear(z,color,w*h)
     metrics.triangles=metrics.calls=0
-    if(birds&&flock?.visible&&proxy){
-      flock.updateMatrixWorld(true)
-      const a=new Float32Array(k.memory.buffer,birds.pos,birds.vertices*4)
-      const n=flock.geometry.getAttribute('position').count
-      for(let i=0;i<flock.count;i++){
-        flock.getMatrixAt(i,rotation)
-        rotation.premultiply(flock.matrixWorld)
-        flock.getMorphAt(i,proxy)
-        for(let j=0;j<n;j++){
-          proxy.getVertexPosition(j,p)
-          p.applyMatrix4(rotation).toArray(a,(i*n+j)*4)
+    metrics.reused=held&&manual&&camera.matrixWorld.equals(heldMatrix)
+    if(metrics.reused){
+      // Restore the clean pixels before compositing the new particles into RGBA.
+      new Uint8Array(k.memory.buffer).copyWithin(rgba,color,color+4*w*h)
+    }else{
+      held=false
+      eye.multiplyMatrices(flip,camera.matrixWorldInverse)
+      world.multiplyMatrices(camera.matrixWorld,flip)
+      matrix(live,eye)
+      matrix(toWorld,world)
+      matrix(relative,transform.multiplyMatrices(basis,world))
+      k.clear(z,color,w*h)
+      if(birds&&flock?.visible&&proxy){
+        flock.updateMatrixWorld(true)
+        const a=new Float32Array(k.memory.buffer,birds.pos,birds.vertices*4)
+        const n=flock.geometry.getAttribute('position').count
+        for(let i=0;i<flock.count;i++){
+          flock.getMatrixAt(i,rotation)
+          rotation.premultiply(flock.matrixWorld)
+          flock.getMorphAt(i,proxy)
+          for(let j=0;j<n;j++){
+            proxy.getVertexPosition(j,p)
+            p.applyMatrix4(rotation).toArray(a,(i*n+j)*4)
+          }
         }
       }
+      for(const g of liveGroups){
+        if(g===birds&&!flock?.visible)continue
+        k.draw(g.pos,g.vertices,g.index,g.faces,scratch,live,w,h,w*fx,lens.near,z,color,g.kind,time,rain)
+        metrics.triangles+=g.faces
+        metrics.calls++
+      }
+      k.shade(w,h,w*fx,z,color,rgba,relative,toWorld,ref,
+        hero.w,hero.h,hero.rgba,hero.z,aux.w,aux.h,aux.rgba,aux.z,meta.scale,skyRGB,time,rain,...meta.fog,report,extra?.rgba??0,extra?.z??0,
+        dome?.rgba??0,dome?.w??0,dome?.h??0)
+      const read=new Uint32Array(k.memory.buffer,report,4)
+      metrics.primary=read[0]
+      metrics.neighbours=read[1]
+      metrics.back=read[2]
+      metrics.unlit=read[3]
+      if(manual&&immobile){
+        // After shading, the albedo buffer is scratch space. Depth is still needed for flakes.
+        new Uint8Array(k.memory.buffer).copyWithin(color,rgba,rgba+4*w*h)
+        heldMatrix.copy(camera.matrixWorld)
+        held=true
+      }
     }
-    for(const g of liveGroups){
-      if(g===birds&&!flock?.visible)continue
-      k.draw(g.pos,g.vertices,g.index,g.faces,scratch,live,w,h,w*fx,lens.near,z,color,g.kind,time,rain)
-      metrics.triangles+=g.faces
-      metrics.calls++
-    }
-    k.shade(w,h,w*fx,z,color,rgba,relative,toWorld,ref,
-      hero.w,hero.h,hero.rgba,hero.z,aux.w,aux.h,aux.rgba,aux.z,meta.scale,skyRGB,time,rain,...meta.fog,report,extra?.rgba??0,extra?.z??0,
-      dome?.rgba??0,dome?.w??0,dome?.h??0)
-    const read=new Uint32Array(k.memory.buffer,report,4)
-    metrics.primary=read[0]
-    metrics.neighbours=read[1]
-    metrics.back=read[2]
-    metrics.unlit=read[3]
     metrics.weatherPixels=0
     if(weather.mesh.visible){
       const n=weather.mesh.geometry.instanceCount

@@ -148,7 +148,7 @@ export async function loadWorld(renderer:T.WebGLRenderer|CanvasRenderingContext2
     const range=new T.Vector3(...info.range).multiply(new T.Vector3(...meta.travel))
     const target=lens.position.clone().addScaledVector(lens.getWorldDirection(new T.Vector3()),ref.focus)
     const bytes=data.reduce((sum,d)=>sum+d.byteLength,0)
-    const frame=(time:number,amount:number,pose:Pose)=>{
+    const frame=(time:number,amount:number,pose:Pose,still=false)=>{
       delta.set(pose.x,pose.y,pose.z).clampScalar(-1,1).multiply(range).applyQuaternion(lens.quaternion)
       camera.position.copy(lens.position).add(delta)
       if(pose.x||pose.y)camera.lookAt(target)
@@ -162,7 +162,7 @@ export async function loadWorld(renderer:T.WebGLRenderer|CanvasRenderingContext2
         gpu.render(view,camera)
       }else if(cpu){
         weather.update(time,amount,(renderer as CanvasRenderingContext2D).canvas.height)
-        cpu.frame(camera,time,amount)
+        cpu.frame(camera,time,amount,still)
       }
     }
     progress(.94)

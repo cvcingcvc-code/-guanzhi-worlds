@@ -123,7 +123,7 @@ function mount(host:HTMLElement,o:Options) {
   function draw(){
     if(!world||lost)return
     try{
-      world.frame(time,state.weather,pose)
+      world.frame(time,state.weather,pose,!state.auto)
       ++frames
     }catch(e){fail(e)}
   }
