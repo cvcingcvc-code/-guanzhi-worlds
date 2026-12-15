@@ -1,5 +1,7 @@
 # 《雪落京华》第一轮 · 真实审片记录
 
+> 2026-12-15 复核 · [S02 小样](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/8df72d1def355945e7295cd3b6973f9251a9011c/evidence/remote/cloud-20261215/S02/0001.png)已在 Codex Cloud 重开并复渲。见[三机位灰模与日景](https://github.com/cvcingcvc-code/-guanzhi-worlds/tree/8df72d1def355945e7295cd3b6973f9251a9011c/evidence/remote/cloud-20261215)和[测量结论](imperial-review.md#cloud-v2)。下文的“待验证”均是初次审图时的记录。
+>
 > 2026-12-14 补记 · **S02 用户未验收，保留对照。** 此页记录旧版实际试验，不代表用户通过。用户不满意主图，[P1 远端核验](roadmap.md)和[S03 至 S05 重设计](imperial-review.md)已有新证据，下文的取舍仅反映当时判断。
 
 2026-12-14。工程主机位 Main 第 1 帧。三次都是同一机位的独立试渲，均已打开 PNG 检查。它们不构成三个视角，亦不能证明动画连续。当时选择 **S02** 作技术对照，其余可回退。

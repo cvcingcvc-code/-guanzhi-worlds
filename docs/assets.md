@@ -1,6 +1,48 @@
 # 素材与环境台账
 
+<a name="window-v2"></a>
+
+## V2.0 · 2026-12-15 · 云端复核
+
+| 核查 | 现场结果 |
+|---|---|
+| 执行器 | Codex Cloud 状态接口给出 provider=cloud、running、connected、observations_current=true，实例标识与会话所选相符。公开记录省略账户和实例全名。目录 /workspace/-guanzhi-worlds |
+| 计算与存储 | Intel Xeon Platinum 8573C，5 个可见逻辑 CPU，cpu.max 为 400000 / 100000，配额相当于 4 核。内存上限 32 GiB，开工时系统可用约 32 GiB。工作卷约 63 GiB，开工时可用约 60 GiB |
+| GPU | 没有 nvidia-smi、NVIDIA 或 DRI 设备，4.3.2 与 4.5.17 枚举的 Cycles 设备均只有 CPU。无可用 GPU 或实测显存 |
+| Blender | 预装 4.3.2。官方桌面包下载通道返回 403。使用 [PyPI 官方 bpy 4.5.17](https://pypi.org/project/bpy/4.5.17/) 对应 Linux x86-64 CPython 3.11 轮包，实测 Blender 4.5.17 LTS、构建 2f5ec98689b8。保持 HTTPS 和包校验，未替换系统程序 |
+| 依赖 | 系统工作流 Python 3.12.14、NumPy 2.3.5、Pillow 13.0.0、Git 2.56.1、Node.js 24.22.3。隔离环境 CPython 3.11.18、NumPy 1.26.4、bpy 4.5.17。PDF 使用内置 Noto Serif / Sans CJK SC 字体子集，未向工程加入字体文件 |
+| 验片 | FFmpeg / ffprobe 7.1.5。用 testsrc2 验证 libx264 编码与现有 check_motion.py 解码，320 × 180，24 fps，12 帧，11 组相邻差，完全重复帧 0。已查看全 12 格。仅为工具探针，宫城没有新动画 |
+| 网络与授权 | GitHub Git HTTPS、PR 元数据、PyPI、npm 和 GitHub Releases 可用。五条 X 原帖及两张封面返回代理 403，使用[历史记录](references.md)。未用付费服务，未在个人电脑计算，未合并或部署 |
+
+### 独立格窗试验 · Sculta
+
+[Sculta v0.4.7](https://github.com/wrong-nebula/sculta/releases/tag/v0.4.7)，[标签提交 72f85d5](https://github.com/wrong-nebula/sculta/tree/72f85d57e766fcaab7cf7d23e638c77cd653566a)，项目 Cargo.toml 和 README 标注 GPL-3.0-or-later。使用官方静态 Linux x86-64 musl CLI。压缩包 sculta-linux-x86_64-musl.tar.gz 与发布页 SHA-256 `6372c368ff2fd2c5525d400ef1746ea8765617c0c0f701809933027d6d107f29` 匹配。未分发工具二进制、上游代码或第三方模型，不启用其服务和 MCP。
+
+[本仓库对照源码](../experiments/window/) · [实测、两份 GLB 与预览](https://github.com/cvcingcvc-code/-guanzhi-worlds/tree/8df72d1def355945e7295cd3b6973f9251a9011c/evidence/remote/cloud-20261215/window)。取 1.44 × 0.12 × 2.16 米格窗，四组零件共 17 条木料，横竖棂沿厚度方向错层接触。首次尝试的双重推导语法报错，改为两层独立线性排列。该试件只验证几何，不是榫卯复原。Sculta lint 报告四对贴合，无相交警告。Blender 逐组回读两个 GLB，世界坐标按米取五位小数，共 136 个组内去重位置全部匹配，均为 204 三角面。Three.js r180 的 GLTFLoader 在 Node 中解析两份文件，均为 4 网格，Y 向上尺寸 1.44 × 2.16 × 0.12 米。未测浏览器渲染和帧率。
+
+| 独立进程，三次测量 | 启动到 GLB 导出退出的中位数 | 最高子进程 RSS | GLB 字节 |
+|---|---:|---:|---:|
+| Sculta CLI | 4.046 ms | 15.98 MiB | 14336 |
+| bpy + 原 meshkit | 737.978 ms | 330.30 MiB | 13700 |
+
+计时包含启动和导出，不清系统缓存。Linux wait4 的 RSS 可能包含执行前的进程开销。Blender 已启动后，仅生成该网格的三次耗时为 1.385、1.138、1.224 毫秒。Sculta 适合单独检查简单阵列、部件接触和快速轮廓。GLB 传回的是三角网格，无法保留原生的参数关系、四边面建模和场景材质图。主工程在同一进程批量建造且已有链接复用，本例无法证明整体提速或节省 Token。保留 Blender 主流程，斗栱、柱础、栏杆及复杂彩画暂未实测。
+
+在已核实的云端，使用[复开环境](handoff.md#cloud-v2)中的 py 和经校验的 sculta 可执行文件。Three.js 仅安装在临时构建目录。
+
+```bash
+set -eu
+mkdir -p build
+testdir=$(mktemp -d build/window.XXXXXX)
+"$py" experiments/window/probe.py "$sculta" "$testdir/verify"
+"$sculta" eval --strict --scene --render "$testdir/window.png" --size 460 --view iso experiments/window/window.sculta
+npm install --prefix "$PWD/$testdir" --ignore-scripts --no-fund --no-audit --save-exact three@0.180.0
+cp experiments/window/read-glb.mjs "$testdir/"
+node "$testdir/read-glb.mjs" "$testdir/verify/meshkit.glb" "$testdir/verify/sculta.glb"
+```
+
 ## S00 至 S02 旧版
+
+以下为 2026-12-14 的环境和试验记录。新测量以上面的 V2.0 为准。
 
 | 内容 | 来源、版本和条件 | 保存方式 |
 |---|---|---|
@@ -17,7 +59,7 @@
 
 Windows x64 ZIP SHA-256 为 `282b9bfc14065d6341c0d70d83992f80bde09d99e0099bff260c94bbec93803d`。官方清单列出的 Linux x64 tar.xz 为 `b7d09d1aa7c346fed1e56390e815dbf1589d47324734fbad9e2007fe75ca0b8d`，已在各次远程任务中校验通过。
 
-## 万重宫阙增量
+## 万重宫阙增量 · V1.1 历史记录
 
 - 新增[独立工程清单](imperial-checkpoints.json)，旧清单保持原样。版本、源提交、下载、大小、SHA-256 及复开结果按工程记录，作业内的 SHA256SUMS 另覆盖原图和参数。
 - [殿身、屋面、广场、桥、台基、树与雪](../scenes/imperial/)由本项目的 Blender Python 程序生成。重复楼群和树使用链接网格。沿用旧版 meshkit 和 garden.tree，旧门没有拉伸到新城。没有下载或嵌入第三方模型、材质、视频、字体、商标或音乐。

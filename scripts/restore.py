@@ -35,7 +35,7 @@ def verify(path, entry):
 
 def restore(entry):
     commit = entry["snapshot"]
-    if git("cat-file", "-e", commit + "^{commit}", check=False).returncode:
+    if git("rev-parse", "--verify", "--quiet", commit + "^{commit}", check=False).returncode:
         git("fetch", "--no-tags", entry["repository"], "refs/heads/" + entry["branch"])
     ref = commit + ":" + entry["asset"]
     oid = git("rev-parse", ref).stdout.decode().strip()

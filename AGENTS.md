@@ -19,3 +19,9 @@ V1.1 · 用户已明确授权本公开仓库在功能分支触发免费的标准
 **S02 用户未验收，保留对照。** [P1 已完成](https://github.com/cvcingcvc-code/-guanzhi-worlds/actions/runs/49279570210)。P2 采用《雪落京华·万重宫阙》，A 中轴远景、B 高位斜俯、C 御道仰视，白昼优先。旧偏轴小院方案已被取代。见[核心参考](docs/imperial-references.md)。雪景验收后先做 P3 雪景 Web 原型，再进 P4 江南。
 
 保留[原 RSI 规则](docs/brief.md)。首轮最多五次视觉修改，S00 是基线，S01 至 S05 已用五次，重设计不重置计数。先查看[实图复评与遗留问题](docs/imperial-review.md)及[工程清单](docs/imperial-checkpoints.json)，保留全部工程。当前主视觉待用户评审。用真实画面和连续片段举证，未实测的项目明确标注。
+
+## V2.0 · 2026-12-15 交接
+
+远端真实进度已到 S05，见[云端复核](docs/imperial-review.md#cloud-v2)和[静帧评审册](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/8df72d1def355945e7295cd3b6973f9251a9011c/evidence/remote/cloud-20261215/Guanzhi-Review.pdf)。S03 是第三次修改，不重置首轮次数。已用 5/5。先等设计者确认皇城体量、主次机位和精修额度，再推进美术修改、动画或后续阶段。S02 保留对照，所有版本均未经用户成片验收。
+
+在核实过的 Codex Cloud 可按[复开说明](docs/handoff.md#cloud-v2)直接读取快照。切换场景前核实执行器连接、仓库远端与本地修改。保留 GitHub 托管作业的身份校验，不伪造环境变量。日景换机位须匹配对应版本的雾距。格窗对照仅限独立实验，不向主工程引入 Sculta 依赖。

@@ -1,5 +1,55 @@
 # 《雪落京华 · 万重宫阙》空间与光影实验
 
+<a name="cloud-v2"></a>
+
+## 2026-12-15 · Codex Cloud 实图复核
+
+**待设计者确认**　建议以 S05 的 A 定封面，B2 交代画外规模，C 交代人与建筑的尺度。A 的中轴已经能把视线从城门送到主殿。最影响皇家气势的是近门红墙与主殿的明暗竞争。保留这套取景，暂不增加建筑数量。
+
+[九页评审册](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/8df72d1def355945e7295cd3b6973f9251a9011c/evidence/remote/cloud-20261215/Guanzhi-Review.pdf) · [全部原图](https://github.com/cvcingcvc-code/-guanzhi-worlds/tree/8df72d1def355945e7295cd3b6973f9251a9011c/evidence/remote/cloud-20261215) · [逐帧参数、大小和 SHA-256](https://github.com/cvcingcvc-code/-guanzhi-worlds/blob/8df72d1def355945e7295cd3b6973f9251a9011c/evidence/remote/cloud-20261215/frames.csv) · [网格测量](https://github.com/cvcingcvc-code/-guanzhi-worlds/blob/8df72d1def355945e7295cd3b6973f9251a9011c/evidence/remote/cloud-20261215/geometry.json) · [恢复说明](handoff.md#cloud-v2)
+
+S02 之后的三次美术调整均已发生在远端。此次以 [60039eb](https://github.com/cvcingcvc-code/-guanzhi-worlds/commit/60039ebb20aa70cf1d0d92b080fa42eea21c5b20) 和 PR #1 为起点，恢复七份原件，在冻结版本内补拍两张检查图。首轮额度仍为 5/5。没有把历史建模、原高清图或修复记为本次新创作。
+
+| S02 原稿 · 暮色对照 | S03 重新设计 · 本次白昼复渲 |
+|---|---|
+| ![暮色单门](../evidence/S02/0001.png) | ![高位中轴](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/8df72d1def355945e7295cd3b6973f9251a9011c/evidence/remote/cloud-20261215/S03/A-day.png) |
+
+| A 万重宫阙 | B 风雪皇城 | C 宫阙深处 |
+|---|---|---|
+| ![S03 中轴灰模](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/8df72d1def355945e7295cd3b6973f9251a9011c/evidence/remote/cloud-20261215/S03/A.png) | ![S03 斜俯灰模](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/8df72d1def355945e7295cd3b6973f9251a9011c/evidence/remote/cloud-20261215/S03/B.png) | ![S03 御道灰模](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/8df72d1def355945e7295cd3b6973f9251a9011c/evidence/remote/cloud-20261215/S03/C.png) |
+| ![S03 A 白昼](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/8df72d1def355945e7295cd3b6973f9251a9011c/evidence/remote/cloud-20261215/S03/A-day.png) | ![S03 B 白昼](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/8df72d1def355945e7295cd3b6973f9251a9011c/evidence/remote/cloud-20261215/S03/B-day.png) | ![S03 C 白昼补拍](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/8df72d1def355945e7295cd3b6973f9251a9011c/evidence/remote/cloud-20261215/S03/C-day.png) |
+
+**新检查 1 · C 仰角**　原 S03 日景只归档了 A 和 B。本次按 5a984b6 的 C 原相机、雾起距 62 米、雾深 362 米补拍。仰拍时侧边屋檐出框，金色栏头抢眼，上两段踏步几乎不分级。[S04 同方向白昼](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/8df72d1def355945e7295cd3b6973f9251a9011c/evidence/remote/cloud-20261215/S04/C-day.png)已收进翼角，近栏却出现黑块。[S05 取舍](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/8df72d1def355945e7295cd3b6973f9251a9011c/evidence/remote/cloud-20261215/S05/C-day.png)保留宽镜头、阶沿和白石栏板，近桥横线与重复卷纹仍在。
+
+**新检查 2 · A 的建筑独立可读性**　从 S05 日景工程关闭合成与空中雪，保留原灯光、颜色和屋面雪。门洞、桥面、三层高台和主殿仍可辨。后墙过直，后殿近似等距重复。恢复雾后阅读更集中，最远屋脊几乎丢失。另列只开雾的原设置，便于分开判断。
+
+| 关闭雾与飘雪 | 仅开雾 | 开雾与飘雪 |
+|---|---|---|
+| ![检查](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/8df72d1def355945e7295cd3b6973f9251a9011c/evidence/remote/cloud-20261215/S05/A-clear.png) | ![日景](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/8df72d1def355945e7295cd3b6973f9251a9011c/evidence/remote/cloud-20261215/S05/A-day.png) | ![静态飘雪](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/8df72d1def355945e7295cd3b6973f9251a9011c/evidence/remote/cloud-20261215/S05/A-snow.png) |
+
+### 实测尺度与构图
+
+[量测脚本](../scripts/measure_palace.py)直接读取灰模。以米为单位，主殿下檐构件跨宽 75.995 米，台顶 8.10 米，正脊坡面顶 33.70 米，计入吻兽轮廓的网格最高点 36.299 米。下文的柱网面阔 68 米与出檐总宽是不同量。六个参照人形各高 1.72 米。[平面参考数据](https://github.com/cvcingcvc-code/-guanzhi-worlds/blob/8df72d1def355945e7295cd3b6973f9251a9011c/evidence/remote/cloud-20261215/roof-bounds.json)按局部屋坡的世界坐标包围框绘制，平面图只示意路径和层次。
+
+| 核查 | S03 | S04 | S05 |
+|---|---:|---:|---:|
+| A 主殿 / 门楼投影宽度，像素 | 301.88 / 242.80 | 301.88 / 242.80 | 301.88 / 242.80 |
+| C 下檐水平投影范围，像素 | −150.20 至 1091.61 | 74.35 至 877.35 | 74.35 至 877.35 |
+| C 相机高于桥面，米 | 1.645 | 1.678 | 1.779 |
+| 北岸 120 个采样点中低于 −0.5 米的点数 | 95 | 0 | 0 |
+
+按 960 × 540 画幅投影网格顶点，保留出框坐标，未扣除遮挡。门楼不含城台和两翼。C 下檐从画宽的 129% 回到 84%。同一镜头位置在 S05 换了桥面曲线，相对眼高也随之变化。对三桥以北铺地的单条测线取 X = 10、Y 从 −55.95 到 −44.05，每隔 0.10 米竖直向下投射。S03 暗槽内命中水面，约 9.5 米宽。S04、S05 最低为 −0.023 米。此测量不代替全场穿插检查。
+
+### 本次计算与判断边界
+
+- [环境与依赖](assets.md#window-v2) · [复渲脚本](../scripts/replay.py) · [独立检出复测](https://github.com/cvcingcvc-code/-guanzhi-worlds/blob/8df72d1def355945e7295cd3b6973f9251a9011c/evidence/remote/cloud-20261215/independent.jsonl)。Cycles CPU 四线程，第 1 帧、种子 731、OIDN、AgX Medium High Contrast。S02 为 320 × 180、2 采样、3 次反弹，6.619 秒、1002.8 MiB、105054 字节。其余 17 张均为 960 × 540、5 采样、2 次反弹。灰模曝光 0，日景 +0.41。
+- 18 张合计 144.481 秒，PNG 共 11,503,213 字节，最高进程峰值 RSS 1264.9 MiB。S03 灰模 A / B / C 分别用时 8.396 / 8.677 / 6.665 秒，日景分别为 8.006 / 8.538 / 9.022 秒。计时从渲染调用到写完 PNG，S02 还包含设帧，均不含安装及打开工程。内存按进程累计峰值，不能按帧相加。
+- 已打开本轮 18 张画面。16 张有同规格原档，按 8 位 RGB 通道逐值取绝对差，12 张完全一致，另外 4 张平均差均小于 0.007，单通道最大差 14。不能把不同 PNG 文件哈希视为像素必然相同或不同。另一次从独立 GitHub 检出复渲无雾 A，耗时 8.816 秒、峰值 1044.6 MiB，RGB 完全一致。复测不计入 18 张。
+- 当前三项问题依次为近檐露瓦的等距梳齿、门楼及主殿近看过于光洁与重复、飘雪在浅底消失且远景退色偏重。若用户确认方向并给出新一轮额度，优先对照 B2 近檐的一小段真实瓦雪边界，然后精修 C 一开间，再做 A 分层雪与雾。没有新运镜、成片、整景 Web 或用户验收结论。
+- 设计者提出皇城气势、参考、反馈与交付约束，负责决定取舍。AI 在原工程上完成本轮恢复、代码、复渲、量测、独立工具试验、判读和排版。未取得新参考视频，不声称复原真实宫城。
+
+## 以下保留 V1.1 原始实验
+
 2026-12-14 · P2 · [设计要求](vision.md) · [S 级参考与史料](imperial-references.md) · [S00 至 S02 原评审](review.md) · [可复现步骤](handoff.md)
 
 本阶段审的是场景体量、三个 16∶9 构图和白昼光。以下全部为远程 Blender / Cycles 实图。小图是同次渲染后在远端缩到 240 × 135 的审查副本。所有主图均可点开或在仓库查看原 PNG。没有把静态渲染当作运镜测试。

@@ -6,6 +6,10 @@
 
 ## 雪落京华 · 万重宫阙
 
+**2026-12-15 · V2.0 评审入口**　[下载九页评审册](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/8df72d1def355945e7295cd3b6973f9251a9011c/evidence/remote/cloud-20261215/Guanzhi-Review.pdf) · [S03 三机位灰模与白昼对照](https://github.com/cvcingcvc-code/-guanzhi-worlds/tree/8df72d1def355945e7295cd3b6973f9251a9011c/evidence/remote/cloud-20261215) · [实测结论与限制](docs/imperial-review.md#cloud-v2) · [云端复开](docs/handoff.md#cloud-v2)
+
+从 GitHub 恢复了七份可编辑工程，在 Codex Cloud 按原始参数复核。新增 [S03 御道白昼](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/8df72d1def355945e7295cd3b6973f9251a9011c/evidence/remote/cloud-20261215/S03/C-day.png)和 [S05 关闭雾与飘雪](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/8df72d1def355945e7295cd3b6973f9251a9011c/evidence/remote/cloud-20261215/S05/A-clear.png)。建议以 A 为封面、B2 为斜俯、C 为御道视角。下图为原 S05 作品。保留 [V1.1](https://github.com/cvcingcvc-code/-guanzhi-worlds/tree/60039ebb20aa70cf1d0d92b080fa42eea21c5b20)。
+
 **P2 · 首轮静帧，待用户评审**　用户认为 S02 体量偏小、空间局促。新方案用前门、折廊、三桥、御道、高台与后殿排出一条中轴。保留 S00 至 S02。白昼先行，暮色和运镜后置。S01 至 S05 已用完本轮五次视觉修改。
 
 ![万重宫阙 · A](evidence/S05/A-snow.png)
@@ -19,7 +23,7 @@
 
 - [两条 S 级参考与尺度来源](docs/imperial-references.md) · [S02 至 S05 的变化与取舍](docs/imperial-review.md) · [参数记录](evidence/S05/frames.json)
 - [建筑与场地生成](scenes/imperial/) · [相机、保存与实渲](remote/palace.py) · [托管作业](.github/workflows/palace-study.yml) · [远程运行记录](https://github.com/cvcingcvc-code/-guanzhi-worlds/actions/runs/49282493614)
-- P1 已恢复 S02、复渲、查图、校验独立快照。本轮建模与渲染仅使用已授权的免费标准 GitHub 托管 Ubuntu 运行器。本机限轻量交接。静态飘雪只验证画面密度，未验证运动。用户未验收主图或成片。
+- P1 已恢复 S02、复渲、查图、校验独立快照。S03 至 S05 首次建模与出图使用免费标准 GitHub 托管 Ubuntu 运行器，本次复核在 Codex Cloud。本机限轻量交接。静态飘雪只验证画面密度，未验证运动。用户未验收主图或成片。
 
 ## 历史试渲与工程
 

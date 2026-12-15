@@ -1,4 +1,60 @@
-# 远程接续 · V1.1
+# 远程接续 · V2.0
+
+<a name="cloud-v2"></a>
+
+## Codex Cloud 复开已保存的宫城
+
+2026-12-15。请先核实执行器由平台标记为 cloud、状态为 running / connected，当前观察有效，且环境标识匹配。以下仅限已获授权的云端 Linux。上一轮 GitHub 托管作业另有身份校验，切勿在云端伪装运行器。使用现有检出，核实本地改动和远端 PR #1。主分支只有项目说明，作品在 codex/snow-courtyard。
+
+1. **原件与工具**　进入功能分支的仓库根目录。用原清单固定的 Git 对象和 SHA-256 恢复到忽略目录 checkpoints。短名 S03 会同时取回灰模与白昼，只需一份可写 S03-day。保留已编辑的副本，校验不符时先改用独立文件名。匹配版本的环境已经可用时直接复用 Python。云端系统 Blender 4.3.2 与此处的 bpy 是独立的。
+
+```bash
+set -eu
+python3 scripts/restore.py S02 S03 S04 S05
+# 仅在还没有对应环境时安装
+tools=$(mktemp -d)
+export UV_CACHE_DIR="$tools/cache" UV_PYTHON_INSTALL_DIR="$tools/python" UV_PYTHON_BIN_DIR="$tools/bin"
+export UV_SYSTEM_CERTS=true UV_HTTP_TIMEOUT=160
+uv venv --python 3.11 "$tools/bpy45"
+py="$tools/bpy45/bin/python"
+uv pip install --python "$py" 'bpy==4.5.17'
+"$py" -c "import bpy; print(bpy.app.version_string, bpy.app.build_hash)"
+```
+
+2. **复渲入口**　版本应为 4.5.17 LTS，实测构建 2f5ec98689b8。按需要选取下列命令，输出目录必须新建。复渲器按原版的 frames.json 选用原相机和采样，显式切换该版的距离雾。S04 原件默认相机是 C，存的却是 A 雾距。S05 开启雪幕只需选 A-snow 或 A-snow-HD。所有切换均限内存，不改原件。
+
+```bash
+mkdir -p build
+out=$(mktemp -d build/replay.XXXXXX)
+export XDG_CONFIG_HOME="$PWD/$out/config" XDG_CACHE_HOME="$PWD/$out/cache"
+export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1
+"$py" -c 'import bpy,runpy,pathlib
+bpy.ops.wm.open_mainfile(filepath=str(pathlib.Path("checkpoints/S02.blend").resolve()),load_ui=False,use_scripts=False)
+s=bpy.context.scene
+s.render.threads_mode="FIXED"
+s.render.threads=4
+runpy.run_path("scripts/render.py")' -- --device CPU --width 320 --samples 2 --frame 1 --output "$out/S02"
+"$py" scripts/replay.py S03 A B C A-day B-day --out "$out/S03"
+"$py" scripts/replay.py S03 C-day --out "$out/S03-extra"
+"$py" scripts/replay.py S04 A B C-day --out "$out/S04"
+"$py" scripts/replay.py S05 A B2 C A-day B2-day C-day A-snow --out "$out/S05"
+"$py" scripts/replay.py S05 A-day --clear --out "$out/S05-clear"
+"$py" scripts/measure_palace.py --out "$out/geometry.json"
+```
+
+3. **读取和验证**　逐张检查 PNG 与同目录 JSONL。新增 S03 C-day 用原 C 的姿态和原版白昼预设，S05 A-clear 只在内存停用合成雾及飘雪。检查雾效单一变量时与 A-day 配对。灰模量测只读已核验的工程。归档的 CSV 逐行对应 PNG，RGB 差异的参考路径以原归档 60039eb 为基准，S02 对照取自 5e67ac2 的旧 CPU 探针。
+
+```bash
+git fetch --no-tags origin refs/heads/codex/s03-evidence
+archive=$(mktemp -d)
+git archive 8df72d1def355945e7295cd3b6973f9251a9011c evidence/remote/cloud-20261215 > "$archive/pack.tar"
+tar -xf "$archive/pack.tar" -C "$archive"
+( cd "$archive/evidence/remote/cloud-20261215" && sha256sum -c SHA256SUMS )
+```
+
+[此次实测](imperial-review.md#cloud-v2) · [格窗实验](assets.md#window-v2)。本轮已独立检出、恢复、复渲 A-clear，并对证据目录的 38 项内容核验 SHA-256。原工程见 [S02](checkpoints.json) 与 [S03 至 S05](imperial-checkpoints.json)。用户尚未确认方向，不进入下一轮。
+
+## 以下为 V1.1 GitHub 托管作业的历史交接
 
 先读 [AGENTS.md](../AGENTS.md)、[阶段进度](roadmap.md)、[创作方向](vision.md)与[本次评审](imperial-review.md)。此前的[交接说明 V1.0](https://github.com/cvcingcvc-code/-guanzhi-worlds/blob/6f3490eb1c072a12212abee78f45fedd069b9b59/docs/handoff.md)留档。
 

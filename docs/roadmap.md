@@ -1,20 +1,20 @@
-# 观止·山河 · 项目执行总纲 V1.1
+# 观止·山河 · 项目执行总纲 V2.0
 
-[原 V1.0](https://github.com/cvcingcvc-code/-guanzhi-worlds/blob/6f3490eb1c072a12212abee78f45fedd069b9b59/docs/roadmap.md) 保留。本轮中轴群殿取代小院，新增[两条 S 级参考](imperial-references.md)。其他阶段与原计数继续有效。
+[原 V1.0](https://github.com/cvcingcvc-code/-guanzhi-worlds/blob/6f3490eb1c072a12212abee78f45fedd069b9b59/docs/roadmap.md) 保留。V1.1 已用中轴群殿取代小院，并记录[两条 S 级参考](imperial-references.md)。其他阶段与原计数继续有效。
 
-2026-12-14 · 用户指令 2/2。本页是每轮开始和结束时的进度记录。配套阅读[创作方向](vision.md)、[执行边界](../AGENTS.md)、[远端恢复步骤](handoff.md)。
+2026-12-15 · 云端持续制作 V2.0。[V1.1 原进度](https://github.com/cvcingcvc-code/-guanzhi-worlds/tree/60039ebb20aa70cf1d0d92b080fa42eea21c5b20/docs)。本页是每轮开始和结束时的进度记录。配套阅读[创作方向](vision.md)、[执行边界](../AGENTS.md)、[远端恢复步骤](handoff.md)。
 
 ## 当前接续点
 
 | 项目 | 状态与依据 |
 |---|---|
-| 当前阶段 | **P2 进行中**。本机只做文本与证据交接，制作由已获授权的免费标准 GitHub Actions Ubuntu 运行器执行。P1 已通过 |
-| 已完成 | P0 已建仓、脚本、参考、RSI 与快照，已开[草稿 PR #1](https://github.com/cvcingcvc-code/-guanzhi-worlds/pull/1)。P2 已有 S03 至 S05 的[实渲与取舍](imperial-review.md)，另存旧版同机位的三张试渲。P8 同步积累资料 |
-| 已验证 | 旧版 Main 实图与远程 S02 复渲。新宫城灰模、白昼工程已在远程重开、出图、读图和复核快照。[新工程](imperial-checkpoints.json)。见[探针](../evidence/probe/probe.json)、[评审](review.md)、[资产台账](assets.md) |
+| 当前阶段 | **P2 进行中**。已核实 Codex Cloud 并完成[跨执行器复核](imperial-review.md#cloud-v2)。P1 已通过 |
+| 已完成 | P0 已建仓、脚本、参考、RSI 与快照，已开[草稿 PR #1](https://github.com/cvcingcvc-code/-guanzhi-worlds/pull/1)。P2 已有 S03 至 S05 的[实渲与取舍](imperial-review.md)，另存旧版同机位的三张试渲。P8 新增[九页评审册](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/8df72d1def355945e7295cd3b6973f9251a9011c/evidence/remote/cloud-20261215/Guanzhi-Review.pdf)及平面示意 |
+| 已验证 | S02 至 S05 七份工程已校验并复开。已查阅 18 张实渲，量测北岸、翼角和眼高，独立检出复测通过。[新工程](imperial-checkpoints.json)。见[探针](../evidence/probe/probe.json)、[评审](review.md)、[资产台账](assets.md) |
 | 用户已确认 | 长期目标、执行边界、总纲 V1.0 及 V1.1 的美术调整。尚无用户明确验收通过的场景成片或主图 |
 | 未验收 | **S02 用户未验收，保留对照**。S00、S01、S02 都是 960 × 540 的同机位实验。新三机位有静帧，高清试片待评，最终材质与 6 至 10 秒连续运镜尚未验收 |
-| 下一项 | 首轮视觉修改已用 5/5。先按[实图](imperial-review.md)确认主构图与后续优先级，保留末版与对照。未自动重置次数。暂不扩大场景 |
-| 当前权限 | 用户授权在公开仓库功能分支上使用免费标准 Ubuntu 运行器。没有新增付费、合并、公开部署或 npm 发布授权。远端未就绪时保持交接点，不在本机操作浏览器寻找登录、安装制作依赖或继续计算 |
+| 下一项 | 首轮视觉修改已用 5/5。等用户按[实图](imperial-review.md#cloud-v2)确认体量、A / B2 / C 三机位与后续额度，保留末版与对照。未自动重置次数。暂不扩大场景 |
+| 当前权限 | 仅在已验证的 Codex Cloud 或已有授权的远端执行，包括本仓库免费的 GitHub 托管标准 Ubuntu 运行器。没有新增付费、合并、公开部署或 npm 发布授权。远端未就绪时保持交接点，不在本机操作浏览器寻找登录、安装制作依赖或继续计算 |
 
 **状态写法**　完成指已有产物。验证指按条件检查过产物，有可追溯证据。用户验收须有明确反馈、日期和对应版本，不能由作者或程序代签。部分通过时只勾选有证据的子项。阻塞时写明缺少的前提和恢复动作。
 
@@ -50,7 +50,7 @@ P0 至 P7 按下表顺序推进，P8 贯穿全程。权重只用于安排精力�
 - [x] 无 GPU 先试 CPU 小样。输出实际 PNG，打开检查并记录机位、帧号、采样、尺寸、耗时、内存和文件大小。保存到授权持久位置，再独立取回核对。仅从 GitHub 读回文件不足以通过。
 - [x] 按实测确定可承担的规格。资源不足时记录失败或速度、需要的资源和仍可做的工作，不回退本机。按需做[Sculta 独立对照](vision.md)，未选择该实验不影响恢复验收。
 
-[实测任务](https://github.com/cvcingcvc-code/-guanzhi-worlds/actions/runs/49279570210)已重开 S02、输出并查看图像、独立克隆后校验。4 CPU、约 15 GiB 内存，CPU 320 × 180、2 采样，2.296 秒，峰值 993.5 MiB。没有 GPU 渲染数据。Sculta 尚未引入。
+[实测任务](https://github.com/cvcingcvc-code/-guanzhi-worlds/actions/runs/49279570210)已重开 S02、输出并查看图像、独立克隆后校验。4 CPU、约 15 GiB 内存，CPU 320 × 180、2 采样，2.296 秒，峰值 993.5 MiB。没有 GPU 渲染数据。Sculta 仅做[独立对照](assets.md#window-v2)，未引入。
 
 ### P2 · 雪景重设计
 
@@ -101,6 +101,7 @@ P0 至 P7 按下表顺序推进，P8 贯穿全程。权重只用于安排精力�
 | 2026-12-14 指令 1/2 | 用户不满意 S02，建议重做。保留历史，少量特色建筑，重视前后空间 | 已修订[艺术方向](vision.md)，旧版降为对照 | 已将空间重设计落实在 S03，用户待验收 |
 | 2026-12-14 指令 2/2 | 双版本、阶段验收、长期维护、手段与证据分开 | 本总纲及接续规则 | 各阶段随实际产出逐项更新 |
 | 2026-12-14 万重宫阙 | 用户指出 S02 体量小、空间局促、缺少皇家气势。授权免费标准 Ubuntu 运行器 | [P1 实测](https://github.com/cvcingcvc-code/-guanzhi-worlds/actions/runs/49279570210)与 S 级参考 | [已交实图](imperial-review.md)，用户待验收 |
+| 2026-12-15 云端持续制作 V2.0 | 优先 S03 群殿的真实对照，先看图再精修 | 按远端实际版本复核至 S05，补齐 S03 C 白昼与 S05 A 无雾对照 | 设计者确认主视觉、尺度和下一轮范围 |
 
 ## 每轮工作方法
 
@@ -136,8 +137,14 @@ P0 至 P7 按下表顺序推进，P8 贯穿全程。权重只用于安排精力�
 
 - **V1.1 · 2026-12-14**　白昼皇城与中轴主图取代暮色小院。授权公开仓库功能分支触发免费的 GitHub 托管标准 Ubuntu 运行器。P1 完成 S02 远端复开、实渲、查看和独立回读。P2 进入[实图评审](imperial-review.md)。[参考与比例](imperial-references.md) · [工程与校验](imperial-checkpoints.json) · [制作入口](../remote/palace.py)。
 
-## 当前简报 · S05
+## 历史简报 · V1.1 S05
 
 - **实际完成**　P2。S03 宫城灰模和白昼试光，S04 复评地面和屋脊，S05 精修材质可读性。S02 用户未验收，S03 至 S05 为待评作品。实际共 21 张新试渲，含固定条件对照，不把缩图算作独立帧。没有动画验片。
 - **验证**　[作业](https://github.com/cvcingcvc-code/-guanzhi-worlds/actions/runs/49282493614)为 github-hosted Linux X64，Blender 4.5.17 LTS、Cycles CPU、4 线程、系统约 15 GiB。已检查[三机位](imperial-review.md)、重开工程、外部资源依赖和快照读回。[高清静帧](../evidence/S05/A-snow-HD.png)用时 46.0 秒，峰值 RSS 2327.4 MiB，12 采样，2702358 字节。全部帧和具体设置见[实测](../evidence/S05/frames.json)。Token 未测。
 - **限制与下一项**　首轮已用 5/5。前门露瓦有规律条纹，近门及主殿构件仍概括，雪迹在浅底可见度低。先看本轮图，保留所有反馈。需要用户判断皇城体量、A 的封面取景和 B2 的近檐关系是否适合继续精修。未规定新一轮的次数或交付时间。动画、Web 和江南仍待后续阶段。
+
+## 当前简报 · V2.0 · 2026-12-15
+
+- **P2 已制作**　[功能分支的原记录](https://github.com/cvcingcvc-code/-guanzhi-worlds/tree/60039ebb20aa70cf1d0d92b080fa42eea21c5b20)已包括 S03 重新布局、S04 修正岸线和取景、S05 瓦雪和石阶。保留 S05 待评，未重复建模，未开第六次修改。[工具提交](https://github.com/cvcingcvc-code/-guanzhi-worlds/commit/a8a72902587765259120cb86bd74dc878b436509) · [独立证据提交](https://github.com/cvcingcvc-code/-guanzhi-worlds/commit/8df72d1def355945e7295cd3b6973f9251a9011c)。
+- **本次已验证**　Codex Cloud，4 核配额，32 GiB，Blender 4.5.17 LTS CPU。七份工程经校验并复开。18 张场景静帧合计 144.481 秒，峰值 RSS 1264.9 MiB，PNG 共 11,503,213 字节。独立检出的无雾复渲另用 8.816 秒。证据分支 38 项校验通过。显存、Token 未测。
+- **画面与待定事项**　北岸断带和 C 翼角出框已有量测证据。前檐条纹、近景构件概括、雪迹与远景对比仍需优化。[复核详表](imperial-review.md#cloud-v2)。S02 用户不满意，S03 至 S05 尚待用户确认。请先判定 A 的气势、B2 的近檐和 C 的仰角，再定精修额度。独立格窗 GLB 测试不计入 P3。无新动画、网站或江南成果。
