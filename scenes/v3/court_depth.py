@@ -2,6 +2,7 @@
 from math import cos,sin
 from meshkit import bpy,Mesh,group,V,TAU
 from precinct import railing
+from roof import solid_strip
 
 
 def platform(m):
@@ -35,8 +36,8 @@ def platform(m):
         for x in (9.,2.176):
             railing(rails,m,(s*x,edge-length,.0),(s*x,edge+.216,level),1.758)
             axes=[(s*x,y,z) for y,z in ((edge-length,.038),(edge+.216,level+.03))]
-            base.strip([[(u+dx,y,t) for dx,t in ((-.26,-.05),(.26,-.05),(.26,z),(-.26,z))]
-                        for u,y,z in axes],m['青白石'],True)
+            solid_strip(base,[[(u+dx,y,t) for dx,t in ((.26,-.05),(-.26,-.05),(-.26,z),(.26,z))]
+                        for u,y,z in axes],m['青白石'],False)
         for i in range(count):
             z=level-i*rise
             yp=edge-(i+.5)*run
@@ -52,8 +53,8 @@ def platform(m):
             finials.turn(k,[(.928,2.085),(.931,2.223),(.613,2.373),(.116,2.489)],m['snow'],16)
             finials.turn(k,[(.935,1.684),(.987,1.736),(.946,1.792)],m['gold'],16)
     # Bird's-eye view reads this sloping centre as the extension of the imperial way.
-    base.strip([[(x,y,z) for x,z in [(-2.183,-.04),(2.183,-.04),(2.183,z0),(-2.183,z0)]]
-                for y,z0 in [(edge-length,.096),(edge+.074,level+.141)]],m['stone'],True)
+    solid_strip(base,[[(x,y,z) for x,z in [(2.183,-.04),(-2.183,-.04),(-2.183,z0),(2.183,z0)]]
+                for y,z0 in [(edge-length,.096),(edge+.074,level+.141)]],m['stone'],False)
     for s in (-1,1):
         for x,rad,key in [(2.046,.133,'snow'),(1.793,.076,'云石')]:
             base.rod((s*x,edge-length,.116),(s*x,edge+.074,level+.163),rad,m[key],7)
@@ -119,10 +120,57 @@ def porticoes(sc,m):
     lb.finish('涧阁 · 透格',g)
 
 
+def side_stairs(m):
+    from mathutils import Matrix
+    g=group('46 · 左右配殿 · 廊前踏跺')
+    stones,frieze,balustrade,railings=Mesh(),Mesh(),Mesh(),Mesh()
+    for s in (-1,1):
+        for x,y,w,d,h,angle,span,count in [(76.,9.,29.,17.,3.115,0.,4.683,20),
+                (76.,-38.,40.,15.,1.435,-s*TAU*.25,3.265,9),
+                (76.,-108.,40.,15.,1.435,-s*TAU*.25,3.265,9)]:
+            rot=Matrix.Rotation(angle,3,'Z')
+            def pt(u,v,z):return rot@V((u,v-d*.5-2.82,z))+V((x*s,y,0))
+            def block(u,v,z,length,depth,t,mat):
+                stones.block(pt(u,v,z),(length,depth,t),m[mat],angle)
+            half=w/2+2.49
+            run=.336
+            length=run*count
+            for j in range(count):
+                height=h*(1-j/count)
+                for k in (-1,1):
+                    block(span*.5*k,-run*(.5+j),height/2-.031,span-.012,run,height+.067,'青白石')
+                    block(span*.5*k,-run*(.5+j)-.113,height-.0124,span-.012,.113,.043,'stone')
+                    cap=span*(.156+.055*cos(1.484*k+j*.526+.364*y))
+                    block((span-.5*cap)*k,-run*(.5+j),height+.019,cap,.32,.056,'snow')
+            for k in (-1,1):
+                tx=(half+span)*k/2
+                for u,t,mat in [(.26,.39,'石绿'),(.593,.12,'石青'),(.76,.086,'stone'),(.897,.094,'snow')]:
+                    frieze.block(pt(tx,.29,h+u),(half-span,.14,t),m[mat],angle)
+                n=round((half-span)/1.796)
+                for j in range(n+1):
+                    u=(span+(half-span)*j/n)*k
+                    balustrade.block(pt(u,.29,h+.5),(.181,.201,1.021),m['stone'],angle)
+                    balustrade.block(pt(u,.29,h+.915),(.274,.281,.131),m['青白石'],angle)
+                    balustrade.ball(pt(u,.29,h+1.075),(.123,.126,.174),m['snow'],7,4)
+                for z,t,y0,mat in [(.078,.223,-.114,'stone'),(.173,.117,-.152,'青白石'),
+                                    (h-.244,.182,-.043,'stone'),(h-.353,.083,-.063,'云石')]:
+                    block(tx,y0,z,half-span,.378,t,mat)
+                xx=k*(span-.099)
+                railing(railings,m,pt(xx,-length,.014),pt(xx,.278,h),1.736)
+                solid_strip(stones,[[pt(xx+dx,v,z) for dx,z in
+                        [(.248,-.097),(-.248,-.097),(-.248,h0),(.248,h0)]]
+                        for v,h0 in [(-length,.114),(.173,h+.126)]],m['青白石'],False)
+    stones.finish('配殿 · 砌石踏步',g)
+    frieze.finish('配殿 · 槛板',g)
+    balustrade.finish('配殿 · 廊柱',g)
+    railings.finish('配殿 · 阶栏',g)
+
+
 def refine(sc,variant):
     if sc.camera.name!='A-rise' or sc.frame_end!=168 or 'birds' not in sc:raise ValueError('Use restored S70')
     if sc.get('court_refined'):raise ValueError('Use a fresh S70')
     m={v.name:v for v in bpy.data.materials}
     if variant>=1:platform(m)
     if variant>=2:porticoes(sc,m)
+    if variant>=3:side_stairs(m)
     sc['court_refined']=variant
