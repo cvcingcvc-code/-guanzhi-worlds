@@ -38,6 +38,9 @@ def stage(sc,opts):
     if opts.test>=17:
         import landing
         landing.lay()
+    if opts.test>=18:
+        import rubbed
+        rubbed.lacquer()
     cameras({k:v for k,v in SHOTS.items() if k not in sc.objects})
 
 def take(sc,opts,key):
