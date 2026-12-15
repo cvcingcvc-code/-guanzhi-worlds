@@ -107,7 +107,7 @@ export async function loadWorld(gpu:T.WebGLRenderer,assets:URL,id:ShotId,level:L
     owned.push(()=>bake.dispose())
     mark('prepareDepth')
     const water=meta.scene==='river'
-    const material=lightModel(model,lens,water,bake,meta.fog)
+    const material=lightModel(model,lens,water,bake,meta.fog,small)
     const weather=precipitation(lens,water,level,ref.focus)
     owned.push(()=>weather.dispose())
     view.add(weather.mesh)
@@ -129,6 +129,7 @@ export async function loadWorld(gpu:T.WebGLRenderer,assets:URL,id:ShotId,level:L
       camera.position.copy(lens.position).add(delta)
       if(pose.x||pose.y)camera.lookAt(target)
       else camera.quaternion.copy(lens.quaternion)
+      material.uLevel.value=Math.max(0,Math.log2(1024/gpu.domElement.width)-.47)
       material.uClock.value=time
       material.uWeather.value=amount
       weather.update(time,amount,gpu.domElement.height)

@@ -2,13 +2,13 @@ import * as T from 'three'
 import type { projectBake } from './projection'
 
 /** The colour-only GLB remains useful as a standalone model. Render its geometry in world space here. */
-export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:boolean,bake?:ReturnType<typeof projectBake>,fog?:[number,number,number]) {
+export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:boolean,bake?:ReturnType<typeof projectBake>,fog?:[number,number,number],light=false) {
   const fogSettings=camera.far<850?new T.Vector3(5.86,.01854,49.66)
       :camera.getFocalLength()>60?new T.Vector3(453,.00278,146)
       :camera.position.y>40?new T.Vector3(157,.00478,201):new T.Vector3(2.4,.003279,87)
   const uniforms={
     uCut:{value:fog?new T.Vector3(...fog):fogSettings},
-    uClock:{value:0},uRiver:{value:river?1:0},uWeather:{value:1},
+    uLevel:{value:0},uClock:{value:0},uRiver:{value:river?1:0},uWeather:{value:1},
     uEye:{value:camera.position.clone()},...bake?.uniforms
   }
   const replaced=new Set<T.Material>()
@@ -21,7 +21,7 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
     const back=!!bake?.fill&&!bake.fill.includes(node.name)
     const key=kind+(back?10:0)
     if(!shared.has(key))shared.set(key,new T.ShaderMaterial({
-      defines:bake?{HAS_PLATE:1,HAS_FILL:back?1:0}:{},vertexColors:true,side:T.DoubleSide,uniforms:{...uniforms,uKind:{value:kind}},
+      defines:bake?{HAS_PLATE:1,HAS_FILL:back?1:0,QUICK:light&&kind!==1?1:0}:{},vertexColors:true,side:T.DoubleSide,uniforms:{...uniforms,uKind:{value:kind}},
       vertexShader:`
         #ifdef HAS_PLATE
         varying vec4 uvz;
@@ -62,7 +62,7 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
         uniform sampler2D uBack,uBackZ;
         uniform float uBackScale;
         #endif
-        uniform float uNear,uFar;
+        uniform float uNear,uFar,uLevel;
         #endif
         varying vec3 paint;
         varying vec3 world;
@@ -86,6 +86,25 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
           return 1.-exp(-uCut.y*a*a/(a+uCut.z));
         }
         void main(){
+          #if QUICK == 1
+          // The primary camera sees almost every centre fragment. Read the clean lens only across occlusions.
+          vec3 coord=uvz.xyz/uvz.w*.5+.5;
+          vec2 bounds=min(coord.xy,1.-coord.xy);
+          float farZ=max(.00001,1.-coord.z+uNear/(uFar-uNear));
+          float gap=abs(coord.z-textureLod(uZ,coord.xy,0.).r);
+          vec3 lit;
+          if(min(bounds.x,bounds.y)>.0003&&uvz.w>0.&&gap<.014*farZ){
+            lit=textureLod(uPlate,coord.xy,uLevel).rgb;
+          }else{
+            lit=paint*vec3(.344,.396,.476);
+            #if HAS_FILL == 1
+            vec2 secondary=(coord.xy-.5)*uBackScale+.5;
+            float fill=abs(coord.z-textureLod(uBackZ,secondary,0.).r);
+            if(fill<.025*farZ&&uvz.w>0.)
+              lit=textureLod(uBack,secondary,max(0.,uLevel-.55)).rgb;
+            #endif
+          }
+          #else
           vec3 normal=normalize(cross(dFdx(world),dFdy(world)));
           float elevation=max(normal.y,0.);
           bool river=uRiver>.5;
@@ -152,6 +171,7 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
           #endif
           lit=mix(lit,art,mask);
           if(uKind==1.)lit=max(vec3(.001),lit+impact*vec3(.021,.031,.035));
+          #endif
           #endif
           gl_FragColor=vec4(lit,1.);
           #include <colorspace_fragment>
