@@ -63,3 +63,19 @@ scripts/cloud.sh scripts/reassemble.py J56 --to build/recovered-J56
 scripts/cloud.sh scripts/pick_surface.py checkpoints/J70.blend build/reel-J70 build/check-arch.json 103 789,254 794,270 800,295 805,307 814,322 844,252
 scripts/cloud.sh scripts/material_motion.py evidence/motion/pilots/J70 evidence/jiangnan/J70/qa/trajectory.json build/check-arch.json build/check-arch
 ```
+
+### J82 新轨检查
+
+[J82 复开后的九项记录](../evidence/jiangnan/J82/qa/)均在取回资产上重新计算。逐项对比 J70，除了源工程、文件签名之外，测量值相同。第 71 帧栏杆顶留白最小，仍有画高的 3.57%。第 168 帧船底余量最小，为画高的 9.75%。帽心全程在拱内。船体对桥拱的保守间隔最小 0.557 米，未检出岸边实体相交。岸边距离搜索上限 0.46 米，不能据此断言真实最小值恰好等于上限。握橹、脚底、系缆、风动、雨线和尾波也继续成立。以下命令限授权云端，运动中的明暗变化仍要用片段单独检查。
+
+```bash
+python3 scripts/restore.py J82
+mkdir -p build/recheck-arch
+scripts/cloud.sh scripts/motionqa.py checkpoints/J82.blend build/recheck-arch/trajectory.json
+scripts/cloud.sh scripts/voyageqa.py checkpoints/J82.blend build/recheck-arch/voyage.json --frame-guide
+scripts/cloud.sh scripts/archview.py build/recheck-arch
+scripts/cloud.sh scripts/archtop.py checkpoints/J82.blend build/recheck-arch
+for key in rain scull wake arbor berth;do
+  scripts/cloud.sh "scripts/${key}qa.py" checkpoints/J82.blend "build/recheck-arch/$key.json"
+done
+```
