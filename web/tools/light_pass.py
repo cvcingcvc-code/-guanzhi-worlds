@@ -24,7 +24,7 @@ HIDE={
 }
 
 
-def main(name,out,scale,width,samples,layer,open_arch,open_censer):
+def main(name,out,scale,width,samples,layer,open_arch,open_censer,open_rail):
     path=ROOT/'checkpoints'/(name+'.blend')
     src,=catalog()[name]
     verify(path,src)
@@ -50,6 +50,9 @@ def main(name,out,scale,width,samples,layer,open_arch,open_censer):
     if open_censer:
         if name!='S82' or layer!='behind':raise ValueError('Use the clean layer of S82')
         omitted=omitted+['censer']
+    if open_rail:
+        if not open_censer:raise ValueError('Compare against the paving pass')
+        omitted=omitted+['balustrade']
     changed=[]
     for ob in sc.objects:
         if ob.get('air_effect') or ob.get('weather'):
@@ -107,6 +110,7 @@ if __name__=='__main__':
     parser.add_argument('--layer',choices=['full','behind','ground','sky'],default='behind')
     parser.add_argument('--open-arch',action='store_true',help='Also recover the quay behind the near stone arch')
     parser.add_argument('--open-censer',action='store_true',help='Look through the braziers to the snowy paving')
+    parser.add_argument('--open-rail',action='store_true',help='Also expose the stone steps behind the balustrade')
     args=parser.parse_args()
     if args.width%16 or not .6<=args.scale<=1.:parser.error('Require a 16:9 width and .6 to 1 focal scale')
     main(**vars(args))

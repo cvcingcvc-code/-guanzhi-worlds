@@ -52,7 +52,7 @@ export const shots:Record<ShotId,Shot>={
   },
   lantern:{
     scene:'snow',name:'檐下灯',source:'S82',description:'檐角挑起一盏宫灯。沿着灯穗向上，可以找到覆雪的瓦口。',
-    travel:[.48,.44,.54],near:.19,scale:.8,hidden:['lantern','ice','censer'],sky:0xd8cbbb,weather:.13,
+    travel:[.48,.44,.54],near:.19,scale:.8,hidden:['lantern','ice','censer','balustrade'],sky:0xd8cbbb,weather:.13,
     fog:[2.4,.003279,87]
   },
   stern:{

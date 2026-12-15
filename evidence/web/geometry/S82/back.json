@@ -14,14 +14,15 @@
     -1.0865600109100342
   ],
   "focal_mm": 30.72800064086914,
-  "input_image": "31e0dfebe8b0ca85b2682deaf78cdb73fb839d6ef5f3083fd7a8e020d9f2d2f3",
+  "input_image": "c2b87a93248eac4b8c72ee73a95dfac275d6032d4fae14ba1b748a2dc631ebb4",
   "scale": 0.8,
   "omitted": [
     "lantern",
     "ice",
-    "censer"
+    "censer",
+    "balustrade"
   ],
-  "source": "evidence/web/light/S82stone",
+  "source": "evidence/web/light/S82rail",
   "version": null,
   "grade": null,
   "pillow": "13.0.0",
@@ -33,9 +34,9 @@
         576
       ],
       "q": 90,
-      "bytes": 81604,
-      "sha256": "af89eaf9b42e3d5fd5a3660f853ef84a9a89936ef1f93030ae1b11459ba41db6",
-      "mean_absolute_error": 1.7958,
+      "bytes": 78890,
+      "sha256": "c2d3ea12ec5b1952819378a0b3cdf9d8f4fc5c5a347042cdd9ef69ad28cf95ca",
+      "mean_absolute_error": 1.7731,
       "p99": 10
     },
     "back-light": {
@@ -44,9 +45,9 @@
         387
       ],
       "q": 82,
-      "bytes": 30088,
-      "sha256": "08108509426156a17df1061a203f6ef03ceaa9bec69534ed40b37bdf0717bccd",
-      "mean_absolute_error": 2.6369,
+      "bytes": 29152,
+      "sha256": "895ea65b797ad1eaf23d34038933587b230d7254ce10f1918bea52de3ff51bbb",
+      "mean_absolute_error": 2.5955,
       "p99": 14
     }
   }
