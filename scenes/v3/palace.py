@@ -4,7 +4,9 @@ import roof
 
 def develop(sc,rev):
     m=palette()
-    if rev>=6:
+    if rev>=12:
+        roof.extend(m)
+    elif rev>=6:
         roof.prototype(m)
     if rev>=11:
         import carpentry as wood

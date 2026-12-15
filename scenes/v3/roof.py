@@ -43,7 +43,7 @@ def rosette(mesh,p,normal,axis,r,m,petals=8):
             mesh.face((i+j,i+(j+1)%4,i+4),m)
     mesh.rod(p,p+normal*r*.159,(r*.211,r*.123),m,10)
 
-def eave(g,m,p,span,n,reach,label,carved=True):
+def eave(g,m,p,span,n,reach,label,carved=True,hip=False):
     """Lay full courses. The next tile laps over its downhill neighbour."""
     tube,pan,ends,support=Mesh(),Mesh(),Mesh(),Mesh()
     pitch=span/n
@@ -64,6 +64,10 @@ def eave(g,m,p,span,n,reach,label,carved=True):
         for k in range(layers):
             lo=offset+k*vertical
             hi=lo+vertical+.046
+            if hip:
+                stop=p.length-abs(s)+.105
+                if lo>=stop: break
+                hi=min(hi,stop+.044)
             # The lip is raised towards the exposed end, recessed towards the socket.
             rows=[]
             for v,dz in [(lo,.014),(hi,-.009)]:
@@ -106,11 +110,11 @@ def eave(g,m,p,span,n,reach,label,carved=True):
         mesh.finish(label+' · '+name,g)
     return pitch
 
-def cornice(g,m,p,span,n,reach,label):
+def cornice(g,m,p,span,n,reach,label,step=13,hip=False):
     cover=Mesh()
     pitch=span/n
-    nx=n*13
-    nv=round(reach*12)
+    nx=n*step
+    nv=round(reach*(12 if not hip else 4.6 if step>=6 else 2.7))
     rows=[]
     # The folded edge returns below the plate, keeping snow at the lip a solid profile.
     for j in range(-4,nv+1):
@@ -119,19 +123,26 @@ def cornice(g,m,p,span,n,reach,label):
             s=span*(i/nx-.5)
             x=s+p.x+p.side*23.8
             gust=noise.noise((x*.78,8.42,1.27))*.33+noise.noise((x*3.51,16,1))*.109
-            crown=(.5+.5*cos(TAU*i/13))**2
+            crown=(.5+.5*cos(TAU*i/step))**2
             start=max(-.178,-.052+.566*max(0,sin(x*1.47+2.41))+gust+.019*cos(i*2.4))+.082*crown
             f=max(0,j)/nv
-            v=start*(1-f)+reach*f
+            v=start*(1-f)+(min(reach,p.length-abs(s)+.037) if hip else reach)*f
             if j<0:
                 v-=.029*sin(-j*pi/5)
             lip=1-exp(-max(0,v-start)*2.34)
             pocket=noise.noise((x*.412,v*.58,8.7))*.159+noise.noise((x*1.66,v*2.48,2.1))*.047
             grain=noise.noise((x*7,v*7,.46))*.012
             drift=.168+.028*sin(x*2+v*.62)+.027*cos(v*.87-2.51*x)+pocket+grain
+            if hip:
+                # Windward ridge lips lose snow first. The long wave sets avalanching zones.
+                drift+=.031*sin(.278*x+.512*v)+.033*cos(.39*x-.261*v)
+                drift-=.225*max(0,(v/p.d-.55)/.45)**1.7
+                drift-=.045*abs(s/p.length)**3
             edge=[.0,.27,.52,.77,.94][j+4] if j<0 else 1
             thick=.057*edge+max(-.052,drift-.048)*lip**.714
             z=.048+.012*edge+thick+(.062+.043*edge-.065*lip)*crown
+            if hip:
+                z-=max(0,.047-drift)*.65
             row.append(p.pt(s,v,z))
         rows.append(row)
     cover.strip(rows,m['snow'],smooth=True)
@@ -143,3 +154,43 @@ def prototype(m):
     span=68/11
     eave(g,m,p,span,20,7.15,'承霁明间')
     cornice(g,m,p,span,20,7.15,'承霁明间')
+
+def flutes(g,m,p,n,reach,label):
+    """Side and upper courses under snow, with lighter transverse subdivisions."""
+    mesh=Mesh()
+    delta=p.length*2/n
+    for i in range(n+1):
+        s=delta*(i-n/2)
+        limit=min(reach,p.length-abs(s)+.084)
+        steps=max(1,round(limit/.524))
+        row=[]
+        for j in range(steps+1):
+            v=.114+(limit-.114)*j/steps
+            row.append([p.pt(s+delta*t,v,h) for t,h in [(-.5,.056),(-.29,.093),
+                        (-.262,.151),(-.161,.197),(0,.215),(.161,.197),(.262,.151),(.29,.093),(.5,.056)]])
+        mesh.strip(row,m['ochre' if (i*17)%11==4 else 'honey'],smooth=True)
+    mesh.finish(label+' · 远筒瓦垄',g)
+
+def extend(m):
+    from carpentry import HALL
+    from meshkit import bpy
+    g=group('10 · 承霁殿 · 四坡瓦作')
+    for course,w,d,z,rise,reach in [('下檐',37.82,21.72,18.13,12.43,7.46),
+                                   ('上檐',34.875,18.775,24.32,9.38,18.775)]:
+        lower=course=='下檐'
+        # Preserve the old neutral roof bed under the new courses.
+        old=bpy.data.objects[HALL+course+' · 瓦当与椽端']
+        old.hide_render=old.hide_viewport=True
+        bed=bpy.data.objects[HALL+course+' · 屋坡']
+        bed.data.materials[0]=m['earth']
+        for i in range(4):
+            p=Pitch(w,d,z,rise,i)
+            n=round(p.length/.313)*2
+            span=p.length*2
+            title=course+' · '+'南東北西'[i]
+            if i==0 and lower:
+                eave(g,m,p,span,n,reach,title,True,True)
+            else:
+                eave(g,m,p,span,n,.157,title,i==0,True)
+                flutes(g,m,p,n,reach,title)
+            cornice(g,m,p,span,n,reach,title,7 if i==0 and lower else 4 if i!=2 else 2,True)
