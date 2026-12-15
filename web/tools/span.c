@@ -169,7 +169,20 @@ api void shade(int w,int h,float f,const float *depth,const u32 *paint,u32 *fram
         for(int i=0;i<w;i++){
             int k=j*w+i;
             float z=depth[k];
-            if(!z){frame[k]=0xff000000u|sky;continue;}
+            if(!z){
+                float u=(i+.5f-w*.5f)/f;
+                float q=1.f/(u*toRef[8]+c);
+                float x=(u*toRef[0]+a)*q,y=(u*toRef[4]+b)*q;
+                float ax=mw*.5f+main.scale*x,ay=mh*.5f+main.scale*y;
+                float bx=bw*.5f+back.scale*x,by=bh*.5f+back.scale*y;
+                u32 color=sky;
+                if(ax>=0&&ay>=0&&ax<mw&&ay<mh&&!first[(int)ay*mw+(int)ax])
+                    color=linear(&main,ax,ay);
+                else if(bx>=0&&by>=0&&bx<bw&&by<bh&&!second[(int)by*bw+(int)bx])
+                    color=linear(&back,bx,by);
+                frame[k]=0xff000000u|color;
+                continue;
+            }
             u32 color=paint[k];
             int kind=(color>>24)&63,hidden=color>>31;
             if(kind==5){frame[k]=color|0xff000000u;continue;}

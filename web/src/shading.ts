@@ -93,14 +93,27 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
           float farZ=max(.00001,1.-coord.z+uNear/(uFar-uNear));
           float gap=abs(coord.z-textureLod(uZ,coord.xy,0.).r);
           vec3 lit;
-          if(min(bounds.x,bounds.y)>.0003&&uvz.w>0.&&gap<.014*farZ){
+          bool inside=min(bounds.x,bounds.y)>.0003&&uvz.w>0.;
+          if(inside&&gap>.017*farZ){
+            // Recover thin parapets and sloping tiles on either side of the depth discontinuity.
+            ivec2 size=textureSize(uZ,0);
+            ivec2 at=ivec2(coord.xy*vec2(size));
+            if(all(greaterThan(at,ivec2(0)))&&all(lessThan(at,size-1))){
+              vec4 z=vec4(texelFetchOffset(uZ,at,0,ivec2(1,0)).r,texelFetchOffset(uZ,at,0,ivec2(-1,0)).r,
+                          texelFetchOffset(uZ,at,0,ivec2(0,1)).r,texelFetchOffset(uZ,at,0,ivec2(0,-1)).r);
+              if(any(lessThan(abs(z-coord.z),vec4(.019*farZ))))gap=0.;
+            }
+          }
+          if(inside&&gap<.017*farZ){
             lit=textureLod(uPlate,coord.xy,uLevel).rgb;
           }else{
-            lit=paint*vec3(.344,.396,.476);
+            vec3 mist=uRiver>.5?vec3(.447,.584,.625):
+              ((uCut.x>100.&&uCut.x<200.)?vec3(.344,.433,.533):vec3(.529,.475,.429));
+            lit=mix(paint*vec3(.344,.396,.476),mist,fog(distance(world,cameraPosition)));
             #if HAS_FILL == 1
             vec2 secondary=(coord.xy-.5)*uBackScale+.5;
             float fill=abs(coord.z-textureLod(uBackZ,secondary,0.).r);
-            if(fill<.025*farZ&&uvz.w>0.)
+            if(fill<.025*farZ&&uvz.w>0.&&all(greaterThan(secondary,vec2(0.)))&&all(lessThan(secondary,vec2(1.))))
               lit=textureLod(uBack,secondary,max(0.,uLevel-.55)).rgb;
             #endif
           }

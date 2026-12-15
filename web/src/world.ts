@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {raster} from './software'
+import {skyLight} from './sky'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'meshoptimizer/decoder'
 import { projectBake } from './projection'
@@ -111,6 +112,9 @@ export async function loadWorld(renderer:T.WebGLRenderer|CanvasRenderingContext2
       const bake=projectBake(gpu,view,lens,primary,small?960:1536,{texture:secondary,omitted:meta.hidden,scale:meta.scale})
       owned.push(()=>bake.dispose())
       material=lightModel(model,lens,water,bake,meta.fog,small)
+      const sky=skyLight(bake)
+      view.add(sky.screen)
+      owned.push(()=>sky.dispose())
     }
     const weather=precipitation(lens,water,level,ref.focus)
     owned.push(()=>weather.dispose())
