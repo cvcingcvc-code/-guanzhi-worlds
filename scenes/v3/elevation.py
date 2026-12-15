@@ -27,9 +27,9 @@ def flank(g,m,span):
         panel.block((s*(span/2-.089),-16.197,9.736),(.173,.41,.873),m['lacquer'])
     panel.finish('槛窗 · 下碱与风槛',g,.01)
 
-def main(m):
+def main(m,upper=False):
     g=group('11 · 承霁殿 · 额枋斗栱')
-    expose(68)
+    expose(68,upper)
     col=[(i-5.5)*BAY for i in range(12)]
     sockets(g,m,col)
     ties(g,m,68)

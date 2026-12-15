@@ -11,7 +11,7 @@ def develop(sc,rev):
     if rev>=11:
         import carpentry as wood
         import elevation
-        g=elevation.main(m)
+        g=elevation.main(m,rev>=14)
     elif rev>=8:
         import carpentry as wood
         wood.expose(wood.BAY)
@@ -26,7 +26,14 @@ def develop(sc,rev):
         from tablet import tablet
         wood.bpy.data.objects[wood.HALL+'匾额留位'].hide_render=True
         wood.bpy.data.objects[wood.HALL+'匾额留位'].hide_viewport=True
-        tablet(g,m)
+        if rev>=14:
+            tablet(g,m,y=-16.335,z=21.36,scale=.94)
+        else:
+            tablet(g,m)
     if rev>=13:
         import crest
         crest.ridges(m)
+
+    if rev>=14:
+        import wing
+        wing.woodwork(m)

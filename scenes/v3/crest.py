@@ -37,7 +37,7 @@ def dragon(mesh,m,o,s):
             for k in range(3):
                 x=.155+.215*(k-1)-.037*layer
                 h=1.241+layer*.201+.044*k
-                d=(.595-.054*layer)*(.875 if k!=1 else .987)
+                d=(.619-.045*layer)*(.944 if k!=1 else 1)
                 line([pt(x+.112*cos(pi*t/7),h-.098*sin(pi*t/7),d+.017) for t in range(8)],.022,'topaz',6)
         line([pt(-.242,1.044,.39),pt(-.54,1.38,.471),pt(-.617,1.808,.407),pt(-.505,2.107,.34)],
              [.15,.124,.069,.009],'topaz')
@@ -120,6 +120,8 @@ def ridges(m):
                 # Mouth and folded brows of the projecting corner cap.
                 c=path[0]
                 spine.rod(c-f*.173,c+f*.157,(.304,.265),m['honey'],12)
+                from roof import rosette
+                rosette(spine,c+f*.161,f,Z.cross(f),.265,m['topaz'])
                 for s in (-1,1):
                     p=c+Z*.148+s*Z.cross(f)*.183
                     spine.tube([p,p+f*.16+Z*.187,p+f*.08+Z*.362],[.118,.074,.01],m['topaz'],8)

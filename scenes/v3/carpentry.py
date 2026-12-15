@@ -5,7 +5,7 @@ from meshkit import Mesh, V, X, Y, Z, TAU, pi, cos, sin, bpy, group
 BAY=68/11
 HALL='02 · 承霁殿 · '
 
-def expose(span):
+def expose(span,upper=False):
     # S05 trim consists entirely of box islands. Shorten intersecting beams on
     # either side of the test bay and leave the original ends in place.
     ob=bpy.data.objects[HALL+'梁枋与出挑']
@@ -17,6 +17,9 @@ def expose(span):
     for start in range(0,len(bm.verts),8):
         vs=[bm.verts[start+j] for j in range(8)]
         center=sum([v.co for v in vs],V())/8+ob.location
+        if upper and center.y < -14.7 and center.z>21 and abs(center.x)<31.02:
+            gone.extend(vs)
+            continue
         if center.y> -17 or center.z>18.13 or abs(center.x)>span/2+.075:
             continue
         if abs(vs[0].co.x-vs[1].co.x)>span:
@@ -37,7 +40,7 @@ def expose(span):
     me=bpy.data.objects[HALL+'殿身']
     for v in me.data.vertices:
         q=v.co+me.location
-        if abs(q.z-16.98)<.02:
+        if abs(q.z-16.98)<.02 or (upper and abs(q.z-23.133)<.02):
             v.co.z+=.66
     me.data.update()
 
