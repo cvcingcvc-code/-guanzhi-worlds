@@ -35,9 +35,12 @@ def finish(sc,rev):
                  'Ornament': ((-2.77,-22.49,12.36),(-5.74,-18.038,13.91),35)})
     if rev>=29:
         import censer
-        censer.build(sc)
+        censer.build(sc,trim=rev>=30)
         cameras({'Porch': ((-30.41,-28.6,12.06),(-12.9,-20.85,12.21),43),
                  'Sunward': ((80,-192,31),(21,-127,20),44),
                  'Scroll': ((35,-193,26),(4,-158,24),54),
                  'Roofline': ((95,-211,64),(28,-177,23),43),
                  'Silhouette': ((0,-284,56.1),(0,-44,12.3),55)})
+    if rev>=30:
+        import outer_snow
+        outer_snow.powder()

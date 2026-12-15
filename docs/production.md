@@ -101,3 +101,17 @@ P3 的主要增益在近景承托、檐口、柱后门扇、石作和通道。�
 **S28 · 灯位与初冰**　S27 穿柱、灯顶与雀替相切、S26 水面像实板。按 68/11 m 与 38/7 m 的柱列重新布灯，计入 1.46 m 雀替及灯冠包络半径。最小横向余量保存在每件灯的 minimum_clearance_m。固定 [Gallery](../evidence/v3/S28/Gallery.png)、[Gate](../evidence/v3/S28/Gate.png)、[Lamp](../evidence/v3/S28/Lamp.png)、[D](../evidence/v3/S28/D.png) 复查，灯在开间内，吊梗连到梁底。另在 S05 水道保留未冻的中流，岸线实铺薄冰、浮雪。对照 [S26](../evidence/v3/S26/Water.png) / [S28](../evidence/v3/S28/Water.png)，桥下有水光和细波，保留。[Vessel](../evidence/v3/S28/Vessel.png) 旧炉多边形、盖雪均匀、耳部是折管，优先重建。
 
 **S29 · 熏炉与透雕**　对照 [旧炉](../evidence/v3/S28/Vessel.png) / [新炉](../evidence/v3/S29/Vessel.png)。改建莲座、收腰、分节炉腹、双耳、镂空缠枝和含苞宝顶。迎风侧露铜，氧化层分不同尺度。保留 [Porch](../evidence/v3/S29/Porch.png) 的前后呼应；雪面半径超过盖沿，盖下多出白带。[Sunward](../evidence/v3/S29/Sunward.png) 近瓦像梳齿，远屋和[低轴](../evidence/v3/S29/Silhouette.png) 的后墙齐平。先收炉盖，随后改屋面露瓦。
+
+**S30 · 炉缘和背风面**　S29 炉雪下翻、远坡雪过整、坡上露黄呈整排木梳。将雪盘外径收进炉盖，远屋坡另以世界位置、坡向、风噪、檐距和局部瓦脊复合决定露瓦。沿用原近殿几何瓦。[炉口](../evidence/v3/S30/Vessel.png) 白带消失。对照 [B2 旧](../evidence/v3/S29/B2.png) / [B2 新](../evidence/v3/S30/B2.png) 两翼出现局部扫痕；[Sunward](../evidence/v3/S30/Sunward.png) 前阙近瓦仍有等长齿纹。保留 S30 辅屋，B 取景回避该方向的极近视点，必要时补瓦模组。
+
+### 第五次复盘 · S26–S30
+
+| 问题 | 先前 | 留用 |
+|---|---|---|
+| 低位通行带 | ![S24](../evidence/v3/S24/C.png) | ![S26](../evidence/v3/S26/C.png) |
+| 柱灯冲突 | ![S27](../evidence/v3/S27/Gallery.png) | ![S28](../evidence/v3/S28/Gallery.png) |
+| 岸线、反射 | ![S26](../evidence/v3/S26/Water.png) | ![S28](../evidence/v3/S28/Water.png) |
+| 炉体、积雪 | ![S28](../evidence/v3/S28/Vessel.png) | ![S30](../evidence/v3/S30/Vessel.png) |
+| 宫墙与檐下 | ![S20](../evidence/v3/S20/D.png) | ![S30](../evidence/v3/S30/D.png) |
+
+本组 34 帧逐张核验文件、参数清单与哈希。保留 S30 编辑工程进入 P5。路、灯、炉、冰可以近看，镜头仍需避开旧配殿的简化细节。A 雾量掩去后廷，Silhouette 降得太低，门顶挡桥、后墙拉平天际；B2 主体在角上，前檐瓦线过齐；D 是细节候选，光照还不够有方向感。以固定机位先比天光，再调轴线与前檐遮挡。

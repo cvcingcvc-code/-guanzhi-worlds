@@ -17,7 +17,7 @@ def bronze():
     a.complete(metal,h,mask,.382,.0061,.437,.143,.798)
     return mat
 
-def build(sc):
+def build(sc,trim=False):
     g=group('25 · 缠枝熏炉')
     old=bpy.data.objects['台上铜炉']
     old.hide_render=old.hide_viewport=True
@@ -95,11 +95,11 @@ def build(sc):
             row=[]
             for k in range(96):
                 t=TAU*k/96
-                r=.137+j*.087
+                r=.137+j*(.0715 if trim else .087)
                 q=pos(t,r,0)
                 h=dome(r)+.142+.167*field(q.x,q.y,3.69)-.336*max(0,-sin(t+.96*x))**2
-                h-=.237*(j/11)**8
-                if j in (0,11): h=dome(r)-.113
+                h-=(.126 if trim else .237)*(j/11)**8
+                if j in (0,11): h=dome(r)-(.073 if trim else .113)
                 row.append(pos(t,r,h))
             rows.append(row[::-1])
         crest.strip(rows,snow,True,True)
