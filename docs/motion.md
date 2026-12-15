@@ -95,3 +95,16 @@ scripts/cloud.sh scripts/flock.py checkpoints/S70.blend build/axis-rig.json buil
 用回读的 S68 和原始第 82 帧续拍，[灯与台阶六帧](../evidence/motion/S68/lamp.mp4)为 1280×720，24 fps，0.25 秒，仅作连帧对照。[解码](../evidence/motion/S68/decode.json)无重复，逐帧平均亮度最大变化 0.1403 / 255，亮度差绝对值超过 45 的最大面积约 0.163%。[时间戳与机位核对](../evidence/motion/S68/check.json)逐帧精确对齐，位置偏差 0 m，角度偏差不超过 0.000008°。[光流](../evidence/motion/S68/flow.json)局部峰值在原片第 86 帧的宫灯，逐张查看 205×228 灯穗和 270×147 右下角。灯缘有轻微高光变化，穗子随灯身摆动。阶石侧面持续承托，未见原来的贯通空缝。仍需看两端与整个转场。
 
 `python3 scripts/take_status.py build/reel-B build/reel-C2 --verify` 只读核验已提交的原始帧、帧记录、命名、摘要及文件锁。重新启动前先确认 active 为 false，缺口按 missing 为准。换机时只有汇编成片、已提交试拍和工程能恢复，未上传的原始帧需重拍。
+
+### 局部连续核验
+
+用解码后的帧原尺寸裁取，按从左到右、从上到下排列。小格之间留两像素分隔。横移和物体运动同时发生，B 取画面中固定矩形，C 跟随灯顶下方 1.14 m 的投影点，裁切会抵消部分镜头位移。各图旁同名 JSON 记录每格源帧号、范围和视频摘要。光流残差还能包含遮挡、运动模糊、降噪和风雪，不能只按数值判断闪烁。
+
+![B 第 82–87 帧松枝与背景](../evidence/motion/reviews/Bstrip.png)
+![C 第 82–87 帧灯穗](../evidence/motion/reviews/Cstrip.png)
+
+```bash
+scripts/cloud.sh scripts/aisle.py build/verified-porch.json build/lamp-centre.json
+scripts/cloud.sh scripts/review_track.py evidence/motion/S68 lamp.mp4 build/lamp-strip.png lamp 82 87 --columns 3 --size 168 202 --track build/lamp-centre.json
+scripts/cloud.sh scripts/review_track.py evidence/motion/S55 after.mp4 build/spruce-strip.png hotspot 82 87 --columns 3 --size 152 92
+```
