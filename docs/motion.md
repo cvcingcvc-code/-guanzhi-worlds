@@ -302,3 +302,45 @@ scripts/cloud.sh scripts/timegrid.py build/flight build/flight/review
 scripts/cloud.sh scripts/pick_surface.py checkpoints/S82.blend build/reel-C3 build/lotus.json 130 --repick evidence/motion/reviews/S82-lotus/rays.json
 cmp build/lotus.json evidence/motion/reviews/S82-lotus/rays.json
 ```
+
+## 六镜成片检查
+
+先逐一校验每镜的 168 张原图、相机、快门、焦点、曝光以及印片输入。片段只对应一个工程，一秒 24 帧，不补帧。对直出与调色影片分别解码，两份文件均为有损编码。每镜除了时间格与物面，还用[连续帧裁片](../scripts/peak_strips.py)查看突变。顺序如下。
+
+1. luma 为整幅相邻平均亮度之差绝对值最大的一对，找变化最显著的有符号分块。
+2. delta 为相邻绝对差的均值最大的一对，找绝对变化最大的分块。运动较快的屋檐会出现在这里。
+3. residual 为补偿光流后全幅平均残差的峰值，定位到该帧最强的分块。
+4. tile 为所有帧和所有分块中光流残差最大的位置。与第三项可以是同一帧。
+
+前两项的帧号取自 FFmpeg 灰度流，空间定位用解码 BT.709 后的 OpenCV 灰度图。后两项延用 [DIS 记录](../scripts/flow.py)，排除八像素边缘。四组都用 16 × 9 网格，原位取 196 × 128 像素，靠边时向内收。每组上排为直出影片，下排为调色影片。相邻五帧标黄处是选中时点。这是查找问题的入口，不能把所有分块的变化归因于同一个物体。
+
+### 风雪长廊 · S55
+
+[七秒成片](../showcase/films/B/snow-b.mp4) · [原片](../showcase/films/B/source/snow-b-raw.mp4) · [印片配对](../showcase/films/B/receipt.json) · [实测相机](../showcase/films/B/check.json) · [十二格](../showcase/films/B/review/time.jpg) · [六处物面](../showcase/films/B/surfaces/patches.png)
+
+从西侧横向看承霁殿。近处的山花越过城墙，大殿和前门仍在画内，拱桥逐渐露出。远山在雪气里接近天色。保留这一层较弱的明暗，视线才能留给朱墙前的亮雪。相机轨迹 23.62 米，速度 0.54 至 5.01 米每秒，中位 3.36。固定曝光 0.101，实际 168 个摄影机位置和焦点与存档对齐，最大旋转偏差约 0.000012 度。两版均无重复帧。T04 只改曲线与颜色，没有邻帧混合。
+
+[原片峰值](../showcase/films/B/source/flow.json)与[T04](../showcase/films/B/flow.json)的局部峰值分别是 7.74 和 7.41，位置从第 62 帧左檐换到第 160 帧下方。相邻全幅均值最大差都在第 73 帧，T04 由 0.210 上升到 0.224 码值。保留冷白雪面与暖窗的分离，不声称所有变化都变小。
+
+![风雪四处时点，直出在上，T04 在下](../evidence/motion/reviews/B/peaks.png)
+
+第 73 帧左下角有一片近雪掠过檐柱后出画。第 62 帧下方彩绘山花和瓦沟相对远墙横移。第 61 帧左侧暗檐上方有近雪。优先查第 160 帧脊饰附近的亮斑。保持原相机和快门，单独重渲第 158 至 162 帧雪粒通道，取左上角 (480, 576) 的 240 × 144 区域。
+
+![金脊左边飞雪，成片与透明度](../evidence/motion/reviews/B/snow.png)
+
+[雪层记录](../evidence/motion/reviews/B/alpha/report.json)与[实测位置](../evidence/motion/reviews/B/snow.json)显示，第 159 至 161 帧亮斑在透明度图中也从 (579, 615) 经 (566, 656) 移到 (550, 700)。金脊始终在雪斑右侧。这里记录透明度达到 48/255 的八连通区域，按面积独立选取，不能单凭这个数判定同一粒子的身份。雪层在深度剔除和边缘柔化之前，形状和最终白点不完全重合。
+
+第二处疑点在三券门上方的朱墙。用世界坐标上的同一点回投，取 9 × 9 像素，[直出原图与透明度](../evidence/motion/reviews/B/wall.json)在第 77、78、79 帧的亮度分别为 33.50、51.39、33.34，覆盖率分别为 0、3.35%、0。一片雪从上往左下经过。墙面本身没有一起变亮。[取样](../showcase/films/B/source/surfaces/patches.json)中的尖峰是真实经过前景的飞雪，保留。其余瓦沟还有像素级明暗起伏，远殿斗栱在此距离已经辨不出单根，另看灯廊及静帧。
+
+![墙前的短暂亮点及独立雪层](../evidence/motion/reviews/B/wall.png)
+
+~~~bash
+scripts/print-take.sh build/reel-B build/new-B build/print-B evidence/v3/S55/trajectory.json evidence/motion/surfaces/anchors/B.json T04 snow-b
+scripts/cloud.sh scripts/peak_strips.py build/new-B build/test-B
+scripts/cloud.sh scripts/snowcheck.py checkpoints/S55.blend build/test-B/alpha --frames 158:162 --crop 480 576 720 720
+scripts/cloud.sh scripts/peak_alpha.py build/new-B build/test-B
+scripts/cloud.sh scripts/snowcheck.py checkpoints/S55.blend build/test-B/wall --frames 76:80 --crop 560 568 720 680
+scripts/cloud.sh scripts/snow_event.py build/reel-B build/test-B/wall build/new-B/source/surfaces/patches.json build/test-B/wall.png
+~~~
+
+S55 在本次全段渲染和独立雪层检查中均在退出时报告一个未释放块，约 8 字节。全段写完并记录 DONE，168 个文件的所有分辨率和摘要、相关天气位置、雪层与两条影片均已逐项核对。

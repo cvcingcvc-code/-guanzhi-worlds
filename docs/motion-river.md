@@ -320,3 +320,9 @@ scripts/cloud.sh scripts/seams.py J90 build/check-tea
 scripts/cloud.sh scripts/take_pair.py build/reel-J90R build/graded-J90 build/handle.png 94 101 171 165 347 284
 scripts/cloud.sh scripts/take_pair.py build/reel-J90R build/graded-J90 build/lamp.png 151 158 893 130 1081 286
 ```
+
+### 茶席转焦与水面 · 全片峰值复查
+
+![全幅变化最大时对应的局部，上排为直出，下排为 R02](../evidence/motion/reviews/J90/peaks.png)
+
+沿用[六镜检查方式](motion.md#六镜成片检查)和[四项定位](../evidence/motion/reviews/J90/peaks.json)。第 121 帧右下水面，浅反光随视点退至画外。第 58 帧在焦外的暖灯倒影被水纹打散。第 128、129 帧主要是转焦后的雨圈扩开，金色半环离岸边几道暗波还有距离。原片已经有这些形变，R02 保留亮边，压低水色后右侧暗波的区分略弱。保留对焦在船灯的落点，不再把高反差雨圈当作去噪目标。

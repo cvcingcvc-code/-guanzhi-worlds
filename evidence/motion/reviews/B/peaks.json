@@ -1,0 +1,95 @@
+{
+  "decoder": "ffmpeg, scale in_color_matrix=bt709 in_range=tv to full BGR 8-bit",
+  "original": "64d932d4b960ab5c217375ae6936661ee07c80fcf47d44efa6b4c3fa65fe6ac6",
+  "film": "bff548d2d50266644e4e4cec23f9d7209cb86be882aa6c2319a932c2e19c08da",
+  "strip_width_px": 196,
+  "strip_height_px": 128,
+  "points": [
+    {
+      "key": "luma",
+      "peak": 73,
+      "frames": [
+        71,
+        72,
+        73,
+        74,
+        75
+      ],
+      "xy": [
+        0,
+        8
+      ],
+      "border": 0,
+      "metric": -1.77656,
+      "origin": [
+        0,
+        592
+      ]
+    },
+    {
+      "key": "delta",
+      "peak": 62,
+      "frames": [
+        60,
+        61,
+        62,
+        63,
+        64
+      ],
+      "xy": [
+        9,
+        8
+      ],
+      "border": 0,
+      "metric": 17.51625,
+      "origin": [
+        662,
+        592
+      ]
+    },
+    {
+      "key": "residual",
+      "peak": 61,
+      "frames": [
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "xy": [
+        0,
+        7
+      ],
+      "border": 8,
+      "metric": 1.8544,
+      "origin": [
+        0,
+        531
+      ]
+    },
+    {
+      "key": "tile",
+      "peak": 160,
+      "frames": [
+        158,
+        159,
+        160,
+        161,
+        162
+      ],
+      "xy": [
+        7,
+        8
+      ],
+      "border": 8,
+      "metric": 7.4072,
+      "origin": [
+        502,
+        592
+      ]
+    }
+  ],
+  "sheet": "295d86d9df9f614899316b769c021731935373af07ceea5a07fcbad8caed4d6f",
+  "script": "521e30f56eeb12e4c89a85bc22a41a3fe17c792b190a674df2ca0baf19f9ec12"
+}

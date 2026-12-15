@@ -7,7 +7,7 @@
 - 京华 [静帧](showcase/stills/)与[二十一次复盘](docs/production.md)。中轴 S85、风雪 S55、灯廊 S82。独立的御桥 S95、引凤 S100 可回读。从 S56P 改进到 [S105P](docs/snapshots/S105P.json)，[檐下彩作](docs/production.md#檐下彩作的整幅回读--s105p)完成同条件高清对照，选用 [P2](showcase/stills/snow/P2/C-plaque.png)，不改变前三条运镜。
 - 江南 [场景](docs/jiangnan.md)、[逆光柳](docs/air.md)、[南岸](docs/cove.md)。东廊 J133、过桥 J134、茶席 J90 的工程均可恢复。[J133 与 J134 高清对照](docs/motion-river.md#蓑衣--两镜高清回看)已回读。南岸采用[水边 J132P](docs/cove.md#从水面到楼上--两张-1080p)与[楼上 J139P](docs/cove.md#楼上望桥--高清檐口)，保留 J132H 对照。J70 有灯光穿拱，J56 有柳梢闪点，J91 与 J92 有袖口穿插，仅作对照。
 - [网页 W80](docs/realtime.md#第十六次五轮复盘--w76w80)双景六镜、两档 GLB，东廊和过桥已换成 J133、J134。[组件 ZIP](showcase/web/)已逐项回读，[51 项资源](evidence/web/rebuild/W80/check.json)重建一致，九组浏览器测试通过。[展页](docs/exhibition.md) F15 以十一张静帧、试剪和本版组件完成四种尺寸预检，拆解弹窗 24 次章节跳转与独立解码对上。全片后复测整站、加载和帧率。
-- [结构与灰模](showcase/breakdown/)、[材质](docs/materials.md)、[声轨](docs/music.md)、[四轨试剪](docs/edit.md)、[答辩 D06](docs/defense.md)、[作品集 Q05](docs/portfolio.md)、[分工与追问](docs/interview.md)。两本均为可复开校样。[双景展板 H05](docs/exhibit.md) A2 版式已实测，J132P 的 3840 × 2160 出图已启动，接着做 S85。
+- [结构与灰模](showcase/breakdown/)、[材质](docs/materials.md)、[声轨](docs/music.md)、[四轨试剪](docs/edit.md)、[答辩 D06](docs/defense.md)、[作品集 Q05](docs/portfolio.md)、[分工与追问](docs/interview.md)。两本均为可复开校样。[双景展板 H05](docs/exhibit.md) A2 版式已实测，J132P 和 S85 的 3840 × 2160 独立出图已启动。
 
 [12 份 Blender 工程](showcase/editable/)已从独立对象库和当前检出各恢复一次，逐字节相同。[11 张直出与 1,008 个相机时间点](showcase/editable/poses.json)均已复查。[工程包](showcase/delivery/)解压后再次逐一复开，回执一致。
 
@@ -20,5 +20,5 @@ scripts/setup-cloud.sh S85 S55 S82 S95 S100 S105P J83 J90 J133 J134 J139P J132P
 python3 scripts/take_status.py build/reel-A build/reel-B build/reel-C3 --verify
 ```
 
-2. [雪景三镜](docs/motion.md)云端续算 A、C3，B 的原片 168 帧已经核过，T04 印片审核中。A、C 用 T05、T02 印片，C 与 C2 的旧石阶有问题。以 [江南接片表](docs/motion-river.md#分段回读)和验证过的实收帧为准。J133 实收 1–120 帧，已核[柳和肩头](docs/motion-river.md#东廊--在六张连续原图上复查)，用 R02，J134 实收 1–26 帧，用 R04。[J90 茶席](docs/motion-river.md#隔水问茶--十段合成七秒) 168 帧已完成 R02，十段、九处接缝和首尾已核。同一轨不混用不同项目。
+2. [雪景三镜](docs/motion.md)云端续算 A、C3，[B 风雪长廊](docs/motion.md#风雪长廊--s55) 已完成 T04 七秒 168 帧，第 78、160 帧飞雪对上独立雪层。A、C 用 T05、T02 印片，C 与 C2 的旧石阶有问题。以 [江南接片表](docs/motion-river.md#分段回读)和验证过的实收帧为准。J133 实收 1–120 帧，已核[柳和肩头](docs/motion-river.md#东廊--在六张连续原图上复查)，用 R02，J134 实收 1–26 帧，用 R04。[J90 茶席](docs/motion-river.md#隔水问茶--十段合成七秒) 168 帧已完成 R02，十段、九处接缝和首尾已核。同一轨不混用不同项目。
 3. [24 秒拆解 E05](docs/making.md) 576 帧试剪完成。C 印片后用两套调色原图复剪，再测从 Git 单独重建。六条运镜各核 168 帧。复查材质与接缝，合成 45 秒展示短片与可移位的四轨 Blender 剪辑工程。更新网站、实测、答辩和求职版，验证交付与恢复。历史交接细节见[上版记录](https://github.com/cvcingcvc-code/-guanzhi-worlds/blob/55c411b1b7a71b33d88b01aa90c82fe72d461b0f/PROJECT_STATE.md)。
