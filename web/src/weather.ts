@@ -7,7 +7,7 @@ import type { Level } from './scenes'
 export function precipitation(ref:T.PerspectiveCamera,rain:boolean,level:Level,focus:number) {
   let state=rain?102641:70351
   const random=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296)
-  const n=(rain?981:2860)*(level==='light'?.55:1)
+  const n=(rain?2688:2860)*(level==='light'?.55:1)
   const count=Math.floor(n)
   const geom=new T.InstancedBufferGeometry()
   geom.setAttribute('position',new T.Float32BufferAttribute([-1,-1,0,1,-1,0,-1,1,0,1,1,0],3))
