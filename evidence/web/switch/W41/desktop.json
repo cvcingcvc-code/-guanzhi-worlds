@@ -1,0 +1,3597 @@
+{
+  "date": "2026-12-15T18:22:39.537Z",
+  "browser": "156.0.8078.79",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "quota": "400000 100000",
+  "memoryLimit": "34359738368",
+  "bundle": "bf86d40f535a9c3c32582b38fc14b6738f0f4d711a375b930111a31e63198e9e",
+  "assets": "946cd21f4772767c58cc7bef1938287547b661fc52948118b3d7532e07c862a0",
+  "stylesheet": "b51a0ee07ea879331530d921c85e5be08f61e4bdbba3e04ad17754d013808949",
+  "options": {
+    "viewport": {
+      "width": 1120,
+      "height": 860
+    },
+    "isMobile": false,
+    "hasTouch": false,
+    "deviceScaleFactor": 1
+  },
+  "profile": "desktop",
+  "engine": "auto",
+  "quality": "auto",
+  "count": 12,
+  "cameras": [
+    "axis",
+    "gallery",
+    "lantern",
+    "tea",
+    "arch",
+    "stern",
+    "axis",
+    "stern"
+  ],
+  "initial": {
+    "hostLoad": [
+      22.26,
+      24.3,
+      21.53
+    ],
+    "cpuStat": "usage_usec 179268905467\nuser_usec 171827897342\nsystem_usec 7441008125\nnice_usec 77367759151\nnr_periods 464016\nnr_throttled 431104\nthrottled_usec 40364339555\nnr_bursts 0\nburst_usec 0"
+  },
+  "initialRam": {
+    "sumRssMiB": 391.027,
+    "processes": [
+      {
+        "type": "browser",
+        "rssKiB": 125820,
+        "seconds": 0.73
+      },
+      {
+        "type": "renderer",
+        "rssKiB": 34700,
+        "seconds": 0.03
+      },
+      {
+        "type": "renderer",
+        "rssKiB": 49396,
+        "seconds": 0.04
+      },
+      {
+        "type": "renderer",
+        "rssKiB": 59616,
+        "seconds": 0.14
+      },
+      {
+        "type": "GPU",
+        "rssKiB": 46672,
+        "seconds": 0.04
+      },
+      {
+        "type": "network.mojom.NetworkService",
+        "rssKiB": 61568,
+        "seconds": 0.05
+      },
+      {
+        "type": "storage.mojom.StorageService",
+        "rssKiB": 22640,
+        "seconds": 0.01
+      }
+    ]
+  },
+  "conditions": "Chromium headless, ANGLE SwiftShader if using WebGL. New context, loopback HTTP. Per-frame completion via readback at canvas centre. Sum RSS includes shared pages.",
+  "visits": [
+    {
+      "shot": "axis",
+      "initial": true,
+      "start": 343.1000000014901,
+      "ready": 9179.89999999851,
+      "decode": 9205,
+      "submitted": 8836.79999999702,
+      "firstPixel": 8837.19999999553,
+      "frame": {
+        "t": 9180.29999999702,
+        "frames": 1,
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "time": 0,
+        "rgba": [
+          54,
+          59,
+          71,
+          255
+        ],
+        "draws": 12,
+        "triangles": 96624
+      },
+      "gpu": "CPU Wasm",
+      "state": {
+        "phase": "ready",
+        "shot": "axis",
+        "scene": "snow",
+        "quality": "auto",
+        "level": "light",
+        "auto": true,
+        "paused": true,
+        "weather": 0,
+        "engine": "cpu",
+        "time": 0,
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "milestones": {
+          "fetch": 1240.1000000014901,
+          "parseMesh": 1396.3999999985099,
+          "decodeMaps": 1684.1999999955297,
+          "prepareDepth": 3510.1999999955297,
+          "setup": 3537.60000000149
+        },
+        "frames": 1,
+        "visible": true,
+        "width": 896,
+        "height": 504,
+        "bytes": 731724,
+        "calls": 12,
+        "triangles": 96624,
+        "raster": {
+          "reused": false,
+          "calls": 12,
+          "triangles": 96624,
+          "rasterBytes": 16187392,
+          "weatherPixels": 0,
+          "primary": 448322,
+          "neighbours": 6486,
+          "back": 2750,
+          "unlit": 14
+        },
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      },
+      "resources": [
+        {
+          "path": "/viewer.css",
+          "transfer": 5518,
+          "body": 5218,
+          "decoded": 5218,
+          "ms": 28.799999997019768,
+          "received": 28.799999997019768
+        },
+        {
+          "path": "/index.js",
+          "transfer": 711553,
+          "body": 711253,
+          "decoded": 711253,
+          "ms": 14.5,
+          "received": 14.5
+        },
+        {
+          "path": "/assets/snow/axis-light.glb",
+          "transfer": 500620,
+          "body": 500320,
+          "decoded": 500320,
+          "ms": 50.600000001490116,
+          "received": 50.600000001490116
+        },
+        {
+          "path": "/assets/snow/axis-front-light.webp",
+          "transfer": 132386,
+          "body": 132086,
+          "decoded": 132086,
+          "ms": 29.100000001490116,
+          "received": 29.100000001490116
+        },
+        {
+          "path": "/assets/snow/axis-back-light.webp",
+          "transfer": 41684,
+          "body": 41384,
+          "decoded": 41384,
+          "ms": 28.69999999552965,
+          "received": 28.69999999552965
+        },
+        {
+          "path": "/assets/snow/flock.bin",
+          "transfer": 58234,
+          "body": 57934,
+          "decoded": 57934,
+          "ms": 28.69999999552965,
+          "received": 28.69999999552965
+        },
+        {
+          "path": "/assets/snow/axis.webp",
+          "transfer": 323930,
+          "body": 323630,
+          "decoded": 323630,
+          "ms": 29.299999997019768,
+          "received": 29.299999997019768
+        }
+      ],
+      "history": [
+        {
+          "t": 9821.70000000298,
+          "frames": 2,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "time": 0,
+          "rgba": [
+            54,
+            59,
+            71,
+            255
+          ],
+          "draws": 12,
+          "triangles": 96624
+        },
+        {
+          "t": 10565.89999999851,
+          "frames": 3,
+          "pose": {
+            "x": 0.004948458309800717,
+            "y": 0.015166120920763887,
+            "z": -0.054510364826504815
+          },
+          "time": 0.8332999999999993,
+          "rgba": [
+            53,
+            59,
+            71,
+            255
+          ],
+          "draws": 12,
+          "triangles": 96624
+        },
+        {
+          "t": 11408.60000000149,
+          "frames": 4,
+          "pose": {
+            "x": 0.031087328091977815,
+            "y": 0.07300852011463448,
+            "z": -0.1735535009064999
+          },
+          "time": 1.6165999999999985,
+          "rgba": [
+            54,
+            58,
+            70,
+            255
+          ],
+          "draws": 12,
+          "triangles": 96624
+        },
+        {
+          "t": 12079.79999999702,
+          "frames": 5,
+          "pose": {
+            "x": 0.08501493943142972,
+            "y": 0.17157015506342949,
+            "z": -0.31067303459393997
+          },
+          "time": 2.3998999999999997,
+          "rgba": [
+            56,
+            60,
+            72,
+            255
+          ],
+          "draws": 12,
+          "triangles": 96624
+        },
+        {
+          "t": 12741.79999999702,
+          "frames": 6,
+          "pose": {
+            "x": 0.11987077994537969,
+            "y": 0.22683786416635576,
+            "z": -0.37071988739316303
+          },
+          "time": 2.783199999999999,
+          "rgba": [
+            57,
+            61,
+            73,
+            255
+          ],
+          "draws": 12,
+          "triangles": 96624
+        },
+        {
+          "t": 13187.89999999851,
+          "frames": 7,
+          "pose": {
+            "x": 0.18313911115475995,
+            "y": 0.3118846780913167,
+            "z": -0.4439967136972058
+          },
+          "time": 3.4165,
+          "rgba": [
+            61,
+            65,
+            75,
+            255
+          ],
+          "draws": 12,
+          "triangles": 96624
+        },
+        {
+          "t": 13683.89999999851,
+          "frames": 8,
+          "pose": {
+            "x": 0.2292639342534736,
+            "y": 0.3587372615286516,
+            "z": -0.4695156860296235
+          },
+          "time": 3.8997999999999995,
+          "rgba": [
+            63,
+            66,
+            77,
+            255
+          ],
+          "draws": 12,
+          "triangles": 96624
+        },
+        {
+          "t": 14104.20000000298,
+          "frames": 9,
+          "pose": {
+            "x": 0.2665056761863737,
+            "y": 0.37918575591276454,
+            "z": -0.4623780994061837
+          },
+          "time": 4.3999,
+          "rgba": [
+            65,
+            67,
+            78,
+            255
+          ],
+          "draws": 12,
+          "triangles": 96624
+        },
+        {
+          "t": 14699.79999999702,
+          "frames": 10,
+          "pose": {
+            "x": 0.2871638572485678,
+            "y": 0.3744500875443066,
+            "z": -0.435388040655092
+          },
+          "time": 4.8164,
+          "rgba": [
+            66,
+            68,
+            79,
+            255
+          ],
+          "draws": 12,
+          "triangles": 96624
+        },
+        {
+          "t": 15001.60000000149,
+          "frames": 11,
+          "pose": {
+            "x": 0.3133609263797011,
+            "y": 0.3557613619825218,
+            "z": -0.39336877226105327
+          },
+          "time": 5.399799999999999,
+          "rgba": [
+            67,
+            69,
+            80,
+            255
+          ],
+          "draws": 12,
+          "triangles": 96624
+        },
+        {
+          "t": 15364.5,
+          "frames": 12,
+          "pose": {
+            "x": 0.3277635965394565,
+            "y": 0.33847295608259,
+            "z": -0.3664684941163974
+          },
+          "time": 5.749799999999999,
+          "rgba": [
+            67,
+            70,
+            80,
+            255
+          ],
+          "draws": 12,
+          "triangles": 96624
+        },
+        {
+          "t": 15712.60000000149,
+          "frames": 13,
+          "pose": {
+            "x": 0.3398955545864965,
+            "y": 0.3191229876122371,
+            "z": -0.3411293972159182
+          },
+          "time": 6.066399999999999,
+          "rgba": [
+            68,
+            70,
+            80,
+            255
+          ],
+          "draws": 12,
+          "triangles": 96624
+        },
+        {
+          "t": 16102.39999999851,
+          "frames": 14,
+          "pose": {
+            "x": 0.35284032851853464,
+            "y": 0.29257879806983034,
+            "z": -0.3106759697171485
+          },
+          "time": 6.433099999999998,
+          "rgba": [
+            68,
+            70,
+            81,
+            255
+          ],
+          "draws": 12,
+          "triangles": 96624
+        }
+      ],
+      "canvas": [
+        896,
+        504
+      ],
+      "heap": 10548453,
+      "observedHardwareConcurrency": 5,
+      "errors": [],
+      "ram": {
+        "sumRssMiB": 550.84,
+        "processes": [
+          {
+            "type": "browser",
+            "rssKiB": 131580,
+            "seconds": 0.91
+          },
+          {
+            "type": "renderer",
+            "rssKiB": 34344,
+            "seconds": 0.03
+          },
+          {
+            "type": "renderer",
+            "rssKiB": 120156,
+            "seconds": 1.32
+          },
+          {
+            "type": "renderer",
+            "rssKiB": 91864,
+            "seconds": 0.61
+          },
+          {
+            "type": "GPU",
+            "rssKiB": 97500,
+            "seconds": 1.71
+          },
+          {
+            "type": "network.mojom.NetworkService",
+            "rssKiB": 65596,
+            "seconds": 0.08
+          },
+          {
+            "type": "storage.mojom.StorageService",
+            "rssKiB": 23020,
+            "seconds": 0.01
+          }
+        ]
+      },
+      "fps": 1.911,
+      "p95_ms": 842.7,
+      "assetEncoded": 1055354,
+      "assetTransferred": 1056854,
+      "transferred": 1773925,
+      "hostLoad": [
+        26.44,
+        25.12,
+        21.84
+      ]
+    },
+    {
+      "shot": "gallery",
+      "initial": false,
+      "start": 16279,
+      "ready": 17956.89999999851,
+      "decode": 18099.89999999851,
+      "submitted": 1677.8999999985099,
+      "firstPixel": 1677.8999999985099,
+      "frame": {
+        "t": 17956.89999999851,
+        "frames": 1,
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "time": 0,
+        "rgba": [
+          142,
+          174,
+          202,
+          255
+        ],
+        "draws": 12,
+        "triangles": 88028
+      },
+      "gpu": "CPU Wasm",
+      "state": {
+        "phase": "ready",
+        "shot": "gallery",
+        "scene": "snow",
+        "quality": "auto",
+        "level": "light",
+        "auto": true,
+        "paused": true,
+        "weather": 0.86,
+        "engine": "cpu",
+        "time": 0,
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "milestones": {
+          "fetch": 168.80000000447035,
+          "parseMesh": 190.20000000298023,
+          "decodeMaps": 312.5,
+          "prepareDepth": 1182.3000000044703,
+          "setup": 1182.4000000059605
+        },
+        "frames": 1,
+        "visible": true,
+        "width": 896,
+        "height": 504,
+        "bytes": 592872,
+        "calls": 12,
+        "triangles": 88028,
+        "raster": {
+          "reused": false,
+          "calls": 12,
+          "triangles": 88028,
+          "rasterBytes": 15794176,
+          "weatherPixels": 888,
+          "primary": 397349,
+          "neighbours": 6528,
+          "back": 15251,
+          "unlit": 45
+        },
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      },
+      "resources": [
+        {
+          "path": "/assets/snow/gallery-light.glb",
+          "transfer": 457660,
+          "body": 457360,
+          "decoded": 457360,
+          "ms": 78.79999999701977,
+          "received": 78.79999999701977
+        },
+        {
+          "path": "/assets/snow/gallery-front-light.webp",
+          "transfer": 100220,
+          "body": 99920,
+          "decoded": 99920,
+          "ms": 76.69999999552965,
+          "received": 76.69999999552965
+        },
+        {
+          "path": "/assets/snow/gallery-back-light.webp",
+          "transfer": 35892,
+          "body": 35592,
+          "decoded": 35592,
+          "ms": 69.59999999403954,
+          "received": 69.59999999403954
+        },
+        {
+          "path": "/assets/snow/gallery.webp",
+          "transfer": 261280,
+          "body": 260980,
+          "decoded": 260980,
+          "ms": 70.90000000596046,
+          "received": 70.90000000596046
+        }
+      ],
+      "history": [
+        {
+          "t": 18660,
+          "frames": 2,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "time": 0,
+          "rgba": [
+            142,
+            174,
+            202,
+            255
+          ],
+          "draws": 12,
+          "triangles": 88028
+        },
+        {
+          "t": 19186.70000000298,
+          "frames": 3,
+          "pose": {
+            "x": -0.0035941498899617038,
+            "y": 0.005147835299279368,
+            "z": -0.02510145221003509
+          },
+          "time": 0.5665779999999977,
+          "rgba": [
+            142,
+            174,
+            202,
+            255
+          ],
+          "draws": 12,
+          "triangles": 88028
+        },
+        {
+          "t": 19758.70000000298,
+          "frames": 4,
+          "pose": {
+            "x": -0.030406572698140767,
+            "y": 0.031836792976774685,
+            "z": -0.09872464406203865
+          },
+          "time": 1.1998780000000004,
+          "rgba": [
+            142,
+            174,
+            202,
+            255
+          ],
+          "draws": 12,
+          "triangles": 88028
+        },
+        {
+          "t": 20979.39999999851,
+          "frames": 5,
+          "pose": {
+            "x": -0.12597051882144547,
+            "y": 0.1071776083312628,
+            "z": -0.23002271445457417
+          },
+          "time": 2.0498780000000005,
+          "rgba": [
+            143,
+            175,
+            203,
+            255
+          ],
+          "draws": 12,
+          "triangles": 88028
+        },
+        {
+          "t": 21440.10000000149,
+          "frames": 6,
+          "pose": {
+            "x": -0.28024527901506346,
+            "y": 0.20001931486314758,
+            "z": -0.3412928108244232
+          },
+          "time": 2.8832779999999985,
+          "rgba": [
+            146,
+            178,
+            206,
+            255
+          ],
+          "draws": 12,
+          "triangles": 88028
+        },
+        {
+          "t": 21902,
+          "frames": 7,
+          "pose": {
+            "x": -0.37862078872515864,
+            "y": 0.24278162717893534,
+            "z": -0.3779819985797899
+          },
+          "time": 3.3497779999999984,
+          "rgba": [
+            146,
+            178,
+            206,
+            255
+          ],
+          "draws": 12,
+          "triangles": 88028
+        },
+        {
+          "t": 22382.79999999702,
+          "frames": 8,
+          "pose": {
+            "x": -0.47174996927046864,
+            "y": 0.2682092505963096,
+            "z": -0.389144644621724
+          },
+          "time": 3.816477999999999,
+          "rgba": [
+            146,
+            178,
+            206,
+            255
+          ],
+          "draws": 12,
+          "triangles": 88028
+        },
+        {
+          "t": 22951.5,
+          "frames": 9,
+          "pose": {
+            "x": -0.5457434263884227,
+            "y": 0.27003822319623044,
+            "z": -0.37230143458130405
+          },
+          "time": 4.2831779999999995,
+          "rgba": [
+            147,
+            179,
+            207,
+            255
+          ],
+          "draws": 12,
+          "triangles": 88028
+        },
+        {
+          "t": 23454.70000000298,
+          "frames": 10,
+          "pose": {
+            "x": -0.5964378953377624,
+            "y": 0.24389369078732262,
+            "z": -0.32489148820168734
+          },
+          "time": 4.816477999999998,
+          "rgba": [
+            147,
+            179,
+            207,
+            255
+          ],
+          "draws": 12,
+          "triangles": 88028
+        },
+        {
+          "t": 23983.60000000149,
+          "frames": 11,
+          "pose": {
+            "x": -0.6341734129676881,
+            "y": 0.20732677234326075,
+            "z": -0.27462720691698067
+          },
+          "time": 5.316377999999999,
+          "rgba": [
+            147,
+            179,
+            207,
+            255
+          ],
+          "draws": 12,
+          "triangles": 88028
+        },
+        {
+          "t": 24489.39999999851,
+          "frames": 12,
+          "pose": {
+            "x": -0.669066553188167,
+            "y": 0.155708319754211,
+            "z": -0.21426861272913628
+          },
+          "time": 5.883077999999997,
+          "rgba": [
+            148,
+            180,
+            208,
+            255
+          ],
+          "draws": 12,
+          "triangles": 88028
+        },
+        {
+          "t": 24994.60000000149,
+          "frames": 13,
+          "pose": {
+            "x": -0.6932020891064054,
+            "y": 0.10144691522008902,
+            "z": -0.15676463725742867
+          },
+          "time": 6.399677999999999,
+          "rgba": [
+            148,
+            180,
+            208,
+            255
+          ],
+          "draws": 12,
+          "triangles": 88028
+        },
+        {
+          "t": 25555.29999999702,
+          "frames": 14,
+          "pose": {
+            "x": -0.7089112864944241,
+            "y": 0.046620774543500755,
+            "z": -0.1014001767223744
+          },
+          "time": 6.882977999999998,
+          "rgba": [
+            148,
+            180,
+            208,
+            255
+          ],
+          "draws": 12,
+          "triangles": 88028
+        }
+      ],
+      "canvas": [
+        896,
+        504
+      ],
+      "heap": 16767754,
+      "observedHardwareConcurrency": 5,
+      "errors": [],
+      "ram": {
+        "sumRssMiB": 580.418,
+        "processes": [
+          {
+            "type": "browser",
+            "rssKiB": 131636,
+            "seconds": 0.92
+          },
+          {
+            "type": "renderer",
+            "rssKiB": 34344,
+            "seconds": 0.03
+          },
+          {
+            "type": "renderer",
+            "rssKiB": 148092,
+            "seconds": 2.37
+          },
+          {
+            "type": "renderer",
+            "rssKiB": 91868,
+            "seconds": 0.61
+          },
+          {
+            "type": "GPU",
+            "rssKiB": 98980,
+            "seconds": 2.58
+          },
+          {
+            "type": "network.mojom.NetworkService",
+            "rssKiB": 66408,
+            "seconds": 0.08
+          },
+          {
+            "type": "storage.mojom.StorageService",
+            "rssKiB": 23020,
+            "seconds": 0.01
+          }
+        ]
+      },
+      "fps": 1.74,
+      "p95_ms": 1220.7,
+      "assetEncoded": 853852,
+      "assetTransferred": 855052,
+      "transferred": 855052,
+      "hostLoad": [
+        28.99,
+        25.71,
+        22.07
+      ]
+    },
+    {
+      "shot": "lantern",
+      "initial": false,
+      "start": 25600.70000000298,
+      "ready": 27788.10000000149,
+      "decode": 27904.20000000298,
+      "submitted": 2187.39999999851,
+      "firstPixel": 2187.5999999940395,
+      "frame": {
+        "t": 27788.29999999702,
+        "frames": 1,
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "time": 0,
+        "rgba": [
+          56,
+          34,
+          24,
+          255
+        ],
+        "draws": 11,
+        "triangles": 62091
+      },
+      "gpu": "CPU Wasm",
+      "state": {
+        "phase": "ready",
+        "shot": "lantern",
+        "scene": "snow",
+        "quality": "auto",
+        "level": "light",
+        "auto": true,
+        "paused": true,
+        "weather": 0.13,
+        "engine": "cpu",
+        "time": 0,
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "milestones": {
+          "fetch": 75.10000000149012,
+          "parseMesh": 101.70000000298023,
+          "decodeMaps": 316.80000000447035,
+          "prepareDepth": 1498.4000000059605,
+          "setup": 1499.2000000029802
+        },
+        "frames": 1,
+        "visible": true,
+        "width": 896,
+        "height": 504,
+        "bytes": 432440,
+        "calls": 11,
+        "triangles": 62091,
+        "raster": {
+          "reused": false,
+          "calls": 11,
+          "triangles": 62091,
+          "rasterBytes": 17104896,
+          "weatherPixels": 239,
+          "primary": 422975,
+          "neighbours": 4761,
+          "back": 9829,
+          "unlit": 28
+        },
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      },
+      "resources": [
+        {
+          "path": "/assets/snow/lantern-light.glb",
+          "transfer": 287888,
+          "body": 287588,
+          "decoded": 287588,
+          "ms": 58.399999998509884,
+          "received": 58.399999998509884
+        },
+        {
+          "path": "/assets/snow/lantern-front-light.webp",
+          "transfer": 85912,
+          "body": 85612,
+          "decoded": 85612,
+          "ms": 57.399999998509884,
+          "received": 57.399999998509884
+        },
+        {
+          "path": "/assets/snow/lantern-back-light.webp",
+          "transfer": 29452,
+          "body": 29152,
+          "decoded": 29152,
+          "ms": 56.79999999701977,
+          "received": 56.79999999701977
+        },
+        {
+          "path": "/assets/snow/lantern-detail-light.webp",
+          "transfer": 30388,
+          "body": 30088,
+          "decoded": 30088,
+          "ms": 57,
+          "received": 57
+        },
+        {
+          "path": "/assets/snow/lantern.webp",
+          "transfer": 197170,
+          "body": 196870,
+          "decoded": 196870,
+          "ms": 57.69999999552965,
+          "received": 57.69999999552965
+        }
+      ],
+      "history": [
+        {
+          "t": 28463.29999999702,
+          "frames": 2,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "time": 0,
+          "rgba": [
+            56,
+            34,
+            24,
+            255
+          ],
+          "draws": 11,
+          "triangles": 62091
+        },
+        {
+          "t": 29477,
+          "frames": 3,
+          "pose": {
+            "x": 0.011823377047601322,
+            "y": -0.009319519935763868,
+            "z": 0.04969856540486267
+          },
+          "time": 0.8665999999999986,
+          "rgba": [
+            58,
+            36,
+            26,
+            255
+          ],
+          "draws": 11,
+          "triangles": 62091
+        },
+        {
+          "t": 30255.5,
+          "frames": 4,
+          "pose": {
+            "x": 0.08560944378563895,
+            "y": -0.051188894008642745,
+            "z": 0.16931281460673941
+          },
+          "time": 1.7832000000000008,
+          "rgba": [
+            84,
+            55,
+            39,
+            255
+          ],
+          "draws": 11,
+          "triangles": 62091
+        },
+        {
+          "t": 31094.60000000149,
+          "frames": 5,
+          "pose": {
+            "x": 0.22939612306888577,
+            "y": -0.11439947416348596,
+            "z": 0.28697916707709104
+          },
+          "time": 2.6665,
+          "rgba": [
+            102,
+            66,
+            46,
+            255
+          ],
+          "draws": 11,
+          "triangles": 62091
+        },
+        {
+          "t": 31611.20000000298,
+          "frames": 6,
+          "pose": {
+            "x": 0.334152456555147,
+            "y": -0.14942114284163793,
+            "z": 0.334493999260105
+          },
+          "time": 3.1830999999999987,
+          "rgba": [
+            89,
+            57,
+            39,
+            255
+          ],
+          "draws": 11,
+          "triangles": 62091
+        },
+        {
+          "t": 32074.70000000298,
+          "frames": 7,
+          "pose": {
+            "x": 0.43825181923027623,
+            "y": -0.17366036130114337,
+            "z": 0.35621466934000307
+          },
+          "time": 3.6997999999999993,
+          "rgba": [
+            53,
+            32,
+            21,
+            255
+          ],
+          "draws": 11,
+          "triangles": 62091
+        },
+        {
+          "t": 32578.70000000298,
+          "frames": 8,
+          "pose": {
+            "x": 0.5172408763410282,
+            "y": -0.18095826561124032,
+            "z": 0.3499165146865996
+          },
+          "time": 4.166399999999998,
+          "rgba": [
+            41,
+            24,
+            15,
+            255
+          ],
+          "draws": 11,
+          "triangles": 62091
+        },
+        {
+          "t": 33511.39999999851,
+          "frames": 9,
+          "pose": {
+            "x": 0.5711914544614932,
+            "y": -0.17094465062841627,
+            "z": 0.3165775433901518
+          },
+          "time": 4.666399999999998,
+          "rgba": [
+            38,
+            20,
+            13,
+            255
+          ],
+          "draws": 11,
+          "triangles": 62091
+        },
+        {
+          "t": 34046.79999999702,
+          "frames": 10,
+          "pose": {
+            "x": 0.6415054418842067,
+            "y": -0.12987177114534748,
+            "z": 0.2361023514556032
+          },
+          "time": 5.5997,
+          "rgba": [
+            42,
+            23,
+            16,
+            255
+          ],
+          "draws": 11,
+          "triangles": 62091
+        },
+        {
+          "t": 34476.70000000298,
+          "frames": 11,
+          "pose": {
+            "x": 0.6721610179465352,
+            "y": -0.09820181219374591,
+            "z": 0.18638310676633427
+          },
+          "time": 6.132999999999996,
+          "rgba": [
+            50,
+            28,
+            20,
+            255
+          ],
+          "draws": 11,
+          "triangles": 62091
+        },
+        {
+          "t": 34918.89999999851,
+          "frames": 12,
+          "pose": {
+            "x": 0.6916594056961017,
+            "y": -0.06924029105379517,
+            "z": 0.1444575639399597
+          },
+          "time": 6.566299999999998,
+          "rgba": [
+            55,
+            33,
+            24,
+            255
+          ],
+          "draws": 11,
+          "triangles": 62091
+        },
+        {
+          "t": 35589.39999999851,
+          "frames": 13,
+          "pose": {
+            "x": 0.7061571265918576,
+            "y": -0.038271563213964764,
+            "z": 0.10147700924372856
+          },
+          "time": 6.9997,
+          "rgba": [
+            61,
+            37,
+            28,
+            255
+          ],
+          "draws": 11,
+          "triangles": 62091
+        },
+        {
+          "t": 36058.70000000298,
+          "frames": 14,
+          "pose": {
+            "x": 0.7186048706954516,
+            "y": 0.012431386374353258,
+            "z": 0.03235555404641026
+          },
+          "time": 7.6828999999999965,
+          "rgba": [
+            67,
+            42,
+            32,
+            255
+          ],
+          "draws": 11,
+          "triangles": 62091
+        }
+      ],
+      "canvas": [
+        896,
+        504
+      ],
+      "heap": 5579655,
+      "observedHardwareConcurrency": 5,
+      "errors": [],
+      "ram": {
+        "sumRssMiB": 560.781,
+        "processes": [
+          {
+            "type": "browser",
+            "rssKiB": 131292,
+            "seconds": 0.97
+          },
+          {
+            "type": "renderer",
+            "rssKiB": 34344,
+            "seconds": 0.03
+          },
+          {
+            "type": "renderer",
+            "rssKiB": 122344,
+            "seconds": 3.79
+          },
+          {
+            "type": "renderer",
+            "rssKiB": 86440,
+            "seconds": 0.65
+          },
+          {
+            "type": "GPU",
+            "rssKiB": 110184,
+            "seconds": 3.52
+          },
+          {
+            "type": "network.mojom.NetworkService",
+            "rssKiB": 66616,
+            "seconds": 0.09
+          },
+          {
+            "type": "storage.mojom.StorageService",
+            "rssKiB": 23020,
+            "seconds": 0.01
+          }
+        ]
+      },
+      "fps": 1.58,
+      "p95_ms": 1013.7,
+      "assetEncoded": 629310,
+      "assetTransferred": 630810,
+      "transferred": 630810,
+      "hostLoad": [
+        30.99,
+        26.25,
+        22.28
+      ]
+    },
+    {
+      "shot": "tea",
+      "initial": false,
+      "start": 36311,
+      "ready": 37746.20000000298,
+      "decode": 37854.70000000298,
+      "submitted": 1435.2000000029802,
+      "firstPixel": 1435.2999999970198,
+      "frame": {
+        "t": 37746.29999999702,
+        "frames": 1,
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "time": 0,
+        "rgba": [
+          18,
+          16,
+          14,
+          255
+        ],
+        "draws": 12,
+        "triangles": 55674
+      },
+      "gpu": "CPU Wasm",
+      "state": {
+        "phase": "ready",
+        "shot": "tea",
+        "scene": "river",
+        "quality": "auto",
+        "level": "light",
+        "auto": true,
+        "paused": true,
+        "weather": 0.04,
+        "engine": "cpu",
+        "time": 0,
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "milestones": {
+          "fetch": 41.5,
+          "parseMesh": 59,
+          "decodeMaps": 143.60000000149012,
+          "prepareDepth": 686.4000000059605,
+          "setup": 686.6000000014901
+        },
+        "frames": 1,
+        "visible": true,
+        "width": 896,
+        "height": 504,
+        "bytes": 298928,
+        "calls": 12,
+        "triangles": 55674,
+        "raster": {
+          "reused": false,
+          "calls": 12,
+          "triangles": 55674,
+          "rasterBytes": 14680064,
+          "weatherPixels": 57,
+          "primary": 429742,
+          "neighbours": 5373,
+          "back": 19872,
+          "unlit": 170
+        },
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      },
+      "resources": [
+        {
+          "path": "/assets/river/tea-light.glb",
+          "transfer": 241224,
+          "body": 240924,
+          "decoded": 240924,
+          "ms": 32.70000000298023,
+          "received": 32.70000000298023
+        },
+        {
+          "path": "/assets/river/tea-front-light.webp",
+          "transfer": 40542,
+          "body": 40242,
+          "decoded": 40242,
+          "ms": 31.600000001490116,
+          "received": 31.600000001490116
+        },
+        {
+          "path": "/assets/river/tea.webp",
+          "transfer": 91816,
+          "body": 91516,
+          "decoded": 91516,
+          "ms": 32,
+          "received": 32
+        },
+        {
+          "path": "/assets/river/tea-back-light.webp",
+          "transfer": 18062,
+          "body": 17762,
+          "decoded": 17762,
+          "ms": 31.80000000447035,
+          "received": 31.80000000447035
+        }
+      ],
+      "history": [
+        {
+          "t": 38543.60000000149,
+          "frames": 2,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "time": 0,
+          "rgba": [
+            18,
+            16,
+            14,
+            255
+          ],
+          "draws": 12,
+          "triangles": 55674
+        },
+        {
+          "t": 39468.89999999851,
+          "frames": 3,
+          "pose": {
+            "x": 0.009758265210103057,
+            "y": 0.00803762779930289,
+            "z": 0.042794712347626336
+          },
+          "time": 0.8831999999999971,
+          "rgba": [
+            17,
+            15,
+            14,
+            255
+          ],
+          "draws": 12,
+          "triangles": 55674
+        },
+        {
+          "t": 40452.5,
+          "frames": 4,
+          "pose": {
+            "x": 0.07941644341998541,
+            "y": 0.048261905622572855,
+            "z": 0.15827011573685765
+          },
+          "time": 1.8999000000000015,
+          "rgba": [
+            16,
+            13,
+            14,
+            255
+          ],
+          "draws": 12,
+          "triangles": 55674
+        },
+        {
+          "t": 41198.70000000298,
+          "frames": 5,
+          "pose": {
+            "x": 0.19285963980540438,
+            "y": 0.10149003521790563,
+            "z": 0.2587128830983272
+          },
+          "time": 2.733199999999997,
+          "rgba": [
+            16,
+            13,
+            14,
+            255
+          ],
+          "draws": 12,
+          "triangles": 55674
+        },
+        {
+          "t": 41604.39999999851,
+          "frames": 6,
+          "pose": {
+            "x": 0.24785989132784966,
+            "y": 0.12375189760214611,
+            "z": 0.291458140338343
+          },
+          "time": 3.0665,
+          "rgba": [
+            17,
+            14,
+            15,
+            255
+          ],
+          "draws": 12,
+          "triangles": 55674
+        },
+        {
+          "t": 41948.60000000149,
+          "frames": 7,
+          "pose": {
+            "x": 0.3214833802635877,
+            "y": 0.1498742976682877,
+            "z": 0.3229638494912429
+          },
+          "time": 3.4999000000000016,
+          "rgba": [
+            18,
+            16,
+            15,
+            255
+          ],
+          "draws": 12,
+          "triangles": 55674
+        },
+        {
+          "t": 42166.10000000149,
+          "frames": 8,
+          "pose": {
+            "x": 0.3753538190295037,
+            "y": 0.1657371636026167,
+            "z": 0.3366706412527568
+          },
+          "time": 3.833199999999997,
+          "rgba": [
+            20,
+            18,
+            16,
+            255
+          ],
+          "draws": 12,
+          "triangles": 55674
+        },
+        {
+          "t": 42599.39999999851,
+          "frames": 9,
+          "pose": {
+            "x": 0.41374171120227815,
+            "y": 0.17462626040248738,
+            "z": 0.3401200365275542
+          },
+          "time": 4.099799999999996,
+          "rgba": [
+            20,
+            18,
+            17,
+            255
+          ],
+          "draws": 12,
+          "triangles": 55674
+        },
+        {
+          "t": 42888,
+          "frames": 10,
+          "pose": {
+            "x": 0.45664389073110306,
+            "y": 0.17998844074052872,
+            "z": 0.33242974386712665
+          },
+          "time": 4.483199999999997,
+          "rgba": [
+            22,
+            20,
+            18,
+            255
+          ],
+          "draws": 12,
+          "triangles": 55674
+        },
+        {
+          "t": 43180.60000000149,
+          "frames": 11,
+          "pose": {
+            "x": 0.48312273088818697,
+            "y": 0.1792661884326311,
+            "z": 0.31882518398489124
+          },
+          "time": 4.799799999999996,
+          "rgba": [
+            23,
+            21,
+            19,
+            255
+          ],
+          "draws": 12,
+          "triangles": 55674
+        },
+        {
+          "t": 43514.29999999702,
+          "frames": 12,
+          "pose": {
+            "x": 0.5110481305926519,
+            "y": 0.17649726137473015,
+            "z": 0.3028981397470704
+          },
+          "time": 5.1497999999999955,
+          "rgba": [
+            24,
+            22,
+            20,
+            255
+          ],
+          "draws": 12,
+          "triangles": 55674
+        },
+        {
+          "t": 44215.70000000298,
+          "frames": 13,
+          "pose": {
+            "x": 0.5338172035741741,
+            "y": 0.17250703326314754,
+            "z": 0.28855117418755677
+          },
+          "time": 5.449799999999995,
+          "rgba": [
+            24,
+            22,
+            20,
+            255
+          ],
+          "draws": 12,
+          "triangles": 55674
+        },
+        {
+          "t": 44597.70000000298,
+          "frames": 14,
+          "pose": {
+            "x": 0.5813942247088123,
+            "y": 0.1580528472450745,
+            "z": 0.25364777667660626
+          },
+          "time": 6.133099999999998,
+          "rgba": [
+            26,
+            24,
+            23,
+            255
+          ],
+          "draws": 12,
+          "triangles": 55674
+        }
+      ],
+      "canvas": [
+        896,
+        504
+      ],
+      "heap": 8740274,
+      "observedHardwareConcurrency": 5,
+      "errors": [],
+      "ram": {
+        "sumRssMiB": 562.215,
+        "processes": [
+          {
+            "type": "browser",
+            "rssKiB": 131452,
+            "seconds": 0.99
+          },
+          {
+            "type": "renderer",
+            "rssKiB": 34344,
+            "seconds": 0.03
+          },
+          {
+            "type": "renderer",
+            "rssKiB": 124508,
+            "seconds": 4.85
+          },
+          {
+            "type": "renderer",
+            "rssKiB": 84364,
+            "seconds": 0.67
+          },
+          {
+            "type": "GPU",
+            "rssKiB": 110388,
+            "seconds": 4.41
+          },
+          {
+            "type": "network.mojom.NetworkService",
+            "rssKiB": 67632,
+            "seconds": 0.09
+          },
+          {
+            "type": "storage.mojom.StorageService",
+            "rssKiB": 23020,
+            "seconds": 0.01
+          }
+        ]
+      },
+      "fps": 1.982,
+      "p95_ms": 983.6,
+      "assetEncoded": 390444,
+      "assetTransferred": 391644,
+      "transferred": 391644,
+      "hostLoad": [
+        32.53,
+        26.73,
+        22.48
+      ]
+    },
+    {
+      "shot": "arch",
+      "initial": false,
+      "start": 44680.20000000298,
+      "ready": 45747.79999999702,
+      "decode": 45898.60000000149,
+      "submitted": 1067.5999999940395,
+      "firstPixel": 1067.5999999940395,
+      "frame": {
+        "t": 45747.79999999702,
+        "frames": 1,
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "time": 0,
+        "rgba": [
+          84,
+          119,
+          128,
+          255
+        ],
+        "draws": 12,
+        "triangles": 63034
+      },
+      "gpu": "CPU Wasm",
+      "state": {
+        "phase": "ready",
+        "shot": "arch",
+        "scene": "river",
+        "quality": "auto",
+        "level": "light",
+        "auto": true,
+        "paused": true,
+        "weather": 0.28,
+        "engine": "cpu",
+        "time": 0,
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "milestones": {
+          "fetch": 71.79999999701977,
+          "parseMesh": 86.79999999701977,
+          "decodeMaps": 197.20000000298023,
+          "prepareDepth": 714.5,
+          "setup": 714.7000000029802
+        },
+        "frames": 1,
+        "visible": true,
+        "width": 896,
+        "height": 504,
+        "bytes": 482886,
+        "calls": 12,
+        "triangles": 63034,
+        "raster": {
+          "reused": false,
+          "calls": 12,
+          "triangles": 63034,
+          "rasterBytes": 17629184,
+          "weatherPixels": 1144,
+          "primary": 407695,
+          "neighbours": 8066,
+          "back": 22458,
+          "unlit": 372
+        },
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      },
+      "resources": [
+        {
+          "path": "/assets/river/arch-light.glb",
+          "transfer": 344900,
+          "body": 344600,
+          "decoded": 344600,
+          "ms": 63.100000001490116,
+          "received": 63.100000001490116
+        },
+        {
+          "path": "/assets/river/arch-front-light.webp",
+          "transfer": 81464,
+          "body": 81164,
+          "decoded": 81164,
+          "ms": 54.899999998509884,
+          "received": 54.899999998509884
+        },
+        {
+          "path": "/assets/river/arch-back-light.webp",
+          "transfer": 25006,
+          "body": 24706,
+          "decoded": 24706,
+          "ms": 54.399999998509884,
+          "received": 54.399999998509884
+        },
+        {
+          "path": "/assets/river/arch-detail-light.webp",
+          "transfer": 28018,
+          "body": 27718,
+          "decoded": 27718,
+          "ms": 54.19999999552965,
+          "received": 54.19999999552965
+        },
+        {
+          "path": "/assets/river/arch-sky.webp",
+          "transfer": 4998,
+          "body": 4698,
+          "decoded": 4698,
+          "ms": 54.20000000298023,
+          "received": 54.20000000298023
+        },
+        {
+          "path": "/assets/river/arch.webp",
+          "transfer": 208452,
+          "body": 208152,
+          "decoded": 208152,
+          "ms": 70.5,
+          "received": 70.5
+        }
+      ],
+      "history": [
+        {
+          "t": 47117.10000000149,
+          "frames": 2,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "time": 0,
+          "rgba": [
+            84,
+            119,
+            128,
+            255
+          ],
+          "draws": 12,
+          "triangles": 63034
+        },
+        {
+          "t": 47942.39999999851,
+          "frames": 3,
+          "pose": {
+            "x": 0.006190533534564888,
+            "y": -0.009911681591015032,
+            "z": -0.06295803466053754
+          },
+          "time": 0.85,
+          "rgba": [
+            84,
+            119,
+            128,
+            255
+          ],
+          "draws": 12,
+          "triangles": 63034
+        },
+        {
+          "t": 48689,
+          "frames": 4,
+          "pose": {
+            "x": 0.03875993167958411,
+            "y": -0.04778982609918017,
+            "z": -0.19912297291160808
+          },
+          "time": 1.6499000000000015,
+          "rgba": [
+            51,
+            64,
+            68,
+            255
+          ],
+          "draws": 12,
+          "triangles": 63034
+        },
+        {
+          "t": 49508.10000000149,
+          "frames": 5,
+          "pose": {
+            "x": 0.10361848274807439,
+            "y": -0.10969854417062787,
+            "z": -0.349350995862766
+          },
+          "time": 2.4333000000000027,
+          "rgba": [
+            41,
+            41,
+            42,
+            255
+          ],
+          "draws": 12,
+          "triangles": 63034
+        },
+        {
+          "t": 49889.29999999702,
+          "frames": 6,
+          "pose": {
+            "x": 0.14880091387137007,
+            "y": -0.14646573680509067,
+            "z": -0.4184641285829028
+          },
+          "time": 2.849900000000001,
+          "rgba": [
+            49,
+            45,
+            45,
+            255
+          ],
+          "draws": 12,
+          "triangles": 63034
+        },
+        {
+          "t": 50309.29999999702,
+          "frames": 7,
+          "pose": {
+            "x": 0.19173303715001053,
+            "y": -0.17692862654217056,
+            "z": -0.4662242653724376
+          },
+          "time": 3.2165999999999983,
+          "rgba": [
+            56,
+            52,
+            52,
+            255
+          ],
+          "draws": 12,
+          "triangles": 63034
+        },
+        {
+          "t": 50681.29999999702,
+          "frames": 8,
+          "pose": {
+            "x": 0.2403222793741272,
+            "y": -0.20545104746665807,
+            "z": -0.5008220173176591
+          },
+          "time": 3.633199999999997,
+          "rgba": [
+            63,
+            58,
+            59,
+            255
+          ],
+          "draws": 12,
+          "triangles": 63034
+        },
+        {
+          "t": 51007,
+          "frames": 9,
+          "pose": {
+            "x": 0.2790516561072868,
+            "y": -0.22205101394623067,
+            "z": -0.5109208918155739
+          },
+          "time": 3.9998000000000027,
+          "rgba": [
+            65,
+            60,
+            62,
+            255
+          ],
+          "draws": 12,
+          "triangles": 63034
+        },
+        {
+          "t": 51406.70000000298,
+          "frames": 10,
+          "pose": {
+            "x": 0.3075174434478573,
+            "y": -0.22812975150158593,
+            "z": -0.5020327023545971
+          },
+          "time": 4.333199999999997,
+          "rgba": [
+            64,
+            59,
+            61,
+            255
+          ],
+          "draws": 12,
+          "triangles": 63034
+        },
+        {
+          "t": 51750.10000000149,
+          "frames": 11,
+          "pose": {
+            "x": 0.3311903962224101,
+            "y": -0.22411259705651163,
+            "z": -0.4719170916504047
+          },
+          "time": 4.733199999999997,
+          "rgba": [
+            58,
+            57,
+            59,
+            255
+          ],
+          "draws": 12,
+          "triangles": 63034
+        },
+        {
+          "t": 52313.20000000298,
+          "frames": 12,
+          "pose": {
+            "x": 0.3495685041411551,
+            "y": -0.21639914669450158,
+            "z": -0.4420021281776248
+          },
+          "time": 5.083199999999997,
+          "rgba": [
+            50,
+            53,
+            55,
+            255
+          ],
+          "draws": 12,
+          "triangles": 63034
+        },
+        {
+          "t": 52787.10000000149,
+          "frames": 13,
+          "pose": {
+            "x": 0.37667647262457893,
+            "y": -0.19750268075757896,
+            "z": -0.3903135989589908
+          },
+          "time": 5.649800000000003,
+          "rgba": [
+            42,
+            47,
+            49,
+            255
+          ],
+          "draws": 12,
+          "triangles": 63034
+        },
+        {
+          "t": 53210.79999999702,
+          "frames": 14,
+          "pose": {
+            "x": 0.39639786209873523,
+            "y": -0.17642227943035127,
+            "z": -0.34500447264744477
+          },
+          "time": 6.116499999999999,
+          "rgba": [
+            38,
+            42,
+            44,
+            255
+          ],
+          "draws": 12,
+          "triangles": 63034
+        }
+      ],
+      "canvas": [
+        896,
+        504
+      ],
+      "heap": 7836785,
+      "observedHardwareConcurrency": 5,
+      "errors": [],
+      "ram": {
+        "sumRssMiB": 560.742,
+        "processes": [
+          {
+            "type": "browser",
+            "rssKiB": 131756,
+            "seconds": 1.01
+          },
+          {
+            "type": "renderer",
+            "rssKiB": 34344,
+            "seconds": 0.03
+          },
+          {
+            "type": "renderer",
+            "rssKiB": 124104,
+            "seconds": 5.92
+          },
+          {
+            "type": "renderer",
+            "rssKiB": 84364,
+            "seconds": 0.67
+          },
+          {
+            "type": "GPU",
+            "rssKiB": 108392,
+            "seconds": 5.3
+          },
+          {
+            "type": "network.mojom.NetworkService",
+            "rssKiB": 68220,
+            "seconds": 0.1
+          },
+          {
+            "type": "storage.mojom.StorageService",
+            "rssKiB": 23020,
+            "seconds": 0.01
+          }
+        ]
+      },
+      "fps": 1.969,
+      "p95_ms": 825.3,
+      "assetEncoded": 691038,
+      "assetTransferred": 692838,
+      "transferred": 692838,
+      "hostLoad": [
+        33.83,
+        27.2,
+        22.68
+      ]
+    },
+    {
+      "shot": "stern",
+      "initial": false,
+      "start": 53280.39999999851,
+      "ready": 54809,
+      "decode": 54911.89999999851,
+      "submitted": 1528.6000000014901,
+      "firstPixel": 1528.6000000014901,
+      "frame": {
+        "t": 54809,
+        "frames": 1,
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "time": 0,
+        "rgba": [
+          89,
+          122,
+          131,
+          255
+        ],
+        "draws": 14,
+        "triangles": 69340
+      },
+      "gpu": "CPU Wasm",
+      "state": {
+        "phase": "ready",
+        "shot": "stern",
+        "scene": "river",
+        "quality": "auto",
+        "level": "light",
+        "auto": true,
+        "paused": true,
+        "weather": 0.36,
+        "engine": "cpu",
+        "time": 0,
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "milestones": {
+          "fetch": 76.09999999403954,
+          "parseMesh": 100.09999999403954,
+          "decodeMaps": 271.79999999701977,
+          "prepareDepth": 1085.6999999955297,
+          "setup": 1086.5999999940395
+        },
+        "frames": 1,
+        "visible": true,
+        "width": 896,
+        "height": 504,
+        "bytes": 519980,
+        "calls": 14,
+        "triangles": 69340,
+        "raster": {
+          "reused": false,
+          "calls": 14,
+          "triangles": 69340,
+          "rasterBytes": 15728640,
+          "weatherPixels": 1332,
+          "primary": 374909,
+          "neighbours": 11582,
+          "back": 27692,
+          "unlit": 294
+        },
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      },
+      "resources": [
+        {
+          "path": "/assets/river/stern-light.glb",
+          "transfer": 404480,
+          "body": 404180,
+          "decoded": 404180,
+          "ms": 70.10000000149012,
+          "received": 70.10000000149012
+        },
+        {
+          "path": "/assets/river/stern-front-light.webp",
+          "transfer": 81722,
+          "body": 81422,
+          "decoded": 81422,
+          "ms": 59.600000001490116,
+          "received": 59.600000001490116
+        },
+        {
+          "path": "/assets/river/stern-back-light.webp",
+          "transfer": 29804,
+          "body": 29504,
+          "decoded": 29504,
+          "ms": 59.100000001490116,
+          "received": 59.100000001490116
+        },
+        {
+          "path": "/assets/river/stern-sky.webp",
+          "transfer": 5174,
+          "body": 4874,
+          "decoded": 4874,
+          "ms": 58.599999994039536,
+          "received": 58.599999994039536
+        },
+        {
+          "path": "/assets/river/stern.webp",
+          "transfer": 206750,
+          "body": 206450,
+          "decoded": 206450,
+          "ms": 59.5,
+          "received": 59.5
+        }
+      ],
+      "history": [
+        {
+          "t": 56068.5,
+          "frames": 2,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "time": 0,
+          "rgba": [
+            89,
+            122,
+            131,
+            255
+          ],
+          "draws": 14,
+          "triangles": 69340
+        },
+        {
+          "t": 56821.39999999851,
+          "frames": 3,
+          "pose": {
+            "x": -0.010051764714839376,
+            "y": 0.011582192400215225,
+            "z": 0.060764764119843544
+          },
+          "time": 0.7999000000000015,
+          "rgba": [
+            89,
+            122,
+            131,
+            255
+          ],
+          "draws": 14,
+          "triangles": 69340
+        },
+        {
+          "t": 57805.70000000298,
+          "frames": 4,
+          "pose": {
+            "x": -0.0822958703108293,
+            "y": 0.07071040142278008,
+            "z": 0.22192656702538746
+          },
+          "time": 1.7165999999999986,
+          "rgba": [
+            89,
+            122,
+            131,
+            255
+          ],
+          "draws": 14,
+          "triangles": 69340
+        },
+        {
+          "t": 58585.70000000298,
+          "frames": 5,
+          "pose": {
+            "x": -0.21141626146262987,
+            "y": 0.14965136600720855,
+            "z": 0.3628890857992657
+          },
+          "time": 2.5165999999999986,
+          "rgba": [
+            93,
+            125,
+            135,
+            255
+          ],
+          "draws": 14,
+          "triangles": 69340
+        },
+        {
+          "t": 58969.79999999702,
+          "frames": 6,
+          "pose": {
+            "x": -0.30946936782137996,
+            "y": 0.192561991561539,
+            "z": 0.41989724532968753
+          },
+          "time": 2.9999000000000016,
+          "rgba": [
+            93,
+            125,
+            135,
+            255
+          ],
+          "draws": 14,
+          "triangles": 69340
+        },
+        {
+          "t": 59460.10000000149,
+          "frames": 7,
+          "pose": {
+            "x": -0.3860588194717849,
+            "y": 0.21504506698007128,
+            "z": 0.4412553148552482
+          },
+          "time": 3.3665000000000003,
+          "rgba": [
+            93,
+            125,
+            135,
+            255
+          ],
+          "draws": 14,
+          "triangles": 69340
+        },
+        {
+          "t": 59895.39999999851,
+          "frames": 8,
+          "pose": {
+            "x": -0.4816454050797939,
+            "y": 0.2247377483608964,
+            "z": 0.4353324249159356
+          },
+          "time": 3.8665000000000003,
+          "rgba": [
+            94,
+            126,
+            136,
+            255
+          ],
+          "draws": 14,
+          "triangles": 69340
+        },
+        {
+          "t": 60347.29999999702,
+          "frames": 9,
+          "pose": {
+            "x": -0.5421203530872661,
+            "y": 0.21127827880876138,
+            "z": 0.3991514698489099
+          },
+          "time": 4.283099999999999,
+          "rgba": [
+            92,
+            127,
+            138,
+            255
+          ],
+          "draws": 14,
+          "triangles": 69340
+        },
+        {
+          "t": 60792.79999999702,
+          "frames": 10,
+          "pose": {
+            "x": -0.5808476383405853,
+            "y": 0.1754943695901468,
+            "z": 0.3321421707368628
+          },
+          "time": 4.749800000000004,
+          "rgba": [
+            92,
+            127,
+            138,
+            255
+          ],
+          "draws": 14,
+          "triangles": 69340
+        },
+        {
+          "t": 61260.20000000298,
+          "frames": 11,
+          "pose": {
+            "x": -0.6081615076496635,
+            "y": 0.1317740834690669,
+            "z": 0.2612008424637168
+          },
+          "time": 5.199800000000004,
+          "rgba": [
+            94,
+            129,
+            140,
+            255
+          ],
+          "draws": 14,
+          "triangles": 69340
+        },
+        {
+          "t": 61795.10000000149,
+          "frames": 12,
+          "pose": {
+            "x": -0.6294471853807151,
+            "y": 0.08037521181937046,
+            "z": 0.1846142401951934
+          },
+          "time": 5.666500000000001,
+          "rgba": [
+            95,
+            129,
+            140,
+            255
+          ],
+          "draws": 14,
+          "triangles": 69340
+        },
+        {
+          "t": 62256.29999999702,
+          "frames": 13,
+          "pose": {
+            "x": -0.6443519500877863,
+            "y": 0.01918283617795969,
+            "z": 0.09734055480762754
+          },
+          "time": 6.1831,
+          "rgba": [
+            96,
+            129,
+            141,
+            255
+          ],
+          "draws": 14,
+          "triangles": 69340
+        },
+        {
+          "t": 62689.5,
+          "frames": 14,
+          "pose": {
+            "x": -0.6498772914412131,
+            "y": -0.039146275961586596,
+            "z": 0.01437828107364092
+          },
+          "time": 6.666500000000001,
+          "rgba": [
+            96,
+            129,
+            141,
+            255
+          ],
+          "draws": 14,
+          "triangles": 69340
+        }
+      ],
+      "canvas": [
+        896,
+        504
+      ],
+      "heap": 6605111,
+      "observedHardwareConcurrency": 5,
+      "errors": [],
+      "ram": {
+        "sumRssMiB": 565.262,
+        "processes": [
+          {
+            "type": "browser",
+            "rssKiB": 131476,
+            "seconds": 1.05
+          },
+          {
+            "type": "renderer",
+            "rssKiB": 34352,
+            "seconds": 0.03
+          },
+          {
+            "type": "renderer",
+            "rssKiB": 120308,
+            "seconds": 6.96
+          },
+          {
+            "type": "renderer",
+            "rssKiB": 84120,
+            "seconds": 0.67
+          },
+          {
+            "type": "GPU",
+            "rssKiB": 117188,
+            "seconds": 6.32
+          },
+          {
+            "type": "network.mojom.NetworkService",
+            "rssKiB": 68392,
+            "seconds": 0.12
+          },
+          {
+            "type": "storage.mojom.StorageService",
+            "rssKiB": 22992,
+            "seconds": 0.01
+          }
+        ]
+      },
+      "fps": 1.812,
+      "p95_ms": 984.3,
+      "assetEncoded": 726430,
+      "assetTransferred": 727930,
+      "transferred": 727930,
+      "hostLoad": [
+        34.48,
+        27.45,
+        22.79
+      ]
+    },
+    {
+      "shot": "axis",
+      "initial": false,
+      "start": 62783,
+      "ready": 64514.60000000149,
+      "decode": 64702.60000000149,
+      "submitted": 1731.6000000014901,
+      "firstPixel": 1731.7999999970198,
+      "frame": {
+        "t": 64514.79999999702,
+        "frames": 1,
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "time": 0,
+        "rgba": [
+          54,
+          59,
+          71,
+          255
+        ],
+        "draws": 12,
+        "triangles": 96624
+      },
+      "gpu": "CPU Wasm",
+      "state": {
+        "phase": "ready",
+        "shot": "axis",
+        "scene": "snow",
+        "quality": "auto",
+        "level": "light",
+        "auto": true,
+        "paused": true,
+        "weather": 0,
+        "engine": "cpu",
+        "time": 0,
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "milestones": {
+          "fetch": 109.89999999850988,
+          "parseMesh": 176,
+          "decodeMaps": 374.5,
+          "prepareDepth": 1261.7999999970198,
+          "setup": 1261.8999999985099
+        },
+        "frames": 1,
+        "visible": true,
+        "width": 896,
+        "height": 504,
+        "bytes": 731724,
+        "calls": 12,
+        "triangles": 96624,
+        "raster": {
+          "reused": false,
+          "calls": 12,
+          "triangles": 96624,
+          "rasterBytes": 16187392,
+          "weatherPixels": 0,
+          "primary": 448322,
+          "neighbours": 6486,
+          "back": 2750,
+          "unlit": 14
+        },
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      },
+      "resources": [
+        {
+          "path": "/assets/snow/axis-light.glb",
+          "transfer": 0,
+          "body": 500320,
+          "decoded": 500320,
+          "ms": 1.6000000014901161,
+          "received": 1.6000000014901161
+        },
+        {
+          "path": "/assets/snow/axis-front-light.webp",
+          "transfer": 0,
+          "body": 132086,
+          "decoded": 132086,
+          "ms": 55.29999999701977,
+          "received": 55.29999999701977
+        },
+        {
+          "path": "/assets/snow/axis-back-light.webp",
+          "transfer": 0,
+          "body": 41384,
+          "decoded": 41384,
+          "ms": 27.200000002980232,
+          "received": 27.200000002980232
+        },
+        {
+          "path": "/assets/snow/flock.bin",
+          "transfer": 0,
+          "body": 57934,
+          "decoded": 57934,
+          "ms": 27.100000001490116,
+          "received": 27.100000001490116
+        },
+        {
+          "path": "/assets/snow/axis.webp",
+          "transfer": 0,
+          "body": 323630,
+          "decoded": 323630,
+          "ms": 27.19999999552965,
+          "received": 27.19999999552965
+        }
+      ],
+      "history": [
+        {
+          "t": 65004.70000000298,
+          "frames": 2,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "time": 0,
+          "rgba": [
+            54,
+            59,
+            71,
+            255
+          ],
+          "draws": 12,
+          "triangles": 96624
+        },
+        {
+          "t": 65811.70000000298,
+          "frames": 3,
+          "pose": {
+            "x": 0.003897996193040629,
+            "y": 0.012411959115274816,
+            "z": -0.04671832421312608
+          },
+          "time": 0.7666000000000058,
+          "rgba": [
+            54,
+            59,
+            71,
+            255
+          ],
+          "draws": 12,
+          "triangles": 96624
+        },
+        {
+          "t": 66570.60000000149,
+          "frames": 4,
+          "pose": {
+            "x": 0.024681736516054424,
+            "y": 0.059858154044300234,
+            "z": -0.15072955055071927
+          },
+          "time": 1.483300000000003,
+          "rgba": [
+            53,
+            58,
+            70,
+            255
+          ],
+          "draws": 12,
+          "triangles": 96624
+        },
+        {
+          "t": 67547.70000000298,
+          "frames": 5,
+          "pose": {
+            "x": 0.07005818834704182,
+            "y": 0.1459908292402797,
+            "z": -0.27937802682970975
+          },
+          "time": 2.2165,
+          "rgba": [
+            55,
+            60,
+            71,
+            255
+          ],
+          "draws": 12,
+          "triangles": 96624
+        },
+        {
+          "t": 67999.39999999851,
+          "frames": 6,
+          "pose": {
+            "x": 0.1279447009401776,
+            "y": 0.2388052581449504,
+            "z": -0.3824650100328848
+          },
+          "time": 2.8665,
+          "rgba": [
+            58,
+            62,
+            73,
+            255
+          ],
+          "draws": 12,
+          "triangles": 96624
+        },
+        {
+          "t": 68376.10000000149,
+          "frames": 7,
+          "pose": {
+            "x": 0.1713843749292614,
+            "y": 0.2976724422766158,
+            "z": -0.4335624173575478
+          },
+          "time": 3.2999000000000085,
+          "rgba": [
+            60,
+            64,
+            74,
+            255
+          ],
+          "draws": 12,
+          "triangles": 96624
+        },
+        {
+          "t": 68698.89999999851,
+          "frames": 8,
+          "pose": {
+            "x": 0.20774664541725057,
+            "y": 0.33886913902667604,
+            "z": -0.4609310302675965
+          },
+          "time": 3.6664999999999996,
+          "rgba": [
+            62,
+            65,
+            76,
+            255
+          ],
+          "draws": 12,
+          "triangles": 96624
+        },
+        {
+          "t": 69075.60000000149,
+          "frames": 9,
+          "pose": {
+            "x": 0.2364407576613371,
+            "y": 0.364375658253549,
+            "z": -0.47079473092792246
+          },
+          "time": 3.9831000000000056,
+          "rgba": [
+            63,
+            66,
+            77,
+            255
+          ],
+          "draws": 12,
+          "triangles": 96624
+        },
+        {
+          "t": 69708.39999999851,
+          "frames": 10,
+          "pose": {
+            "x": 0.26453098024139726,
+            "y": 0.3788868960219938,
+            "z": -0.46398135040234795
+          },
+          "time": 4.3665,
+          "rgba": [
+            65,
+            67,
+            78,
+            255
+          ],
+          "draws": 12,
+          "triangles": 96624
+        },
+        {
+          "t": 70082.89999999851,
+          "frames": 11,
+          "pose": {
+            "x": 0.29796217126898705,
+            "y": 0.3685299072376384,
+            "z": -0.4190186433471351
+          },
+          "time": 5.049800000000003,
+          "rgba": [
+            66,
+            68,
+            79,
+            255
+          ],
+          "draws": 12,
+          "triangles": 96624
+        },
+        {
+          "t": 70369.60000000149,
+          "frames": 12,
+          "pose": {
+            "x": 0.31264843930312564,
+            "y": 0.35647480321220537,
+            "z": -0.3946217080302697
+          },
+          "time": 5.383100000000006,
+          "rgba": [
+            67,
+            69,
+            80,
+            255
+          ],
+          "draws": 12,
+          "triangles": 96624
+        },
+        {
+          "t": 70674.89999999851,
+          "frames": 13,
+          "pose": {
+            "x": 0.32576481664856116,
+            "y": 0.3412171249715752,
+            "z": -0.3703925555835027
+          },
+          "time": 5.699699999999997,
+          "rgba": [
+            67,
+            69,
+            80,
+            255
+          ],
+          "draws": 12,
+          "triangles": 96624
+        },
+        {
+          "t": 70955.39999999851,
+          "frames": 14,
+          "pose": {
+            "x": 0.33615389468379275,
+            "y": 0.3256098564349617,
+            "z": -0.3492400012130208
+          },
+          "time": 5.966300000000003,
+          "rgba": [
+            68,
+            70,
+            80,
+            255
+          ],
+          "draws": 12,
+          "triangles": 96624
+        }
+      ],
+      "canvas": [
+        896,
+        504
+      ],
+      "heap": 5545735,
+      "observedHardwareConcurrency": 5,
+      "errors": [],
+      "ram": {
+        "sumRssMiB": 567.98,
+        "processes": [
+          {
+            "type": "browser",
+            "rssKiB": 131472,
+            "seconds": 1.08
+          },
+          {
+            "type": "renderer",
+            "rssKiB": 34352,
+            "seconds": 0.03
+          },
+          {
+            "type": "renderer",
+            "rssKiB": 124476,
+            "seconds": 7.99
+          },
+          {
+            "type": "renderer",
+            "rssKiB": 82580,
+            "seconds": 0.69
+          },
+          {
+            "type": "GPU",
+            "rssKiB": 117324,
+            "seconds": 7.08
+          },
+          {
+            "type": "network.mojom.NetworkService",
+            "rssKiB": 68416,
+            "seconds": 0.12
+          },
+          {
+            "type": "storage.mojom.StorageService",
+            "rssKiB": 22992,
+            "seconds": 0.01
+          }
+        ]
+      },
+      "fps": 2.017,
+      "p95_ms": 977.1,
+      "assetEncoded": 1055354,
+      "assetTransferred": 0,
+      "transferred": 0,
+      "hostLoad": [
+        36.03,
+        28.01,
+        23.02
+      ]
+    },
+    {
+      "shot": "stern",
+      "initial": false,
+      "start": 71015.39999999851,
+      "ready": 72306.29999999702,
+      "decode": 72399.5,
+      "submitted": 1290.8999999985099,
+      "firstPixel": 1290.8999999985099,
+      "frame": {
+        "t": 72306.29999999702,
+        "frames": 1,
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "time": 0,
+        "rgba": [
+          89,
+          122,
+          131,
+          255
+        ],
+        "draws": 14,
+        "triangles": 69340
+      },
+      "gpu": "CPU Wasm",
+      "state": {
+        "phase": "ready",
+        "shot": "stern",
+        "scene": "river",
+        "quality": "auto",
+        "level": "light",
+        "auto": true,
+        "paused": true,
+        "weather": 0.36,
+        "engine": "cpu",
+        "time": 0,
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "milestones": {
+          "fetch": 52.5,
+          "parseMesh": 76.60000000149012,
+          "decodeMaps": 241.60000000149012,
+          "prepareDepth": 897.1000000014901,
+          "setup": 898
+        },
+        "frames": 1,
+        "visible": true,
+        "width": 896,
+        "height": 504,
+        "bytes": 519980,
+        "calls": 14,
+        "triangles": 69340,
+        "raster": {
+          "reused": false,
+          "calls": 14,
+          "triangles": 69340,
+          "rasterBytes": 15728640,
+          "weatherPixels": 1332,
+          "primary": 374909,
+          "neighbours": 11582,
+          "back": 27692,
+          "unlit": 294
+        },
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      },
+      "resources": [
+        {
+          "path": "/assets/river/stern-light.glb",
+          "transfer": 0,
+          "body": 404180,
+          "decoded": 404180,
+          "ms": 22.400000005960464,
+          "received": 22.400000005960464
+        },
+        {
+          "path": "/assets/river/stern-front-light.webp",
+          "transfer": 0,
+          "body": 81422,
+          "decoded": 81422,
+          "ms": 5,
+          "received": 5
+        },
+        {
+          "path": "/assets/river/stern-back-light.webp",
+          "transfer": 0,
+          "body": 29504,
+          "decoded": 29504,
+          "ms": 4.399999998509884,
+          "received": 4.399999998509884
+        },
+        {
+          "path": "/assets/river/stern-sky.webp",
+          "transfer": 0,
+          "body": 4874,
+          "decoded": 4874,
+          "ms": 4.4000000059604645,
+          "received": 4.4000000059604645
+        },
+        {
+          "path": "/assets/river/stern.webp",
+          "transfer": 0,
+          "body": 206450,
+          "decoded": 206450,
+          "ms": 4.600000001490116,
+          "received": 4.600000001490116
+        }
+      ],
+      "history": [
+        {
+          "t": 73865.10000000149,
+          "frames": 2,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "time": 0,
+          "rgba": [
+            89,
+            122,
+            131,
+            255
+          ],
+          "draws": 14,
+          "triangles": 69340
+        },
+        {
+          "t": 74407.70000000298,
+          "frames": 3,
+          "pose": {
+            "x": -0.01480079250137364,
+            "y": 0.016172492491513233,
+            "z": 0.07779470550679318
+          },
+          "time": 0.9165999999999913,
+          "rgba": [
+            89,
+            122,
+            131,
+            255
+          ],
+          "draws": 14,
+          "triangles": 69340
+        },
+        {
+          "t": 75258.70000000298,
+          "frames": 4,
+          "pose": {
+            "x": -0.0886664720200126,
+            "y": 0.07526053808480965,
+            "z": 0.23154944995680796
+          },
+          "time": 1.7665999999999913,
+          "rgba": [
+            89,
+            122,
+            131,
+            255
+          ],
+          "draws": 14,
+          "triangles": 69340
+        },
+        {
+          "t": 76386.70000000298,
+          "frames": 5,
+          "pose": {
+            "x": -0.21139703628480733,
+            "y": 0.1496415267168155,
+            "z": 0.3628744187903062
+          },
+          "time": 2.5165,
+          "rgba": [
+            93,
+            125,
+            135,
+            255
+          ],
+          "draws": 14,
+          "triangles": 69340
+        },
+        {
+          "t": 76815.70000000298,
+          "frames": 6,
+          "pose": {
+            "x": -0.36885859847281033,
+            "y": 0.2109469287466357,
+            "z": 0.4382472603915025
+          },
+          "time": 3.283300000000003,
+          "rgba": [
+            94,
+            126,
+            136,
+            255
+          ],
+          "draws": 14,
+          "triangles": 69340
+        },
+        {
+          "t": 77311,
+          "frames": 7,
+          "pose": {
+            "x": -0.454892257576309,
+            "y": 0.2246899116582326,
+            "z": 0.4414759908875699
+          },
+          "time": 3.7165000000000004,
+          "rgba": [
+            93,
+            125,
+            135,
+            255
+          ],
+          "draws": 14,
+          "triangles": 69340
+        },
+        {
+          "t": 77908.39999999851,
+          "frames": 8,
+          "pose": {
+            "x": -0.5319831170909067,
+            "y": 0.21556277461954898,
+            "z": 0.40855191516139794
+          },
+          "time": 4.199800000000003,
+          "rgba": [
+            92,
+            126,
+            137,
+            255
+          ],
+          "draws": 14,
+          "triangles": 69340
+        },
+        {
+          "t": 78578.70000000298,
+          "frames": 9,
+          "pose": {
+            "x": -0.5885555382223989,
+            "y": 0.164821094194558,
+            "z": 0.3140635085476478
+          },
+          "time": 4.8665,
+          "rgba": [
+            93,
+            128,
+            139,
+            255
+          ],
+          "draws": 14,
+          "triangles": 69340
+        },
+        {
+          "t": 79042.70000000298,
+          "frames": 10,
+          "pose": {
+            "x": -0.6212209657082358,
+            "y": 0.10301046894914616,
+            "z": 0.2177544278981312
+          },
+          "time": 5.4665,
+          "rgba": [
+            95,
+            129,
+            140,
+            255
+          ],
+          "draws": 14,
+          "triangles": 69340
+        },
+        {
+          "t": 79494.70000000298,
+          "frames": 11,
+          "pose": {
+            "x": -0.6378110930919708,
+            "y": 0.05112606534288285,
+            "z": 0.14263523567747438
+          },
+          "time": 5.9165,
+          "rgba": [
+            96,
+            129,
+            141,
+            255
+          ],
+          "draws": 14,
+          "triangles": 69340
+        },
+        {
+          "t": 79986.70000000298,
+          "frames": 12,
+          "pose": {
+            "x": -0.6476321884052154,
+            "y": -0.005001307877390883,
+            "z": 0.06310557663088719
+          },
+          "time": 6.383099999999992,
+          "rgba": [
+            96,
+            129,
+            141,
+            255
+          ],
+          "draws": 14,
+          "triangles": 69340
+        },
+        {
+          "t": 80509.89999999851,
+          "frames": 13,
+          "pose": {
+            "x": -0.6496882281075672,
+            "y": -0.06481552924040493,
+            "z": -0.022916929848338645
+          },
+          "time": 6.883099999999992,
+          "rgba": [
+            96,
+            129,
+            141,
+            255
+          ],
+          "draws": 14,
+          "triangles": 69340
+        },
+        {
+          "t": 81055.89999999851,
+          "frames": 14,
+          "pose": {
+            "x": -0.6422019698492467,
+            "y": -0.12467576130089897,
+            "z": -0.11428152247432849
+          },
+          "time": 7.416300000000003,
+          "rgba": [
+            96,
+            130,
+            141,
+            255
+          ],
+          "draws": 14,
+          "triangles": 69340
+        }
+      ],
+      "canvas": [
+        896,
+        504
+      ],
+      "heap": 11714827,
+      "observedHardwareConcurrency": 5,
+      "errors": [],
+      "ram": {
+        "sumRssMiB": 573.047,
+        "processes": [
+          {
+            "type": "browser",
+            "rssKiB": 131492,
+            "seconds": 1.12
+          },
+          {
+            "type": "renderer",
+            "rssKiB": 34352,
+            "seconds": 0.03
+          },
+          {
+            "type": "renderer",
+            "rssKiB": 131620,
+            "seconds": 9.19
+          },
+          {
+            "type": "renderer",
+            "rssKiB": 82580,
+            "seconds": 0.69
+          },
+          {
+            "type": "GPU",
+            "rssKiB": 115348,
+            "seconds": 8.1
+          },
+          {
+            "type": "network.mojom.NetworkService",
+            "rssKiB": 68416,
+            "seconds": 0.12
+          },
+          {
+            "type": "storage.mojom.StorageService",
+            "rssKiB": 22992,
+            "seconds": 0.01
+          }
+        ]
+      },
+      "fps": 1.669,
+      "p95_ms": 1128,
+      "assetEncoded": 726430,
+      "assetTransferred": 0,
+      "transferred": 0,
+      "hostLoad": [
+        36.96,
+        28.47,
+        23.22
+      ]
+    }
+  ],
+  "final": {
+    "state": {
+      "phase": "destroyed",
+      "shot": "stern",
+      "scene": "river",
+      "quality": "auto",
+      "level": "light",
+      "auto": true,
+      "paused": true,
+      "weather": 0.36,
+      "engine": "cpu",
+      "time": 7.416300000000003,
+      "pose": {
+        "x": -0.6422019698492467,
+        "y": -0.12467576130089897,
+        "z": -0.11428152247432849
+      },
+      "milestones": {},
+      "frames": 14,
+      "visible": true,
+      "width": 896,
+      "height": 504,
+      "bytes": 0,
+      "calls": 0,
+      "triangles": 0,
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    "children": 0
+  },
+  "finalRam": {
+    "sumRssMiB": 573.211,
+    "processes": [
+      {
+        "type": "browser",
+        "rssKiB": 131492,
+        "seconds": 1.12
+      },
+      {
+        "type": "renderer",
+        "rssKiB": 34352,
+        "seconds": 0.03
+      },
+      {
+        "type": "renderer",
+        "rssKiB": 131788,
+        "seconds": 9.19
+      },
+      {
+        "type": "renderer",
+        "rssKiB": 82580,
+        "seconds": 0.69
+      },
+      {
+        "type": "GPU",
+        "rssKiB": 115348,
+        "seconds": 8.12
+      },
+      {
+        "type": "network.mojom.NetworkService",
+        "rssKiB": 68416,
+        "seconds": 0.12
+      },
+      {
+        "type": "storage.mojom.StorageService",
+        "rssKiB": 22992,
+        "seconds": 0.01
+      }
+    ]
+  },
+  "end": {
+    "hostLoad": [
+      36.96,
+      28.47,
+      23.22
+    ],
+    "cpuStat": "usage_usec 179593900389\nuser_usec 172151303076\nsystem_usec 7442597313\nnice_usec 77682468083\nnr_periods 464828\nnr_throttled 431916\nthrottled_usec 40445030668\nnr_bursts 0\nburst_usec 0"
+  },
+  "server": [
+    {
+      "path": "/probe.html",
+      "size": 316,
+      "cross": false
+    },
+    {
+      "path": "/viewer.css",
+      "size": 5218,
+      "cross": false
+    },
+    {
+      "path": "/index.js",
+      "size": 711253,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/axis-light.glb",
+      "size": 500320,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/axis-front-light.webp",
+      "size": 132086,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/axis-back-light.webp",
+      "size": 41384,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/flock.bin",
+      "size": 57934,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/axis.webp",
+      "size": 323630,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/gallery-light.glb",
+      "size": 457360,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/gallery-front-light.webp",
+      "size": 99920,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/gallery-back-light.webp",
+      "size": 35592,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/gallery.webp",
+      "size": 260980,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/lantern-light.glb",
+      "size": 287588,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/lantern-front-light.webp",
+      "size": 85612,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/lantern-back-light.webp",
+      "size": 29152,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/lantern-detail-light.webp",
+      "size": 30088,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/lantern.webp",
+      "size": 196870,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/tea-front-light.webp",
+      "size": 40242,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/tea.webp",
+      "size": 91516,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/tea-light.glb",
+      "size": 240924,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/tea-back-light.webp",
+      "size": 17762,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/arch-light.glb",
+      "size": 344600,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/arch-back-light.webp",
+      "size": 24706,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/arch-detail-light.webp",
+      "size": 27718,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/arch-front-light.webp",
+      "size": 81164,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/arch-sky.webp",
+      "size": 4698,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/arch.webp",
+      "size": 208152,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/stern-sky.webp",
+      "size": 4874,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/stern.webp",
+      "size": 206450,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/stern-front-light.webp",
+      "size": 81422,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/stern-back-light.webp",
+      "size": 29504,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/stern-light.glb",
+      "size": 404180,
+      "cross": false
+    }
+  ]
+}

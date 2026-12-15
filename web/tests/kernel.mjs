@@ -28,6 +28,9 @@ try{
       const log=[],api={...a}
       for(const key of ['clear','draw','shade','weather'])api[key]=(...v)=>{
         if(key==='clear')log.length=0
+        // W41 restores clean static pixels in JS before a fresh snowfall. To
+        // replay the equivalent complete pass, retain only the latest flake draw.
+        if(key==='weather'&&log.at(-1)?.key==='weather')log.pop()
         log.push({key,v})
         return a[key](...v)
       }
@@ -42,6 +45,8 @@ try{
         const cells=buf(a).byteLength-buf(b).byteLength
         if(cells>0)b.memory.grow(cells/65536)
         new Uint8Array(buf(b),heap).set(new Uint8Array(buf(a),heap))
+        const setup=log.find(s=>s.key==='shade').v
+        if(b.interior)b.interior(...setup.slice(9,13))
         invoke(b,1)
         const [w,h,,z,,address]=log.find(s=>s.key==='shade').v
         const image=x=>new Uint8Array(buf(x),address,w*h*4)

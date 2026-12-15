@@ -534,3 +534,25 @@ node web/tests/static-compare.mjs
 - [手动取景、天气、全屏与调整大小](../evidence/web/contract/browser08/input.json)，[切换与销毁](../evidence/web/contract/browser08/switch.json)，[无 GPU 或缺资源时退回展示图](../evidence/web/contract/browser08/fallback.json)，[双指捏合与放大](../evidence/web/contract/browser08/touch.json)。
 - [跨域加载与资源复用](../evidence/web/contract/browser08/foreign.json)，[不同源 iframe 的握手和拒绝无效指令](../evidence/web/contract/browser08/embed.json)，[JS 和 iframe 并排运行及重建](../evidence/web/contract/browser08/example.json)。
 - [离开屏幕后停止推进](../evidence/web/contract/browser08/visibility.json)，[反复换镜后的内存与释放](../evidence/web/contract/browser08/release.json)。最后清空挂载节点。浏览器自身保留的缓存和进程内存不能等同于尚存的实例。
+
+### 六镜播放中的切换 · W41
+
+云端和三条雪片、一条茶席、两张高清与复开检查共同占用 4 核。Chromium 156 新上下文，环回 HTTP。按中轴、风雪、灯廊、茶席、听雨桥、东廊、中轴、东廊依次实播。首次从脚本加载开始计时，后续从调用换镜开始，等到中心像素可以读回。每镜 12 个连续帧间隔，验证帧号、时间和相机位置确实前进。采样包含读回耗时。两组自动选择均落到 CPU 与轻量资源。
+
+|环境|绘图区|第一幅三维画面|另五镜首次进入|八段实测帧率范围|再访两镜的新增资源传输|
+|---|---|---:|---:|---:|---:|
+|[桌面 1120 × 860](../evidence/web/switch/W41/desktop.json)|896 × 504|8.84 s|1.07–2.19 s|1.58–2.02|0 B|
+|[模拟触屏 390 × 844](../evidence/web/switch/W41/touch.json)|560 × 315|11.22 s|1.37–2.03 s|2.02–2.73|0 B|
+
+第一次总传输 1,773,925 字节，其中镜头资产 1,056,854 字节。两次回访都需要重建三维对象与重画，桌面回访东廊仍用 1.29 秒。并发时连续运动很不流畅，不能拿静止视角只重画雪的耗时外推。这里保留高负荷结果，与停渲后测量分列。模拟触控沿用云 CPU，不能视作真实手机的电量、散热或性能。
+
+```bash
+node web/tests/switch.mjs build/switch-desktop desktop auto auto 12
+node web/tests/switch.mjs build/switch-touch touch auto auto 12
+```
+
+### W42 · 预判同面像素的成本
+
+移动灯廊仍慢，匾额暗字和石雕边缘不能糊成一块，定点飞雪容易使差分误判。尝试在贴图未用的第四通道记下深度邻域是否平稳，在内部跳过八邻域判断。[实验源码](../evidence/web/kernel/W42/edge-study.c)和[首次测试](../evidence/web/kernel/W42/test.json)可复查。中间机位出现 148 个不同像素。用原版对自身跑[空白对照](../evidence/web/kernel/W42/control.json)重现同样偏差。回放时漏掉了 JS 恢复雪前底图的步骤，在同一底图上累加了两次雪。改成同一组静态指令只留最后的降雪。
+
+复验 704 × 396 轻量灯廊，三机位飞雪、柱脚和檐下暗部与 W41 [逐像素相同](../evidence/web/kernel/W42/images.json)。交错的整幅绘制命令回放每次线程耗时从 50.02 增至 51.26 毫秒，[增幅 2.48%](../evidence/web/kernel/W42/fixed.json)未显示收益。只保留校正后的检测脚本。分支和预处理的成本值得关注，继续测其他环节。
