@@ -40,3 +40,6 @@ def develop(sc,rev):
     if rev>=15:
         from terrace import terrace
         terrace(m)
+    if rev>=17:
+        from gatehouse import linxiao
+        linxiao(m)
