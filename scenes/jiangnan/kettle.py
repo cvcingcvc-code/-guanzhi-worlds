@@ -110,6 +110,7 @@ def close_up(sc,revision):
         rim.data.size_y=1.08
     if revision>=63:
         material_study(sc,lot,g,clay,celadon,reed,bronze,tint,single)
+    if revision>=65:slip(lot,g)
 
 
 def material_study(sc,lot,g,clay,glaze,reed,bronze,tea,single):
@@ -193,3 +194,44 @@ def tidy(sc,lot):
         world=obj.matrix_world@point.co
         if (world-lot.o).dot(lot.u)>1.1:point.co+=inv@((base-world)*.347)
     obj.data.update()
+
+
+def slip(lot,g):
+    """Sgraffito willow: a line of pale slip and a darker return, projected onto the actual vessel."""
+    from math import asin
+    from random import Random
+    import numpy as np
+    k=Mesh()
+    light=finish('刻填 · 米黄泥',(.612,.301,.118),.451)
+    shade=finish('刻填 · 深泥',(.094,.031,.014),.486)
+    skin=[(8,55),(12,62),(18,69),(25,74),(35,78),(44,79),(52,78),(63,73),(71,66),(76,58)]
+    height,radius=zip(*skin)
+    def point(u,z):
+        h=float(np.interp(z,height,radius))
+        a=asin(u/h)
+        # A fraction of a millimetre above the faceted clay.
+        return POT+(h+.13)*.001*(POUR*sin(a)-SIDE*cos(a))+Z*z*.001
+    def shape(p,b,c,w,material=light,slender=False):
+        line=[]
+        for j in range(23):
+            t=j/22
+            v=1-t
+            dx=v*(b[0]-p[0])+t*(c[0]-b[0])
+            dy=v*(b[1]-p[1])+t*(c[1]-b[1])
+            x=p[0]*v*v+2*t*v*b[0]+c[0]*t*t
+            y=p[1]*v*v+2*t*v*b[1]+c[1]*t*t
+            th=w*(.023+(1.-t*.86 if slender else sin(pi*t)**.835)*(.97-.31*t))/(dx*dx+dy*dy)**.5
+            line.append([point(x+dy*th,y-dx*th),point(x-dy*th,y+dx*th)])
+        k.strip(line,material,False,True)
+    shape((-61,49),(-33,68),(18,59),1.012,shade,True)
+    shape((-48,56),(-41,51),(-37,32),.734,shade,True)
+    shape((-31,61),(-9,51),(-17,23),.774,light,True)
+    shape((-6,61),(16,58),(9,31),.586,shade,True)
+    shape((4,61),(25,59),(32,45),.551,light,True)
+    rng=Random(511)
+    for x,y,d in [(-42,49,1),(-40,44,-1),(-38,39,1),(-37,34,-1),
+                  (-19,49,-1),(-16,45,1),(-14,40,-1),(-15,35,1),(-16,29,-1),
+                  (7,53,1),(10,48,-1),(11,44,1),(10,39,-1),(10,34,1),(22,55,1),(29,50,-1)]:
+        shape((x,y),(x+8*d,y-3),(x+rng.uniform(5,9.3)*d,y-rng.uniform(8.,14.1)),rng.uniform(1.02,1.874),
+              light if rng.random()<.67 else shade)
+    lot.fit(k,'雨柳 · 刻填',g)
