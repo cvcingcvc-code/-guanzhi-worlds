@@ -145,8 +145,65 @@ def conical(g,m):
     hat.finish('舟子 · 箬笠',g)
 
 
-def install(g,m):
+def install(g,m,revision):
     stains(m)
     oar(g,m)
     suit(g,m)
     conical(g,m)
+    if revision>=17:soften(g,m)
+
+
+def soften(g,m):
+    """A cloth tie, short beard and a rain-shedding layer meeting at the collar."""
+    from meshkit import lamp
+    tie,beard,grass,hem=Mesh(),Mesh(),Mesh(),Mesh()
+    rng=Random(831)
+    scarf=finish('领巾 · 松烟',(.033,.049,.059),.764)
+    hair=finish('舟子 · 须发',(.022,.012,.006),.793)
+    coat(scarf,'cloth',.725,.037)
+    root=V((-.029,-2.238,1.714))
+    # Soft felt neck seal and folded edge above the shoulder.
+    for i in range(5):
+        row=[]
+        for j in range(45):
+            a=TAU*j/44
+            row.append(root+V((.118*cos(a)-.007*i,.131*sin(a),.021*i+.044*cos(a)+.005*sin(4*a))))
+        tie.tube(row,.029,scarf if i<4 else m['indigo'],10)
+    tie.tube([root+V((-.103,y,z)) for y,z in ((.013,.0),(.055,-.079),(.07,-.128),
+             (.092,-.151))],[.032,.032,.026,.005],scarf,9)
+    def face(x,y,z):return CAP+V((x,y,z))
+    for s in [-1,1]:
+        beard.ball(face(.021,.093*s,-.119),(.025,.019,.037),m['skin'],10,8)
+        brow=[face(-.093,.012*s,-.087),face(-.101,.033*s,-.076),face(-.082,.067*s,-.081)]
+        beard.tube(brow,[.005,.007,.002],hair,8)
+        beard.tube([p-Z*.018+X*.001 for p in brow],[.001,.004,.001],hair,8)
+        beard.tube([face(-.118,.0,-.147),face(-.102,.039*s,-.15),face(-.086,.057*s,-.18)],
+                   [.006,.012,.002],hair,8)
+        tie.tube([face(.011,s*.14,.074),face(.0,.103*s,-.12),face(-.091,.052*s,-.222),
+                  face(-.093,0,-.23)],.0045,m['reed'],6)
+    beard.ball(face(-.059,0,-.195),(.065,.075,.067),hair,18,10)
+    for _ in range(65):
+        y=rng.uniform(-.064,.064)
+        beard.tube([face(-.102+abs(y)*.36,y,-.166),face(-.118+abs(y)*.45,y,-.208),
+                    face(-.122+abs(y)*.39,rng.uniform(.5,1.1)*y,-.279+abs(y)*.94+rng.uniform(-.012,.012))],
+                   [.004,.007,.001],hair,5)
+    for i in range(190):
+        a=TAU*i/190
+        n=X*cos(a)+Y*sin(a)
+        bend=rng.uniform(-.068,.068)
+        top=root+Z*.033+n*.124
+        turn=root+V((.044+.155*cos(a),.223*sin(a),-.051))
+        end=root+V((.077+.251*cos(a+bend),.322*sin(a+bend),-.205-.055*cos(a)+rng.uniform(-.054,.039)))
+        grass.tube([top,turn,end],[.004,.008,.001],rng.choice(m['thatch']),5)
+    for side,u in zip([-1,1],GRIPS):
+        grip=staff(u)
+        elbow=V((.017-.057*side,-2.246+.221*side,1.349+.023*side))
+        wrist=grip+X*.057
+        for t,r in [(.214,.098),(.263,.102),(.677,.085),(.754,.083),(.832,.081)]:
+            hem.rod(elbow.lerp(wrist,t),elbow.lerp(wrist,t+.041),(r-.005,r+.003),m['indigo'],16)
+    tie.finish('舟子 · 领巾与帽带',g)
+    beard.finish('舟子 · 短须与眉骨',g)
+    grass.finish('舟子 · 叠蓑',g)
+    hem.finish('舟子 · 袖褶',g)
+    lamp(g,'船尾 · 对岸漫反光',(-1.963,-1.331,2.247),(.998,.758,.558),23.7,2.12,
+         target=(.0,-2.21,1.375))

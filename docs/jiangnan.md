@@ -76,3 +76,5 @@ scripts/cloud.sh scripts/river.py build/skiff-wide J-east J-lane --revision 15 -
 ```
 
 **J16 · 一叶舟**　J15 舟尾太空，没有人的尺度，也缺少行船的支撑。先做一位穿靛蓝短褐、草蓑和箬笠的原创舟子。双手搭在有枕托的斜橹上，下端浸水。[东廊同机](../evidence/jiangnan/J16/J-east.png)斗笠在拱洞下留了细细的亮边，长橹接上倒影。[顺水](../evidence/jiangnan/J16/J-lane.png)斗笠和暗桥肩贴在一起，效果弱。[东廊后移](../evidence/jiangnan/J16/J-back.png)时能读出人、篷和船头，灯影下部出框。[船尾近机](../evidence/jiangnan/J16/J-hat.png)双手接上橹柄，衣着和下颌混成黑影。保留人物，以后移的东廊为取景起点。
+
+**J17 · 蓑草还光**　J16 的手和袖子都读不清，帽檐下空，肩线过硬。先在船尾模拟一块来自对岸的暖反光，补内领、蓑草第二层、帽绳与短须。[近景同机](../evidence/jiangnan/J17/J-hat.png)能见左右手的高度差，身前抬起的橹柄与底下的枕托也分开了。[略退机位](../evidence/jiangnan/J17/J-row.png)还能见脚。人物近看仍偏写意，选择[远一点的东廊](../evidence/jiangnan/J17/J-back.png)让主次回到小舟和桥。反射带在船篷背上略宽。

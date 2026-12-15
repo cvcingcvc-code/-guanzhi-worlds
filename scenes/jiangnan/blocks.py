@@ -198,7 +198,7 @@ def hull(g,m,revision):
         wet(m)
     if revision>=16:
         from .ferryman import install
-        install(g,m)
+        install(g,m,revision)
     root=attach('乌篷 · 船体轴',None,g)
     for ob in g.objects:
         if ob!=root:ob.parent=root
