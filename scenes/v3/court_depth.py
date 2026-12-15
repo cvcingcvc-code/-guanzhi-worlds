@@ -76,9 +76,53 @@ def platform(m):
         part.finish(key,g)
 
 
+def porticoes(sc,m):
+    """Keep the old terminal location at the south, free the north end of the side hall."""
+    from halls import repeat
+    old=[o for o in sc.objects if o.name.startswith('通廊 · ')]
+    for ob in old:ob.hide_render=ob.hide_viewport=True
+    if len(old)!=12:raise ValueError('Unexpected east and west walk assemblies')
+    g=group('45 · 涧阁与夹廊')
+    for a,b,tag in [(-137.5,-81.82,'涧阁南廊'),(-64.18,-6.201,'涧阁北廊')]:
+        spots=[(89*s,.5*(a+b),.81,-s*TAU*.25) for s in (-1,1)]
+        repeat(g,m,tag,spots,b-a,6.54,6.72,13,3,False,1)
+    # Two short double eaved pavilions on piles flanking the crossing.
+    repeat(g,m,'涧阁',[(s*89,-73.,.81,0.) for s in (-1,1)],14.02,10.944,14.47,3,3,True,1)
+    ash,rails,lb=Mesh(),Mesh(),Mesh()
+    for s in (-1,1):
+        x=89*s
+        ash.block((x,-73,-.696),(17.64,15.43,2.891),m['ashlar'])
+        ash.block((x,-73,.651),(17.926,15.717,.277),m['青白石'])
+        ash.block((x,-73,.80),(17.835,15.664,.059),m['snow'])
+        for k in (-1,1):
+            x0=x+k*8.457
+            railing(rails,m,(x0,-80.541,.817),(x0,-65.46,.817),2.143)
+            for z,w,mat in [(.067,.31,'stone'),(.282,.227,'云石'),(.512,.413,'stone')]:
+                ash.block((x+8.821*k,-73,z),(w,15.468,.107),m[mat])
+            for t in (-1,1):
+                railing(rails,m,(x0,-73+t*7.541,.817),(x+k*4.114,-73+t*7.541,.817))
+        # Slightly inset paper panels in the deep bays.
+        for bay in (-1,0,1):
+            u=x+4.673*bay
+            for k in (-1,1):
+                y=-73.+k*(5.472-1.251)
+                lb.block((u,y,2.755),(4.073,.06,2.256),m['青纱' if bay else '茶绢'])
+                for j in range(-3,4):
+                    lb.block((u+.589*j,y+k*.063,2.755),(.108,.113,2.311),m['绛木'])
+                for z in (1.58,2.188,3.298,3.866):
+                    lb.block((u,y+k*.071,z),(4.165,.094,.101),m['wood'])
+        # Broad masonry stair to the south outside the south gallery end.
+        for i in range(6):
+            ash.block((x,-140.097-.31*(i+.5),(.839-i*.137)*.5-.03),(5.461,.31,.851-i*.137),m['stone'])
+    ash.finish('涧阁 · 岸上台座',g)
+    rails.finish('涧阁 · 双面勾栏',g)
+    lb.finish('涧阁 · 透格',g)
+
+
 def refine(sc,variant):
     if sc.camera.name!='A-rise' or sc.frame_end!=168 or 'birds' not in sc:raise ValueError('Use restored S70')
     if sc.get('court_refined'):raise ValueError('Use a fresh S70')
     m={v.name:v for v in bpy.data.materials}
     if variant>=1:platform(m)
+    if variant>=2:porticoes(sc,m)
     sc['court_refined']=variant
