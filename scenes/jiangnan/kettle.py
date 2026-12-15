@@ -104,3 +104,49 @@ def close_up(sc,revision):
                  (.678,.853,1.),3.416,.633,target=lot.point(*POT))
         rim.data.shape='RECTANGLE'
         rim.data.size_y=1.08
+    if revision>=63:
+        material_study(sc,lot,g,clay,celadon,reed,bronze,tint)
+
+
+def material_study(sc,lot,g,clay,glaze,reed,bronze,tea):
+    from pigments import Surface
+    from .soak import tint
+    # A sparse scattering of buff grog, ring grain and a slightly burnished skin.
+    a=Surface(clay)
+    clay.diffuse_color=(.232,.063,.024,1.)
+    washed=a.field(67.,772,4,(1.214,1.368,6.493),.791)
+    sand=a.field(911.,312,2,(1.054,1.183,1.093),.329)
+    col=tint(a,washed,clay.diffuse_color[:3],[(.289,.573),(.497,.881),(.693,1.241)],-602,890,'泥片')
+    specks=tint(a,sand,clay.diffuse_color[:3],[(.264,.194),(.531,.764),(.651,.956),(.711,2.613)],-683,473,'熟砂')
+    a.complete(a.mix(col,specks,.394,-163,769),sand,washed,.425,.00047,.339,.145)
+    a.feed(a.bs,'Coat Roughness',.406)
+    a=Surface(glaze)
+    pool=a.field(93.,813,4,(1.32,1.16,1.719),.154)
+    grain=a.field(394.,380,3)
+    a.complete(tint(a,pool,(.464,.616,.551),[(.224,.677),(.562,1.051),(.843,1.197)],-610,541,'积釉'),
+               grain,pool,.202,.000104,.191,.339)
+    a.feed(a.bs,'Coat Roughness',.125)
+    for mat,rough,metal in [(reed,.454,0.),(bronze,.284,.832)]:
+        a=Surface(mat)
+        mottling=a.field(148.,651,4,(1.52,.992,1.59),1.123)
+        roughness=a.field(486.,147,3)
+        color=tint(a,mottling,mat.diffuse_color[:3],[(.226,.393),(.55,1.046),(.726,1.362)],-382,731,'篾理与氧化')
+        a.complete(color,roughness,mottling,rough,.000108,.269,.074,metal)
+    tea.diffuse_color=(.105,.038,.004,1)
+    b=tea.node_tree.nodes.get('Principled BSDF')
+    b.inputs['Base Color'].default_value=tea.diffuse_color
+    b.inputs['Coat Weight'].default_value=.36
+    b.inputs['Coat Roughness'].default_value=.071
+    b.inputs['IOR'].default_value=1.333
+    # Assign the grained lacquer only to this table, not to the other sills.
+    furniture=sc.objects[lot.prefix+'雨歇 · 榉木凳与茶托']
+    for slot in furniture.material_slots:
+        if slot.material.name!='黑漆 · 门槛':continue
+        wood=finish('茶盘 · 桐油乌榉',(.051,.018,.009),.306)
+        slot.material=wood
+        a=Surface(wood)
+        a.pt=a.create('TexCoord',-1861,774).outputs['Object']
+        flute=a.field(76.1,897,4,(.191,2.14,2.741),1.284)
+        fibre=a.field(325.73,249,3,(.081,2.607,2.61),.651)
+        col=tint(a,flute,wood.diffuse_color[:3],[(.234,.311),(.457,.702),(.713,2.171)],-401,738,'乌榉')
+        a.complete(col,fibre,flute,.346,.00047,.391,.213)
