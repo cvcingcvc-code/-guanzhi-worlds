@@ -239,7 +239,10 @@ def compose(sc,revision,m):
     hull(boat,m,revision)
     if revision>=5:
         from .stream import river
-        river(wave,m)
+        surface=river(wave,m)
+        if revision>=20:
+            from .stream import travel
+            travel(surface)
         return
     k=Mesh()
     k.block((0,9,-.142),(38,116,.284),m['water'])

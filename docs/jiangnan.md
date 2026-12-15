@@ -82,3 +82,21 @@ scripts/cloud.sh scripts/river.py build/skiff-wide J-east J-lane --revision 15 -
 **J18 · 推橹与回橹**　J17 只能摆拍，手腕和衣袖未连接到动作，鞋底预留了 1 mm。给橹枕一个水平旋转支点，橹叶绕柄换攻角，手掌跟随支点，身躯按两端姿态转移重心，双脚落回实际铺板。固定 J-row，第 [69](../evidence/jiangnan/J18/J-row-0069.png)、[84](../evidence/jiangnan/J18/J-row-0084.png)、[99](../evidence/jiangnan/J18/J-row-0099.png) 帧可见橹柄、手指与肩膀联动。中位与 J17 的握点重合，右肘还偏直。[复开后检查全部 168 帧](../evidence/jiangnan/J18/scull.json)，鞋底与所测脚板的间距接近零，袖口和手掌最近采样点间距最大约 6.63 mm，柄末半米扣除半径后距后篷至少 0.101 m。此处只验证分件接触与摇橹，船和水面还没有随之运动。
 
 **J19 · 实测转弯**　J18 只有橹在摆，船没有前进，行进中会不会碰河埠、会不会滑出画面都不明确。按弧长计算弯道和航向，叠加小幅纵倾与横摆。后移东廊固定不动，[首帧](../evidence/jiangnan/J19/J-back-0001.png)见船头，[84 帧](../evidence/jiangnan/J19/J-back-0084.png)保持原侧面，[末帧](../evidence/jiangnan/J19/J-back-0168.png)船头已抵近左边。约 7 秒走过 5.79 米。[逐帧实测](../evidence/jiangnan/J19/voyage.json)的网格顶点离近岸三角面最近约 0.395 m，有 38 帧部分构件在桥下，距内收 50 mm 的设计拱线保守余量大于 1.07 m。这里只是船尾过桥口，完整穿桥另验。脚本用近岸面距离与样点，接近 90 mm 才额外交叉检测，不能推出每个三角面在任意子帧都无交叠。保留航线，后续镜头跟移，不用本轮的固定机位剪全段。
+
+**J20 · 活水**　J19 原地的窗影凝固，橹叶入水无响应，船影随舟走却不随河动。先把 J05 的 8 组色散波拆为 16 个正交形态键，按时间给每个权重打关键帧。保持 84 帧原相位，对比[原首帧](../evidence/jiangnan/J19/J-back-0001.png)和[新首帧](../evidence/jiangnan/J20/J-back-0001.png)，左窗的倒影由竖片变成短条，灯影不再停在同一处。[画面下部与其余部分的平均绝对变化](../evidence/jiangnan/J20/compare.json)为 7.54 与 0.045 个色阶。[回读 168 帧 × 56 点](../evidence/jiangnan/J20/waves.json)，与独立计算的水面公式最大偏差低于 0.000001 米，一处探针高度变化范围 27.53 mm。没有把公式吻合当成影视质量证据。还要看小波闪烁，并单独做船行波。
+
+## 第二十四次复盘 · J16–J20
+
+| 从桥下出来 | 露出整船 | 转向东廊 |
+|---|---|---|
+| ![](../evidence/jiangnan/J20u/J-through-0001.png) | ![](../evidence/jiangnan/J20u/J-through-0084.png) | ![](../evidence/jiangnan/J20/J-back-0084.png) |
+
+保留远景原创新舟子与握橹节奏。[第二次试航](../evidence/jiangnan/J20u/voyage.json)把弧长起点沿同一航线往上游移 6.43 m，168 帧都有部分船体在桥下。含斗笠在内的样点距内收拱线至少 0.556 m，离近岸样面的距离均超过查找上限 0.46 m。中段人物卧在亮口里，第一帧桥洞的暖色来自灯光照到石券。[第 168 帧](../evidence/jiangnan/J20u/J-through-0168.png)船头已出右边，最后几秒需要跟移或有意留出向空水的镜头。先解决船首、船尾和橹叶接触水面的问题，再分别精修两岸和视线投向的近处。
+
+```bash
+scripts/cloud.sh scripts/river.py build/live J-back --revision 20 --sky jade --frames 1,84,168 --save
+scripts/cloud.sh scripts/river.py build/under J-through --id J20u --revision 20 --sky jade --station -6.43 --frames 1,84,168 --save
+scripts/cloud.sh scripts/scullqa.py build/live/J20.blend build/live/rowing.json
+scripts/cloud.sh scripts/voyageqa.py build/under/J20u.blend build/under/arch.json
+scripts/cloud.sh scripts/waveqa.py build/live/J20.blend build/live/waves.json
+```

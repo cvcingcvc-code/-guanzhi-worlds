@@ -69,3 +69,34 @@ def grid(g,m):
 def river(g,m):
     shader(m)
     return grid(g,m)
+
+
+def travel(ob,modes=MODES):
+    """Real geometry, two spatial modes per frequency. No render handler or external cache."""
+    from breeze import smooth
+    xyz=np.empty(3*len(ob.data.vertices),dtype='float32')
+    ob.data.vertices.foreach_get('co',xyz)
+    xyz=xyz.reshape(-1,3)
+    x,y=xyz[:,0].astype('float64'),xyz[:,1].astype('float64')
+    xyz[:,2]=0.
+    ob.data.vertices.foreach_set('co',xyz.ravel())
+    ob.data.update()
+    ob.shape_key_add(name='静水位',from_mix=False)
+    for j,(length,angle,amp,phase) in enumerate(modes):
+        k=2*pi/length
+        v=k*sin(angle*pi/180)
+        theta=x*k*cos(angle*pi/180)+y*v+phase
+        omega=sqrt(GRAVITY*k)+CURRENT*v
+        for label,spatial,offset in [('同相',np.sin(theta),0.),('正交',np.cos(theta),pi*.5)]:
+            xyz[:,2]=spatial*amp
+            key=ob.shape_key_add(name=f'{j+1} · {length} m · {label}',from_mix=False)
+            key.slider_min=-1
+            key.data.foreach_set('co',xyz.ravel())
+            for f in range(0,170):
+                key.value=cos(omega*(f-1)/24+offset)
+                key.keyframe_insert('value',frame=f)
+    smooth(ob.data.shape_keys)
+    del ob['sample_time']
+    ob['water_modes']=len(modes)
+    ob['current_mps']=CURRENT
+    ob['gravity']=GRAVITY
