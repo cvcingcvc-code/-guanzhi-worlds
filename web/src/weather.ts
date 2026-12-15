@@ -7,7 +7,7 @@ import type { Level } from './scenes'
 export function precipitation(ref:T.PerspectiveCamera,rain:boolean,level:Level,focus:number) {
   let state=rain?102641:70351
   const random=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296)
-  const n=(rain?1440:2860)*(level==='light'?.55:1)
+  const n=(rain?981:2860)*(level==='light'?.55:1)
   const count=Math.floor(n)
   const geom=new T.InstancedBufferGeometry()
   geom.setAttribute('position',new T.Float32BufferAttribute([-1,-1,0,1,-1,0,-1,1,0,1,1,0],3))
@@ -59,9 +59,9 @@ export function precipitation(ref:T.PerspectiveCamera,rain:boolean,level:Level,f
         float opacity=smoothstep(0.,.065,time)*smoothstep(0.,.066,1.-time);
         #if RAIN == 1
         vec2 dir=normalize(mat3(viewMatrix)*vec3(drift,-speed,0.)).xy;
-        view.xy+=vec2(-dir.y,dir.x)*corner.x*px*(.63+.49*life.w)
+        view.xy+=vec2(dir.y,-dir.x)*corner.x*px*(.63+.49*life.w)
                   +dir*corner.y*clamp(.037*speed*.24,px*1.43,px*17.);
-        opacity*=.155+.27*life.w;
+        opacity*=.108+.234*life.w;
         #else
         float size=clamp((.0033+.007*life.w)/px,.64,4.2);
         view.xy+=corner*px*size*vec2(1.,1.14);

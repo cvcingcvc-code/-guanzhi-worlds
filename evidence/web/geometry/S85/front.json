@@ -1,0 +1,49 @@
+{
+  "project": "S85",
+  "asset": "cd182bea6f3e8f12872ebfa4f2699e6f61750fe384b5be85cfa1d4e53bcabb21",
+  "frame": 84,
+  "camera": "A-rise",
+  "eye": [
+    3.190694808959961,
+    -503.27880859375,
+    139.2821502685547
+  ],
+  "rotation": [
+    1.2913200855255127,
+    -1.3083988059658935e-10,
+    0.004861213732510805
+  ],
+  "focal_mm": 76.37999725341797,
+  "input_image": "517bf105e42c8c117270548234336dd391bab35e81e975d940f7c93542471d91",
+  "scale": 1.0,
+  "omitted": [],
+  "source": "showcase/stills/snow/Aprint",
+  "version": "T05",
+  "grade": null,
+  "pillow": "13.0.0",
+  "libwebp": "1.6.0",
+  "files": {
+    "front": {
+      "size": [
+        1792,
+        1008
+      ],
+      "q": 94,
+      "bytes": 484758,
+      "sha256": "d722a1c4106284ed07eba21c9483f56a2c7578d50acf51e58056baf0c8085f49",
+      "mean_absolute_error": 2.1164,
+      "p99": 14
+    },
+    "front-light": {
+      "size": [
+        1024,
+        576
+      ],
+      "q": 87,
+      "bytes": 132086,
+      "sha256": "63a723a7bc33ae93db0d1107a1c27255a8d4edeef3bdd2eb65a95d64505e6e9f",
+      "mean_absolute_error": 2.9835,
+      "p99": 17
+    }
+  }
+}

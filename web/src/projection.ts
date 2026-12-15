@@ -38,7 +38,15 @@ function layer(gpu:T.WebGLRenderer, scene:T.Scene, lens:T.PerspectiveCamera, tex
 export function projectBake(gpu:T.WebGLRenderer, scene:T.Scene, camera:T.PerspectiveCamera,
                             texture:T.Texture, width:number, fill?:Fill) {
   const maps:Maps[]=[]
-  function dispose(){ for(const {rt,texture} of maps){rt.dispose(); texture.dispose()} maps.length=0 }
+  let active=true
+  function dispose(){
+    if(!active)return
+    active=false
+    for(const {rt} of maps)rt.dispose()
+    maps.length=0
+    texture.dispose()
+    fill?.texture.dispose()
+  }
   try{
     const ref=camera.clone()
     ref.updateMatrixWorld(true)

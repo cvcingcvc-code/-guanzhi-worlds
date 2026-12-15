@@ -1,0 +1,98 @@
+{
+  "project": "S85",
+  "asset": "cd182bea6f3e8f12872ebfa4f2699e6f61750fe384b5be85cfa1d4e53bcabb21",
+  "frame": 84,
+  "camera": "A-rise",
+  "eye": [
+    3.190694808959961,
+    -503.27880859375,
+    139.2821502685547
+  ],
+  "rotation": [
+    1.2913200855255127,
+    -1.3083988059658935e-10,
+    0.004861213732510805
+  ],
+  "focal_mm": 64.9229965209961,
+  "input_image": "025be759dbc7cfd687ec7ae445b0a3ccb3da27a9dbf8366b8fdd521c4fc46f0a",
+  "scale": 0.85,
+  "omitted": [
+    "geese",
+    "winter"
+  ],
+  "source": "evidence/web/light/S85B",
+  "version": "T05",
+  "grade": {
+    "mix": 0.48,
+    "gate": 23.0,
+    "limit": 10.0,
+    "protection": 0.59,
+    "curves": [
+      [
+        3,
+        14,
+        32,
+        60,
+        102,
+        162,
+        222,
+        245,
+        255
+      ],
+      [
+        6,
+        16,
+        38,
+        67,
+        109,
+        162,
+        210,
+        238,
+        253
+      ],
+      [
+        10,
+        22,
+        45,
+        77,
+        116,
+        158,
+        195,
+        226,
+        249
+      ]
+    ],
+    "centre": [
+      0.5,
+      0.43
+    ],
+    "corners": 0.21,
+    "saturation": 0.96
+  },
+  "pillow": "13.0.0",
+  "libwebp": "1.6.0",
+  "files": {
+    "back": {
+      "size": [
+        1088,
+        612
+      ],
+      "q": 90,
+      "bytes": 117104,
+      "sha256": "033b17ddee02585b13dca96036a64cc6cfb43c522eed02e2ad1a17266570c1c4",
+      "mean_absolute_error": 2.1351,
+      "p99": 12
+    },
+    "back-light": {
+      "size": [
+        688,
+        387
+      ],
+      "q": 82,
+      "bytes": 41384,
+      "sha256": "97ca5d16872ff3c8925962c73b8acfbc925c5b2eb827847972dca50a101c1b19",
+      "mean_absolute_error": 3.2287,
+      "p99": 18
+    }
+  }
+}
