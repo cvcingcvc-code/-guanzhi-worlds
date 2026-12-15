@@ -108,3 +108,4 @@
 - 2026-12-16 · P8 W60 两套 TypeScript 示例、[九组浏览器检查](../evidence/web/contract/browser10/viewer.json)通过，J133 和 J134 可导出原机位双档 GLB 与独立图层。
 - 2026-12-16 · P7 [两份南岸服装与光路复核](cove.md#南岸双机位回读)通过，首轮[六段接缝实图](motion-river.md#跨片段的画面连续性)已逐处检查。
 - 2026-12-16 · P7 茶席 96–119 无损回读。实测 35 帧的[壶钮、茶盏与船灯](../evidence/motion/seams/J90-focus/pull.png)。
+- 2026-12-16 · P8 W61–W63 [两条路径的小窗复查](realtime.md#小于两个采样点的远岸--w61w63)，保留 W61 的 WebGL 和 W63 的软件着色。

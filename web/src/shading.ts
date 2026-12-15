@@ -181,12 +181,16 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
           bool primary=inside&&gap<.017*farZ&&!blocked;
           float spill=0.;
           vec3 original=vec3(0.);
-          if(primary){
-            lit=textureLod(uPlate,coord.xy,uLevel).rgb;
-            #if IS_BANK == 1
-            original=lit;spill=spillWeight(lit);
-            #endif
+          // A blocked pixel with the same centre depth can also fall back
+          // to the hero when the clean map sees a different surface.
+          #if IS_BANK == 1
+          if(inside&&gap<.017*farZ){
+            original=textureLod(uPlate,coord.xy,uLevel).rgb;
+            lit=original;spill=spillWeight(original);
           }
+          #else
+          if(primary)lit=textureLod(uPlate,coord.xy,uLevel).rgb;
+          #endif
           if(!primary||spill>0.){
             vec3 mist=uRiver>.5?vec3(.447,.584,.625):
               ((uCut.x>100.&&uCut.x<200.)?vec3(.344,.433,.533):vec3(.529,.475,.429));

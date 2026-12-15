@@ -177,6 +177,26 @@ static inline int relight(const Lamp *m,float x,float y,float z,u32 *out) {
     return 0;
 }
 
+// A narrow mullion may not have a full two-texel footprint on the wide plate.
+// Demand two in-depth samples and use their mean instead of crossing to the hero.
+static inline int sliver(const Lamp *m,float x,float y,float z,u32 *out){
+    int ix=(int)x, iy=(int)y;
+    if(ix<3||iy<3||ix>=m->w-3||iy>=m->h-3)return 0;
+    int count=0;
+    u32 r=0,g=0,b=0;
+    for(int row=-2;row<=2;row++)for(int col=-2;col<=2;col++){
+        int at=(iy+row)*m->w+ix+col;
+        if(__builtin_fabsf(m->z[at]-z)<.015f*z){
+            u32 c=m->rgba[at];
+            r+=c&255;g+=(c>>8)&255;b+=(c>>16)&255;
+            ++count;
+        }
+    }
+    if(count<2)return 0;
+    *out=(r/count)|((g/count)<<8)|((b/count)<<16);
+    return 1;
+}
+
 // Filter a world-space crest as its projected ellipse narrows at grazing angles.
 static inline float ring(float x,float y,float z,float t){
     float a=fract(__builtin_floorf(x)*.1031f);
@@ -350,6 +370,7 @@ api void shade(int w,int h,float f,const float *depth,const u32 *paint,u32 *fram
                 ++secondHit;
                 color=kind==1?water(fill,x1,y1,z,p.x,p.z,clock,rain):linear(fill,x1,y1);
             }else if(kind!=1&&((!hidden&&!close&&relight(fill,x1,y1,z,&color))||
+                               (clouds&&kind==0&&!hidden&&z<1.f/33.f&&sliver(fill,x1,y1,z,&color))||
                                relight(&main,x0,y0,z,&color))){
                 ++edgeHit;
             }else{
