@@ -75,12 +75,18 @@ def take(sc,opts,key):
             w.update(sky=(.223,.34,.505),power=5.37,elevation=12.72,azimuth=-114.28,
                      direct=(1,.674,.406),size=2.95,roll=136.,depth=.00386,
                      veil=(.784,.723,.646))
+    if opts.test>=14 and opts.sky=='Sun':
+        w.update(sky=(.174,.273,.447),power=7.56,elevation=14.16,azimuth=-115.46,
+                 direct=(1,.645,.333),size=1.991,roll=146.,depth=.00331,EV=.127,
+                 veil=(.742,.696,.661))
+        if key=='A-rise':cut=453
     lightstudy.apply(sc,w,cut,opts.clear)
     cloud=None
     if opts.test>=13 and opts.sky=='Sun':
         import breaklight
         if 'cloud' not in sc:
-            sc['cloud']=json.dumps(breaklight.cast(sc,w))
+            config=dict(angle=-.681,centre=-12.23,span=76.441,attenuation=.193) if opts.test>=14 else {}
+            sc['cloud']=json.dumps(breaklight.cast(sc,w,**config))
         cloud=json.loads(sc['cloud'])
     sc['settings']=json.dumps(dict(sky=w,cut=cut,clear=opts.clear,flakes=opts.flakes,land=opts.land,cloud=cloud,
                       grey=opts.grey,test=opts.test,film=opts.film,fps=opts.fps,blur=opts.blur))
