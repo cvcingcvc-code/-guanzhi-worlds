@@ -93,3 +93,14 @@ def close_up(sc,revision):
                      (r-.003,level+.00026),(r-.005,level),(.0,level)],tint,56)
     lot.fit(cups,'梅子青 · 三只敞口杯',g)
     lot.fit(brew,'斟茶 · 三处液面',g)
+    if revision>=62:
+        from meshkit import lamp
+        # Model the warm door on the left and daylight from the open canal.
+        warm=lamp(g,'隔扇 · 案头透光',lot.point(1.273,-.247,2.517),
+                  (1.,.558,.231),5.847,.59,target=lot.point(*POT))
+        warm.data.shape='RECTANGLE'
+        warm.data.size_y=.886
+        rim=lamp(g,'水天 · 壶嘴冷光',lot.point(2.425,-1.253,2.702),
+                 (.678,.853,1.),3.416,.633,target=lot.point(*POT))
+        rim.data.shape='RECTANGLE'
+        rim.data.size_y=1.08
