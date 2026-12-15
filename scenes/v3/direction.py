@@ -50,7 +50,7 @@ def take(sc,opts,key):
     if key.startswith("D-"):
         dof=sc.camera.data.dof
         dof.use_dof=True
-        dof.aperture_fstop=4.26
+        dof.aperture_fstop=2.82 if key in ("D-roost","D-sky") else 4.26
         dof.aperture_blades=9
         dof.focus_distance=(V(SHOTS[key][1])-sc.camera.location).length
     if opts.film:
@@ -106,6 +106,18 @@ def take(sc,opts,key):
         w.update(sky=(.219,.31,.477),power=5.833,elevation=11.32,azimuth=-99.45,
                  direct=(1,.672,.397),size=3.41,roll=87.,depth=.003279,EV=.162,
                  windows=.536,gate=.339,lantern=1.094,veil=(.762,.744,.721))
+    if opts.eave>=7 and opts.sky=='Vesper':
+        from meshkit import lamp
+        # A broad fill from the left, oblique to the key and the row of beaded edges.
+        label='雪地返光 · 柔光幕'
+        if label not in sc.objects:
+            panel=lamp(group('43 · 檐角补光'),label,(30.43,-24.867,25.24),(.987,.907,.821),
+                       471.,5.36,(36.52,-20.84,20.93))
+            panel.data.shape='RECTANGLE'
+            panel.data.size_y=2.714
+        p=sc.objects[label]
+        w['bounce']={'location':list(p.location),'rotation':list(p.rotation_euler),
+            'color':list(p.data.color),'power':p.data.energy,'size':[p.data.size,p.data.size_y]}
     lightstudy.apply(sc,w,cut,opts.clear)
     cloud=None
     if opts.test>=13 and opts.sky=='Sun':
@@ -210,4 +222,8 @@ SHOTS.update({
     'D-finch':((31.22,-27.79,20.97),(36.32,-21.06,20.883),52.671),
     'D-fan':((32.35,-25.74,22.126),(36.83,-20.79,20.638),53.723),
     'D-wing':((33.845,-26.53,21.435),(36.874,-20.982,20.789),64.85),
+})
+SHOTS.update({
+    'D-roost':((31.86,-29.54,20.184),(36.34,-21.165,20.949),55.46),
+    'D-sky':((32.06,-26.78,20.437),(36.91,-21.192,20.99),60.79),
 })
