@@ -109,26 +109,29 @@ def eave(g,m,p,span,n,reach,label,carved=True):
 def cornice(g,m,p,span,n,reach,label):
     cover=Mesh()
     pitch=span/n
-    nx=n*8
+    nx=n*13
     nv=round(reach*12)
     rows=[]
     # The folded edge returns below the plate, keeping snow at the lip a solid profile.
-    for j in range(-1,nv+1):
+    for j in range(-4,nv+1):
         row=[]
         for i in range(nx+1):
             s=span*(i/nx-.5)
             x=s+p.x+p.side*23.8
             gust=noise.noise((x*.78,8.42,1.27))*.33+noise.noise((x*3.51,16,1))*.109
-            start=-.205+.475*max(0,sin(x*1.47+2.41))+gust+.024*cos(i*2.4)
+            crown=(.5+.5*cos(TAU*i/13))**2
+            start=max(-.178,-.052+.566*max(0,sin(x*1.47+2.41))+gust+.019*cos(i*2.4))+.082*crown
             f=max(0,j)/nv
             v=start*(1-f)+reach*f
-            lip=min(1,(v-start)/.367)
-            pocket=noise.noise((x*.412,v*.58,8.7))*.135+noise.noise((x*1.66,v*2.48,2.1))*.037
-            grain=noise.noise((x*7,v*7,.46))*.011
-            drift=.178+.025*sin(x*2+v*.62)+.018*cos(v*.87-2.51*x)+pocket+grain
-            crown=(.5+.5*cos(TAU*i/8))**2
-            thick=(.027+max(-.028,drift)*(.53+.47*lip)) if j>=0 else -.026
-            z=.064+thick+.053*crown*(1.31-.42*lip)
+            if j<0:
+                v-=.029*sin(-j*pi/5)
+            lip=1-exp(-max(0,v-start)*2.34)
+            pocket=noise.noise((x*.412,v*.58,8.7))*.159+noise.noise((x*1.66,v*2.48,2.1))*.047
+            grain=noise.noise((x*7,v*7,.46))*.012
+            drift=.168+.028*sin(x*2+v*.62)+.027*cos(v*.87-2.51*x)+pocket+grain
+            edge=[.0,.27,.52,.77,.94][j+4] if j<0 else 1
+            thick=.057*edge+max(-.052,drift-.048)*lip**.714
+            z=.048+.012*edge+thick+(.062+.043*edge-.065*lip)*crown
             row.append(p.pt(s,v,z))
         rows.append(row)
     cover.strip(rows,m['snow'],smooth=True)
