@@ -205,10 +205,14 @@ api void shade(int w,int h,float f,const float *depth,const u32 *paint,u32 *fram
                 float ax=mw*.5f+main.scale*x,ay=mh*.5f+main.scale*y;
                 float bx=bw*.5f+back.scale*x,by=bh*.5f+back.scale*y;
                 u32 color=sky;
-                if(ax>=0&&ay>=0&&ax<mw&&ay<mh&&!first[(int)ay*mw+(int)ax])
-                    color=linear(&main,ax,ay);
-                else if(bx>=0&&by>=0&&bx<bw&&by<bh&&!second[(int)by*bw+(int)bx])
-                    color=linear(&back,bx,by);
+                int hero=ax>=0&&ay>=0&&ax<mw&&ay<mh&&!first[(int)ay*mw+(int)ax];
+                if(hero)color=linear(&main,ax,ay);
+                float gap=small(small(ax,mw-ax)/mw,small(ay,mh-ay)/mh);
+                if((!hero||gap<.075f)&&bx>=0&&by>=0&&bx<bw&&by<bh&&!second[(int)by*bw+(int)bx]){
+                    u32 base=linear(&back,bx,by);
+                    float t=clip(gap*(1.f/.075f));
+                    color=hero?mix(base,color,(u32)(256*t*t*(3-2*t))):base;
+                }
                 frame[k]=0xff000000u|color;
                 continue;
             }

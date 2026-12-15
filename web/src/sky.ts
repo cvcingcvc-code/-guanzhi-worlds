@@ -23,11 +23,15 @@ export function skyLight(bake:ReturnType<typeof projectBake>){
       void main(){
         vec2 p=skyRay.xy/skyRay.z*.5+.5;
         vec2 q=(p-.5)*uBackScale+.5;
-        if(inside(p)&&textureLod(uZ,p,0.).r>0.9999998)
-          gl_FragColor=vec4(textureLod(uPlate,p,0.).rgb,1.);
-        else if(inside(q)&&textureLod(uBackZ,q,0.).r>0.9999998)
-          gl_FragColor=vec4(textureLod(uBack,q,0.).rgb,1.);
-        else discard;
+        bool hero=inside(p)&&textureLod(uZ,p,0.).r>0.9999998;
+        bool aux=inside(q)&&textureLod(uBackZ,q,0.).r>0.9999998;
+        if(!hero&&!aux)discard;
+        // Ease across the overlap of two genuine open rays. Never blend through a roof.
+        vec2 e=min(p,1.-p);
+        float blend=!hero?0.:!aux?1.:smoothstep(0.,.075,min(e.x,e.y));
+        vec3 col=blend>0.?textureLod(uPlate,p,0.).rgb:vec3(0.);
+        if(blend<1.)col=mix(textureLod(uBack,q,0.).rgb,col,blend);
+        gl_FragColor=vec4(col,1.);
         #include <colorspace_fragment>
       }`
   })
