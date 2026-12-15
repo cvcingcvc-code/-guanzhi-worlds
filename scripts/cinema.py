@@ -25,6 +25,7 @@ def arguments():
     cli.add_argument('--fps',type=int,default=24)
     cli.add_argument('--grey',action='store_true')
     cli.add_argument('--breeze',action='store_true',help='Animate the pendants and the six main lamp rigs')
+    cli.add_argument('--scour',type=int,default=0,help='Differentiate the snow on the towers')
     cli.add_argument('--birds',type=int,default=0,help='Animated geese on a 168-frame axial shot')
     cli.add_argument('--blur',type=float,default=0.)
     return cli.parse_args()
@@ -64,6 +65,12 @@ def main():
         from direction import stage
         sc.name=opts.id+' · 雪落京华'
         stage(sc,opts)
+        if opts.scour:
+            from snowpatch import patch
+            patch(sc,opts.scour)
+            if opts.scour>=2 and opts.test<20:
+                from abutment import install
+                install()
     meta=dict(args=sys.argv[1:],scene=sc.name,blender=bpy.app.version_string,build=bpy.app.build_hash.decode(),
               input_sha256=sha(opts.base),settings={})
     log=(folder/'frames.jsonl').open('x')
