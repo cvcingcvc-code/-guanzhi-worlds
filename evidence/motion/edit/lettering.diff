@@ -1,0 +1,19 @@
+--- scripts/film_titles.py
++++ lettering.py
+@@ -99,8 +98,0 @@
+-    elif style==3:
+-        x=1164 if river else 109
+-        y=453
+-        lettering=Image.new('RGBA',(120,414))
+-        glyphs(lettering,label,(60,177),48,65,0,CREAM,True)
+-        lettering.alpha_composite(seal(30),(45,325))
+-        base=wash(x,y-4,124,245,197 if not river else 141)
+-        overlay.alpha_composite(lettering,(x-60,y-177))
+@@ -135 +127 @@
+-def composite(src,f,style=3):
++def composite(src,f,style=1):
+@@ -146,0 +139 @@
++    if f<12:src=Image.blend(Image.new('RGB',DIMS,'#0c1416'),src,smooth((f+1)/12))
+@@ -176 +169 @@
+-    parser.add_argument('style',type=int,choices=(1,2,3))
++    parser.add_argument('style',type=int,choices=(1,2))

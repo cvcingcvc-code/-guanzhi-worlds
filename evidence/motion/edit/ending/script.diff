@@ -1,0 +1,15 @@
+--- scripts/reel.py
++++ cut.py
+@@ -2,0 +3 @@
++import hashlib
+@@ -25 +26 @@
+-def timeline(closing):
++def timeline(out,closing):
+@@ -152 +153 @@
+-    plan=timeline(closing)
++    plan=timeline(out,closing)
+@@ -166 +167 @@
+-                if index in cuts or index%84==0:print('frame',index,'of',plan['frames'],flush=True)
++                if f in cuts or f%84==0:print('frame',index,'of',plan['frames'],flush=True)
+@@ -174,0 +176 @@
++    np.save(out/'guide.npy',np.array(guide,dtype=np.uint8),allow_pickle=False)

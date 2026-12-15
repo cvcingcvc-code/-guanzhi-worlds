@@ -1,0 +1,101 @@
+{
+  "video": "ending.mp4",
+  "sha256": "625faa29741ebe3376cfc382e0947846c5ec2d8f269f0a9f30f80dd42c690909",
+  "bytes": 7665804,
+  "stream": {
+    "width": 1280,
+    "height": 720,
+    "codec_name": "h264",
+    "pix_fmt": "yuv420p",
+    "color_space": "bt709",
+    "color_range": "tv",
+    "color_transfer": "bt709",
+    "color_primaries": "bt709",
+    "time_base": "1/12288",
+    "avg_frame_rate": "24/1"
+  },
+  "fps": 24,
+  "count": 240,
+  "timestamps": "exact",
+  "duration": 10.0,
+  "audio": {
+    "sample_rate": "48000",
+    "channels": 2,
+    "codec_name": "aac",
+    "start_time": "0.000000",
+    "duration": "10.000000"
+  },
+  "score": {
+    "loudness": {
+      "i": -21.15,
+      "tp": -5.22,
+      "lra": 9.0,
+      "thresh": -32.05
+    },
+    "decoded_per_channel": 480256,
+    "encoder_padding": 256,
+    "score_start": 1680000,
+    "checks": [
+      {
+        "second": 0,
+        "delay_samples": 0,
+        "correlation": 0.9993878
+      },
+      {
+        "second": 1,
+        "delay_samples": 0,
+        "correlation": 0.9988299
+      },
+      {
+        "second": 2,
+        "delay_samples": 0,
+        "correlation": 0.9983283
+      },
+      {
+        "second": 3,
+        "delay_samples": 0,
+        "correlation": 0.9987864
+      },
+      {
+        "second": 4,
+        "delay_samples": 0,
+        "correlation": 0.9973248
+      },
+      {
+        "second": 5,
+        "delay_samples": 0,
+        "correlation": 0.9995021
+      },
+      {
+        "second": 6,
+        "delay_samples": 0,
+        "correlation": 0.9987077
+      },
+      {
+        "second": 7,
+        "delay_samples": 0,
+        "correlation": 0.998657
+      },
+      {
+        "second": 8,
+        "delay_samples": 0,
+        "correlation": 0.9988553
+      },
+      {
+        "second": 9,
+        "delay_samples": 0,
+        "correlation": 0.9995416
+      }
+    ],
+    "method": "AAC and original independently decoded, unshifted mono correlation and cross-correlation lag in each second"
+  },
+  "cuts_zero_based": [
+    0,
+    168
+  ],
+  "all_cuts_keyframes": true,
+  "comparison": "3f3e6647a46c1a0a8b42a633421c9227320d8bb9e26d2da56dfbceccc9a5dac6",
+  "source_plan": "5381a1b74745776f9c786ce7aa3382fdefac941e79e097ed10fff060cf1e0aeb",
+  "max_frame_mean_difference": 0.68884,
+  "min_motion_change": 1.19116
+}

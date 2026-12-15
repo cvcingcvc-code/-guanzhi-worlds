@@ -1,0 +1,70 @@
+{
+  "pillow": "13.0.0",
+  "fonts": {
+    "NotoSerifCJK-Bold.ttc": "1505ee3b9c0890fae6302ee0e9c6fd74d690f4a55a6ace1d9944f3f6352d622d",
+    "NotoSerifCJK-Regular.ttc": "5d9c31a059600193c9d7968a998bde886ccdc77e934006ad243b41794c496a7d",
+    "NotoSansCJK-Regular.ttc": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a"
+  },
+  "face": 2,
+  "program": "99e3560bdeef56ae7c8de954d45a76b3564563be5f4acf0bb4f87a17e4e1c02d",
+  "design": "6cc62e43d252d6e0693655bc6ccfc8766fab3ee6e8e77294ccf709cde0c54f90",
+  "size": [
+    1280,
+    720
+  ],
+  "rate": 24,
+  "shots": [
+    {
+      "name": "万重宫阙",
+      "cut": 0
+    },
+    {
+      "name": "风雪长廊",
+      "cut": 168
+    },
+    {
+      "name": "檐下灯",
+      "cut": 336
+    },
+    {
+      "name": "隔水问茶",
+      "cut": 504
+    },
+    {
+      "name": "桨声过拱",
+      "cut": 672
+    },
+    {
+      "name": "东廊听雨",
+      "cut": 840
+    }
+  ],
+  "trial": 1,
+  "frames": [
+    {
+      "frame": 46,
+      "original": [
+        1280,
+        720
+      ],
+      "profile": "T05",
+      "layout_only": false,
+      "source": "bbb51dd64fc1628e0e197e9d3e7baccf427926c4fed4a906cb6252c8239b878a",
+      "result": "6cebfb739f1e1ed8bc2927c0a7c58aa1819e305bac1ef001016a44c1561d7e03",
+      "image": "snow.png"
+    },
+    {
+      "frame": 84,
+      "original": [
+        640,
+        360
+      ],
+      "profile": "R02",
+      "layout_only": true,
+      "source": "19939981575a7a41330551288c165a1f1958f165a6d4f96ce45c82dcc80c2229",
+      "result": "3d46220d2072d481c57c58696153633b3f049bc38226d140cbe3d6a04b85d28c",
+      "image": "river.png"
+    }
+  ],
+  "test_only": true
+}
