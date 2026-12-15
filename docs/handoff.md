@@ -18,17 +18,31 @@ scripts/cloud.sh scripts/studio.py build/from-source Full A --revision 10 --save
 
 3. 复现某轮源代码以对应提交为准，--revision 是当时的制作入口，后续公共模块会演进。日常接续直接复开快照或按最新入口从已核验 S05 增量制作。scripts/snapshot.py 只在已获授权、提交并推送过对应源码、渲染且重开验证后使用，可将选定的压缩工程追加至 codex/s03-evidence，并用独立对象库回读验证，随后提交生成的 docs/snapshots/*.json。不要向 Git 上传帧序列。
 
-# 远程接续 · V2.0
-
-**V3.0 先看[当前进度](../PROJECT_STATE.md)与[总纲](roadmap.md)**。下列 V2.0 和 V1.1 只保留旧版复开步骤，等待确认与旧阶段顺序已失效。
-
-<a name="cloud-v2"></a>
-
 ### 大型检查点的增量保存
 
 为免多次存放同一批高模，S25 起部分快照只对**单个完整工程**做 zstd 29 位窗口增量。要使用带 delta 字段的存档，云端需有 zstd 命令。运行 `python3 scripts/restore.py S25` 自动校验底本、读出补丁、校验哈希、重组并核验原始 BLENDER 字节，在 checkpoints/S25.blend 得到可直接打开的**未压缩**工程。不用手动拼接，不能把 .zst 直接交给 Blender。原始压缩工程的哈希见 delta.compressed_sha256 和 run.json。独立快照沿用先前方式，无需额外参考文件。
 
 在已获授权的云端保存新版本，用 `--save` 生成并复开工程，核查真实输出、清单与源码，正常提交推送后，以 `python3 scripts/snapshot.py --relative S20 build/S25/S25.blend` 为例，新编号只执行一次。工具拒绝二跳增量，先本地还原、再从远端独立仓库回读检验，记录 docs/snapshots。将清单提交至功能分支。最终交付优先留独立工程。
+
+## V3.0 · P5 天光
+
+已恢复 S30 后，以真实渲染清单中的参数重放。例如下列命令，改输出目录即可。底本为 S30 的原始 BLENDER 数据。S31 首轮底本为同数据的压缩文件。运行时使用本仓库 Python 入口，复原旧版时优先按各自提交，检查 run.json 的 sky、cut、样本和 seed。相机命名见 scenes/v3/direction.py。S35、S37 用相同种子。最后一项参数使 S37 启用独立几何雪通道及深度遮挡。分析数据只供定位，不代替看图。
+
+```bash
+scripts/cloud.sh scripts/cinema.py build/new-sun A B2 D Axis Water --sky Sun --id S34 --test 1 --land 1
+scripts/cloud.sh scripts/cinema.py build/new-snow A B2 --sky Squall --id S37 --test 1 --land 1 --flakes 1.68 --snow-layer
+scripts/cloud.sh scripts/compare_snow.py evidence/v3/S36 evidence/v3/S35 evidence/v3/S37
+```
+
+### 运镜与审片扩展环境
+
+保持主渲染环境 numpy 1.26.4。云端运行 `scripts/setup-cloud.sh S30` 后，运镜检查另需系统 FFmpeg、ffprobe 和项目虚拟环境里的 `opencv-python-headless==4.11.0.86`。安装方式为 `UV_CACHE_DIR="$PWD/build/cache" UV_SYSTEM_CERTS=true uv pip install --python .venv/bin/python numpy==1.26.4 opencv-python-headless==4.11.0.86`。该工具只分析实际视频。光流及亮度残差用于挑选复查时刻，不生成或替换帧。
+
+# 远程接续 · V2.0
+
+**V3.0 先看[当前进度](../PROJECT_STATE.md)与[总纲](roadmap.md)**。下列 V2.0 和 V1.1 只保留旧版复开步骤，等待确认与旧阶段顺序已失效。
+
+<a name="cloud-v2"></a>
 
 ## Codex Cloud 复开已保存的宫城
 
@@ -124,13 +138,3 @@ blender -b --factory-startup "$dir/$rel/S05-day.blend" -t 4 -o "$dir/recheck/###
 ## 后续
 
 优先解决评审中保留的问题。三幅静帧选定后再补横移和推进。在授权托管作业中核验 FFmpeg、ffprobe、NumPy 后再用 [编码](../scripts/encode.py)与[检查](../scripts/check_motion.py)入口。对连续段逐帧看穿插、闪烁、亮度、雪和速度。P2 验收后依次做 P3 雪景 Web、P4 江南。不要把旧工程关键帧当作新片的进度。每轮回写总纲。
-
-## V3.0 · P5 天光
-
-已恢复 S30 后，以真实渲染清单中的参数重放。例如下列命令，改输出目录即可。底本为 S30 的原始 BLENDER 数据。S31 首轮底本为同数据的压缩文件。运行时使用本仓库 Python 入口，复原旧版时优先按各自提交，检查 run.json 的 sky、cut、样本和 seed。相机命名见 scenes/v3/direction.py。S35、S37 用相同种子。最后一项参数使 S37 启用独立几何雪通道及深度遮挡。分析数据只供定位，不代替看图。
-
-```bash
-scripts/cloud.sh scripts/cinema.py build/new-sun A B2 D Axis Water --sky Sun --id S34 --test 1 --land 1
-scripts/cloud.sh scripts/cinema.py build/new-snow A B2 --sky Squall --id S37 --test 1 --land 1 --flakes 1.68 --snow-layer
-scripts/cloud.sh scripts/compare_snow.py evidence/v3/S36 evidence/v3/S35 evidence/v3/S37
-```
