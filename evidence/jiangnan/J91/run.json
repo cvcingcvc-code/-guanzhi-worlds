@@ -1,0 +1,86 @@
+{
+  "args": [
+    "build/J91",
+    "J-stern",
+    "--id",
+    "J91",
+    "--revision",
+    "91",
+    "--sky",
+    "brook",
+    "--base",
+    "J56",
+    "--frames",
+    "84",
+    "--width",
+    "704",
+    "--samples",
+    "7",
+    "--bounces",
+    "3",
+    "--save"
+  ],
+  "scene": "J91 · 烟雨江南",
+  "blender": "4.5.17 LTS",
+  "build": "2f5ec98689b8",
+  "settings": {
+    "revision": 91,
+    "fps": 24,
+    "grey": false,
+    "sky": "brook",
+    "weather": {
+      "key": "Brook",
+      "sky": [
+        0.213,
+        0.319,
+        0.377
+      ],
+      "elevation": 27.63,
+      "azimuth": -30.87,
+      "direct": [
+        1.0,
+        0.709,
+        0.428
+      ],
+      "power": 2.784,
+      "size": 13.07,
+      "EV": 0.561,
+      "high": [
+        0.088,
+        0.179,
+        0.273
+      ],
+      "horizon": [
+        0.954,
+        0.88,
+        0.753
+      ],
+      "depth": 0.01854,
+      "roll": 49.66,
+      "veil": [
+        0.356,
+        0.569,
+        0.636
+      ]
+    },
+    "cut": 5.86,
+    "station": 0,
+    "base": "J56",
+    "source_sha256": "4f671ea3838968396d2419777b9fa40f679d98f5f45efc2624763eb861354232",
+    "dolly": "J-stern",
+    "air": {
+      "method": "camera path AOV, sky at 8 percent",
+      "materials": 128,
+      "passes": [
+        "AirWeight",
+        "AirSurface"
+      ],
+      "curve": "1 - exp(-depth * d*d / (d+roll))"
+    }
+  },
+  "sha256": "87e2ec0b26fd04585eb893a76ba05ab50eae0a71f86d65da972fe1083cfaaac2",
+  "bytes": 56775011,
+  "reopened": true,
+  "external_files": 0,
+  "build_seconds": 16.538
+}
