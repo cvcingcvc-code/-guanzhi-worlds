@@ -1,6 +1,6 @@
 # 镜头与剪辑
 
-[放映目录](../showcase/films/) · [分镜题字](../scripts/film_titles.py) · [剪辑与解码](../scripts/reel.py) · [声轨](music.md)
+[放映目录](../showcase/films/) · [分镜题字](../scripts/film_titles.py) · [剪辑与解码](../scripts/reel.py) · [声轨](music.md) · [24 秒拆解](making.md)
 
 ## 取景和节奏
 

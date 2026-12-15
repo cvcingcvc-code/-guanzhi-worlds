@@ -1,0 +1,36 @@
+{
+  "video": "timing.mp4",
+  "sha256": "6ee10faef145e5acdabfdb776b837a755cc14cff8b825f5b568a6a663652f9ee",
+  "bytes": 5792642,
+  "stream": {
+    "width": 1280,
+    "height": 720,
+    "codec_name": "h264",
+    "pix_fmt": "yuv420p",
+    "color_space": "bt709",
+    "color_range": "tv",
+    "color_transfer": "bt709",
+    "color_primaries": "bt709",
+    "time_base": "1/12288",
+    "avg_frame_rate": "24/1"
+  },
+  "fps": 24,
+  "count": 576,
+  "timestamps": "exact",
+  "duration": 24.0,
+  "study": true,
+  "chapter_starts": [
+    0,
+    96,
+    192,
+    288,
+    384,
+    480
+  ],
+  "all_starts_keyframes": true,
+  "plan": "5d79e9cc373a18333d88dd76875ea853367e2c570159b8c0b6aad2d83795aeb2",
+  "comparison": "91fa4259ea339fc754023fd401197f7908b8e8b602deda735c25d8be0167adaa",
+  "contact": "6ccbe95190bfb4163f6814d87f4eacd418f11a52771cf50f0b2cc68e0544b56a",
+  "peak_mean_error": 0.47181,
+  "min_motion_delta": 0.0544
+}
