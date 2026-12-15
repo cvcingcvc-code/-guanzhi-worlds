@@ -31,3 +31,5 @@ PYTHONPATH="$PWD/scripts" scripts/cloud.sh build/first-mix.py build/first-mix
 ```
 
 两次旧版与当前脚本的[首版差异](../evidence/motion/sound/draft01.diff)和[第二版差异](../evidence/motion/sound/draft02.diff)已分别还原并与原脚本逐字节核对。使用与离线渲染相同的 NumPy 1.26.4 环境和系统 FFmpeg 7.1.5，具体命令与版本见脚本和测量文件。
+
+在新的输出文件夹中再次执行合成脚本，带乐声版本的 FLAC 文件和 JSON 测量记录都与归档逐字节相同。独立运镜没有混入这条声轨。
