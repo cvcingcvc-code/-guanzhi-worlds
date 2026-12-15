@@ -31,6 +31,8 @@ def bucket(name,m):
     if group=='10':return 'tiles'
     if group in ('11','12','14','15','31'):return 'hall'
     if group=='25' and name=='S82':return 'censer'
+    if group=='16' and name=='S82' and label.startswith('台基 ') and label.endswith(('望柱积雪','栏板与寻杖','莲苞望柱')):
+        return 'balustrade'
     if group in ('16','25'):return 'stone'
     if group=='18':return 'wing'
     if group=='17':return 'gate'
@@ -70,7 +72,7 @@ def run(folder,quality):
         cutoff={
             'geese':(1,1,1),'willow':(3,10,35),'winter':(1,8,32),'grass':(1,7,36),'wares':(3,10,48),
             'gallery':(1,6,24),'boat':(1,3,11),'tiles':(1,6,18),'palace':(1,5,32),
-            'town':(1,16,68),'hall':(1,4,16),'wing':(1,6,17),'stone':(1,8,23)
+            'town':(1,16,68),'hall':(1,4,16),'wing':(1,6,17),'stone':(1,8,23),'balustrade':(1,5,14)
         }.get(group,(1,3,13))[lod]
         for m in parts:
             sl=slice(m['f'],m['f']+m['count'])
