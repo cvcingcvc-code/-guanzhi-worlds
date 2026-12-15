@@ -911,3 +911,61 @@ node web/tests/coping.mjs build/shoregeo/J134/light.glb build/rowgeo/J134/light.
 ### 第十四次五轮复盘 · W66–W70
 
 保留岸石分组、蓑衣、桥后屋面和 W69 的背景，附加光照用 W70。[左侧没有被解决的地方](../evidence/web/W70b/obstructions.json)包括四条先遇到别的石墩再遇到选中石墩的射线。这是同组构件之间的遮挡。主光图与宽角图共用一个光心，继续在同机位渲染无法看到背面。下一轮改用网页实际偏移量渲染两个侧向参照。楼梯旁的漏色另查，不把桥与东岸以外的画面判作已解决。
+
+## 光心以外的东廊 · W71–W75
+
+取网页东廊左、右两个边界。将 GLB 镜头的本地偏移量逆转回 Blender 坐标，保持焦距，以第 84 帧的对焦点为视线终点。用原始 J133 工程在 1216×684 各渲两块直出，上部 256×304，下部 256×380。12 样、3 次反弹，关掉独立的雨粒、运动模糊和景深，方便辨别实物。两块分开去噪，交界处的纹理不能用于判断相邻帧跳变。按完整画幅位置做 R02，再与网页软件版的相同区域比。网页保留程序雨、缩减后的模型和动态水面。参考切片不是绝对逐像素答案。
+
+| 左端 | 右端 |
+|---|---|
+| ![左端的灯、木梁、石墩与水线](../evidence/web/W75limit/left.png) | ![右端的椽下、槛窗和柱边](../evidence/web/W75limit/right.png) |
+
+每张从左至右是 Cycles 参考、W70 和 W75。[两端图像、相机及差异记录](../evidence/web/W75limit/check.json)。全程固定同一份 W63 浏览器基准，比较的两轮必须先有逐字节相同的原基准画面。下面局部对照上排为上版、下排为当轮，三列从左到右依次是左端、中位和右端。
+
+**W71 · 陷在水里的石墩**　W70 再左移，水线附近出现灰条，铜箍有斜向亮线，右侧后排柱子也偏灰。先把最明显的几根灰条与离线图案对照。低处石墩躲在另一座墩后。两次投影全都够不到的地方原本直接显示材质底色。只给驳岸石的两个材质保留湿暗的间接光，压顶、边棱和廊柱不改。左侧连续灰条消失，最暗的地方仍有锯齿。右侧画面没有变化。
+
+| 软件标准 | WebGL 轻量 |
+|---|---|
+| ![石墩侧面](../evidence/web/W71a/crops.png) | ![低档石墩](../evidence/web/W71b/crops.png) |
+
+**W72 · 区分铜、黑漆和杉木**　铜箍的亮点呈扇形，白麻压顶侧面发灰，下方门槛也混在一起。先找颜色来源。在原始模型上用相同的光线求第一个三角面，去掉材质交界的一圈像素。[分材质实测](../evidence/web/W72lookup/materials.json)与[简化模型的取样位置](../evidence/web/W72lookup/rays.json)。左侧黑漆的显示中位值为 7、7、7，铜为 58、30、4。将暗部的参考色值近似转为顶点颜色，保留主要投影。门槛灰色略减，亮点几乎没动。可见这一处不适合继续调底色。
+
+| 软件标准 | WebGL 轻量 |
+|---|---|
+| ![仍有斜线](../evidence/web/W72a/crops.png) | ![铜箍两侧的亮点](../evidence/web/W72b/crops.png) |
+
+**W73 · 斜线来自邻域采样**　柱上出现向斜上和斜下重复的铜线，窄脚柱变亮，画面上端的檐木细节也不稳。优先验证铜线。用同一份网格，在悬廊组没有正视光照时禁止借用附近等深像素。斜向亮点消失，真正的铜箍仍然连贯。但失去样本的上部木梁变成整片平色。
+
+| 软件标准 | WebGL 轻量 |
+|---|---|
+| ![保留真正的铜箍](../evidence/web/W73a/crops.png) | ![柱脚的铜色变干净](../evidence/web/W73b/crops.png) |
+
+**W74 · 把靠近铜箍的部分隔开**　头顶的椽子变成大片平色，灯后杉木变暗，远柱边缘仍有棱。先验证能否恢复上部的木梁。保留离地 1.85 米以下的局部保护，以上恢复原来的相邻表面取色。中轴投影里细梁重新有明暗，左侧梁端仍有白色断点。另渲染上部左右两个相同机位，[左上](../evidence/web/light/J133-upper-left/radiance.png)灯架上方那段白色也在原构件上，不能全当成错误抹掉。
+
+| 软件标准 | WebGL 轻量 |
+|---|---|
+| ![远端梁下恢复暗部层次](../evidence/web/W74a/crops.png) | ![斜看的灯与梁](../evidence/web/W74b/crops.png) |
+
+**W75 · 取每根梁自己的间接光**　上部梁端残留破碎，靠近灯笼和深处的梁使用同样的棕色，近柱中段有条水平的接线。先用离线切片判断梁与梁之间的差异。用原始工程三角面的连通性给构件编号，同时保留原材质。分别把左右两幅上部和下部裁切投回模型。去掉边界和少于 18 个内部像素的组合。在[45 组材料与构件](../evidence/web/W75lookup/indirect.json)中，各自取显示色的分量中位数。用于投影未能照到的地方，写入已有的 GLB 顶点颜色。两档模型和播放器都不用另取一张图。
+
+| 软件标准 | WebGL 轻量 |
+|---|---|
+| ![灯后和深处的杉木分开](../evidence/web/W75a/crops.png) | ![避免右侧檐下出现一块浅棕](../evidence/web/W75b/crops.png) |
+
+### 第十五次五轮复盘 · W71–W75
+
+选择湿暗的柱墩、铜箍附近限制取色、按构件的间接光。看上面的等大三联图，右边的椽下平片变暗，左边灰条与铜箍的放射状亮线消失，近柱中段却能看见一条横线，远灯有浅灰碎点。W74 到 W75 左下区域和参考的 RGB 平均绝对差从 4.39 到 4.50，左上从 9.60 到 8.87，右上从 5.68 到 5.09。四块图用于选色，数值是对参照的拟合，不能当作独立验收。下一轮先修掉限制取色造成的横线，再核实远灯。对比图的终点与下一轮的起点相同，不重算已验收的静态光照。
+
+可按以下顺序重建两幅离线参照与颜色索引。若已有原图，跳过两个渲染调用，直接使用仓库中的四块原图。下例的网格目录来自 J133 的完整导出，先编译带三角面编号的可见性模块。
+
+```bash
+g++ -std=c++17 -O3 -fPIC -shared -Wall -Wextra -o build/visibility.so web/tools/visibility.cpp
+for side in left right; do
+  scripts/cloud.sh web/tools/light_pass.py J133 build/side/J133-$side --layer full --width 1216 --scale 1 --samples 12 --gallery-edge "$side"
+  scripts/cloud.sh web/tools/light_pass.py J133 build/side/J133-upper-$side --layer full --width 1216 --scale 1 --samples 12 --gallery-edge "$side" --lintel
+done
+scripts/cloud.sh web/tools/pier_lookup.py build/meshes/J133 build/indirect.json
+cmp evidence/web/W75lookup/indirect.json build/indirect.json
+```
+
+默认从 `evidence/web/light` 读取。若复算四幅图，在取样命令后加 `--plates build/side`。若运行平台改变渲染的像素，独立保留该次试算。等大比对由 [oblique_review.py](../web/tools/oblique_review.py)读取按先后排列的真实浏览器试验目录，每一份按 `relight.json` 回查截图 SHA-256，再和同姿态 Cycles 裁切对齐。

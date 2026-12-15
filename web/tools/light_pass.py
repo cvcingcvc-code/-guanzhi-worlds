@@ -28,7 +28,7 @@ HIDE={
 }
 
 
-def main(name,out,scale,width,samples,layer,open_arch,open_censer,open_rail,restore_coping,gallery_edge):
+def main(name,out,scale,width,samples,layer,open_arch,open_censer,open_rail,restore_coping,gallery_edge,lintel):
     path=ROOT/'checkpoints'/(name+'.blend')
     src,=catalog()[name]
     verify(path,src)
@@ -61,6 +61,7 @@ def main(name,out,scale,width,samples,layer,open_arch,open_censer,open_rail,rest
         if not open_censer:raise ValueError('Compare against the paving pass')
         omitted=omitted+['balustrade']
     crop=None
+    if lintel and not gallery_edge:raise ValueError('Need an oblique view')
     if gallery_edge:
         from mathutils import Vector
         if name!='J133' or layer!='full' or scale!=1. or width!=1216:raise ValueError('Use the complete east gallery at 1216')
@@ -76,7 +77,7 @@ def main(name,out,scale,width,samples,layer,open_arch,open_censer,open_rail,rest
         cam.location=eye
         cam.rotation_mode='XYZ'
         cam.rotation_euler=(target-eye).to_track_quat('-Z','Y').to_euler()
-        crop=(960,304,256,380)
+        crop=(960,0,256,304) if lintel else (960,304,256,380)
     changed=[]
     for ob in sc.objects:
         if ob.get('air_effect') or ob.get('weather'):
@@ -147,6 +148,7 @@ if __name__=='__main__':
     parser.add_argument('--open-censer',action='store_true',help='Look through the braziers to the snowy paving')
     parser.add_argument('--open-rail',action='store_true',help='Also expose the stone steps behind the balustrade')
     parser.add_argument('--gallery-edge',choices=['left','right'],help='Render an oblique reference tile for the east gallery')
+    parser.add_argument('--lintel',action='store_true',help='Render the upper tile at the same oblique pose')
     args=parser.parse_args()
     if args.width%16 or not .6<=args.scale<=1.:parser.error('Require a 16:9 width and .6 to 1 focal scale')
     main(**vars(args))

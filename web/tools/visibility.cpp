@@ -108,3 +108,16 @@ extern "C" void islands(int n,const Face *faces,int count,uint32_t *ids){
     }
     for(int i=0;i<count;++i)ids[i]=root(faces[i].a);
 }
+
+// Identify the real surface behind each pixel of an oblique Cycles tile.
+extern "C" void resolveSurface(const Point *vertices,int n,const Face *faces,int count,
+                               const float *transform,int w,int h,float focal,float near,int *out){
+    Raster r(w,h,transform,focal,near);
+    std::vector<Point> view(n);
+    for(int i=0;i<n;++i)view[i]=r.transform(vertices[i]);
+    for(int i=0;i<count;++i){
+        const auto &f=faces[i];
+        r.tri(view[f.a],view[f.b],view[f.c],i);
+    }
+    std::copy(r.owner.begin(),r.owner.end(),out);
+}
