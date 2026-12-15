@@ -23,6 +23,7 @@ def arguments():
     cli.add_argument('--frames',default='1',help='comma-separated integers and inclusive first:last[:step]')
     cli.add_argument('--film',type=int,default=0,help='Length of the shot in frames')
     cli.add_argument('--fps',type=int,default=24)
+    cli.add_argument('--refine',type=int,default=0,help='Build on the S70 animated axial set')
     cli.add_argument('--grey',action='store_true')
     cli.add_argument('--breeze',action='store_true',help='Animate the pendants and the six main lamp rigs')
     cli.add_argument('--eave',type=int,default=0,help='Detail the eaves and hip ornaments')
@@ -62,6 +63,11 @@ def main():
     folder.mkdir(parents=True,exist_ok=False)
     start=time.perf_counter()
     sc=reopen(opts.base.resolve())
+    if opts.refine:
+        if not opts.replay:raise ValueError('Use --replay with --refine to retain the exact S70 camera')
+        from court_depth import refine
+        refine(sc,opts.refine)
+        sc.name=opts.id+' · 雪落京华'
     if not opts.replay:
         from direction import stage
         sc.name=opts.id+' · 雪落京华'
