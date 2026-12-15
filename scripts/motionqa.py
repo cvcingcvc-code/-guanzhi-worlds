@@ -5,7 +5,33 @@ from pathlib import Path
 from statistics import median
 from math import degrees, atan2
 from studio import bpy, reopen, sha, weather_at
+from mathutils import Quaternion
 from meshkit import V, X, Y, Z
+
+
+def mount_report(sc,rigs):
+    motions=[]
+    for d in rigs:
+        pin=V(d['pin'])
+        delta=V(d['rest_offset'])
+        lamp,struct,chains=[sc.objects[name] for name in d['lamps']]
+        # Compare all three quaternions and the point of suspension, independent of mesh order.
+        obs=[lamp,struct,chains]
+        keys=next(o for o in obs if '璎珞' in o.name).data.shape_keys.key_blocks
+        light=sc.objects[d['light']]
+        body=obs[0]
+        rest=Quaternion(d['rest_quat'])
+        swing=body.rotation_quaternion@rest.inverted()
+        gap=(light.location-pin-swing@delta).length
+        shift=(light.location-pin-delta).length
+        if gap>.0005 or max((o.location-pin).length for o in obs)>1e-4:raise ValueError('Lamp detached')
+        if max(abs(1.-abs(body.rotation_quaternion.dot(o.rotation_quaternion))) for o in obs)>.0001:
+            raise ValueError('Lamp pieces do not rotate together')
+        flex=keys[2].value-keys[1].value
+        if keys[2].value+keys[1].value>1.00001:raise ValueError('Outside tassel envelope')
+        motions.append(dict(frame=sc.frame_current,x=d['x'],light_move=shift,
+                            drift=gap,bend=flex,light_xyz=list(light.location)))
+    return motions
 
 
 def inspect(path):
@@ -22,6 +48,8 @@ def inspect(path):
     hits={}
     roots=[]
     flakes=[]
+    lamps=json.loads(sc.get('lamp_rig','[]'))
+    movement={str(r['x']):[] for r in lamps}
     if 'aux_scene' in sc:
         fx=bpy.data.scenes[sc['aux_scene']]
         assert fx.camera==sc.camera and fx.render.fps==sc.render.fps
@@ -37,6 +65,8 @@ def inspect(path):
         if roots:
             flakes.append(weather_at(sc)['wind'])
         bpy.context.view_layer.update()
+        if lamps:
+            for entry in mount_report(sc,lamps):movement[str(entry['x'])].append(entry)
         dg=bpy.context.evaluated_depsgraph_get()
         mat=c.evaluated_get(dg).matrix_world.copy()
         p=mat.translation
@@ -69,12 +99,21 @@ def inspect(path):
         raise ValueError('Wind layer stopped falling')
     def stats(values):
         return {'min':min(values),'max':max(values),'median':median(values)}
+    prop_data=[]
+    for rig in lamps:
+        swing=movement[str(rig['x'])]
+        if len({tuple(r['light_xyz']) for r in swing})!=len(swing):
+            raise ValueError('Stationary lamp')
+        prop_data.append(dict(x=rig['x'],gap=rig['conservative_gap_m'],
+                              max_light_drift_m=max(r['drift'] for r in swing),
+                              travel_m=stats([r['light_move'] for r in swing]),
+                              bend=stats([r['bend'] for r in swing])))
     return dict(project=path.name,sha256=sha(path),camera=c.name,n=len(timeline),fps=fps,
                 duration=len(timeline)/fps,metres=sum(rates)/fps,speed_m_s=stats(rates),
                 degrees_s=stats(turns),exposures=sorted({p['exposure'] for p in timeline}),
                 clip_start=c.data.clip_start,nearest=closest,sampled_hits=hits,
                 flake_cells=len(roots),wind_first=flakes[0] if flakes else None,
-                wind_last=flakes[-1] if flakes else None,trajectory=timeline)
+                wind_last=flakes[-1] if flakes else None,trajectory=timeline,lamp_rig=prop_data)
 
 
 if __name__=='__main__':

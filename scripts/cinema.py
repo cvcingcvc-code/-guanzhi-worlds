@@ -24,6 +24,7 @@ def arguments():
     cli.add_argument('--film',type=int,default=0,help='Length of the shot in frames')
     cli.add_argument('--fps',type=int,default=24)
     cli.add_argument('--grey',action='store_true')
+    cli.add_argument('--breeze',action='store_true',help='Animate the pendants and the six main lamp rigs')
     cli.add_argument('--blur',type=float,default=0.)
     return cli.parse_args()
 

@@ -41,6 +41,9 @@ def take(sc,opts,key):
     if opts.film:
         from moves import TRACKS, key_track
         key_track(sc,sc.camera,SHOTS[key],TRACKS[key],opts.film,opts.fps)
+        if opts.breeze:
+            from breeze import sway
+            sc['lamp_rig']=json.dumps(sway(sc))
     w=lightstudy.MOODS[opts.sky].copy()
     cut=DEF_CUT.get(key,2.4)
     if opts.test>=1:
@@ -97,7 +100,7 @@ def take(sc,opts,key):
             sc['cloud']=json.dumps(breaklight.cast(sc,w,**config))
         cloud=json.loads(sc['cloud'])
     sc['settings']=json.dumps(dict(sky=w,cut=cut,clear=opts.clear,flakes=opts.flakes,land=opts.land,cloud=cloud,
-                      grey=opts.grey,test=opts.test,film=opts.film,fps=opts.fps,blur=opts.blur))
+                      grey=opts.grey,test=opts.test,film=opts.film,fps=opts.fps,blur=opts.blur,breeze=opts.breeze))
     if opts.flakes and not opts.clear:
         from snowfall import passes
         for coll in bpy.data.collections:
