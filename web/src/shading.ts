@@ -67,6 +67,17 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
         uniform float uBackScale;
         #endif
         uniform float uNear,uFar,uLevel;
+        // Reciprocal camera distance is affine over a projected triangle. At grazing angles
+        // its change within half a texel can exceed the entire occlusion threshold.
+        vec2 planeSlope(vec3 c){
+          vec3 x=dFdx(c),y=dFdy(c);
+          float det=x.x*y.y-x.y*y.x;
+          return abs(det)<1.e-12?vec2(0.):vec2(y.y*x.z-x.y*y.z,x.x*y.z-y.x*x.z)/det;
+        }
+        float atCentre(vec2 coord,ivec2 size,vec2 slope){
+          vec2 n=vec2(size);
+          return dot((.5-fract(coord*n))/n,slope);
+        }
         // A fragment behind a rim must never sample the rim's radiance.
         float nearestDelta(vec3 c,float divisor){
           vec2 p=vec2(1.6)/vec2(textureSize(uZ,0));
@@ -204,7 +215,13 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
           vec2 bounds=min(coord.xy,1.-coord.xy);
           float inside=smoothstep(.0,.015,min(bounds.x,bounds.y))*step(.0,uvz.w);
           float z=texture2D(uZ,coord.xy).r;
-          float gap=abs(coord.z-z)/max(.00001,1.-coord.z+uNear/(uFar-uNear));
+          vec2 slope=vec2(0.);
+          float shift=0.;
+          if(uKind==1.){
+            slope=planeSlope(coord);
+            shift=atCentre(coord.xy,textureSize(uZ,0),slope);
+          }
+          float gap=abs(coord.z+shift-z)/max(.00001,1.-coord.z+uNear/(uFar-uNear));
           float mask=inside*(1.-smoothstep(.004,.019,gap));
           vec2 drift=vec2(0.);
           float impact=0.;
@@ -226,7 +243,8 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
           #if HAS_FILL == 1
           vec2 secondary=(coord.xy-.5)*uBackScale+.5;
           vec2 pad=min(secondary,1.-secondary);
-          float delta=abs(coord.z-texture2D(uBackZ,secondary).r)/max(.00001,1.-coord.z+uNear/(uFar-uNear));
+          float offset=uKind==1.?atCentre(secondary,textureSize(uBackZ,0),slope/uBackScale):0.;
+          float delta=abs(coord.z+offset-texture2D(uBackZ,secondary).r)/max(.00001,1.-coord.z+uNear/(uFar-uNear));
           float secondaryMatch=smoothstep(.0,.012,min(pad.x,pad.y))*step(.0,uvz.w)*(1.-smoothstep(.006,.028,delta));
           mask*=1.-hidden*secondaryMatch;
           cleanMatch=secondaryMatch;

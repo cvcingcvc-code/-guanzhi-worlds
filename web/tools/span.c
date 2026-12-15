@@ -225,6 +225,7 @@ api void shade(int w,int h,float f,const float *depth,const u32 *paint,u32 *fram
           int sky,float clock,float rain,float fogStart,float fogGain,float fogLength,u32 *report,
           const u32 *detail,const float *detailZ,const u32 *clouds,int cw,int ch,u32 *shore) {
     u32 covered=0,secondHit=0,edgeHit=0,fallback=0;
+    const float eyeY=-(ref[1]*ref[3]+ref[5]*ref[7]+ref[9]*ref[11]);
     const Lamp main={mw,mh,image,first,mw*f/w};
     const Lamp back={bw,bh,clean,second,bw*f/w*backScale};
     const Lamp dome={cw,ch,clouds,0,cw*f/w*backScale};
@@ -301,7 +302,20 @@ api void shade(int w,int h,float f,const float *depth,const u32 *paint,u32 *fram
             x*=inv;y*=inv;z*=inv;
             float x0=mw*.5f+main.scale*x,y0=mh*.5f+main.scale*y;
             float x1=bw*.5f+back.scale*x,y1=bh*.5f+back.scale*y;
-            int ok=valid(&main,x0,y0,z,.017f);
+            float mainDepth=z,backDepth=z;
+            if(kind==1){
+                // Intersect both actual reference pixel centres with the horizontal water surface.
+                // The stored reciprocal depth is affine on a plane. Ref has orthonormal rows.
+                float drop=p.y-eyeY;
+                if(__builtin_fabsf(drop)>.001f){
+                    float invDrop=1.f/drop;
+                    mainDepth+=((__builtin_floorf(x0)+.5f-x0)*ref[1]+
+                                (__builtin_floorf(y0)+.5f-y0)*ref[5])*invDrop/main.scale;
+                    backDepth+=((__builtin_floorf(x1)+.5f-x1)*ref[1]+
+                                (__builtin_floorf(y1)+.5f-y1)*ref[5])*invDrop/back.scale;
+                }
+            }
+            int ok=valid(&main,x0,y0,mainDepth,.017f);
             if(!ok&&kind!=1&&x0>=1&&y0>=1&&x0<mw-1&&y0<mh-1){
                 // At sub-pixel edges, ask for proof of the same depth in the surrounding footprint.
                 int ix=((int)y0)*mw+(int)x0;
@@ -322,7 +336,7 @@ api void shade(int w,int h,float f,const float *depth,const u32 *paint,u32 *fram
                     first[ix-mw]>limit||first[ix+mw]>limit||
                     first[ix-mw*2-2]>limit||first[ix-mw*2+2]>limit||
                     first[ix+mw*2-2]>limit||first[ix+mw*2+2]>limit){
-                    if(!hidden&&valid(fill,x1,y1,z,.026f))ok=0;
+                    if(!hidden&&valid(fill,x1,y1,backDepth,.026f))ok=0;
                     else if(close&&relight(&main,x0,y0,z,&color)){
                         ++edgeHit;frame[k]=color|0xff000000u;continue;
                     }
@@ -331,7 +345,7 @@ api void shade(int w,int h,float f,const float *depth,const u32 *paint,u32 *fram
             if(ok){
                 ++covered;
                 color=kind==1?water(&main,x0,y0,z,p.x,p.z,clock,rain):linear(&main,x0,y0);
-            }else if(!hidden&&valid(fill,x1,y1,z,.026f)){
+            }else if(!hidden&&valid(fill,x1,y1,backDepth,.026f)){
                 ++secondHit;
                 color=kind==1?water(fill,x1,y1,z,p.x,p.z,clock,rain):linear(fill,x1,y1);
             }else if(kind!=1&&relight(&main,x0,y0,z,&color)){

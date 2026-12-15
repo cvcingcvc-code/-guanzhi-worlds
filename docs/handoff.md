@@ -189,21 +189,21 @@ scripts/cloud.sh scripts/audit_frames.py build/bridge-print
 Codex Cloud 的环境草稿把 Python 包限制在项目虚拟环境内，只在生产分支已有 Web 清单且缺少模块时用锁文件装依赖。环境初始检出仍可能为 main。按本页第一项进入功能分支后，在根目录按任务选择所需命令。无需新开工作树。现有模块不一致时先查版本、锁文件与运行中的测试，保留现场。
 
 ```bash
-scripts/setup-cloud.sh S85 S55 S82 J56 J82 J83
-scripts/cloud.sh scripts/audit_frames.py evidence/v3/S85 evidence/jiangnan/J82
+scripts/setup-cloud.sh S85 S55 S82 J91 J92 J83
+scripts/cloud.sh scripts/audit_frames.py evidence/v3/S85 evidence/jiangnan/J92
 scripts/cloud.sh scripts/bridge_review.py
 scripts/setup-web.sh
 npm --prefix web test
 ```
 
-第二行核对三张中轴、四张听雨桥实拍图，第三行从试片日志复核 24 帧交集。Web 在 Node 24.22.3、系统 Chromium 156 与 g++ 14.2.0 的云容器中验证，TypeScript 5.9.3 的 Bundler 和 NodeNext 均实际导入类型。组件构建读取已交付的 GLB、WebP 与雁群数据，不用重新算三维。浏览器测试只监听环回地址。另见 [组件文档](../web/README.md)、[展示站](exhibition.md)。
+第二行核对中轴和新版听雨桥实拍图，第三行从试片日志复核 24 帧交集。Web 在 Node 24.22.3、系统 Chromium 156 与 g++ 14.2.0 的云容器中验证，TypeScript 5.9.3 的 Bundler 和 NodeNext 均实际导入类型。组件构建读取已交付的 GLB、WebP 与雁群数据，不用重新算三维。浏览器测试只监听环回地址。另见 [组件文档](../web/README.md)、[展示站](exhibition.md)。
 
 ### 六个 Web 镜头从已归档原件重建
 
 复开相机、导出实际网格、作遮挡测试、减面和量化，最后把已核验的 Cycles 光照底图压成 WebP。保留光照样本能避开重新采样造成的微小 CPU 差异。云端项目根目录，安装步骤会跳过已经验证过的依赖。
 
 ```bash
-scripts/setup-cloud.sh S85 S55 S82 J56 J82 J83
+scripts/setup-cloud.sh S85 S55 S82 J91 J92 J83
 scripts/setup-web.sh
 g++ -std=c++17 -O3 -fPIC -shared -Wall -Wextra -o build/visibility.so web/tools/visibility.cpp
 scripts/cloud.sh web/tools/rebuild.py build/alternate
@@ -213,7 +213,7 @@ scripts/cloud.sh web/tools/rebuild.py build/alternate --verify
 可在输出目录后列工程号只做选中的机位。若需重算光照，各组有独立的帧记录、相机和遮挡组清单。开始前留好原图。新光照若产生像素差须重新对照，不覆盖原有证据。
 
 ```bash
-web/tools/relight.sh build/lights J56B J56front J56sky J82 J82front J82quay J82sky J83 S55 S55front S82stone S82rail S85B
+web/tools/relight.sh build/lights J91 J91quay J91front J91sky J92 J92front J92quay J92sky J83 S55 S55front S82stone S82rail S85B
 scripts/cloud.sh web/tools/rebuild.py build/recast --plates build/lights
 ```
 

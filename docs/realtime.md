@@ -739,3 +739,33 @@ GZ_COMPARE_BUNDLE=build/W51.js node web/tests/relight.mjs build/W51d tea . cpu s
 ```
 
 W51 的实测构建还包含未保留的 WebGL 尝试。这一处对软件绘制没有作用。测试的实际脚本摘要和输入资源分别保存在每组 relight.json。
+
+## W52 · 用一条水波检查半个像素
+
+东廊轻档右移时，船夫背后出现几条水平深痕，斗笠左边还有投影斑点，水中的亮窗容易被压暗。优先解决水平纹。观察到船不动时纹就存在，随看水的角度增加，在远处更明显。遮挡测试拿当前连续坐标的预期深度去比离它最近的底图像素。在接近水平的视线里，半个像素就可以从近水走到远水，原有的 1.9% 阈值不够区分这种差距和前景。
+
+在 WebGL 着色器里利用同一三角形的两条屏幕方向导数，解出投影深度在底图里的斜率。用这个斜率把期望值换算到采样像素的中心，主镜头与宽镜头各按自己的尺寸计算。仅影响水，遮挡判断阈值不变。旧版在上，当前版在下。
+
+|[704 东廊轻档](../evidence/web/W52b/compare.json)|[960 过桥标准档](../evidence/web/W52cr/compare.json)|
+|---|---|
+|![东廊，横线变化](../evidence/web/W52b/crops.png)|![过桥，保留倒影](../evidence/web/W52cr/crops.png)|
+
+前者的三条横线退去，船舷和末端的入水反光没被抹掉。后者的近水仍有暖窗倒影，远岸下方的细纹淡了。过桥第一轮和远端出片、六路本机渲染与网格提取同时运行，等待浏览器元素稳定超过 100 秒，未取到对照图。第二轮取消测试进程的降优先级，单次等待限额增至 180 秒，用同一版本、分辨率、时间和天气重试通过。以上为实图检验，未计作加载测试。
+
+## W53 · 软件绘制看向同一处水
+
+软件版过桥距船两侧还留三段短线，远水有黑点，近水亮窗细波已有层次。先试消短线。软件缓冲保存的是距离倒数。把主镜头和辅助镜头各自最近的像素中心反投到该水点所在的水平面，按对应深度做比较。近水真实波面并非严格水平，此处是半个像素内的近似。
+
+|[轻档过桥](../evidence/web/W53c/compare.json)|[标准档东廊](../evidence/web/W53a/compare.json)|[标准档茶席](../evidence/web/W53d/compare.json)|
+|---|---|---|
+|![远水](../evidence/web/W53c/crops.png)|![船尾](../evidence/web/W53a/crops.png)|![窗影](../evidence/web/W53d/crops.png)|
+
+过桥左端的机位最明显。贴着水面、水平伸出的黑线退去。岸边桩头和近处的柳梢反光仍在。东廊和茶席近水看不出明显改变。保留 W52 和 W53，下一项看船夫上方和竖直窗边。复用 W51 的三组软件绘制实图作为原版。测试先检查对应浏览器、GLB、视角、JS 文件、资源清单和三张源图，再取三张改版截图，记录上轮回执的摘要。
+
+```bash
+# 构建前后保留对应的 index.js 与 manifest.json，在项目根复核
+GZ_COMPARE_BUNDLE=build/W52.js node web/tests/relight.mjs build/W52cr arch . webgl standard 960
+GZ_PRIOR_RUN=build/W51c GZ_PRIOR_BUNDLE=build/W51.js GZ_PRIOR_ASSETS=build/W50.json \
+  GZ_COMPARE_BUNDLE=build/W53.js node web/tests/relight.mjs build/W53c arch . cpu light 704
+python3 web/tools/layer_review.py build/W53c evidence/web/W53c 175 206 202 119
+```

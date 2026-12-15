@@ -10,6 +10,11 @@ const width=Number(w)
 // A different visibility list must be paired with its own program as well as the supplied maps.
 const variant=process.env.GZ_COMPARE_BUNDLE
 const js=variant?await readFile(variant):null
+// Reuse only a previously checked program comparison without redirected texture layers.
+const prior=process.env.GZ_PRIOR_RUN
+const baseline=process.env.GZ_PRIOR_BUNDLE
+const manifest=process.env.GZ_PRIOR_ASSETS
+if(prior)assert(js&&baseline&&manifest&&!layers.length)
 assert(out&&['arch','stern','tea'].includes(shot)&&maps&&['cpu','webgl'].includes(platform))
 assert(['light','standard'].includes(quality)&&width%16===0&&width>=320)
 assert((js||layers.length) && layers.every(v=>['front','back','detail','sky'].includes(v))&&new Set(layers).size===layers.length)
@@ -33,8 +38,33 @@ try{
   const analysis={date:new Date(),browser:browser.version(),shot,platform,quality,width,
     bundle:digest(await readFile(join(base,'index.js'))),glb:digest(await readFile(join(base,'assets/river',shot+alt+'.glb'))),
     routes,...(js?{variant:digest(js)}:{}),passes:{}}
+  if(!layers.length)analysis.assets=digest(await readFile(join(base,'manifest.json')))
   await mkdir(out,{recursive:true})
   for(const mode of ['old','candidate']){
+    if(mode==='old'&&prior){
+      const data=await readFile(join(prior,'relight.json'))
+      const previous=JSON.parse(data)
+      for(const k of ['shot','platform','quality','width','browser','glb'])assert.equal(previous[k],analysis[k],k)
+      assert.deepEqual(previous.routes,{})
+      const assets=digest(await readFile(join(base,'manifest.json')))
+      assert.equal(assets,digest(await readFile(manifest)))
+      if(previous.assets)assert.equal(previous.assets,assets)
+      assert.equal(previous.variant,digest(await readFile(baseline)))
+      analysis.bundle=previous.variant
+      analysis.assets=assets
+      analysis.previous={date:previous.date,report:digest(data)}
+      analysis.passes.old={}
+      for(const label of ['mid','left','right']){
+        const entry=previous.passes.candidate[label]
+        assert.equal(entry.file,'candidate-'+label+'.png')
+        const pixels=await readFile(join(prior,entry.file))
+        assert.equal(digest(pixels),entry.sha256)
+        const file='old-'+label+'.png'
+        await writeFile(join(out,file),pixels,{flag:'wx'})
+        analysis.passes.old[label]={...entry,file}
+      }
+      continue
+    }
     const page=await browser.newPage({viewport:{width,height:width*9/16+157}})
     const errors=diagnostics(page)
     const switched=[]
@@ -61,7 +91,7 @@ try{
         return player.getState()
       },{x,y,z})
       const file=mode+'-'+label+'.png'
-      const pixels=await page.locator('canvas').screenshot({path:join(out,file)})
+      const pixels=await page.locator('canvas').screenshot({path:join(out,file),timeout:180000})
       const {time,pose,weather,level,engine,triangles,width,height,raster}=state
       const packet={time,pose,weather,level,engine,triangles,width,height}
       if(mode==='candidate')assert.deepEqual(packet,analysis.passes.old[label].settings)
