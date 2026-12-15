@@ -192,7 +192,7 @@ def hull(g,m,revision):
         bow(g,m)
     if revision>=14:
         from .provisions import stage
-        stage(g,m)
+        stage(g,m,revision)
     if revision>=15:
         from .oil import wet
         wet(m)

@@ -29,7 +29,7 @@ def basket(k,m,base,r,h,handle=True):
                     for i in range(21)],.042*r,m['joint'],6)
 
 
-def curtain(k,m,y):
+def curtain(k,m,y,revision):
     # Side folds are tied back with a narrow ochre stripe, leaving a deliberate breathing gap.
     for s in (-1,1):
         def pt(t,u):
@@ -38,7 +38,14 @@ def curtain(k,m,y):
             x=edge+(half-edge)*u
             z=.266+1.13*t-.248*(x/half)**3*t**6+.013*cos(u*26+.23)
             w=.032+.026*(t-.49)**2
-            return V((s*x,y+w*(sin(44.1*u+.836*t)+.47*sin(17*u+1.3*t)),z))
+            fold=y+w*(sin(44.1*u+.836*t)+.47*sin(17*u+1.3*t))
+            if revision>=22:
+                _,_,rise,inset,_=SHELTERS[1]
+                edge=plank(fold/3.06,1)
+                inside=edge.x-inset-.052
+                top=edge.z+.015+(rise-.052)*max(0.,1.-(x/inside)**2)**.477
+                z=.26+(top-.26)*t+.007*cos(u*26+.23)*(1-t)
+            return V((s*x,fold,z))
         rows=[[pt(i/28,j/66) for j in range(67)] for i in range(29)]
         k.strip(rows,m['linen'],False,True)
         for j in (0,4):
@@ -48,13 +55,13 @@ def curtain(k,m,y):
         k.rod(pt(.426,0)+Y*.045,pt(.426,1)+Y*.052,.016,m['rope'],7)
 
 
-def stage(g,m):
+def stage(g,m,revision):
     m['linen']=finish('蓝印花布 · 靛青',(.027,.087,.124),.762)
     m['edge']=finish('窗帘边 · 象牙',(.627,.546,.417),.772)
     m['lotus']=finish('藕尖 · 叶',(.072,.134,.027),.601)
     m['pomelo']=finish('果皮 · 姜黄',(.768,.221,.008),.541)
     k,drape,net,cargo=Mesh(),Mesh(),Mesh(),Mesh()
-    curtain(drape,m,-.261)
+    curtain(drape,m,-.261,revision)
     for idx,parent in ((0,1),(2,1)):
         a,b,rise,inset,col=SHELTERS[idx]
         _,_,r,inner,_=SHELTERS[parent]

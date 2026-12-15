@@ -102,3 +102,5 @@ scripts/cloud.sh scripts/waveqa.py build/live/J20.blend build/live/waves.json
 ```
 
 **J21 · 劈水与拖尾**　原长短波不会被船推开，船行没有延迟尾迹，斜橹也没有扰动。先按首部劈水与艉部转向，生成两张原创标量高度场，嵌入工程并由实船与延迟航向控制网格置换。与 J20 同样的[第一帧](../evidence/jiangnan/J21/J-back-0001.png)、[中位](../evidence/jiangnan/J21/J-back-0084.png)和[末帧](../evidence/jiangnan/J21/J-back-0168.png)相比，灯影边缘散开、尾端轻皱，远景变化很小。[船头](../evidence/jiangnan/J21b/J-fair.png)右侧翘曲的反光能读出前进方向。[五个时刻回读](../evidence/jiangnan/J21/wake.json)相对基础波面最高额外隆起约 22 mm，尾区最大绝对偏移约 16.55 mm。仅模拟局部波包，不声称是流体解算。[侧后](../evidence/jiangnan/J21b/J-wash.png)与[较高机位](../evidence/jiangnan/J21b/J-scull.png)暴露中篷蓝色穿出，先修这个问题。
+
+**J22 · 帘顶重裁**　近机看见中篷露蓝，帘子顶边与撑弓不同弧，橹周的水还太平。先把帘子按皱褶起伏和当地截面逐列裁到内衬以下，并对[前后两件的实际三角面](../evidence/jiangnan/J22/cloth.json)验交。去掉本来就缝在篷边的两条补片，旧帘与内外两层有 518 对相交面，新帘为零，所测顶点最近距离约 25.3 mm。[侧后原位](../evidence/jiangnan/J22/J-wash.png)的破口消失，[船头](../evidence/jiangnan/J22/J-fair.png)还看到对开的帘边。需要补实那段距离上的吊环。
