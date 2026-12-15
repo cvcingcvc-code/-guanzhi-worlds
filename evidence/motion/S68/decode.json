@@ -1,0 +1,108 @@
+{
+  "summary": {
+    "codec_type": "video",
+    "width": 1280,
+    "height": 720,
+    "r_frame_rate": "24/1",
+    "duration": "0.250000",
+    "nb_frames": "6",
+    "largest_mean_shift": 0.14027343749999943,
+    "largest_shift_frame": 5,
+    "median_delta": 2.5630533854166666,
+    "peak_delta": 2.577894965277778,
+    "peak_delta_frame": 6,
+    "max_changed_fraction_gt45": 0.0016265190972222221,
+    "exact_repeats": 0,
+    "bytes": 287726,
+    "sha256": "eb869ba02b4bec0f49657e1bafc7115fe2196eafec3d8565ab38786b32ccb771",
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "command": [
+      "ffmpeg",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-n",
+      "-threads",
+      "2",
+      "-framerate",
+      "24",
+      "-start_number",
+      "82",
+      "-i",
+      "build/trim-C/C-lantern-%04d.png",
+      "-frames:v",
+      "6",
+      "-an",
+      "-vf",
+      "scale=out_color_matrix=bt709,format=yuv420p",
+      "-color_range",
+      "tv",
+      "-colorspace",
+      "bt709",
+      "-color_primaries",
+      "bt709",
+      "-color_trc",
+      "bt709",
+      "-c:v",
+      "libx264",
+      "-threads",
+      "4",
+      "-preset",
+      "slow",
+      "-crf",
+      "15",
+      "-movflags",
+      "+faststart",
+      "evidence/motion/S68/lamp.mp4"
+    ],
+    "source_count": 6,
+    "start_frame": 82,
+    "verified_camera_rig": true,
+    "uncompressed_png_bytes": 7653894,
+    "render_seconds": 1430.6390000000001
+  },
+  "columns": [
+    "frame",
+    "mean",
+    "mean_shift",
+    "mad",
+    "fraction_gt45"
+  ],
+  "pairs": [
+    [
+      2,
+      69.33826171875,
+      0.10321506076388687,
+      2.5771451822916664,
+      0.0016265190972222221
+    ],
+    [
+      3,
+      69.26192925347222,
+      -0.07633246527778681,
+      2.5630533854166666,
+      0.001552734375
+    ],
+    [
+      4,
+      69.27482421875,
+      0.012894965277780557,
+      2.53029296875,
+      0.0015440538194444445
+    ],
+    [
+      5,
+      69.13455078125,
+      -0.14027343749999943,
+      2.5482269965277777,
+      0.0015494791666666667
+    ],
+    [
+      6,
+      69.09622395833334,
+      -0.0383268229166589,
+      2.577894965277778,
+      0.0016156684027777777
+    ]
+  ]
+}

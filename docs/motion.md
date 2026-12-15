@@ -89,3 +89,9 @@ python3 scripts/restore.py S70
 scripts/cloud.sh scripts/motionqa.py checkpoints/S70.blend build/axis-rig.json
 scripts/cloud.sh scripts/flock.py checkpoints/S70.blend build/axis-rig.json build/geese.json
 ```
+
+### 灯廊 · 第 82–87 帧
+
+用回读的 S68 和原始第 82 帧续拍，[灯与台阶六帧](../evidence/motion/S68/lamp.mp4)为 1280×720，24 fps，0.25 秒，仅作连帧对照。[解码](../evidence/motion/S68/decode.json)无重复，逐帧平均亮度最大变化 0.1403 / 255，亮度差绝对值超过 45 的最大面积约 0.163%。[时间戳与机位核对](../evidence/motion/S68/check.json)逐帧精确对齐，位置偏差 0 m，角度偏差不超过 0.000008°。[光流](../evidence/motion/S68/flow.json)局部峰值在原片第 86 帧的宫灯，逐张查看 205×228 灯穗和 270×147 右下角。灯缘有轻微高光变化，穗子随灯身摆动。阶石侧面持续承托，未见原来的贯通空缝。仍需看两端与整个转场。
+
+`python3 scripts/take_status.py build/reel-B build/reel-C2 --verify` 只读核验已提交的原始帧、帧记录、命名、摘要及文件锁。重新启动前先确认 active 为 false，缺口按 missing 为准。换机时只有汇编成片、已提交试拍和工程能恢复，未上传的原始帧需重拍。
