@@ -45,7 +45,7 @@ export const shots:Record<ShotId,Shot>={
     fog:[2.4,.003279,87]
   },
   stern:{
-    ...canal,scene:'river',name:'东廊听雨',source:'J56',description:'从东岸廊下望出去，灯影在橹后慢慢散开。',
+    ...canal,hidden:[...canal.hidden,'arcade'],scene:'river',name:'东廊听雨',source:'J56',description:'从东岸廊下望出去，灯影在橹后慢慢散开。',
     travel:[.58,.44,.56],near:.12,weather:.36
   },
   arch:{

@@ -12,7 +12,8 @@ for plate in "$@";do
     S55front) project=S55; params=(--layer full --scale 1 --width 1600 --samples 18) ;;
     J56front|J70front|J82front) project="${plate%front}";params=(--layer full --scale 1 --width 1664 --samples 20) ;;
     J83) project=J83;params=(--scale .8 --width 1024 --samples 18) ;;
-    S55|S82|J56|J70|J80|J82) project="$plate";params=(--scale .8 --width 1024 --samples 12) ;;
+    J56) project=J56;params=(--scale .8 --width 1088 --samples 12) ;;
+    S55|S82|J70|J80|J82) project="$plate";params=(--scale .8 --width 1024 --samples 12) ;;
     *) echo "Unsupported plate $plate" >&2; exit 2 ;;
   esac
   test ! -e "$out/$plate"

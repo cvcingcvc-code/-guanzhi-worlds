@@ -41,6 +41,29 @@
   "source": "4f671ea3838968396d2419777b9fa40f679d98f5f45efc2624763eb861354232",
   "batches": [
     {
+      "group": "arcade",
+      "faces": 5094,
+      "vertices": 2880,
+      "pixel_cutoff": 3,
+      "covered": 562292,
+      "centre": 154196,
+      "object_count": 4,
+      "goal": 5094,
+      "triangles": 5094,
+      "kept": 2880,
+      "error": 0,
+      "lower": [
+        4.127012252807617,
+        1.1929998397827148,
+        4.407454013824463
+      ],
+      "span": [
+        2.406869888305664,
+        5.650396823883057,
+        8.70037031173706
+      ]
+    },
+    {
       "group": "boat",
       "faces": 114650,
       "vertices": 61207,
@@ -88,16 +111,16 @@
     },
     {
       "group": "gallery",
-      "faces": 139647,
-      "vertices": 81877,
+      "faces": 134577,
+      "vertices": 79013,
       "pixel_cutoff": 6,
-      "covered": 2419012,
-      "centre": 657939,
-      "object_count": 137,
+      "covered": 1856729,
+      "centre": 503743,
+      "object_count": 133,
       "goal": 57900,
-      "triangles": 57776,
-      "kept": 37507,
-      "error": 0.00025154449394904077,
+      "triangles": 57620,
+      "kept": 37470,
+      "error": 0.00025894847931340337,
       "lower": [
         -16.198713302612305,
         1.063999891281128,
@@ -105,8 +128,8 @@
       ],
       "span": [
         29.447866439819336,
-        9.268405199050903,
-        63.01016426086426
+        9.269347429275513,
+        61.03882694244385
       ]
     },
     {
@@ -324,7 +347,7 @@
     0.415,
     1.064
   ],
-  "triangles": 210311,
+  "triangles": 215249,
   "encoding": {
     "validator": "2.0.0-dev.3.10",
     "expanded": {
@@ -338,8 +361,8 @@
     "codec": "EXT_meshopt_compression",
     "roundtrip": "every attribute and cyclic triangle index triple checked"
   },
-  "bytes": 1075508,
-  "expanded": 3229868,
-  "sha256": "3e041fc9fd7c4a00bc8817b48dad47f3c789bbeb2d1b65747ef31bc692a384ea",
-  "seconds": 4.564
+  "bytes": 1094788,
+  "expanded": 3294320,
+  "sha256": "3c6b607e2e4e2bd28d546495c245da6dd8f7bd6404978b3b308f69cd1282da6f",
+  "seconds": 26.905
 }

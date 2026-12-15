@@ -14,15 +14,16 @@
     0.19279995560646057
   ],
   "focal_mm": 24.855998992919922,
-  "input_image": "ef3cb5b1b499ade3281abaa75a9e6f655788c5e2cb2735d74e61a5238d1a0d98",
+  "input_image": "35f4beceb16bba23b9b674609c96e3596762bc24cc7721d25a0d827e9cc09a1c",
   "scale": 0.8,
   "omitted": [
     "boat",
     "willow",
     "lantern",
-    "wares"
+    "wares",
+    "arcade"
   ],
-  "source": "evidence/web/light/J56",
+  "source": "build/radiance/J56B",
   "version": "R02",
   "grade": {
     "mix": 0.4,
@@ -81,13 +82,13 @@
   "files": {
     "back": {
       "size": [
-        1024,
-        576
+        1088,
+        612
       ],
       "q": 90,
-      "bytes": 76254,
-      "sha256": "8b269c6ae3111322902bad3963ba32551cffa9bee09e55351e1ea5d2550b1516",
-      "mean_absolute_error": 1.6572,
+      "bytes": 86042,
+      "sha256": "a60e99dcc6e68384ba4fc090c18e46b3214d719cc868065ac7e298f3fe432d07",
+      "mean_absolute_error": 1.6474,
       "p99": 10
     },
     "back-light": {
@@ -96,9 +97,9 @@
         387
       ],
       "q": 82,
-      "bytes": 28456,
-      "sha256": "07fbdb0e4bf17af81e874c1034ea8678cf75fe0af1d32eb2d93cb033b051bc99",
-      "mean_absolute_error": 2.3024,
+      "bytes": 29504,
+      "sha256": "e368d85835bda867489e3e50d97524ac76c2b3b9c4cf5de7d62cc4ddb21fd60b",
+      "mean_absolute_error": 2.3694,
       "p99": 13
     }
   }
