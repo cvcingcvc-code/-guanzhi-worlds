@@ -13,3 +13,16 @@
 **S08 · 斗栱与彩画**　[Lintel](../evidence/v3/S08/Lintel.png) · [Bay](../evidence/v3/S08/Bay.png) · [D](../evidence/v3/S08/D.png)。取出明间旧简化梁段，上收实心檐底，露出交叠的青绿栱、斗、昂头、飞椽、雀替和双旋云团花。前后深度明显优于 S05，斜视能辨新旧分界。仍见斗上缺承接、底部暗洞和下方红格门像板墙；先补拽枋与门扇，彩画旧化归材质阶段。仅为原创构架表达，不按精确榫卯复原。
 
 **S09 · 六扇与柱础**　补拍 [S05b](../evidence/v3/S05b) 后对照 [S09](../evidence/v3/S09)。原金球换为衔环铺首，侧仰 Inside 中框料和环身分离，Full 见覆盆柱础及分层柱箍，Lintel 增了拽枋。问题按先后为绢面被背板盖住（门心只剩暗红）、上匾无字、漆色过净且兽面偏圆。沿用构架，先改明间装修。
+
+**S10 · 明间装修校正**　[Tablet](../evidence/v3/S10/Tablet.png) 右起「承霽殿」，金回纹压深蓝底，取代空牌。[Knocker](../evidence/v3/S10/Knocker.png) 和 [Bay](../evidence/v3/S10/Bay.png) 可见垫高绢心后格棂由暗线变为透亮八角，铺首仍可读。斜仰 [D](../evidence/v3/S10/D.png) 下檐略遮匾额底框；[Full](../evidence/v3/S10/Full.png) 柱础、彩梁、门心能上下贯通；[A](../evidence/v3/S10/A.png) 中只剩小块暖色。留 S10，尚不能用单间代替整殿的画面判断。
+
+### 第一次复盘 · S06–S10
+
+| 位置 | S05 同条件基线 | 保留试装 |
+|---|---|---|
+| 沟、垄、滴水 | ![旧瓦](../evidence/v3/S05/Tile.png) | ![S07](../evidence/v3/S07/Tile.png) |
+| 枋与栱 | ![旧梁](../evidence/v3/S05/Lintel.png) | ![S09](../evidence/v3/S09/Lintel.png) |
+| 完整开间 | ![旧明间](../evidence/v3/S05b/Full.png) | ![S10](../evidence/v3/S10/Full.png) |
+| 中轴 | ![原中轴](../evidence/v3/S05/A.png) | ![试装](../evidence/v3/S10/A.png) |
+
+单间验证支持复用，先解左右檐口断阶、次间与明间的亮度节奏、整片大白坡缺层次。保留历史审查相机。微型装饰留给近景，不把重复小件当作远景改善。后续另查柱头支承、侧翼交接和立面不均匀磨损。

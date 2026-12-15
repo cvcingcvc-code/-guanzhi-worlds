@@ -16,3 +16,8 @@ def develop(sc,rev):
         wood.ties(g,m)
         joinery.sockets(g,m,[-wood.BAY/2,wood.BAY/2])
         joinery.doors(g,m)
+    if rev>=10:
+        from tablet import tablet
+        wood.bpy.data.objects[wood.HALL+'匾额留位'].hide_render=True
+        wood.bpy.data.objects[wood.HALL+'匾额留位'].hide_viewport=True
+        tablet(g,m)

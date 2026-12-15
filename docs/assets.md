@@ -66,3 +66,9 @@ Windows x64 ZIP SHA-256 为 `282b9bfc14065d6341c0d70d83992f80bde09d99e0099bff260
 - [两条最高优先级参考及建筑依据](imperial-references.md)仅作观察，未取得重用媒体授权。Sculta 未引入，Blender 自带 API 已能完成这批构件，未实测两种方法的速度和 Token 差异。
 - Linux x64 使用 4.5.17 LTS，下载地址和镜像见[准备脚本](../remote/setup.sh)，安装包不进仓库。环境和每张图的参数见[审图与记录](imperial-review.md)。未购买算力或存储，未测试远程编码或 GPU。
 - 旧版目录里包含历史 Windows 脚本，仅为留档。当前制作任务遵循[远端执行要求](../AGENTS.md)。
+
+## V3.0 · 承霁殿
+
+[S06–S10](production.md) 用 R07 的皇家重檐、柱网与台基关系及 R02 的门扇退让作构图依据。瓦件剖面、莲瓣、三层出挑、旋云、格心、兽面、匾额位置及尺寸为原创美术设计，未复测文物或依据营造则例校核。程序由 AI 按用户指定的创作方向编写。未引用外部模型、纹理或参考图作为素材。
+
+[匾额](../scenes/v3/tablet.py) 用云端 Debian fonts-noto-cjk 提供的 [Noto Serif CJK Bold](https://github.com/notofonts/noto-cjk/tree/main/Serif)，SIL Open Font License 1.1（本机包版权文件 /usr/share/doc/fonts-noto-cjk/copyright）。系统字库 SHA-256 1505ee3b9c0890fae6302ee0e9c6fd74d690f4a55a6ace1d9944f3f6352d622d。渲染「承霽殿」三个繁体字形成从右至左的立体题字，字库本身不打包。S10 的 [Tablet](../evidence/v3/S10/Tablet.png) 中有可辨识的殿名。仅重新生成需系统安装字库。

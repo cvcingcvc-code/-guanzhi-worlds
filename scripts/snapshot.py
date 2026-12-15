@@ -1,0 +1,68 @@
+"""Append selected small offline checkpoints and verify an independent cloud fetch.
+
+Run only when upload to the project's evidence branch is authorized. No checkout
+or history rewriting. Original .blend files and the worktree index stay intact.
+"""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+
+from restore import ROOT
+
+REF='refs/heads/codex/s03-evidence'
+
+def git(*args,env=None):
+    return subprocess.check_output(['git',*args],cwd=ROOT,env=env)
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('files',nargs='+',type=Path)
+    opts=p.parse_args()
+    if git('branch','--show-current').strip()!=b'codex/snow-courtyard':
+        raise ValueError('Use the production branch')
+    git('fetch','--no-tags','origin',REF)
+    parent=git('rev-parse','FETCH_HEAD').decode().strip()
+    source=git('rev-parse','HEAD').decode().strip()
+    assets=[]
+    with tempfile.TemporaryDirectory(dir=ROOT/'build') as tmp:
+        env=dict(os.environ,GIT_INDEX_FILE=tmp+'/index')
+        git('read-tree',parent,env=env)
+        for path in opts.files:
+            if path.suffix!='.blend' or path.is_symlink() or path.stat().st_size>=100*1024*1024:
+                raise ValueError(path)
+            asset='evidence/v3/'+path.name
+            if git('ls-files','--',asset,env=env):
+                raise ValueError('Existing name: '+asset)
+            data=path.read_bytes()
+            sha=hashlib.sha256(data).hexdigest()
+            run=json.loads((path.parent/'run.json').read_text())
+            if run['sha256']!=sha or not run['reopened'] or run['external_files']:
+                raise ValueError('Reopen and check dependencies first')
+            blob=git('hash-object','-w',str(path)).decode().strip()
+            git('update-index','--add','--cacheinfo','100644,'+blob+','+asset,env=env)
+            assets.append(dict(asset=asset,blob=blob,bytes=len(data),sha256=sha,source=source))
+        tree=git('write-tree',env=env).decode().strip()
+        tip=git('commit-tree',tree,'-p',parent,'-m','Cloud checkpoints from '+source+': '+', '.join(i.name for i in opts.files)).decode().strip()
+    git('push','origin',tip+':'+REF)
+    mirror=ROOT/'build'/'readback.git'
+    if not mirror.exists():
+        git('init','--bare','--quiet',str(mirror))
+    prefix=['--git-dir='+str(mirror)]
+    git(*prefix,'fetch','--no-tags','--quiet','https://github.com/cvcingcvc-code/-guanzhi-worlds.git',REF)
+    for item in assets:
+        result=git(*prefix,'cat-file','blob',tip+':'+item['asset'])
+        if hashlib.sha256(result).hexdigest()!=item['sha256']:
+            raise ValueError('Independent SHA mismatch')
+        item.update(snapshot=tip,independent_fetch=True)
+        out=ROOT/'docs'/'snapshots'/(Path(item['asset']).stem+'.json')
+        out.parent.mkdir(parents=True,exist_ok=True)
+        with out.open('x') as fp:
+            print(json.dumps(item,indent=2),file=fp)
+        print(item)
+
+if __name__=='__main__':
+    main()

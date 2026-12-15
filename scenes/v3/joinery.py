@@ -35,7 +35,7 @@ def studs(mesh,m,p):
 def clerestory(frame,silk,lines,m,p,x,lo,hi,width,cols,full):
     height=hi-lo
     mid=(hi+lo)/2
-    silk.block(p(x,.13,mid),(width,.045,height),m['paper'])
+    silk.block(p(x,.154,mid),(width,.035,height),m['paper'])
     unit=width/cols
     steps=max(1,round(height/unit))
     step=height/steps
