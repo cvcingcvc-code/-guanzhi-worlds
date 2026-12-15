@@ -4,7 +4,7 @@
 
 | [桥柳与行舟](docs/jiangnan.md) | [听雨桥下](docs/jiangnan.md) |
 |---|---|
-| ![](evidence/jiangnan/J50/J-back.png) | ![](evidence/jiangnan/J49b/J-through.png) |
+| ![](showcase/stills/river/J50/J-back.png) | ![](evidence/jiangnan/J49b/J-through.png) |
 
 **P6 · 雪落京华**　[最新接续点](PROJECT_STATE.md) · [风雪轨道与审片](docs/motion.md) · [实图制作日志](docs/production.md) · [S55 可编辑工程](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/3f5844435525c0d9d902b418de2e521a798f7a94/evidence/v3/S55.blend)
 

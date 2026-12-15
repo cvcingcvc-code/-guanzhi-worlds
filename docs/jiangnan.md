@@ -247,3 +247,14 @@ scripts/cloud.sh scripts/plates.py build/riverlight/J50.blend build/off --mode c
 ```
 
 **J51 · 先出桥**　固定摄影机会丢船头，桥洞外灯影的形变化小，船夫和后街的窗光黏在一起。以 -6.43 m 航程向右后移 2.35 m，焦点跟随船篷前箍。[首帧](../evidence/jiangnan/J51/J-archway-0001.png)水光从拱腹回到船顶，[中段](../evidence/jiangnan/J51/J-archway-0084.png)船头和灯贴近右侧，[末帧](../evidence/jiangnan/J51/J-archway-0168.png)保住了完整船身。重开[轨道](../evidence/jiangnan/J51/trajectory.json)和[投影](../evidence/jiangnan/J51/voyage.json)复核，168 帧的右侧留白最小还有 12.1%。但末段斗笠融进拱底。将斗笠网格中心投到前、后券面的名义椭圆查[剪影](../evidence/jiangnan/J51/silhouette.json)，27 帧至少有一面越界。这里只判断衬底，和净空测量分开。保留运动方向，下一轮增加后半段向河心的侧移。
+
+### J50 · 第一张高清原件
+
+[东廊原图](../showcase/stills/river/J50/J-back.png)由仓库原有的[托管作业](https://github.com/cvcingcvc-code/-guanzhi-worlds/actions/runs/49544811295)在免费标准 Ubuntu 运行器复开 [J50](snapshots/J50.json)渲染。Blender 4.5.17 LTS，2f5ec98689b8，四线程 Cycles CPU，1920×1080，36 采样、4 次反弹，无运动模糊，84 帧。渲染 297.032 秒，进程 1171.663 CPU 秒，峰值 3378.95 MiB，文件 2,809,001 字节。运行器在独立检出中核验了文件，随后在云端按源提交、工程、来源记录和帧哈希[取回](../showcase/stills/river/J50/remote.json)。
+
+- 西侧店招、茶案与石阶，桥名，篷箍和绑扎比预览更易读。近处竖向雨滴显得粗，最靠近镜头的几滴像雪点。后续减少它们的截面并检查连帧。保留第一张原片，不覆盖。
+- 已有托管作业只会在指定文件明确改变时触发。离线复渲使用 `python3 scripts/restore.py J50` 和 `scripts/cloud.sh scripts/plates.py checkpoints/J50.blend build/J50-original --frame 84 --samples 36 --no-blur`，不需触发新作业。复查既有高清及其回执用下方命令。
+
+```bash
+scripts/cloud.sh scripts/receive.py J50 49544811295 88dee9d250c66ac8a4270d9826a72ec6d73bc104
+```
