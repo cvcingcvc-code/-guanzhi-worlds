@@ -47,6 +47,12 @@ def stage(sc,opts):
     cameras({k:v for k,v in SHOTS.items() if k not in sc.objects})
 
 def take(sc,opts,key):
+    if key.startswith("D-"):
+        dof=sc.camera.data.dof
+        dof.use_dof=True
+        dof.aperture_fstop=4.26
+        dof.aperture_blades=9
+        dof.focus_distance=(V(SHOTS[key][1])-sc.camera.location).length
     if opts.film:
         from moves import TRACKS, key_track
         key_track(sc,sc.camera,SHOTS[key],TRACKS[key],opts.film,opts.fps)
@@ -191,3 +197,12 @@ SHOTS.update({
     'C-rake':((-9.97,-34.27,10.17),(1.079,-16.6,17.38),33.68),
 })
 SHOTS.update({'C-lantern':((-32.58,-28.30,12.71),(-15.83,-19.489,11.821),38.41)})
+
+# Tight, fixed-focal-length eave inserts. Aperture is set for the glaze line.
+SHOTS.update({
+    'D-glaze':((26.37,-24.43,19.41),(30.18,-22.05,18.893),57.82),
+    'D-petal':((35.8,-23.61,20.26),(31.772,-22.04,19.157),54.3),
+    'D-horn':((30.48,-26.813,20.07),(36.152,-21.34,20.027),45.1),
+    'D-king':((21.84,-9.482,36.156),(16.496,.0,34.726),52.56),
+    'D-drum':((18.812,-25.446,17.568),(21.38,-21.857,18.233),46.31),
+})
