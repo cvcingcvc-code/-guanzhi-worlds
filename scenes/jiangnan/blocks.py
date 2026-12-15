@@ -200,6 +200,9 @@ def compose(sc,revision,m):
             for i in range(1,len(QUAYS)-2):
                 if i==5:continue
                 house(Bay(side,i),homes,m)
+    if revision>=4:
+        from .quay import build as stones
+        stones(quay,m)
     hull(boat,m)
     k=Mesh()
     k.block((0,9,-.142),(38,116,.284),m['water'])
