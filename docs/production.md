@@ -115,3 +115,7 @@ P3 的主要增益在近景承托、檐口、柱后门扇、石作和通道。�
 | 宫墙与檐下 | ![S20](../evidence/v3/S20/D.png) | ![S30](../evidence/v3/S30/D.png) |
 
 本组 34 帧逐张核验文件、参数清单与哈希。保留 S30 编辑工程进入 P5。路、灯、炉、冰可以近看，镜头仍需避开旧配殿的简化细节。A 雾量掩去后廷，Silhouette 降得太低，门顶挡桥、后墙拉平天际；B2 主体在角上，前檐瓦线过齐；D 是细节候选，光照还不够有方向感。以固定机位先比天光，再调轴线与前檐遮挡。
+
+## P5 · 光影、空气与取景
+
+**S31 · 天光样板**　由 S30 存档生成；初轮用保存时的压缩底本及 build 内初版入口，现已原样纳入 scripts/cinema.py 和 scenes/v3。复现时改用 `scripts/cloud.sh scripts/cinema.py build/recheck A B2 D Axis Forecourt High --sky Frost --id S31 --base checkpoints/S30.blend`。照相天空和漫射天光分开，另用单太阳、暖窗与灯下实光，深度合成透明度依距离衰减，无辉光。S30 A 后殿一片空，D 暗处缺暖意，Silhouette 门顶遮桥。现在 [A](../evidence/v3/S31/A.png) 有后廷但前门过艳、正殿压灰，[D](../evidence/v3/S31/D.png) 匾额高光泛白；[Axis](../evidence/v3/S31/Axis.png) 留住券洞，[Forecourt](../evidence/v3/S31/Forecourt.png)、[High](../evidence/v3/S31/High.png) 切门。**退回雾值**，保留取景记录，延后近段消光。
