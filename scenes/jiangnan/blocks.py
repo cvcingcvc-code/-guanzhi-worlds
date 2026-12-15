@@ -150,7 +150,7 @@ def section(t,z=.0):
     return (.92*max(.0001,1.-t*t)**.54,.39+.38*abs(t)**3+z)
 
 
-def hull(g,m):
+def prototype(g,m):
     hull=Mesh()
     count=36
     rows=[]
@@ -164,6 +164,9 @@ def hull(g,m):
     hull.face(tuple(range(len(hull.v)-n,len(hull.v))),m['black'])
     for side in (0,-1):hull.tube([row[side] for row in rows],.047,m['rope'],10)
     hull.finish('小篷 · 舷',g)
+
+
+def old_cover(g,m):
     canopy=Mesh()
     for i in range(2):
         def arc(y):
@@ -172,6 +175,15 @@ def hull(g,m):
         canopy.strip([arc(start),arc(start+1.347)],m['mat'],False,True)
         for k in range(5):canopy.tube(arc(start+.33675*k),.026,m['rope'],8)
     canopy.finish('小篷 · 双扇',g)
+
+
+def hull(g,m,revision):
+    if revision>=11:
+        from .skiff import palette,keel
+        palette(m)
+        keel(g,m)
+    else:prototype(g,m)
+    old_cover(g,m)
     root=attach('乌篷 · 船体轴',None,g)
     for ob in g.objects:
         if ob!=root:ob.parent=root
@@ -206,7 +218,7 @@ def compose(sc,revision,m):
     if revision>=4:
         from .quay import build as stones
         stones(quay,m)
-    hull(boat,m)
+    hull(boat,m,revision)
     if revision>=5:
         from .stream import river
         river(wave,m)

@@ -51,3 +51,5 @@ scripts/cloud.sh scripts/river.py build/start-color J-water J-high J-cabin
 scripts/cloud.sh scripts/river.py build/north J-east --revision 10 --sky jade --save
 scripts/cloud.sh scripts/pick_surface.py build/north/J10.blend build/north build/north/rays.json 84 313,171 314,172 325,171 330,173 338,176 346,179 329,196 64,161 110,82
 ```
+
+**J11 · 实舱**　[上轮船头](../evidence/jiangnan/J10b/J-cabin.png)的封板、断舷和立直端面是最明显的三个问题。先做有倾斜艏艉的实木船壳。每侧七列搭接船板从吃水以下收到舷边，上有压条、铜钉与内肋，舱内分脚板与短凳。[正看](../evidence/jiangnan/J11/J-cabin.png)舷缘能连上艏板，[侧看](../evidence/jiangnan/J11/J-east.png)能辨出内外和两条细亮线，入水处依然暗。原来的罩子已超出收窄的后舷，需随船型重做。
