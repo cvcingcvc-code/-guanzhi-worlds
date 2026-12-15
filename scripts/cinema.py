@@ -25,6 +25,7 @@ def arguments():
     cli.add_argument('--fps',type=int,default=24)
     cli.add_argument('--grey',action='store_true')
     cli.add_argument('--breeze',action='store_true',help='Animate the pendants and the six main lamp rigs')
+    cli.add_argument('--eave',type=int,default=0,help='Detail the eaves and hip ornaments')
     cli.add_argument('--scour',type=int,default=0,help='Differentiate the snow on the towers')
     cli.add_argument('--birds',type=int,default=0,help='Animated geese on a 168-frame axial shot')
     cli.add_argument('--blur',type=float,default=0.)
@@ -65,6 +66,9 @@ def main():
         from direction import stage
         sc.name=opts.id+' · 雪落京华'
         stage(sc,opts)
+        if opts.eave:
+            import procession
+            procession.install(sc,opts.eave)
         if opts.scour:
             from snowpatch import patch
             patch(sc,opts.scour)
