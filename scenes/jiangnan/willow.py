@@ -74,13 +74,15 @@ def whip(stem,tips,rng,p,d,length,m,full=1.):
         blade(tips,q,v.normalized()*length0,rng.uniform(.0092,.017),col,rng.uniform(-.89,.89))
 
 
-def tree(g,m,base,name,seed,strength=1.,angle=0.,detail=1.,offset=0):
+def tree(g,m,base,name,seed,strength=1.,angle=0.,detail=1.,offset=0,lush=False):
     rng=Random(seed)
     hard,stem,tips=Mesh(),Mesh(),Mesh()
     bark,twig,colors=m
     trunk=[(0,0,-.151),(.063,.037,.293),(.121,.042,.761),(.066,.19,1.494),
            (.254,.283,2.044),(.421,.258,2.451),(.371,.37,2.924),(.618,.417,3.421),
            (.653,.331,3.901),(.488,.232,4.156),(.681,.24,4.641),(.773,.038,5.061)]
+    if lush:
+        trunk=[(x+.29*min(4.11,max(0.,z-.36)),y-.139*sin(z),z) for x,y,z in trunk]
     spine=curve(trunk)
     hard.tube(spine,[.021+.214*(1.-i/(len(spine)-1))**.85 for i in range(len(spine))],bark,13)
     for j in range(7):
@@ -98,6 +100,7 @@ def tree(g,m,base,name,seed,strength=1.,angle=0.,detail=1.,offset=0):
     for j,(loc,end) in enumerate(targets):
         a=V(trunk[loc])
         b=V(end)
+        if lush:b+=V((1.01 if j not in (2,6,7) else .647,.102,.21 if j>5 else -.13))
         d=b-a
         side=Z.cross(d).normalized()
         bow=curve([a,a+d*.249+side*rng.uniform(-.183,.195)-Z*.124,
@@ -124,6 +127,15 @@ def tree(g,m,base,name,seed,strength=1.,angle=0.,detail=1.,offset=0):
                     if p.x<-.489 or (p.x<.23 and p.y<-.913):drop=min(drop,p.z-3.017)
                     if p.x>1.727:drop*=1.13
                     whip(stem,tips,rng,p,(lead+side*rng.uniform(-.431,.19)).normalized(),max(.313,drop),m,detail)
+                    if lush:
+                        bunch=Random(seed*181+j*1300+k*72+si*13+q)
+                        for n in (-1,1):
+                            at=branch[bunch.randint(2,7)]
+                            offset_dir=lead+side*bunch.uniform(.273,.776)*n
+                            extra=offset_dir.normalized()+X*bunch.uniform(-.175,.164)
+                            hang=max(.345,drop*bunch.uniform(.68,1.447))
+                            if at.y>1.:hang=min(hang,max(.406,at.z-3.14))
+                            whip(stem,tips,bunch,at,extra,hang,m,detail*1.19)
     for mesh,part in ((hard,'老干'),(stem,'垂枝'),(tips,'长叶')):
         ob=mesh.finish(name+' · '+part,g,center=False)
         ob.location=base
@@ -133,6 +145,6 @@ def tree(g,m,base,name,seed,strength=1.,angle=0.,detail=1.,offset=0):
         ob['phase']=offset
 
 
-def first():
+def first(lush=False):
     g=group('08 · 津柳')
-    tree(g,palette(),(-5.818,2.566,1.083),'津柳',7281)
+    tree(g,palette(),(-5.818,2.566,1.083),'津柳',7281,lush=lush)
