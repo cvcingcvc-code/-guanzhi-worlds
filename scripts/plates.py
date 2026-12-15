@@ -6,6 +6,14 @@ from studio import bpy,reopen,capture,sha
 
 def clear(sc):
     sc.render.use_compositing=False
+    if "沄水" in bpy.data.materials:
+        water=bpy.data.materials["沄水"].node_tree
+        if water and "落水微澜" in water.nodes:
+            print_layer=water.nodes["落水微澜"]
+            print_layer.inputs['Strength'].default_value=0.
+            base=print_layer.inputs['Normal'].links[0].from_socket
+            for link in list(print_layer.outputs['Normal'].links):
+                water.links.new(base,link.to_socket)
     if 'aux_scene' in sc:del sc['aux_scene']
     for ob in sc.objects:
         if ob.get('weather') or ob.get('air_effect'):ob.hide_render=True

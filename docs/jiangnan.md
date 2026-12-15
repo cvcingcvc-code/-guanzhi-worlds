@@ -218,3 +218,5 @@ python3 scripts/restore.py J40
 scripts/cloud.sh scripts/river.py build/banks J-back --revision 45 --base J40 --sky jade --save
 scripts/cloud.sh scripts/berthqa.py build/banks/J45.blend build/banks/seat.json
 ```
+
+**J46 · 初滴**　墙面和石板湿，天空有雾，水面却只有风和航迹。近水一片平，船灯亮部连续，雨还没有落到河里。按秒打关键帧，在随水漂移的世界坐标上安排独立起始相位的雨圈，以凹凸节点叠在几何波与底纹上。对比[原水面](../evidence/jiangnan/J45b/J-drops.png)，[近处](../evidence/jiangnan/J46/J-drops.png)中央和右上有外环和一重弱波，[船边](../evidence/jiangnan/J46/J-wash.png)只剩一个浅圈，[东廊](../evidence/jiangnan/J46/J-back.png)不易觉察。保留扩散和衰减方式，再增加更短的波。

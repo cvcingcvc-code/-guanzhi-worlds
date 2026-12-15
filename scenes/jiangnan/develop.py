@@ -40,6 +40,9 @@ def add_layers(sc,old,opts):
     if old<45<=rev:
         from .shore import patina
         patina()
+    if old<46<=rev:
+        from .rain import rings
+        rings(sc)
 
 
 def apply(sc,opts,shots,base,signature):
