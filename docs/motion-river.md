@@ -45,3 +45,4 @@ scripts/cloud.sh scripts/reassemble.py J56 --to build/recovered-J56
 |镜头|实收帧|回读与逐帧摘要|
 |---|---|---|
 |东廊 J56|68–89|[49550615843](../evidence/motion/transfers/J56/49550615843/remote.json)|
+|东廊 J56|1–28|[49557374597](../evidence/motion/transfers/J56/49557374597/remote.json)|
