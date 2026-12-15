@@ -187,7 +187,10 @@ def compose(sc,revision,m):
     boat=group('04 · 舟')
     wave=group('05 · 水')
     embankment(quay,m)
-    crossing(crossing_set,m)
+    if revision>=1:
+        from .moon import build
+        build(crossing_set,m)
+    else:crossing(crossing_set,m)
     for side in [-1,1]:
         for i in range(1,len(QUAYS)-2):
             if i==5:continue

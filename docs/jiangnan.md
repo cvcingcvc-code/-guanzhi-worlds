@@ -10,3 +10,5 @@
 scripts/cloud.sh scripts/river.py build/start J-water --grey --save
 scripts/cloud.sh scripts/river.py build/start-color J-water J-high J-cabin
 ```
+
+**J01 · 石券桥**　J00a 的中央黑柱、河面上的桥基开口和拱肩整块灰影最明显。先按同一 6.84 米净跨拆为 27 段放射券石，拱肩石材依弧度收口，桥板逐级分开，栏杆与望柱沿坡落脚。相同机位重看 [J01](../evidence/jiangnan/J01/J-water.png)，中间只留一根石榴头，水面下延的桥墩挡住了黑缝，券弧两道。屋顶和窗仍然单调，桥洞背后还露着水面的尽头。
