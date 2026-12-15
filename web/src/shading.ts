@@ -25,7 +25,7 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
     const back=!!restored||!!bake?.fill&&!bake.fill.includes(node.name)
     const key=kind+(restored?20:back?10:0)
     if(!shared.has(key))shared.set(key,new T.ShaderMaterial({
-      defines:bake?{HAS_PLATE:1,HAS_FILL:back?1:0,QUICK:light&&kind!==1?1:0}:{},vertexColors:true,side:T.DoubleSide,uniforms:{...uniforms,...override,uKind:{value:kind}},
+      defines:bake?{HAS_PLATE:1,HAS_FILL:back?1:0,IS_BANK:river&&back&&kind===0&&bake.detail?.name==='bridge'?1:0,QUICK:light&&kind!==1?1:0}:{},vertexColors:true,side:T.DoubleSide,uniforms:{...uniforms,...override,uKind:{value:kind}},
       vertexShader:`
         #ifdef HAS_PLATE
         varying vec4 uvz;
@@ -147,6 +147,16 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
           float a=max(d-uCut.x,0.);
           return 1.-exp(-uCut.y*a*a/(a+uCut.z));
         }
+        // The background in this canal has a measured blue veil. A dark foreground
+        // silhouette in its texel cannot be the radiant colour of a fogged wall.
+        #if IS_BANK == 1
+        float spillWeight(vec3 linearRGB){
+          if(uvz.w<=33.)return 0.;
+          float air=fog(uvz.w);
+          float luma=dot(linearRGB,vec3(.213,.715,.072));
+          return smoothstep(33.,50.,uvz.w)*(1.-smoothstep(.286*air,.574*air,luma));
+        }
+        #endif
         void main(){
           #if QUICK == 1
           // The primary camera sees almost every centre fragment. Read the clean lens only across occlusions.
@@ -168,9 +178,16 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
           }
           bool local=uvz.w<3.23;
           bool blocked=inside&&nearestDelta(coord,farZ)>(local?.047:.16);
-          if(inside&&gap<.017*farZ&&!blocked){
+          bool primary=inside&&gap<.017*farZ&&!blocked;
+          float spill=0.;
+          vec3 original=vec3(0.);
+          if(primary){
             lit=textureLod(uPlate,coord.xy,uLevel).rgb;
-          }else{
+            #if IS_BANK == 1
+            original=lit;spill=spillWeight(lit);
+            #endif
+          }
+          if(!primary||spill>0.){
             vec3 mist=uRiver>.5?vec3(.447,.584,.625):
               ((uCut.x>100.&&uCut.x<200.)?vec3(.344,.433,.533):vec3(.529,.475,.429));
             lit=mix(paint*vec3(.344,.396,.476),mist,fog(distance(world,cameraPosition)));
@@ -184,10 +201,13 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
             #endif
             if(!matched){
               vec3 closest;
-              if(inside&&(local||gap>=.017*farZ)&&onSurface(coord,farZ,closest))lit=closest;
-              else if(inside&&gap<.017*farZ)lit=textureLod(uPlate,coord.xy,uLevel).rgb;
+              if(inside&&(local||gap>=.017*farZ||spill>0.)&&onSurface(coord,farZ,closest))lit=closest;
+              else if(spill==0.&&inside&&gap<.017*farZ)lit=textureLod(uPlate,coord.xy,uLevel).rgb;
             }
           }
+          #if IS_BANK == 1
+          if(primary&&spill>0.)lit=mix(original,lit,spill);
+          #endif
           #else
           vec3 normal=normalize(cross(dFdx(world),dFdy(world)));
           float elevation=max(normal.y,0.);
@@ -248,6 +268,9 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
           float divisor=max(.00001,1.-coord.z+uNear/(uFar-uNear));
           float blocker=nearestDelta(coord,divisor);
           float hidden=smoothstep(.047,.116,blocker);
+          #if IS_BANK == 1
+          mask*=1.-spillWeight(art);
+          #endif
           float cleanMatch=0.;
           #if HAS_FILL == 1
           vec2 secondary=(coord.xy-.5)*uBackScale+.5;

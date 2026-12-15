@@ -797,3 +797,35 @@ python3 web/tools/layer_review.py build/window-check build/window-check-review 7
 如用当前版本作基线，上面的命令是同版一致性检查。复现前后差别时，先从 W53 的 `e4942fe` 构建旧版 dist，再以当前版本的 JS 作为 GZ_COMPARE_BUNDLE。原始对照有各次脚本的 SHA-256。
 
 **W55 回归**　重新编译零外部导入的 WebAssembly，组件入口 714,853 字节，TypeScript 5.9.3 Bundler 与 NodeNext 两种接入均通过。测试构建与画面对照中引用的 W55 脚本摘要一致。Chromium 156 在本机环回完成[九组浏览器回归](../evidence/web/contract/browser09/viewer.json)，包括[模拟触摸](../evidence/web/contract/browser09/touch.json)、[跨源](../evidence/web/contract/browser09/foreign.json)、[切换](../evidence/web/contract/browser09/switch.json)与[销毁](../evidence/web/contract/browser09/release.json)。此处验证交互与状态，不作帧率结论。
+
+## 舟子背后的黑线 · W56–W60
+
+W55 的轻量档往画面右边移，斗笠下方会露出短黑线，跟着镜头在水巷深处滑动。另有廊柱旁细竖线、柳叶边缘不连贯。先查最影响空间判断的黑线。对照时使用 W50 的同一份资产清单。固定相机和时刻，在 Chromium 的实际画布取像。
+
+**W56**　软件渲染的远墙也靠近船体形成的深度边。主层视线被挡时，从去船后的图上查找同深度的邻点。标准档[船夫与远墙](../evidence/web/W56a/crops.png)少了几粒残影，轻量档仍有。在下一版加入独立天光图存在的限制，避免影响雪景。两次[主图](../evidence/web/W56a/relight.json)与[限制范围后](../evidence/web/W56a/guard.json)三张候选图完全相同。
+
+**W57**　WebGL 在已有的对角线上加测中心与横竖深度。轻量档黑线还在，柳梢附近的天空有额外的缺口，左边木柱上的窄线变淡。[放弃这版](../evidence/web/W57b/crops.png)，保留[试验差异](../evidence/web/W57b/quick.patch)。加大搜索范围连续两次收益有限，改查色值本身。
+
+**W58**　深度图上是雾中远墙，彩色图里却有船与人物的暗边。两张图的分辨率和滤波方式不同。依据水巷原有雾参数，过暗的岸墙改取无船、无桥的留底。只在标有桥独立层的江南镜头启用。[右移极限](../evidence/web/W58b/crops.png)的黑线明显缩短，但边缘的切换有点突兀。
+
+**W59**　改为按距离和线性亮度双重渐变。两套 WebGL 着色器都复核，[双层混合](../evidence/web/W59b/crops.png)在斗笠右侧保留较弱的檐边。检查[桥洞标准档](../evidence/web/W59c/crops.png)与[软件轻量档](../evidence/web/W59d/crops.png)，未见整段远廊或柳丝被替换。左边悬在灰墙上的细柱仍有锯齿。
+
+**W60**　单看三个位置会漏掉行进时重复的点。固定第 0 秒和 704 × 396 画布，横向参数从 0.70 走到 1.00，每次加 0.025，纵向 −0.81，推拉 −0.86。每次读 168 × 154 像素的桥下原图，另退回首点比对完整片区 SHA-256。WebGL 与软件的旧图分别重绘。下表按左上角 (436, 213) 的 16 × 18 雾中区域统计亮度低于 107 的像素累计数。这个窗口覆盖了本次行程里残影出现的位置，旁边 (454, 213) 同尺寸作参照。统计只定位差异。仍要看图确认有无误擦真实构件。
+
+|程序|原版 → 测试版|出现暗点的姿态|整段原像素|
+|---|---|---|---|
+|[WebGL W55 → W59](../evidence/web/bank/W60glass/edge.json)|86 → 9|13 → 6|[双行并排](../evidence/web/bank/W60glass/bank.png)|
+|[软件 W55 → W59](../evidence/web/bank/W60canvas/edge.json)|85 → 68|13 → 13|[双行并排](../evidence/web/bank/W60canvas/bank.png)|
+|[软件 W55 → W60](../evidence/web/bank/W60cloth/edge.json)|85 → 2|13 → 2|[双行并排](../evidence/web/bank/W60cloth/bank.png)|
+
+这次把透雾下限也移到软件路径。用显示色域近似计算，只有在另一层有对应深度时才混合它的颜色。上下两排依次是原图与候选。[东廊 960 宽三位置](../evidence/web/W60a/compare.json)与 W57 相同，[过桥 704 宽](../evidence/web/W60d/crops.png)左边的水阁轮廓仍然保留。
+
+### 第十二次五轮复盘 · W56–W60
+
+沿用 W59 的 WebGL 与 W60 的软件着色。水平移动时船后那条竖线已大幅减轻。个别姿态仍有黑点，最暗处仍能到亮度 26，不能宣称消除。下一步查前层漏光进入邻点搜索的路径，复核亮窗与柳条，按同一资产作软件与 WebGL 的比较。试验用的 W55 程序可从 289d20a 的 web 源码构建。
+
+```bash
+# 先保留前一版 web/dist 作为基线，候选脚本由当前源码输出
+node web/tests/bank.mjs build/right-arc build/candidate.js cpu
+scripts/cloud.sh web/tools/bank_review.py build/right-arc build/right-arc-review
+```

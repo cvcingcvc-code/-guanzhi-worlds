@@ -337,7 +337,8 @@ api void shade(int w,int h,float f,const float *depth,const u32 *paint,u32 *fram
                     first[ix-mw*2-2]>limit||first[ix-mw*2+2]>limit||
                     first[ix+mw*2-2]>limit||first[ix+mw*2+2]>limit){
                     if(!hidden&&valid(fill,x1,y1,backDepth,.026f))ok=0;
-                    else if(close&&relight(&main,x0,y0,z,&color)){
+                    else if((close&&relight(&main,x0,y0,z,&color))||
+                            (clouds&&!hidden&&kind==0&&z<.100f&&relight(fill,x1,y1,z,&color))){
                         ++edgeHit;frame[k]=color|0xff000000u;continue;
                     }
                 }
@@ -358,6 +359,29 @@ api void shade(int w,int h,float f,const float *depth,const u32 *paint,u32 *fram
                 // Approximate camera-space attenuation for geometry hidden from both bakes.
                 float a=q*(1+.5f*q);
                 color=mix(color,sky,(u32)(255*a/(1+a)));
+            }
+            // Distant fog on the opposite bank sets a lower bound on luminance.
+            // Work in display bytes here, with the same transfer curve as spillWeight in GLSL.
+            if(ok&&kind==0&&!hidden&&clouds&&z>0.f&&z<1.f/33.f){
+                float distance=1.f/z;
+                float r=big(0.f,distance-fogStart);
+                float q=fogGain*r*r/(r+fogLength);
+                float a=q*(1.f+.5f*q);
+                float veil=__builtin_sqrtf(a/(1.f+a));
+                float luma=(54*(color&255)+183*((color>>8)&255)+19*((color>>16)&255))*(1.f/256.f);
+                if(luma<204.f*veil&&veil>0.f){
+                    u32 candidate;
+                    int matched=valid(fill,x1,y1,z,.026f);
+                    if(matched)candidate=linear(fill,x1,y1);
+                    else matched=relight(fill,x1,y1,z,&candidate);
+                    if(matched){
+                        float u=clip((distance-33.f)/17.f);
+                        float t=clip((204.f-luma/veil)/58.f);
+                        float amount=u*u*(3.f-2.f*u)*t*t*(3.f-2.f*t);
+                        color=mix(color,candidate,(u32)(256.f*amount));
+                        if(amount>.5f){--covered;++secondHit;}
+                    }
+                }
             }
             frame[k]=0xff000000u|color;
             // Save the diagnostic contributions with the colour. Some edge pixels
