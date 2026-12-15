@@ -9,7 +9,7 @@
 - [网页 W80](docs/realtime.md#第十六次五轮复盘--w76w80)双景六镜、两档 GLB，东廊和过桥已换成 J133、J134。[组件 ZIP](showcase/web/)已逐项回读，[51 项资源](evidence/web/rebuild/W80/check.json)重建一致，九组浏览器测试通过。[展页](docs/exhibition.md) F11 以十一张静帧、试剪和本版组件完成四种尺寸预检。全片后复测整站、加载和帧率。
 - [结构与灰模](showcase/breakdown/)、[材质](docs/materials.md)、[声轨](docs/music.md)、[实剪](docs/edit.md)、[答辩 D06](docs/defense.md)、[作品集 Q05](docs/portfolio.md)、[分工与追问](docs/interview.md)。两本均为可复开校样。
 
-[12 份 Blender 工程](showcase/editable/)已从独立对象库和当前检出各恢复一次，逐字节相同。[11 张直出与 1,008 个相机时间点](showcase/editable/poses.json)均已复查。
+[12 份 Blender 工程](showcase/editable/)已从独立对象库和当前检出各恢复一次，逐字节相同。[11 张直出与 1,008 个相机时间点](showcase/editable/poses.json)均已复查。[工程包](showcase/delivery/)解压后再次逐一复开，回执一致。
 
 ## 当前执行
 

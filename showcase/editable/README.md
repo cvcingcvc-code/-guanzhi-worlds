@@ -63,3 +63,5 @@ scripts/cloud.sh scripts/edition.py build/independent --verify-to build/independ
 在本次回读中又用普通路径将全部工程恢复到 `build/from-current`。十二份工程与 `build/from-archive` 下对应的十二份均为不同文件，逐字节比较一致。两套清单除来源字段外完全相同。
 
 常规取回与独立取回都由脚本新建输出目录。已有同名目录会拒绝写入。重做时请改用没有占用的路径，保留已编辑的副本。
+
+一次交付全部工程的打包与解压复验见[云端交付](../delivery/)。
