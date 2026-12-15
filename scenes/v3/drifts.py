@@ -99,3 +99,63 @@ def scattered(sc):
         for a,b in ((10.21,24.81),(35.03,43.51)):
             bank(apron,snow,(s*a,-24.179,8.096),(s*b,-24.179,8.096),1.178,.225,s+a,6)
     apron.finish('墙根与御路 · 风积雪',g)
+
+def worn(sc):
+    """Fill the floating 93 mm kerbs, break up the path and push snow off the tread centres."""
+    from random import Random
+    from math import pi
+    rng=Random(111)
+    snow=bpy.data.materials['snow']
+    stone=bpy.data.materials['stone']
+    g=bpy.data.collections['20 · 残雪与风积']
+    curb=Mesh()
+    chunks=Mesh()
+    banks=Mesh()
+    for s in (-1,1):
+        for start,end,x0,x1 in [(-278,-158,13,13),(-158,-85,13,20),(-65,-44.7,20,30)]:
+            for a in (-1,1):
+                for u in [-.145,.145]:
+                    curb.strip([[(s*x+a*3.95+u,y,z) for z in [-.069,.093]] for x,y in [(x0,start),(x1,end)]],stone)
+            for u in (-.145,.145):
+                curb.strip([[(s*6+u,y,z) for z in [-.069,.093]] for y in (start,end)],stone)
+        for start,end in [(-231,-166.9),(-145,-85),(-65,-44.92)]:
+            for j in range(round((end-start)*5.72)):
+                cy=rng.uniform(start,end)
+                cx=s*(4.734+.756*field(cy,4.76*s,.33)+rng.uniform(-1.29,1.257))
+                r=rng.uniform(.019,.21)*(.833+.45*field(cx,cy))
+                for k in range(rng.randint(2,6)):
+                    pos=V((cx+rng.gauss(0,.204),cy+rng.gauss(0,.356),.034))
+                    rad=r*(1 if not k else rng.uniform(.156,.535))
+                    # A broken rim, plus a flatter wet core in contact with the paving.
+                    edge=[V((cos(i*pi/4)*rad*.831,sin(i*pi/4)*rad*1.267,0))*rng.uniform(.5,1.4) for i in range(8)]
+                    chunks.strip([[pos+v*u+Z*dz for v in edge] for u,dz in
+                                  [(1,-.007),(.861,.003+.091*rad),(.04,.004+.134*rad)]],snow,True,True)
+        for x0 in (0,-20,20):
+            rows=[]
+            for j in range(141):
+                t=(j-70)/70
+                y=-75+t*10
+                z=.045+1.46*max(0,1-t*t)**1.28
+                x=x0+s*(6.25 if x0==0 else 3.153)
+                w=(.864 if x0==0 else 1.017)*(1+.473*field(x,y,.58))
+                row=[]
+                for k in range(12):
+                    gk=k/11
+                    dx=.284-w*gk*2
+                    f=field(x+dx*s,y,2.46)
+                    dz=(.076+.083*field(x+dx*s,y,.74)+.043*f)*exp(-5.46*(gk-.236)**2)-.013
+                    if k in (0,11): dz=-.028
+                    row.append((x+dx*s,y,z+dz))
+                rows.append(row if s<0 else row[::-1])
+            banks.strip(rows,snow,smooth=True)
+    for obj in g.objects:
+        if not obj.name.startswith('阴阶'): continue
+        for v in obj.data.vertices:
+            q=v.co+obj.location
+            d=min(abs(abs(q.x)-6.27),abs(abs(q.x)-30.01)*.76)
+            if d>2.91: continue
+            v.co.z-=max(0,.052*(1-(d/2.91)**2)+.072*field(q.x,q.y,1.86))
+        obj.data.update()
+    curb.finish('实砌 · 道牙',g)
+    chunks.finish('融雪 · 碎缘',g)
+    banks.finish('临水 · 桥面留雪',g)
