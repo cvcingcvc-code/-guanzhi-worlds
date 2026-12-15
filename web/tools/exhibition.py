@@ -55,7 +55,7 @@ def stage(destination):
         files[name]=dict(size=size,alpha=alpha,bytes=len(data),sha256=hashlib.sha256(data).hexdigest(),
                          source=str(path.relative_to(ROOT)),png=row['sha256'])
     checks=[]
-    for prefix,plate in [('court','snow/Aprint'),('canal','river/J56print')]:
+    for prefix,plate in [('court','snow/Aprint'),('canal','river/J91print')]:
         finished,=inspect(ROOT/'showcase/stills'/plate)
         for kind in ('old','model'):
             key=prefix+'-'+kind

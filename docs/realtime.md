@@ -669,3 +669,30 @@ node web/tests/profile.mjs build/check47-profile stern light 704 16 manual
 node web/tests/kernel.mjs build/compare47-arch build/W47.wasm arch standard 960 8
 node web/tests/kernel.mjs build/compare47-tea build/W47.wasm tea standard 960 8
 ```
+
+## W48 · 东廊的斗笠与桥后窗
+
+前层的软边已经在 W44 复核，仍有三个接缝需要核对。柳枝换到新雾以后后层是否透出亮边，拱下能否看见另一条石边，橹杆靠水部分是否拖线。先统一空气。新旧前、后、天空全部换用同机位从 Cycles 回读的三张光照，保留相同 GLB、雨量、时间和三组位姿。原版在上，候选在下，左、中、右依次是左端、中位和右端。
+
+|[标准档软件绘制](../evidence/web/W48a/compare.json)|[轻档 WebGL](../evidence/web/W48b/compare.json)|
+|---|---|
+|![东廊标准](../evidence/web/W48a/crops.png)|![东廊轻档](../evidence/web/W48b/crops.png)|
+
+斗笠的竹边和透窗保留，新版后景蓝色更连贯，桥底斜线还有细碎暗点。向右移动，蓬后橹尖旁还有断线。保留新空气，另查桥与水。
+
+## W49 · 分开听雨桥的四层光
+
+三个问题是拱砖边是否错位，篷口与斗笠之间能否见到窗格，远墙上是否重复映出船夫。把 J92 的宽幅去桥、宽幅带桥、原焦段全景及天光成套接回过桥视角，构图、时间、模型与天气控制固定。
+
+|[标准档软件绘制](../evidence/web/W49a/compare.json)|[轻档 WebGL](../evidence/web/W49b/compare.json)|
+|---|---|
+|![过桥标准](../evidence/web/W49a/crops.png)|![过桥轻档](../evidence/web/W49b/crops.png)|
+
+新图在拱下保住青灰色空气，暖窗没有随明度变化淹没。没有出现第二个船身。轻档端点在帽沿左侧可见短线，换空气不能消去几何边附近的残迹。取新版。J91 和 J92 重新从存档提取，分别对照 J56 和 J82，顶点、面、中心视域、移动视域、连通块五份原始数组逐字节一致，重打包保留工程来源。W49 构建核对 49 项资源，12,492,864 字节。这个数含六镜双档和静态图，首屏只加载一镜一档。
+
+```bash
+web/tools/relight.sh build/new-river J91front J92front J91sky J92sky J91 J92 J92quay
+# 用换版前的 dist 做基准。每一组 relight.json 内记录 JS、GLB、候选层和六张实拍的摘要。
+node web/tests/relight.mjs build/W48a stern build/airmaps/J91 cpu standard 960 front back sky
+node web/tests/relight.mjs build/W49b arch build/airmaps/J92 webgl light 704 front back detail sky
+```

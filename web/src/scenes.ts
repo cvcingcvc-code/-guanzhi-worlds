@@ -56,11 +56,11 @@ export const shots:Record<ShotId,Shot>={
     fog:[2.4,.003279,87]
   },
   stern:{
-    ...canal,hidden:[...canal.hidden,'arcade'],clouds:true,scene:'river',name:'东廊听雨',source:'J56',description:'从东岸廊下望出去，灯影在橹后慢慢散开。',
+    ...canal,hidden:[...canal.hidden,'arcade'],clouds:true,scene:'river',name:'东廊听雨',source:'J91',description:'从东岸廊下望出去，灯影在橹后慢慢散开。',
     travel:[.58,.44,.56],near:.12,weather:.36
   },
   arch:{
-    ...canal,hidden:[...canal.hidden,'bridge'],detail:'bridge',clouds:true,scene:'river',name:'桨声过拱',source:'J82',description:'柳梢垂到石拱上，船夫的斗笠在远窗前划出一道剪影。',
+    ...canal,hidden:[...canal.hidden,'bridge'],detail:'bridge',clouds:true,scene:'river',name:'桨声过拱',source:'J92',description:'柳梢垂到石拱上，船夫的斗笠在远窗前划出一道剪影。',
     travel:[.64,.55,.63],near:.12,weather:.28
   },
   tea:{

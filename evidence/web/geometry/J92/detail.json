@@ -1,0 +1,110 @@
+{
+  "project": "J92",
+  "asset": "c4cca21c2b1fd4b8d464b6261002c6909d1478256f002457781b3a088a304f27",
+  "frame": 84,
+  "camera": "J-archway",
+  "eye": [
+    -2.4201250076293945,
+    -7.131750106811523,
+    1.2359999418258667
+  ],
+  "rotation": [
+    1.619869351387024,
+    1.4923314139991817e-08,
+    -0.26978570222854614
+  ],
+  "focal_mm": 25.874399185180664,
+  "input_image": "e14a38cb8acb3ec8d4da8b9e570e5f2bfbc2b70d2482eb65a7ec71463f80b3b4",
+  "scale": 0.8,
+  "omitted": [
+    "boat",
+    "willow",
+    "lantern",
+    "wares"
+  ],
+  "source": "evidence/web/light/J92",
+  "version": "R04",
+  "grade": {
+    "mix": 0.409,
+    "gate": 19.0,
+    "limit": 8.0,
+    "protection": 0.675,
+    "curves": [
+      [
+        4,
+        15,
+        35,
+        64,
+        104,
+        159,
+        211,
+        243,
+        255
+      ],
+      [
+        6,
+        19,
+        43,
+        75,
+        116,
+        167,
+        211,
+        241,
+        254
+      ],
+      [
+        11,
+        25,
+        48,
+        81,
+        121,
+        165,
+        207,
+        234,
+        250
+      ]
+    ],
+    "centre": [
+      0.55,
+      0.568
+    ],
+    "corners": 0.157,
+    "saturation": 0.898,
+    "warm": [
+      1.066,
+      1.034,
+      1.007
+    ],
+    "wood": [
+      18.2,
+      10.44,
+      7.1
+    ]
+  },
+  "pillow": "13.0.0",
+  "libwebp": "1.6.0",
+  "files": {
+    "back": {
+      "size": [
+        1024,
+        576
+      ],
+      "q": 90,
+      "bytes": 73970,
+      "sha256": "a8a755557efdd8c0102b85ef29fb1bb5fc616b3dee0e40112693fb6dc2b2971f",
+      "mean_absolute_error": 1.5733,
+      "p99": 8
+    },
+    "back-light": {
+      "size": [
+        688,
+        387
+      ],
+      "q": 82,
+      "bytes": 28038,
+      "sha256": "f3ed6fc3b53f5eb7957d55ffeb05ed710e20e851db0b5edecd956031c40d8fa0",
+      "mean_absolute_error": 2.2183,
+      "p99": 11
+    }
+  }
+}

@@ -86,7 +86,7 @@ await mkdir(join(target,'films'),{recursive:true})
 if(study)await movie('reel','雁过宫门 · 七秒试片','../evidence/motion/S70')
 else{
   await movie('reel','观止·山河','../showcase/films/reel')
-  for(const [key,id] of Object.entries({A:'axis',B:'gallery',C:'lantern',J90:'tea',J82:'arch',J56:'stern'})){
+  for(const [key,id] of Object.entries({A:'axis',B:'gallery',C:'lantern',J90:'tea',J92:'arch',J91:'stern'})){
     await movie(id,artwork[id].name,'../showcase/films/'+key)
   }
 }
