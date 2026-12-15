@@ -274,3 +274,5 @@ scripts/cloud.sh scripts/receive.py J50 49544811295 88dee9d250c66ac8a4270d9826a7
 |![贴拱](../evidence/jiangnan/J51/J-archway-0168.png)|![抵边](../evidence/jiangnan/J53/J-archway-0168.png)|![离拱](../evidence/jiangnan/J55/J-archway-0168.png)|
 
 两次取景都把船留在框内，但仅看矩形边界会漏掉斗笠和拱券的重叠。桥下选 J55，东廊选 J54。保留两条独立轨道与同一艘船的连续里程。下一步检验细雨、拱洞遮挡、泊位与镜头稳定性，再定成片的雨量。
+
+**J56 · 廊下细雨**　近处粗滴像雪、白墙上有黑点、窄雨线在低采样下可能忽明忽暗。选雨线宽度，保持每条雨的中心、速度、起点和檐下避让，宽度收至原先的 43.8%，透明混合权重改为 0.0746。东廊[起](../evidence/jiangnan/J56/J-stern-0001.png)、[中](../evidence/jiangnan/J56/J-stern-0084.png)、[末](../evidence/jiangnan/J56/J-stern-0168.png)对比 J52 前两张和 J54 末张，天上少了两处短黑痕。水波和船身的倒影仍比雨线好读。缩图几乎看不出雨，只作候选，回看高清原片和连续帧再判断。

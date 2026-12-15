@@ -46,6 +46,9 @@ def add_layers(sc,old,opts):
     if old<48<=rev:
         from .rain import drizzle
         drizzle(sc,rev>=49)
+    if old<56<=rev:
+        from .rain import fine_mist
+        fine_mist(sc)
 
 
 def apply(sc,opts,shots,base,signature):

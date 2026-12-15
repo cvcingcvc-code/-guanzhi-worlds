@@ -161,3 +161,24 @@ def drizzle(sc,short=False):
             ob.keyframe_insert('location',frame=f)
         for fc in ob.animation_data.action.fcurves:
             for point in fc.keyframe_points:point.interpolation='LINEAR'
+
+
+def fine_mist(sc):
+    """Keep the same falling paths. Narrow both sides about each projected ribbon centre."""
+    import numpy as np
+    for ob in sc.objects:
+        if not ob.get('air_effect') or not ob.name.startswith('余雨 · '):continue
+        mesh=ob.data
+        vertices=np.empty(len(mesh.vertices)*3,dtype='float32')
+        mesh.vertices.foreach_get('co',vertices)
+        pair=vertices.reshape(-1,2,3)
+        centres=pair.mean(axis=1,keepdims=True)
+        pair[:]=centres+(pair-centres)*.438
+        mesh.vertices.foreach_set('co',vertices)
+        mesh.update()
+        ob['width_ratio']=.438
+    mat=bpy.data.materials['雨丝 · 水天']
+    mix=next(n for n in mat.node_tree.nodes if n.type=='MIX_SHADER')
+    power=mix.inputs[0].links[0].from_node
+    if power.operation!='MULTIPLY':raise ValueError('No streak opacity')
+    power.inputs[1].default_value=.0746
