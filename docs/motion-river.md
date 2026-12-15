@@ -67,6 +67,7 @@ scripts/cloud.sh scripts/reassemble.py J56 --to build/recovered-J56
 |茶席 J90|68–84|[49653047040](../evidence/motion/transfers/J90/49653047040/remote.json)|
 |东廊蓑衣 J133|1–33|[49641944511](../evidence/motion/transfers/J133/49641944511/remote.json)|
 |东廊蓑衣 J133|34–59|[49648058531](../evidence/motion/transfers/J133/49648058531/remote.json)|
+|东廊蓑衣 J133|60–87|[49657269537](../evidence/motion/transfers/J133/49657269537/remote.json)|
 
 ### 退回 J70 运镜 · 右侧券石随船亮起
 
