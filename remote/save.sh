@@ -24,6 +24,7 @@ git push origin "$tip:$ref"
 echo "SNAPSHOT=$tip"
 # Check all output bytes in an independent clone before reporting success.
 dest="$RUNNER_TEMP/check-readback"
-git clone --depth 1 --single-branch --branch codex/s03-evidence "https://github.com/$GITHUB_REPOSITORY.git" "$dest"
+git clone --depth 1 --filter=blob:none --sparse --single-branch --branch codex/s03-evidence "https://github.com/$GITHUB_REPOSITORY.git" "$dest"
+git -C "$dest" sparse-checkout set "$out"
 ( cd "$dest/$out" && sha256sum -c SHA256SUMS )
 echo "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$tip/$out" >> "$GITHUB_STEP_SUMMARY"

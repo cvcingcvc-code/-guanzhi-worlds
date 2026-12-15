@@ -33,6 +33,7 @@ def main():
     p.add_argument('--width',type=int)
     p.add_argument('--samples',type=int)
     p.add_argument('--bounces',type=int)
+    p.add_argument('--limit-seconds',type=int,help='Wrap up between frames, reserving time for verification')
     a=p.parse_args()
     folder=a.folder.resolve()
     folder.mkdir(parents=True,exist_ok=True)
@@ -107,8 +108,12 @@ def main():
             done[f]=row
     save_log()
     print('READY',key,'reuse',len(done),'pending',len(set(chosen)-set(done)),flush=True)
+    recent=[]
     for f in chosen:
         if f in done:continue
+        if recent and a.limit_seconds and time.perf_counter()-start+max(recent[-3:])*1.23>=a.limit_seconds:
+            print('TIME BUDGET',key,'saved through',last,flush=True)
+            return
         if (folder/'finish-current').is_file():
             print('CLOSED after verified frames:',len(done),flush=True)
             return
@@ -119,6 +124,7 @@ def main():
             os.rename(png,receipts/(stem+'-partial-'+str(time.time_ns())+'.png'))
         sc.frame_set(f)
         bpy.context.view_layer.update()
+        began=time.perf_counter()
         temp=receipts/(stem+'-'+str(time.time_ns())+'.tmp')
         with temp.open('x') as fp:capture(sc,folder,stem,fp)
         row=json.loads(temp.read_text())
@@ -126,6 +132,8 @@ def main():
         write(receipts/f'frame-{f:04}.json',row)
         done[f]=row
         save_log()
+        recent.append(time.perf_counter()-began)
+        last=f
     print('DONE',key,len(done),'total',round(time.perf_counter()-start,3),flush=True)
 
 
