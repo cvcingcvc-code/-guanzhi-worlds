@@ -71,6 +71,11 @@ def build(sc):
     leading_edge.parent=root
     stamp('首波 · 劈水',leading_edge,water,(3.278,3.368),leading)
     tail=attach('尾迹 · 缓转',None,g)
+    place_trail(root,tail)
+    stamp('尾波 · 两翼',tail,water,(2.543,3.637),transom,(304,412))
+
+
+def place_trail(root,tail):
     # A retarded heading keeps the back of the packet closer to the historical course.
     length,data=route()
     offset=root['arc_offset_m']
@@ -91,7 +96,6 @@ def build(sc):
         tail.keyframe_insert('location',frame=f)
         tail.keyframe_insert('rotation_euler',index=2,frame=f)
     smooth(tail)
-    stamp('尾波 · 两翼',tail,water,(2.543,3.637),transom,(304,412))
 
 
 def wash(x,y):
@@ -101,15 +105,19 @@ def wash(x,y):
     return ripples+hollow
 
 
-def paddle(sc):
+def paddle(sc,update=False):
     """Rotate a compact pressure patch at the intersection of the actual sweep and calm water."""
     from mathutils import Euler,Matrix
     from .ferryman import PIN,staff
     from .scull import phase
     water=sc.objects['河面 · 长短波']
     root=sc.objects['乌篷 · 船体轴']
-    driver=attach('橹花 · 水线',None,water.users_collection[0])
-    mod=stamp('橹花 · 入水',driver,water,(.856,.856),wash,(104,104),.067)
+    if update:
+        mod=water.modifiers['橹花 · 入水']
+        driver=mod.texture_coords_object
+    else:
+        driver=attach('橹花 · 水线',None,water.users_collection[0])
+        mod=stamp('橹花 · 入水',driver,water,(.856,.856),wash,(104,104),.067)
     curves=root.animation_data.action.fcurves
     def data(prop,f):
         return [curves.find(prop,index=i).evaluate(f) for i in range(3)]
@@ -127,3 +135,10 @@ def paddle(sc):
         mod.keyframe_insert('strength',frame=f)
     smooth(driver)
     smooth(water)
+
+
+def restation(sc,offset):
+    from .voyage import set_boat
+    set_boat(sc,offset)
+    place_trail(sc.objects['乌篷 · 船体轴'],sc.objects['尾迹 · 缓转'])
+    paddle(sc,update=True)

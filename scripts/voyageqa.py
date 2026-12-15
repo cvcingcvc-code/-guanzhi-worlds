@@ -12,7 +12,8 @@ def bank_tree(sc):
     dg=bpy.context.evaluated_depsgraph_get()
     verts,tri=[],[]
     extent=8.
-    for name in ('01 · 岸石','03 · 水阁'):
+    for name in ('01 · 岸石','03 · 水阁','46 · 汀草','47 · 埠上人家'):
+        if name not in bpy.data.collections:continue
         for original in bpy.data.collections[name].all_objects:
             if original.type!='MESH' or original.hide_render:continue
             ob=original.evaluated_get(dg)
@@ -35,7 +36,24 @@ def bank_tree(sc):
     return BVHTree.FromPolygons(verts,tri,all_triangles=True),extent
 
 
-def measure(path):
+def coverage(sc,dg,points):
+    # Normalized picture edges. Includes submerged samples, clothing, and the moving paddle.
+    c=sc.camera
+    pose=c.evaluated_get(dg)
+    mat=np.asarray(pose.calc_matrix_camera(dg,x=sc.render.resolution_x,y=sc.render.resolution_y)
+                   @pose.matrix_world.inverted())
+    clip=points@mat[:,:3].T+mat[:,3]
+    uv=clip[:,:2]/clip[:,3:]*.5+.5
+    a,b=uv.min(axis=0)
+    e,f=uv.max(axis=0)
+    hat=sc.objects['舟子 · 箬笠'].evaluated_get(dg)
+    xyz=coords(hat,Matrix.Identity(4)).mean(axis=0)
+    q=mat[:,:3]@xyz+mat[:,3]
+    h=q[:2]/q[3]*.5+.5
+    return [a,b,1.-e,1.-f,h[0],h[1],clip[:,3].min()]
+
+
+def measure(path,framing=False):
     sc=reopen(path.resolve())
     sc.frame_set(84)
     tree,x_edge=bank_tree(sc)
@@ -52,12 +70,14 @@ def measure(path):
     model=np.concatenate(fixed)
     results=[]
     collisions=[]
+    guide=[]
     for frame in range(sc.frame_start,sc.frame_end+1):
         sc.frame_set(frame)
         dg=bpy.context.evaluated_depsgraph_get()
         pose=np.array(root.matrix_world)
         p=np.concatenate([model@pose[:3,:3].T+pose[:3,3]]+[coords(ob.evaluated_get(dg),Matrix.Identity(4))
                           for ob in moving])
+        if framing:guide.append(coverage(sc,dg,p))
         x,y,z=p.T
         if np.abs(y).max()>22 or z.max()>2.7:raise ValueError('Outside bank corridor')
         # Inset the designed elliptical opening by 50 mm for stone facets, joints and bevels.
@@ -87,12 +107,23 @@ def measure(path):
                 overlap=collisions,slowest_mps=float(vel.min()),fastest_mps=float(vel.max()),
                 length_m=float(vel.sum()/sc.render.fps),arch_frames=len(a))
     ok=not collisions and (not a or min(a)>.046) and limits['bank_m_capped_at_046']>.046 and vel.min()>.0
+    picture={}
+    if guide:
+        uv=np.asarray(guide)
+        edges=['left','bottom','right','top']
+        guide_min=dict(zip(edges,uv[:,:4].min(axis=0).tolist()))
+        print(guide_min,flush=True)
+        picture={'edges':edges,'closest_to_edges':guide_min,
+                 'columns':edges+['hat_u','hat_v','least_forward_depth_m'],
+                 'origin':'lower left, normalized frame, no occlusion test',
+                 'guide':uv.round(7).tolist()}
+        ok=ok and uv[:,6].min()>sc.camera.data.clip_start and (uv[:,4:6]>0).all() and (uv[:,4:6]<1).all()
     print(limits,flush=True)
-    return dict(project=sha(path),limits=limits,passed=bool(ok),bank_threshold=x_edge,
+    return dict(project=sha(path),limits=limits,passed=bool(ok),bank_threshold=x_edge,framing=picture,
                 columns=['frame','x','y','z','inset_arch_margin_m','bank_nearest_sample_up_to_046_m'],poses=results)
 
 
 if __name__=='__main__':
-    report=measure(Path(sys.argv[1]))
+    report=measure(Path(sys.argv[1]),'--frame-guide' in sys.argv)
     with Path(sys.argv[2]).open('x') as fp:print(json.dumps(report,ensure_ascii=False),file=fp)
     if not report['passed']:raise ValueError(report['limits'])

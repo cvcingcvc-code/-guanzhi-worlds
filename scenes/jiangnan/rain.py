@@ -78,3 +78,85 @@ def rings(sc,shower=False):
     next(n for n in a.nodes if n.type=='OUTPUT_MATERIAL').location.x=2551
     a.feed(a.bs,'Normal',bump.outputs['Normal'])
     mat['rain']='wavefront in metres, seconds keyed at 24 fps'
+
+
+def streak_material(sc,strength):
+    from palette import finish
+    mat=finish('雨丝 · 水天',(.454,.56,.61),.24)
+    mat.cycles.emission_sampling='NONE'
+    a=Surface(mat)
+    tree=a.tree
+    out=next(n for n in a.nodes if n.type=='OUTPUT_MATERIAL')
+    a.nodes.remove(a.bs)
+    sky=a.create('Emission',615,258)
+    a.feed(sky,0,(.635,.851,.93,1.))
+    a.feed(sky,1,1.04)
+    transparent=a.create('BsdfTransparent',625,512)
+    shade=a.create('MixShader',908,211)
+    a.feed(shade,1,transparent.outputs[0])
+    a.feed(shade,2,sky.outputs[0])
+    a.feed(out,'Surface',shade.outputs[0])
+    z=a.create('SeparateXYZ',-1360,551)
+    a.feed(z,0,a.pt)
+    camera=a.create('CameraData',-1710,-416)
+    # Let individual drops disappear at the water, before the lens and inside the cabin.
+    ground=remap(a,z.outputs[2],.041,.235,0.,1.,-1098,644)
+    close=remap(a,camera.outputs['View Distance'],.946,2.481,.0,1.,-1061,-266)
+    far=remap(a,camera.outputs['View Distance'],14.71,31.,1.,0.,-1055,-583)
+    bounds=a.math('MULTIPLY',close,far,-689,-482)
+    boat=a.create('TexCoord',-1940,1300)
+    boat.object=sc.objects['乌篷 · 船体轴']
+    positive=a.create('VectorMath',-1678,1379)
+    positive.operation='ABSOLUTE'
+    a.feed(positive,0,boat.outputs['Object'])
+    local=a.create('SeparateXYZ',-1455,1386)
+    a.feed(local,0,positive.outputs[0])
+    hold=remap(a,local.outputs[0],.713,.915,0,1,-1218,1210)
+    length=remap(a,local.outputs[1],2.74,2.964,0,1,-1218,1671)
+    sail=remap(a,local.outputs[2],1.803,1.934,0,1,-815,1513)
+    edge=a.math('MAXIMUM',hold,length,-809,991)
+    shelter=a.math('MAXIMUM',edge,sail,-542,1273)
+    level=a.math('MULTIPLY',ground,shelter,-268,756)
+    power=a.math('MULTIPLY',level,bounds,88,402)
+    a.feed(shade,0,a.math('MULTIPLY',power,strength,334,657))
+    return mat
+
+
+def drizzle(sc,strength=.176,density=.279):
+    """An open-air curtain downriver and beyond the bridge. No film-plane overlay."""
+    from meshkit import X,Y,Z,V,group,Mesh
+    from random import Random
+    from math import sin,cos
+    g=group('93 · 细雨')
+    rng=Random(45508)
+    mat=streak_material(sc,strength)
+    for i,(vx,vz) in enumerate([(.537,-3.46),(.438,-4.311),(.664,-4.62)]):
+        velocity=V((vx,0.,vz))
+        k=Mesh()
+        for lo,hi,reach in ((-18.47,3.472,4.426),(6.531,18.35,4.181)):
+            height=11.-7.12*vz
+            count=round((hi-lo)*reach*2*height*density/3)
+            for j in range(count):
+                y=rng.uniform(lo,hi)
+                ground=rng.uniform(-reach,reach)
+                z=rng.uniform(0.,height)
+                p=V((ground+z*vx/vz,y,z))
+                tail=velocity*rng.uniform(.015,.024)
+                theta=rng.uniform(-1.026,1.16)
+                side=(X*cos(theta)+Y*sin(theta))*rng.uniform(.0027,.0059)
+                k.strip([[p+tail*t-side*w,p+tail*t+side*w] for t,w in
+                        ((-.5,.06),(-.24,.891),(.235,1.),(.5,.153))],mat)
+        ob=k.finish('余雨 · 斜丝 '+str(i+1),g,center=False)
+        ob['air_effect']=True
+        ob['speed_mps']=list(velocity)
+        ob['exposure_approx_s']=[.015,.024]
+        ob.visible_diffuse=False
+        ob.visible_glossy=False
+        ob.visible_shadow=False
+        ob.visible_transmission=False
+        ob.visible_volume_scatter=False
+        for f in (0,169):
+            ob.location=velocity*((f-1)/24)
+            ob.keyframe_insert('location',frame=f)
+        for fc in ob.animation_data.action.fcurves:
+            for point in fc.keyframe_points:point.interpolation='LINEAR'

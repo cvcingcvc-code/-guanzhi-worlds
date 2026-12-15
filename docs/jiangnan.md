@@ -222,3 +222,5 @@ scripts/cloud.sh scripts/berthqa.py build/banks/J45.blend build/banks/seat.json
 **J46 · 初滴**　墙面和石板湿，天空有雾，水面却只有风和航迹。近水一片平，船灯亮部连续，雨还没有落到河里。按秒打关键帧，在随水漂移的世界坐标上安排独立起始相位的雨圈，以凹凸节点叠在几何波与底纹上。对比[原水面](../evidence/jiangnan/J45b/J-drops.png)，[近处](../evidence/jiangnan/J46/J-drops.png)中央和右上有外环和一重弱波，[船边](../evidence/jiangnan/J46/J-wash.png)只剩一个浅圈，[东廊](../evidence/jiangnan/J46/J-back.png)不易觉察。保留扩散和衰减方式，再增加更短的波。
 
 **J47 · 雨痕跟着流向走**　上一轮近处的环间距太大，细雨只有一种尺寸、同一扩散周期，倒影边少了被扰动的痕迹。第二组以 0.979 s 周期和更短的波长错开。固定镜位看 [80 帧](../evidence/jiangnan/J47b/J-drops-0080.png)、[84 帧](../evidence/jiangnan/J47/J-drops.png) 和 [88 帧](../evidence/jiangnan/J47b/J-drops-0088.png)。中间一滴从小圈扩成大环，中心跟着水流微移，桩子的黑影依然完整。保留这一版。[船边](../evidence/jiangnan/J47/J-wash.png)可见散点，[远处](../evidence/jiangnan/J47/J-back.png)仍很轻。下一步试空中细雨。
+
+**J48 · 细雨落入镜头**　上一轮近水已有雨圈，离开水面仍觉空气静止，石桥画面也缺少前景的运动。沿直河段做三组轻微倾斜、速度各异的立体雨丝，让它们在水面前淡出，避开桥洞和船篷。看[东廊](../evidence/jiangnan/J48/J-back.png)右下和[舟边](../evidence/jiangnan/J48/J-wash.png)橹上方，前者在深水上过亮，后者近看像白短棒。看过[固定种子差分](../evidence/jiangnan/J48/streaks.json)后，保留三维运动和遮挡，下一步缩短、减淡并略加密度。一并将船、延迟尾迹和橹花重定位到同一段水巷的上游，以复查桥下对比。

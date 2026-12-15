@@ -43,6 +43,9 @@ def add_layers(sc,old,opts):
     if old<46<=rev:
         from .rain import rings
         rings(sc,rev>=47)
+    if old<48<=rev:
+        from .rain import drizzle
+        drizzle(sc)
 
 
 def apply(sc,opts,shots,base,signature):
@@ -51,7 +54,9 @@ def apply(sc,opts,shots,base,signature):
     if old<30 or old>opts.revision or settings['grey'] or sc.name.split(' ')[0]!=base:
         raise ValueError((sc.name,base,old))
     if opts.station!=settings['station']:
-        raise ValueError('Base pose on a different reach of the canal')
+        from .wake import restation
+        restation(sc,opts.station)
+        settings['station']=opts.station
     town_plan()
     sc.name=opts.id+' · 烟雨江南'
     sc.render.resolution_x=opts.width
