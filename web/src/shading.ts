@@ -1,0 +1,65 @@
+import * as T from 'three'
+
+/** The colour-only GLB remains useful as a standalone model. Render its geometry in world space here. */
+export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:boolean) {
+  const uniforms={
+    uClock:{value:0},uRiver:{value:river?1:0},uWeather:{value:1},
+    uEye:{value:camera.position.clone()}
+  }
+  const replaced=new Set<T.Material>()
+  const shared=new Map<number,T.ShaderMaterial>()
+  root.traverse(node=>{
+    if(!(node instanceof T.Mesh))return
+    const kind=node.name==='water'?1:node.name==='lantern'?2:node.name==='hills'?3:0
+    const prev=Array.isArray(node.material)?node.material:[node.material]
+    prev.forEach(mat=>replaced.add(mat))
+    if(!shared.has(kind))shared.set(kind,new T.ShaderMaterial({
+      vertexColors:true,side:T.DoubleSide,uniforms:{...uniforms,uKind:{value:kind}},
+      vertexShader:`
+        varying vec3 paint;
+        varying vec3 world;
+        void main(){
+          vec4 p=modelMatrix*vec4(position,1.);
+          world=p.xyz;
+          paint=color;
+          gl_Position=projectionMatrix*viewMatrix*p;
+        }`,
+      fragmentShader:`
+        uniform float uRiver,uWeather,uClock,uKind;
+        uniform vec3 uEye;
+        varying vec3 paint;
+        varying vec3 world;
+        float fog(float d){
+          float a=max(d-5.86,0.);
+          return 1.-exp(-.01854*a*a/(a+49.66));
+        }
+        void main(){
+          vec3 normal=normalize(cross(dFdx(world),dFdy(world)));
+          float elevation=max(normal.y,0.);
+          bool river=uRiver>.5;
+          vec3 sun=river?normalize(vec3(-.48,.475,-.765)):normalize(vec3(-.874,.311,.41));
+          float key=max(dot(sun,normal),0.);
+          float yard=smoothstep(-.7,3.68,world.y);
+          vec3 fill=river?vec3(.33,.392,.45)*(.407+.61*yard):vec3(.44,.531,.71);
+          fill*=.477+.523*elevation;
+          float d=distance(world,cameraPosition);
+          vec3 lit=paint*(fill+vec3(1.12,.82,.562)*key);
+          float window=smoothstep(.68,.97,paint.r)*smoothstep(.27,.58,paint.g);
+          if(paint.r>paint.b*1.19 || uKind==2.)lit=mix(lit,vec3(1.,.507,.264),window);
+          if(uKind==1.){
+            vec2 p=world.xz;
+            float streak=sin(p.y*32.1+2.9*uClock+1.3*cos(7.1*p.x))*.031+sin(p.y*6.62+sin(3.*p.x)-uClock)*.051;
+            float reflection=exp(-.41*abs(p.x-.92));
+            lit=vec3(.007,.025,.026)+reflection*(.059+streak)*vec3(.453,.754,.899);
+          }
+          if(river)lit=mix(lit,vec3(.447,.584,.625),fog(d)*(.51+.49*uWeather));
+          else lit=mix(lit,vec3(.819,.714,.582),1.-exp(-.0024*max(0.,d-277.)));
+          gl_FragColor=vec4(lit,1.);
+          #include <colorspace_fragment>
+        }`
+    }))
+    node.material=shared.get(kind)!
+  })
+  replaced.forEach(mat=>mat.dispose())
+  return uniforms
+}

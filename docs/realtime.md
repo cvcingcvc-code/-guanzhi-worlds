@@ -1,0 +1,30 @@
+# 两地入画 · 实时评审
+
+真实 Cycles 图与实时 WebGL 画面分开。这里的对照使用项目在 Codex Cloud 内运行的 Chromium，ANGLE/Vulkan SwiftShader 软件 WebGL2。静态截图用受控页面路由载入，不能据此判断首访性能。两套离线工程留在各自快照，轻量 GLB 是特定镜头内的派生场景。
+
+## W01 · 色块与视差
+
+[东廊工程 J56](snapshots/J56.json)离线镜头有遮挡层次，网页必须能移动视点。原网格含大量背立面、密集水面和单片垂柳。将第 84 帧实际三角形、材质与相机变换带出 Blender，米制，右手系，坐标从 x y z 转为 x z −y。校验源文件，形变物体与水波取求值网格。大部分硬表面取倒角前网格，去除不可见物体与余雨。中轴及周边七个相机经 CPU 深度投影，按部件连通性保留足够覆盖的构件，分材质接缝和功能合批。最后对几何与颜色约束减面，逐组量化坐标，Meshoptimizer 压缩。
+
+|左移|正位|右移|
+|---|---|---|
+|![左](../evidence/web/W01/left.png)|![中](../evidence/web/W01/mid.png)|![右](../evidence/web/W01/right.png)|
+
+[首测空画面](../evidence/web/W01/invalid-camera.png)也返回了 12 次绘制。修正二维矩阵未展开就传入 Three.js 的问题，检查有限值后重测。现在可见近处柱和灯遮住的远屋发生变化，[原始几何深度](../evidence/web/W01/z.png)与实物轮廓对应。白墙、拱和船体过平，水面没有反射，远山过实。先加方向光和空气透视。左右移动是三维相机，未用图片平移。
+
+[标准模型](../web/assets/river/stern.glb) 1,075,508 字节，[轻量对照](../web/assets/river/stern-light.glb) 388,612 字节。标准模型无网格压缩的量化版 3,229,868 字节。校验器检查的是展开版，另逐缓冲验证压缩回读，用 Three.js 实读成图。参见[标准几何](../evidence/web/W01/river.json)、[轻量几何](../evidence/web/W01/light.json)、[云端环境](../evidence/web/W01/browser.json)。单景加载还包括应用、贴图和界面，不能按 GLB 体积估计加载速度。
+
+## 首版复现
+
+```bash
+python3 scripts/restore.py J56
+npm --prefix web ci --ignore-scripts --no-audit --no-fund
+g++ -std=c++17 -O3 -fPIC -shared -Wall -Wextra -o build/visibility.so web/tools/visibility.cpp
+scripts/cloud.sh web/tools/extract.py J56 build/geo/J56
+scripts/cloud.sh web/tools/sightlines.py build/geo/J56
+scripts/cloud.sh web/tools/batches.py build/geo/J56 fine
+node web/tools/glb.mjs build/geo/J56/fine build/W01/river.glb build/W01/river.json
+node web/tests/study.mjs build/W01/river.glb build/W01 palette 1024
+```
+
+只在已授权云端使用新的工作目录。将 fine 换成 light 并改输出文件名得到轻量对照。第三方工具仅按锁定版本安装，不附 node_modules。glTF 格式依据 [Khronos glTF 2.0](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html)，[Three.js](https://github.com/mrdoob/three.js) 和 [Meshoptimizer](https://github.com/zeux/meshoptimizer) 均为 MIT。运行时代码实际依据 npm 包内实现与类型声明。Khronos 校验器、Playwright 和 TypeScript 用 Apache 2.0，esbuild 用 MIT。无外部模型或美术贴图。

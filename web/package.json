@@ -1,0 +1,18 @@
+{
+  "name": "@guanzhi/viewer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "观止·山河，双景三维展示与嵌入示例",
+  "engines": {"node": ">=22"},
+  "dependencies": {"three": "0.187.0", "meshoptimizer": "1.3.0"},
+  "devDependencies": {
+    "@types/three": "0.187.0", "esbuild": "0.28.2", "gltf-validator": "2.0.0-dev.3.10",
+    "playwright": "1.62.1", "typescript": "5.9.3"
+  },
+  "scripts": {
+    "build": "tsc --noEmit && node tools/build.mjs",
+    "check": "tsc --noEmit",
+    "test": "node tests/viewer.mjs"
+  }
+}
