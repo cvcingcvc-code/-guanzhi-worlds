@@ -76,3 +76,5 @@ P3 的主要增益在近景承托、檐口、柱后门扇、石作和通道。�
 **S22 · 分釉与金属**　[Tile](../evidence/v3/S22/Tile.png) 和 [Chi](../evidence/v3/S22/Chi.png) 的釉面深浅、细小瑕疵与反光更有区分。保留绢背斑驳，降低门内反射与灰泥高频对比，[Gate](../evidence/v3/S22/Gate.png) 与 A 比 S21 更整。Knocker 蚀纹可见，但门板四角有规律黑方块，怀疑压条面重叠；石栏太接近雪；桥面旧砖线交叉。下一轮检查压条，改石材和湿路。
 
 **S23 · 石与榫口**　S22 门裙四角有黑块，S20 桥面双重缝线、汉白玉和雪亮度相近。先改门板压边实长，收掉 38.2 mm 的共面搭头，再把桥铺从砖线节点改回按实物分块，以石英颗粒、湿痕和微坑区分御路与石栏。对照 [S22](../evidence/v3/S22/Knocker.png) / [S23](../evidence/v3/S23/Knocker.png) 黑块消失；[桥旧](../evidence/v3/S20/Bridge.png) / [桥新](../evidence/v3/S23/Bridge.png) 留一套石缝。[低机位](../evidence/v3/S23/C.png) 的路仍过于笔直干净，台阶边、基座和宫门根缺过渡，下一轮做风积雪。
+
+**S24 · 阴阶与墙根**　按每级踏面、平台、基座和御路分别铺带厚度的风积网面。雪材混合米级暗部、厘米硬皮和毫米颗粒，雪下散射尺度 9 mm。对照 [旧阶](../evidence/v3/S23/Steps.png) / [新阶](../evidence/v3/S24/Steps.png)，靠栏杆雪更厚，台阶露石。A 不再有通长白边，仍有等距白条；[C](../evidence/v3/S24/C.png) 近端雪线偏锐；[Grove](../evidence/v3/S24/Grove.png) 侧院空，远树像铜材。[Gate](../evidence/v3/S24/Gate.png) 未覆盖墙脚，补 Street 视点检查。
