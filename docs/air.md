@@ -102,3 +102,21 @@ python3 scripts/restore.py J91 J92
 scripts/cloud.sh scripts/voyageqa.py checkpoints/J91.blend build/align-608.json --frame-guide --guide-width 608
 scripts/cloud.sh scripts/air_verify.py build/air-compare.json
 ```
+
+## K06 · 东廊 1080p 复查
+
+原高清图中柳丝顶端苍白，塔脊有重影，靠右的檐角带锯齿。先比较分离雾量后的柳叶。J56、J91 同取第 84 帧，36 样、4 反弹、同机参数、R02，左原右新。以下每格 384 × 188，不做放大与降噪。
+
+![柳丝、塔尖和蓑衣，左 J56 右 J91](../evidence/jiangnan/air/prints/K06.png)
+
+枝梢重新落回深青，逆光细叶可以顺着枝条追到末梢。塔尖从两侧深浅线变成一道轮廓，右侧檐瓦不再有亮点。枝条在暗瓦处显得更软。斗笠依然能看见竹筋，撑篷的弧线和帽顶的距离没有变化。取 J91。
+
+## K07 · 过桥 1080p 复查
+
+原桥栏的白斑最亮，栏板圆孔有锯齿，天空旁的柳叶有青边。先看栏杆。J82 和 J92 同一机位，同样 36 样、4 反弹，用 R04。
+
+![桥顶、匾额与舟子，左 J82 右 J92](../evidence/jiangnan/air/prints/K07.png)
+
+第二行的圆孔内缘连续，顶栏和望柱之间不再有一道青线，右起「听雨桥」笔画和两侧的椭圆刻边留下来了。石榴头边缘比前一版柔。桥下蓑衣的暗部没有被提亮，仍然把人当作一块逆光剪影。取 J92。两组工程分处两台已授权云执行器，固定 Blender 版本、参数和种子。以画面判断取舍，不能把所有色差都归于一个节点。
+
+[两次原图与展示版的 SHA 和坐标](../evidence/jiangnan/air/prints/check.json)。复核用 `scripts/cloud.sh scripts/air_prints.py build/print-data`。两张新原图墙钟 1832.018 秒与 1928.719 秒，同期另有多项制作，不能与独占机器比较速度。

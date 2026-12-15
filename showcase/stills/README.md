@@ -165,29 +165,31 @@ scripts/cloud.sh scripts/audit_frames.py build/bridge95
 
 ### 东廊 · 一舟过雨
 
-[1920×1080 展示版](river/J56print/J-stern.png) · [原图](river/J56/J-stern.png) · [渲染记录](river/J56/frames.jsonl) · [分色记录](river/J56print/receipt.json) · [灰模](../breakdown/river/) · [可编辑 J56](../../docs/snapshots/J56.json)
+[1920×1080 展示版](river/J91print/J-stern.png) · [原图](river/J91/J-stern.png) · [渲染记录](river/J91/frames.jsonl) · [分色记录](river/J91print/receipt.json) · [灰模](../breakdown/river/) · [可编辑 J91](../../docs/snapshots/J91.json)
 
-![舟灯与柳树，桥后有一座塔](river/J56print/J-stern.png)
+![舟灯与柳树，桥后有一座塔](river/J91print/J-stern.png)
 
 沿埠头看到背向观众的小舟，右边廊柱只露一段，柳树引向桥洞和雾中的塔。油灯在船篷下，反光被舟前短波截成几段。R02 让暗水趋蓝，保留茶寮和船内的橙色。31.07 毫米，焦点约 11.02 米，标准托管 CPU 300.25 秒，峰值 RSS 3378.75 MiB。
 
 ### 听雨桥 · 桨声过拱
 
-[1920×1080 展示版](river/J82print/J-archway.png) · [原图](river/J82/J-archway.png) · [渲染记录](river/J82/frames.jsonl) · [分色记录](river/J82print/receipt.json) · [可编辑 J82](../../docs/snapshots/J82.json)
+[1920×1080 展示版](river/J92print/J-archway.png) · [原图](river/J92/J-archway.png) · [渲染记录](river/J92/frames.jsonl) · [分色记录](river/J92print/receipt.json) · [可编辑 J92](../../docs/snapshots/J92.json)
 
-![拱石下的船夫与篷内暖光](river/J82print/J-archway.png)
+![拱石下的船夫与篷内暖光](river/J92print/J-archway.png)
 
-从河道另一侧望向桥额，题字由右向左。留出最高的石榴头，斗笠轮廓落在桥洞的亮雾里。保留 [J57 前版](river/J57/J-archway.png)检查裁边。[J70 旧光位](river/J70print/J-archway.png)曾在右拱留下亮痕，现采用[同秒核过的 J82](../../docs/motion-river.md#j82-同一秒复验)。R04 保留水面黑位，提高低亮度暖木的板缝可见度。32.343 毫米，焦点约 10.16 米，标准托管 CPU 326.17 秒，峰值 RSS 3398.45 MiB。
+从河道另一侧望向桥额，题字由右向左。留出最高的石榴头，斗笠轮廓落在桥洞的亮雾里。保留 [J57 前版](river/J57/J-archway.png)检查裁边。[J70 旧光位](river/J70print/J-archway.png)曾在右拱留下亮痕，现采用[同秒核过的 J92](../../docs/motion-river.md#j82-同一秒复验)。R04 保留水面黑位，提高低亮度暖木的板缝可见度。32.343 毫米，焦点约 10.16 米，标准托管 CPU 326.17 秒，峰值 RSS 3398.45 MiB。
 
 两图均按第 84 帧、36 样、4 次反弹，关闭快门模糊，未关闭景深。使用[已恢复的工程](../../docs/handoff.md)重算。不同 CPU 及降噪库可能造成微小差异。
 
 ```bash
-python3 scripts/restore.py J56 J82
-scripts/cloud.sh scripts/plates.py checkpoints/J56.blend build/east-gallery --frame 84 --width 1920 --samples 36 --bounces 4 --no-blur
-scripts/cloud.sh scripts/plates.py checkpoints/J82.blend build/rain-arch --frame 84 --width 1920 --samples 36 --bounces 4 --no-blur
+python3 scripts/restore.py J91 J92
+scripts/cloud.sh scripts/plates.py checkpoints/J91.blend build/east-gallery --frame 84 --width 1920 --samples 36 --bounces 4 --no-blur
+scripts/cloud.sh scripts/plates.py checkpoints/J92.blend build/rain-arch --frame 84 --width 1920 --samples 36 --bounces 4 --no-blur
 scripts/cloud.sh scripts/finish.py build/east-gallery build/east-print R02 --still
 scripts/cloud.sh scripts/finish.py build/rain-arch build/arch-print R04 --still
 ```
+
+保留上一版[东廊 J56](river/J56print/J-stern.png)和[听雨桥 J82](river/J82print/J-archway.png)。对照[柳梢、桥栏和斗笠的原尺寸切片](../../docs/air.md#k06--东廊-1080p-复查)。
 
 ### 隔水问茶 · 雨后茶席
 
