@@ -9,6 +9,8 @@ from jiangnan.blocks import catalogue,compose
 
 
 SHOTS={
+    'J-archway':((-2.849,-6.68,1.134),(.421,3.28,1.621),33.8),
+    'J-stern':((3.253,-14.4,1.815),(.765,-1.434,1.934),31.),
     "J-drops":((-4.411,-9.21,.91),(-4.106,-7.827,.032),46.7),
     "J-washday":((-3.66,-11.74,1.928),(-6.159,-8.834,1.53),46.6),
     "J-citrus":((2.186,-5.635,1.713),(4.788,-2.38,1.579),47.3),
@@ -129,8 +131,8 @@ def main():
     cli.add_argument('shots',nargs='+',choices=list(SHOTS))
     cli.add_argument('--revision',type=int,default=0)
     cli.add_argument('--id')
-    cli.add_argument('--sky',default='pearl')
-    cli.add_argument('--station',type=float,default=0)
+    cli.add_argument('--sky',help='Override saved sky. New builds start with pearl')
+    cli.add_argument('--station',type=float,help='Arc length from the hero pose, metres')
     cli.add_argument('--frames',default='84')
     cli.add_argument('--width',type=int,default=608)
     cli.add_argument('--samples',type=int,default=5)
@@ -139,6 +141,12 @@ def main():
     cli.add_argument('--save',action='store_true')
     cli.add_argument('--grey',action='store_true')
     opts=cli.parse_args()
+    if {'J-archway','J-stern'}.intersection(opts.shots):
+        if opts.revision<51 or len(opts.shots)>1:cli.error('Dolly move needs a single P7 shot from J51 on')
+        if opts.station is None:opts.station=-6.43 if opts.shots[0]=='J-archway' else 0.
+    if not opts.base:
+        if opts.station is None:opts.station=0.
+        if opts.sky is None:opts.sky='pearl'
     if opts.revision>=31 and not opts.base:cli.error('Choose a verified checkpoint, e.g. --base J30')
     if opts.base and opts.grey:cli.error('Use scripts/plates.py to generate matched clay passes')
     opts.id=opts.id or f'J{opts.revision:02d}'

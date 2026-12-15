@@ -36,6 +36,12 @@ def mount_report(sc,rigs):
 
 def inspect(path):
     sc=reopen(path)
+    # Falling streaks may pass through the lens. Keep all physical geometry in the ray test.
+    excluded=[]
+    for ob in sc.objects:
+        if ob.get('air_effect') and ob.name.startswith('余雨 · '):
+            excluded.append(ob.name)
+            ob.hide_set(True)
     c=sc.camera
     fps=sc.render.fps/sc.render.fps_base
     assert fps>0 and sc.frame_end>sc.frame_start
@@ -110,7 +116,7 @@ def inspect(path):
                               bend=stats([r['bend'] for r in swing])))
     return dict(project=path.name,sha256=sha(path),camera=c.name,n=len(timeline),fps=fps,
                 duration=len(timeline)/fps,metres=sum(rates)/fps,speed_m_s=stats(rates),
-                degrees_s=stats(turns),exposures=sorted({p['exposure'] for p in timeline}),
+                degrees_s=stats(turns),excluded_weather=excluded,exposures=sorted({p['exposure'] for p in timeline}),
                 clip_start=c.data.clip_start,nearest=closest,sampled_hits=hits,
                 flake_cells=len(roots),wind_first=flakes[0] if flakes else None,
                 wind_last=flakes[-1] if flakes else None,trajectory=timeline,lamp_rig=prop_data)

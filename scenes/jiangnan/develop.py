@@ -53,7 +53,7 @@ def apply(sc,opts,shots,base,signature):
     old=settings['revision']
     if old<30 or old>opts.revision or settings['grey'] or sc.name.split(' ')[0]!=base:
         raise ValueError((sc.name,base,old))
-    if opts.station!=settings['station']:
+    if opts.station is not None and opts.station!=settings['station']:
         from .wake import restation
         restation(sc,opts.station)
         settings['station']=opts.station
@@ -74,11 +74,15 @@ def apply(sc,opts,shots,base,signature):
         cam.location=eye
         aim(cam,target)
     sc.camera=sc.objects[opts.shots[0]]
-    if opts.sky!=settings['sky']:
+    if opts.sky and opts.sky!=settings['sky']:
         settings['sky']=opts.sky
         light(sc,{},sc.objects["斜照"],settings)
     settings.update(base=base,source_sha256=signature,revision=opts.revision)
     add_layers(sc,old,opts)
+    if sc.camera.name in ('J-archway','J-stern'):
+        from .glide import animate
+        animate(sc,opts)
+        settings['dolly']=sc.camera.name
     sc['settings']=json.dumps(settings,ensure_ascii=False)
     bpy.context.view_layer.update()
     return sc

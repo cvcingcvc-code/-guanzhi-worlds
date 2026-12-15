@@ -245,3 +245,5 @@ scripts/cloud.sh scripts/river.py build/riverlight J-back --revision 50 --base J
 scripts/cloud.sh scripts/rainqa.py build/riverlight/J50.blend build/riverlight/rain.json
 scripts/cloud.sh scripts/plates.py build/riverlight/J50.blend build/off --mode clear --width 608 --samples 5 --bounces 3 --frame 84 --no-blur
 ```
+
+**J51 · 先出桥**　固定摄影机会丢船头，桥洞外灯影的形变化小，船夫和后街的窗光黏在一起。以 -6.43 m 航程向右后移 2.35 m，焦点跟随船篷前箍。[首帧](../evidence/jiangnan/J51/J-archway-0001.png)水光从拱腹回到船顶，[中段](../evidence/jiangnan/J51/J-archway-0084.png)船头和灯贴近右侧，[末帧](../evidence/jiangnan/J51/J-archway-0168.png)保住了完整船身。重开[轨道](../evidence/jiangnan/J51/trajectory.json)和[投影](../evidence/jiangnan/J51/voyage.json)复核，168 帧的右侧留白最小还有 12.1%。但末段斗笠融进拱底。将斗笠网格中心投到前、后券面的名义椭圆查[剪影](../evidence/jiangnan/J51/silhouette.json)，27 帧至少有一面越界。这里只判断衬底，和净空测量分开。保留运动方向，下一轮增加后半段向河心的侧移。
