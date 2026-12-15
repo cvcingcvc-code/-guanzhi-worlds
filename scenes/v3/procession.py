@@ -75,18 +75,33 @@ class Clay:
         self.line([(x+.023,z+.009,sign*y,.006),(x+.011,z+.026,sign*(y-.004),.012),
                    (x-.033,z+.021,sign*y,.008),(x-.058,z+.041,sign*(y-.011),.001)],'honey')
 
-    def phoenix(self):
+    def phoenix(self,polished=False):
         self.saddle()
         self.form([(-.289,.264,.028,.019),(-.17,.241,.096,.082),(-.052,.251,.122,.119),
                    (.075,.249,.115,.135),(.167,.285,.078,.104),(.192,.323,.018,.024)])
-        self.line([(.048,.261,0,.109),(.14,.317,0,.097),(.174,.446,0,.068),
-                   (.132,.557,0,.052),(.163,.646,0,.052),(.221,.668,0,.067)],'honey',14)
+        neck=[(.048,.261,0,.109),(.14,.317,0,.097),(.174,.446,0,.068),(.132,.557,0,.052)]
+        # The last cross-section now closes inside the head rather than against its cheek.
+        if polished:
+            neck.extend([(.158,.624,0,.05),(.192,.661,0,.052),(.223,.674,0,.027),(.245,.673,0,.009)])
+        else:neck.extend([(.163,.646,0,.052),(.221,.668,0,.067)])
+        self.line(neck,'honey',22 if polished else 14)
         self.form([(.131,.661,.021,.022),(.191,.683,.066,.072),(.259,.668,.057,.055),
                    (.298,.654,.026,.032),(.308,.666,.001,.003)])
         self.line([(.263,.661,0,.03),(.312,.666,0,.029),(.355,.648,0,.019),
                    (.373,.623,0,.003)],'topaz')
         for s in (-1,1):
             self.eye(.243,.687,.058,s,.013)
+            if polished:
+                # Small nostril and three graduation ridges, from cheek onto the curved throat.
+                self.oval((.317,.667,.024*s),(.007,.004,.0038),'ochre')
+                for j in range(3):
+                    self.line([(.22-.016*j,.628+j*.002,s*(.047+j*.004),.003),
+                               (.194-j*.02,.619+j*.002,s*(.043+.006*j),.0075),
+                               (.182-j*.023,.595+.004*j,s*(.032+.003*j),.0066),
+                               (.168-j*.024,.577+.003*j,s*(.033+.006*j),.001)],'topaz',12)
+                self.line([(.257,.667,.052*s,.002),(.218,.651,.065*s,.004),
+                           (.185,.645,.062*s,.008),(.153,.655,.052*s,.006),
+                           (.133,.672,.034*s,.001)],'topaz',12)
             for i in range(3):
                 self.line([(.206,.719,.017*s,.012),(.146,.759,.021*s,.024),
                           (.06,.789-i*.043,s*(.04+i*.013),.018),(.012-.045*i,.853-i*.059,s*.065,.002)],
@@ -245,7 +260,7 @@ def install(sc,variant):
         tilt=(centre(v-.01).z-centre(v+.01).z)/.028284
         fig=Clay(origin,f,factor,tilt,m)
         if not i:
-            fig.phoenix()
+            fig.phoenix(variant>=11)
             if variant>=8:fig.saddle_cloud()
         else:fig.guardian(i-1)
         ob=fig.mesh.finish('垂脊 · '+label,g)
