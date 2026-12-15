@@ -96,7 +96,9 @@ def main():
     p.add_argument('--samples',type=int,default=6)
     p.add_argument('--clear',action='store_true')
     p.add_argument('--save',action='store_true')
-    p.add_argument('--blend',type=Path)
+    sources=p.add_mutually_exclusive_group()
+    sources.add_argument('--blend',type=Path,help="Render an existing project without rebuilding")
+    sources.add_argument('--base',type=Path,help="Continue from S20 for material and camera studies")
     opts=p.parse_args()
     folder=opts.out.resolve()
     folder.mkdir(exist_ok=False,parents=True)
@@ -104,16 +106,26 @@ def main():
     start=time.perf_counter()
     if opts.blend:
         sc=reopen(opts.blend.resolve())
+    elif opts.base:
+        if rev<21: p.error('--base needs a revision after S20')
+        sc=reopen(opts.base.resolve())
+        if sc.name!='S20 · 万重宫阙': raise ValueError('Use the S20 base')
     else:
         sc=open_scene(catalog()['S05-day'][0])
         cameras(STUDIES)
         if rev>5:
             from palace import develop
-            develop(sc,rev)
+            develop(sc,min(rev,20))
             sc.name=f'S{rev:02d} · 万重宫阙'
+    if rev>=21 and not opts.blend:
+        from winter import finish
+        finish(sc,rev)
+        sc.name=f'S{rev:02d} · 万重宫阙'
     configure(sc,opts.shots[0],opts)
     meta=dict(args=sys.argv[1:],scene=sc.name,blender=bpy.app.version_string,build=bpy.app.build_hash.decode(),
               build_seconds=round(time.perf_counter()-start,3))
+    if opts.base or opts.blend:
+        meta['input_sha256']=sha(opts.base or opts.blend)
     if opts.save:
         path=folder/f'S{rev:02d}.blend'
         bpy.context.preferences.filepaths.save_version=0
