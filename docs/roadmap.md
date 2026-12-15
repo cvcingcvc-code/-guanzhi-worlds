@@ -55,3 +55,4 @@
 - 2026-12-15 · P7 [J00–J10](jiangnan.md) 自弯水和券桥放样至北埠。保留 [J00 灰模](snapshots/J00.json)、[J05 波面](snapshots/J05.json)、[J10 后街](snapshots/J10.json)。
 - 2026-12-15 · P7 [J15](jiangnan.md) · 完成杉木船板、三段篾篷、提灯、系帘和橘筐。 [工程](snapshots/J15.json)
 - 2026-12-15 · P7 [J20](jiangnan.md) · 舟子、摇橹和八组动态水波已随船过桥，保留上游与东廊两段构图。 [工程](snapshots/J20.json)
+- 2026-12-15 · P7 [J25](jiangnan.md) · 验证了船行波、橹花与布帘，西侧封火墙补花窗、盖瓦与雨痕。 [工程](snapshots/J25.json)
