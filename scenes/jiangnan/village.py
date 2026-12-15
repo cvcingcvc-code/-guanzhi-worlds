@@ -100,7 +100,7 @@ def slab_roof(b,shell,roof,m,revision):
              .136,m['tile'],12)
 
 
-def simple_bay(b,mesh,m,upper,front,floor,ceiling):
+def simple_bay(b,mesh,m,upper,front,floor,ceiling,revision):
     spans=3 if b.w<6.78 else 4
     width=(b.w-.32)/spans
     height=ceiling-floor
@@ -109,7 +109,8 @@ def simple_bay(b,mesh,m,upper,front,floor,ceiling):
         dh=height*(.53 if upper else .655)
         zz=floor+height*(.583 if upper else .472)
         mesh.block((xx,front-.08,zz),(width*.849,.123,dh+.237),m['timber'])
-        mesh.block((xx,front-.157,zz+.055),(width*.677,.047,dh-.063),m['window'])
+        face=window(b,j,upper,m) if revision>=9 else m['window']
+        mesh.block((xx,front-.157,zz+.055),(width*.677,.047,dh-.063),face)
         for i in (-1,0,1):mesh.block((xx+width*i*.194,front-.188,zz+.055),(.04,.048,dh),m['timber'])
 
 
@@ -123,7 +124,7 @@ def build(b,g,m,revision):
         wood.block((0,front-.037,ceiling-.214),(w+.11,.246,.228),m['timber'])
         if upper:
             wood.block((0,-b.jetty-.066,floor+.114),(w+.124,.263,.196),m['timber'])
-        simple_bay(b,wood,m,upper,front,floor,ceiling)
+        simple_bay(b,wood,m,upper,front,floor,ceiling,revision)
     shell.block((0,d*.5,f+.166),(w+.097,d+.095,.366),m['stone'])
     if b.gallery:
         near=-b.jetty-b.gallery*.77
@@ -143,7 +144,24 @@ def build(b,g,m,revision):
     b.fit(roof,'屋瓦与长脊',g)
 
 
+def window(b,j,upper,m):
+    chosen={
+      (-1,2):[(0,2),(1,1)],(-1,3):[(0,1),(0,2)],(-1,4):[(0,0),(0,1)],
+      (-1,6):[(1,1),(0,2)],(-1,7):[(0,1)],(-1,9):[(1,1)],
+      (1,2):[(1,2)],(1,3):[(0,1)],(1,4):[(1,1)],(1,6):[(0,0),(0,1),(0,2)],
+      (1,8):[(0,1),(1,2)],(1,10):[(0,0),(0,1)]}
+    if (int(upper),j) in chosen.get(b.key,[]):
+        return m['lit'][(b.seed+j+int(upper))%len(m['lit'])]
+    return m['paper'][(b.seed+j+int(upper))%len(m['paper'])]
+
+
 def village(g,m,revision):
+    if revision>=9:
+        from palette import finish
+        m['lit']=[finish('温纸 · '+str(i),(.996,.352+.062*i,.081+.021*i),.63,0,p)
+                  for i,p in enumerate((.526,.838,1.014,.347))]
+        m['paper']=[finish('纱格 · '+str(i),c,.57)
+                  for i,c in enumerate([(.139,.113,.084),(.071,.058,.043),(.223,.198,.153)])]
     if revision>=3:
         from .blacktiles import materials
         materials(m)

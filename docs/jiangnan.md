@@ -34,3 +34,5 @@ scripts/cloud.sh scripts/river.py build/start-color J-water J-high J-cabin
 **J07 · 从桥前选视线**　原镜头的船篷贴着桥孔，左右岸相似，老高机位压了一片瓦。保留光线与第 84 帧，换眼位与焦段。[西侧低机](../evidence/jiangnan/J07/J-arch.png)被木桩挡着，[东廊](../evidence/jiangnan/J07/J-east.png)能看全篷侧和窗柱，船头稍近。[顺水](../evidence/jiangnan/J07/J-lane.png)最利于交代两岸，[俯看](../evidence/jiangnan/J07/J-loft.png)终于看见桥面但切了船头。[斜角](../evidence/jiangnan/J07/J-corner.png)切船也切桥，[桥下回看](../evidence/jiangnan/J07/J-window.png)适合做近景。保留东廊、顺水，俯角后移后再看。
 
 **J08 · 水汽留在第二进**　J07 中段桥肩发灰，桥洞后看不到物体，船篷内外过于接近。先把雾的衰减拉向第二进，天空改为稍冷的青灰，调整阳光强度和角度。固定[东廊](../evidence/jiangnan/J08/J-east.png)、[顺水](../evidence/jiangnan/J08/J-lane.png)与[原低机位](../evidence/jiangnan/J08/J-water.png)。桥内弧和石栏恢复层次，水底青色落得住，船头却失去一些反光，东廊正对桥后的白色破口。暂用新天光，优先试暖窗。
+
+**J09 · 窗火隔岸**　J08 两岸窗格明度相同，水面缺暖色，洞后仍有亮口。先按铺面、楼层和开间分别安排灯色与熄灯的旧窗纸。[顺水试片](../evidence/jiangnan/J09/J-lane.png)能读出桥后的倒影和左岸较早亮灯的两扇窗，另一侧沿岸只选少量窗格。[东廊](../evidence/jiangnan/J09/J-east.png)的船篷内仍然漆黑，拱洞内有一列齿状破口。暖色留在这些位置，后续用实构窗棂拆散平面。
