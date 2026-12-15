@@ -2,6 +2,10 @@
 
 从 [S68 灯廊](snapshots/S68.json) 读取八套实际使用的 Blender 节点，原样附加到直径 410 mm 的同形样件。中央是连续凸面，周围有窄缝、花瓣起伏和转折边。凸面看光斑的宽度，窄缝看暗部，转折处看不同材质的轮廓。材料用的世界坐标保持原单位。圆板摆位改变取样位置，三盏棚灯有距离衰减，成图用于摄影比较，不是反射率的实验室测量。
 
+![八套实物节点在同形试件上的采光](../showcase/breakdown/swatch-snow/Enamel.png)
+
+[1536×864 原图](../showcase/breakdown/swatch-snow/Enamel.png) · [可编辑试样工程，约 1.4 MB](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/0febec81c03e9a8ea132abb98d4d54ecace824c5/evidence/v3/PaletteS.blend) · [节点清单与颜色设置](../showcase/breakdown/swatch-snow/run.json) · [帧参数](../showcase/breakdown/swatch-snow/frames.jsonl)
+
 ## 八个位置
 
 | 顺序 | 材料和所在构件 | 实际处理 | 回到建筑看什么 |
@@ -33,7 +37,7 @@
 |---|---|---|
 | ![](../evidence/studies/palette/v1/Enamel.png) | ![](../evidence/studies/palette/v2/Enamel.png) | ![](../evidence/studies/palette/v3/Enamel.png) |
 
-各轮用 640×360、8 样、5 次反弹和同一个随机种子。第一张的外圈过浅，雪高光接近白板，铜和金釉在照灯处略显类似。第二张在中间隆起和唇口之间做凹槽，把十六片外瓣抬起，暗缝已经能读，铜斑也与金釉有所区别。雪和离灯较近的瓦釉偏亮，灰石的差别靠近小图的分辨限。第三张只改相机曝光，从 +0.013 EV 收到 −0.365 EV，保留了雪面亮部，代价是炉铜下半面更暗。留第三张的布光与型面。继续放大判断。
+各轮用 640×360、8 样、5 次反弹和同一个随机种子。第一张的外圈过浅，雪高光接近白板，铜和金釉在照灯处略显类似。第二张在中间隆起和唇口之间做凹槽，把十六片外瓣抬起，暗缝已经能读，铜斑也与金釉有所区别。雪和离灯较近的瓦釉偏亮，灰石的差别靠近小图的分辨限。第三张只改相机曝光，从 +0.013 EV 收到 −0.365 EV，保留了雪面亮部，代价是炉铜下半面更暗。留第三张的布光与型面。高清版可见石绿颜料中的浅色擦痕、树脂状的暖釉高光、铜表面的深浅绿蚀斑、青白石的细孔。雪面较柔，仍有浅浅的凹凸，边缘颗粒在小图中难辨。
 
 试样由脚本 `scripts/swatches.py` 独立生成，没有把原建筑重新上色。以下命令可在授权云端用已恢复的 S68 复查。
 
@@ -41,4 +45,15 @@
 python3 scripts/restore.py S68
 scripts/cloud.sh scripts/swatches.py build/relief --variant 3 --width 1536 --samples 20 --save
 scripts/cloud.sh scripts/audit_frames.py build/relief
+```
+
+
+### 工程自包含与复开
+
+首次打包后发现八个 `library_weak_reference` 指向 S68，虽然材质已经附加，仍未通过独立复开的路径检查。重新复制八个本地材质，对照节点类型和每一条输出、输入的连接，再保存试样。复开未发现外部路径。[正式工程](snapshots/PaletteS.json)为 1,398,181 字节，已在独立 Git 对象库回读核验。用回读的文件重渲 640×360 第三版，PNG 封装的摘要有差异，[解码 RGB 逐像素相同](../showcase/breakdown/swatch-snow/replay.json)。
+
+```bash
+python3 scripts/restore.py PaletteS
+scripts/cloud.sh scripts/plates.py checkpoints/PaletteS.blend build/recheck --mode beauty --width 640 --frame 1 --samples 8 --bounces 5 --no-blur
+scripts/cloud.sh scripts/verify_pixels.py evidence/studies/palette/v3/Enamel.png build/recheck/Enamel.png build/check-swatch.json
 ```

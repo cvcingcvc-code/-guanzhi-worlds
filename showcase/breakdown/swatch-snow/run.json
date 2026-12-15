@@ -1,0 +1,157 @@
+{
+  "scene": "雪落京华 · 材质小样",
+  "args": [
+    "build/board-HD",
+    "--variant",
+    "3",
+    "--width",
+    "1536",
+    "--samples",
+    "20",
+    "--save"
+  ],
+  "build_seconds": 4.41,
+  "blender": "4.5.17 LTS",
+  "build": "2f5ec98689b8",
+  "input_sha256": "06beef853cca30b746eff372bd042ad288c9c541b53ac53d2da18e0f70a0531a",
+  "diameter_m": 0.41,
+  "palette": [
+    {
+      "index": 1,
+      "material": "朱髹",
+      "position": [
+        -0.7680000066757202,
+        0.0,
+        0.2615000009536743
+      ],
+      "asset": "样件 01 · 朱髹",
+      "output": [
+        "OUTPUT_MATERIAL"
+      ],
+      "labels": [
+        "矿物颜料色差",
+        "木纹",
+        "磨蚀",
+        "漆面深浅与刷痕"
+      ]
+    },
+    {
+      "index": 2,
+      "material": "石绿",
+      "position": [
+        -0.25600001215934753,
+        0.0,
+        0.2615000009536743
+      ],
+      "asset": "样件 02 · 石绿",
+      "output": [
+        "OUTPUT_MATERIAL"
+      ],
+      "labels": [
+        "矿物颜料色差",
+        "木纹",
+        "磨蚀"
+      ]
+    },
+    {
+      "index": 3,
+      "material": "琥珀釉",
+      "position": [
+        0.25600001215934753,
+        0.0,
+        0.2615000009536743
+      ],
+      "asset": "样件 03 · 琥珀釉",
+      "output": [
+        "OUTPUT_MATERIAL"
+      ],
+      "labels": []
+    },
+    {
+      "index": 4,
+      "material": "炉铜 · 雀斑绿",
+      "position": [
+        0.7680000066757202,
+        0.0,
+        0.2615000009536743
+      ],
+      "asset": "样件 04 · 炉铜 · 雀斑绿",
+      "output": [
+        "OUTPUT_MATERIAL"
+      ],
+      "labels": [
+        "铜绿与烟痕"
+      ]
+    },
+    {
+      "index": 5,
+      "material": "金砖 · 黛",
+      "position": [
+        -0.7680000066757202,
+        0.0,
+        -0.2615000009536743
+      ],
+      "asset": "样件 05 · 金砖 · 黛",
+      "output": [
+        "OUTPUT_MATERIAL"
+      ],
+      "labels": [
+        "石英脉",
+        "未干的水印"
+      ]
+    },
+    {
+      "index": 6,
+      "material": "青白石",
+      "position": [
+        -0.25600001215934753,
+        0.0,
+        -0.2615000009536743
+      ],
+      "asset": "样件 06 · 青白石",
+      "output": [
+        "OUTPUT_MATERIAL"
+      ],
+      "labels": [
+        "石英脉与地色",
+        "吸水"
+      ]
+    },
+    {
+      "index": 7,
+      "material": "初凝 · 河冰",
+      "position": [
+        0.25600001215934753,
+        0.0,
+        -0.2615000009536743
+      ],
+      "asset": "样件 07 · 初凝 · 河冰",
+      "output": [
+        "OUTPUT_MATERIAL"
+      ],
+      "labels": [
+        "冰面白纹"
+      ]
+    },
+    {
+      "index": 8,
+      "material": "snow",
+      "position": [
+        0.7680000066757202,
+        0.0,
+        -0.2615000009536743
+      ],
+      "asset": "样件 08 · snow",
+      "output": [
+        "OUTPUT_MATERIAL"
+      ],
+      "labels": [
+        "背风浮雪"
+      ]
+    }
+  ],
+  "sha256": "07088f9186f8134571a9afa2e2cdde07c5a24fc6e813cc75b49308f02f2193ec",
+  "bytes": 1398181,
+  "reopened": true,
+  "external_files": 0
+}
