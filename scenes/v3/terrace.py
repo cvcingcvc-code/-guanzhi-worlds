@@ -114,32 +114,90 @@ def ramp(g,m,d,h,level):
                 t=i/16
                 pts.append(p(x+r*mirror*(.636-.99*t),y+r*j*(.423+.566*sin(t*pi)*.318-.284*t),.041))
             carve.tube(pts,[.043*(.28+.82*sin(pi*i/45)**.54) for i in range(45)],m['stone'],6)
-    for s in (-1,1):
-        for j in range(5):
-            cloud(s*(1.58+.116*cos(j*5+level)),.496+1.16*j,.461+.062*sin(j*4+s),s)
-    flip=(-1)**level
-    def spine(t):
-        return p(flip*(.797*sin(t*10.8-.58)+.147*cos(t*17)),.307+4.289*t,.05)
-    path=[spine(j/90) for j in range(91)]
-    carve.tube(path,[.037+.139*min(1,j/28) for j in range(91)],m['stone'],10)
-    for j in range(8,90,2):
-        a=path[j]
-        forward=(path[j+1]-path[j-1]).normalized()
-        across=Z.cross(forward).normalized()
-        r=.037+.139*min(1,j/28)
-        carve.tube([a+(across*cos(pi*t/8)+Z*sin(pi*t/8))*r-forward*.041*sin(pi*t/8)
-                    for t in range(9)],.018,m['alabaster'],5)
-        if j%4==0: carve.rod(a+Z*r,a+Z*r*1.53-forward*.131,(.042,.009),m['snow'],6)
-    c=path[-1]+Y*.238
-    carve.ball(c,(.328,.344,.25),m['stone'],16,8)
-    carve.ball(c+Y*.286+Z*.179,(.241,.234,.158),m['stone'],14,8)
-    for s in (-1,1):
-        carve.ball(c+X*.147*s+Z*.207,(.078,.106,.069),m['alabaster'])
-        carve.tube([c+X*u*s+Y*y+Z*(.469*y+.093) for u,y in [(.172,.111),(.376,-.053),(.53,-.113),(.721,-.018)]],
-                   [.097,.076,.044,.008],m['stone'],7)
-        for j in range(2):
-            carve.tube([c+X*s*u+Y*y+Z*(.469*y+.099) for u,y in [(.15,.29),(.376,.24+j*.084),
-                         (.512,.397+j*.084),(.613,.29+j*.084),(.729,.427)]],.029,m['stone'],6)
+    # Three different registers share the same borders. Carved crests below,
+    # a pair of ascending dragons and a sun disc amid clouds at the summit.
+    def pearl(x,y,r):
+        c=p(x,y,.067)
+        carve.ball(c,(r,r,r*.47),m['stone'],18,8)
+        for rad in (r*1.21,r*1.49):
+            carve.tube([p(x+rad*cos(t*TAU/40),y+rad*sin(t*TAU/40),.064) for t in range(41)],.033,m['stone'],6)
+        for j in range(17):
+            a=j*TAU/17
+            carve.tube([p(x+r*(1.48+t*.78)*cos(a+t*.16),y+r*(1.48+t*.78)*sin(a+t*.16),.058)
+                        for t in (0,.37,.7,1)],[.018,.063,.042,.007],m['stone'],7)
+    def scroll(x,y,r,s,shift):
+        paths=[]
+        for j in range(4):
+            pts=[]
+            for k in range(47):
+                t=k/46
+                a=t*1.63*pi+shift
+                rad=r*(.137+.63*t+.061*j*t)
+                pts.append(p(x+s*rad*cos(a),y+rad*sin(a),.039+j*.012))
+            carve.tube(pts,.037,m['stone'],6)
+            paths.append(pts)
+        carve.ball(p(x,y,.041),(.111,.119,.082),m['stone'])
+    if level==1:
+        for j in range(6):
+            for s in (-1,1):
+                for k in range(4):
+                    pts=[]
+                    for i in range(34):
+                        t=i/33
+                        pts.append(p(s*(.019+1.958*t),.13+.113*k+.849*j+.653*(1-t)**2+
+                                     .195*sin(8*t+.7*j),.026+.014*k))
+                    carve.tube(pts,.045,m['stone'],7)
+                scroll(s*(1.37-.58*(j%2)),.707+.84*j,.47,s,.46)
+        pearl(0,4.96,.276)
+        for j in range(3):
+            for s in (-1,1):
+                path=[p(s*(1.022-.2*j)*t,.232+j*.172+(1-t)**1.4*1.09,.123) for t in [k/17 for k in range(18)]]
+                carve.tube(path,.066,m['stone'],6)
+    if level==2:
+        pearl(0,4.912,.328)
+        for sign in (-1,1):
+            def spine(t):
+                return p(sign*(1.036-.517*sin(t*11.67-.215)-.538*max(0,(t-.77)/.23)**2),.284+4.134*t,.07)
+            path=[spine(j/91) for j in range(92)]
+            carve.tube(path,[.031+.162*min(1,j/29) for j in range(92)],m['stone'],10)
+            for j in range(8,91,2):
+                a=path[j]
+                forward=(path[j+1]-path[j-1]).normalized()
+                across=Z.cross(forward).normalized()
+                r=.037+.159*min(1,j/28)
+                carve.tube([a+(across*cos(pi*t/8)+Z*sin(pi*t/8))*r-forward*.042*sin(pi*t/8)
+                            for t in range(9)],.021,m['alabaster'],5)
+                if j%4==0:
+                    carve.rod(a+Z*r,a+Z*r*1.51-forward*.124,(.06,.009),m['snow'],6)
+            for j in [19,41,62,76]:
+                a=path[j]
+                s=(-1 if j in (19,62) else 1)*sign
+                arm=[a+X*s*x+Y*y+Z*(.469*y+.047) for x,y in [(.0,0),(.259,-.106),(.426,.173),(.664,.262)]]
+                carve.tube(arm,[.106,.084,.075,.053],m['stone'],7)
+                for k in (-1,0,1):
+                    b=arm[-1]
+                    carve.tube([b,b+Y*.145+X*.133*k+Z*.067,b+Y*.211+X*.11*k+Z*.102],[.05,.029,.005],m['stone'],6)
+            c=path[-1]+Y*.227
+            carve.ball(c,(.294,.336,.237),m['stone'],16,8)
+            carve.ball(c-X*sign*.206+Y*.176+Z*.124,(.212,.23,.164),m['stone'],14,8)
+            for s in (-1,1):
+                carve.ball(c+X*.153*s+Z*.209,(.087,.113,.069),m['alabaster'])
+                for j in range(4):
+                    carve.tube([c+X*u*s+Y*(y+.113*j)+Z*(.469*(y+.113*j)+.093) for u,y in
+                                [(.112,-.171),(.278,-.273),(.408,-.226),(.522,-.102)]],
+                               [.094,.075,.054,.007],m['stone'],7)
+            for y in (1.114,2.176,3.344):
+                scroll(sign*(1.68 if y!=2.176 else .45),y,.331,sign,1.2)
+    if level==3:
+        pearl(0,3.644,.72)
+        for s in (-1,1):
+            for x,y,r in [(.452,.664,.588),(1.49,.753,.469),(.883,1.738,.638),
+                          (1.64,2.451,.427),(1.643,4.826,.41),(.734,5.222,.4)]:
+                scroll(x*s,y,r,s,pi*.328)
+            for j in range(4):
+                carve.tube([p(s*(1.85-.097*k),1.26+.127*j+.307*cos(.335*k),.086) for k in range(20)],.047,m['stone'],6)
+            for j in range(4):
+                cloud(s*(1.685-.242*(j%2)),1.58+j*1.147,.391,s)
     mass.finish('云龙丹陛 · 台心石 '+str(level),g,.012)
     carve.finish('云龙丹陛 · 浮雕 '+str(level),g)
 

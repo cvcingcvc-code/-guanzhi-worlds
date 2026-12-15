@@ -34,7 +34,8 @@ def main(m,upper=False):
     sockets(g,m,col)
     ties(g,m,68)
     # Use a single copy of each column-head cluster at shared boundaries.
-    for start,end,label,rich in [(-5,-3,'梢',False),(-3,3,'心',True),(3,5,'梢',False)]:
+    bay(g,m,xc=-5*BAY,tag='一层 · 西端',right=False,detail=False)
+    for start,end,label,rich in [(-4,-3,'梢',False),(-3,3,'心',True),(3,5,'梢',False)]:
         repeat(g,lambda:bay(g,m,tag='一层 · '+label,right=False,detail=rich),[i*BAY for i in range(start,end)])
     bay(g,m,xc=5*BAY,tag='一层 · 东端',right=True,detail=False)
     b=group('12 · 承霁殿 · 隔扇与槛窗')

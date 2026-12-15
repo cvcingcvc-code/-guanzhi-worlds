@@ -15,7 +15,8 @@ def woodwork(m):
     w=span/11
     y,z=-14.825,24.32
     ties(g,m,span,y,z)
-    repeat(g,lambda:bay(g,m,w=w,y=y,z=z,tag='上层',right=False,detail=False),[i*w for i in range(-5,5)])
+    bay(g,m,xc=-5*w,w=w,y=y,z=z,tag='上层 · 西端',right=False,detail=False)
+    repeat(g,lambda:bay(g,m,w=w,y=y,z=z,tag='上层',right=False,detail=False),[i*w for i in range(-4,5)])
     bay(g,m,xc=5*w,w=w,y=y,z=z,tag='上层 · 东端',detail=False)
     for level,pitch,ext,step in [('上',Pitch(34.875,18.775,24.32,9.38),3.95,61.85/220),
                                  ('下',Pitch(),3.82,68/220)]:

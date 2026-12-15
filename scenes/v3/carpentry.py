@@ -150,6 +150,8 @@ def bay(g,m,xc=0,w=BAY,y=-17.9,z=18.13,tag='承霁',right=True,detail=True):
         block(frame,0,v,h,w,d,t,mat)
     for i in range(20):
         x=w*((i+.5)/20-.5)
+        if abs(x+xc)>5.5*w-3.31:
+            continue
         rafters.rod(p(x,1.84,-.369),p(x,3.81,-.464),.119,m['jade'],10)
         rafters.rod(p(x,3.81,-.464),p(x,3.85,-.464),.114,m['lapis'],12)
         rafters.rod(p(x,3.85,-.464),p(x,3.864,-.464),.072,m['brass'],12)
