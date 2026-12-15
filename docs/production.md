@@ -444,3 +444,24 @@ scripts/cloud.sh scripts/cinema.py build/new-ridge D-sky --sky Vesper --id S100 
 **S102 · 栱肩**　穿插处还看不清，额枋空，外排昂头像一排方头。先让交接处的形状读得出来。沿起翘的栱肩和昂下折面勾出泥金、蛤粉，末端以丹砂和金钉收住。上层和腰檐各做一套开间，重复使用有相同柱距的网格。[同裁切](../evidence/v3/S102/C-plaque.png)下，较暗的上层也能分辨昂与横栱了。靠下的一排线偏齐，等两层彩画都在画面中再比较疏密。
 
 **S103 · 额枋里的小团花**　上层空白太长，两层的区别偏弱，栱肩勾线太齐。把上层两侧的空方心改为石绿地，侧面收一朵小团花，外加泥金边和穿插卷草。挂匾的中心开间仍留空，避开托架和文字。[比较 S103](../evidence/v3/S103/C-plaque.png)，先读到大字，再读到两旁较细的金线，花心与下层长云纹有区别。保留。下一步主次分色。
+
+**S104 · 主次分色**　跨中勾线和柱头一样抢眼，额枋与栱肩金线都偏亮，视线容易从匾额被拉走。让柱头保留蛤粉和泥金，跨中两攒改用三绿、土黄。左上角和下层能看出柱头的明亮转折。其间一组组半暗的横栱拉开了层次。和 [S103](../evidence/v3/S103/C-plaque.png) 比，[S104](../evidence/v3/S104/C-plaque.png) 内跳不再全有白线，在远处会减弱，取这版近景的节奏。
+
+**S105 · 绢后灯影**　移到画幅的 (164,386)，比较 788 × 262 区域。窗格像一排等亮的孔，上亮窗和门扇没有区别，灯笼背后太亮。保留宫灯实光、门扇和窗外的全部光位。每种透光绢用两个可编辑的位置控制背后的亮区，加一层随三维位置变化的絮影，模拟灯隔开一段距离透过绢心。没有在画面上绘制明暗。窗户上沿暗下去，明间左半有一片暖色，右侧的宫灯轮廓也更完整。上方格子比原来淡，接受这处取舍。
+
+### 第二十一次复盘 · S101–S105
+
+| 原采光 | 返光、栱肩与卷草，区分柱头和平身 |
+|---|---|
+| ![原暗部](../evidence/v3/S101a/C-plaque.png) | ![新彩作](../evidence/v3/S104/C-plaque.png) |
+| ![原窗纱](../evidence/v3/S104w/C-plaque.png) | ![分散背光的绢心](../evidence/v3/S105/C-plaque.png) |
+
+上排只比较檐下，下排只比较窗纸。保留主次分色、额枋卷草与绢心的光晕。整幅高清要复核匾额的视觉分量、斗栱层间、门扇暗部、远处重复开间和灯影落点。制作入口如下，保持源工程不变，输出到新目录。
+
+```bash
+python3 scripts/restore.py S56P
+scripts/cloud.sh scripts/paint_study.py build/look-old --id S101a --revision 0 --crop 224 0 672 428
+scripts/cloud.sh scripts/paint_study.py build/look-new --id S104 --revision 104 --crop 224 0 672 428
+scripts/cloud.sh scripts/paint_study.py build/look-silk --id S105 --revision 105 --crop 164 386 788 262
+scripts/cloud.sh scripts/paint_study.py build/new-plaque --id S105P --revision 105 --width 1920 --samples 36 --bounces 4 --save
+```

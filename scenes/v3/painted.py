@@ -23,7 +23,7 @@ def snow_return(scene,g,watts):
                 receiver=receiver.name,members=len(receiver.objects))
 
 
-def bracket_lines(g,y,z,w,tag):
+def bracket_lines(g,y,z,w,tag,secondary):
     """Pigment laid against the shoulder, lower return and tip of each arm."""
     d=Mesh()
     m=bpy.data.materials
@@ -33,6 +33,9 @@ def bracket_lines(g,y,z,w,tag):
     for index in range(3):
         x=w*(index/3-.5)
         head=index==0
+        # Mark the column-head bracket with full shell white and gold.
+        # In the two intervening sets keep a softer mineral-green edge.
+        if secondary and not head:chalk,gold=secondary
         for floor in range(3):
             h=-1.67+.362*floor
             v=.18+floor*.655
@@ -110,16 +113,78 @@ def scrollwork(g,y,z,w,tag):
 
 def fascia(g,rev):
     from elevation import repeat
+    secondary=None
+    if rev>=104:
+        from palette import finish
+        secondary=(finish('勾线 · 三绿',(.177,.418,.341),.63),
+                   finish('勾线 · 土黄',(.566,.284,.067),.51,.22))
     for y,z,w,tag in [(-17.9,18.13,BAY,'腰檐'),(-14.825,24.32,61.85/11,'重檐')]:
-        repeat(g,lambda:bracket_lines(g,y,z,w,tag),[i*w for i in range(-4,5)])
+        repeat(g,lambda:bracket_lines(g,y,z,w,tag,secondary),[i*w for i in range(-4,5)])
         if rev>=103 and tag=='重檐':
             # The timber in the middle is covered by the plaque and two hangers.
             repeat(g,lambda:scrollwork(g,y,z,w,tag),[i*w for i in range(-4,5) if i])
+
+
+def warmth():
+    """Diffuse light transmitted by silk, around two soft sources behind each opening."""
+    layers={}
+    for name,centres in [
+            ('窗纱',[(-1.17,-15.28,12.43,3.02,1.42),(1.73,-15.42,11.66,2.23,.75)]),
+            ('茶绢',[(-6.18,-15.12,12.2,3.64,1.29),(6.38,-15.36,13.06,2.62,1.16)]),
+            ('素纱',[(-12.15,-15.19,13.54,3.22,1.12),(17.73,-15.33,11.44,3.91,1.23)])]:
+        mat=bpy.data.materials[name]
+        tree=mat.node_tree
+        shader=next(n for n in tree.nodes if n.type=='BSDF_PRINCIPLED')
+        strength=shader.inputs['Emission Strength']
+        assert not strength.is_linked and strength.default_value>0
+        source=strength.default_value
+        box=tree.nodes.new('NodeFrame')
+        box.label='窗内散射 · '+name
+        box.location=(-1950,-1110)
+        def node(kind,x,y,label):
+            n=tree.nodes.new('ShaderNode'+kind)
+            n.parent=box
+            n.location=(x,y)
+            n.label=label
+            return n
+        def feed(n,k,v):
+            if isinstance(v,bpy.types.NodeSocket):tree.links.new(v,n.inputs[k])
+            else:n.inputs[k].default_value=v
+        def scalar(x,y,label,op,a,b):
+            n=node('Math',x,y,label)
+            n.operation=op
+            feed(n,0,a)
+            feed(n,1,b)
+            return n.outputs[0]
+        pt=node('NewGeometry',0,0,'门扇位置').outputs['Position']
+        level=.197
+        for i,(x,y,z,fall,energy) in enumerate(centres):
+            row=-265*i
+            ds=node('VectorMath',197,row,'光心 %d'%(i+1))
+            ds.operation='DISTANCE'
+            feed(ds,0,pt)
+            feed(ds,1,(x,y,z))
+            edge=node('MapRange',394,row,'隔绢晕光')
+            edge.interpolation_type='SMOOTHERSTEP'
+            edge.clamp=True
+            for j,v in enumerate([ds.outputs['Value'],.48,fall,energy,0.]):feed(edge,j,v)
+            level=scalar(601+193*i,row,'背光叠加','ADD',level,edge.outputs['Result'])
+        rand=node('TexNoise',197,-556,'绢心透光差')
+        for key,value in [('Vector',pt),('Scale',1.92),('Detail',4.3),('Roughness',.59)]:
+            feed(rand,key,value)
+        grain=scalar(394,-556,'絮影','MULTIPLY',rand.outputs['Fac'],.395)
+        through=scalar(606,-556,'透光','ADD',grain,.814)
+        shade=scalar(997,-260,'手糊窗','MULTIPLY',level,through)
+        gain=scalar(1196,-260,'原窗灯光','MULTIPLY',shade,source)
+        tree.links.new(gain,strength)
+        layers[name]=dict(source=source,emitters=centres,ambient=.197)
+    return layers
 
 
 def apply(scene,revision):
     g=group('近观 · 承霁彩作')
     cfg=dict(study=revision)
     if revision>=102:fascia(g,revision)
+    if revision>=105:cfg["silk"]=warmth()
     cfg.update(snow_return(scene,g,440))
     return cfg
