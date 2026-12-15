@@ -76,3 +76,4 @@
 - 2026-12-15 · P7 [J82](snapshots/J82.json) 过桥首尾和 [J83](snapshots/J83.json) 茶席复核。P8 [第四次五轮复盘](realtime.md)，修远山、提梁与杯口遮挡。P9 [乌篷船](structure.md)的[独立工程](snapshots/Skiff.json)与两幅透明图均已回读。
 - 2026-12-15 · P8 [W21–23](realtime.md) 杯缘与东廊补图。嵌入组件的[释放记录](../evidence/web/contract/browser04/release.json)通过。P7 [J82 九项检查](motion-river.md)与旧轨道相符。
 - 2026-12-15 · P8 [W24–25 与第五次复盘](realtime.md)，清除天色接缝，实测[双指操作](../evidence/web/contract/browser05/touch.json)。P9 [F01 展示站](exhibition.md)，双景静帧与灰模通过相机比对。
+- 2026-12-16 · P9 [F02–F03](exhibition.md) 新增分件讲解，改横屏取景和入口位置。首轮通过四档宽高，重验操作与连续画面。

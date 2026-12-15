@@ -15,3 +15,19 @@
 |![触屏](../evidence/web/folio/first/pocket-viewer.png)|![分件](../evidence/web/folio/first/pocket-skiff.png)|![分件](../evidence/web/folio/first/desk-skiff.png)|
 
 首屏的大殿和桥洞在竖屏仍落在视线中心。发现三处可改。竖屏提示只说键盘，船体分件图上下留白过大，横屏放映空间还要实测。先补双指操作。用触屏事件依次单指、双指张开、合拢和复位，实测归一化深度 0 → −0.8432 → 0.32736 → 0，横向漂移低于 0.000001。[触屏](../evidence/web/contract/browser05/touch.json)与[键鼠](../evidence/web/contract/browser05/input.json)均通过。
+
+## F02 · 拆件读图
+
+|桌面把剩余位置用于标注|竖屏可从图向下读|
+|---|---|
+|![舱骨](../evidence/web/folio/notes/desk-skiff.png)|![手机](../evidence/web/folio/notes/pocket-skiff.png)|
+
+原机位下，竖屏有大片上下空白，桌面分件图没有件名，材质球难以逐项对应。四张图保留相同源文件。桌面侧边按明间从上到下、乌篷船由舱底往上的顺序标注。材质图依上下两排写名，再加一项[反光比较](../evidence/web/folio/notes/desk-river-surface.png)。从分件可直接转到该场景的材质页，再返回。竖屏图片上限改为视口高度的 47%，图下按次序说明。船、舱骨、篷席现在连续读到，长文仍需上下滑动。保留。
+
+## F03 · 横屏首屏
+
+|844 × 390，改前|同宽高，改后|
+|---|---|
+|![原入口](../evidence/web/folio/before-landscape/wide-snow.png)|![新入口](../evidence/web/folio/notes/wide-snow.png)|
+
+原版能切镜但标题与入口低于首屏，右下换景图偏大，机位控制区也占了两行。横向短屏优先让建筑、标题、入口在同一屏内。保留场景名与操作，收起一句说明和过大的页眉边距。核对 [640 × 360](../evidence/web/folio/notes/narrow-river.png)、[844 × 390](../evidence/web/folio/notes/wide-river.png)、[明间读图](../evidence/web/folio/notes/wide-joinery.png)。[四档布局](../evidence/web/folio/notes/layout.json)没有横向溢出，入口可见。雁群有一只靠近上边缘。下一步再检查横屏触控、播放中途返回和接入示例。

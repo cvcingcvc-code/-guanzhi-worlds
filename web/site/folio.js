@@ -163,16 +163,64 @@ exclusive('#filters button',({group})=>gallery(group))
 gallery('all')
 
 const details={
-  'joinery':['承霁殿 · 明间','从下往上看石础、檐柱、隔扇、斗栱、檩椽与筒板瓦。'],
-  'skiff':['乌篷船 · 分件','船壳、舱骨、脚板、提灯、篷弓、篾席与橹，从同一艘船上拆出。'],
-  'snow-surface':['雪落京华 · 材质','上排为朱髹、石绿、琥珀釉与炉铜。下排为金砖、青白石、河冰与积雪。'],
-  'river-surface':['烟雨江南 · 材质','上排为白垩、小青瓦、湿石与旧杉。下排为油篾、蓝印花布、紫砂与影青。']
+  'joinery':{
+    title:'承霁殿 · 明间',subtitle:'由屋面往下看',alt:'屋面两行瓦层与檐下构件分开，六扇门稍后退，前柱对着石础。',
+    related:'snow-surface',back:'看釉、漆与积雪',
+    layers:[
+      ['筒瓦与板瓦','板瓦承水，筒瓦压住两侧接缝。顺着瓦垄看到檐边，一圆一尖是瓦当与滴水。'],
+      ['飞椽与斗栱','飞椽伸到檐口，斗栱逐层挑出。青绿彩画把梁枋从深色檐影里分出来。'],
+      ['隔扇与檐柱','让门扇退到柱后，保留一段过渡阴影。柱脚与石础同轴。']
+    ]
+  },
+  'skiff':{
+    title:'乌篷船 · 分件',subtitle:'从水线往上看',alt:'船壳悬在舱骨之下，上方依次是脚板、篷架和油篾。长橹在左。',
+    related:'river-surface',back:'看湿木与油篷',
+    layers:[
+      ['船底与舱骨','沿着船壳内侧排舱骨，舷边收住两头的弧线。水面下也有完整船板。'],
+      ['脚板与橹','船头留出挂灯和安放果篮的位置。长橹连着舵枕，从船尾斜伸到水面。'],
+      ['弯弓与油篾','篷架分三段，拱起的弯弓托住油篾。蓝印花布系在中段，留出进舱的位置。']
+    ]
+  },
+  'snow-surface':{
+    title:'雪落京华 · 材质',subtitle:'雪中的冷暖',alt:'两排八种材料分别包覆在同样的圆形曲面上。',
+    related:'joinery',back:'看承霁殿明间',
+    layers:[
+      ['上排 · 从左至右','朱髹、石绿、琥珀釉、炉铜'],
+      ['下排 · 从左至右','金砖、青白石、河冰、积雪'],
+      ['辨别反光','看朱漆竖向的刷痕，再看琉璃上比较集中的高光。石材亮部疏松，雪比石头更白。']
+    ]
+  },
+  'river-surface':{
+    title:'烟雨江南 · 材质',subtitle:'水边的湿光',alt:'两排八种材料分别包覆在同样的圆形曲面上。',
+    related:'skiff',back:'看乌篷船分件',
+    layers:[
+      ['上排 · 从左至右','白垩、小青瓦、湿石、旧杉'],
+      ['下排 · 从左至右','油篾、蓝印花布、紫砂、影青'],
+      ['辨别反光','石上留着水迹和青苔，木上的亮纹沿纹理延伸。茶壶的紫砂比旁边的瓷罐更哑。']
+    ]
+  }
 }
-for(const b of all('[data-study-image]'))b.onclick=()=>{
-  const key=b.dataset.studyImage,[name,note]=details[key]
-  open('detail',name,note)
-  content.append(illustration('./plates/'+key+'.webp',name))
+function detail(key){
+  const entry=details[key]
+  const object=!key.endsWith('-surface')
+  open('detail',entry.title,object?'从场景原件拆出，间距仅用于展示。':'同一灯位和相机下的原场景材质。')
+  const sheet=element('figure','sheet '+(object?'parts':'material'))
+  const caption=element('figcaption')
+  caption.append(element('h3','',entry.subtitle))
+  const list=element('ol')
+  for(const [heading,text] of entry.layers){
+    const part=element('li')
+    part.append(element('strong','',heading),element('p','',text))
+    list.append(part)
+  }
+  const button=element('button','action-link',entry.back)
+  button.append(glyph('out'))
+  button.onclick=()=>{detail(entry.related);$('#exit').focus()}
+  caption.append(list,button)
+  sheet.append(illustration('./plates/'+key+'.webp',entry.alt),caption)
+  content.append(sheet)
 }
+for(const b of all('[data-study-image]'))b.onclick=()=>detail(b.dataset.studyImage)
 const study={
   axis:{prefix:'court',name:$('#study-name').textContent,note:$('#study-note').textContent},
   stern:{prefix:'canal',name:'循着水光，看见桥洞',note:'先用河岸的转折定下桥的位置。把船放回桥前，再逐层补上水痕、湿木和廊下的灯。推开灰模，看水纹如何接住白墙和船头的倒影。'}
