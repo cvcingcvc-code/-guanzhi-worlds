@@ -10,7 +10,7 @@ def advect(t,layer,gust,phi):
     return V((gust*(.276+.046*layer)*t+.34*sin(.86*t+phi)+.087*sin(1.92*t+phi),
               -.143*t+.314*cos(1.137*t+phi),-(.745+.076*layer)*t+.066*cos(1.84*t+phi)))
 
-def passes(sc,density,key,nframes,fps,shutter):
+def passes(sc,density,key,nframes,fps,shutter,scale=1.0):
     if density<=0:return
     cam=sc.camera
     path=[]
@@ -65,7 +65,7 @@ def passes(sc,density,key,nframes,fps,shutter):
                 if point.z<0 or (point.y>-21.262 and abs(point.x)<36.291 and point.z<21):continue
                 r=rng.uniform(.0014,.00617)
                 if rng.random()<.034:r*=1.485
-                r=min(r,closest*.00235)
+                r=min(r*scale,closest*.00235*min(scale,1.126))
                 # Hexahedral grains elongated only for the static shutter study.
                 v=(travel(.01)-travel(0)).normalized()*max(r*1.18,(.0109 if not shutter else 0.))
                 u=V((cos(phi),sin(phi),0))

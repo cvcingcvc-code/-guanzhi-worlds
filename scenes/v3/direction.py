@@ -76,7 +76,7 @@ def take(sc,opts,key):
         from snowfall import passes
         for coll in bpy.data.collections:
             if coll.name.startswith('28 · 飞雪 · '):coll.hide_render=True
-        cell=passes(sc,opts.flakes,w['key'],max(1,opts.film),opts.fps,opts.blur)
+        cell=passes(sc,opts.flakes,w['key'],max(1,opts.film),opts.fps,opts.blur,1.608 if opts.test>=7 else 1.)
         if opts.snow_layer:
             from snowfall import layer
             layer(sc,cell,opts)
@@ -141,3 +141,4 @@ SHOTS.update({
 })
 DEF_CUT.update({'B-blizzard':87,'B-gallery':157,'B-city':173,'B-shadow':173})
 SHOTS.update({'Pine':((-32.765,-181.42,4.589),(-45.7,-171.61,7.619),31.8)})
+SHOTS.update({'Gable':((-82.78,-213.11,25.515),(-70.89,-204.3,21.31),54.42)})
