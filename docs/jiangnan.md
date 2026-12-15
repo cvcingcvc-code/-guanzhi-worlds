@@ -473,3 +473,9 @@ scripts/cloud.sh scripts/river.py build/through J-archway --id J82 --revision 82
 python3 scripts/restore.py J80
 scripts/cloud.sh scripts/river.py build/tea-lamp J-after --id J83 --revision 83 --width 640 --samples 6 --bounces 3 --sky brook --base J80 --station -8.28 --save --frames 84
 ```
+
+**J83 高清回读**　[旧展示版](../showcase/stills/river/J80print/J-after.png) · [新展示版](../showcase/stills/river/J83print/J-after.png) · [新原片](../showcase/stills/river/J83/J-after.png) · [转运与 SHA-256](../showcase/stills/river/J83/remote.json)
+
+![J80 与 J83 同位置比较，窗顶白斑消失](../evidence/jiangnan/J83/hd/window.png)
+
+两次均为第 84 帧，1920 × 1080，36 样、4 次反弹。逐字段核对两次拍摄，除计时、内存和图像文件信息外，帧日志完全一致。上图从 R02 展示版各取左上角 1120,0，406 × 318 像素。白角从窗顶消失，拱底回到暗处，远窗、柳叶、篷顶与茶席层次仍在。近处壶身刻柳与提梁的清晰度保持，杯中茶汤略虚，壶口为合焦主体。保留 J83。
