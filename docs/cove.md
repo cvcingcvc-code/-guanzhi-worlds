@@ -202,3 +202,20 @@ for i in 108 109 110 111 112; do
 done
 scripts/cloud.sh scripts/river.py build/j112-saved J-porcelain --base J91 --revision 112 --id J112P --frames 84 --width 800 --samples 10 --bounces 3 --station -15.862 --save
 ```
+
+## 高位复开 · J112P
+
+[快照](snapshots/J112P.json)基于 J45，新增差分 3,090,986 字节。保留全部原始对象、材质、分镜、雨景和两项空气输出。存盘时的文件用 Zstandard 压缩，直接对照压缩前后的字节不相同。独立取回后，把原始保存文件展开再与恢复的 .blend 对照，152,920,033 字节完全相同。
+
+```bash
+python3 scripts/restore.py J112P
+zstd -dc build/j112-saved/J112P.blend | cmp - checkpoints/J112P.blend
+```
+
+800 × 450、10 样、3 次反弹的[原片](../evidence/jiangnan/J112P/J-porcelain.png)在回读刚保存的工程后渲染。逐次试色仅用这一帧，均通过原件和调色表校验。
+
+|R02|R04|
+|---|---|
+|![瓷白](../evidence/jiangnan/J112P/R02/J-porcelain.png)|![暖纸色](../evidence/jiangnan/J112P/R04/J-porcelain.png)|
+
+R04 在甲板和瓦面留下较多暖色，左侧白墙也偏黄。选 R02，明处保留雨天暖灰，右边青蓝水面和灯影分开。在近岸仍然能辨出果篮边和栏杆绞纹，白墙上的细流痕、石阶和橹尖转入高清审图。

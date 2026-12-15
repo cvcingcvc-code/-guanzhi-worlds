@@ -655,7 +655,7 @@ python3 web/tools/layer_review.py build/W45b build/crops45b 75 0 404 162
 |过桥|标准|[75.91](../evidence/web/hold/W45-standard-arch.json)|[34.53](../evidence/web/hold/W47-standard-arch.json)|75.46|76.94|4194304|
 |茶席|标准|[73.24](../evidence/web/hold/W45-standard-tea.json)|[23.34](../evidence/web/hold/W47-standard-tea.json)|65.33|73.68|4128768|
 
-再做 150 组核对，所有画面和分项计数都相符。标准茶席在固定相机时的第二轮收益最大。未在 W46 的缓冲之外再增内存。另取[东廊 16 帧记录](../evidence/web/hold/W47-profile.json)，每次确有船、水和柳三次几何绘制和一次着色，另有降水绘制，没有重画房屋。保留。
+再做 150 组核对，所有画面和分项计数都相符。按降幅占上轮耗时的比例，标准茶席在定点时改善最多。未在 W46 的缓冲之外再增内存。另取[东廊 16 帧记录](../evidence/web/hold/W47-profile.json)，每次确有船、水和柳三次几何绘制和一次着色，另有降水绘制，没有重画房屋。保留。
 
 自动定位中标准过桥和茶席偏慢。用同一进程内、同一个机位的完整绘制命令交错重放，剥离组件加载与页面开销。原版在前，改版在后。[茶席](../evidence/web/hold/W47-kernel-tea.json)从 76.29 变为 69.42 毫秒，[过桥](../evidence/web/hold/W47-kernel-arch.json)从 88.59 变为 94.86 毫秒。每幅左右端点和中位的色差像素、深度缺失都为零。两种结果不能推出自动镜头加速。接片结束后仍要在较空闲的机器上做全程实测。
 
