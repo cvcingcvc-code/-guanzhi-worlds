@@ -12,7 +12,7 @@ from restore import verify,catalog
 from batches import bucket
 
 HIDE={
-    'J133':['boat','willow','lantern','wares','arcade'],
+    'J133':['boat','willow','lantern','wares','arcade','coping'],
     'J134':['boat','willow','lantern','wares'],
     'J91':['boat','willow','lantern','wares','arcade'],
     'J92':['boat','willow','lantern','wares'],

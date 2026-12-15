@@ -9,6 +9,14 @@ def bucket(name,m):
     group=m['group'].split(' · ')[0]
     label=m['name']
     if name[0]=='J':
+        # In the east gallery the mooring and the upper course hide the
+        # stone face exposed at the two limits of the dolly.
+        if name=='J133' and group=='01' and label in ('东3 · 系舟 · 桩与墩','东3 · 青石条与望砖'):
+            return 'coping'
+        # The solid shell behind the tile strips is fully hidden in a
+        # pixel-coverage pass but stops the far hills from piercing a reduced roof.
+        if name=='J134' and group=='03' and label in ('东10 · 屋瓦与长脊','东10 · 粉墙与封火山墙'):
+            return 'roofline'
         if name in ('J56','J91','J133') and label.startswith(('东2 · ','东3 · ')) and label.endswith(
                 ('悬廊梁柱','撑木、牛腿与搁栅','长栏')):return 'arcade'
         if group=='05':return 'water'
@@ -77,6 +85,7 @@ def run(folder,quality):
         for m in parts:
             sl=slice(m['f'],m['f']+m['count'])
             keep=covered[ids[sl]]>=cutoff
+            if group=='roofline':keep[:]=True
             if group in ('water','hills','ice','cap','geese'):
                 # Row-wise grids must stay welded. Select only meshes in the frustum.
                 if np.any(keep):keep[:]=True

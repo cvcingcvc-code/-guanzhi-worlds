@@ -1,0 +1,307 @@
+{
+  "date": "2026-12-15T21:36:57.747Z",
+  "browser": "156.0.8078.79",
+  "shot": "arch",
+  "platform": "cpu",
+  "quality": "standard",
+  "width": 1216,
+  "bundle": "6709d621e231424aa1e64244f3525a21beb9c622f51c75747f870e4cb1a65049",
+  "glb": "c78312fcec38609691860240e024a3efd3251b6bd88c598a18b80701c08d7233",
+  "routes": {
+    "arch.glb": {
+      "path": "build/rowgeo/J134/fine.glb",
+      "old": "c78312fcec38609691860240e024a3efd3251b6bd88c598a18b80701c08d7233",
+      "candidate": "3ca25ff3c4a977a2420cab8c6668041047e889dfac33d9b99d85c5e04c10ddea",
+      "size": [
+        941760,
+        941488
+      ],
+      "originalMesh": {
+        "project": "J92",
+        "source": "c4cca21c2b1fd4b8d464b6261002c6909d1478256f002457781b3a088a304f27",
+        "camera": {
+          "name": "J-archway",
+          "matrix": [
+            [
+              0.9638280272483826,
+              -0.013073919340968132,
+              -0.26620402932167053,
+              -2.4201250076293945
+            ],
+            [
+              -1.4923314139991817e-8,
+              0.9987961649894714,
+              -0.04905332997441292,
+              1.2359999418258667
+            ],
+            [
+              0.26652491092681885,
+              0.04727897793054581,
+              0.9626677632331848,
+              7.131750106811523
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "mm": 32.34299850463867,
+          "sensor": 36,
+          "focus": 10.160985946655273,
+          "clip": [
+            0.08299999684095383,
+            350
+          ],
+          "frame": 84
+        },
+        "quality": "fine",
+        "range": [
+          0.64,
+          0.326,
+          0.737
+        ],
+        "triangles": 212029
+      },
+      "candidateMesh": {
+        "project": "J134",
+        "source": "1bfad65db0c3e72dde86d93b42ad1e03d39f17930c94d976cb7f4254fbdf075f",
+        "camera": {
+          "name": "J-archway",
+          "matrix": [
+            [
+              0.9638280272483826,
+              -0.013073919340968132,
+              -0.26620402932167053,
+              -2.4201250076293945
+            ],
+            [
+              -1.4923314139991817e-8,
+              0.9987961649894714,
+              -0.04905332997441292,
+              1.2359999418258667
+            ],
+            [
+              0.26652491092681885,
+              0.04727897793054581,
+              0.9626677632331848,
+              7.131750106811523
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "mm": 32.34299850463867,
+          "sensor": 36,
+          "focus": 10.160985946655273,
+          "clip": [
+            0.08299999684095383,
+            350
+          ],
+          "frame": 84
+        },
+        "quality": "fine",
+        "range": [
+          0.64,
+          0.326,
+          0.737
+        ],
+        "triangles": 211987
+      }
+    },
+    "arch-front.webp": {
+      "path": "build/rowmaps/J134/front.webp",
+      "old": "271a263803f15c5a7ec3b7a91c3bd09f860afeab9528cab7dad1ab5133cd7b95",
+      "candidate": "6202ea11e1e4fc6e471c9670c909db6519b10e5c92a0172566a9ba9b38962e38",
+      "size": [
+        280588,
+        280820
+      ]
+    }
+  },
+  "variant": "0c2a9ed4ec9d6503321c9d42e61adb793d5664cdf35b1bb44a66df9a453db246",
+  "passes": {
+    "old": {
+      "mid": {
+        "file": "old-mid.png",
+        "sha256": "5fe89dee75346b7c9c69ded5b714c8ecdb5b2e1fe8f71b0cdf8cf8acf1716107",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "weather": 0.28,
+          "level": "standard",
+          "engine": "cpu",
+          "width": 1216,
+          "height": 684
+        },
+        "raster": {
+          "reused": true,
+          "calls": 4,
+          "triangles": 85023,
+          "rasterBytes": 45350912,
+          "weatherPixels": 2088,
+          "primary": 762849,
+          "neighbours": 11766,
+          "back": 30977,
+          "unlit": 307
+        },
+        "drawnTriangles": 85023
+      },
+      "left": {
+        "file": "old-left.png",
+        "sha256": "51c34b94a4b2a1bb62f56a5916ec25d4bd2d61dfa62a54d1754221a7192f6bde",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": -1,
+            "y": 0.62,
+            "z": 0.45
+          },
+          "weather": 0.28,
+          "level": "standard",
+          "engine": "cpu",
+          "width": 1216,
+          "height": 684
+        },
+        "raster": {
+          "reused": true,
+          "calls": 4,
+          "triangles": 85023,
+          "rasterBytes": 45350912,
+          "weatherPixels": 2214,
+          "primary": 710010,
+          "neighbours": 28085,
+          "back": 69613,
+          "unlit": 2626
+        },
+        "drawnTriangles": 85023
+      },
+      "right": {
+        "file": "old-right.png",
+        "sha256": "44058fba92faa16757b976ffb4c3bb6742cdd48067919f0875d755ea684a076b",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": 1,
+            "y": -0.81,
+            "z": -0.86
+          },
+          "weather": 0.28,
+          "level": "standard",
+          "engine": "cpu",
+          "width": 1216,
+          "height": 684
+        },
+        "raster": {
+          "reused": true,
+          "calls": 4,
+          "triangles": 85023,
+          "rasterBytes": 45350912,
+          "weatherPixels": 1794,
+          "primary": 730620,
+          "neighbours": 30795,
+          "back": 47083,
+          "unlit": 1877
+        },
+        "drawnTriangles": 85023
+      }
+    },
+    "candidate": {
+      "mid": {
+        "file": "candidate-mid.png",
+        "sha256": "f7293b0589ab8b5910b5adb1d3b5b6087796ab11e5e6f83f4d81e0d9172ee742",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "weather": 0.28,
+          "level": "standard",
+          "engine": "cpu",
+          "width": 1216,
+          "height": 684
+        },
+        "raster": {
+          "reused": true,
+          "calls": 4,
+          "triangles": 84979,
+          "rasterBytes": 45350912,
+          "weatherPixels": 2088,
+          "primary": 762875,
+          "neighbours": 11780,
+          "back": 30949,
+          "unlit": 307
+        },
+        "drawnTriangles": 84979
+      },
+      "left": {
+        "file": "candidate-left.png",
+        "sha256": "a00011e50f4c8b6b2392579db9a4b793813be9ef0c3b97a4c48fc903bcccf32f",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": -1,
+            "y": 0.62,
+            "z": 0.45
+          },
+          "weather": 0.28,
+          "level": "standard",
+          "engine": "cpu",
+          "width": 1216,
+          "height": 684
+        },
+        "raster": {
+          "reused": true,
+          "calls": 4,
+          "triangles": 84979,
+          "rasterBytes": 45350912,
+          "weatherPixels": 2214,
+          "primary": 710033,
+          "neighbours": 28082,
+          "back": 69591,
+          "unlit": 2626
+        },
+        "drawnTriangles": 84979
+      },
+      "right": {
+        "file": "candidate-right.png",
+        "sha256": "13f1244fc371b7dacf3eb1324462cfbdfe5b771a1da56e4a05689571984aadb0",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": 1,
+            "y": -0.81,
+            "z": -0.86
+          },
+          "weather": 0.28,
+          "level": "standard",
+          "engine": "cpu",
+          "width": 1216,
+          "height": 684
+        },
+        "raster": {
+          "reused": true,
+          "calls": 4,
+          "triangles": 84979,
+          "rasterBytes": 45350912,
+          "weatherPixels": 1794,
+          "primary": 730651,
+          "neighbours": 30780,
+          "back": 47062,
+          "unlit": 1877
+        },
+        "drawnTriangles": 84979
+      }
+    }
+  }
+}
