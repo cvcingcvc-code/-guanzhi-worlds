@@ -49,3 +49,6 @@ def develop(sc,rev):
     if rev>=19:
         from watchtowers import distant_snow
         distant_snow(m)
+    if rev>=20:
+        import banks
+        banks.build(m)

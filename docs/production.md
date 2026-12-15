@@ -55,3 +55,16 @@
 **S18 · 三组门楼**　[Corner](../evidence/v3/S18/Corner.png) 确认前阙与翼楼分出山花、博风、圈瓦、脊兽、彩梁和槅扇，[South](../evidence/v3/S18/South.png) 两层暗檐都有层次。然而 [A](../evidence/v3/S18/A.png) 上正脊下方仍有两排过齐的亮黄竖纹，B2 的左下角楼显薄，通廊老坡面还在成片露金。木构保留，瓦色和雪缘这一项未达标，下一轮改控制方式。
 
 **S19 · 迎风坡**　[Corner](../evidence/v3/S19/Corner.png) 与 [South](../evidence/v3/S19/South.png) 中露瓦从一整排改成几片。远处廊庑降低明黄釉比例与高频法线，[A](../evidence/v3/S19/A.png) 背景安静，代价是部分配殿屋面显得过白。近雪边仍偏直，左右翼楼共用相同雪形，P4 用实例差异与风化打破。先完成三桥实心拱券；S05d 补拍 [Bridge](../evidence/v3/S05d/Bridge.png)、[Outer](../evidence/v3/S05d/Outer.png)、[Wing](../evidence/v3/S05d/Wing.png)，原桥侧是一道空壳、栏板连成墙、桥面与雪路交界生硬。
+
+**S20 · 玉带三桥**　[Bridge](../evidence/v3/S20/Bridge.png) 复用台基栏杆，桥下补通长拱腹和拱石，按原弧分块铺装。对比 S05d 能读出拱圈，远观 B2 有暗桥孔。旧路面程序砖缝和新分块交叉；右侧桥脚、岸边仍有接缝；灰石与雪的明度接近。先留结构，移至 P4 修材质与接触处。复核 [D](../evidence/v3/S20/D.png)、[Wing](../evidence/v3/S20/Wing.png)、[Outer](../evidence/v3/S20/Outer.png) 确认翼楼、主殿和两翼台阶可从第二视点读取。
+
+### 第三次复盘 · S16–S20
+
+| 范围 | S05 | S20 |
+|---|---|---|
+| 前阙 | ![S05](../evidence/v3/S05d/Wing.png) | ![S20](../evidence/v3/S20/Wing.png) |
+| 三桥 | ![S05](../evidence/v3/S05d/Bridge.png) | ![S20](../evidence/v3/S20/Bridge.png) |
+| 正轴 | ![S05](../evidence/v3/S05/A.png) | ![S20](../evidence/v3/S20/A.png) |
+| 斜仰 | ![S05](../evidence/v3/S05/D.png) | ![S20](../evidence/v3/S20/D.png) |
+
+P3 的主要增益在近景承托、檐口、柱后门扇、石作和通道。封面原机位仍然太平，远殿几乎隐去，近处两翼相似，材料偏新。以 S20 做结构保存点，P4 解决光泽变化、湿石、绢纱、出檐下干湿分界与落雪，P5 再以天光、焦距和遮挡调空间。用使用者明确的原方向推进，未代签成片验收。
