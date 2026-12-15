@@ -370,6 +370,8 @@ try{
     const finish=await dispose(page)
     const freed=await inspect()
     assert.equal(freed.player.triangles,0)
+    assert.equal(freed.nodes.jsEventListeners,0)
+    assert.ok(freed.nodes.nodes<visits[0].nodes.nodes,'Detached controls still retained')
     return {visits,freed,...finish}
   },{viewport:{width:520,height:550}})
   if(!tests.length)throw Error('No matching contract tests')

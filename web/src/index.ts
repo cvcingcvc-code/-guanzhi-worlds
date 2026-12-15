@@ -41,8 +41,7 @@ const active=new WeakSet<HTMLElement>()
 const origin=()=>({x:0,y:0,z:0})
 const amount=(x:number)=>Math.max(0,limit(x))
 
-/** Mount immediately. Await .ready or any async switch to observe its first drawn frame. */
-export function initialize(host:HTMLElement,o:Options={}) {
+function mount(host:HTMLElement,o:Options) {
   if(!(host instanceof HTMLElement)||active.has(host))throw new TypeError('Expected an unused host element')
   const assets=o.assets===undefined?new URL('./assets/',import.meta.url):new URL(o.assets,document.baseURI)
   if(!assets.pathname.endsWith('/'))assets.pathname+='/'
@@ -325,4 +324,35 @@ export function initialize(host:HTMLElement,o:Options={}) {
   return {ready,setScene,setShot,setQuality,setWeather,pause,resume,setAuto,setPose,reset,fullscreen,
           retry:()=>load(state.shot),getState:stats,destroy}
 }
-export type Viewer=ReturnType<typeof initialize>
+type Mounted=ReturnType<typeof mount>
+export type Viewer=Mounted
+// A host application may retain the public handle long after unmounting. Keep no reference
+// from that handle to the old DOM subtree, Three renderer or per-world Wasm heap.
+function handle(instance:Mounted|undefined):Viewer{
+  const ready=instance!.ready
+  let last:ReturnType<Mounted['getState']>|undefined
+  function live(){
+    if(!instance)throw new Error('Viewer already disposed')
+    return instance
+  }
+  function destroy(){
+    if(!instance)return
+    const previous=instance
+    previous.destroy()
+    last=previous.getState()
+    instance=undefined
+  }
+  return {
+    ready,destroy,
+    getState:()=>instance?instance.getState():structuredClone(last!),
+    setShot:shot=>live().setShot(shot),setScene:scene=>live().setScene(scene),setQuality:q=>live().setQuality(q),
+    setWeather:value=>live().setWeather(value),setAuto:on=>live().setAuto(on),setPose:p=>live().setPose(p),
+    reset:()=>live().reset(),pause:()=>live().pause(),resume:()=>live().resume(),retry:()=>live().retry(),
+    fullscreen:()=>live().fullscreen()
+  }
+}
+
+/** Mount immediately. Await .ready or any async switch to observe its first drawn frame. */
+export function initialize(host:HTMLElement,o:Options={}):Viewer{
+  return handle(mount(host,o))
+}
