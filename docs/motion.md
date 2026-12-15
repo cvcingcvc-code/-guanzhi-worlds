@@ -50,3 +50,16 @@ master.py 要求 PNG 与全部帧记录逐项匹配，限定时基、相机、�
 按同一帧号、曝光、摄影机、雪阵、采样与编码参数，比较[关闭雪层边缘平滑](../evidence/motion/S54/before.mp4) 和[开启平滑](../evidence/motion/S55/after.mp4)。两段均 1280×720，原帧 82–87，即 3.375–3.625 秒区间，6 帧，共 0.25 秒。逐帧看了全幅、左侧主殿的檐枋、阶前树梢和下方山花四个区域。82→85 帧里阶前及左檐各一片近雪向左下移动，原版像亮点断续排成的短棒，新版边缘柔和，金色脊饰和檐边未同步失焦。风雪更通透，同时细小雪粒的亮度有所损失。
 
 两个 MP4 全部解码，时间戳精确对应 24 fps，未发现重复帧。S55 最大相邻全幅平均亮度变化约 0.155 / 255，S54 约 0.153。两者的光流残差最大分块在影片帧 3 即源帧 84 的第 (2,5) 块，回看该处有深色松梢和雪点交叠。分块均值峰值在 S55 略升，目标是改善亮点形态，不能据此宣称处理掉所有闪烁。核对 [S54 原始记录](../evidence/motion/S54/) 和 [S55 原始记录](../evidence/motion/S55/)。此项仅说明抽片段的表现，未覆盖入画和出画。
+
+### 从远端镜头继续
+
+在授权云端检查进程、路径和帧收据。已有写入者时保持原进程，勿删除锁。渲染进程独占每个输出目录，遇到未完成的 PNG 会在 receipts 中另存。相同的图像、采样、镜头和工程摘要才会续用。独立拉取的 S55 是原压缩文件，S59 和 S65 是增量恢复出的未压缩文件。后两者必须对实际使用的工程运行 motionqa.py，新清单的 SHA-256 与拍摄用文件一致。
+
+```bash
+scripts/setup-cloud.sh S30 S55 S59 S65
+scripts/cloud.sh scripts/take.py checkpoints/S55.blend build/reel-B --frames 82:87,1:81,88:168
+scripts/cloud.sh scripts/motionqa.py checkpoints/S65.blend build/porch-rig.json
+scripts/cloud.sh scripts/take.py checkpoints/S65.blend build/reel-C --width 1280 --samples 12 --frames 82:87,1:81,88:168
+```
+
+上例先生成运镜最快附近的六帧供回看，再补齐全段。写入顺序不影响编码，完整交付需要 1–168 的全部记录。S55 的独立轨迹亦保存在 [S55](../evidence/v3/S55/trajectory.json)。S65 三维廊下灯具的支点、实光与灯穗见[轨迹和包络](../evidence/v3/S65/)。检查代码保留了静置近灯和炉座的投影近似，相机路径射线与灯具跟随对照相互独立。
