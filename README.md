@@ -1,5 +1,12 @@
 # 观止·山河 Guanzhi Worlds
 
+**P3 · 承霁殿明间**　[五轮实图对照](docs/production.md) · [S10 可编辑试装](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/e5fcc60597b5e4331edbd5a19d32b86df67c8546/evidence/v3/S10.blend) · [云端复开](docs/handoff.md)
+
+| S05 | S10 |
+|---|---|
+| ![原明间](evidence/v3/S05b/Full.png) | ![试装明间](evidence/v3/S10/Full.png) |
+
+
 **V3.0 自主持续制作**　[当前成果和恢复入口](PROJECT_STATE.md) · [制作总纲与变更](docs/roadmap.md)。S05 方向已确认，下面保留 P2 历史评审。
 
 《雪落京华》和《烟雨江南》是两组可编辑的国风三维毕业创作。长期目标包括 Cycles 影像、双景 Web 体验、第三方嵌入，以及可复用的开源工程和求职作品集。

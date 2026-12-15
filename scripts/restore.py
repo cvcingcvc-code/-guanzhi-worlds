@@ -20,6 +20,11 @@ def catalog():
             entries[key] = [entry]
             if "-" in key:
                 entries.setdefault(key.split("-")[0], []).append(entry)
+    for path in (ROOT / "docs" / "snapshots").glob("*.json"):
+        item = json.loads(path.read_text(encoding="utf8"))
+        if path.stem in entries:
+            raise ValueError(f"Ambiguous checkpoint: {path.stem}")
+        entries[path.stem] = [dict(item, branch="codex/s03-evidence", repository="origin")]
     return entries
 
 

@@ -1,3 +1,23 @@
+# 远程接续 · V3.0
+
+1. 核实 Codex Cloud 对应实例为 running、connected 且观察有效，先检查 git status、远端分支和草稿 PR #1。使用现有检出。若初始只有 main 的 README，在工作区干净、没有本地同名分支时，执行如下命令。有现存分支时先检查其与 FETCH_HEAD 的差异，保留未提交内容和本地提交。
+
+```bash
+git fetch --no-tags origin refs/heads/codex/snow-courtyard
+git switch --no-track -c codex/snow-courtyard FETCH_HEAD
+```
+
+2. 读根目录 PROJECT_STATE.md。云端 Python 3、uv、Git、Noto Serif CJK Bold 字库与 4 核 CPU。安装脚本仅在项目虚拟环境中安装 bpy 和 Pillow，恢复 S05 日景和所选快照。底层是 Blender 4.5.17，勿用系统 4.3.2 改写。以 S10 为例，三个输出目录应未使用过。
+
+```bash
+scripts/setup-cloud.sh S10
+scripts/cloud.sh scripts/studio.py build/from-original Full
+scripts/cloud.sh scripts/studio.py build/from-snapshot Full --blend checkpoints/S10.blend
+scripts/cloud.sh scripts/studio.py build/from-source Full A --revision 10 --save
+```
+
+3. 复现某轮源代码以对应提交为准，--revision 是当时的制作入口，后续公共模块会演进。日常接续直接复开快照或按最新入口从已核验 S05 增量制作。scripts/snapshot.py 只在已获授权、提交并推送过对应源码、渲染且重开验证后使用，可将选定的压缩工程追加至 codex/s03-evidence，并用独立对象库回读验证，随后提交生成的 docs/snapshots/*.json。不要向 Git 上传帧序列。
+
 # 远程接续 · V2.0
 
 **V3.0 先看[当前进度](../PROJECT_STATE.md)与[总纲](roadmap.md)**。下列 V2.0 和 V1.1 只保留旧版复开步骤，等待确认与旧阶段顺序已失效。
