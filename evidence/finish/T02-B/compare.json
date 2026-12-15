@@ -1,0 +1,196 @@
+{
+  "source": [
+    "5e2cc1ca24e980cc48812d4787544689a0c0017d14499d9e4a602dc94a598d6e",
+    "302f5154f88bd3c28cb478ba66bac6861532a02ca6a2a4733a4c0a00be8850bf",
+    "281ed8680e375e84dfd00477414287510cf1f4aab43e82b5efe1e99b14c9ee7a",
+    "3623e70a2bd74f740130675eb31b072420e1d4b501926addf4a78f206ffa2746",
+    "0285bced4c38576d1705a830491d747ed98fcef58ac5395584bd450e8045160e",
+    "eecb7699ae1e5407337d2c185af49ef430ca2c52aeb1f85c470794894d190d81"
+  ],
+  "candidate": [
+    "79af2056c199a994f3a7418895058185feaf4a14fa111dcda24c5d743f01cff9",
+    "c7686be88fe30512984451302cf7062678d5cbddd20e416abbcb4dd222ef46cb",
+    "8d388c6e6058d1012caf77413f0ec7a7caf11850bda8aa55e042ee154a487314",
+    "55c532571fde9a7370c24dd52fdb9864f534e11db9fc2437fb20f6b6f307e343",
+    "071c3762e2989a6d04b153453d269ed7b64cf5e38b52e9ce81a178686db78ba3",
+    "d2ef617e179c45aa684262ff926f817a4abdf9c2ac0606477a07b86d31754829"
+  ],
+  "origin_xy": {
+    "snow": [
+      89,
+      372
+    ],
+    "wall": [
+      554,
+      571
+    ],
+    "tiles": [
+      780,
+      441
+    ]
+  },
+  "size": [
+    230,
+    123
+  ],
+  "frames": [
+    83,
+    84,
+    85,
+    86
+  ],
+  "gain": 10,
+  "motion": "Farneback on source only, luma, cubic, same mapping for both versions.",
+  "samples": {
+    "snow": [
+      {
+        "frame": 83,
+        "candidate": false,
+        "residual": 4.17199,
+        "laplacian": 26.37893
+      },
+      {
+        "frame": 83,
+        "candidate": true,
+        "residual": 3.3342,
+        "laplacian": 25.8147
+      },
+      {
+        "frame": 84,
+        "candidate": false,
+        "residual": 4.12227,
+        "laplacian": 26.51135
+      },
+      {
+        "frame": 84,
+        "candidate": true,
+        "residual": 3.10923,
+        "laplacian": 25.93026
+      },
+      {
+        "frame": 85,
+        "candidate": false,
+        "residual": 3.82812,
+        "laplacian": 26.43867
+      },
+      {
+        "frame": 85,
+        "candidate": true,
+        "residual": 2.8046,
+        "laplacian": 25.8983
+      },
+      {
+        "frame": 86,
+        "candidate": false,
+        "residual": 3.51191,
+        "laplacian": 26.50032
+      },
+      {
+        "frame": 86,
+        "candidate": true,
+        "residual": 2.65795,
+        "laplacian": 25.94394
+      }
+    ],
+    "wall": [
+      {
+        "frame": 83,
+        "candidate": false,
+        "residual": 3.048,
+        "laplacian": 17.67798
+      },
+      {
+        "frame": 83,
+        "candidate": true,
+        "residual": 2.59406,
+        "laplacian": 17.26727
+      },
+      {
+        "frame": 84,
+        "candidate": false,
+        "residual": 3.10334,
+        "laplacian": 17.65631
+      },
+      {
+        "frame": 84,
+        "candidate": true,
+        "residual": 2.58729,
+        "laplacian": 17.19996
+      },
+      {
+        "frame": 85,
+        "candidate": false,
+        "residual": 3.22377,
+        "laplacian": 17.43764
+      },
+      {
+        "frame": 85,
+        "candidate": true,
+        "residual": 2.71969,
+        "laplacian": 17.00336
+      },
+      {
+        "frame": 86,
+        "candidate": false,
+        "residual": 3.4023,
+        "laplacian": 17.51114
+      },
+      {
+        "frame": 86,
+        "candidate": true,
+        "residual": 2.98637,
+        "laplacian": 17.08095
+      }
+    ],
+    "tiles": [
+      {
+        "frame": 83,
+        "candidate": false,
+        "residual": 2.13674,
+        "laplacian": 12.84829
+      },
+      {
+        "frame": 83,
+        "candidate": true,
+        "residual": 1.61007,
+        "laplacian": 12.40767
+      },
+      {
+        "frame": 84,
+        "candidate": false,
+        "residual": 2.12849,
+        "laplacian": 12.80534
+      },
+      {
+        "frame": 84,
+        "candidate": true,
+        "residual": 1.51193,
+        "laplacian": 12.31569
+      },
+      {
+        "frame": 85,
+        "candidate": false,
+        "residual": 2.15847,
+        "laplacian": 12.71562
+      },
+      {
+        "frame": 85,
+        "candidate": true,
+        "residual": 1.54417,
+        "laplacian": 12.23987
+      },
+      {
+        "frame": 86,
+        "candidate": false,
+        "residual": 2.31831,
+        "laplacian": 12.85486
+      },
+      {
+        "frame": 86,
+        "candidate": true,
+        "residual": 1.78026,
+        "laplacian": 12.40986
+      }
+    ]
+  }
+}
