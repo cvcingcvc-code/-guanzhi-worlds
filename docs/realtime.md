@@ -895,3 +895,19 @@ scripts/cloud.sh web/tools/coping_test.py build/rowgeo/J134 build/old-rays.json
 scripts/cloud.sh web/tools/coping_test.py build/shoregeo/J134 build/new-rays.json
 node web/tests/coping.mjs build/shoregeo/J134/light.glb build/rowgeo/J134/light.glb >build/track-recheck.json
 ```
+
+**W69 · 岸阶后面有什么**　右侧斜视时青石下有灰带，栈道下有一块水绿，柱脚左侧仍有割裂。重烘宽角照明和桥层，在这两层都移开东三号的桩墩和岸石上沿。保持光路里的反射与阴影。同机位回看，右侧长缝有了暗绿色水草和石壁，台面上沿却仍有灰三角。左侧几道灰线更显眼。轻量图只换了照明，标准图对比包括 W66 的分组调整。
+
+| 软件标准，W64 至 W69 | WebGL 轻量，W66 至 W69 |
+|---|---|
+| ![上排的灰带和水色换回了石壁](../evidence/web/W69a/crops.png) | ![右列缝内显出草丛](../evidence/web/W69b/crops.png) |
+
+**W70 · 把青石放回桥所在的光照层**　上沿灰三角、左侧灰线和被灯染黄的柱边仍可见。先解上沿。[回查](../evidence/web/W69b/obstructions.json)横坐标 638、纵坐标 268。点在青石上，从正镜回望的光路被悬廊挡住。把桥和青石共同写入已有的附加深度层，烘焙时相应只让这两组重现。水岸背景仍能看穿它们。在软件和 WebGL 两条绘图路径复用原有深度缓冲，未增加贴图张数。与 W69 同一组网格和机位，附加光图标准版增加 1,032 字节，轻量版增加 324 字节。
+
+| 软件标准，W69 至 W70 | WebGL 轻量，W69 至 W70 |
+|---|---|
+| ![右列青石上沿的灰三角缩小](../evidence/web/W70a/crops.png) | ![最右列上沿的石板连贯起来](../evidence/web/W70b/crops.png) |
+
+### 第十四次五轮复盘 · W66–W70
+
+保留岸石分组、蓑衣、桥后屋面和 W69 的背景，附加光照用 W70。[左侧没有被解决的地方](../evidence/web/W70b/obstructions.json)包括四条先遇到别的石墩再遇到选中石墩的射线。这是同组构件之间的遮挡。主光图与宽角图共用一个光心，继续在同机位渲染无法看到背面。下一轮改用网页实际偏移量渲染两个侧向参照。楼梯旁的漏色另查，不把桥与东岸以外的画面判作已解决。

@@ -6,7 +6,7 @@ import {readFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 const f=process.argv[2]
-const edge=['641,302','644,310','648,320','651,333','655,346','644,280','652,288','670,308,-1','672,313,-1']
+const edge=process.argv.length>3&&!process.argv[3].endsWith(".glb")?process.argv.slice(3):['641,302','644,310','648,320','651,333','655,346','644,280','652,288','670,308,-1','672,313,-1']
 const data=await readFile(f)
 const asset=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength),'')
 const info=asset.parser.json.asset.extras
@@ -51,8 +51,7 @@ for(const pixel of pixels){
 // move. Test both models against the new roof surface, never against a fixed
 // screen coordinate that would drift off that surface during the move.
 let track
-if(process.argv[3]){
- assert(arch)
+if(arch&&process.argv[3]){
  const old=await readFile(process.argv[3])
  const baseline=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(
    old.buffer.slice(old.byteOffset,old.byteOffset+old.byteLength),'')

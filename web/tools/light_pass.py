@@ -28,7 +28,7 @@ HIDE={
 }
 
 
-def main(name,out,scale,width,samples,layer,open_arch,open_censer,open_rail):
+def main(name,out,scale,width,samples,layer,open_arch,open_censer,open_rail,restore_coping,gallery_edge):
     path=ROOT/'checkpoints'/(name+'.blend')
     src,=catalog()[name]
     verify(path,src)
@@ -48,6 +48,9 @@ def main(name,out,scale,width,samples,layer,open_arch,open_censer,open_rail):
     else:cam.data.dof.use_dof=False
     if layer=='ground' and name!='S85':raise ValueError('Only the axis contains the animated flock')
     omitted=['*'] if layer=='sky' else HIDE[name] if layer=='behind' else ['geese'] if layer=='ground' else []
+    if restore_coping:
+        if name!='J133' or open_arch or layer!='behind':raise ValueError('Use the J133 bridge layer')
+        omitted=[n for n in omitted if n!='coping']
     if open_arch:
         if name not in ('J82','J91','J92','J133','J134') or layer!='behind':raise ValueError('Requires the behind layer of the bridge view')
         omitted=omitted+['bridge']
@@ -57,6 +60,23 @@ def main(name,out,scale,width,samples,layer,open_arch,open_censer,open_rail):
     if open_rail:
         if not open_censer:raise ValueError('Compare against the paving pass')
         omitted=omitted+['balustrade']
+    crop=None
+    if gallery_edge:
+        from mathutils import Vector
+        if name!='J133' or layer!='full' or scale!=1. or width!=1216:raise ValueError('Use the complete east gallery at 1216')
+        pose={'left':(-1,.62,.45),'right':(1,-.81,-.86)}[gallery_edge]
+        travel=(.5162,.1826,.59584)
+        offset=Vector([a*b for a,b in zip(pose,travel)])
+        m=cam.matrix_world.copy()
+        target=m@Vector((0.,0.,-cam.data.dof.focus_distance))
+        eye=m@offset
+        cam.animation_data_clear()
+        cam.constraints.clear()
+        cam.parent=None
+        cam.location=eye
+        cam.rotation_mode='XYZ'
+        cam.rotation_euler=(target-eye).to_track_quat('-Z','Y').to_euler()
+        crop=(960,304,256,380)
     changed=[]
     for ob in sc.objects:
         if ob.get('air_effect') or ob.get('weather'):
@@ -98,8 +118,18 @@ def main(name,out,scale,width,samples,layer,open_arch,open_censer,open_rail):
                 source=name,argv=sys.argv[1:],source_mm=lens,scale=scale,mode=layer,hidden=omitted,objects=changed,
                 particles=False,dof=cam.data.dof.use_dof,blur=False,post=sc.render.use_compositing,
                 focus_m=cam.data.dof.focus_distance,aperture=cam.data.dof.aperture_fstop)
+    if crop:
+        x,y,w,h=crop
+        r=sc.render
+        r.use_border=r.use_crop_to_border=True
+        r.border_min_x=x/width
+        r.border_max_x=(x+w)/width
+        r.border_min_y=1.-(y+h)/r.resolution_y
+        r.border_max_y=1.-y/r.resolution_y
+        record.update(crop_xywh=crop,film_size=[width,r.resolution_y],origin='top left',
+                      pose=pose,travel=travel,eye=list(eye),target=list(target))
     (out/'run.json').write_text(json.dumps(record,indent=2,ensure_ascii=False)+'\n')
-    with (out/'frames.jsonl').open('x') as fp:capture(sc,out,'radiance',fp)
+    with (out/'frames.jsonl').open('x') as fp:capture(sc,out,'radiance',fp,crop=crop)
     logged=json.loads((out/'frames.jsonl').read_text())
     if abs(logged['lens']-lens*scale)>.0001:raise ValueError('Animated projection changed')
 
@@ -112,9 +142,11 @@ if __name__=='__main__':
     parser.add_argument('--width',default=1024,type=int)
     parser.add_argument('--samples',default=12,type=int)
     parser.add_argument('--layer',choices=['full','behind','ground','sky'],default='behind')
+    parser.add_argument('--restore-coping',action='store_true',help='Keep the stone coping in the bridge pass')
     parser.add_argument('--open-arch',action='store_true',help='Also recover the quay behind the near stone arch')
     parser.add_argument('--open-censer',action='store_true',help='Look through the braziers to the snowy paving')
     parser.add_argument('--open-rail',action='store_true',help='Also expose the stone steps behind the balustrade')
+    parser.add_argument('--gallery-edge',choices=['left','right'],help='Render an oblique reference tile for the east gallery')
     args=parser.parse_args()
     if args.width%16 or not .6<=args.scale<=1.:parser.error('Require a 16:9 width and .6 to 1 focal scale')
     main(**vars(args))
