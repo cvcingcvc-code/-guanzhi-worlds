@@ -56,7 +56,7 @@ export const shots:Record<ShotId,Shot>={
     travel:[.58,.44,.56],near:.12,weather:.36
   },
   arch:{
-    ...canal,scene:'river',name:'桨声过拱',source:'J70',description:'柳梢垂到石拱上，船夫的斗笠在远窗前划出一道剪影。',
+    ...canal,scene:'river',name:'桨声过拱',source:'J82',description:'柳梢垂到石拱上，船夫的斗笠在远窗前划出一道剪影。',
     travel:[.64,.55,.63],near:.12,weather:.28
   },
   tea:{

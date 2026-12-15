@@ -1,4 +1,5 @@
 import {build} from 'esbuild'
+import {shots,confirmLayer} from './catalog.mjs'
 import {cp,readFile,writeFile,mkdir,access,stat} from 'node:fs/promises'
 import {dirname,resolve,join} from 'node:path'
 import {fileURLToPath} from 'node:url'
@@ -10,8 +11,8 @@ const content=path=>readFile(join(root,path))
 const json=async path=>JSON.parse(await content(path))
 const checksum=data=>createHash('sha256').update(data).digest('hex')
 const entries=new Map()
-const scenes={S85:'snow/axis',S55:'snow/gallery',S82:'snow/lantern',J56:'river/stern',J70:'river/arch',J83:'river/tea'}
-for(const [id,stem] of Object.entries(scenes)){
+for(const [key,shot] of Object.entries(shots)){
+  const id=shot.source,stem=shot.scene+'/'+key
   const get=name=>json('../evidence/web/geometry/'+id+'/'+name+'.json')
   if(partial&&!(await stat(join(root,'assets',stem+'.webp')).catch(()=>null)))continue
   const snapshot=await json('../docs/snapshots/'+id+'.json')
@@ -23,6 +24,7 @@ for(const [id,stem] of Object.entries(scenes)){
   for(const k of ['front','back','poster']){
     const map=await get(k)
     if(map.asset!==snapshot.sha256||map.project!==id||map.frame!==84)throw new Error(id+' texture')
+    confirmLayer(shot,k,map)
     for(const key of k==='poster'?[k]:[k,k+'-light'])
       entries.set(stem+(key==='poster'?'':'-'+key)+'.webp',map.files[key])
   }
