@@ -12,6 +12,8 @@ from restore import verify,catalog
 from batches import bucket
 
 HIDE={
+    'J91':['boat','willow','lantern','wares','arcade'],
+    'J92':['boat','willow','lantern','wares'],
     'J56':['boat','willow','lantern','wares','arcade'],
     'J70':['boat','willow','lantern','wares'],
     'J82':['boat','willow','lantern','wares'],
@@ -45,7 +47,7 @@ def main(name,out,scale,width,samples,layer,open_arch,open_censer,open_rail):
     if layer=='ground' and name!='S85':raise ValueError('Only the axis contains the animated flock')
     omitted=['*'] if layer=='sky' else HIDE[name] if layer=='behind' else ['geese'] if layer=='ground' else []
     if open_arch:
-        if name!='J82' or layer!='behind':raise ValueError('Requires the behind layer of J82')
+        if name not in ('J82','J92') or layer!='behind':raise ValueError('Requires the behind layer of the bridge view')
         omitted=omitted+['bridge']
     if open_censer:
         if name!='S82' or layer!='behind':raise ValueError('Use the clean layer of S82')

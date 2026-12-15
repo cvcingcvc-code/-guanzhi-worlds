@@ -197,3 +197,24 @@ npm --prefix web test
 ```
 
 第二行核对三张中轴、四张听雨桥实拍图，第三行从试片日志复核 24 帧交集。Web 在 Node 24.22.3、系统 Chromium 156 与 g++ 14.2.0 的云容器中验证，TypeScript 5.9.3 的 Bundler 和 NodeNext 均实际导入类型。组件构建读取已交付的 GLB、WebP 与雁群数据，不用重新算三维。浏览器测试只监听环回地址。另见 [组件文档](../web/README.md)、[展示站](exhibition.md)。
+
+### 六个 Web 镜头从已归档原件重建
+
+复开相机、导出实际网格、作遮挡测试、减面和量化，最后把已核验的 Cycles 光照底图压成 WebP。保留光照样本能避开重新采样造成的微小 CPU 差异。云端项目根目录，安装步骤会跳过已经验证过的依赖。
+
+```bash
+scripts/setup-cloud.sh S85 S55 S82 J56 J82 J83
+scripts/setup-web.sh
+g++ -std=c++17 -O3 -fPIC -shared -Wall -Wextra -o build/visibility.so web/tools/visibility.cpp
+scripts/cloud.sh web/tools/rebuild.py build/alternate
+scripts/cloud.sh web/tools/rebuild.py build/alternate --verify
+```
+
+可在输出目录后列工程号只做选中的机位。若需重算光照，各组有独立的帧记录、相机和遮挡组清单。开始前留好原图。新光照若产生像素差须重新对照，不覆盖原有证据。
+
+```bash
+web/tools/relight.sh build/lights J56B J56front J56sky J82 J82front J82quay J82sky J83 S55 S55front S82stone S82rail S85B
+scripts/cloud.sh web/tools/rebuild.py build/recast --plates build/lights
+```
+
+在 W43 完成一次独立的六工程重建。第一次调用雁群对照脚本时把刚复制的发行目录当成计算中间目录，找不到它旁边的 flock.json。改从导出目录读姿态元数据，同时核对分发与导出二进制相同。在已完成的六组文件上用 `--verify` 独立再验，[49 项、12,502,250 字节全部一致](../evidence/web/rebuild/W43/check.json)。[雁行记录](../evidence/web/rebuild/W43/flight.json)复核 6,030 个顶点、168 帧五雁的位置及权重。第 84 帧最大顶点误差 0.039 毫米。结果仅涵盖使用现存光照底图、固定依赖和工具链的同机重建。
