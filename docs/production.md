@@ -95,3 +95,5 @@ P3 的主要增益在近景承托、檐口、柱后门扇、石作和通道。�
 [S25 独立回读](../evidence/v3/S25/readback.json) 从证据分支取回 7,894,381 字节增量，相对 S20 解包至 216,979,049 字节，复开后重渲 Grove。两个 PNG 文件哈希不同，解码后 800 × 450 全部 RGB 样本完全一致。S21–25 共 28 张图逐张验证清单、PNG 头、尺寸与哈希。
 
 **S26 · 融雪与道牙**　上轮道牙是悬起 93 mm 的面，御路像裁剪过的纸，台阶扫痕不够。补道牙两侧立面、平缓处桥面堆雪、路沿破碎雪块，压低踏步中央的雪面。[Street](../evidence/v3/S26/Street.png) 与 [S25](../evidence/v3/S25/Street.png) 对照黑边消失。[C](../evidence/v3/S26/C.png)、[Steps](../evidence/v3/S26/Steps.png)、[Bridge](../evidence/v3/S26/Bridge.png) 的通行带清晰。碎雪还偏大偏齐，[水面](../evidence/v3/S26/Water.png) 无反射，[柱廊](../evidence/v3/S26/Gallery.png) 单调且铜缸棱角太硬。先做宫灯，随后处理水与铜缸。
+
+**S27 · 梅花六方灯试装**　以 S26 柱列单调、深檐下无层次和铜炉过硬为起点。先原创六面柿绢、双圈梅花、回纹、翘顶、璎珞和分束穗。灯的织纹、渐变和实际暖光分开调。[Lamp](../evidence/v3/S27/Lamp.png) 梅花和镂边在中距离可辨，[D](../evidence/v3/S27/D.png) 不挡匾，C 屋檐下出现节奏；[Gallery](../evidence/v3/S27/Gallery.png) 外组直接穿柱，中组贴雀替，Gate 也过近。**灯位退回**，保留造型，下一轮按柱距计算侧向安全余量。
