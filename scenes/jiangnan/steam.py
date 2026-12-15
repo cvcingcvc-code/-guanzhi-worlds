@@ -68,3 +68,22 @@ def steam(sc,strength=4.16):
     ob['air_effect']=True
     ob['origin']='tea surface 33.7 mm above cup foot + 4 mm saucer'
     ob.display_type='WIRE'
+
+
+def separate_mist(sc):
+    # An event on a volume path has no valid solid surface for the depth pass.
+    # Use the same camera, with *only* this near-field volume excluded from the range measurement.
+    layer=sc.view_layers.new('雾距 · 茶烟之后')
+    layer.layer_collection.children['49 · 茶烟'].exclude=True
+    layer.use_pass_mist=True
+    layer.samples=3
+    layer.cycles.use_denoising=False
+    tree=sc.node_tree
+    source=next(n for n in tree.nodes if n.type=='R_LAYERS')
+    reference=tree.nodes.new('CompositorNodeRLayers')
+    reference.layer=layer.name
+    reference.label=layer.name
+    reference.location=(-1267,645)
+    links=list(source.outputs['Mist'].links)
+    if not links:raise ValueError('No foreground distance')
+    for link in links:tree.links.new(reference.outputs['Mist'],link.to_socket)

@@ -55,6 +55,9 @@ def add_layers(sc,old,opts):
     if old<69<=rev and opts.shots==["J-after"]:
         from .steam import steam
         steam(sc)
+        if rev>=71:
+            from .steam import separate_mist
+            separate_mist(sc)
 
 
 def apply(sc,opts,shots,base,signature):
