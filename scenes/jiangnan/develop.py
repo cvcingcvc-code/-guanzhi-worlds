@@ -25,6 +25,9 @@ def add_layers(sc,old,opts):
     if old<36<=rev:
         from .willow import first
         first(rev>=37,rev>=38)
+    if old<39<=rev:
+        from .hills import distant
+        distant()
 
 
 def apply(sc,opts,shots,base,signature):
