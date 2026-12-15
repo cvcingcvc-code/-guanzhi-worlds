@@ -264,7 +264,7 @@ def install(sc,variant):
         fit(m)
     if variant>=5:
         from margin import decorate
-        decorate(m)
+        decorate(m,variant>=9)
     if variant>=6:
         from runnel import freeze
         freeze()

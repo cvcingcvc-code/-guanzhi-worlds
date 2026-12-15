@@ -3,7 +3,7 @@ from meshkit import Mesh,TAU,X,Y,Z,group,cos,sin,bpy
 from roof import Pitch
 
 
-def decorate(m):
+def decorate(m,corner=False):
     g=group('41 · 瓦当 · 珠圈与卷边')
     p=Pitch()
     n=round(p.length/.313)*2
@@ -14,7 +14,7 @@ def decorate(m):
     petals=Mesh()
     for j in range(n+1):
         s=pitch*(j-.5*n)
-        if s<7. or s>37.:continue
+        if s<7. or (not corner and s>37.):continue
         centre=p.pt(s,-drop,.123)+p.out*.044
         def pt(a,f,t):
             return centre+r*(X*(f*cos(a))+Z*(f*sin(a))+p.out*t)
