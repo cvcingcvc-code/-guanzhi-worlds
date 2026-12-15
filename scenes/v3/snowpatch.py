@@ -44,6 +44,17 @@ def patch(sc,variant=1):
             depth=.029+.165*drift+.037*sweep+.031*lump+.018*grain
             depth+=rib*(.026+.023*(1-drift))
             if slope>.89:depth-=.023
+            if variant>=2:
+                # A narrow ridge of snow can outlast adjacent hotter glazed rolls.
+                # Resolve it along the actual course height without repeating stamps.
+                fine=noise.noise((x*3.07,y*1.227,49.317))
+                threshold=.825+lee+.041*sin(.534*x+.19*y)+.151*fine
+                patchiness=max(0.,min(1.,.441+(threshold-slope)*3.19))
+                loose=.023+.135*patchiness+.037*sweep+.027*lump+.039*grain+.029*fine
+                loose+=.034*rib
+                depth=.277*depth+.723*loose-.019*max(0.,(slope-.721)/.28)
+                depth+=.018*sin((x-x0)*4.06+.1*y)*max(0.,slope-.43)
+
             v.co.z+=fx*(base_z+max(.01,depth)-z)
         ob.data.update()
     if len(seen)!=10:raise ValueError(f'Expected ten individual front and rear surfaces, got {len(seen)}')

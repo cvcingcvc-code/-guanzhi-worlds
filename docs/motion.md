@@ -59,9 +59,23 @@ master.py 要求 PNG 与全部帧记录逐项匹配，限定时基、相机、�
 scripts/setup-cloud.sh S30 S55 S59 S65
 scripts/cloud.sh scripts/take.py checkpoints/S55.blend build/reel-B --frames 82:87,1:81,88:168
 scripts/cloud.sh scripts/motionqa.py checkpoints/S65.blend build/porch-rig.json
-scripts/cloud.sh scripts/take.py checkpoints/S65.blend build/reel-C --width 1280 --samples 12 --frames 82:87,1:81,88:168
+# S65 仅供回看，成片改用文末 S68。
 ```
 
 上例先生成运镜最快附近的六帧供回看，再补齐全段。写入顺序不影响编码，完整交付需要 1–168 的全部记录。S55 的独立轨迹亦保存在 [S55](../evidence/v3/S55/trajectory.json)。S65 三维廊下灯具的支点、实光与灯穗见[轨迹和包络](../evidence/v3/S65/)。检查代码保留了静置近灯和炉座的投影近似，相机路径射线与灯具跟随对照相互独立。
 
 已独立读取恢复出的 276,601,003 字节 S65 原始文件，除文件摘要外，[恢复后检查](../evidence/v3/S65/restored-rig.json)和[保存时的检查](../evidence/v3/S65/trajectory.json)逐字段相等。C 实片使用恢复后的文件，后续验证对照 restored-rig.json。
+
+### 廊下的高分辨率复查
+
+第 82 帧右下露出的暗口在低分辨率试拍里不明显。S65 的已验证 82、83 帧留在云端，本轮仓库留[首次 720p 帧](../evidence/v3/S65/first-pass/C-lantern-0082.png)。修订后用 [S68](snapshots/S68.json) 接替此镜头。原目录留作审查，不再向 build/reel-C 续写。复拍沿用相机、曝光、样本和光源摆动。同一处[局部变化](../evidence/v3/S68/region.json)和[封口实拍](../evidence/v3/S68/C-lantern-0082.png)可复核。
+
+```bash
+python3 scripts/restore.py S68
+scripts/cloud.sh scripts/motionqa.py checkpoints/S68.blend build/verified-porch.json
+scripts/cloud.sh scripts/stairqa.py checkpoints/S68.blend build/facing.json
+scripts/cloud.sh scripts/compare_region.py evidence/v3/S65/first-pass evidence/v3/S68 1064 616 1280 720 82
+scripts/cloud.sh scripts/take.py checkpoints/S68.blend build/reel-C2 --include evidence/v3/S68 --frames 82:87,1:81,88:168
+```
+
+独立恢复的未压缩文件与 S68 试拍使用的压缩文件具有不同的 SHA-256。take.py 仅在同名快照已通过独立回读、压缩和解压摘要分别对应源图与当前工程时接受此种复用，图像本身和镜头设置仍需通过检查。必要时在本轮新启动的渲染目录创建空的 finish-current 文件，当前帧验证写完后自行退出。需要续写时移走标记文件，重复相同命令。此功能未加入旧版正在运行的 S55 进程。
