@@ -344,3 +344,26 @@ scripts/cloud.sh scripts/snow_event.py build/reel-B build/test-B/wall build/new-
 ~~~
 
 S55 在本次全段渲染和独立雪层检查中均在退出时报告一个未释放块，约 8 字节。全段写完并记录 DONE，168 个文件的所有分辨率和摘要、相关天气位置、雪层与两条影片均已逐项核对。
+
+### 万重宫阙 · S85
+
+[七秒成片](../showcase/films/A/snow-a.mp4) · [直出](../showcase/films/A/source/snow-a-raw.mp4) · [印片配对](../showcase/films/A/receipt.json) · [逐帧相机](../showcase/films/A/check.json) · [十二格](../showcase/films/A/review/time.jpg)
+
+保留暖日与深蓝阴影。镜头从中轴东侧向西斜向推进，视线保持朝向正殿。前门下沉，殿前的台阶、御路与门窗逐渐醒目。相机行程 43.99 米，每秒 1.02 至 8.78 米，中位 6.35 米，曝光固定 0.127。两版各有完整的 168 帧，时间戳逐格匹配，无重复。实际相机中心和焦点与轨道对上，最大朝向偏差约 0.000012 度。
+
+先查雁翅和金脊的交叠，再查右侧冬树与格窗抖动以及瓦面明暗。五只灰雁的[形变与位置](../evidence/v3/S85/restored-flock.json)从工程读出，中心入画范围为第 46 至 153 帧，最近两只身体中心相距 3.63 米。下面跟拍的是队尾第 5 只，从 93 至 104 帧。第 98 帧翼尖几乎搭在鸱吻上。
+
+![按雁的三维位置裁切](../evidence/motion/reviews/flight/wing.png)
+
+取原图横 548–553、纵 145–149 的 30 条视线，在同一工程帧上先测真实场景，再临时隐藏这只雁复测。28 条先命中雁的翅膀，其中 17 条后面是脊饰，翅膀离相机 144.4–144.6 米，脊饰约 510.2 米，两层沿射线相隔 365.68–365.78 米。保留这次擦过。该[几何复测](../evidence/motion/reviews/flight/depth.json)只看针孔中心，不积分景深或快门。[原图像素放大](../evidence/motion/reviews/flight/depth.png)中仍可见运动模糊。
+
+![切换前后最明显的原片及印片局部](../evidence/motion/reviews/A/peaks.png)
+
+[四组峰值](../evidence/motion/reviews/A/peaks.json)多在右下两座歇山和冬树。第 50 帧朱墙露出的宽度改变，103 和 110 帧雪线与窗格向右下掠过，62 帧光流偏差最大的局部有暗枝和浅色覆雪瓦。T05 的局部补偿峰值从 5.55 降至 4.77，格窗跟踪点的 95 分位偏差从 1.13 降至 0.68。但全幅相邻平均亮度最大差由 0.241 增至 0.291 码值，屋面另一个点由 0.347 略增至 0.359。回看[六块实物](../showcase/films/A/surfaces/patches.png)，细树杈仍会随像素覆盖率轻微变化。远窗没有一齐跳暗，瓦沟仍分得开，保留 T05。
+
+~~~bash
+scripts/print-take.sh build/reel-A build/new-A build/print-A evidence/v3/S85/restored-trajectory.json evidence/motion/surfaces/anchors/A.json T05 snow-a
+scripts/cloud.sh scripts/peak_strips.py build/new-A build/test-A
+scripts/cloud.sh scripts/review_track.py build/new-A snow-a.mp4 build/test-A/wing.png wing 93 104 --columns 4 --size 136 94 --track evidence/v3/S85/restored-flock.json --index 4
+scripts/cloud.sh scripts/wing_depth.py checkpoints/S85.blend build/reel-A build/test-A/depth.json
+~~~

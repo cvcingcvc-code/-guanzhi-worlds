@@ -8,6 +8,7 @@
 
 |篇章|镜头|时间格与局部|原片与核对|
 |---|---|---|---|
+|雪落京华|[万重宫阙](A/snow-a.mp4) · 由前门向中轴正殿缓进|[十二格](A/review/time.jpg) · [六处材质](A/surfaces/patches.png) · [雁过脊饰](../../evidence/motion/reviews/flight/wing.png)|[S85](A/source/snow-a-raw.mp4) · [T05](A/receipt.json)|
 |雪落京华|[风雪长廊](B/snow-b.mp4) · 从近檐金脊看向大殿与桥|[十二格](B/review/time.jpg) · [六处材质](B/surfaces/patches.png) · [飞雪](../../evidence/motion/reviews/B/snow.png)|[S55](B/source/snow-b-raw.mp4) · [T04](B/receipt.json)|
 |烟雨江南|[隔水问茶](J90/river-tea.mp4) · 从壶身刻柳转焦到桥洞船灯|[十二格](J90/review/time.jpg) · [六处材质](J90/surfaces/patches.png)|[J90](J90/source/river-tea-raw.mp4) · [R02](J90/receipt.json)|
 |江南早版|[东廊听雨](J56/river-stern.mp4) · 沿廊退开，船灯的倒影穿过桥洞|[十二格](J56/review/time.jpg) · [八处材质](J56/surfaces/patches.png)|[J56](J56/source/river-stern-raw.mp4) · [R02](J56/receipt.json)|
