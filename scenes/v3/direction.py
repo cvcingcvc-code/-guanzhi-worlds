@@ -35,6 +35,9 @@ def stage(sc,opts):
     if opts.test>=10:
         import crust
         crust.clumps(sc,opts.test>=11)
+    if opts.test>=17:
+        import landing
+        landing.lay()
     cameras({k:v for k,v in SHOTS.items() if k not in sc.objects})
 
 def take(sc,opts,key):
@@ -87,7 +90,7 @@ def take(sc,opts,key):
         w.update(sky=(.197,.302,.484),power=8.362,elevation=12.41,azimuth=-66.42,
                  direct=(1,.634,.328),size=3.81,roll=122.,depth=.00358,EV=.181,
                  windows=.618,gate=.396,veil=(.814,.717,.64))
-    if opts.test==16 and opts.sky=='Sun':
+    if opts.test>=16 and opts.sky=='Sun':
         w.update(sky=(.219,.31,.477),power=5.833,elevation=11.32,azimuth=-99.45,
                  direct=(1,.672,.397),size=3.41,roll=87.,depth=.003279,EV=.162,
                  windows=.536,gate=.339,lantern=1.094,veil=(.762,.744,.721))
