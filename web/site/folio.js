@@ -1,0 +1,227 @@
+import { artwork, films, sizes, lenses } from './catalogue.js'
+
+const $=selector=>document.querySelector(selector)
+const all=selector=>Array.from(document.querySelectorAll(selector))
+function element(tag,cls='',content=''){
+  const el=document.createElement(tag)
+  el.className=cls
+  el.textContent=content
+  return el
+}
+function glyph(name){
+  const ns='http://www.w3.org/2000/svg'
+  const icon=document.createElementNS(ns,'svg'),ref=document.createElementNS(ns,'use')
+  icon.setAttribute('aria-hidden','true')
+  ref.setAttribute('href','#i-'+name)
+  icon.append(ref)
+  return icon
+}
+function exclusive(selector,fn){
+  const buttons=all(selector)
+  buttons.forEach(b=>b.addEventListener('click',()=>{
+    for(const item of buttons)item.setAttribute('aria-pressed',String(item===b))
+    fn(b.dataset)
+  }))
+}
+function mast(open){
+  $('.mast').dataset.open=String(open)
+  $('.menu').setAttribute('aria-expanded',String(open))
+}
+$('.menu').onclick=()=>mast($('.mast').dataset.open!=='true')
+$('#links').onclick=()=>mast(false)
+document.addEventListener('click',e=>{if(!e.target.closest('.mast'))mast(false)})
+document.addEventListener('focusin',e=>{if(!e.target.closest('.mast'))mast(false)})
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&$('.mast').dataset.open==='true'){
+    mast(false)
+    $('.menu').focus()
+  }
+})
+const scenes={
+  snow:{title:'雪落京华',volume:'卷一',latin:'SNOWFALL IN THE CAPITAL',id:'axis',line:'晨光越过重檐，朱门外落了一夜雪。'},
+  river:{title:'烟雨江南',volume:'卷二',latin:'RAIN SOUTH OF THE YANGTZE',id:'stern',line:'船过青石桥，水纹揉开两岸灯火。'}
+}
+let scene='snow'
+const next=$('#other'),land=$('#land')
+next.onclick=()=>{
+  const previous=scenes[scene]
+  scene=scene==='snow'?'river':'snow'
+  const current=scenes[scene]
+  land.src=artwork[current.id].src
+  land.alt=artwork[current.id].description
+  $('#start').dataset.scene=scene
+  $('#scene-name').textContent=current.title
+  $('#volume').textContent=current.volume
+  $('#latin').textContent=current.latin
+  $('#scene-line').textContent=current.line
+  next.querySelector('strong').textContent=previous.title
+  next.querySelector('img').src=artwork[previous.id].src
+  next.setAttribute('aria-label','切到'+previous.title)
+}
+
+const reader=$('.reader'),content=$('#content')
+let generation=0,player
+function release(){
+  ++generation
+  const video=content.querySelector('video')
+  if(video){
+    video.pause()
+    video.removeAttribute('src')
+    video.load()
+  }
+  player?.destroy()
+  player=undefined
+  content.replaceChildren()
+}
+function open(kind,name,note){
+  release()
+  reader.dataset.kind=kind
+  $('#page-title').textContent=name
+  $('#context').textContent=note
+  $('#turn').hidden=kind!=='plate'
+  $('#see').hidden=true
+  if(!reader.open)reader.showModal()
+  if(!reader.contains(document.activeElement)||document.activeElement.hidden)$('#exit').focus()
+  reader.scrollTop=0
+  return generation
+}
+$('#exit').onclick=()=>reader.close()
+reader.addEventListener('close',()=>{if(!reader.open)release()})
+reader.addEventListener('click',e=>{
+  const r=reader.getBoundingClientRect()
+  if(e.target===reader&&(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom))reader.close()
+})
+async function world(shot){
+  const ticket=open('world',artwork[shot].name,'正在准备模型…')
+  const host=element('div','stage')
+  content.append(host)
+  host.addEventListener('gz:state',({detail:state})=>{
+    if(generation!==ticket||state.phase==='destroyed')return
+    const plate=artwork[state.shot]
+    $('#page-title').textContent=scenes[plate.scene].title+' · '+plate.name
+    $('#context').textContent=state.phase==='loading'?'正在准备模型…':
+      state.phase==='fallback'?'模型未载入。可以重试或换一个机位。':
+      matchMedia('(pointer:coarse)').matches?'单指拖动画面，双指推拉，双击回到原位。':'拖动画面环顾，按加减键推拉，双击回到原位。'
+  })
+  try{
+    const {initialize}=await import('./index.js')
+    if(generation!==ticket||!reader.open)return
+    player=initialize(host,{shot})
+    await player.ready
+  }catch{
+    if(generation===ticket)$('#context').textContent='未能打开三维组件。请检查资源路径或网络后重试。'
+  }
+}
+all('[data-open]').forEach(btn=>btn.onclick=()=>world(btn.dataset.open==='current'?scenes[scene].id:btn.dataset.open))
+function illustration(src,description,lazy=false){
+  const img=new Image()
+  if(lazy)img.loading='lazy'
+  img.src=src
+  img.alt=description
+  return img
+}
+const order=['axis','stern','gallery','arch','lantern','tea','sign','crown','walking']
+let plates=order,position=0
+function showPlate(index){
+  position=(index+plates.length)%plates.length
+  const id=plates[position],print=artwork[id]
+  open('plate',print.name,print.description)
+  content.append(illustration(print.src,print.description))
+  $('#counter').textContent=(position+1)+' / '+plates.length
+  $('#see').hidden=!print.shot
+  $('#see').onclick=()=>world(id)
+}
+$('#previous').onclick=()=>showPlate(position-1)
+$('#following').onclick=()=>showPlate(position+1)
+reader.addEventListener('keydown',event=>{
+  if(reader.dataset.kind!=='plate')return
+  if(['ArrowLeft','ArrowRight'].includes(event.key)){
+    event.preventDefault()
+    showPlate(position+(event.key==='ArrowLeft'?-1:1))
+  }
+})
+function gallery(group){
+  plates=order.filter(id=>group==='all'||artwork[id].scene===group)
+  $('#pictures').replaceChildren(...plates.map((id,i)=>{
+    const p=artwork[id],button=element('button','picture')
+    button.type='button'
+    button.setAttribute('aria-label','查看'+p.name)
+    const frame=element('span','print')
+    const image=illustration(p.src,p.description,true)
+    image.width=1600
+    image.height=900
+    image.decoding='async'
+    frame.append(image)
+    const cap=element('span','caption')
+    cap.append(element('strong','',p.name),element('small','',scenes[p.scene].title),glyph('out'))
+    button.append(frame,cap)
+    button.onclick=()=>showPlate(i)
+    return button
+  }))
+}
+exclusive('#filters button',({group})=>gallery(group))
+gallery('all')
+
+const details={
+  'joinery':['承霁殿 · 明间','从下往上看石础、檐柱、隔扇、斗栱、檩椽与筒板瓦。'],
+  'skiff':['乌篷船 · 分件','船壳、舱骨、脚板、提灯、篷弓、篾席与橹，从同一艘船上拆出。'],
+  'snow-surface':['雪落京华 · 材质','上排为朱髹、石绿、琥珀釉与炉铜。下排为金砖、青白石、河冰与积雪。'],
+  'river-surface':['烟雨江南 · 材质','上排为白垩、小青瓦、湿石与旧杉。下排为油篾、蓝印花布、紫砂与影青。']
+}
+for(const b of all('[data-study-image]'))b.onclick=()=>{
+  const key=b.dataset.studyImage,[name,note]=details[key]
+  open('detail',name,note)
+  content.append(illustration('./plates/'+key+'.webp',name))
+}
+const study={
+  axis:{prefix:'court',name:$('#study-name').textContent,note:$('#study-note').textContent},
+  stern:{prefix:'canal',name:'循着水光，看见桥洞',note:'先用河岸的转折定下桥的位置。把船放回桥前，再逐层补上水痕、湿木和廊下的灯。推开灰模，看水纹如何接住白墙和船头的倒影。'}
+}
+let target='axis',step='old'
+const slider=$('#divider')
+function divide(){
+  $('.compare').style.setProperty('--split',slider.value+'%')
+  slider.setAttribute('aria-valuetext','左侧灰模占 '+slider.value+'%')
+}
+function compare(){
+  const {prefix,name,note}=study[target]
+  $('#art').src=artwork[target].src
+  $('#art').alt=artwork[target].name+'精修画面'
+  $('#early').textContent=step==='old'?'早期体块':'精修灰模'
+  $('#clay').alt='同机位'+$('#early').textContent
+  $('#clay').src='./plates/'+prefix+'-'+step+'.webp'
+  $('#lens').textContent=lenses[prefix].toFixed(2)+' mm'
+  $('#study-name').textContent=name
+  $('#study-note').textContent=note
+  $('#trial').dataset.open=target
+}
+slider.addEventListener('input',divide)
+exclusive('#models button',({study})=>{target=study;compare()})
+exclusive('.choices button',data=>{step=data.step;compare()})
+compare()
+divide()
+
+const detailsOf=film=>film.seconds+' 秒 · '+film.width+' × '+film.height+' · '+film.fps+' 帧／秒 · 无声'
+function play(id){
+  const film=films[id]
+  open('movie',film.title,detailsOf(film))
+  const video=document.createElement('video')
+  video.controls=true
+  video.playsInline=true
+  video.muted=true
+  video.src=film.src
+  video.setAttribute('aria-label',film.title)
+  video.addEventListener('error',()=>{if(video.isConnected)$('#context').textContent='视频加载失败，请检查浏览器是否支持 H.264。'})
+  content.append(video)
+  video.play().catch(()=>{ /* The browser may require another tap. Native controls remain available. */ })
+}
+for(const [i,[id,film]] of Object.entries(films).entries()){
+  const chapter=element('button')
+  chapter.type='button'
+  chapter.dataset.film=id
+  chapter.append(element('span','',String(i+1).padStart(2,'0')),film.title)
+  $('#chapters').append(chapter)
+}
+all('[data-film]').forEach(b=>b.onclick=()=>play(b.dataset.film))
+$('#film-info').textContent=detailsOf(films.reel)
+$('#weights').textContent='单机位模型与两张光照贴图合计，轻量档 '+sizes.light+'，标准档 '+sizes.standard+'。'

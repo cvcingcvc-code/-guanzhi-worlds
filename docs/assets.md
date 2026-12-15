@@ -100,3 +100,9 @@ Windows x64 ZIP SHA-256 为 `282b9bfc14065d6341c0d70d83992f80bde09d99e0099bff260
 J27 的[茶铺](../scenes/jiangnan/tea.py)沿用上文同一套 Noto Serif CJK Bold 字体及 SIL OFL 1.1 许可。重新核对 SHA-256 与 S10 一致。店名为原创虚构题字，按右起排列。文字只转换指定字符，网格随工程保存，删除临时字形曲线和字库链接。桥、房、船、草蓑、箬笠、茶罐、橘筐和服饰均由本项目脚本直接生成，造型与尺度服务于水巷画面，不主张是某一处实物的测绘复原。舟子没有现实人物原型。水面的局部置换用公式生成线性浮点高度数据，打包在 Blender 工程中。
 
 J34 的“听雨桥”沿用同一来源和许可。题额的正反两面按各自观看方向右起排列。题名、漏圈和两侧旋纹均为本作设计，墨色字面与石板分件，原理是字形实体压在石面，未进行凹刻布尔运算。
+
+## P8 与 P9 · 网页组件与题字
+
+浏览器代码使用 [Three.js 0.187.0](https://github.com/mrdoob/three.js) 读 GLB、处理镜头变换和 WebGL2 绘制，[meshoptimizer 1.3.0](https://github.com/zeux/meshoptimizer) 做网格简化、压缩与浏览器解码。版本锁定在 [package-lock](../web/package-lock.json)，安装时禁用生命周期脚本。两者 MIT 许可全文见[组件声明](../web/THIRD_PARTY.md)。[Web 实测](realtime.md)保留实际构建与图像对照。Wasm 光栅器由本项目的 [C 源码](../web/tools/span.c) 编译。浏览器不用远程 CDN，不引入第三方模型、贴图库、画作或配乐。
+
+[展示站](exhibition.md)标题沿用题额字库的第 2 号字面（从 0 起，简体中文），用系统 fontTools 4.61.1 选取页面需要的字符，去 hint，重命名为 Guanzhi Title，保留版权和 SIL OFL 1.1 许可说明，转成 WOFF。原字体文件没有随站点分发。子集随附[完整许可](../web/THIRD_PARTY.md)，源摘要与导出摘要见[字形记录](../evidence/web/lettering.json)。正文和交互控件由设备字库排版。印形标记为本项目原创 SVG，用三条屋脊和水纹标识两个场景。

@@ -1,0 +1,166 @@
+/** Exercise the optional exhibition via loopback, with scripts, font and H.264 from this build only. */
+import {readFile,mkdir,writeFile} from 'node:fs/promises'
+import {join} from 'node:path'
+import {createHash} from 'node:crypto'
+import {fileURLToPath} from 'node:url'
+import {local,launch,diagnostics} from './serve.mjs'
+import assert from 'node:assert/strict'
+const [dest='../build/exhibition',...subset]=process.argv.slice(2).filter(x=>x!=='--study')
+const room=new URL(process.argv.includes('--study')?'../study/':'../exhibition/',import.meta.url)
+const base=fileURLToPath(room).slice(0,-1)
+const server=await local({directory:base,csp:"default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'"})
+const browser=await launch()
+const results={}
+const editions=await import(new URL('catalogue.js',room))
+await mkdir(dest,{recursive:true})
+async function portrait(name,width,height,touch=false){
+  const page=await browser.newPage({viewport:{width,height},isMobile:touch,hasTouch:touch,reducedMotion:'reduce',locale:'zh-CN'})
+  const errors=diagnostics(page)
+  const count=server.requests.length
+  const $=id=>page.locator(id)
+  const click=async id=>touch?$(id).tap():$(id).click()
+  const shot=async id=>page.screenshot({path:join(dest,name+'-'+id+'.png'),animations:'disabled'})
+  const settle=async id=>$(id).evaluate(e=>e.decode())
+  const verify=async(tag,selector='body')=>{
+    const [w,content,height,scroll]=await $(selector).evaluate(e=>[e.clientWidth,e.scrollWidth,e.clientHeight,e.scrollHeight])
+    assert.ok(content<=w+1,tag+' width '+content+' > '+w)
+    return {w,content,height,scroll}
+  }
+  const jump=async id=>$(id).evaluate(e=>e.scrollIntoView({block:'start',behavior:'instant'}))
+  const close=async()=>{await click('#exit');await page.waitForSelector('.reader',{state:'hidden'})}
+  const report={width,height,touch}
+  try{
+    await page.goto(server.origin+'/')
+    await page.evaluate(async()=>{await document.fonts.ready;await document.querySelector('#land').decode()})
+    report.font=await page.evaluate(()=>Array.from(document.fonts).some(f=>f.family==='Guanzhi'&&f.status==='loaded'))
+    assert.ok(report.font)
+    report.page=await verify('page')
+    await shot('snow')
+    await click('#other')
+    assert.equal(await $('#scene-name').textContent(),'烟雨江南')
+    await settle('#land')
+    await shot('river')
+    const initial=server.requests.slice(count)
+    assert.ok(initial.every(x=>!x.path.endsWith('.glb')&&!x.path.endsWith('.mp4')&&!x.path.endsWith('/index.js')))
+    report.entry=initial
+    if(touch&&width<=760){
+      await click('.menu')
+      assert.equal(await $('.menu').getAttribute('aria-expanded'),'true')
+      await click('#links a[href="#gallery"]')
+      assert.equal(await $('.menu').getAttribute('aria-expanded'),'false')
+    }
+    assert.equal(await $('.picture').count(),9)
+    await jump('#gallery')
+    await settle('.picture:first-child img')
+    await settle('.picture:nth-child(2) img')
+    await shot('art')
+    await click('[data-group="river"]')
+    assert.equal(await $('.picture').count(),3)
+    await click('.picture:first-child')
+    await settle('#content img')
+    assert.equal(await $('#page-title').textContent(),'东廊听雨')
+    await click('#following')
+    assert.equal(await $('#page-title').textContent(),'桨声过拱')
+    await page.keyboard.press('ArrowRight')
+    assert.equal(await $('#page-title').textContent(),'隔水问茶')
+    await settle('#content img')
+    report.plate=await verify('plate','.reader')
+    await shot('plate')
+    await page.keyboard.press('Escape')
+    await $('.reader').waitFor({state:'hidden'})
+    await click('[data-group="snow"]')
+    assert.equal(await $('.picture').count(),6)
+    await click('.picture:last-child')
+    assert.ok(await $('#see').isHidden())
+    await close()
+    await click('[data-group="all"]')
+    await jump('#making')
+    await settle('#clay')
+    await settle('#art')
+    await shot('study')
+    await click('[data-study="stern"]')
+    await click('[data-step="model"]')
+    await settle('#clay')
+    assert.match(await $('#clay').getAttribute('src'),/canal-model/)
+    assert.equal(await $('#lens').textContent(),'31.07 mm')
+    await $('#divider').focus()
+    await page.keyboard.press('End')
+    assert.equal(await $('#divider').inputValue(),'100')
+    await page.keyboard.press('Home')
+    assert.equal(await $('#divider').inputValue(),'0')
+    const bounds=await $('#divider').boundingBox()
+    const x=bounds.x+bounds.width*.65,y=bounds.y+bounds.height*.5
+    if(touch)await page.touchscreen.tap(x,y)
+    else await page.mouse.click(x,y)
+    const value=Number(await $('#divider').inputValue())
+    assert.ok(value>60&&value<70)
+    report.split=value
+    await jump('.compare')
+    await shot('slider')
+    for(const id of ['joinery','snow-surface','skiff','river-surface']){
+      await click('[data-study-image="'+id+'"]')
+      await settle('#content img')
+      assert.equal(await $('.reader').getAttribute('data-kind'),'detail')
+      if(id==='skiff')await shot('skiff')
+      await close()
+    }
+    await jump('.exploded')
+    await shot('breakdown')
+    await jump('#workshop')
+    await shot('access')
+    await jump('#film')
+    await settle('#screen img')
+    await shot('chapters')
+    report.clips=[]
+    for(const [key,movie] of Object.entries(editions.films)){
+      await click(key==='reel'?'#screen':'#chapters [data-film="'+key+'"]')
+      await page.waitForFunction(()=>{const v=document.querySelector('video');return v&&(v.currentTime>.05||v.error)})
+      const facts=await page.evaluate(()=>{
+        const v=document.querySelector('video')
+        return [v.videoWidth,v.videoHeight,v.duration,v.error?.code??0]
+      })
+      assert.deepEqual(facts,[movie.width,movie.height,movie.seconds,0])
+      if(key==='reel')await shot('film')
+      await close()
+      report.clips.push({key,facts})
+    }
+    await jump('#start')
+    await click('[data-open="current"]')
+    await $('.gz-viewer[data-phase=ready]').waitFor()
+    assert.match(await $('#page-title').textContent(),/东廊听雨/)
+    report.viewer=await verify('viewer','.reader')
+    await shot('viewer')
+    await click('[data-scene="snow"].gz-text')
+    await $('.gz-viewer[data-phase=ready]').waitFor()
+    assert.match(await $('#page-title').textContent(),/万重宫阙/)
+    await close()
+    await $('canvas').waitFor({state:'detached'})
+    assert.equal(await $('#content > *').count(),0)
+    await click('.picture:nth-child(3)')
+    await click('#see')
+    await $('.gz-viewer[data-phase=ready]').waitFor()
+    assert.match(await $('#page-title').textContent(),/风雪长廊/)
+    await close()
+    assert.deepEqual(errors,[])
+    report.paths=server.requests.slice(count).map(x=>x.path)
+    results[name]=report
+    console.log('OK',name,report.clips.length,'videos',report.viewer)
+    await writeFile(join(dest,name+'.json'),JSON.stringify(report,null,2)+'\n')
+  }catch(err){
+    await shot('error')
+    console.error(name,errors,server.requests.slice(-5))
+    throw err
+  }finally{await page.close()}
+}
+try{
+  for(const [name,w,h,touch] of [['desk',1440,900,false],['pocket',390,844,true],['small',320,700,true],['wide',844,390,true]]){
+    if(!subset.length||subset.includes(name))await portrait(name,w,h,touch)
+  }
+  const versions={}
+  for(const file of ['index.html','folio.js','catalogue.js','folio.css','index.js','viewer.css','mark.svg','plates/title.woff']){
+    const buf=await readFile(join(base,file))
+    versions[file]=createHash('sha256').update(buf).digest('hex')
+  }
+  const summary={browser:browser.version(),versions,screens:Object.keys(results),requests:server.requests.length}
+  await writeFile(join(dest,'check.json'),JSON.stringify(summary,null,2)+'\n')
+}finally{server.close();await browser.close()}
