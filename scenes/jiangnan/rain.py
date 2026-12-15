@@ -43,7 +43,7 @@ def wavelet(a,xy,seconds,anchor,period,scale,radius,width,offset):
     return m('MULTIPLY',damp,phasecos,1562,y+196)
 
 
-def rings(sc):
+def rings(sc,shower=False):
     mat=bpy.data.materials['沄水']
     a=Surface(mat,extend=True)
     clock=a.create('Value',-2138,1998)
@@ -62,6 +62,11 @@ def rings(sc):
     a.feed(flow,0,a.pt)
     a.feed(flow,1,drift.outputs[0])
     pattern=wavelet(a,flow.outputs[0],seconds,1694,1.291,1.463,.262,.047,0.)
+    if shower:
+        fine=wavelet(a,flow.outputs[0],seconds,3168,.979,2.637,.147,.037,81.64)
+        coarse=a.math('MULTIPLY',pattern,.912,1748,2207)
+        fine=a.math('MULTIPLY',fine,.627,1750,3044)
+        pattern=a.math('ADD',coarse,fine,2046,2532)
     n=a.bs.inputs['Normal'].links[0].from_socket
     bump=a.create('Bump',1882,1379)
     bump.name='落水微澜'
