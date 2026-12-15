@@ -218,3 +218,22 @@ scripts/cloud.sh scripts/snow_event.py build/reel-B build/wall-layers build/wall
 ### 母片色彩标记
 
 FFmpeg 7.1.5 初次输出的 H.264 明确了有限范围与 BT.709 矩阵，原色和传输特性却写成未指定。用原始 S55 第 82–87 帧重跑，滤镜最后添加 `setparams`，并用 ffprobe 检查四项标记。对[旧片](../evidence/motion/S55/after.mp4)与[新片](../evidence/motion/color/tags.mp4)分别解码，原始 YUV 4:2:0 像素的 [SHA-256 完全相同](../evidence/motion/color/metadata.json)。这是视频信令调整，未对输出的 RGB 码值额外施加曲线，不能据此保证所有显示设备观感一致。后续完整母片沿用显式标记与检查。
+
+### 中轴雁行 · S85 正式规格试段
+
+[720p 试段](../evidence/motion/S85/geese.mp4)与 [432p 小样](../evidence/motion/S70pilot/flock.mp4)来自相同相机路径，场景版本、采样、反弹和分辨率不同。二者都取 82–87 帧，眼位移动 1.8114 米，无重复帧，实拍与轨迹的旋转最大偏差约 0.00000683°。S85 的最大相邻平均亮度偏移 0.153 / 255。两版都只有四个可供光流估计残差的中间帧。
+
+| 雁群首只的六帧 | 变化最集中的屋面和冬树 |
+|---|---|
+| ![雁翼抬起后下摆](../evidence/motion/S85/wing.png) | ![冬树和瓦当](../evidence/motion/S85/hotspot.png) |
+
+首雁从树梢前穿向浅色院落，在第 83–84 帧抬翅，到 87 帧两翼下压，快速摆动的边缘有快门拖影。小样中柱影和门楣粘在一起，正式规格可读出柱窗间隔、三层阶沿、檐口金边。最明显的残差来自第 86 帧右侧树梢与金瓦，细枝交叠还有小幅跳动，分块均值 5.18 / 255。[表面检查](../evidence/motion/surfaces/S85/patches.png)覆盖前门、两处屋雪、雪庭和灯窗等处，窗纱 1.00 / 255 最高。这个点在 S70 的较小分辨率下点中了泥金边框，不能直接比较数值。保留 S85，按 1280×720、12 样、3 次反弹继续拍摄。
+
+```bash
+scripts/cloud.sh scripts/pick.py build/reel-A build/cut-A {82..87}
+scripts/cloud.sh scripts/master.py build/cut-A build/test-A geese 6 --first 82 --trajectory evidence/v3/S85/restored-trajectory.json
+scripts/cloud.sh scripts/verify_take.py build/test-A geese.mp4 evidence/v3/S85/restored-trajectory.json --out build/test-A/check.json
+scripts/cloud.sh scripts/flow.py build/test-A/geese.mp4 build/test-A/flow.json
+scripts/cloud.sh scripts/review_track.py build/test-A geese.mp4 build/test-A/wing.png wing 82 87 --columns 3 --size 128 88 --track evidence/v3/S85/restored-flock.json
+scripts/cloud.sh scripts/material_motion.py evidence/motion/S85 evidence/v3/S85/restored-trajectory.json evidence/motion/surfaces/anchors/A.json build/test-A-surfaces
+```
