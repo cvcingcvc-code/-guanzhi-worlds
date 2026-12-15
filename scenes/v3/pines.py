@@ -17,12 +17,14 @@ def needles():
         leaves.append(mat)
     return leaves
 
-def pine(g,leaves,seed):
+def pine(g,leaves,seed,trim):
     rng=Random(seed)
     brown=bpy.data.materials['榆树皮']
     snow=bpy.data.materials['snow']
     wood,needle,powder=Mesh(),Mesh(),Mesh()
+    fine=Random(seed+7219)
     def tuft(p,r,w):
+        if trim:r*=.872
         ob=rng.choice(leaves)
         a=TAU*rng.random()
         u=V((cos(a),sin(a),rng.uniform(-.18,.23)))
@@ -35,6 +37,19 @@ def pine(g,leaves,seed):
         for cut,h in ((.007,-.32),(.883,-.185),(1.056,.046),(.717,.243),(.193,.357),(.01,.385)):
             rows.append([p+q*cut+Z*r*(h+rng.uniform(-.103,.097)) for q in pts])
         needle.strip(rows,ob,True,True)
+        if trim:
+            # Slender tapered tips, offset from the pad above and below.
+            for i in range(45):
+                t=TAU*fine.random()
+                radial=cos(t)*u+.728*sin(t)*v
+                tangent=radial.cross(Z).normalized()
+                p0=p+radial*r*fine.uniform(.426,.879)+Z*r*fine.uniform(-.24,.182)
+                p1=p0+r*(radial*fine.uniform(.186,.624)+Z*fine.uniform(-.235,.437))
+                width=r*fine.uniform(.009,.043)
+                first=len(needle.v)
+                needle.v.extend(tuple(q) for q in [p0-width*tangent,p0+width*tangent,p1,p0+width*Z])
+                needle.face((first,first+1,first+2),fine.choice(leaves))
+                needle.face((first+1,first+3,first+2),ob)
         if w>rng.random():
             pad=[]
             for scale,height in ((.897,.074),(.852,.217),(.534,.412),(.002,.482)):
@@ -90,7 +105,7 @@ def pine(g,leaves,seed):
     return [part.finish(f'古松 · {seed} · {tag}',g,center=False) for tag,part in
             [('虬枝',wood),('伞冠',needle),('碎雪',powder)]]
 
-def arrange(sc):
+def arrange(sc,trim=False):
     # Vary height around the existing foundation, keeping column feet at grade.
     halls={'夹庑':[(58,43,2.2,.9,1.12),(53,137,1.7,1.29,.83),(61,211,1.84,.86,1.09)],
            '角亭':[(91,44,3.6,1.178,.918),(105,162,5,.927,1.167),(71,282,5.8,1.11,.859)],
@@ -109,7 +124,7 @@ def arrange(sc):
         o.location.z=grade+(z-grade)*scale
     g=group('29 · 松风')
     pigment=needles()
-    templates=[pine(g,pigment,seed) for seed in (961,248,665)]
+    templates=[pine(g,pigment,seed,trim) for seed in (961,248,665)]
     rng=Random(448)
     spots=[(-45.871,-171.42,1.287),(47.65,-181.97,.923),(51.121,-177.657,.762),
            (39.74,-106.671,1.337),(-58.26,-96.565,1.464),(-47.453,-118.916,.77),
@@ -122,6 +137,32 @@ def arrange(sc):
         for j in range(rng.randint(2,5)):
             spots.append((x+rng.uniform(-3.528,4.751),y+rng.uniform(-variance*.5,variance*.5),
                           scale*rng.uniform(.753,1.226)))
+    if trim:
+        spots[0]=(-38.837,-180.42,.817)
+        spots[1]=(48.661,-168.987,1.073)
+        spots[2]=(51.977,-173.489,.705)
+        spots[3]=(43.351,-119.37,1.363)
+        spots[4]=(-57.594,-96.47,1.082)
+        spots[5]=(-36.438,-129.068,.73)
+        spots[7]=(-57.243,-51.638,1.075)
+        roofs=[]
+        bpy.context.view_layer.update()
+        for ob in sc.objects:
+            if '屋坡' in ob.name and not ob.hide_render:
+                pts=[ob.matrix_world@V(v) for v in ob.bound_box]
+                roofs.append((min(q.x for q in pts),max(q.x for q in pts),
+                              min(q.y for q in pts),max(q.y for q in pts)))
+        def free(x,y,h):
+            if any(abs(y-ay)<2.66 for ay in (-156,-204,55,151,270,355,493)):return False
+            reach=min(4.81,2.768*h)
+            if abs(x)<37 and y>18:return False
+            return not any(l-reach<x<r+reach and bottom-reach<y<top+reach for l,r,bottom,top in roofs)
+        spots=[(x,y,h) for x,y,h in spots if free(x,y,h)]
+        # Fill garden pockets beyond the old palace axis, leaving the silhouette clear.
+        for p in ((-39.76,79.1,1.49),(44.15,119.51,1.628),(-76.73,127.571,1.716),
+                  (47.917,66.19,1.827),(-69.291,23.338,1.139),(-52.34,65.9,1.315)):
+            if free(*p):spots.append(p)
+        sc['pine_count']=len(spots)
     for j,(x,y,h) in enumerate(spots):
         rot=rng.random()*TAU
         for part in templates[j%len(templates)]:

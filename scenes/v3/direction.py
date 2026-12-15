@@ -28,7 +28,7 @@ def stage(sc,opts):
         afterwind.freeze(sc)
     if opts.test>=5:
         import pines
-        pines.arrange(sc)
+        pines.arrange(sc,trim=opts.test>=6)
     cameras({k:v for k,v in SHOTS.items() if k not in sc.objects})
 
 def take(sc,opts,key):
