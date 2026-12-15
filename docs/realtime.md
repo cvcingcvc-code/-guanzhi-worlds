@@ -459,3 +459,22 @@ node web/tests/measure.mjs build/lamp-dolly lantern light 704
 scripts/cloud.sh web/tools/gaps.py build/geo/S82 build/lamp-dolly build/lamp-depth
 # 也可在宽度后给出同一机位、同档位的候选 GLB 路径，只在该次测试中替换模型
 ```
+
+## W37 · 穿过铜炉找铺地
+
+[取光原片](../evidence/web/light/S82stone/radiance.png) · [相机和隐藏对象](../evidence/web/light/S82stone/run.json) · [实测记录](../evidence/web/censer/W37/)
+
+侧移时暗线像另一只炉子，炉盖边暗白交替，栏杆望柱上也有漏色。先隔离铜炉。保持 W36 的模型、主取光、光照、天气和视点不变，只给灯廊的辅助镜头另拍石面。关闭第 25 组对相机的可见性，光线仍会打到铜炉，投影保留。辅助深度也按对应关系移除这一组。中位看炉耳，左右看炉底。各行的三格从左到右为左移、中位、右移。
+
+|浏览器 WebGL，轻量先旧后新，标准先旧后新|软件路径，同一顺序|
+|---|---|
+|![侧移亮边](../evidence/web/censer/W37/gpu37.png)|![软件路径](../evidence/web/censer/W37/cen37.png)|
+
+WebGL 用 704 × 396、912 × 513 两种规格，默认 0.13 雪量，停在同一时刻。软件路径固定为 704 × 396、天气关。逐对核验两套软件绘制的 6 个场景深度缓冲，摘要相同。右移炉肚旁边的第二道边和左移柱脚上一圈深色弧线消失。铜炉近边与石板分开，受光面仍有铆钉的小亮点。标准档右移在雪盖上方还有几点亮斑，台阶与望柱仍有碎色。取 W37，继续单独处理栏板。辅助 WebP 轻量从 30814 降至 30088 字节，标准从 83700 降至 81604 字节。
+
+```bash
+scripts/cloud.sh web/tools/light_pass.py S82 build/bare-stone --scale .8 --width 1024 --samples 12 --open-censer
+scripts/cloud.sh web/tools/texture.py S82 build/bare-stone build/verified-bake back
+node web/tests/inspect.mjs build/porch-gl lantern light 704 dolly webgl
+node web/tests/inspect.mjs build/porch-large lantern standard 912 dolly webgl
+```
