@@ -33,3 +33,4 @@
 ## 制作索引
 
 - 2026-12-15 · P3 [S06–S10 明间试装与五轮复盘](production.md)，[独立工程](snapshots/S10.json)与[恢复说明](handoff.md)。下一项以[短进度](../PROJECT_STATE.md)为准。
+- 2026-12-15 · P3 [S11–S15](production.md) 覆盖两重檐、南面十一间、台基；[独立工程](snapshots/S15.json)。
