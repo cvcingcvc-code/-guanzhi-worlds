@@ -1,5 +1,5 @@
 """Read the native notes, embedded image blobs, page text and visible ink bounds of a presentation."""
-import argparse,json,unicodedata,collections,hashlib
+import argparse,json,unicodedata,collections,hashlib,math
 from io import BytesIO
 from pathlib import Path
 import fitz
@@ -17,6 +17,20 @@ def compare_or_record(path,data):
     with path.open('xb') as fp:fp.write(data)
 
 
+def clear_margin(box, image, source):
+    # For the two uncropped RGBA studies only, allow a label in an empty margin.
+    with Image.open(source) as original:
+        if original.mode!='RGBA' or abs(image.width/image.height-original.width/original.height)>.001:
+            return False
+        area=(box+(-2,-2,2,2)) & image
+        x0,y0,x1,y1=area
+        pad=(math.floor((x0-image.x0)*original.width/image.width),
+             math.floor((y0-image.y0)*original.height/image.height),
+             math.ceil((x1-image.x0)*original.width/image.width),
+             math.ceil((y1-image.y0)*original.height/image.height))
+        return original.getchannel('A').crop(pad).getbbox() is None
+
+
 def read(folder,stem,preview):
     def f(end):return folder/(stem+end)
     meta=json.loads(f('-layout.json').read_text())
@@ -27,12 +41,20 @@ def read(folder,stem,preview):
     if meta['sha256']!=hx(f('.pptx').read_bytes()):raise ValueError('Different native deck')
     for file,row in meta['images'].items():
         if hx(Path(file).read_bytes())!=row['source_sha256']:raise ValueError('Changed image '+file)
+    poster=stem=='panels'
+    expected='A2' if poster else '16:9'
+    if meta['version']!=expected:raise ValueError('Incorrect layout version')
+    ratio=420/594 if poster else 16/9
     summary=[]
     thumbs=[]
     for slide,page,entry in zip(ppt.slides,pdf,meta['slides']):
         i=entry['slide']
-        if abs(page.rect.width/page.rect.height-16/9)>.0001:raise ValueError('Incorrect aspect ratio')
-        if abs(ppt.slide_width/ppt.slide_height-16/9)>.0001:raise ValueError('Incorrect slide ratio')
+        if abs(page.rect.width/page.rect.height-ratio)>.0001:raise ValueError('Incorrect aspect ratio')
+        if abs(ppt.slide_width/ppt.slide_height-ratio)>.0001:raise ValueError('Incorrect slide ratio')
+        if poster:
+            if (abs(page.rect.width*25.4/72-420)>.05 or abs(page.rect.height*25.4/72-594)>.05
+                    or ppt.slide_width!=420*36000 or ppt.slide_height!=594*36000):
+                raise ValueError('Incorrect sheet dimensions')
         native=[]
         png=[]
         for shape in slide.shapes:
@@ -71,7 +93,9 @@ def read(folder,stem,preview):
                     if v['kind']!='image':continue
                     x,y,w,h=v['box']
                     photo=fitz.Rect(.6*x,.6*y,.6*(x+w),.6*(y+h))
-                    if (line&photo).get_area()>2:raise ValueError((i,'Text over image',s,v['path']))
+                    if (line&photo).get_area()>2:
+                        if poster and clear_margin(fitz.Rect(l,t,r,b),photo,v['path']):continue
+                        raise ValueError((i,'Text over image',s,v['path']))
         if not all(text(k) in converted for k in native):raise ValueError((i,'Split label'))
         if not all(any(t in v[3] for v in page.get_fonts()) for t in ['Noto']):raise ValueError('Missing fonts')
         raster=page.get_pixmap(matrix=fitz.Matrix(.5,.5),alpha=False)
@@ -82,15 +106,16 @@ def read(folder,stem,preview):
             note_length=len(text(talk.split('查阅资料')[0])),preview_rgb=hx(thumb.tobytes())))
     if preview:
         w,h=thumbs[0].size
-        sheet=Image.new('RGB',(3*(w+4),((len(pdf)+2)//3)*(h+4)),(73,88,91))
-        for i,im in enumerate(thumbs):sheet.paste(im,(2+(i%3)*(w+4),2+(i//3)*(h+4)))
+        cols=2 if poster else 3
+        sheet=Image.new('RGB',(cols*(w+4),((len(pdf)+cols-1)//cols)*(h+4)),(73,88,91))
+        for i,im in enumerate(thumbs):sheet.paste(im,(2+(i%cols)*(w+4),2+(i//cols)*(h+4)))
         encoded=BytesIO()
         sheet.save(encoded,'JPEG',quality=92,subsampling=0)
         compare_or_record(f('-overview.jpg'),encoded.getvalue())
     evidence=dict(edition='study' if meta['study'] else 'delivery',
         pdf=hx(f('.pdf').read_bytes()),deck=meta['sha256'],notes=hx(f('-notes.md').read_bytes()),
         rendered_pages=len(pdf),original_images=len(meta['images']),
-        tests=['16:9 dimensions','native notes and reference paths','source and placed media hashes',
+        tests=[expected+' dimensions','native notes and reference paths','source and placed media hashes',
                'native strings and PDF text including punctuation','page and slide bounds',
                'line centre overlaps with text and renderings','rasterize every page'],slides=summary)
     compare_or_record(f('-verify.json'),(json.dumps(evidence,indent=2)+'\n').encode())

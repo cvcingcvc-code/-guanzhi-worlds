@@ -1,0 +1,29 @@
+# 双景展板 · 从中轴到水边
+
+两张竖式 A2 展板，420 × 594 毫米。适合在毕业展上并排看。保留整幅 16∶9 横景，下半版展示近景、拆件和人眼高度的取景差异。字和引线可在 PPTX 中修改，PDF 用于固定版式。字体为 Noto Serif CJK SC 与 Noto Sans CJK SC，图形印使用[片头的原创图形](../scripts/film_titles.py)。不填虚构的人名、校名、标志或获奖信息。[署名和工具分工](interview.md)应随作品说明一并保留。
+
+## H01–H05 · 第一次复盘
+
+![两页纸面校样](../evidence/exhibit/H05/panels-overview.jpg)
+
+五轮使用同样的 1080p 底片、A2 纸张、导出工具和缩略尺寸。每版存 PDF 实际栅格化的对照、原始版面位置、图片摘要和检查表。H01 至 H04 的程序可分别用本轮目录里的 `version.diff` 从 H05 的[排版源程序](../scripts/panels.py)还原。已重放差异并逐字节核过。
+
+|轮次|看图与改动|
+|---|---|
+|[H01](../evidence/exhibit/H01/panels-overview.jpg)|主画面留得完整。小图的红伞贴到裁边，提梁不全，拆件看不出哪个是板瓦。先解决小图构图。|
+|[H02](../evidence/exhibit/H02/panels-overview.jpg)|分别向御桥右侧、茶室左侧取景，人物和壶有了余地。瓦层仍需名称、船架与船壳难对应、构件左边空。先补构件引线。|
+|[H03](../evidence/exhibit/H03/panels-overview.jpg)|按正交构件图实际像素位置落九条线，篷弓与长橹分开，斗栱没有被线盖住。两景标题下色调相近、导语偏浅、页脚词语无法解释工艺。保留引线，改文字层次和配色。|
+|[H04](../evidence/exhibit/H04/panels-overview.jpg)|宫殿用朱红，河岸用青绿。右端取相机焦距，页脚分别标出离线渲染与互动实现。江南楼上的圆窗只剩一截，图下字偏细，绿色小标题与棕线混在一起。优先把圆窗取回来。|
+|[H05](../evidence/exhibit/H05/panels-overview.jpg)|从右侧让出一段粉墙，花窗可辨，船仍在桥洞下方。正文和小图说明稍大，江南引线同色。保留 H05，河道右岸有一部分在裁框外，可回看[完整取景](../showcase/stills/river/J139Pprint/J-porcelain.png)。|
+
+[版面核验](../evidence/exhibit/H05/panels-verify.json)从两页读出 43 个原生文本框，核对标点、备注、字形与图像边界。透明图只允许文字和引线落到没有不透明像素的空白处，另留保护边。把一张同尺寸照片错置到主图位置时，检查拒绝了两次替换。原 18 页答辩 D06 与 14 页作品集 Q05 均能按旧检查表重读。
+
+[印前查看](../evidence/exhibit/H05/preflight.json)解出 11 个嵌入字体子集。比较 PDF 内六幅彩色摄影图与原渲染，每个 RGB 像素都相同。两张透明构件图的透明度一致，按浅纸色合成后最大相差 1 个码值。以 PDF 内的置入尺寸计算，校样主图约 126 ppi，明间与船分别约 184 和 221 ppi，四张局部配图约 302 ppi。展板校样用于取舍版式，主图另从同工程按两倍线性分辨率渲染，保持原取景、采样和调色。这里验证文件，还未实物打样、按具体纸张做色彩转换或检查展厅光照。
+
+```bash
+scripts/export_book.sh panels build/paper-review --study
+python3 scripts/folio_verify.py build/paper-review panels --preview
+python3 scripts/panel_proof.py build/paper-review
+```
+
+展板沿用[答辩导出环境](defense.md)。页面采用浅纸底，四周留白，不含印厂专用出血和裁切标。图中说明是模型的设计尺寸。拆解图分层距离不代表实际安装间隙，不用于施工。

@@ -1,4 +1,4 @@
-"""Editable widescreen layouts for the two Guanzhi presentations. Input photographs come from checked renders."""
+"""Editable layouts for the Guanzhi presentations and exhibition prints. Input photographs come from checked renders."""
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -38,6 +38,8 @@ def read(f):return json.loads(Path(f).read_text())
 
 class Book:
     """Coordinates are relative to a 1600 × 900 surface. All labels are native, editable text."""
+    version='16:9'
+
     def __init__(self,title,study=False):
         self.p=Presentation()
         self.p.slide_width=U(W)
@@ -76,7 +78,7 @@ class Book:
         return self.s
 
     def _info(self,kind,x,y,w,h,**extra):
-        if not(0<=x and 0<=y and w>0 and h>0 and x+w<=W+.01 and y+h<=H+.01):
+        if not(0<=x and 0<=y and w>0 and h>0 and U(x+w)<=self.p.slide_width+2 and U(y+h)<=self.p.slide_height+2):
             raise ValueError((self.current,kind,'outside',x,y,w,h))
         self.elem.append(dict(kind=kind,box=[x,y,w,h],**extra))
 
@@ -207,7 +209,7 @@ class Book:
         if target.exists():raise FileExistsError(target)
         self.p.save(target)
         data=dict(study=self.study,title=self.title,slides=self.records,images=self.files,
-                  version='16:9',file=target.name,sha256=digest(target.read_bytes()))
+                  version=self.version,file=target.name,sha256=digest(target.read_bytes()))
         (folder/(stem+'-layout.json')).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
         paragraphs=['# '+self.title+' · 讲述提纲','']
         for i,(name,word,links) in enumerate(self.notes,1):
