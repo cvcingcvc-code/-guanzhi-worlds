@@ -105,3 +105,4 @@
 - 2026-12-16 · P7 [东廊 J133](snapshots/J133.json)、[过桥 J134](snapshots/J134.json) 已还原。[J133](../evidence/jiangnan/J133/qa/mantle.json) 与 [J134](../evidence/jiangnan/J134/qa/mantle.json) 逐帧检查 168 帧肩部均无穿出。
 - 2026-12-16 · P8 W56–W60 [第十二次复盘](realtime.md#第十二次五轮复盘--w56w60)，软件与 WebGL 近岸回读均少见远墙上的船影。余下零星暗点保留实测。
 - 2026-12-16 · P7 [过桥与东廊的肩袖、运动、声轨](motion-river.md#衣袖与原声同步)已核，南岸第八次复盘与双工程回读完成。
+- 2026-12-16 · P8 W60 两套 TypeScript 示例、[九组浏览器检查](../evidence/web/contract/browser10/viewer.json)通过，J133 和 J134 可导出原机位双档 GLB 与独立图层。

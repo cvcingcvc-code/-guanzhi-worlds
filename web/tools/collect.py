@@ -6,6 +6,7 @@ import numpy as np
 NAMES={'S85':'snow/axis','S55':'snow/gallery','S82':'snow/lantern',
        'J56':'river/stern','J70':'river/arch','J80':'river/tea',
        'J91':'river/stern','J92':'river/arch',
+       'J133':'river/stern','J134':'river/arch',
        'J82':'river/arch','J83':'river/tea'}
 
 

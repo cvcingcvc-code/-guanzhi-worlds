@@ -829,3 +829,5 @@ W55 的轻量档往画面右边移，斗笠下方会露出短黑线，跟着镜�
 node web/tests/bank.mjs build/right-arc build/candidate.js cpu
 scripts/cloud.sh web/tools/bank_review.py build/right-arc build/right-arc-review
 ```
+
+**W60 回归**　TypeScript 5.9.3 的两套解析方式通过。新入口 717,016 字节，构建与桥下回放程序的 SHA-256 一致，资产清单保持 W55 的摘要。[Chromium 156 的九组回归](../evidence/web/contract/browser10/viewer.json)全部通过。复查[十次进入场景后的释放](../evidence/web/contract/browser10/release.json)。接下来将 [J133、J134 的肩袖修正](motion-river.md#衣袖与原声同步)带入几何、无船底图和主图，旧项目分组保留，分开输出候选以便比较。

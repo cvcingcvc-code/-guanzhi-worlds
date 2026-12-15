@@ -9,7 +9,7 @@ def bucket(name,m):
     group=m['group'].split(' · ')[0]
     label=m['name']
     if name[0]=='J':
-        if name in ('J56','J91') and label.startswith(('东2 · ','东3 · ')) and label.endswith(
+        if name in ('J56','J91','J133') and label.startswith(('东2 · ','东3 · ')) and label.endswith(
                 ('悬廊梁柱','撑木、牛腿与搁栅','长栏')):return 'arcade'
         if group=='05':return 'water'
         if group=='09' and label.startswith('横山'):return 'hills'
