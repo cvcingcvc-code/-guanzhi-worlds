@@ -20,11 +20,21 @@ SHOTS={
 DEF_CUT={'A':353.,'B2':108.,'Silhouette':118.,'Axis':226.,'High':274.,'Forecourt':171.,
          'Ridges':47.,'Across':62.,'First':31.,'Sunward':32.,'Imperial':18.,'C':42.}
 def stage(sc,opts):
+    if opts.land:
+        from foothills import land
+        land()
     cameras({k:v for k,v in SHOTS.items() if k not in sc.objects})
 
 def take(sc,opts,key):
     w=lightstudy.MOODS[opts.sky].copy()
     cut=DEF_CUT.get(key,2.4)
+    if opts.test>=1:
+        w['roll']=172.
+        cut={'A':414.,'B2':196.,'Axis':312.,'High':365.,'Forecourt':258.,'Silhouette':219.,
+             'Sunward':113.,'Ridges':121.,'Across':152.,'First':63.,'D':17.,'C':46.}.get(key,cut)
+        if opts.sky=='Frost':
+            w.update(sky=(.456,.616,.838),power=2.42,elevation=24,azimuth=121,size=8.36,
+                     windows=.243,gate=.218,EV=.239,depth=.00348,veil=(.578,.708,.832))
     lightstudy.apply(sc,w,cut,opts.clear)
     sc['settings']=json.dumps(dict(sky=w,cut=cut,clear=opts.clear,flakes=opts.flakes,land=opts.land,
                       grey=opts.grey,test=opts.test,film=opts.film,fps=opts.fps,blur=opts.blur))

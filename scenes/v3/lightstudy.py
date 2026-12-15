@@ -133,6 +133,10 @@ def fog(sc,w,cut,clear=False):
     # Beer-Lambert attenuation, with a direction-specific unattenuated foreground.
     meters=op('MULTIPLY',src.outputs['Mist'],ms.depth,-924)
     distance=op('MAXIMUM',op('SUBTRACT',meters,cut,-729),0,-534)
+    if 'roll' in w:
+        d=op('ADD',distance,w['roll'],-520)
+        t=op('DIVIDE',distance,d,-286)
+        distance=op('MULTIPLY',distance,t,-124)
     optical=op('MULTIPLY',distance,-w['depth'],-332)
     trans=op('EXPONENT',optical,0,-136)
     amount=op('SUBTRACT',1,trans,48)
@@ -180,6 +184,8 @@ def illuminate(sc,w):
         ob.data.energy=193.1*w['windows']*ob['factor']
 
 def apply(sc,w,cut,clear):
-    sky(sc,w)
+    if sc.world.get('mood')!=str(w):
+        sky(sc,w)
+        illuminate(sc,w)
+        sc.world['mood']=str(w)
     fog(sc,w,cut,clear)
-    illuminate(sc,w)
