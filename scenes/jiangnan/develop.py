@@ -90,10 +90,19 @@ def apply(sc,opts,shots,base,signature):
         sc['settings']=json.dumps(settings,ensure_ascii=False)
         bpy.context.view_layer.update()
         return sc
-    if opts.revision in (84,85,86):
+    if opts.revision in (84,85,86,87,88,89,90):
         from .teaglide import tea_track
         if base!='J83':raise ValueError('Use the original lit tea still')
         tea_track(sc,opts,settings)
+        if opts.revision>=87:
+            from .steam import convection
+            convection(sc,settings)
+        if opts.revision>=88:
+            from .steam import density
+            density(settings,1.89)
+        if opts.revision>=89:
+            from .steam import draught
+            draught(settings)
     if opts.station is not None and opts.station!=settings['station']:
         from .wake import restation
         restation(sc,opts.station)

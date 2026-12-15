@@ -106,3 +106,80 @@ def out_of_focus(sc):
         socket.default_value=1.
     tree.links.new(signal,blur.inputs[0])
     tree.links.new(blur.outputs[0],mix.inputs[0])
+
+
+def convection(sc,settings):
+    """Advect the turbulent density through the stationary cup-space envelope."""
+    from math import sin
+    from breeze import smooth
+    ob=sc.objects['一盏新茶 · 白气']
+    m=bpy.data.materials['白气 · 水汽']
+    if m not in ob.data.materials[:] or (ob.location-V(settings['tea']['cup'])).length>1.e-5:
+        raise ValueError('Unrecognised steam source')
+    tree=m.node_tree
+    if tree.animation_data:raise ValueError('Already in motion')
+    noise,=[n for n in tree.nodes if n.type=='TEX_NOISE']
+    wave,=[n for n in tree.nodes if n.type=='MATH' and n.operation=='SINE']
+    scale=noise.inputs[0].links[0].from_node.inputs[1].default_value[2]
+    k=wave.inputs[0].links[0].from_node.inputs[1].default_value
+    def offset(node,kind,label,x,y):
+        src=node.inputs[0].links[0].from_socket
+        add=tree.nodes.new(kind)
+        add.label=label
+        add.operation='ADD'
+        add.location=(x,y)
+        tree.links.new(src,add.inputs[0])
+        tree.links.new(add.outputs[0],node.inputs[0])
+        return add.inputs[1]
+    shift=offset(noise,'ShaderNodeVectorMath','对流 · 水汽',-1880,737)
+    phase=offset(wave,'ShaderNodeMath','上行 · 相位',-1691,-968)
+    speed=.085
+    for f in range(0,170):
+        t=(f-1)/24.
+        shift.default_value=(.0037*sin(t*2.697),.0021*sin(t*3.687),-speed*scale*t)
+        phase.default_value=-speed*k*t
+        for p in (shift,phase):p.keyframe_insert('default_value',frame=f)
+    smooth(tree)
+    settings['tea'].update(convection_m_s=speed,phase_rad_m=k,noise_z=scale)
+
+
+def density(settings,factor):
+    m=bpy.data.materials['白气 · 水汽']
+    scatter,=[n for n in m.node_tree.nodes if n.type=='VOLUME_SCATTER']
+    value=scatter.inputs['Density'].links[0].from_node
+    if value.operation!='MULTIPLY' or abs(value.inputs[1].default_value-8.695)>.0001:
+        raise ValueError('Changed source density')
+    value.inputs[1].default_value*=factor
+    settings['tea']['density']=value.inputs[1].default_value
+
+
+def draught(settings):
+    # A very slight draught out of the open window. Ease lateral travel in from the water surface.
+    t=bpy.data.materials['白气 · 水汽'].node_tree
+    sway,=[n for n in t.nodes if n.type=='COMBXYZ']
+    tilt=sway.inputs[0].links[0].from_node
+    wave=sway.inputs[1].links[0].from_node
+    if abs(tilt.inputs[1].default_value+.241)>.0001 or abs(wave.inputs[1].default_value-.0172)>.0001:
+        raise ValueError('Unrecognised drift')
+    z=tilt.inputs[0].links[0].from_socket
+    envelope=t.nodes.new('ShaderNodeMapRange')
+    envelope.location=(-2293,-907)
+    envelope.label='静水面 · 上行渐宽'
+    envelope.interpolation_type='SMOOTHERSTEP'
+    envelope.clamp=True
+    t.links.new(z,envelope.inputs[0])
+    for i,value in enumerate([0.,.084,.068,1.],1):envelope.inputs[i].default_value=value
+    taper=t.nodes.new('ShaderNodeMath')
+    taper.location=(-1391,-994)
+    taper.operation='MULTIPLY'
+    t.links.new(wave.outputs[0],taper.inputs[0])
+    t.links.new(envelope.outputs[0],taper.inputs[1])
+    t.links.new(taper.outputs[0],sway.inputs[1])
+    tilt.inputs[1].default_value=-.382
+    wave.inputs[1].default_value=.0143
+    # Keep the upper plume inside the volume when the noise turns outward.
+    src=bpy.data.objects['一盏新茶 · 白气']
+    for v in src.data.vertices:
+        if v.co.x>0:v.co.x=.176
+    src.data.update()
+    settings['tea'].update(drift_x_per_m=.382,sway_m=.0143,full_sway_at_m=.084)

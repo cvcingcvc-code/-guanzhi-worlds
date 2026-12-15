@@ -55,6 +55,7 @@ def tea_track(sc,opts,settings):
     if camera.animation_data or camera.data.animation_data:raise ValueError('Expected a still camera')
     if abs(camera.data.lens-26.452)>.001 or not camera.data.dof.use_dof:raise ValueError('Unexpected lens')
     light=lamp_position(sc)
+    change=(92,129) if opts.revision>=90 else (86,147)
     for frame in range(0,170):
         eye,target=viewpoint(frame,opts.revision)
         camera.location=eye
@@ -64,7 +65,7 @@ def tea_track(sc,opts,settings):
         if opts.revision>=85:
             # Interpolate in dioptres for a steadier apparent change in blur.
             distant=(light(frame)-eye).dot(axis)
-            w=ease((frame-86.)/61.)
+            w=ease((frame-change[0])/(change[1]-change[0]))
             focus=1./((1.-w)/focus+w/distant)
         camera.data.dof.focus_distance=focus
         camera.data.dof.keyframe_insert('focus_distance',frame=frame)
@@ -74,5 +75,6 @@ def tea_track(sc,opts,settings):
     settings.update(station=STATION,dolly=camera.name,
                     tea=dict(base='J83',pot=list(pot),cup=list(cup),variant=opts.revision,
                              focus='lid to bow lantern' if opts.revision>=85 else 'lid',boat_m=STATION,boat_speed=.837))
+    if opts.revision>=90:settings['tea']['pull']=change
     sc['focus_target']='pot lid to bow lantern' if opts.revision>=85 else 'pot lid'
     bpy.context.view_layer.update()
