@@ -1,0 +1,30 @@
+{
+  "scene": "J70 · 烟雨江南",
+  "input_sha256": "bf92da05ea61463b260f64cc7a1231d01c4c3dbd1df36566a29c74a7ce408d9f",
+  "blender": "4.5.17 LTS",
+  "build": "2f5ec98689b8",
+  "source": "J70",
+  "argv": [
+    "J70",
+    "build/radiance/J70front",
+    "--layer",
+    "full",
+    "--scale",
+    "1",
+    "--width",
+    "1664",
+    "--samples",
+    "20"
+  ],
+  "source_mm": 32.34299850463867,
+  "scale": 1.0,
+  "mode": "full",
+  "hidden": [],
+  "objects": [],
+  "particles": false,
+  "dof": false,
+  "blur": false,
+  "post": true,
+  "focus_m": 10.160985946655273,
+  "aperture": 4.5
+}
