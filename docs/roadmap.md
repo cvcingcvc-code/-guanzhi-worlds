@@ -43,3 +43,4 @@
 - 2026-12-15 · P6 [S51–S55](production.md) 山面与雪片，保留可编辑的 [B-gallery 实片轨道](snapshots/S55.json)，持续检查连帧。
 - 2026-12-15 · P6 [S56–S60](production.md) 中轴选定 [S59](snapshots/S59.json)，西城台 [S54/55 连帧对照](motion.md)。已从 [S10](structure.md) 实际拆出明间的瓦作与木构。
 - 2026-12-15 · P6 [S61–S65](production.md) 风摆、移轨、檐下扫雪、朱柱与铺地。保留 [S65](snapshots/S65.json)。
+- 2026-12-15 · P6 [S66–S70](production.md) 雁群振翼、阶梯承托、单独调整十片雪网。[S68](snapshots/S68.json) 取代 S65，动镜选 [S70](snapshots/S70.json)。[当前静帧](../showcase/stills/)。

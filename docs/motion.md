@@ -79,3 +79,13 @@ scripts/cloud.sh scripts/take.py checkpoints/S68.blend build/reel-C2 --include e
 ```
 
 独立恢复的未压缩文件与 S68 试拍使用的压缩文件具有不同的 SHA-256。take.py 仅在同名快照已通过独立回读、压缩和解压摘要分别对应源图与当前工程时接受此种复用，图像本身和镜头设置仍需通过检查。必要时在本轮新启动的渲染目录创建空的 finish-current 文件，当前帧验证写完后自行退出。需要续写时移走标记文件，重复相同命令。此功能未加入旧版正在运行的 S55 进程。
+
+### 中轴雁行
+
+[S70](snapshots/S70.json) 的正常起收保留无雁画面。第 46–153 帧可见至少一个身体中心，进出画的翼尖可能早于或晚于这个区间。近处没有重叠到主殿正脊的需求，需看实片复核。恢复后的[相机与采样射线](../evidence/v3/S70/restored-rig.json)、[左右翼形系数和机位投影](../evidence/v3/S70/restored-flock.json)除输入摘要外与保存时逐项一致。
+
+```bash
+python3 scripts/restore.py S70
+scripts/cloud.sh scripts/motionqa.py checkpoints/S70.blend build/axis-rig.json
+scripts/cloud.sh scripts/flock.py checkpoints/S70.blend build/axis-rig.json build/geese.json
+```

@@ -2,7 +2,13 @@
 
 **P6 · 雪落京华**　[最新接续点](PROJECT_STATE.md) · [风雪轨道与审片](docs/motion.md) · [实图制作日志](docs/production.md) · [S55 可编辑工程](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/3f5844435525c0d9d902b418de2e521a798f7a94/evidence/v3/S55.blend)
 
-![西城台 · 第 84 帧](evidence/v3/S55/B-gallery-0084.png)
+![万重宫阙](showcase/stills/snow/A/A-rise.png)
+
+[高清静帧](showcase/stills/) · [结构拆解](docs/structure.md) · [S70 中轴雁行](docs/snapshots/S70.json) · [S68 灯廊](docs/snapshots/S68.json)
+
+| 西城台 · 试拍 | 承霁殿灯廊 · 试拍 |
+|---|---|
+| ![](evidence/v3/S55/B-gallery-0084.png) | ![](evidence/v3/S68/C-lantern-0082.png) |
 
 **P3 · 正殿、台基、宫门和三桥**　[结构工程](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/9683633e60fdc45a70bd5fe6d9833ce3f7870baa/evidence/v3/S20.blend) · [实图与复盘](docs/production.md) · [当前状态](PROJECT_STATE.md)
 

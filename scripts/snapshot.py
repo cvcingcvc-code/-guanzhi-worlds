@@ -25,7 +25,7 @@ def main():
     opts=p.parse_args()
     if git('branch','--show-current').strip()!=b'codex/snow-courtyard':
         raise ValueError('Use the production branch')
-    git('fetch','--no-tags','origin',REF)
+    git('fetch','--no-tags','origin',REF+':refs/remotes/origin/codex/s03-evidence')
     parent=git('rev-parse','FETCH_HEAD').decode().strip()
     source=git('rev-parse','HEAD').decode().strip()
     assets=[]
@@ -76,7 +76,10 @@ def main():
     if not mirror.exists():
         git('init','--bare','--quiet',str(mirror))
     prefix=['--git-dir='+str(mirror)]
-    git(*prefix,'fetch','--no-tags','--quiet','https://github.com/cvcingcvc-code/-guanzhi-worlds.git',REF)
+    # FETCH_HEAD alone is transient. A fast-forward-only branch in the
+    # independent mirror lets later fetches negotiate from the verified tip.
+    git(*prefix,'fetch','--no-tags','--quiet','https://github.com/cvcingcvc-code/-guanzhi-worlds.git',
+        REF+':refs/heads/checkpoints')
     for item in assets:
         result=git(*prefix,'cat-file','blob',tip+':'+item['asset'])
         decode(item,result)
