@@ -329,6 +329,7 @@ function compare(){
   $('#study-name').textContent=name
   $('#study-note').textContent=note
   $('#trial').dataset.open=target
+  $('#trial').setAttribute('aria-label','进入三维 · '+artwork[target].name)
 }
 slider.addEventListener('input',divide)
 exclusive('#models button',({study})=>{target=study;compare()})
@@ -337,18 +338,111 @@ compare()
 divide()
 
 const detailsOf=film=>film.seconds+' 秒 · '+film.width+' × '+film.height+' · '+film.fps+' 帧／秒 · '+(film.audio?'立体声':'无声')
-function play(id){
-  const film=films[id]
-  open('movie',film.title,detailsOf(film))
+function seekbar(video,chapters){
+  const strip=element('div','film-index')
+  strip.setAttribute('role','group')
+  strip.setAttribute('aria-label','跳至指定章节')
+  const entries=chapters.map(({second,label})=>{
+    const entry=element('button')
+    entry.type='button'
+    entry.disabled=true
+    entry.dataset.seek=String(second)
+    entry.append(element('span','','0:'+String(second).padStart(2,'0')),label)
+    entry.onclick=()=>{video.currentTime=second}
+    strip.append(entry)
+    return entry
+  })
+  function update(){
+    const pick=chapters.filter(x=>x.second<=video.currentTime+.001).length-1
+    entries.forEach((button,i)=>{
+      if(i===pick)button.setAttribute('aria-current','step')
+      else button.removeAttribute('aria-current')
+    })
+  }
+  video.addEventListener('loadedmetadata',()=>{
+    for(const entry of entries)entry.disabled=false
+    update()
+  })
+  video.addEventListener('timeupdate',update)
+  video.addEventListener('seeked',update)
+  video.addEventListener('error',()=>{for(const entry of entries)entry.disabled=true})
+  return strip
+}
+// Keep playback chrome away from the lower-third labels when the presentation is paused.
+function processPlayer(video,film){
+  const screen=element('div','screening')
+  const controls=element('div','screen-controls')
+  const toggle=element('button','','播放'),size=element('button','','全屏')
+  const time=element('span'),track=element('input')
+  const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+  const last=film.frames-1
+  let raf=0
+  toggle.type=size.type='button'
+  track.type='range'
+  track.min='0'
+  track.max=String(last)
+  track.value='0'
+  track.setAttribute('aria-label','拆解片逐帧查看')
+  screen.append(video,controls,seekbar(video,film.chapters))
+  controls.append(toggle,track,time,size)
+  video.controls=false
+  function refresh(){
+    const frame=Math.min(last,Math.floor(video.currentTime*film.fps))
+    track.value=String(frame)
+    const hint='第 '+(frame+1)+' 帧，共 '+film.frames+' 帧'
+    if(track.getAttribute('aria-valuetext')!==hint)track.setAttribute('aria-valuetext',hint)
+    const label=clock(video.currentTime)+' / '+clock(film.seconds)
+    if(time.textContent!==label)time.textContent=label
+    const action=video.ended?'重播':video.paused?'播放':'暂停'
+    if(toggle.textContent!==action)toggle.textContent=action
+  }
+  function tick(){
+    if(!video.isConnected)return
+    refresh()
+    if(!video.ended&&!video.paused)raf=requestAnimationFrame(tick)
+  }
+  function control(){
+    if(video.paused){
+      if(video.ended||track.valueAsNumber===last)video.currentTime=0
+      video.play().catch(refresh)
+    }else video.pause()
+  }
+  track.oninput=()=>{
+    const frame=track.valueAsNumber
+    video.pause()
+    video.currentTime=(frame+.25)/film.fps
+    refresh()
+  }
+  video.onclick=toggle.onclick=control
+  video.onplaying=()=>{cancelAnimationFrame(raf);tick()}
+  video.onpause=video.onseeked=video.onended=refresh
+  toggle.disabled=track.disabled=true
+  video.addEventListener('loadedmetadata',()=>{toggle.disabled=track.disabled=false;refresh()})
+  video.addEventListener('error',()=>{toggle.disabled=track.disabled=true;size.hidden=true})
+  if(document.fullscreenEnabled&&screen.requestFullscreen){
+    size.onclick=async()=>{
+      try{
+        if(document.fullscreenElement===screen)await document.exitFullscreen()
+        else await screen.requestFullscreen()
+      }catch{size.hidden=true}
+    }
+    screen.onfullscreenchange=()=>{size.textContent=document.fullscreenElement===screen?'退出':'全屏'}
+  }else if(video.webkitEnterFullscreen)size.onclick=()=>video.webkitEnterFullscreen()
+  else size.hidden=true
+  refresh()
+  return screen
+}
+function play(film){
+  open(film.chapters?'process':'movie',film.title,detailsOf(film))
   const video=document.createElement('video')
   video.controls=true
   video.playsInline=true
   video.muted=!film.audio
   video.src=film.src
   video.setAttribute('aria-label',film.title)
-  video.addEventListener('error',()=>{if(video.isConnected)$('#context').textContent='视频加载失败，请检查浏览器是否支持 H.264。'})
-  content.append(video)
-  video.play().catch(()=>{ /* The browser may require another tap. Native controls remain available. */ })
+  video.addEventListener('error',()=>{if(video.isConnected)$('#context').textContent='未能载入影片。请检查文件路径、网络和 H.264 播放支持。'})
+  content.append(film.chapters?processPlayer(video,film):video)
+  video.play().catch(()=>{ /* The browser may require another tap. Keep controls visible. */ })
 }
 for(const [i,[id,film]] of Object.entries(films).entries()){
   const chapter=element('button')
@@ -357,6 +451,7 @@ for(const [i,[id,film]] of Object.entries(films).entries()){
   chapter.append(element('span','',String(i+1).padStart(2,'0')),film.title)
   $('#chapters').append(chapter)
 }
-all('[data-film]').forEach(b=>b.onclick=()=>play(b.dataset.film))
+all('[data-film]').forEach(b=>b.onclick=()=>play(films[b.dataset.film]))
+$('#process').onclick=()=>play(studies.process)
 $('#film-info').textContent=detailsOf(films.reel)
 $('#weights').textContent='每个镜头的模型、分层贴图及动画数据合计，轻量档 '+sizes.light+'，标准档 '+sizes.standard+'。'

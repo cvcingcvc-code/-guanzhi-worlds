@@ -1,0 +1,9 @@
+--- web/site/index.html
++++ web/site/index.html
+@@ -96,4 +96,2 @@
+-            <div class="view-actions">
+-              <button type="button" class="action-link" data-open="axis" id="trial" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-box"/></svg>进入三维</button>
+-              <button type="button" class="action-link" id="process" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-play"/></svg>双景拆解 · 24 秒</button>
+-            </div>
++            <button type="button" class="action-link" data-open="axis" id="trial">在三维中看这个机位 <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
++            <button type="button" class="action-link" id="process" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-play"/></svg>双景拆解 · 24 秒</button>

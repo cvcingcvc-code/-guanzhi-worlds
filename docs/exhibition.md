@@ -119,3 +119,28 @@ node web/tests/landing.mjs build/landing-final web/study web/site/folio.css both
 [桌面](../evidence/web/folio/F11/desk.json)、[窄屏](../evidence/web/folio/F11/pocket.json)、[320 像素](../evidence/web/folio/F11/small.json)、[横屏](../evidence/web/folio/F11/wide.json)分别复核字号加载、两张首页、分类、静帧放大、作品拆解、影片和三维入口。切换两张首页的当次请求共 1,667,675、1,376,677、1,376,677、2,011,331 字节。根据可见范围，浏览器也预载了邻近的画廊图片。这一段没有载入 GLB、三维主程序或影片。横屏的三维画面受屏高限制，画布左右留暗边，控件与标题仍在窗口内。
 
 [测试](../web/tests/site.mjs)可加 `--directory=目录` 复验解压的站点。从站点目录读取五组静态数据，并分别检查校样版和完整版应有的片名集合。影片和三维在浏览器中实际打开。
+
+## 第三次五轮复盘 · F11–F15
+
+F11 把两景同机位对比、两个拆件和十一幅画带到了同一个页面。演示时仍需在不同弹窗翻找材料，不能直接顺着装配讲回镜头，答辩时也缺一条方便定位的时间轴。优先把[六段制作过程](making.md)连在一起。只改展示站，独立组件没有新增视频和接口。以下试验使用同一个 24 秒试剪，封面和影片清单里的试片仍标明状态。
+
+|轮次|观察与取舍|
+|---|---|
+|[F12](../evidence/web/folio/F12/process/check.json)|新增按需加载的制作片。六个章节依次按 20、0、12、4、16、8 秒乱序跳转，暂停状态保留。在[桌面](../evidence/web/folio/F12/process/desk-chapter.png)和[小屏](../evidence/web/folio/F12/process/small-chapter.png)上，浏览器播放条挡住底部说明。暂停后遮挡持续，章名还与另一个按钮挤在一列。优先露出画面底部。|
+|[F13](../evidence/web/folio/F13/process/check.json)|把暂停、逐帧和全屏控件放在片外。[同一帧](../evidence/web/folio/F13/process/small-chapter.png)说明露出。横向小屏有大块黑边，图宽只有约 335 CSS 像素，键盘焦点描边贴到下一节。优先让出垂直空间。|
+|[F14](../evidence/web/folio/F14/process/check.json)|横向小屏把六章放到侧边。844 × 390 时同一构件画面高度从 188.5 增至 272.3 CSS 像素，按 16∶9 换算宽度约 484。外侧焦点框移回按钮内。两地的条目却夹在同一行，主页面两个入口图标不齐，窄屏还需滚动找按钮。优先让同一景的三节在一起。|
+|[F15](../evidence/web/folio/F15/process/check.json)|[横向左列京华，右列江南](../evidence/web/folio/F15/process/wide-chapter.png)。窄屏竖向每景一行，桌面按时间排列。调整为[两个并列入口](../evidence/web/folio/F15/process/small-entry.png)，按钮各高 44 CSS 像素。键盘能聚焦三维与短片。小字在 320 宽时仍偏小，保留全屏和独立拆件图。|
+
+|原生播放条|外置控件|侧边六章|
+|---|---|---|
+|![原](../evidence/web/folio/F12/process/wide-chapter.png)|![第一次](../evidence/web/folio/F13/process/wide-chapter.png)|![两列](../evidence/web/folio/F15/process/wide-chapter.png)|
+
+[F15 浏览器脚本](../web/tests/process.mjs)在四种视口先确认没有影片请求，再打开弹窗，取暂停后视频的实际帧缩到 160 × 90。逐一与 FFmpeg 独立解出的六张首帧比较。24 次目标均为误差最小的一张，RGB 绝对误差均值从 1.81 到 2.48 个码值。浏览器与 FFmpeg 的色彩和缩放路径不同。此比较能识别跳错章节，不代表逐像素无损。再试方向键、End、Home，落到从零计数的 193、192、575、0 帧。全屏往返、恢复与再次暂停、关闭后释放视频都通过。触屏为云端模拟，未测实体手机。网络记录可能有多次字节范围请求，每条的 size 表示资源完整长度，不能直接求和当成流量。
+
+旧版各自保留截图、摘要及相对于 F15 的页面差异。下列命令在仓库根执行，均只在云端环回口测试。使用正式片检查时去掉两处 `--study`，并把 `web/study` 目录名改为 `web/exhibition`，使用新的结果目录。
+
+```bash
+node web/tools/site.mjs --study
+node web/tests/process.mjs build/chapter-review web/study
+node web/tests/site.mjs build/exhibition-review --study
+```

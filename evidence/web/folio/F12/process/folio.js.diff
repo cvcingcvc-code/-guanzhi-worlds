@@ -1,0 +1,80 @@
+--- web/site/folio.js
++++ web/site/folio.js
+@@ -332 +331,0 @@
+-  $('#trial').setAttribute('aria-label','进入三维 · '+artwork[target].name)
+@@ -356 +355 @@
+-    const pick=chapters.filter(x=>x.second<=video.currentTime+.001).length-1
++    const pick=chapters.findLastIndex(x=>x.second<=video.currentTime+.001)
+@@ -371,64 +369,0 @@
+-// Keep playback chrome away from the lower-third labels when the presentation is paused.
+-function processPlayer(video,film){
+-  const screen=element('div','screening')
+-  const controls=element('div','screen-controls')
+-  const toggle=element('button','','播放'),size=element('button','','全屏')
+-  const time=element('span'),track=element('input')
+-  const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+-  const last=film.frames-1
+-  let raf=0
+-  toggle.type=size.type='button'
+-  track.type='range'
+-  track.min='0'
+-  track.max=String(last)
+-  track.value='0'
+-  track.setAttribute('aria-label','拆解片逐帧查看')
+-  screen.append(video,controls,seekbar(video,film.chapters))
+-  controls.append(toggle,track,time,size)
+-  video.controls=false
+-  function refresh(){
+-    const frame=Math.min(last,Math.floor(video.currentTime*film.fps))
+-    track.value=String(frame)
+-    const hint='第 '+(frame+1)+' 帧，共 '+film.frames+' 帧'
+-    if(track.getAttribute('aria-valuetext')!==hint)track.setAttribute('aria-valuetext',hint)
+-    const label=clock(video.currentTime)+' / '+clock(film.seconds)
+-    if(time.textContent!==label)time.textContent=label
+-    const action=video.ended?'重播':video.paused?'播放':'暂停'
+-    if(toggle.textContent!==action)toggle.textContent=action
+-  }
+-  function tick(){
+-    if(!video.isConnected)return
+-    refresh()
+-    if(!video.ended&&!video.paused)raf=requestAnimationFrame(tick)
+-  }
+-  function control(){
+-    if(video.paused){
+-      if(video.ended||track.valueAsNumber===last)video.currentTime=0
+-      video.play().catch(refresh)
+-    }else video.pause()
+-  }
+-  track.oninput=()=>{
+-    const frame=track.valueAsNumber
+-    video.pause()
+-    video.currentTime=(frame+.25)/film.fps
+-    refresh()
+-  }
+-  video.onclick=toggle.onclick=control
+-  video.onplaying=()=>{cancelAnimationFrame(raf);tick()}
+-  video.onpause=video.onseeked=video.onended=refresh
+-  toggle.disabled=track.disabled=true
+-  video.addEventListener('loadedmetadata',()=>{toggle.disabled=track.disabled=false;refresh()})
+-  video.addEventListener('error',()=>{toggle.disabled=track.disabled=true;size.hidden=true})
+-  if(document.fullscreenEnabled&&screen.requestFullscreen){
+-    size.onclick=async()=>{
+-      try{
+-        if(document.fullscreenElement===screen)await document.exitFullscreen()
+-        else await screen.requestFullscreen()
+-      }catch{size.hidden=true}
+-    }
+-    screen.onfullscreenchange=()=>{size.textContent=document.fullscreenElement===screen?'退出':'全屏'}
+-  }else if(video.webkitEnterFullscreen)size.onclick=()=>video.webkitEnterFullscreen()
+-  else size.hidden=true
+-  refresh()
+-  return screen
+-}
+@@ -443,3 +378,4 @@
+-  video.addEventListener('error',()=>{if(video.isConnected)$('#context').textContent='未能载入影片。请检查文件路径、网络和 H.264 播放支持。'})
+-  content.append(film.chapters?processPlayer(video,film):video)
+-  video.play().catch(()=>{ /* The browser may require another tap. Keep controls visible. */ })
++  video.addEventListener('error',()=>{if(video.isConnected)$('#context').textContent='视频加载失败，请检查浏览器是否支持 H.264。'})
++  content.append(video)
++  if(film.chapters)content.append(seekbar(video,film.chapters))
++  video.play().catch(()=>{ /* The browser may require another tap. Native controls remain available. */ })

@@ -101,6 +101,20 @@ for(const [id,title] of [['joinery','明间拆解'],['skiff','乌篷船拆解']]
   assert.equal(studies[id].frames,48)
   assert.equal(studies[id].fps,24)
 }
+// This is a separate film with six frame-accurate chapters. Keep it out of the main reel.
+const processDir=study?'../evidence/motion/making/E05/trial':'../showcase/films/making'
+const processProof=await json(processDir+'/check.json')
+const cuts=[0,96,192,288,384,480]
+assert.deepEqual(processProof.chapter_starts,cuts)
+assert.equal(processProof.study,study)
+assert.equal(processProof.timestamps,'exact')
+assert.equal(processProof.all_starts_keyframes,true)
+assert.equal(processProof.plan,digest(await read(processDir+'/plan.json')))
+await movie('process',study?'双景拆解 · 试剪':'双景拆解',processDir,studies)
+const processFilm=studies.process
+assert.deepEqual([processFilm.frames,processFilm.fps,processFilm.width,processFilm.height],[576,24,1280,720])
+const titles=['京华灰模','明间构件','朱漆炉铜','江南灰模','乌篷构件','紫砂油篾']
+processFilm.chapters=cuts.map((frame,i)=>({second:frame/processFilm.fps,label:titles[i]}))
 const catalog={artwork,lenses,sizes,films,studies}
 await writeFile(join(target,'catalogue.js'),Object.entries(catalog).map(
   ([name,value])=>'export const '+name+'='+JSON.stringify(value)+'\n').join(''))

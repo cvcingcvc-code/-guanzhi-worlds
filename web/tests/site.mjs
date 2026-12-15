@@ -21,7 +21,8 @@ for(const line of (await readFile(join(base,'catalogue.js'),'utf8')).trim().spli
 }
 assert.equal(Object.keys(editions.artwork).length,11)
 assert.deepEqual(Object.keys(editions.films),study?['reel']:['reel','axis','gallery','lantern','tea','arch','stern'])
-if(!study)assert.deepEqual(Object.keys(editions.studies),['joinery','skiff'])
+assert.deepEqual(Object.keys(editions.studies),['joinery','skiff','process'])
+assert.deepEqual(editions.studies.process.chapters.map(item=>item.second),[0,4,8,12,16,20])
 const server=await local({directory:base,csp:"default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'"})
 const browser=await launch()
 const results={}
@@ -138,6 +139,26 @@ async function portrait(name,width,height,touch=false){
     report.split=value
     await jump('.compare')
     await shot('slider')
+    assert.ok(!server.requests.slice(count).some(req=>req.path==='/films/process.mp4'))
+    await click('#process')
+    await page.waitForFunction(()=>document.querySelector('.screening video')?.currentTime>.05)
+    await click('.screen-controls button:first-child')
+    await page.waitForFunction(()=>document.querySelector('.screening video').paused)
+    await click('[data-seek="16"]')
+    await page.waitForFunction(()=>{
+      const film=document.querySelector('.screening video')
+      return film.paused&&!film.seeking&&film.readyState>1&&film.currentTime===16
+    })
+    const label=await $('.film-index [aria-current]').innerText()
+    assert.ok(label.includes('乌篷构件'))
+    const player=await verify('process','.reader')
+    assert.ok(player.scroll<=player.height+1)
+    assert.equal(await $('.screen-controls input').inputValue(),'384')
+    report.process={label,player,sha256:editions.studies.process.sha256}
+    await shot('process')
+    await close()
+    await $('#content video').waitFor({state:'detached'})
+    assert.equal(await $('#divider').inputValue(),String(value))
     for(const id of ['joinery','snow-surface','skiff','river-surface']){
       await click('[data-study-image="'+id+'"]')
       await settle('#content img')

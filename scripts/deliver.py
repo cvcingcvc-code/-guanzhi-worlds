@@ -108,7 +108,7 @@ def site_files(folder,study=False):
     if sorted(a['name'] for a in catalog['artwork'].values())!=sorted(a[1] for a in PRINTS):
         raise ValueError('Inconsistent print names')
     fixed['catalogue.js']=digest(folder/'catalogue.js')
-    report=load(proofs/('folio/F11/check.json' if study else 'folio/release/check.json'))
+    report=load(proofs/('folio/F15/check.json' if study else 'folio/release/check.json'))
     for item,value in report['versions'].items():
         if fixed[item]['sha256']!=value:raise ValueError('Outdated browser evidence '+item)
     if report['screens']!=['desk','pocket','small','wide']:raise ValueError('Missing screen test')
@@ -117,6 +117,7 @@ def site_files(folder,study=False):
                tea=film/'J90',arch=film/'J134',stern=film/'J133')
     if study:reels={'reel':ROOT/'evidence/motion/S70'}
     sections=dict(films=reels,studies={k:film/'studies'/k for k in ('joinery','skiff')})
+    sections['studies']['process']=ROOT/'evidence/motion/making/E05/trial' if study else film/'making'
     for section,movies in sections.items():
         if movies.keys()!=catalog[section].keys():raise ValueError('Unexpected movies')
         for key,source in movies.items():
@@ -124,9 +125,15 @@ def site_files(folder,study=False):
             master=load(source/'check.json')
             name='films/'+key+'.mp4'
             reel=key=='reel' and not study
-            count=1080 if reel else 48 if section=='studies' else 168
+            count=1080 if reel else 576 if key=='process' else 48 if section=='studies' else 168
+            if key=='process':
+                if (master['study']!=study or master['plan']!=digest(source/'plan.json')['sha256'] or
+                    master['chapter_starts']!=list(range(0,576,96)) or not master['all_starts_keyframes'] or
+                    [c['second'] for c in row['chapters']]!=list(range(0,24,4)) or
+                    master['comparison']!=digest(source/'comparison.json')['sha256']):
+                    raise ValueError('Wrong process film or chapter map')
             if (row['src']!='./'+name or row['sha256']!=master['sha256'] or
-                row['audio']!=reel or row['fps']!=24 or row['frames']!=count or
+                row['audio']!=reel or row['fps']!=24 or row['frames']!=count or row['seconds']!=count/24 or
                 master['count']!=count or master['fps']!=24):
                 raise ValueError('Unexpected duration or digest '+key)
             fixed[name]=digest(source/master['video'])
@@ -164,6 +171,34 @@ def book_files(folder,key,pages,study=False):
     return files
 
 
+def exhibition_prints(folder,study=False):
+    proof=json.loads((folder/'preflight.json').read_bytes())
+    files=book_files(folder,'panels',2,study)
+    if (proof['study']!=study or len(proof['sheets'])!=2 or not proof['fonts'] or
+        any(digest(files['panels/panels.'+ext])['sha256']!=proof[name]
+            for ext,name in [('pdf','pdf'),('pptx','deck')])):
+        raise ValueError('Print preflight does not refer to this edition')
+    layout=json.loads((folder/'panels-layout.json').read_bytes())
+    for record,project in zip(proof['sheets'],['S85','J132P'],strict=True):
+        plate=record['artwork'][0]
+        path=plate['path']
+        file=ROOT/path
+        row=json.loads(file.with_name('frames.jsonl').read_bytes())
+        expected=[1920,1080] if study else [3840,2160]
+        if (record['mm']!=[420,594] or len(record['artwork'])!=4 or
+            plate['pixels']!=expected or not plate['rgb_exact'] or row['size']!=expected or
+            row['image']!=file.name or digest(file)['sha256']!=row['sha256'] or
+            row['sha256']!=layout['images'][path]['source_sha256'] or
+            (not study and file.parent!=ROOT/'showcase/exhibit'/(project+'print'))):
+            raise ValueError('Incorrect print source '+project)
+        if not study:
+            review=json.loads((ROOT/'evidence/exhibit'/project/'detail.json').read_bytes())
+            if review['still2160']!=row['sha256']:raise ValueError('Not the approved enlargement')
+        files['panels/'+project+'.png']=file
+    files['panels/preflight.json']=folder/'preflight.json'
+    return files
+
+
 def process_files():
     materials=ROOT/'showcase/breakdown'
     source=['snow/old/A-rise-study.png','snow/model/A-rise.png','snow/axis/A-rise.png',
@@ -191,12 +226,13 @@ def portfolio_files():
     for book,pages in (('defense',18),('portfolio',14)):
         files.update(book_files(ROOT/'showcase'/book,book,pages))
     files.update(process_files())
+    files.update(exhibition_prints(ROOT/'showcase/panels'))
     viewer=ROOT/'showcase/web/guanzhi-viewer.zip'
     if digest(viewer)!=json.loads((ROOT/'evidence/web/portable/package.json').read_bytes())['archive']:
         raise ValueError('Wrong component ZIP')
     files[viewer.name]=viewer
     lines=['# 观止·山河   /   雪落京华与烟雨江南','',
-           '[45 秒合辑](exhibition/films/reel.mp4) · [作品集](portfolio/portfolio.pdf) · [毕业答辩](defense/defense.pdf) · [面试与分工](process/interview.md)','',
+           '[45 秒合辑](exhibition/films/reel.mp4) · [24 秒制作拆解](exhibition/films/process.mp4) · [作品集](portfolio/portfolio.pdf) · [毕业答辩](defense/defense.pdf) · [面试与分工](process/interview.md)','',
            '## 放映','',
            '先看 45 秒合辑。前 21 秒从宫门走到檐下，雨声接入茶席，后三镜随船过桥，最后 3 秒落款。H.264，1280 × 720，24 帧每秒，立体声。六个独立镜头各 7 秒，无声。','',
            '| 雪落京华 | 烟雨江南 |','|---|---|',
@@ -204,14 +240,17 @@ def portfolio_files():
            '| [风雪长廊](exhibition/films/gallery.mp4) | [桨声过拱](exhibition/films/arch.mp4) |',
            '| [檐下灯](exhibition/films/lantern.mp4) | [东廊听雨](exhibition/films/stern.mp4) |','',
            '## 静帧','',
-           '原尺寸 PNG 均为 1920 × 1080。相机、焦距和对应工程见 [index.json](stills/index.json)。','']
+           '以下十一张 PNG 均为 1920 × 1080。相机、焦距和对应工程见 [index.json](stills/index.json)。','']
     lines+=['- [{title}]({file})　{project}'.format(**row) for row in prints]
     lines+=['','## 答辩与求职','',
             '可编辑的 [答辩演示](defense/defense.pptx)与[求职作品集](portfolio/portfolio.pptx)含逐页演讲者备注。另有独立的[答辩提纲](defense/defense-notes.md)和[作品集提纲](portfolio/portfolio-notes.md)。演示文稿使用思源同系的 Noto Serif CJK SC 与 Noto Sans CJK SC。需要固定版式时看 PDF。短片在演示文稿外单独播放。','',
             '项目发起人选定双景方向、用途、审美与验证要求并确认皇城方案。Codex 按这些要求在云端完成建模、渲染、技术实现与后续迭代。分工说明按实际记录编写。','',
+            '## 双景展板','',
+            '[两张 A2 展板](panels/panels.pdf) · [可编辑版式](panels/panels.pptx) · [讲解提纲](panels/panels-notes.md) · [文件检查](panels/preflight.json)','',
+            '单独重渲的 3840 × 2160 主图为[万重宫阙](panels/S85.png)和[一橹近岸](panels/J132P.png)。展板为 420 × 594 毫米竖版。文件保留 RGB 和页面留白，打印前请结合纸张和印厂要求打样。','',
             '## 制作拆解','',
             '[单间](exhibition/films/joinery.mp4) · [乌篷船](exhibition/films/skiff.mp4) · [京华材质](process/swatch-snow/Enamel.png) · [江南材质](process/swatch-river/Enamel.png) · [立体声母带](process/wind.flac)','',
-            'process 目录中另有早期灰模、精修灰模、单间装配和两件分解原图。交互站的制作手记可以拖动查看同机位的对比。','',
+            'process 目录中另有早期灰模、精修灰模、单间装配和两件分解原图。交互站的制作手记可以拖动查看同机位对比。点击双景拆解可以在六个章节之间跳转，暂停查看原始构件。','',
             '## 交互站与独立接入','',
             '在授权云端，用静态 HTTP 服务以 exhibition 为根目录打开首页。以下命令仅绑定环回地址，不向外发布。双击 HTML 可能因模块或模型请求受到限制。','',
             '```bash','python3 -m http.server 8125 --bind 127.0.0.1 --directory exhibition','```','',
