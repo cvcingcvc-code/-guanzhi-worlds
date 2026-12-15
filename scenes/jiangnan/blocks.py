@@ -186,15 +186,20 @@ def compose(sc,revision,m):
     homes=group('03 · 水阁')
     boat=group('04 · 舟')
     wave=group('05 · 水')
+    if revision>=2:
+        from .village import town_plan,village
+        town_plan()
     embankment(quay,m)
     if revision>=1:
         from .moon import build
         build(crossing_set,m)
     else:crossing(crossing_set,m)
-    for side in [-1,1]:
-        for i in range(1,len(QUAYS)-2):
-            if i==5:continue
-            house(Bay(side,i),homes,m)
+    if revision>=2:village(homes,m,revision)
+    else:
+        for side in [-1,1]:
+            for i in range(1,len(QUAYS)-2):
+                if i==5:continue
+                house(Bay(side,i),homes,m)
     hull(boat,m)
     k=Mesh()
     k.block((0,9,-.142),(38,116,.284),m['water'])
