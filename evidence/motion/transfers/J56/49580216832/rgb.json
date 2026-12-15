@@ -1,0 +1,37 @@
+{
+  "project": "4f671ea3838968396d2419777b9fa40f679d98f5f45efc2624763eb861354232",
+  "first_frame": 56,
+  "count": 12,
+  "format": "decoded rgb24 in display order",
+  "sha256": "8f59936394b1fe7e95eb50c4cf6f0579b42b367b0082908d436a06edeee7c9b7",
+  "bytes": 10925485,
+  "frames_sha256": [
+    "c885f4d7f5fb7d4c38963ced04080fe1f1c6cab658244480b9955ed1db9c9940",
+    "48f52d13b44f6a0479751124c900807723fe192d426e07a590cf3fa0927f8aba",
+    "ad4a20b3e493a5613cc861c923c8eebc550aabce84c161c0a71f694e9feee4b9",
+    "00aec4ea56200329a6e70dd0c39485374d5086a9255272ee8298eeb5b30d94b7",
+    "ac3f2c0b8a974afb90781f62b67962280b71c1bb0b3a1b97b0665ec9136d27c3",
+    "4458cf068d921c17ded851fc7aeb24b0f3009d3516d9b15d9476456507a84fa4",
+    "5b2ad2ed33746869c4950f2c51bbf7ad0f4828cc70c633f48d9dba3e0ae592a8",
+    "e6b0b772cf7cdb62eab34bcdd358506c4137842fc340a2e253aab3362d11448b",
+    "b6d24fabd19ba0b866965c93e3ce8c8973ecde9da920296e1b9b0a6f97b278cc",
+    "2efd390c62043e93792bdc5db717de5dbae1945e9c33533303722260d806929f",
+    "831da1df04dc8c7d99ac73d19978d608882ed7ef5cd8dead70e69d3c6b738206",
+    "464de4983d9c3472e2e179543721fd410d53dcd2171fef541e22e04d6be9eb53"
+  ],
+  "ffmpeg": "ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers",
+  "encoder": [
+    "-c:v",
+    "libx264rgb",
+    "-pix_fmt",
+    "rgb24",
+    "-threads",
+    "4",
+    "-preset",
+    "medium",
+    "-qp",
+    "0",
+    "-movflags",
+    "+faststart"
+  ]
+}

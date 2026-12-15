@@ -47,8 +47,10 @@ scripts/cloud.sh scripts/reassemble.py J56 --to build/recovered-J56
 |东廊 J56|68–89|[49550615843](../evidence/motion/transfers/J56/49550615843/remote.json)|
 |东廊 J56|1–28|[49557374597](../evidence/motion/transfers/J56/49557374597/remote.json)|
 |东廊 J56|29–55|[49568674109](../evidence/motion/transfers/J56/49568674109/remote.json)|
+|东廊 J56|56–67|[49580216832](../evidence/motion/transfers/J56/49580216832/remote.json)|
 |东廊 J56|90–109|[49570234388](../evidence/motion/transfers/J56/49570234388/remote.json)|
 |听雨桥 J70|72–103|[49558939886](../evidence/motion/transfers/J70/49558939886/remote.json)|
+|听雨桥 J82|80–104|[49575183340](../evidence/motion/transfers/J82/49575183340/remote.json)|
 
 ### 退回 J70 运镜 · 右侧券石随船亮起
 
@@ -79,4 +81,22 @@ scripts/cloud.sh scripts/archtop.py checkpoints/J82.blend build/recheck-arch
 for key in rain scull wake arbor berth;do
   scripts/cloud.sh "scripts/${key}qa.py" checkpoints/J82.blend "build/recheck-arch/$key.json"
 done
+```
+
+### J82 同一秒复验
+
+![上行原灯，下行新灯，80、88、95、103 帧的无损输出局部](../evidence/motion/comparison/bridge/spot.png)
+
+[直编](../evidence/motion/pilots/J82/source/bridge-fix-raw.mp4) · [R04](../evidence/motion/pilots/J82/bridge-fix.mp4) · [选帧](../evidence/motion/pilots/J82/review/time.jpg) · [相机回读](../evidence/motion/pilots/J82/check.json) · [同表面与拍摄条件核验](../evidence/motion/comparison/bridge/comparison.json)
+
+J82 用缩小并移近船身的反射补光。逐帧核对两次试片交集第 80–103 帧，1280 × 720，24 帧，曝光、相机位姿、焦距、渲染种子和采样一致。镜头走过 0.718 米。原始 PNG 裁片左上角 680,191，大小 190 × 200。第 88 帧的亮线、95 帧的白角和 103 帧盖住券石的大块亮面都消失，桥缝保持连续，仍能从篷顶读到灯色。
+
+![J82 与旧版相同位置的五处目标和一处参照](../evidence/motion/pilots/J82/light/patches.png)
+
+相机位置回放把第 103 帧的六个取样点投回两个镜头。五处异常石面的 9 × 9 均值在共同 24 帧内的极差，原为 83.02–105.48，现为 1.17–4.27，栏板参照由 2.87 到 2.51。以 (800,295) 为例，[直编](../evidence/motion/pilots/J82/source/light/patches.json)从第 84 帧的 72.65 到第 103 帧的 71.88，[R04](../evidence/motion/pilots/J82/light/patches.json)从 75.88 到 75.28。这个结论只覆盖该区间，水纹、雨点与其他时段仍按整段复核。保留 J82 继续输出。
+
+```bash
+# 只读受控试片的日志，无需重新计算三维
+scripts/cloud.sh scripts/bridge_review.py
+# 另可在恢复两段无损 RGB 序列后，加 --rgb build/spot-check.png 生成同样的八块对照
 ```
