@@ -473,3 +473,49 @@ done
 ```bash
 scripts/cloud.sh scripts/air_prints.py build/landing-check --series landing
 ```
+
+## 墙头和两重檐 · J135 起
+
+从独立复开的 [J132H](snapshots/J132H.json) 继续。固定 35.12 mm 镜头、船的位置、天光与第 84 帧，在 1920 × 1080 上截两个局部，每个 7 样、3 次反弹，保留边界降噪影响。这组只调整楼上静帧。下图同排比较。
+
+**J135 · 脊入封火墙**　画面顶边有一块黑色断口，近处的望板穿出瓦舌，圆窗远看像八枚圆币。从相机向 (177,2) 和 (177,8) 发射射线，先撞到东六号房的上翘脊头，往下 (180,13) 才到白墙。保留三道连续清水脊，只取下两端本应藏进墙内的挑头。白墙上缘连起来了，瓦下的直板仍然抢眼。
+
+**J136 · 近檐**　檐口有一块直板露出，板瓦在端部悬空，望板下的圆椽被遮住。先修最靠近画面的东八号。检查原来八段截面的每个顶点与所在房屋的方位，保留后坡和封火墙，临水面换成连续的弧面。共用小青瓦的举折和翼角曲线，从排水边后退 49 毫米。檐角随瓦面抬起，下面露出一段木椽。新板的灰面仍然像一块整料。
+
+| 调整前 | 调整后 |
+|---|---|
+| ![脊头穿出](../evidence/jiangnan/J135a/J-porcelain.png) | ![上缘留白](../evidence/jiangnan/J135/J-porcelain.png) |
+| ![直板尖角](../evidence/jiangnan/J135/J-porcelain.png) | ![弯曲望板](../evidence/jiangnan/J136/J-porcelain.png) |
+
+**J137 · 低檐**　下一重瓦也有直板，山墙前有一小段透空，影子分成两层。用东七号的房屋尺寸单独算曲线。原先的尖口收回去了，斜面下的阴影完整，圆窗与上沿的空白不变。这座只有 79 厘米出挑，不能把上面约 170 厘米的挑檐直接缩放过来。下口还很平，檐板和瓦片难以分辨。
+
+| 原先露板 | 低檐修正 |
+|---|---|
+| ![旧低檐](../evidence/jiangnan/J135b/J-porcelain.png) | ![新低檐](../evidence/jiangnan/J137/J-porcelain.png) |
+
+**J138 · 两道封檐板**　灰色面太宽，缺少防水的收边，前后两道檐缺乏冷暖区别。按原椽距布钉，两端顺瓦唇起翘，保留上沿和下方滴水，封檐板共高约 16 厘米。取横梁原有的旧木湿纹。上层的钉头和细小竖痕在斜光里可见，下层木色融入檐廊，在明亮的墙上还能看清挑出的瓦。上层竖痕稍直，先看整幅权重。
+
+**J139 · 梭形花棂**　圆窗像八个封死的孔，格心偏硬，暗面和廊下窗的色相过于接近。沿着每个小圆的半径接入一对梭形小棂，用一张单独的窗纱材质模拟下方偏心的灯光。木色与旧杉窗梃有别。保留中央方格，外圈能分辨八片花瓣，亮色从下面透出，没让砖圈发光。梭形与入墙方式是原创构造试验，窗外有砖圈，窗后是封闭的纱面，不作为能穿过房间的漏窗。
+
+| 上层收边 | 下层收边 |
+|---|---|
+| ![滴水与钉头](../evidence/jiangnan/J138/J-porcelain.png) | ![旧木檐口](../evidence/jiangnan/J138b/J-porcelain.png) |
+
+| 同一扇窗 | 加花棂与透光 |
+|---|---|
+| ![平圆](../evidence/jiangnan/J138b/J-porcelain.png) | ![梭花](../evidence/jiangnan/J139/J-porcelain.png) |
+
+### 第九次南岸复盘
+
+墙顶穿脊、挑檐悬空、板端伸出都可以从对应的结构找到原因。保留 J135–139，不改河道、船、披风和取景。复核时 J135a 是 132 版的原位对照，J135b 是改完脊头后的下层。用上层 (0,0,468,285) 和下层 (60,250,504,430) 两个框看变化，再看完整画面，最后检查高清图里两片灰瓦有没有压入檐板。用下列入口在新目录复拍。
+
+```bash
+python3 scripts/restore.py J132H
+scripts/cloud.sh scripts/river.py build/head J-porcelain --base J132H --revision 132 --id head --frames 84 --width 1920 --samples 7 --bounces 3 --station -15.862 --crop 0 0 468 285
+scripts/cloud.sh scripts/river.py build/lower J-porcelain --base J132H --revision 139 --id lower --frames 84 --width 1920 --samples 7 --bounces 3 --station -15.862 --crop 60 250 504 430
+scripts/cloud.sh scripts/river.py build/attic J-porcelain --base J132H --revision 139 --id J139P --frames 84 --width 800 --samples 10 --bounces 3 --station -15.862 --save
+```
+
+![整幅小样](../evidence/jiangnan/J139P/J-porcelain.png)
+
+800 × 450 小样从新工程复开。左侧两条檐线不再顶出方角，花窗的亮度低于船头和对岸灯笼。上方第一段檐口只占小片暗角，近裁切看到的木纹不会挤到画面中心。留作大图候选。

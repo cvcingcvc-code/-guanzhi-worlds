@@ -71,6 +71,22 @@ def apply(sc,opts,shots,base,signature):
     old=settings['revision']
     if old<30 or old>opts.revision or settings['grey'] or sc.name.split(' ')[0]!=base:
         raise ValueError((sc.name,base,old))
+    if 135<=opts.revision<=139 or (base=='J132H' and opts.revision==132):
+        if (base!='J132H' or sc.camera.name!='J-porcelain' or opts.shots!=[sc.camera.name]
+                or settings['station']!=opts.station or opts.sky not in (None,settings['sky'])):
+            raise ValueError('Expected the restored J132H lens and boat')
+        from .drip import apply as detail
+        settings.update(base=base,source_sha256=signature,revision=opts.revision,
+                        parapet=detail(sc,opts.revision))
+        sc.name=opts.id+' · 烟雨江南'
+        sc.render.resolution_x=opts.width
+        sc.render.resolution_y=round(opts.width*9/16)
+        sc.render.use_motion_blur=False
+        sc.cycles.samples=opts.samples
+        sc.cycles.max_bounces=opts.bounces
+        sc['settings']=json.dumps(settings,ensure_ascii=False)
+        bpy.context.view_layer.update()
+        return sc
     if opts.revision in (133,134):
         # Keep the approved movement, corrected arch light and air AOV. No new lights.
         expected=('J91','J-stern') if opts.revision==133 else ('J92','J-archway')
