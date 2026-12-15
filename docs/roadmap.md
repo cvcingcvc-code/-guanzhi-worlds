@@ -2,6 +2,8 @@
 
 2026-12-15。每次恢复请读[实时进度与下一步](../PROJECT_STATE.md)、[执行边界](../AGENTS.md)、[创作依据](vision.md)、[远程恢复](handoff.md)。以证据区分制作、自验和用户验收。
 
+<a name="反馈记录"></a>
+
 ## 变更与反馈记录
 
 - [V1.0](https://github.com/cvcingcvc-code/-guanzhi-worlds/tree/e486504d25b43b9005e6241f24064b3ea333fbd6) 确立双景与作品集目标。S02 用户未验收，保留对照。[V1.1](https://github.com/cvcingcvc-code/-guanzhi-worlds/tree/60039ebb20aa70cf1d0d92b080fa42eea21c5b20) 转向中轴群殿，P1 远程复开已完成。

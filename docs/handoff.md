@@ -18,6 +18,14 @@ scripts/cloud.sh scripts/studio.py build/from-source Full A --revision 10 --save
 
 3. 复现某轮源代码以对应提交为准，--revision 是当时的制作入口，后续公共模块会演进。日常接续直接复开快照或按最新入口从已核验 S05 增量制作。scripts/snapshot.py 只在已获授权、提交并推送过对应源码、渲染且重开验证后使用，可将选定的压缩工程追加至 codex/s03-evidence，并用独立对象库回读验证，随后提交生成的 docs/snapshots/*.json。不要向 Git 上传帧序列。
 
+### 全库图像核验
+
+截至 [f58734f](https://github.com/cvcingcvc-code/-guanzhi-worlds/tree/f58734f)，用下列命令核过 96 个带原图与日志的目录，332 项 PNG 对应记录均通过。包括试拍、复拍和同一张图的留档，不能解读为 332 个独立镜头。查文件数量、格式、像素尺寸、字节和 SHA-256。路径检查覆盖根目录、docs、showcase 的 Markdown 相对文件引用。成片目录另按[解码与轨道](motion.md)核验，不能把保留影片而未保留原始帧的目录当成静帧集。
+
+```bash
+find evidence/v3 evidence/studies showcase/stills showcase/breakdown -name frames.jsonl -printf '%h\0' | sort -z | xargs -0 scripts/cloud.sh scripts/audit_frames.py
+```
+
 ### 大型检查点的增量保存
 
 为免多次存放同一批高模，S25 起部分快照只对**单个完整工程**做 zstd 29 位窗口增量。要使用带 delta 字段的存档，云端需有 zstd 命令。运行 `python3 scripts/restore.py S25` 自动校验底本、读出补丁、校验哈希、重组并核验原始 BLENDER 字节，在 checkpoints/S25.blend 得到可直接打开的**未压缩**工程。不用手动拼接，不能把 .zst 直接交给 Blender。原始压缩工程的哈希见 delta.compressed_sha256 和 run.json。独立快照沿用先前方式，无需额外参考文件。

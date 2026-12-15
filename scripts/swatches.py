@@ -62,6 +62,20 @@ def make(source,keys,variant):
         missing=set(keys).difference(src.materials)
         if missing:raise KeyError(missing)
         dest.materials=keys.copy()
+    # Blender stores a weak reference to the donor file on a local append.
+    # Make self-contained local copies, without changing the node trees.
+    for name in keys:
+        original=bpy.data.materials[name]
+        local=original.copy()
+        def graph(m):
+            tree=m.node_tree
+            return ([n.type for n in tree.nodes],
+                    [(e.from_node.name,e.from_socket.identifier,e.to_node.name,e.to_socket.identifier)
+                     for e in tree.links])
+        if graph(local)!=graph(original):raise ValueError('Node copy mismatch')
+        bpy.data.materials.remove(original)
+        local.name=name
+        if local.library or local.library_weak_reference:raise ValueError('Linked material')
     g=group('01 · 同模试色')
     backing=finish('绀青底',(.015,.021,.03),.624)
     rim=finish('哑金',(.264,.16,.058),.385,.713)
