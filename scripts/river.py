@@ -153,6 +153,17 @@ def create(opts):
     return sc
 
 
+def edge(at,axis):
+    # Blender stores a float border and truncates its pixel coordinate to int.
+    # At 1920 pixels, float(1008/1920) * 1920 lands just short of 1008.
+    import numpy as np
+    ratio=np.float32(at/axis)
+    to_pixel=lambda p:int(p*np.float32(axis))
+    if to_pixel(ratio)<at:ratio=np.nextafter(ratio,np.float32(1))
+    if to_pixel(ratio)!=at:raise ValueError(('Cannot represent film border',at,axis))
+    return float(ratio)
+
+
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('out',type=Path)
@@ -196,10 +207,10 @@ def main():
         W,H=r.resolution_x,r.resolution_y
         if min(x,y,W-x-w,H-y-h)<0 or min(w,h)<=0:cli.error('Crop outside image')
         r.use_border=r.use_crop_to_border=True
-        r.border_min_x=x/W
-        r.border_max_x=(x+w)/W
-        r.border_min_y=(H-y-h)/H
-        r.border_max_y=(H-y)/H
+        r.border_min_x=edge(x,W)
+        r.border_max_x=edge(x+w,W)
+        r.border_min_y=edge(H-y-h,H)
+        r.border_max_y=edge(H-y,H)
         meta.update(crop_xywh=opts.crop,origin='top left',film_size=[W,H])
     meta['build_seconds']=round(time.perf_counter()-started,3)
     (directory/'run.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2)+'\n')

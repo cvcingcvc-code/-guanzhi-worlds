@@ -183,10 +183,14 @@ def apply(sc,opts,shots,base,signature):
     if old<115<=opts.revision<=117:
         sc.objects['斜照'].data.energy=2.021
         settings['weather']['power']=2.021
-    if old<118<=opts.revision:
-        if base not in ('J112P','J117P'):raise ValueError('Start this reverse shot from its saved camera')
+    if old<118<=opts.revision and base!='J117P':
+        if base!='J112P':raise ValueError('Start this reverse shot from its saved camera')
         from .southern_range import lay
         settings['southern_valley']=lay(sc,opts.revision)
+    if old<123<=opts.revision:
+        if base not in ('J117P','J122P'):raise ValueError('Start from the saved landing')
+        from .raincoat import drape
+        settings['garment']=drape(sc,opts.revision)
     if sc.camera.name in ('J-archway','J-stern'):
         from .glide import animate
         animate(sc,opts)

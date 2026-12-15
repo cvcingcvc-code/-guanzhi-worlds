@@ -356,3 +356,51 @@ zstd -dc build/valley/J122P.blend | cmp - checkpoints/J122P.blend
 python3 scripts/restore.py J117P
 scripts/cloud.sh scripts/plates.py checkpoints/J117P.blend build/near-water --mode beauty --width 1920 --frame 84 --samples 36 --bounces 4 --no-blur
 ```
+
+## J123–J127 · 蓑衣与短褐
+
+全幅 1920 × 1080，局部从左上 (1008, 432) 开始，360 × 384，3 次反弹，第 84 帧取 12 样。摇橹向两侧分别看第 69、99 帧，10 样。第一次旧版和新版都写出 361 × 384，尺寸断言主动拦下。原因是 Blender 中单精度的 `1008/1920` 乘回宽度只得到 1007.999939，截断后多了一列。修正 [river.py](../scripts/river.py)，仅在向下舍入会丢像素时取下一个单精度数。验证了从 704 到 3840 的七个常用边长的全部整数边界。下列图全部按正确尺寸重渲，档案的 `size`、`crop_xywh` 和原始画幅可交叉核对。
+
+**J123**　同一件蓑衣有肩头的蓝孔，袖褶过硬，腿肚笔直。先解决第一处。蓑衣内胎、长草和盖在外面的短草共同沿肩线撑起。两肩收进领口，袖口与握橹处仍按原动画。画面已不见蓝洞。复查网格却发现，袖子仍从内胎穿出，尤其是手臂向船头伸出的一刻。把视图和测量放在一起才能判断。
+
+|J123b · 未改|J123r · 垫肩|
+|---|---|
+|![肩头蓝色](../evidence/jiangnan/J123b/J-weir.png)|![草蓑盖住袖子](../evidence/jiangnan/J123r/J-weir.png)|
+
+**J124**　优先把袖根与手掌分开，兼顾头部姿态和手指位置。旧的上臂随着长柄旋转，回橹时跟着手腕向前伸。现在肩线跟身体走，下一圈袖布分担一部分转动，前臂保留原始握姿。第 99 帧两张图看起来很接近，仅有 85 个像素在至少一个通道相差超过 12 级。这一回的收益是解决了衣下隐藏的穿插，在侧面没有损失原来的轮廓。
+
+|J123 · 回橹|J124 · 回橹|J124 · 反向|
+|---|---|---|
+|![原始袖根](../evidence/jiangnan/J123s/J-weir.png)|![抬臂时](../evidence/jiangnan/J124/J-weir-0099.png)|![反向](../evidence/jiangnan/J124/J-weir-0069.png)|
+
+[网格复核](../scripts/mantle_qa.py)逐帧评价两侧最上两圈布料与肩头的封口，共 38 个面。以连续蓑衣内胎为参照，对相交三角形做检测，另取 72 个顶点与最近面间的法向有向距离，正号表示内侧。距离仅指采样点。外层细草、衣摆和椭圆袖口不在检测范围内。
+
+|版本|168 帧中有相交的帧数|单帧最多相交对|最小法向间距|帧号|
+|---|---:|---:|---:|---:|
+|[J117P](../evidence/jiangnan/garment/J117P.json)|168|65|−81.12 mm|98|
+|[J123](../evidence/jiangnan/garment/J123.json)|168|18|−46.09 mm|98|
+|[J124](../evidence/jiangnan/garment/J124.json)|0|0|4.15 mm|129|
+
+**J125**　优先消除膝头直角，另外检查小腿粗细和衣摆。把贴身衣裤的面作两级细分。膝盖转弯柔和了，小腿却像套了胶管。保留衣摆，重做裤腿。
+
+**J126**　对应前后脚单独布线，让裤脚压到绑腿边缘，膝上拉直，膝下余布出现斜褶。旧裤腿用顶点组遮罩保留，新布沿用原来两侧移重的形态键和动画。膝头下方的褶子有厚度，但两边都横向堆出接近的三道深纹，拖慢了腿部动作的阅读。
+
+|J124b · 直折|J125 · 细分|J126 · 压褶|
+|---|---|---|
+|![膝弯](../evidence/jiangnan/J124b/J-weir.png)|![光滑](../evidence/jiangnan/J125/J-weir.png)|![厚褶](../evidence/jiangnan/J126/J-weir.png)|
+
+**J127**　先调整褶痕的位置，兼顾小腿的体积和布靴交接。按左右腿分别错开褶峰，减小宽度和厚度。前腿在膝下有一条向外走的斜纹，后腿更暗。没有把袖口或鞋底一并细分。
+
+|J126|J127|
+|---|---|
+|![原先的横纹](../evidence/jiangnan/J126/J-weir.png)|![不同走势的裤褶](../evidence/jiangnan/J127/J-weir.png)|
+
+### 第七次南岸复盘
+
+保留 J124 的披肩和上臂动作，J125 的衣摆，J127 的膝褶。第 69 和 99 帧里两手仍落在橹上，上身左右移重时袖口跟着手掌走，肩膀保持在蓑衣里。靠镜头的肘部偏直，三圈袖褶像硬质箍带，斗笠底下人脸较暗，继续做近景检查。
+
+```bash
+python3 scripts/restore.py J117P
+scripts/cloud.sh scripts/river.py build/rower J-weir --base J117P --revision 127 --id J127 --station -16.573 --frames 84 --width 1920 --samples 12 --bounces 3 --crop 1008 432 360 384
+scripts/cloud.sh scripts/mantle_qa.py checkpoints/J117P.blend build/inward.json --trial 124 --check
+```
