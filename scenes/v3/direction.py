@@ -26,6 +26,9 @@ def stage(sc,opts):
     if opts.test>=3:
         import afterwind
         afterwind.freeze(sc)
+    if opts.test>=5:
+        import pines
+        pines.arrange(sc)
     cameras({k:v for k,v in SHOTS.items() if k not in sc.objects})
 
 def take(sc,opts,key):
@@ -134,3 +137,4 @@ SHOTS.update({
     'B-shadow':((103.15,-265.75,52.019),(6.369,-101.227,14.39),46.293),
 })
 DEF_CUT.update({'B-blizzard':87,'B-gallery':157,'B-city':173,'B-shadow':173})
+SHOTS.update({'Pine':((-32.765,-181.42,4.589),(-45.7,-171.61,7.619),31.8)})
