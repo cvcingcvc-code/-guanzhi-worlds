@@ -168,4 +168,85 @@ def install(sc,step):
     crown=figure(base,m,g)
     layout=parasol(base,m,g)
     layout.update(base=list(base),crown=list(crown),variant=step)
+    if step>=3:layout['bridge']=bridge(sc)
     return layout
+
+
+def bridge(sc):
+    """Jointed courses on the crown of the vault. Keep measured upper corners unchanged."""
+    from roof import solid_strip
+    from drifts import field
+    from math import exp
+    rng=Random(682)
+    g=group('48 · 御桥 · 泥融')
+    old=sc.objects['桥面与纵缝 · 0']
+    old.hide_render=old.hide_viewport=True
+    glazes=[]
+    for i,color in enumerate([(.173,.176,.184),(.221,.212,.194),(.142,.156,.162)]):
+        m=finish('霜浸 · '+str(i),color)
+        a=Surface(m)
+        vein=a.field(2.879,688,5,(.6,1.54,.5),.48)
+        rough=a.field(27.,238,4,(1.1,1.03,.52))
+        grit=a.field(134.,-83,2)
+        water=a.field(.832,-563,6,(1.48,.851,1.0),.656)
+        patina=a.ramp(vein,[(.136,scale(color,.628)),(.684,scale(color,1.255)),
+                       (.352,scale(color,.77)),(.398,scale(color,1.073))],-714,641,'片麻岩 · 流纹')
+        dry=a.ramp(water,[(.379,(.013,)*3),(.52,(.905,)*3)],-674,-724,'干湿交界')
+        pool=a.mix((.021,.027,.029,1.),patina,dry,-228,637)
+        micro=a.mix(rough,grit,.493,-612,-87)
+        bump=a.mix(rough,micro,dry,-314,57)
+        a.complete(pool,bump,rough,.376,.0031,.341,.182)
+        a.feed(a.bs,'Roughness',a.mix((.112,)*3+(1.,),(.587,)*3+(1.,),dry,348,83))
+        a.feed(a.bs,'Coat Roughness',a.mix((.093,)*3+(1.,),(.416,)*3+(1.,),dry,321,276))
+        glazes.append(m)
+    pavers=Mesh()
+    width=12.612/8
+    for j in range(24):
+        for k in range(8):
+            x=(k-4)*width+.006
+            w=width-.012
+            rows=[]
+            for t in (.007,.993):
+                y=-85+(j+t)/1.2
+                h=deck(y)
+                rows.append([(x+dx,y,h+off) for dx,off in [(w,-.098),(0,-.098),(0,0),(w,0)]])
+            solid_strip(pavers,rows,rng.choice(glazes),False)
+    obj=pavers.finish('桥面 · 苔青与墨灰',g,.008)
+    # Thin wind-torn tongues. Recess each edge below the surface.
+    ice=Mesh()
+    snow=bpy.data.materials['snow']
+    for s in (-1,1):
+        rows=[]
+        for j in range(255):
+            y=-84.95+19.88*j/254
+            mid=5.1+.426*sin(y*1.163+s)+.491*field(y,s,.374)
+            if s<0:mid-=1.242*exp(-((y+76.62)/1.34)**2)
+            row=[]
+            for i in range(51):
+                t=i/50
+                x=s*(mid-1.18+(7.429-mid)*t)
+                n=.37*field(x,y,2.42)+.124*field(x,y,7.53)+.074*field(x,y,13.23)
+                z=min(.055,.098*(abs(x)-mid+n))+.025*field(x,y,3.046)
+                if i==0 or j in (0,254):z=-.044
+                row.append((x,y,deck(y)+z))
+            rows.append(row if s>0 else row[::-1])
+        ice.strip(rows,snow,smooth=True)
+    ice.finish('风推 · 残边',g)
+    slush=Mesh()
+    # Little scraps of slush dragged in from each bridge approach.
+    for i in range(786):
+        y=rng.uniform(-84.61,-65.08)
+        x=rng.choice((-1,1))*(4.54-2.86*rng.random()**3)
+        if x>0 and abs(y+70.41)<.51 and x<1.91:continue
+        r=rng.triangular(.008,.106,.018)
+        for j in range(1+rng.randrange(4)):
+            c=x+rng.gauss(0,.162)
+            d=y+rng.gauss(0,.197)
+            w=r if not j else r*rng.uniform(.129,.418)
+            edge=[V((cos(k*TAU/9)*w,sin(k*TAU/9)*w*1.753,0))*rng.uniform(.672,1.297) for k in range(9)]
+            def loc(q,u,h):
+                a,b=q.x*u+c,q.y*u+d
+                return a,b,deck(b)+h
+            slush.strip([[loc(q,u,z) for q in edge] for u,z in [(1.,-.008),(.821,.063*w),(.03,.006+w*.169)]],snow,True,True)
+    slush.finish('扫痕 · 凝泥与碎雪',g)
+    return dict(pavers=24*8,original=old.name,top_normals=min(f.normal.z for i,f in enumerate(obj.data.polygons) if i%6==2))
