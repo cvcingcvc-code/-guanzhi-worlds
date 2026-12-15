@@ -47,11 +47,15 @@ def probe(path,count,fps=RATE,expected_size=None,audio=False):
 
 
 @contextmanager
-def output(path,size,crf=15,fps=RATE,interval=48):
+def output(path,size,crf=15,fps=RATE,interval=48,keyframes=()):
+    force=[]
+    if keyframes:
+        if any(n<0 or not isinstance(n,int) for n in keyframes):raise ValueError("Invalid frame index")
+        force=["-force_key_frames","expr:"+"+".join(f"eq(n,{n})" for n in keyframes)]
     command=['ffmpeg','-v','error','-nostdin','-n','-f','rawvideo','-pix_fmt','rgb24',
              '-s','%dx%d'%tuple(size),'-framerate',str(fps),'-i','pipe:0','-vf',MATRIX,
              '-an','-c:v','libx264','-preset','slow','-crf',str(crf),'-threads','3','-g',str(interval),
-             *BT,'-movflags','+faststart',str(path)]
+             *force,*BT,'-movflags','+faststart',str(path)]
     with subprocess.Popen(command,stdin=subprocess.PIPE) as proc:
         yield proc.stdin,command
         proc.stdin.close()

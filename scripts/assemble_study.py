@@ -36,7 +36,7 @@ def render(src,proof,dest,name):
     dest.mkdir(exist_ok=False,parents=True)
     movie=dest/(name+'.mp4')
     order=[0]*6+list(range(36))+[35]*6
-    with output(movie,size,crf=14,interval=6) as (pipe,command):
+    with output(movie,size,crf=14,interval=9,keyframes=(41,)) as (pipe,command):
         for i in order:pipe.write(flatten(src/rows[i]['image']).tobytes())
     meta=probe(movie,48,expected_size=size)
     panel=Image.new('RGB',(5*240,round(240*size[1]/size[0])),PAPER)

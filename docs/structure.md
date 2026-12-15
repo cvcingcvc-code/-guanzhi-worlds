@@ -137,3 +137,18 @@ scripts/cloud.sh scripts/study_compare.py skiff build/Skiff-move build/print-che
 ```
 
 复算时使用空的输出目录。study_compare.py 检查仓库内的实际发布片和同一批运动帧，需原图摘要吻合。不同环境重渲产生的 PNG 文件摘要可能变化，换机应先对照各自的日志与解码图像。
+
+## M11 · 将最后一个关键帧提前一格
+
+![上行 M10，下行 M11。停下、第一个静止间隔、最终帧](../evidence/motion/studies/skiff-lock/stop.png)
+
+M10 的最后一个关键帧落在 43，上格刚停下，舱骨暗面的色阶跟着动了一次，开头第 7 帧有较轻的同类变化，逐帧定位又需要短的关键帧间隔。优先改关键帧。保留每一张源图、颜色转换和 CRF 14，将最长间隔由 6 格改为 9 格，在最后一张独立渲染的第 42 帧强制放关键帧。用 ffprobe 读出实值。图中依次为 42、43、48 帧，取旧片 42→43 变化最大像素附近的 188 × 144 区域，放大两倍。
+
+舱骨没有跟着移动，两版本的轮廓差别很小。[解码记录](../evidence/motion/studies/skiff-lock/check.json)可以量到压缩变化。42→43 的 RGB 平均绝对差由 0.772774 降到 0.002276，变化像素从 214169 降到 573，局部单通道峰值从 35 增至 41。保留改后版本，片尾与[展图](../evidence/motion/studies/skiff/handoff.png)的接点另查。首版 983498 字节，[现版](../showcase/films/studies/skiff/check.json) 951742 字节。
+
+```bash
+# 先在空目录取回旧版本，再比较与最新版的真实时间戳、源图清单和静止区间
+mkdir -p build/first-study
+git archive 21ff641 showcase/films/studies/skiff | tar -x -C build/first-study
+scripts/cloud.sh scripts/hold_transition.py build/first-study/showcase/films/studies/skiff showcase/films/studies/skiff build/hold-diff
+```

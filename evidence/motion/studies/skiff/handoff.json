@@ -1,6 +1,6 @@
 {
   "asset": "Skiff",
-  "movie_sha256": "c07bc4faf30ca6e0a40b75f8029f9f220d26f49880de82575c2800677ad3483e",
+  "movie_sha256": "fb3c560f1c743892cc6bd5e23fd9eb1d2ddc5d53839e7492f3bcdbed792d4d93",
   "print_sha256": "73e79a1913f0f6d2d26f7fd18d7e2aaa32f48a65fc7a90dd1693ef68c6b6a594",
   "webp_sha256": "86f3ad7840fe6a588587e6e610c0f419f7fa2aa9a1164c2adb20391edf8afc3e",
   "size": [
@@ -20,9 +20,9 @@
       "frame": 1,
       "source": 7,
       "decode_error": {
-        "mean": 0.5749,
+        "mean": 0.5665,
         "p95": 2,
-        "peak": 44
+        "peak": 45
       },
       "paper_rgb": [
         243,
@@ -30,18 +30,18 @@
         231
       ],
       "compared_to_print": {
-        "mean": 0.8506,
+        "mean": 0.8459,
         "p95": 3,
-        "peak": 106
+        "peak": 108
       }
     },
     {
       "frame": 7,
       "source": 7,
       "decode_error": {
-        "mean": 0.5701,
+        "mean": 0.5663,
         "p95": 2,
-        "peak": 43
+        "peak": 45
       },
       "paper_rgb": [
         243,
@@ -49,18 +49,18 @@
         231
       ],
       "hold": {
-        "mean": 0.1945,
-        "p95": 2,
-        "peak": 34
+        "mean": 0.002,
+        "p95": 0,
+        "peak": 21
       }
     },
     {
       "frame": 24,
       "source": 24,
       "decode_error": {
-        "mean": 0.9914,
-        "p95": 5,
-        "peak": 48
+        "mean": 0.9644,
+        "p95": 4,
+        "peak": 46
       },
       "paper_rgb": [
         243,
@@ -72,9 +72,9 @@
       "frame": 42,
       "source": 42,
       "decode_error": {
-        "mean": 1.0912,
-        "p95": 5,
-        "peak": 65
+        "mean": 0.7884,
+        "p95": 3,
+        "peak": 55
       },
       "paper_rgb": [
         243,
@@ -86,9 +86,9 @@
       "frame": 48,
       "source": 42,
       "decode_error": {
-        "mean": 0.7995,
+        "mean": 0.7877,
         "p95": 3,
-        "peak": 58
+        "peak": 55
       },
       "paper_rgb": [
         243,
@@ -96,17 +96,17 @@
         231
       ],
       "compared_to_print": {
-        "mean": 1.6704,
+        "mean": 1.6645,
         "p95": 9,
-        "peak": 103
+        "peak": 99
       },
       "hold": {
-        "mean": 0.7724,
-        "p95": 4,
-        "peak": 32
+        "mean": 0.0031,
+        "p95": 0,
+        "peak": 41
       },
       "compared_to_webp": {
-        "mean": 1.6336,
+        "mean": 1.6289,
         "p95": 8,
         "peak": 88
       }

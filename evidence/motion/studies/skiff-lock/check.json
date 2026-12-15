@@ -1,0 +1,72 @@
+{
+  "frames_sha256": "cb00cdf2ccafd78ad8081e9defd6c2f9b3e931f94c8afce943811b3438b0f8f2",
+  "previous": {
+    "sha256": "c07bc4faf30ca6e0a40b75f8029f9f220d26f49880de82575c2800677ad3483e",
+    "bytes": 983498,
+    "first_to_seventh": {
+      "mean": 0.194469,
+      "peak": 34,
+      "changed_pixels": 83228
+    },
+    "stop_to_next": {
+      "mean": 0.772774,
+      "peak": 35,
+      "changed_pixels": 214169
+    },
+    "stop_to_last": {
+      "mean": 0.772371,
+      "peak": 32,
+      "changed_pixels": 214168
+    },
+    "keys": [
+      1,
+      7,
+      13,
+      19,
+      25,
+      31,
+      37,
+      43
+    ]
+  },
+  "current": {
+    "sha256": "fb3c560f1c743892cc6bd5e23fd9eb1d2ddc5d53839e7492f3bcdbed792d4d93",
+    "bytes": 951742,
+    "first_to_seventh": {
+      "mean": 0.001989,
+      "peak": 21,
+      "changed_pixels": 1797
+    },
+    "stop_to_next": {
+      "mean": 0.002276,
+      "peak": 41,
+      "changed_pixels": 573
+    },
+    "stop_to_last": {
+      "mean": 0.003136,
+      "peak": 41,
+      "changed_pixels": 1118
+    },
+    "keys": [
+      1,
+      10,
+      19,
+      28,
+      37,
+      42
+    ]
+  },
+  "crop": [
+    527,
+    513,
+    188,
+    144
+  ],
+  "grid": [
+    42,
+    43,
+    48
+  ],
+  "scale": 2,
+  "locate": "peak RGB change between previous frames 42 and 43"
+}
