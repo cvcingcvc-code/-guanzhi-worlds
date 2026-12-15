@@ -39,3 +39,13 @@ scripts/export_book.sh defense build/check-defense --study
 ```
 
 [排版与备注](../scripts/folio_layout.py)保留原生文字，图片的路径、摘要、裁切范围和位置写入布局清单。[复核脚本](../scripts/folio_verify.py)检查每页形状、图片哈希、讲者备注和资料链接，核对 PDF 中的文本并将各页栅格化。校样可以先验证图文与版式，去掉 `--study` 才检查放映用成片、性能记录和当前组件的对应关系。正式放映建议使用 PDF 固定版式，PPTX 供改字和查看讲者备注。不同的 Office 和字体环境仍可能改变排版。
+
+## D06 · 逐帧数据与文字校对
+
+反查校样时，发现旧稿将柳梢的合并占比写成中位数，桥角的数据没有分清原片与调色片，交接页引用的还是早期资源。优先纠正统计口径。保留画幅、图源和基础字号，重新导出同页 PDF。
+
+- [第 11 页](../evidence/defense/D06/review-11.jpg)左侧取两版原图，右侧从 [R04 同条件短片](../evidence/motion/comparison/bridge/comparison.json)的五处小窗取极差范围。第六处作为未受影响的对照。数值统一按十进制四舍五入。
+- [第 12 页](../evidence/defense/D06/review-12.jpg)只比较局部，第 152–157 帧每帧 208 × 112 像素，分母合计 139,776。读取[原始计数](../evidence/jiangnan/air/K03track/tracking.json)，逐帧求和得 8,526 和 2,702。原有 6.10% 和 1.93% 的数值不变。中位数另用于每帧平均误差。
+- [第 16 页](../evidence/defense/D06/review-16.jpg)换入 W80 的[逐字节重建](../evidence/web/rebuild/W80/check.json)。纸面清楚分开离线输出和浏览器组件。
+
+[18 页回读](../evidence/defense/D06/defense-verify.json)确认 239 个文本框、29 份图源、1,935 个非空讲述字符。图注与新脚注未越界。最终短片和空闲时实测仍待合入。

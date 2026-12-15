@@ -1,5 +1,6 @@
 """Build the editable Chinese defense with slide notes and links to the actual shot comparisons."""
 from pathlib import Path
+from decimal import Decimal, ROUND_HALF_UP
 import argparse
 from folio_layout import Book,read,PAPER,INK,BLACK,DARK,WHITE,CINNABAR,BRASS,MUTED,TEAL,SANS,SERIF
 
@@ -150,9 +151,29 @@ def craft(b):
     b.foot('摄影机平移约 19 厘米    /    三维茶汽随时间变化    /    每秒 24 帧')
 
 
+def bridge_span(label):
+    record=read('evidence/motion/comparison/bridge/comparison.json')
+    rows=record['measurements']['R04']
+    if (record['frames']!=list(range(80,104)) or len(rows)!=6 or rows[-1]['xy']!=[844,252]
+        or record['samples']!=[80,88,95,103]):
+        raise ValueError('Unexpected bridge comparison')
+    values=[Decimal(str(row[label]['span'])) for row in rows[:-1]]  # last patch is an unaffected control
+    return '–'.join(str(v.quantize(Decimal('.01'),rounding=ROUND_HALF_UP)) for v in [min(values),max(values)])
+
+
+def willow_share(label):
+    record=read('evidence/jiangnan/air/K03track/tracking.json')
+    rows=record['composites'][label]
+    if [r['frame'] for r in rows]!=list(range(152,158)) or any(r['count']!=208*112 for r in rows):
+        raise ValueError('Unexpected willow sample')
+    value=sum(r['over25'] for r in rows)/sum(r['count'] for r in rows)
+    if value!=record['summary'][label]['fraction_gt25']:raise ValueError('Different pixel totals')
+    return f'{value:.2%}'
+
+
 def review(b):
     b.new('静帧看不见的白角',
-        '在第 84 帧选静帧时，桥没露出明显问题。连续看时，船上的反射补光穿过桥拱，石头上冒出白角。缩小光源，把它移近船体，再拍相同一秒。两次的曝光、机位、种子与采样一致。追踪五处异常石面的九乘九小窗，24 帧内每个小窗的平均亮度极差都降了。结论只覆盖这段和这五处。',
+        '在第 84 帧选静帧时，桥没露出明显问题。连续看时，船上的反射补光穿过桥拱，石头上冒出白角。缩小光源，把它移近船体，再拍相同一秒。两次的曝光、机位、种子与采样一致。右侧是两条相同调色的短片，跟踪五处出现白斑的九乘九小窗，24 帧内每个小窗的平均亮度极差都降了。第六处未出现白斑，单独用作对照。',
         ['docs/motion-river.md','evidence/motion/comparison/bridge/comparison.json',
          'evidence/motion/pilots/J70/bridge-test.mp4','evidence/motion/pilots/J82/bridge-fix.mp4'])
     b.header('运动复核    /    遮挡','一帧选得好，为什么运动时还会穿帮？','听雨桥    ·    第 80–103 帧')
@@ -164,14 +185,14 @@ def review(b):
     b.lines(['反射补光随船穿进石拱，','第 95 帧能看见白角。','缩小光源，再把它移近船身。'],994,313,522,26,44,TEAL)
     b.block(993,498,535,1.5,b.line)
     b.text('原补光',993,554,128,24,b.sub)
-    b.text('83.02–105.48',1132,534,394,43,b.sub,SERIF)
+    b.text(bridge_span('J70'),1132,534,394,43,b.sub,SERIF)
     b.text('调小后',993,648,128,24,b.red)
-    b.text('1.17–4.27',1131,620,394,56,b.red,SERIF,True)
+    b.text(bridge_span('J82'),1131,620,394,56,b.red,SERIF,True)
     b.text('五处石面亮度极差，调整前与调整后',994,743,532,24,b.sub)
-    b.foot('在相同的 24 帧上跟踪 5 处 9 × 9 像素窗口    /    亮度范围 0–255')
+    b.foot('左图取原片    /    右表取 R04 调色片    /    24 帧内跟踪 5 处 9 × 9 像素窗口，亮度范围 0–255')
 
     b.new('逆光柳枝的边缘',
-        '旧方法先混合一束像素里的远近深度，再把深度变成雾量。在柳叶和天空交界处，两者的混合给叶尖染上了浅青色。新方法在每条可见光线上先计算雾量，分开输出表面覆盖率与雾权重。左图取相同坐标。右侧另用一小段低采样连续片检查时间变化。风、遮挡、镜头和光流误差也包含在统计中。',
+        '旧方法先混合一束像素里的远近深度，再把深度变成雾量。在柳叶和天空交界处，两者的混合给叶尖染上了浅青色。新方法在每条可见光线上先计算雾量，分开输出表面覆盖率与雾权重。左图取相同坐标。右侧另用一小段低采样连续片检查时间变化。两版均在第 152 到 157 帧的柳梢取相同范围。超过阈值的像素从 8,526 个降到 2,702 个。风、遮挡和光流误差也会影响结果。',
         ['docs/air.md','scenes/jiangnan/air.py','evidence/jiangnan/air/K03track/tracking.json',
          'scripts/willow_review.py'],DARK)
     b.header('运动复核    /    空气透视','柳梢的青边从哪里来？','东廊    ·    同机位同随机种子')
@@ -180,11 +201,11 @@ def review(b):
         b.photo('evidence/jiangnan/air/K01/'+key+'-0155.png',72,y,600,257,name=desc,raw=True)
         b.text(desc,697,y+102,245,24,BRASS if i else MUTED)
     b.text('旧',980,269,73,30,MUTED)
-    b.text('6.10%',1064,238,408,71,MUTED,SERIF)
+    b.text(willow_share('old'),1064,238,408,71,MUTED,SERIF)
     b.text('新',980,408,73,30,BRASS)
-    b.text('1.93%',1064,365,408,84,WHITE,SERIF,True)
+    b.text(willow_share('weighted'),1064,365,408,84,WHITE,SERIF,True)
     b.block(982,527,523,2,'486466')
-    b.lines(['亮度残差超过 25 的像素占比','取 8 帧里的中间 6 帧比较，','只统计柳梢局部的中位数。'],982,567,539,26,45,MUTED)
+    b.lines(['亮度残差超过 25 的像素占比','取 8 帧里的中间 6 帧比较，','每版共统计 139,776 个像素。'],982,567,539,26,45,MUTED)
     b.foot('左图为第 155 帧的同位置裁片    /    右侧为独立的连续帧光流复核')
 
     b.new('六镜剪辑与原创声场',
