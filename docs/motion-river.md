@@ -55,6 +55,7 @@ scripts/cloud.sh scripts/reassemble.py J56 --to build/recovered-J56
 |听雨桥 J82|80–104|[49575183340](../evidence/motion/transfers/J82/49575183340/remote.json)|
 |听雨桥 J82|105–130|[49591236803](../evidence/motion/transfers/J82/49591236803/remote.json)|
 |听雨桥 J82|131–156|[49601292774](../evidence/motion/transfers/J82/49601292774/remote.json)|
+|听雨桥 J82|1–25|[49606085343](../evidence/motion/transfers/J82/49606085343/remote.json)|
 
 ### 退回 J70 运镜 · 右侧券石随船亮起
 
