@@ -795,3 +795,5 @@ python3 web/tools/layer_review.py build/window-check build/window-check-review 7
 ```
 
 如用当前版本作基线，上面的命令是同版一致性检查。复现前后差别时，先从 W53 的 `e4942fe` 构建旧版 dist，再以当前版本的 JS 作为 GZ_COMPARE_BUNDLE。原始对照有各次脚本的 SHA-256。
+
+**W55 回归**　重新编译零外部导入的 WebAssembly，组件入口 714,853 字节，TypeScript 5.9.3 Bundler 与 NodeNext 两种接入均通过。测试构建与画面对照中引用的 W55 脚本摘要一致。Chromium 156 在本机环回完成[九组浏览器回归](../evidence/web/contract/browser09/viewer.json)，包括[模拟触摸](../evidence/web/contract/browser09/touch.json)、[跨源](../evidence/web/contract/browser09/foreign.json)、[切换](../evidence/web/contract/browser09/switch.json)与[销毁](../evidence/web/contract/browser09/release.json)。此处验证交互与状态，不作帧率结论。

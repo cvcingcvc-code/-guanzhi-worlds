@@ -335,3 +335,24 @@ scripts/cloud.sh scripts/river.py build/ridge-test J-porcelain --base J112P --re
 ### 第六次南岸复盘
 
 选 J122。首先是变换了地形，较淡的水汽和林线使山脚读得出来。J120 是没有杂木的备选。原来的山在工程中隐藏，转回北方的镜头和前面已确认的运镜均未更动。全幅要复核的还有木梁端部、两侧瓦白与船桨约占画面的大小。
+
+### 高位整幅回读与近岸高清对照
+
+[疏林高位快照](snapshots/J122P.json)差分 7,266,273 字节，从独立 Git 库回读，解压还原后与首次保存的工程 167,805,563 字节逐字节相同。两版同为 800 × 450、第 84 帧、10 样、3 次反弹。新山口落在两进屋顶的缝里，廊柱与窗格的位置保持不变。暖窗在凉雾里仍有明暗层次。保留 J122P 的山。
+
+|J112P|J122P|
+|---|---|
+|![旧坡](../evidence/jiangnan/J112P/R02/J-porcelain.png)|![疏林](../evidence/jiangnan/J122P/R02/J-porcelain.png)|
+
+```bash
+scripts/cloud.sh scripts/river.py build/valley J-porcelain --base J112P --id J122P --revision 122 --station -15.862 --width 800 --samples 10 --bounces 3 --frames 84 --save
+python3 scripts/restore.py J122P
+zstd -dc build/valley/J122P.blend | cmp - checkpoints/J122P.blend
+```
+
+**J117P · 贴水近岸**　[高清原图](../showcase/stills/river/J117P/J-weir.png) · [R02](../showcase/stills/river/J117Pprint/J-weir.png) · [参数](../showcase/stills/river/J117P/frames.jsonl) · [复算](../showcase/stills/river/J117Pprint/receipt.json)。30.561 毫米，1920 × 1080，36 样、4 次反弹，第 84 帧。用时 1,577.662 秒，CPU 累计 1,206.609 秒，最高驻留 3,301.09 MiB。两手压在橹柄上，拱石和近岸的苔色都有细节。原尺寸看斗笠下方，舟子靠镜头一侧的青袖穿过蓑衣，在肩背上露出一块方形蓝色。膝部偏直，手肘转折偏硬。先解决这处穿插，再输出两侧的交付图。保留高清原件供对照。
+
+```bash
+python3 scripts/restore.py J117P
+scripts/cloud.sh scripts/plates.py checkpoints/J117P.blend build/near-water --mode beauty --width 1920 --frame 84 --samples 36 --bounces 4 --no-blur
+```
