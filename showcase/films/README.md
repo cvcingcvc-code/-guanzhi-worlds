@@ -18,3 +18,7 @@
 |江南乌篷船|[船壳、篷架到灯饰](studies/skiff/skiff.mp4)|[48 帧](studies/skiff/check.json)|
 
 每条主镜头目录内的 `check.json` 核对相机、曝光与时码，`decode.json` 检查播放文件，`flow.json` 定位光流补偿后相邻画面的亮度差，`surfaces` 记录由实物点回投的局部窗口。较亮的雪片、狭小倒影或穿过镜头的雨丝都可能是峰值。要结合时间格、原片、运动轨迹和复开后的几何判断。
+
+## 可选声音
+
+[风过一江](soundtrack/wind.flac)　[仅环境声](soundtrack/water.flac)　[作曲与摇橹同步方法](../../docs/music.md)。原始轨均为 45 秒立体声，使用自合成的弦音、钟、风雨与水声。

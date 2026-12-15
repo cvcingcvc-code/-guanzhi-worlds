@@ -1,0 +1,84 @@
+--- scripts/soundscape.py
++++ sound-01.py
+@@ -53 +53 @@
+-    """A synthetic plucked string with two polarisations and a short wooden soundboard response."""
++    """Dispersive string modes, a quiet second string, a short soundboard response."""
+@@ -56,21 +56,12 @@
+-    bend=np.exp(-t*5.1)
+-    # Reverse the approach over a short slide. Hold the final pitch.
+-    u=t+.00052*(1-np.exp(-45*t))+slide*(1-bend)/5.1
+-    if not harmonic:
+-        onset=rng.uniform(.083,.36)
+-        u+=.000091*smooth((t-onset)/.24)*np.sin(t*TWO_PI*rng.uniform(4.3,5.9))*np.exp(-t*1.5)
+-    length=rng.uniform(.92,1.08)
+-    for k in range(1,26):
+-        f=k*hz*np.sqrt(1.+.000087*(k*k-1))
+-        if f>11900:break
+-        tau=length*(1.42 if harmonic else .695)/(1.+.034*k+.007*k*k)*(164/hz)**.18
+-        # A bridge near the end of the instrument couples the upper modes much more strongly at attack.
+-        amp=np.sin(np.pi*pluck*k)*np.exp(-k/12.)/k**.849
+-        amp*=.83+.36*np.sin(f*.0141)+.23*np.exp(-.5*((f-471.)/212.)**2)
+-        if harmonic:amp*=np.exp(-.107*(k-1)**2)
+-        ringing=np.exp(-t/tau)
+-        fast=np.exp(-t*(26.+1.78*k))
+-        phase=TWO_PI*f*u+rng.uniform(-.16,.26)*k**.6
+-        voice=np.sin(phase)+.32*np.sin(phase*1.0021+.37)
+-        out+=amp*(ringing*voice+fast*np.sin(phase-.749)*min(1.36,.114*k))
+-    tick_length=round(.158*HZ)
++    # Small release at the nut and optional downward glide after the attack.
++    u=t+.0012*(1-np.exp(-34*t))+slide*.16*(1-np.exp(-6.25*t))
++    for k in range(1,19):
++        f=k*hz*np.sqrt(1.+.000054*(k*k-1))
++        if f>11800:break
++        tau=(1.39 if not harmonic else 1.96)/(1.+.085*k+.011*k*k)*(164/hz)**.28
++        amp=np.sin(np.pi*pluck*k)*np.exp(-k/10.5)/k**.94
++        if harmonic:amp*=np.exp(-.13*(k-1)**2)
++        decay=np.exp(-t/tau)
++        phase=TWO_PI*f*u
++        out+=amp*decay*(np.sin(phase)+.21*np.sin(phase*1.0014+.43))
++    tick_length=round(.105*HZ)
+@@ -78,2 +69,2 @@
+-    tap=band(rng,tick_length,1960 if harmonic else 1513,1.18)*np.exp(-tt*153)
+-    for f,level in [(101.,.44),(171.,1.),(321.,.74),(533.,.441),(940.,.23)]:
++    tap=band(rng,tick_length,1570 if harmonic else 930,1.23)*np.exp(-tt*128)
++    for f,level in [(96.,.74),(169.,1.),(318.,.51),(531.,.33)]:
+@@ -81,3 +72,3 @@
+-    out[:tick_length]+=(.065 if harmonic else .16)*tap
+-    out*=smooth(t/(.0026 if harmonic else .00086))*smooth((duration-t)/.23)
+-    return out/(.37+np.sin(pluck*np.pi))
++    out[:tick_length]+=(.026 if harmonic else .069)*tap
++    out*=smooth(t/(.0058 if harmonic else .0013))*smooth((duration-t)/.23)
++    return out/(.34+np.sin(pluck*np.pi))
+@@ -104 +95 @@
+-        ir*=.344/np.linalg.norm(ir)
++        ir*=.225/np.linalg.norm(ir)
+@@ -114 +105 @@
+-    (.77,38,.116,-.18,0,.35),(2.04,45,.082,.09,0,0.),(3.35,50,.091,.17,0,0.),
++    (.77,38,.122,-.18,0,.35),(2.04,45,.082,.09,0,0.),(3.35,50,.091,.17,0,0.),
+@@ -132 +123 @@
+-        pluck=rng.uniform(.128,.272)
++        pluck=rng.uniform(.187,.291)
+@@ -159 +150 @@
+-    return a*.72
++    return a
+@@ -166 +157 @@
+-    pulse=np.sin(wave)*np.exp(-t*63)+.27*np.sin(wave*1.753)*np.exp(-t*72)
++    pulse=np.sin(wave)*np.exp(-t*38)+.27*np.sin(wave*1.753)*np.exp(-t*72)
+@@ -202 +193 @@
+-            add(a,st,(foam+ rush)*syllable,pan,.014*soft*rng.uniform(.87,1.046))
++            add(a,st,(foam+ rush)*syllable,pan,.016*soft*rng.uniform(.87,1.046))
+@@ -222 +213 @@
+-    for _ in range(847):
++    for _ in range(1125):
+@@ -224 +215 @@
+-        depth=10**rng.uniform(-.92,.03)
++        depth=10**rng.uniform(-.8,.21)
+@@ -230 +221 @@
+-        add(a,st,drop(rng,rng.uniform(780.,1730.),.18,1.87),pan,rng.uniform(.013,.019))
++        add(a,st,drop(rng,rng.uniform(635.,1430.),.18,1.87),pan,rng.uniform(.016,.024))
+@@ -233 +224 @@
+-    return a*.77,events,logs
++    return a,events,logs
+@@ -252,2 +242,0 @@
+-    if metadata['strings']:
+-        track=.218*np.tanh(track/.218)
