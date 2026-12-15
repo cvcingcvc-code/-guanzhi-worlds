@@ -1,37 +1,64 @@
-"""Fetch an unmodified .blend by pinned Git revision and verify it before use."""
+"""Restore verified originals. Example: python3 scripts/restore.py S02 S03 S05-day"""
 import hashlib
 import json
+from pathlib import Path
 import subprocess
 import sys
-from pathlib import Path
 
-ROOT=Path(__file__).resolve().parents[1]
-manifest=json.loads((ROOT/'docs/checkpoints.json').read_text(encoding='utf8'))
-assets={a['scene']:a for a in manifest['assets']}
-names=sys.argv[1:] or ['S02']
-if not set(names)<=set(assets):
-    raise SystemExit('Choose one or more of '+', '.join(assets))
+ROOT = Path(__file__).resolve().parents[1]
 
-def git(*args,check=True):
-    return subprocess.run(['git',*args],cwd=ROOT,check=check,stdout=subprocess.PIPE)
 
-commit=manifest['snapshot_commit']
-if git('cat-file','-e',commit+'^{commit}',check=False).returncode:
-    git('fetch','--no-tags',manifest['repository'],'refs/heads/'+manifest['branch'])
-git('cat-file','-e',commit+'^{commit}')
-target=ROOT/'checkpoints'
-target.mkdir(exist_ok=True)
-for name in names:
-    item=assets[name]
-    dest=target/Path(item['asset']).name
-    ref=commit+':'+item['asset']
-    oid=git('rev-parse',ref).stdout.decode().strip()
-    if oid!=item['blob']:
-        raise ValueError('Unexpected blob '+oid)
-    data=dest.read_bytes() if dest.exists() else git('cat-file','blob',ref).stdout
-    if len(data)!=item['bytes'] or hashlib.sha256(data).hexdigest()!=item['sha256']:
-        raise ValueError('Size or SHA-256 mismatch. Preserving existing data: '+str(dest))
+def catalog():
+    """A short imperial revision selects both the grey and daylight originals."""
+    entries = {}
+    for filename in ("checkpoints.json", "imperial-checkpoints.json"):
+        manifest = json.loads((ROOT / "docs" / filename).read_text(encoding="utf8"))
+        for item in manifest["assets"]:
+            key = Path(item["asset"]).stem
+            entry = dict(item, branch=manifest["branch"], repository=manifest["repository"],
+                         snapshot=item.get("snapshot") or manifest["snapshot_commit"])
+            entries[key] = [entry]
+            if "-" in key:
+                entries.setdefault(key.split("-")[0], []).append(entry)
+    return entries
+
+
+def git(*args, check=True):
+    return subprocess.run(["git", *args], cwd=ROOT, check=check, stdout=subprocess.PIPE)
+
+
+def verify(path, entry):
+    if (path.is_symlink() or path.stat().st_size != entry["bytes"]
+            or hashlib.sha256(path.read_bytes()).hexdigest() != entry["sha256"]):
+        raise ValueError(f"Size or SHA-256 mismatch. Preserving existing data: {path}")
+
+
+def restore(entry):
+    commit = entry["snapshot"]
+    if git("cat-file", "-e", commit + "^{commit}", check=False).returncode:
+        git("fetch", "--no-tags", entry["repository"], "refs/heads/" + entry["branch"])
+    ref = commit + ":" + entry["asset"]
+    oid = git("rev-parse", ref).stdout.decode().strip()
+    if "blob" in entry and oid != entry["blob"]:
+        raise ValueError("Unexpected blob " + oid)
+    dest = ROOT / "checkpoints" / Path(entry["asset"]).name
+    dest.parent.mkdir(exist_ok=True)
     if not dest.exists():
-        with dest.open('xb') as out:
+        data = git("cat-file", "blob", ref).stdout
+        if len(data) != entry["bytes"] or hashlib.sha256(data).hexdigest() != entry["sha256"]:
+            raise ValueError("Invalid snapshot " + ref)
+        with dest.open("xb") as out:
             out.write(data)
-    print('Verified',dest.name,item['bytes'],item['sha256'])
+    verify(dest, entry)
+    print("Verified", dest.name, entry["bytes"], entry["sha256"])
+    return dest
+
+
+if __name__ == "__main__":
+    assets = catalog()
+    names = sys.argv[1:] or ["S02"]
+    if not set(names) <= set(assets):
+        raise SystemExit("Choose one or more of " + ", ".join(assets))
+    for name in names:
+        for entry in assets[name]:
+            restore(entry)
