@@ -25,6 +25,7 @@ def arguments():
     cli.add_argument('--fps',type=int,default=24)
     cli.add_argument('--grey',action='store_true')
     cli.add_argument('--breeze',action='store_true',help='Animate the pendants and the six main lamp rigs')
+    cli.add_argument('--birds',type=int,default=0,help='Animated geese on a 168-frame axial shot')
     cli.add_argument('--blur',type=float,default=0.)
     return cli.parse_args()
 
@@ -51,6 +52,8 @@ def save(sc,opts,meta,folder):
 def main():
     opts=arguments()
     timeline=frames(opts.frames)
+    if opts.grey and len(opts.shots)>1:
+        raise ValueError('Use one scene at a time for a clay pass')
     if (opts.save or opts.film or opts.replay) and len(opts.shots)>1:
         raise ValueError('One camera for an editable take, sequence or replay')
     folder=opts.out.resolve()
@@ -71,6 +74,11 @@ def main():
                 configure(sc,key,opts)
                 sc.cycles.max_bounces=opts.bounces
                 take(sc,opts,key)
+                if opts.birds:
+                    from passage import flight
+                    if opts.film!=168 or key!='A-rise':raise ValueError('Use the axial 168-frame camera')
+                    flight(sc,opts.birds)
+                    meta['flight']=opts.birds
                 if opts.blur:
                     sc.render.use_motion_blur=True
                     sc.render.motion_blur_shutter=opts.blur
@@ -82,6 +90,10 @@ def main():
                 sc.render.resolution_y=round(opts.width*9/16)
                 sc.cycles.samples=opts.samples
                 sc.cycles.max_bounces=opts.bounces
+            if opts.grey:
+                from plates import clay
+                clay(sc)
+                meta['mode']='clay'
             if 'aux_scene' in sc:
                 aux=bpy.data.scenes[sc['aux_scene']]
                 aux.render.resolution_x=sc.render.resolution_x
