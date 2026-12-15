@@ -1,7 +1,10 @@
 import * as T from 'three'
 
-/** A projector in the original camera space. Only surfaces visible to that lens receive its colours. */
-export function projectBake(gpu:T.WebGLRenderer, scene:T.Scene, camera:T.PerspectiveCamera, texture:T.Texture, width:number) {
+export type Fill = { texture:T.Texture, scale:number, omitted:string[] }
+type Maps = {texture:T.Texture,rt:T.WebGLRenderTarget}
+
+/** Render the actual reduced GLB from an offline lens so the two depth tests agree. */
+function layer(gpu:T.WebGLRenderer, scene:T.Scene, lens:T.PerspectiveCamera, texture:T.Texture, width:number, omitted:string[]):Maps {
   const h=width*9/16
   const rt=new T.WebGLRenderTarget(width,h,{
     depthTexture:new T.DepthTexture(width,h,T.UnsignedIntType),
@@ -9,11 +12,18 @@ export function projectBake(gpu:T.WebGLRenderer, scene:T.Scene, camera:T.Perspec
   })
   const mat=new T.MeshDepthMaterial({side:T.DoubleSide,colorWrite:false})
   const previous=scene.overrideMaterial, target=gpu.getRenderTarget()
+  const hide:T.Object3D[]=[]
   try{
+    scene.traverseVisible(o=>{if(o instanceof T.Mesh && omitted.includes(o.name))hide.push(o)})
+    hide.forEach(m=>m.visible=false)
     scene.overrideMaterial=mat
     gpu.setRenderTarget(rt)
-    gpu.render(scene,camera)
+    gpu.render(scene,lens)
+  } catch(error) {
+    rt.dispose()
+    throw error
   } finally {
+    hide.forEach(m=>m.visible=true)
     gpu.setRenderTarget(target)
     scene.overrideMaterial=previous
     mat.dispose()
@@ -22,12 +32,36 @@ export function projectBake(gpu:T.WebGLRenderer, scene:T.Scene, camera:T.Perspec
   texture.minFilter=T.LinearMipmapLinearFilter
   texture.magFilter=T.LinearFilter
   texture.needsUpdate=true
-  return {
-    uniforms:{
-      uPlate:{value:texture}, uZ:{value:rt.depthTexture},
-      uVP:{value:new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)},
-      uNear:{value:camera.near},uFar:{value:camera.far}
-    },
-    dispose(){ rt.dispose(); texture.dispose() }
+  return {texture,rt}
+}
+
+export function projectBake(gpu:T.WebGLRenderer, scene:T.Scene, camera:T.PerspectiveCamera,
+                            texture:T.Texture, width:number, fill?:Fill) {
+  const maps:Maps[]=[]
+  function dispose(){ for(const {rt,texture} of maps){rt.dispose(); texture.dispose()} maps.length=0 }
+  try{
+    const ref=camera.clone()
+    ref.updateMatrixWorld(true)
+    const first=layer(gpu,scene,ref,texture,width,[])
+    maps.push(first)
+    const lens=ref.clone()
+    const scale=fill?.scale??1
+    lens.zoom*=scale
+    lens.updateProjectionMatrix()
+    const back=fill?layer(gpu,scene,lens,fill.texture,Math.max(512,Math.floor(width*.67/16)*16),fill.omitted):first
+    if(fill)maps.push(back)
+    return {
+      fill:fill?.omitted,
+      uniforms:{
+        uPlate:{value:texture}, uZ:{value:first.rt.depthTexture},
+        uBack:{value:back.texture},uBackZ:{value:back.rt.depthTexture},uBackScale:{value:scale},
+        uVP:{value:new T.Matrix4().multiplyMatrices(ref.projectionMatrix,ref.matrixWorldInverse)},
+        uNear:{value:ref.near},uFar:{value:ref.far}
+      },
+      dispose
+    }
+  } catch(error) {
+    dispose()
+    throw error
   }
 }

@@ -24,7 +24,10 @@ async function render() {
   camera.updateMatrixWorld(true)
   if(!camera.matrixWorld.elements.every(Number.isFinite))throw new Error("Non-finite reference pose")
   const mode=params.get('mode')
-  const bake=mode==='art'?projectBake(gpu,view,camera,await new T.TextureLoader().loadAsync('/art.webp'),1536):undefined
+  const texture=new T.TextureLoader()
+  const extra=mode==='layered'?await fetch('/fill.json').then(r=>r.json()):undefined
+  const fill=extra?{texture:await texture.loadAsync('/fill.webp'),scale:extra.scale,omitted:extra.hidden}:undefined
+  const bake=(mode==='art'||mode==='layered')?projectBake(gpu,view,camera,await texture.loadAsync('/art.webp'),1536,fill):undefined
   if(mode!=='palette') lightModel(model,camera,spec.project.startsWith('J'),bake)
   const pivot=camera.position.clone().addScaledVector(camera.getWorldDirection(new T.Vector3()),ref.focus)
   const start=camera.position.clone()

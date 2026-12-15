@@ -1,0 +1,50 @@
+{
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "three": "187",
+  "source": "4f671ea3838968396d2419777b9fa40f679d98f5f45efc2624763eb861354232",
+  "width": 1024,
+  "height": 576,
+  "shader": "layered",
+  "shots": [
+    {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "image": "mid.png",
+      "calls": 12,
+      "triangles": 210311
+    },
+    {
+      "p": [
+        -0.89,
+        0.47,
+        0.43
+      ],
+      "image": "left.png",
+      "calls": 12,
+      "triangles": 210311
+    },
+    {
+      "p": [
+        0.89,
+        -0.64,
+        -0.69
+      ],
+      "image": "right.png",
+      "calls": 12,
+      "triangles": 210311
+    }
+  ],
+  "browser": "156.0.8078.79",
+  "asset": "river.glb",
+  "argv": [
+    "build/W01/river.glb",
+    "build/W04",
+    "layered",
+    "1024",
+    "showcase/stills/river/J56/J-stern.png",
+    "build/radiance/J56/radiance.png"
+  ]
+}

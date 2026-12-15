@@ -1,0 +1,88 @@
+"""Create a wider stopped-down texture for surfaces occluded by foreground objects.
+
+Only camera visibility changes. Secondary rays still see the hero and its cast shadows.
+"""
+import argparse,json,sys
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT/'scripts'))
+from studio import bpy,capture,reopen,sha
+from restore import verify,catalog
+from batches import bucket
+
+HIDE={
+    'J56':['boat','willow','lantern','wares'],
+    'J70':['boat','willow','lantern','wares'],
+    'J72':['tea','wares','willow'],
+    'S85':['geese','winter'],
+    'S55':['winter','lantern'],
+    'S82':['lantern','ice']
+}
+
+
+def main(name,out,scale,width,samples,layer):
+    path=ROOT/'checkpoints'/(name+'.blend')
+    src,=catalog()[name]
+    verify(path,src)
+    sc=reopen(path)
+    sc.frame_set(84)
+    cam=sc.camera
+    lens=cam.data.lens
+    # Break lens animation on the temporary copy, never on the archived project.
+    cam.data=cam.data.copy()
+    cam.data.animation_data_clear()
+    cam.data.lens=lens*scale
+    cam.data.dof.use_dof=False
+    omitted=HIDE[name] if layer=='behind' else []
+    changed=[]
+    for ob in sc.objects:
+        if ob.get('air_effect') or ob.get('weather'):
+            ob.hide_render=True
+        elif ob.type=='MESH' and ob.users_collection:
+            label=bucket(name,dict(name=ob.name,group=ob.users_collection[0].name))
+            if label in omitted and ob.visible_camera:
+                ob.visible_camera=False
+                changed.append(ob.name)
+    if omitted and not changed:raise ValueError('No occluders matched')
+    if 'aux_scene' in sc:
+        aux=bpy.data.scenes[sc['aux_scene']]
+        for ob in aux.objects:
+            if ob.get('weather'):ob.hide_render=True
+        aux.render.resolution_percentage=100
+        aux.render.resolution_x=width
+        aux.render.resolution_y=width*9//16
+        aux.render.use_motion_blur=False
+        del sc['aux_scene']
+    sc.render.threads_mode='FIXED'
+    sc.render.threads=4
+    sc.cycles.device='CPU'
+    sc.cycles.samples=samples
+    sc.cycles.max_bounces=3
+    sc.render.resolution_percentage=100
+    sc.render.resolution_x=width
+    sc.render.resolution_y=width*9//16
+    sc.render.use_motion_blur=False
+    bpy.context.view_layer.update()
+    if abs(cam.data.lens-lens*scale)>1.e-4 or sc.camera!=cam:raise ValueError('Lost lens')
+    out.mkdir(exist_ok=False,parents=True)
+    record=dict(scene=sc.name,input_sha256=sha(path),blender=bpy.app.version_string,build=bpy.app.build_hash.decode(),
+                source=name,argv=sys.argv[1:],source_mm=lens,scale=scale,mode=layer,hidden=omitted,objects=changed,
+                particles=False,dof=False,blur=False,post=sc.render.use_compositing)
+    (out/'run.json').write_text(json.dumps(record,indent=2,ensure_ascii=False)+'\n')
+    with (out/'frames.jsonl').open('x') as fp:capture(sc,out,'radiance',fp)
+    logged=json.loads((out/'frames.jsonl').read_text())
+    if abs(logged['lens']-lens*scale)>.0001:raise ValueError('Animated projection changed')
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('name',choices=HIDE)
+    parser.add_argument('out',type=Path)
+    parser.add_argument('--scale',default=.8,type=float)
+    parser.add_argument('--width',default=1024,type=int)
+    parser.add_argument('--samples',default=12,type=int)
+    parser.add_argument('--layer',choices=['full','behind'],default='behind')
+    args=parser.parse_args()
+    if args.width%16 or not .6<=args.scale<=1.:parser.error('Require a 16:9 width and .6 to 1 focal scale')
+    main(**vars(args))

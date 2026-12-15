@@ -4,7 +4,7 @@ import { build } from 'esbuild'
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { resolve,join,basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
-const [asset,out,mode='palette',width='1024',photo]=process.argv.slice(2)
+const [asset,out,mode='palette',width='1024',photo,back]=process.argv.slice(2)
 const here=fileURLToPath(new URL('.',import.meta.url))
 const code=(await build({entryPoints:[join(here,'study-entry.ts')],bundle:true,format:'esm',write:false,
                           minify:true,platform:'browser'})).outputFiles[0].contents
@@ -14,6 +14,10 @@ const files=new Map([
   ['/world.glb',['model/gltf-binary',await readFile(asset)]]
 ])
 if(photo)files.set('/art.webp',['image/'+(photo.endsWith('.png')?'png':'webp'),await readFile(photo)])
+if(back) {
+  files.set('/fill.webp',['image/'+(back.endsWith('.png')?'png':'webp'),await readFile(back)])
+  files.set('/fill.json',['application/json',await readFile(join(back,'..','run.json'))])
+}
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM??'/usr/bin/chromium',
           args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']})
 try {
@@ -33,6 +37,7 @@ try {
   await mkdir(out,{recursive:true})
   proof.browser=browser.version()
   proof.asset=basename(asset)
+  proof.argv=process.argv.slice(2)
   for(const [i,shot] of proof.shots.entries()){
     const png=Buffer.from(shot.image.split(',')[1],'base64')
     shot.image=['mid','left','right'][i]+'.png'

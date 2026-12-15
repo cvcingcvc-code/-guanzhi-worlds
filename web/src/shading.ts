@@ -14,8 +14,10 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
     const kind=node.name==='water'?1:node.name==='lantern'?2:node.name==='hills'?3:0
     const prev=Array.isArray(node.material)?node.material:[node.material]
     prev.forEach(mat=>replaced.add(mat))
-    if(!shared.has(kind))shared.set(kind,new T.ShaderMaterial({
-      defines:bake?{HAS_PLATE:1}:{},vertexColors:true,side:T.DoubleSide,uniforms:{...uniforms,uKind:{value:kind}},
+    const back=!!bake?.fill&&!bake.fill.includes(node.name)
+    const key=kind+(back?10:0)
+    if(!shared.has(key))shared.set(key,new T.ShaderMaterial({
+      defines:bake?{HAS_PLATE:1,HAS_FILL:back?1:0}:{},vertexColors:true,side:T.DoubleSide,uniforms:{...uniforms,uKind:{value:kind}},
       vertexShader:`
         #ifdef HAS_PLATE
         varying vec4 uvz;
@@ -38,6 +40,10 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
         #ifdef HAS_PLATE
         varying vec4 uvz;
         uniform sampler2D uPlate,uZ;
+        #if HAS_FILL == 1
+        uniform sampler2D uBack,uBackZ;
+        uniform float uBackScale;
+        #endif
         uniform float uNear,uFar;
         #endif
         varying vec3 paint;
@@ -75,13 +81,20 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
           float gap=abs(coord.z-z)/max(.00001,1.-coord.z+uNear/(uFar-uNear));
           float mask=inside*(1.-smoothstep(.004,.019,gap));
           vec3 art=texture2D(uPlate,coord.xy).rgb;
+          #if HAS_FILL == 1
+          vec2 secondary=(coord.xy-.5)*uBackScale+.5;
+          vec2 pad=min(secondary,1.-secondary);
+          float delta=abs(coord.z-texture2D(uBackZ,secondary).r)/max(.00001,1.-coord.z+uNear/(uFar-uNear));
+          float secondaryMatch=smoothstep(.0,.012,min(pad.x,pad.y))*step(.0,uvz.w)*(1.-smoothstep(.006,.028,delta));
+          lit=mix(lit,texture2D(uBack,secondary).rgb,secondaryMatch);
+          #endif
           lit=mix(lit,art,mask);
           #endif
           gl_FragColor=vec4(lit,1.);
           #include <colorspace_fragment>
         }`
     }))
-    node.material=shared.get(kind)!
+    node.material=shared.get(key)!
   })
   replaced.forEach(mat=>mat.dispose())
   return uniforms

@@ -42,3 +42,20 @@ node web/tests/study.mjs build/W01/river.glb build/W01 palette 1024
 |![W02](../evidence/web/W02/mid.png)|![W03](../evidence/web/W03/mid.png)|![露底](../evidence/web/W03/right.png)|
 
 正中船上油灯、篷的润泽与近岸水中的红光都回来。[左移](../evidence/web/W03/left.png)露出平涂的水角，右移时船夫原来挡住的地方形成一块帽形亮斑，近柱外的踏步出现硬边。单点采光不足以补足侧面，下一步单独渲染一份能看过遮挡、覆盖镜头边缘的光色。
+
+### W04 · 隔船看桥
+
+沿第 84 帧镜头单独渲染[稍广的取光底图](../evidence/web/light/J56/radiance.png)。只让主射线看穿船、垂柳叶、灯笼与杂物。物体仍投影、参与反光，水中能看到船腹和暖色。记录[单独的图层与镜头](../evidence/web/light/J56/run.json)。移动到遮挡后的表面，按第二个镜头的深度再试一次。两个镜头都看不到才用实时光色。
+
+|同一侧移 W03|W04|向另一侧查看|
+|---|---|---|
+|![W03](../evidence/web/W03/left.png)|![W04](../evidence/web/W04/left.png)|![偏右](../evidence/web/W04/right.png)|
+
+[正位](../evidence/web/W04/mid.png)的水纹、船身和灯罩不应受影响。放大左移，船头后的浅灰色块和灯笼印在墙上的大部分痕迹消失。桥洞仍有不足一条桨宽的边线，桥栏杆后有细的轮廓，柱外露出深灰立面。再查深度不连续处。
+
+第一次在雪景上用 W03 的单层方式也露出同类问题。对照[原图](../showcase/stills/snow/Aprint/A-rise.png)、[正位](../evidence/web/Ws85/mid.png)、[右移](../evidence/web/Ws85/right.png)，远处雁群散开，树枝和屋檐旁出现亮边，近处两侧建筑偏白。将这组测试留作雪景改善前的样本。
+
+```bash
+scripts/cloud.sh web/tools/light_pass.py J56 build/radiance/J56
+node web/tests/study.mjs web/assets/river/stern.glb build/W04 layered 1024 showcase/stills/river/J56/J-stern.png build/radiance/J56/radiance.png
+```
