@@ -31,7 +31,7 @@ def stage(sc,opts):
         pines.arrange(sc,trim=opts.test>=6)
     if opts.test>=8:
         import bargeboards
-        bargeboards.install()
+        bargeboards.install(opts.test>=9)
     cameras({k:v for k,v in SHOTS.items() if k not in sc.objects})
 
 def take(sc,opts,key):
