@@ -599,3 +599,26 @@ python3 web/tools/layer_review.py build/W44b build/crops44b 144 0 327 196
 ```
 
 对比时 `web/dist` 对应 3f70062 的旧资产和组件。[测量脚本](../web/tools/layer_review.py)的差值按 RGB8 显示数据计算，仅用来定位改动，不能说明哪一版更好。
+
+## W45 · 听雨桥上沿的透空处
+
+过桥的柳叶和天空之间有青色白边，栏板圆洞与后面的天空反差大，手动推拉有可能放大边缘。只把正面投光改成 [J92](../evidence/web/light/J92front/)，条件与 W44 相同，用 R04 调色。两档保持 28% 降水量。
+
+|左、中、右，上旧下新|实际浏览器局部，无缩放|
+|---|---|
+|[CPU 轻量 896 × 504](../evidence/web/W45a/relight.json)|![轻量拱顶](../evidence/web/W45a/crops.png)|
+|[WebGL 标准 960 × 540](../evidence/web/W45b/relight.json)|![标准拱顶](../evidence/web/W45b/crops.png)|
+
+三组标准档中，密枝交叠处的青白小点减少，右上叶梢与望柱仍可分开。两档左移时栏板圆洞旁的暗尖仍在。没有为了削去这块尖角去糊整段桥栏。最终仍要核对带遮挡层的站点输出。轻量减少 902 字节，标准减少 7,098 字节。保留 J92 正面光照。单独对 [J91 天光](../evidence/web/light/J91sky/)和 [J92 天光](../evidence/web/light/J92sky/)从新工程取样，分别与当前两张 416 × 234 的天光 WebP 核对，文件逐字节相同。
+
+```bash
+scripts/cloud.sh web/tools/texture.py J92 evidence/web/light/J92front build/airmaps/J92 front --profile R04
+node web/tests/relight.mjs build/W45a arch build/airmaps/J92 cpu light 896 front
+node web/tests/relight.mjs build/W45b arch build/airmaps/J92 webgl standard 960 front
+python3 web/tools/layer_review.py build/W45a build/crops45a 70 0 377 151
+python3 web/tools/layer_review.py build/W45b build/crops45b 75 0 404 162
+```
+
+### Web 第九次五轮复盘 · W41–W45
+
+顶着负载跑固定机位时，先保留没有变化的雪景部分最有效。W42 邻域标志方案没省时间，撤回。W43 增加深度备份换来飞雁正确的遮挡。W44、W45 将离线校正用于同一份几何和同一套相机，保留两幅新的正面光照。天空独立成层的好处是能单独核验。下一步让江南定点也能保留两岸，船、柳和雨水仍得重算。复核新背景，不混用不同版本的取光文件。
