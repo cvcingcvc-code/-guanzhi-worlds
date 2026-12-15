@@ -116,9 +116,26 @@ scripts/cloud.sh scripts/audit_frames.py build/plaque
 
 ### D · 引凤
 
-[1920×1080 原图](snow/D/D-sky.png) · [实拍参数](snow/D/run.json) · [S80 工程](../../docs/snapshots/S80.json)
+[1920×1080 原图](snow/D/D-sky.png) · [参数](snow/D/run.json) · [S100 工程](../../docs/snapshots/S100.json) · [原位比较](snow/D/compare.json)
 
-![琥珀釉引凤与座下卷草](snow/D/D-sky.png)
+![雪沿与釉面，引凤和卷云脊端](snow/D/D-sky.png)
+
+右上方原先伸出的两片硬角改成了卷云，釉色从隆起处的亮黄过渡到下缘积釉的栗褐。前三只走兽与引凤保持高低错落，近端瓦当补齐了花瓣和翻边。凤首与脖颈之间的横缝消退，颌下有三片短羽，额头仍有一处较平的亮面。保留此版，原 S80 在下方。
+
+两版均用第 1 帧、60.79 mm、焦距平面距相机约 7.42 米、f/2.82，36 样、4 次反弹，关闭运动模糊。对齐后，脊口与末端瓦当矩形内的平均绝对通道变化为 18.01/255，其余区域为 2.38/255。并行墙钟时间 2105.262 秒，峰值 RSS 5261.34 MiB。
+
+```bash
+python3 scripts/restore.py S100
+scripts/cloud.sh scripts/plates.py checkpoints/S100.blend build/final-hip --mode beauty --frame 1 --width 1920 --samples 36 --bounces 4 --no-blur
+scripts/cloud.sh scripts/audit_frames.py build/final-hip
+scripts/cloud.sh scripts/compare_region.py showcase/stills/snow/D80 build/final-hip 1320 178 1729 927 1
+```
+
+#### 脊口与釉面旧版 S80
+
+[1920×1080 原图](snow/D80/D-sky.png) · [实拍参数](snow/D80/run.json) · [S80 工程](../../docs/snapshots/S80.json)
+
+![琥珀釉引凤与座下卷草](snow/D80/D-sky.png)
 
 S80 第 1 帧，60.79 mm，焦点约 7.42 米，f/2.82。36 样、4 次反弹，关闭运动模糊。云端并行墙钟时间 1839.31 秒，峰值 RSS 5281.37 MiB。暖釉上的反光与雪沿能分开，金色翼筋和颈羽在灰白天空前能读出来。高清图也暴露了新的问题。末端三枚莲瓣当面比同排其余的简单，右侧脊口有突出的棱角，头颈起伏之间还有一道硬边。这张留作进一步修改的起点。
 

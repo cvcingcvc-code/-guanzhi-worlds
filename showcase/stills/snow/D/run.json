@@ -1,7 +1,7 @@
 {
   "args": [
-    "checkpoints/S80.blend",
-    "build/HD",
+    "checkpoints/S100.blend",
+    "build/HD2",
     "--mode",
     "beauty",
     "--frame",
@@ -14,10 +14,10 @@
     "4",
     "--no-blur"
   ],
-  "scene": "S80 · 雪落京华",
+  "scene": "S100 · 雪落京华",
   "blender": "4.5.17 LTS",
   "build": "2f5ec98689b8",
-  "input_sha256": "6e4387d5c329b7a808a1b3a032baec7012749644c05e0855190563c395efaceb",
+  "input_sha256": "fb1b50dc8e617335baf6d093b50313c50240d9cd64de2a36e244fe3aec34d05d",
   "mode": "beauty",
   "settings": {
     "sky": {
@@ -95,5 +95,5 @@
   "post": true,
   "motion_blur": false,
   "shutter": null,
-  "build_seconds": 22.803
+  "build_seconds": 26.399
 }

@@ -14,7 +14,7 @@
 
 ![御桥霏雪](showcase/stills/snow/E/C.png)
 
-| [引凤与琉璃](docs/snapshots/S80.json) | [同模材质](docs/materials.md) |
+| [引凤与琉璃](docs/snapshots/S100.json) | [同模材质](docs/materials.md) |
 |---|---|
 | ![](showcase/stills/snow/D/D-sky.png) | ![](showcase/breakdown/swatch-snow/Enamel.png) |
 
