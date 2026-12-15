@@ -51,3 +51,5 @@
 - 2026-12-15 · P6 [S81–S85](production.md) 远殿登阶、夹廊和空气透视，修正台头共面。保留 [S82](snapshots/S82.json)、[S85](snapshots/S85.json) 和 [S56P 高清题额](../showcase/stills/snow/P/C-plaque.png)。[S70 入画检查与采样方法](motion.md)。
 - 2026-12-15 · P6 [S86–S90](production.md) 以御桥原机位重看体量。[实测桥面、人物和伞](../evidence/v3/S89/bearing.json)，[暮色](../evidence/v3/S90/C.png) 与 [冬日侧光](../evidence/v3/S90W/C.png)。
 - 2026-12-15 · P6 [S91–S95](production.md) 靴底、披风、返光和稀雪。独立恢复 [S95](snapshots/S95.json)，[开机测量](../evidence/v3/S95/recovered.json)与云端原压缩存档一致。[S82 灯廊台缘连续六帧复拍](motion.md)。
+- 2026-12-15 · P6 [S96–S100](production.md) 脊端收口、引凤颌羽和釉色。[S100](snapshots/S100.json) 与 [S80 同条件高清](../showcase/stills/#d--引凤)比较，取 S100。
+- 2026-12-15 · P7 [J00–J10](jiangnan.md) 自弯水和券桥放样至北埠。保留 [J00 灰模](snapshots/J00.json)、[J05 波面](snapshots/J05.json)、[J10 后街](snapshots/J10.json)。
