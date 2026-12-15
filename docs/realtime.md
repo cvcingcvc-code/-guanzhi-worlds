@@ -59,3 +59,17 @@ node web/tests/study.mjs build/W01/river.glb build/W01 palette 1024
 scripts/cloud.sh web/tools/light_pass.py J56 build/radiance/J56
 node web/tests/study.mjs web/assets/river/stern.glb build/W04 layered 1024 showcase/stills/river/J56/J-stern.png build/radiance/J56/radiance.png
 ```
+
+### W05 · 细边界
+
+水里有船头虚线，墙上灯笼轮廓有几处漏红，桥洞残留斗笠的描边。灯笼和桥洞最容易识别。对第一层图外侧的四个深度邻点附加一次遮挡检查。第二个视角也通过深度核验，才收掉第一层的细边，不拿后景颜色覆盖前景的柳丝。
+
+|前一次|左移复查|右移复查|
+|---|---|---|
+|![前](../evidence/web/W04/left.png)|![后](../evidence/web/W05/left.png)|![后](../evidence/web/W05/right.png)|
+
+[正位](../evidence/web/W05/mid.png)能见到乌篷的弯弓、灯架和檐角，侧向桥洞里的帽形重线和外墙的大圈都减弱。最远端的斗笠旁仍有一条竖向细线。右边支柱后露出了没有高光的方块。柳梢靠天的部分变稀，测试框里有出入，继续检查运动时的变化。
+
+## 实时第一次复盘 · W01–W05
+
+从标准 GLB 的固有色、方向光、单镜头到双镜头，W05 目前对中近景最有效。消除遮挡痕迹还需对比帧率与动态下的小细线，先留 W05，处理雪景的亮边。两台镜头都遮挡的位置仍然需要低亮度基色。观察轨道应为有前景深度变化的小范围横移，可见范围之外既缺少几何也没有足够的光色信息。单帧拍摄、生成深度图、软件算力与首访耗时分别统计。

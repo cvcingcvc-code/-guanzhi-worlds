@@ -86,6 +86,13 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
           vec2 pad=min(secondary,1.-secondary);
           float delta=abs(coord.z-texture2D(uBackZ,secondary).r)/max(.00001,1.-coord.z+uNear/(uFar-uNear));
           float secondaryMatch=smoothstep(.0,.012,min(pad.x,pad.y))*step(.0,uvz.w)*(1.-smoothstep(.006,.028,delta));
+          // Dilation catches the sub-pixel rim of nearer occluders, which the single centre sample misses.
+          vec2 pixel=vec2(1.45)/vec2(textureSize(uZ,0));
+          vec2 opposite=pixel*vec2(1.,-1.);
+          float edgeZ=min(min(texture2D(uZ,coord.xy+pixel).r,texture2D(uZ,coord.xy-pixel).r),
+                          min(texture2D(uZ,coord.xy+opposite).r,texture2D(uZ,coord.xy-opposite).r));
+          float hidden=(coord.z-edgeZ)/max(.00001,1.-coord.z+uNear/(uFar-uNear));
+          mask*=1.-smoothstep(.062,.122,hidden)*secondaryMatch;
           lit=mix(lit,texture2D(uBack,secondary).rgb,secondaryMatch);
           #endif
           lit=mix(lit,art,mask);
