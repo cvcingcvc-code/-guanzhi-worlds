@@ -93,6 +93,9 @@ def flight(sc,choice):
     g=group('36 · 雁行')
     offsets=[(0,0,0),(-3.17,.75,.897),(-7.635,1.03,.268),(-12.12,1.869,1.474),
              (-2.52,-4.079,-.789),(-5.24,-8.683,-.153),(-7.143,-12.63,-1.342)]
+    if choice>=2:
+        offsets=[(0,0,0),(-3.67,1.02,.593),(-8.314,2.31,1.082),
+                 (-2.849,-5.261,-.928),(-6.794,-10.61,-1.68)]
     fps=sc.render.fps
     rigs=[]
     for i,offset in enumerate(offsets):
@@ -108,10 +111,16 @@ def flight(sc,choice):
             t=(f-84)/fps
             a=t+.523*i
             lead=V((-8.4+13.88*t,-350.+4.3*t,107.1+.18*t))
+            if choice>=2:lead=V((-6.41+15.16*t,-350.+3.764*t,111.6-.37*t))
             pin.location=lead+V(offset)+V((.41*cos(a),.817*sin(.842*a),.397*sin(a)))
             pin.rotation_euler=(.124*sin(.92*a),-.036*cos(a),atan2(4.3+.687*cos(.842*a),13.88-.41*sin(a)))
+            if choice>=2:
+                pin.rotation_euler=(.104*sin(.92*a),.023-.025*cos(a),atan2(3.764+.687*cos(.842*a),15.16-.41*sin(a)))
             pin.keyframe_insert('location',frame=f)
             pin.keyframe_insert('rotation_euler',frame=f)
+        if choice>=2:
+            for fc in pin.animation_data.action.fcurves:
+                for k in fc.keyframe_points:k.interpolation='LINEAR'
         rigs.append(dict(body=b.name,root=pin.name,wings=[w.name for w in wings],frequency=freq,phase=start))
     sc['birds']=json.dumps(rigs)
     return rigs
