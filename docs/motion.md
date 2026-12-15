@@ -26,3 +26,17 @@ scripts/cloud.sh scripts/flow.py build/片段/sample.mp4 build/片段/flow.json
 ```
 
 有独立雪层时另可运行 `scripts/cloud.sh scripts/snowcheck.py checkpoints/镜头.blend build/雪层 --frames 83:85`。透明 PNG 用 Alpha 通道检查前后粒子的相对变化。主画面仍以合成器遮挡后的最终实帧为准。
+
+### 逐帧核对和短段试编码
+
+在 720p 最快横移附近选择 82–87 帧，以原工程帧号编码。下列命令用独立输出目录。抽段的影片内部从帧 1 开始计数，查回源图时加 81。完整段的影片从工程第 1 帧开始，两者帧号相同。不要把短段当成完整 7 秒样片。
+
+```bash
+scripts/cloud.sh scripts/take.py checkpoints/S54.blend build/probe-b --width 1280 --samples 12 --frames 82:87
+scripts/cloud.sh scripts/motionqa.py checkpoints/S54.blend build/probe-rig.json
+scripts/cloud.sh scripts/master.py build/probe-b build/probe-cut b-probe 6 --first 82 --trajectory build/probe-rig.json
+scripts/cloud.sh scripts/verify_take.py build/probe-cut b-probe.mp4 build/probe-rig.json --out build/probe-cut/check.json
+scripts/cloud.sh scripts/flow.py build/probe-cut/b-probe.mp4 build/probe-cut/flow.json
+```
+
+master.py 要求 PNG 与全部帧记录逐项匹配，限定时基、相机、焦距、曝光、样本量和雪层数，检查每层持续下落，随后对实编文件解码。verify_take.py 再次核对成片大小和哈希，将保存的 Euler 角转换成单位四元数，与在 Blender 独立求值的轨道逐帧比较，并检查镜头位置、对焦、逐帧时间戳和速度。ffprobe 读取原始时间戳整数和分数时基，逐帧以有理数核对采样间距。flow.json 中坐标为去掉四周各 8 像素后 16×9 分块中从 0 开始的块索引。这里只做定位，动感与细节稳定性还要看连续画面。
