@@ -19,7 +19,7 @@ const allowances = {
   town:[3300,1350],bridge:[17900,6300],quay:[6400,2400],gallery:[57900,16600],lantern:[13000,4300],
   boat:[46700,15600],wares:[8600,2600],tea:[24500,9200],
   winter:[37800,14200],palace:[48400,19400],stone:[16000,4100],cap:[15600,5900],
-  tiles:[32400,10000],hall:[32300,9800],gate:[23300,7800],geese:[5200,2700],wing:[29400,11000],ice:[3800,940]
+  tiles:[32400,10000],hall:[32300,9800],gate:[23300,7800],geese:[9160,5550],wing:[29400,11000],ice:[3800,940]
 }
 const batches=[]
 function sameOrCyclic(index, roundtrip) {

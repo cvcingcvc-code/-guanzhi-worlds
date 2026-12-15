@@ -21,7 +21,7 @@ def bucket(name,m):
         if group in ('09','06'):return 'town'
         return 'gallery'
     if group=='27':return 'hills'
-    if '雁' in label and '雁翼' not in label:return 'geese'
+    if group=='36':return 'geese'
     if group in ('21','07','29') or label.startswith(('冬树','远树','古松')):return 'winter'
     if group=='22':return 'lantern'
     if group=='24':return 'ice'
@@ -65,14 +65,14 @@ def run(folder,quality):
     for group,parts in sorted(batches.items()):
         select=[]
         cutoff={
-            'willow':(3,10,35),'winter':(1,8,32),'grass':(1,7,36),'wares':(3,10,48),
+            'geese':(1,1,1),'willow':(3,10,35),'winter':(1,8,32),'grass':(1,7,36),'wares':(3,10,48),
             'gallery':(1,6,24),'boat':(1,3,11),'tiles':(1,6,18),'palace':(1,5,32),
             'town':(1,16,68),'hall':(1,4,16),'wing':(1,6,17),'stone':(1,8,23)
         }.get(group,(1,3,13))[lod]
         for m in parts:
             sl=slice(m['f'],m['f']+m['count'])
             keep=covered[ids[sl]]>=cutoff
-            if group in ('water','hills','ice','cap'):
+            if group in ('water','hills','ice','cap','geese'):
                 # Row-wise grids must stay welded. Select only meshes in the frustum.
                 if np.any(keep):keep[:]=True
             if keep.any():select.append(np.nonzero(keep)[0]+m['f'])

@@ -83,3 +83,13 @@ node web/tests/study.mjs web/assets/river/stern.glb build/W04 layered 1024 showc
 |![中](../evidence/web/W06/mid.png)|![左](../evidence/web/W06/left.png)|![右](../evidence/web/W06/right.png)|
 
 减弱雪檐两侧的亮条，御桥和临霄门仍有暗部细节。冬榆后露出的背面色偏暖，倾向保留。放大后远处雁群残影还在。看[取光镜头](../evidence/web/light/S85/run.json)隐藏了五具身体，另有十片风翼误入宫殿的减面组。可在 `c494538` 的导出脚本复现这个问题。[旧版导出记录](../evidence/web/Ws85/fine.json)按名字匹配，改为根据原工程的 36 号集合收齐雁身和翅膀。下一步以同一只雁的十二组翼形做实时实例。
+
+### W07 · 找回翼形
+
+W06 向左观察能看到两拨雁，雾里留下不动的深点，部分翼片简化后还呈白色。将身体和翼片按原集合一起保留，静态主档中全部 15 个部件参与一次合批。按相同镜头清掉[辅助采光时的双翼](../evidence/web/light/S85B/radiance.png)，保留完整投影。正位与左右界限用同一份模型重测。
+
+|前|后|右移|
+|---|---|---|
+|![W06](../evidence/web/W06/left.png)|![W07](../evidence/web/W07/left.png)|![另一侧](../evidence/web/W07/right.png)|
+
+多出来的雁群消失。右移时有雁飞出画框，空里没有多一组同位翅膀。[正位](../evidence/web/W07/mid.png)前门、宫墙与冬树仍可分辨。极端机位仍有侧面缺色，飞鸟太小，靠近树梢时容易混在一起。下一步在同一份场景中直接调用飞行动画，让翼尖有独立动作。保留[静态 GLB](../web/assets/snow/axis.glb)中的第 84 帧作为独立查看器的默认姿态。

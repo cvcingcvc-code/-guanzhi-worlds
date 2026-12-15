@@ -15,6 +15,7 @@ HIDE={
     'J56':['boat','willow','lantern','wares'],
     'J70':['boat','willow','lantern','wares'],
     'J72':['tea','wares','willow'],
+    'J80':['tea','wares','willow'],
     'S85':['geese','winter'],
     'S55':['winter','lantern'],
     'S82':['lantern','ice']
@@ -34,7 +35,8 @@ def main(name,out,scale,width,samples,layer):
     cam.data.animation_data_clear()
     cam.data.lens=lens*scale
     cam.data.dof.use_dof=False
-    omitted=HIDE[name] if layer=='behind' else []
+    if layer=='ground' and name!='S85':raise ValueError('Only the axis contains the animated flock')
+    omitted=HIDE[name] if layer=='behind' else ['geese'] if layer=='ground' else []
     changed=[]
     for ob in sc.objects:
         if ob.get('air_effect') or ob.get('weather'):
@@ -82,7 +84,7 @@ if __name__=='__main__':
     parser.add_argument('--scale',default=.8,type=float)
     parser.add_argument('--width',default=1024,type=int)
     parser.add_argument('--samples',default=12,type=int)
-    parser.add_argument('--layer',choices=['full','behind'],default='behind')
+    parser.add_argument('--layer',choices=['full','behind','ground'],default='behind')
     args=parser.parse_args()
     if args.width%16 or not .6<=args.scale<=1.:parser.error('Require a 16:9 width and .6 to 1 focal scale')
     main(**vars(args))
