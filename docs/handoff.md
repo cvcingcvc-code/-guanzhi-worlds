@@ -218,3 +218,5 @@ scripts/cloud.sh web/tools/rebuild.py build/recast --plates build/lights
 ```
 
 在 W43 完成一次独立的六工程重建。第一次调用雁群对照脚本时把刚复制的发行目录当成计算中间目录，找不到它旁边的 flock.json。改从导出目录读姿态元数据，同时核对分发与导出二进制相同。在已完成的六组文件上用 `--verify` 独立再验，[49 项、12,502,250 字节全部一致](../evidence/web/rebuild/W43/check.json)。[雁行记录](../evidence/web/rebuild/W43/flight.json)复核 6,030 个顶点、168 帧五雁的位置及权重。第 84 帧最大顶点误差 0.039 毫米。结果仅涵盖使用现存光照底图、固定依赖和工具链的同机重建。
+
+W53 再从六份已还原的场景、[新东廊与过桥](air.md)和归档的原始光照重建，含两张岸墙补层。完整导出和分开的 `--verify` 都返回 51/51。[12,602,940 字节逐项一致](../evidence/web/rebuild/W53/check.json)，合计含全部六个镜头、两档模型、光照与静帧和雁阵，不含 JS、CSS 和离线影片。[雁群的形变与轨迹](../evidence/web/rebuild/W53/flight.json)再次从 S85 导出。此后 W54、W55 只改取光算法，资源不变。保留 W43 的首次核对作为历史版本。
