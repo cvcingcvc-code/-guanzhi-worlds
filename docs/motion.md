@@ -63,3 +63,5 @@ scripts/cloud.sh scripts/take.py checkpoints/S65.blend build/reel-C --width 1280
 ```
 
 上例先生成运镜最快附近的六帧供回看，再补齐全段。写入顺序不影响编码，完整交付需要 1–168 的全部记录。S55 的独立轨迹亦保存在 [S55](../evidence/v3/S55/trajectory.json)。S65 三维廊下灯具的支点、实光与灯穗见[轨迹和包络](../evidence/v3/S65/)。检查代码保留了静置近灯和炉座的投影近似，相机路径射线与灯具跟随对照相互独立。
+
+已独立读取恢复出的 276,601,003 字节 S65 原始文件，除文件摘要外，[恢复后检查](../evidence/v3/S65/restored-rig.json)和[保存时的检查](../evidence/v3/S65/trajectory.json)逐字段相等。C 实片使用恢复后的文件，后续验证对照 restored-rig.json。

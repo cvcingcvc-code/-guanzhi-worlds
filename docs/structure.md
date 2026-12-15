@@ -31,3 +31,12 @@ scripts/cloud.sh scripts/parts.py build/layers --height 1440 --samples 32
 scripts/cloud.sh scripts/parts.py build/assembled --height 1080 --samples 24 --split 0
 scripts/cloud.sh scripts/audit_frames.py build/layers build/assembled
 ```
+
+## 高清实渲
+
+| 保留原位 | 分层 |
+|---|---|
+| ![](../showcase/breakdown/assembled/bay.png) | ![](../showcase/breakdown/layers/bay.png) |
+| 745×1080，24 样，76.11 秒 | 994×1440，32 样，89.84 秒 |
+
+两图共用 S10 与正交视向，各自按边界取景。为展示构件剥离了殿身、墙体、相邻开间与背景。背面露空、隔扇居后和筒瓦层的缝隙可直接查看。列出的时间是有其他云端渲染并行时的单帧墙钟时间，不能按比例推算独占机器时的速度。原图包含透明通道。
