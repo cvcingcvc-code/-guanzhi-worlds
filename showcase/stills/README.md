@@ -35,3 +35,22 @@ python3 scripts/restore.py S55
 scripts/cloud.sh scripts/plates.py checkpoints/S55.blend build/gallery --mode beauty --frame 84 --width 1920 --samples 36 --bounces 4
 scripts/cloud.sh scripts/audit_frames.py build/gallery
 ```
+
+### C · 宫灯初上
+
+[下载 1920×1080 原图](snow/C/C-lantern.png) · [原始参数](snow/C/run.json) · [可编辑 S68](../../docs/snapshots/S68.json) · [像素与构件对应](snow/C/surfaces.json)
+
+![六方宫灯、窗棂、铜炉与雪地](snow/C/C-lantern.png)
+
+镜头贴着承霁殿前檐向东看。第一盏宫灯的梅纹与穗子在门扇的暗部前停住，第二盏开始与暖窗相叠。沿一侧扫开的湿石板，能看到炉脚、雪堆、石础和栏杆在不同距离的遮挡。柱漆上宽亮带和铜箍的窄反光都能辨认。檐下斗栱最深处仍偏暗，远排灯具的规律性较强。
+
+放大后重点回查了最右侧柱间竖向亮隙和阶旁暗色小面。按左上角为原点，像素 (1602,405) 与 (1609,405) 分别命中距相机约 55.08 m 和 61.08 m 的檐柱，中间的 (1605,405) 从开间边缘直接见天。右下的 (1726,795)、(1726,804) 都命中第三层阶石，(1665,1018) 落在后补的镶面石。中间的反光窄条在格心和门框上。抽样用镜头中心射线，不能推断离焦、反射来源或遮挡边缘的每个像素。
+
+S68 第 84 帧，38.41 mm，f/3.78，焦点约 18.96 m，40 样、4 次反弹，静帧关闭快门模糊。并行作业中单张墙钟时间 2334.89 秒，峰值 RSS 5248.34 MiB，PNG 2,716,200 字节。
+
+```bash
+python3 scripts/restore.py S68
+scripts/cloud.sh scripts/plates.py checkpoints/S68.blend build/porch --mode beauty --frame 84 --width 1920 --samples 40 --bounces 4 --no-blur
+scripts/cloud.sh scripts/audit_frames.py build/porch
+scripts/cloud.sh scripts/pick_surface.py checkpoints/S68.blend build/porch build/surfaces.json 84 1599,405 1602,405 1605,405 1609,405 1602,459 1726,795 1726,804 1734,802 1720,818 1698,820 1027,542 1021,543 1018,541 1201,423 674,387 825,352 1228,815 1665,1018 1358,735 1159,559 1463,200
+```

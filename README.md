@@ -6,9 +6,9 @@
 
 [高清静帧](showcase/stills/) · [结构拆解](docs/structure.md) · [材质拆解](docs/materials.md) · [S70 中轴雁行](docs/snapshots/S70.json) · [S68 灯廊](docs/snapshots/S68.json)
 
-| 西城台 · 高清 | 承霁殿灯廊 · 试拍 |
+| 西城台 · 高清 | 承霁殿灯廊 · 高清 |
 |---|---|
-| ![](showcase/stills/snow/B/B-gallery.png) | ![](evidence/v3/S68/C-lantern-0082.png) |
+| ![](showcase/stills/snow/B/B-gallery.png) | ![](showcase/stills/snow/C/C-lantern.png) |
 
 | [引凤与琉璃](docs/snapshots/S80.json) | [同模材质](docs/materials.md) |
 |---|---|

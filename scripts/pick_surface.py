@@ -1,0 +1,60 @@
+"""Identify the surface in the centre of a logged pinhole pixel. Lens blur and post are excluded."""
+import argparse,json
+from pathlib import Path
+from studio import bpy,sha,reopen
+from meshkit import V
+
+
+def trace(asset,folder,pixels,frame):
+    manifest=json.loads((folder/'run.json').read_text())
+    if sha(asset) not in (manifest.get('input_sha256'),manifest.get('sha256')):
+        raise ValueError('Use a matching production asset')
+    rows=[json.loads(s) for s in (folder/'frames.jsonl').read_text().splitlines()]
+    image,=[r for r in rows if r['frame']==frame]
+    if sha(folder/image['image'])!=image['sha256']:raise ValueError('Mismatched image receipt')
+    sc=reopen(asset.resolve())
+    sc.frame_set(frame)
+    w,h=image['size']
+    sc.render.resolution_x,sc.render.resolution_y=w,h
+    sc.render.resolution_percentage=100
+    bpy.context.view_layer.update()
+    camera=sc.camera
+    if camera.name!=image['camera'] or list(camera.rotation_euler)!=image['rotation'] or list(camera.location)!=image['eye']:
+        raise ValueError('Changed pose')
+    if camera.data.type!='PERSP' or camera.data.lens!=image['lens']:raise ValueError('Need matched perspective')
+    corners=camera.data.view_frame(scene=sc)
+    xmin,ymin,zmin=map(min,zip(*corners))
+    xmax,ymax,zmax=map(max,zip(*corners))
+    origin=camera.matrix_world.translation
+    dg=bpy.context.evaluated_depsgraph_get()
+    readings=[]
+    for x,y in pixels:
+        if not (0<=x<w and 0<=y<h):raise ValueError('Out of range')
+        d=V((xmin+(x+.5)/w*(xmax-xmin),ymax-(y+.5)/h*(ymax-ymin),zmin))
+        direction=(camera.matrix_world.to_3x3()@d).normalized()
+        hit,where,normal,index,ob,basis=sc.ray_cast(dg,origin,direction,distance=camera.data.clip_end)
+        info=dict(xy=[x,y],hit=hit)
+        if hit:
+            info.update(position=list(where),distance=(where-origin).length,
+                        normal=list(normal),object=ob.name,index=index,
+                        hidden_render=ob.hide_render)
+            if ob.type=='MESH' and 0<=index<len(ob.data.polygons):
+                slot=ob.data.polygons[index].material_index
+                if slot<len(ob.material_slots) and ob.material_slots[slot].material:
+                    info['material']=ob.material_slots[slot].material.name
+        print(x,y,info.get('object','sky'),info.get('material',''),round(info.get('distance',0),2))
+        readings.append(info)
+    return dict(scene=sc.name,asset=sha(asset),image=image['sha256'],frame=frame,size=[w,h],
+               method='perspective centre rays, viewport dependency graph, no DOF or compositor',points=readings)
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('asset',type=Path)
+    p.add_argument('folder',type=Path)
+    p.add_argument('out',type=Path)
+    p.add_argument('frame',type=int)
+    p.add_argument('points',nargs='+',help='x,y in final image from upper left')
+    a=p.parse_args()
+    result=trace(a.asset,a.folder,[map(int,t.split(',')) for t in a.points],a.frame)
+    with a.out.open('x') as fp:print(json.dumps(result,indent=2,ensure_ascii=False),file=fp)
