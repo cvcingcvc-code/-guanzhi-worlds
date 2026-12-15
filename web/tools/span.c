@@ -67,8 +67,8 @@ static inline void triangle(P a,P b,P c,const Screen *s,u32 tint) {
             int step=(int)big(0,a-1);
             start+=step;
             end=x0+(int)small(x1-x0,b+2);
-            u+=step*du;
-            v+=step*dv;
+            // Preserve sequential f32 rounding near fine edges.
+            for(int j=0;j<step;j++){u+=du;v+=dv;}
         }
         int k=y*s->w+start;
         for(int x=start;x<end;++x,++k,u+=du,v+=dv){

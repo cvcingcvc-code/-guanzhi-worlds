@@ -405,3 +405,33 @@ scripts/cloud.sh web/tools/light_pass.py J56 build/radiance/J56sky --layer sky -
 scripts/cloud.sh web/tools/texture.py J56 evidence/web/light/J56sky build/maps/J56sky sky --profile R02
 scripts/cloud.sh web/tools/collect.py J56 build/geo/J56B build/maps/J56B --sky build/maps/J56sky --assets build/check/assets --evidence build/check/logs
 ```
+
+### W34–W35 · 楼檐和灯笼边缘的舍入
+
+![灯廊最右，原版、直接跳过空区、保持原累加次序](../evidence/web/kernel/lantern.png)
+
+轻量档在软件驱动上转得慢，灯廊铜炉旁有亮点，朱柱间有浅竖缝。先在**同一批实景数据、视点与分辨率**下减少无用计算，观察铜炉与柱边有无损失。[首次记录](../evidence/web/kernel/first.json)显示过桥机位在画三角形和表面取光上都要花时间。细长斜面包围盒会扫到大量空像素。
+
+- W34。先按三角形三条边和像素行的相交区间，略放宽左右边界。只处理宽度超过 36 的包围盒，保留原本的逐像素深度测试。右移画面从 583,194 取 107 × 66，按最近邻放大三倍。小图难以察觉，但[铜炉灯廊](../evidence/web/kernel/W34/Lantern/kernel.json)右移时有 18 个像素至少一个颜色分量差了 12 以上，峰值 96。过桥没有这样的差异，中轴一处。不同的浮点累加次序在近共面处会改变取光结果。退回此版。
+- W35。左边界之前保留原来的单精度加法次序，仍跳过越界的逐像素测试和右侧空区。灯廊铜炉边恢复原状。6 镜 × 3 个姿态，核内输出 RGB 全部逐像素相等，覆盖与空洞也没有变化。结论仅覆盖这些姿态。竖缝本来就有，另查来源。
+
+|轻量档 704 × 396|原版毫秒|W35 毫秒|原始测量|
+|---|---:|---:|---|
+|中轴|49.49|40.67|[Axis](../evidence/web/kernel/W35/Axis/kernel.json)|
+|风雪|59.96|51.00|[Gallery](../evidence/web/kernel/W35/Gallery/kernel.json)|
+|灯廊|72.19|68.04|[Lantern](../evidence/web/kernel/W35/Lantern/kernel.json)|
+|东廊|61.84|56.02|[Stern](../evidence/web/kernel/W35/Stern/kernel.json)|
+|过桥|66.16|52.69|[Arch](../evidence/web/kernel/W35/Arch/kernel.json)|
+|茶席|69.73|62.35|[Tea](../evidence/web/kernel/W35/Tea/kernel.json)|
+
+[测试代码](../web/tests/kernel.mjs)在云端 Chromium 156 内记录实际组件的一组 WebAssembly 绘制调用，把同一个几何、纹理、雁群和相机状态复制到另一份内存，分别重放中、左、右，比较 RGBA 中三个颜色通道和深度是否为零。计时在最右端。两个版本各预热 10 次，然后原包与候选各 4 批，每批 6 次，交换先后。表内为 CDP Performance.ThreadTime 的单次均值，含测试指令开销。中轴、灯廊和过桥用旧包配新核，风雪、东廊和茶席用新包配旧核。多项离线工作并发，测试时间有波动。这里只比较内核，尚未包含相机动画、合成上屏和用户输入，不能换算为网页帧率。
+
+```bash
+# 在当前 W35 的发行包中装入 W33 对照，输出 first 为当前、second 为旧核
+git show 28c3299:web/src/span.wasm >build/before-clip.wasm
+node web/tests/kernel.mjs build/check-arch build/before-clip.wasm arch light 704 6
+```
+
+### Web 第七次五轮复盘 · W31–W35
+
+取光和运算误差是不同问题。天空从扩大遮挡检查改成原工程独立取光，保住轮廓。光栅化试跳过空行时，灯廊放大看似一样，逐像素检查抓到小块色差。选 W35，保留原先的数值顺序。下一组回到竖缝、运行中切镜、完整加载与播放检查。
