@@ -1,0 +1,170 @@
+"""A visitor on the bridge, in metres. The silhouette and every parasol rib are geometry."""
+from math import cos,sin,floor
+from random import Random
+from meshkit import bpy,group,Mesh,V,X,Y,Z,TAU,Matrix
+from palette import finish
+from pigments import Surface,scale
+
+
+def deck(y):
+    # Interpolate between the real paver corners in banks.py.
+    k=(y+85)*1.2
+    j=max(0,min(23,floor(k)))
+    u=max(.007,min(.993,k-j))
+    def level(x):return .045+1.46*max(0,1-(x/12.-1)**2)**1.28
+    return level(j+.007)+(level(j+.993)-level(j+.007))*(u-.007)/.986
+
+
+def weave(name,rgb,sheen=.21):
+    m=finish(name,rgb)
+    surface=Surface(m)
+    weave=surface.field(223.,63,2,(1,.64,1.82))
+    yarn=surface.field(18.,-378,3,(1.21,1,.61))
+    col=surface.ramp(yarn,[(.224,scale(rgb,.625)),(.736,scale(rgb,1.344))],-627,33,'绢色')
+    surface.complete(col,weave,yarn,.614,.00038,.341)
+    surface.feed(surface.bs,'Sheen Weight',sheen)
+    return m
+
+
+def garments():
+    return dict(ink=weave('鹤氅 · 黛青',(.0084,.027,.049)),band=weave('镶边 · 缂丝',(.046,.124,.163)),
+             red=weave('油纸 · 朱砂',(.54,.017,.008),.024),thread=weave('束发与流苏',(.219,.011,.007)),
+             fur=weave('披领 · 月白',(.786,.722,.61),.591),plum=weave('瑞梅 · 蕊',(.951,.684,.413),.096),
+             trim=finish('绣线 · 金',(.621,.413,.146),.4,.38),dark=finish('乌木 · 伞顶',(.015,.006,.004),.265),
+             bamboo=finish('伞骨 · 水竹',(.39,.177,.068),.43),hair=finish('发髻',(.014,.009,.009),.44),
+             boot=finish('靴 · 皂',(.018,.012,.011),.551),skin=finish('肤 · 背光',(.45,.246,.164),.634))
+
+
+def figure(o,m,g):
+    """From the back, gazing up. One hand steadies the shaft, the other rests in the left sleeve."""
+    body,coat,silk,trim,hair=Mesh(),Mesh(),Mesh(),Mesh(),Mesh()
+    rng=Random(617)
+    for s in (-1,1):
+        x=.091*s
+        y=.093*s
+        z=deck(o.y+y)-o.z
+        shoe=o+V((x,y,z))
+        body.rod(shoe,shoe+V((-.012*s,.013,.433)),(.054,.077),m['boot'],14)
+        body.ball(shoe+V((.009*s,.059,.046)),(.063,.147,.053),m['boot'],16,9)
+        hip=o+V((.087*s,.003,.876))
+        knee=shoe+V((.012*s,.022,.488))
+        body.tube([shoe+Z*.283,knee,hip],[.071,.086,.122],m['ink'],16)
+        shoulder=o+V((.172*s,.014,1.311))
+        elbow=o+V((s*.206,-.019 if s<0 else .024,1.036))
+        wrist=o+(V((.227,.183,1.122)) if s>0 else V((-.076,.124,.898)))
+        body.tube([shoulder,elbow,wrist],[.104,.102,.081],m['band'],20)
+        body.rod(wrist+(elbow-wrist).normalized()*.039,wrist,.082,m['trim'],22)
+        if s>0:
+            hand=o+V((.248,.185,1.136))
+            body.ball(hand,(.041,.046,.062),m['skin'],16,8)
+            for j in range(4):
+                body.ball(hand+V((-.018,.033,.032-.021*j)),(.033,.013,.012),m['skin'],13,6)
+    body.ball(o+Z*1.104,(.195,.126,.305),m['ink'],22,14)
+    body.rod(o+Z*1.304,o+Z*1.55,.062,m['skin'],20)
+    # Collar compression and a slight wind across the long pleats.
+    def fold(r,h,v,q):
+        a=TAU*q
+        p=h/1.4
+        theta=a+.207*(1-p)+.042*sin(a*7.9+h*2.3)
+        swell=(.16+.84*(1-p)**2)
+        k=1.+swell*(.061*sin(13*theta+.22)+.053*cos(7*theta+1.63)+.033*cos(21*theta+.57)+.073*sin(4*theta))
+        return o+V((r*cos(a)*k+.095*(1-p)**3, v*sin(a)*k-.077*(1-p)**2,
+                    h+.024*(1-p)**3*(sin(5*a+.16)+.423*cos(13*a))+.047*cos(a-.493)*max(0.,p-.9)))
+    hem=[(.36,.111,.27),(.361,.124,.269),(.358,.151,.268),(.353,.196,.262),(.337,.242,.251),
+         (.318,.319,.243),(.286,.522,.196),(.25,.763,.164),(.228,.923,.146),
+         (.247,1.068,.151),(.247,1.219,.163),(.226,1.326,.156),(.196,1.372,.136),
+         (.136,1.403,.094),(.092,1.413,.07)]
+    for j,(u,v) in enumerate(zip(hem,hem[1:])):
+        rows=[]
+        for k in range(5):
+            row=tuple(a+(b-a)*k/4 for a,b in zip(u,v))
+            rows.append([fold(*row,i/152) for i in range(152)])
+        coat.strip(rows,m[['trim','band','ink','band','ink'][min(j,4)]],True,True)
+    for j in (1,4):
+        trim.tube([fold(*hem[j],i/152) for i in range(153)],.0033,m['trim'],5)
+    # The double fall of the collar leaves the bun and gold pin visible.
+    for number in range(2):
+        points=[]
+        for i in range(77):
+            a=TAU*i/76
+            k=.95-.113*number
+            points.append(o+V((.181*cos(a)*k,.144*sin(a)*k,1.383+.06*number+.025*sin(a))))
+        coat.tube(points,.061,m['fur'],12)
+        for k in range(164):
+            d=points[rng.randint(0,75)]
+            coat.ball(d+V((rng.gauss(0,.023),rng.gauss(0,.023),.011+rng.gauss(0,.012))),
+                      (.029,.033,.045),m['fur'],8,5)
+    crown=o+V((-.018,.023,1.576))
+    body.ball(crown+Y*.041,(.083,.087,.111),m['skin'],26,16)
+    hair.ball(crown,(.101,.118,.124),m['hair'],28,18)
+    hair.ball(crown+V((-.014,-.073,.082)),(.083,.073,.076),m['hair'],22,14)
+    trim.rod(crown+V((.126,-.092,.117)),crown+V((-.158,-.067,.081)),.0043,m['trim'],8)
+    trim.ball(crown+V((-.148,-.067,.082)),.014,m['plum'],12,8)
+    for j in range(3):
+        a=crown+V((-.146+.008*j,-.067,.082))
+        trim.rod(a,a-Z*(.063+.018*j),.0017,m['trim'],5)
+        trim.ball(a-Z*(.063+.018*j),.005,m['trim'],7,6)
+    for s in (-1,1):
+        a=crown+V((.045*s,-.104,.066))
+        silk.tube([a,a+V((s*.014,-.034,-.172)),a+V((s*.038,-.075,-.259)),a+V((.08,-.075,-.514))],
+                  [.016,.011,.013,.006],m['thread'],7)
+    for ms,name in [(body,'行旅 · 袖与靴'),(coat,'鹤氅 · 挡风'),(hair,'行旅 · 云髻'),(trim,'行旅 · 簪与织金'),(silk,'行旅 · 发带')]:
+        ms.finish(name,g)
+    return crown
+
+
+def parasol(o,m,g):
+    """Oiled paper on 32 bamboo ribs, with a small spray of plum flowers on one side."""
+    frame,canopy,cord,pattern=Mesh(),Mesh(),Mesh(),Mesh()
+    stem=o+V((.248,.185,1.136))
+    peak=o+V((.14,-.137,2.123))
+    axis=(peak-stem).normalized()
+    u=Y.cross(axis).normalized()
+    v=axis.cross(u)
+    n=32
+    frame.rod(stem-.276*axis,peak,.0132,m['bamboo'],16)
+    frame.rod(stem-.288*axis,stem-.104*axis,.0176,m['dark'],16)
+    frame.rod(peak-.421*axis,peak-.37*axis,.026,m['dark'],16)
+    frame.rod(peak-.058*axis,peak+.063*axis,.034,m['dark'],20)
+    frame.rod(peak+.013*axis,peak+.039*axis,.035,m['trim'],20)
+    frame.ball(peak+.065*axis,.022,m['dark'],16,9)
+    def p(t,a,h=0.):
+        # Fraction of radial distance, angle and offset along the handle.
+        sag=.0043*t*(1.-cos(a*n))
+        return peak+.672*t*(u*cos(a)+v*sin(a))+axis*(-.129*t-.077*t*t+h-sag)
+    for j in range(n):
+        a=TAU*j/n
+        frame.tube([p(t/12,a,-.0055) for t in range(13)],.0048,m['bamboo'],7)
+        frame.rod(peak-axis*.412,p(.537,a,-.005),.0036,m['bamboo'],6)
+        cord.tube([p(t/8,a,.0011) for t in range(9)],.00131,m['trim'],5)
+        frame.ball(p(1,a,-.006),(.009,.009,.012),m['dark'],8,5)
+    for t0,t1,mat in [(1.003,.982,'dark'),(.982,.969,'trim'),(.969,.939,'red'),
+                      (.939,.93,'trim'),(.93,.143,'red'),(.143,.09,'trim'),(.09,.026,'dark')]:
+        segments=int(1+18*(t0-t1))
+        canopy.strip([[p(t0+(t1-t0)*j/segments,TAU*i/(5*n)) for i in range(n*5)] for j in range(segments+1)],
+                     m[mat],True,True)
+    for a0,t0,line in [(4.207,.907,.52),(4.291,.782,-.41),(4.126,.83,.031)]:
+        path=[p(t0-.34*k/16,a0+line*k/16+.03*cos(.61*k),.0031) for k in range(17)]
+        pattern.tube(path,[.0054-.00028*k for k in range(17)],m['dark'],6)
+        for f in (5,11,15):
+            base=path[f]
+            for j in range(5):
+                a=TAU*j/5
+                pattern.ball(base+.012*(u*cos(a)+v*sin(a))+axis*.004,.0087,m['plum'],7,5)
+            pattern.ball(base+.009*axis,.0073,m['trim'],6,5)
+    frame.finish('伞 · 竹骨与撑杆',g)
+    canopy.finish('伞 · 油纸与包边',g)
+    cord.finish('伞 · 金线',g)
+    pattern.finish('伞 · 梅枝',g)
+    return dict(ribs=n,peak=list(peak),handle=list(stem),radius_m=.672,axis=list(axis))
+
+
+def install(sc,step):
+    g=group('47 · 望阙 · 桥上独立')
+    m=garments()
+    x,y=1.473,-70.413
+    base=V((x,y,deck(y)))
+    crown=figure(base,m,g)
+    layout=parasol(base,m,g)
+    layout.update(base=list(base),crown=list(crown),variant=step)
+    return layout
