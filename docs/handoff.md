@@ -1,5 +1,7 @@
 # 远程接续 · V2.0
 
+**V3.0 先看[当前进度](../PROJECT_STATE.md)与[总纲](roadmap.md)**。下列 V2.0 和 V1.1 只保留旧版复开步骤，等待确认与旧阶段顺序已失效。
+
 <a name="cloud-v2"></a>
 
 ## Codex Cloud 复开已保存的宫城

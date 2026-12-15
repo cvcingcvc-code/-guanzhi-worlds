@@ -1,0 +1,119 @@
+"""Cloud production runner for original palace and river shots. Use from project root."""
+import argparse, hashlib, json, os, resource, sys, time
+from pathlib import Path
+from restore import ROOT, catalog
+from replay import open_scene, MIST
+sys.path[:0] = [str(ROOT/'scenes'/key) for key in ('v3','snow','imperial','jiangnan')]
+from meshkit import bpy, attach, aim, group
+
+STUDIES = {
+    'Bay': ((2.8,-35,13.6),(0,-18,13.65),50),
+    'Tile': ((3.7,-26,20.8),(0,-21.05,18.15),42),
+    'Lintel': ((-3,-25,15.4),(0,-19,16.4),40),
+    'D': ((-14,-41,11),(0,-15,18.7),42),
+}
+
+def cameras(views):
+    rig=group('09 · 审查机位')
+    for key,(eye,target,mm) in views.items():
+        cam=attach(key,bpy.data.cameras.new(key),rig)
+        cam.location=eye
+        cam.data.lens=mm
+        cam.data.sensor_width=36
+        cam.data.clip_end=2600
+        aim(cam,target)
+    bpy.context.view_layer.update()
+
+def configure(sc,key,opts):
+    sc.camera=sc.objects[key]
+    mist=MIST['S05'].get(key)
+    if mist:
+        sc.world.mist_settings.start,sc.world.mist_settings.depth=mist
+    sc.render.use_compositing=bool(mist) and not opts.clear
+    sc.render.resolution_percentage=100
+    sc.render.resolution_x=opts.width
+    sc.render.resolution_y=round(opts.width*9/16)
+    sc.cycles.samples=opts.samples
+    sc.render.threads_mode='FIXED'
+    sc.render.threads=4
+    sc.render.filepath='//'+key+'.png'
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def reopen(path):
+    bpy.ops.wm.open_mainfile(filepath=str(path),load_ui=False,use_scripts=False)
+    sc=bpy.context.scene
+    if list(bpy.utils.blend_paths(absolute=True,packed=False)) or bpy.data.libraries:
+        raise RuntimeError('Unpacked dependencies')
+    return sc
+
+def capture(sc,folder,stem,log):
+    c=sc.camera
+    path=folder/(stem+'.png')
+    if path.exists():
+        raise FileExistsError(path)
+    sc.render.filepath=str(path)
+    start=time.perf_counter()
+    bpy.ops.render.render(write_still=True)
+    elapsed=time.perf_counter()-start
+    img=bpy.data.images.load(str(path),check_existing=False)
+    size=list(img.size)
+    bpy.data.images.remove(img)
+    assert size==[sc.render.resolution_x,sc.render.resolution_y]
+    mist=sc.world.mist_settings
+    rec=dict(image=path.name, camera=c.name, eye=list(c.location), rotation=list(c.rotation_euler),
+             lens=c.data.lens,shift=[c.data.shift_x,c.data.shift_y],frame=sc.frame_current,size=size,
+             exposure=sc.view_settings.exposure,view=sc.view_settings.view_transform,look=sc.view_settings.look,
+             mist=[mist.start,mist.depth,mist.falloff] if sc.render.use_compositing else None,
+             samples=sc.cycles.samples,seed=sc.cycles.seed,bounces=sc.cycles.max_bounces,
+             denoise=sc.cycles.denoiser if sc.cycles.use_denoising else None,engine=sc.render.engine,
+             device=sc.cycles.device,threads=sc.render.threads,seconds=round(elapsed,3),
+             rss_mib=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024,2),
+             bytes=path.stat().st_size,sha256=sha(path))
+    print(json.dumps(rec),file=log,flush=True)
+    print('FRAME',stem,rec['seconds'],rec['rss_mib'],flush=True)
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('out',type=Path)
+    p.add_argument('shots',nargs='+')
+    p.add_argument('--revision',type=int,default=5)
+    p.add_argument('--width',type=int,default=800)
+    p.add_argument('--samples',type=int,default=6)
+    p.add_argument('--clear',action='store_true')
+    p.add_argument('--save',action='store_true')
+    p.add_argument('--blend',type=Path)
+    opts=p.parse_args()
+    folder=opts.out.resolve()
+    folder.mkdir(exist_ok=False,parents=True)
+    rev=opts.revision
+    start=time.perf_counter()
+    if opts.blend:
+        sc=reopen(opts.blend.resolve())
+    else:
+        sc=open_scene(catalog()['S05-day'][0])
+        cameras(STUDIES)
+        if rev>5:
+            from palace import develop
+            develop(sc,rev)
+            sc.name=f'S{rev:02d} · 万重宫阙'
+    configure(sc,opts.shots[0],opts)
+    meta=dict(args=sys.argv[1:],scene=sc.name,blender=bpy.app.version_string,build=bpy.app.build_hash.decode(),
+              build_seconds=round(time.perf_counter()-start,3))
+    if opts.save:
+        path=folder/f'S{rev:02d}.blend'
+        bpy.context.preferences.filepaths.save_version=0
+        bpy.ops.wm.save_as_mainfile(filepath=str(path),compress=True)
+        sc=reopen(path)
+        assert sc.camera.name==opts.shots[0]
+        meta.update(sha256=sha(path),bytes=path.stat().st_size,reopened=True,external_files=0)
+    print('READY',meta,flush=True)
+    (folder/'run.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2)+'\n')
+    with (folder/'frames.jsonl').open('x') as log:
+        for key in opts.shots:
+            configure(sc,key,opts)
+            capture(sc,folder,key,log)
+
+if __name__=='__main__':
+    main()

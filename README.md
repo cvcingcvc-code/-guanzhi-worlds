@@ -1,5 +1,7 @@
 # 观止·山河 Guanzhi Worlds
 
+**V3.0 自主持续制作**　[当前成果和恢复入口](PROJECT_STATE.md) · [制作总纲与变更](docs/roadmap.md)。S05 方向已确认，下面保留 P2 历史评审。
+
 《雪落京华》和《烟雨江南》是两组可编辑的国风三维毕业创作。长期目标包括 Cycles 影像、双景 Web 体验、第三方嵌入，以及可复用的开源工程和求职作品集。
 
 **接续入口**　[项目进度与阶段验收](docs/roadmap.md) · [创作方向与用户反馈](docs/vision.md) · [执行边界](AGENTS.md) · [远程恢复](docs/handoff.md)
