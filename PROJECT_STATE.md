@@ -20,5 +20,5 @@ scripts/setup-cloud.sh S85 S55 S82 S95 S100 S105P J83 J90 J133 J134 J139P J132P
 python3 scripts/take_status.py build/reel-A build/reel-B build/reel-C3 --verify
 ```
 
-2. [雪景三镜](docs/motion.md)云端续算 A、C3，B 的原片 168 帧已经核过，T04 印片审核中。A、C 用 T05、T02 印片，C 与 C2 的旧石阶有问题。以 [江南接片表](docs/motion-river.md#分段回读)和验证过的实收帧为准。J133 实收 1–120 帧，已核[柳和肩头](docs/motion-river.md#东廊--在六张连续原图上复查)，用 R02，J134 用 R04。[J90 茶席](docs/motion-river.md#隔水问茶--十段合成七秒) 168 帧已完成 R02，十段、九处接缝和首尾已核。同一轨不混用不同项目。
+2. [雪景三镜](docs/motion.md)云端续算 A、C3，B 的原片 168 帧已经核过，T04 印片审核中。A、C 用 T05、T02 印片，C 与 C2 的旧石阶有问题。以 [江南接片表](docs/motion-river.md#分段回读)和验证过的实收帧为准。J133 实收 1–120 帧，已核[柳和肩头](docs/motion-river.md#东廊--在六张连续原图上复查)，用 R02，J134 实收 1–26 帧，用 R04。[J90 茶席](docs/motion-river.md#隔水问茶--十段合成七秒) 168 帧已完成 R02，十段、九处接缝和首尾已核。同一轨不混用不同项目。
 3. [24 秒拆解 E05](docs/making.md) 576 帧试剪完成。C 印片后用两套调色原图复剪，再测从 Git 单独重建。六条运镜各核 168 帧。复查材质与接缝，合成 45 秒展示短片与可移位的四轨 Blender 剪辑工程。更新网站、实测、答辩和求职版，验证交付与恢复。历史交接细节见[上版记录](https://github.com/cvcingcvc-code/-guanzhi-worlds/blob/55c411b1b7a71b33d88b01aa90c82fe72d461b0f/PROJECT_STATE.md)。
