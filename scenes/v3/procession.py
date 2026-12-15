@@ -285,5 +285,5 @@ def install(sc,variant):
         freeze()
     if variant>=10:
         from endcap import install as close_hip
-        close_hip(ridge,m)
+        close_hip(ridge,m,variant>=12)
     sc['ridge_figures']=variant

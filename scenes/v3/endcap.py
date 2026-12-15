@@ -5,7 +5,7 @@ from roof import Pitch
 from procession import curve
 
 
-def install(ridge,m):
+def install(ridge,m,detail=False):
     import bmesh
     p=Pitch()
     t=-.224
@@ -55,6 +55,9 @@ def install(ridge,m):
         body.face(tuple(range(last-48,last)),m[key])
     def bead(points,key='topaz',n=12):
         pts=curve(points,5)
+        if detail:
+            pts=[(a,b,min(c,.29)+max(0,c-.29)*.707,d*(.76 if c>.30 else 1))
+                 for a,b,c,d in pts]
         lace.tube([at(a,b,c) for a,b,c,d in pts],[max(.0009,d) for a,b,c,d in pts],m[key],n)
     bulb([(-.177,-.027,.221,.286),(-.131,-.021,.32,.405),(-.074,-.018,.352,.437),
           (.033,-.012,.358,.439),(.136,-.023,.34,.411),(.217,-.058,.304,.338),
@@ -79,10 +82,10 @@ def install(ridge,m):
             for i in range(16):
                 phase=-.49+i*.408
                 r=.115-.0054*i
-                a=.073+pull*r*cos(phase)
+                a=(.006 if detail else .073)+pull*r*cos(phase)*(.52 if detail else 1.)
                 zz=z0+r*sin(phase)
-                wall=(.35-.22*max(0.,a-.075))*max(0.,1-((zz+.02)/.437)**2)**.5
-                controls.append((a,side*wall,zz,.004+.013*sin(i/15*pi)))
+                wall=((.358 if detail else .35)-.22*max(0.,a-.075))*max(0.,1-((zz+.02)/.437)**2)**.5
+                controls.append((a,side*wall,zz,.004+(.007 if detail else .013)*sin(i/15*pi)))
             bead(controls,'topaz',10)
         bead([(.111,.258*side,.204,.011),(.192,.273*side,.092,.021),
               (.204,.31*side,-.041,.019),(.174,.28*side,-.221,.02),(.065,.227*side,-.354,.005)],'honey')
@@ -95,4 +98,8 @@ def install(ridge,m):
     lace.ball(at(.265,0,-.1),.049,m['honey'],24,14)
     ob=body.finish('压座 · 闭口筒',g)
     ob['replaced_vertices']=len(isolated)
-    lace.finish('压座 · 卷云与翻瓣',g)
+    edge=lace.finish('压座 · 卷云与翻瓣',g)
+    if detail:
+        from rime import cover
+        bpy.context.view_layer.update()
+        cover(ob,g,1.13,[edge])

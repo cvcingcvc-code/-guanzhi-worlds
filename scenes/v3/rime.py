@@ -5,10 +5,15 @@ from meshkit import Mesh,V,X,Y,Z,cos,sin,TAU,group,bpy
 from math import floor,ceil
 
 
-def cover(ob,g,thick):
+def cover(ob,g,thick,more=()):
     mesh=ob.data
     vertices=[ob.matrix_world@v.co for v in mesh.vertices]
-    bvh=BVHTree.FromPolygons(vertices,[list(p.vertices) for p in mesh.polygons])
+    indices=[list(p.vertices) for p in mesh.polygons]
+    for prop in more:
+        offset=len(vertices)
+        vertices.extend(prop.matrix_world@v.co for v in prop.data.vertices)
+        indices.extend([offset+i for i in face.vertices] for face in prop.data.polygons)
+    bvh=BVHTree.FromPolygons(vertices,indices)
     x,y,z=zip(*vertices)
     pitch=.0094
     z0=max(z)+.05
