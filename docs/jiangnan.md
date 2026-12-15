@@ -485,3 +485,39 @@ scripts/cloud.sh scripts/river.py build/tea-lamp J-after --id J83 --revision 83 
 ![第 84 帧，左为 J70，右为 J82](../evidence/jiangnan/J82/hd/stone.png)
 
 逐项对照 J70 与 J82 第 84 帧的高清拍摄日志，除了计时、内存和文件信息之外均相同。R04 展示版从 1012,294 截取 398 像素见方。船篷到券石上一道斜向亮痕消失，拱内的石纹更加连续，船灯还能看清纸肋。近景水面仍有一块亮倒影，位置在船下方，未遮住橹叶。保留 J82，与茶席采用同一套灯光修正。
+
+## J84–J86 · 窗前有声，桥下舟来
+
+茶席静帧中，船身停在画面的右侧，壶口对着船灯，左近右远。把[原工程](snapshots/J83.json)直接播放，第一帧船灯已经到桥中，末帧舟子几乎出了画面。镜头没动、船和接下来的过桥镜头重复一段水路、视线一直留在壶上。先解决时空关系。以下均为 480 × 270、4 样、3 次反弹、种子 3527，原光、26.452 mm、f/4.67、原始 AgX。工程按 J83 和下方命令恢复，J83 高清展图单独保留。
+
+|版本|第 1 帧|第 84 帧|第 168 帧|
+|---|---|---|---|
+|J83 直接播放|![窗](../evidence/jiangnan/J83-start/J-after-0001.png)|![茶](../evidence/jiangnan/J83-start/J-after-0084.png)|![船尾](../evidence/jiangnan/J83-start/J-after-0168.png)|
+|J84 退轨，焦点随壶|![被格扇遮住](../evidence/jiangnan/J84/J-after-0001.png)|![露船头](../evidence/jiangnan/J84/J-after-0084.png)|![灯色散开](../evidence/jiangnan/J84/J-after-0168.png)|
+|J86 移轨，转焦|![茶具](../evidence/jiangnan/J86/J-after-0001.png)|![提梁](../evidence/jiangnan/J86/J-after-0084.png)|![篷灯](../evidence/jiangnan/J86/J-after-0168.png)|
+
+- **J84** 将中间帧的舟站由 −8.28 米提前到 −12.77 米。船体、桨叶、船灯与水迹一起移动。摄影机从侧前方退到窗边，靠近画框的壶嘴逐渐让出拱下水面。第 84 帧右边才露出船头，收镜时船未驶出拱洞。问题是起镜的窗格穿过壶，结尾焦点仍留在前景，杯托离底边太近。
+- **J85** 保留 J84 机位，先看叙事能否交给船灯。取第 86–147 帧的平滑曲线，在屈光度空间插值，目标逐帧从壶盖到随船移动的舱外灯。焦距固定，焦平面沿光轴移动。在末帧对比，纸灯的两侧、篷面竹筋和船舷利落许多，壶身小刻纹收进焦外，中段有两边都偏软的时刻。保留转焦，需处理窗格与下沿。
+
+|第 116 帧，1.351 米|第 147 帧，9.361 米|第 168 帧，9.059 米|
+|---|---|---|
+|![半途](../evidence/jiangnan/J85/J-after-0116.png)|![灯起](../evidence/jiangnan/J85/J-after-0147.png)|![合焦](../evidence/jiangnan/J85/J-after-0168.png)|
+
+### 第三十七次复盘 · 光也得留在拱内
+
+J81–83 去掉补光穿出石拱的亮面，原有船夫轮廓与篷灯得以保留。J84–85 从固定近景找到接过桥的动作，焦点顺着壶嘴指向船灯。比较[真实同秒片段](motion-river.md#j82-同一秒复验)与静帧可见，单张检查漏掉了拱内白角，试拍首尾也未说明窗框穿模的具体位置。下一步先沿真实轨道逐帧检查固体，再调杯口白气与转焦速度。
+
+**J86** 优先从结构上避让窗棂。把整条轨道向水面移 107 毫米，起点看高 14 毫米，终点看低 29 毫米。首帧茶具与格扇完全分离，末帧接近杯托底部的木色多出一线，水面反光留在船下。代价是尾帧右侧船头靠边，近柱刚好落在壶嘴后。中间帧白气细，和柱色过近，继续检查。取 J86 轨道。
+
+[窗口几何测试](../scripts/tea_clearance.py)在 J83 的实际固定窗格和槛窗上逐段测两条候选轨道，并按 13 × 9 的视锥取样检查近裁面。J84 在 60 到 61 帧之间穿过一次，最近相距 0.32 毫米，73 帧有射线在近裁面以内遇到窗体。J86 无交叉、无近裁命中，最近相距 80.25 毫米。这里只覆盖西四号屋的两组实物，近裁按离散样点检查。详见[全部 168 帧记录](../evidence/jiangnan/J86/window.json)。
+
+```bash
+python3 scripts/restore.py J83
+scripts/cloud.sh scripts/take.py checkpoints/J83.blend build/J83-start --frames 1,168,84 --width 480 --samples 4 --bounces 3
+for n in 84 85 86;do
+  f=1,168,84
+  if [ "$n" = 85 ];then f=168,116,147;fi
+  scripts/cloud.sh scripts/river.py "build/J$n" J-after --id "J$n" --revision "$n" --width 480 --samples 4 --bounces 3 --sky brook --base J83 --frames "$f"
+done
+scripts/cloud.sh scripts/tea_clearance.py checkpoints/J83.blend build/window-83.json
+```

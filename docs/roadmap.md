@@ -82,3 +82,4 @@
 - 2026-12-16 · P8 [W28–W30 及第六次复盘](realtime.md)，J82 近灯石面与桥后远岸分开取光。P9 [明间工程](snapshots/Mingjian.json)异目录重开，[末帧复算](../showcase/breakdown/mingjian/verify.json)通过。
 - 2026-12-16 · P8 [W31–W33](realtime.md)，过桥与东廊独立渲染天光。证据中保留石望柱虚边、柳丝和远山重影的原始对照。
 - 2026-12-16 · P8 [第七次复盘](realtime.md)，六镜十八个姿态的内核输出一致。P9 [M10 分件复盘](structure.md)，[F05 首次逐帧问题与四档复测](exhibition.md)。P7 东廊已收 1–137 帧。
+- 2026-12-16 · P7 [第三十七次复盘](jiangnan.md)，茶席提前一段水路。[J86](../evidence/jiangnan/J86/J-after-0001.png)起镜完整保留茶壶，收镜转焦船灯。
