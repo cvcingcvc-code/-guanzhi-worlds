@@ -28,3 +28,7 @@ node web/tests/study.mjs build/W01/river.glb build/W01 palette 1024
 ```
 
 只在已授权云端使用新的工作目录。将 fine 换成 light 并改输出文件名得到轻量对照。第三方工具仅按锁定版本安装，不附 node_modules。glTF 格式依据 [Khronos glTF 2.0](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html)，[Three.js](https://github.com/mrdoob/three.js) 和 [Meshoptimizer](https://github.com/zeux/meshoptimizer) 均为 MIT。运行时代码实际依据 npm 包内实现与类型声明。Khronos 校验器、Playwright 和 TypeScript 用 Apache 2.0，esbuild 用 MIT。无外部模型或美术贴图。
+
+### W02 · 河雾与斜光
+
+三项先查水面平、塔楼跳出、桥下与桥面共用一个亮度。对原 GLB 在世界坐标中用面法线、主光与环境填光，远处按实米距离加入蓝灰色空气透视。选[正位](../evidence/web/W02/mid.png)、[左移](../evidence/web/W02/left.png)、[右移](../evidence/web/W02/right.png)。远楼和桥内的后景退开，亮窗清楚了。简化的水纹像平行条，船灯失光，拱石缺少渗水与明暗转折。保留空气透视做新露出表面用的底色，改为把 Cycles 的光色烘到可见表面，专查侧移遮挡。
