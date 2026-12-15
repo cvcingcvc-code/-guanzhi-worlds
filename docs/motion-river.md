@@ -1,0 +1,38 @@
+# 江南 · 轻舟入画
+
+[闭环记录](jiangnan.md) · [东廊 168 帧路径](../evidence/jiangnan/J56/qa/trajectory.json) · [听雨桥 168 帧路径](../evidence/jiangnan/J70/qa/trajectory.json)
+
+## J56 · 中段试片
+
+原生 1280 × 720、24 帧每秒。取第 68–89 帧连续 22 帧，0.917 秒，12 样、3 次反弹，Blender 4.5.17 LTS、Cycles CPU。画面记录临水一侧的廊柱遮住灯后街巷，篷船与岸的夹角缩小。试片目标是决定水纹与固定物细节的处理，不能据此确认七秒全段。
+
+|原镜头|R02 与时序处理|
+|---|---|
+|[源序列直编](../evidence/motion/pilots/J56/source/river-test-raw.mp4)|[展示片](../evidence/motion/pilots/J56/river-test.mp4)|
+|![原](../evidence/motion/pilots/J56/source/surfaces/patches.png)|![调色](../evidence/motion/pilots/J56/surfaces/patches.png)|
+
+每行按自己的峰值取八幅原尺寸邻近格，不同版本的峰值位置可不同。实测 8 个三维锚点在 9 × 9 亮度窗内相对前后帧均值的绝对差，0–255 码值的 95 分位，含编解码、运动和灯光变化。桥额 0.66 → 0.38、系舟桩 2.59 → 2.10、右阶 2.07 → 1.39。茶寮木牌 1.61 → 1.64 略有回退，没看到边缘重叠。整体相邻图平均亮度变化的峰值也略升，0.134 → 0.157。镜头位移约 0.313 米，速度 0.322–0.393 米每秒，固定曝光 0.561，时间戳与相机记录检查通过。看[轨道与码流](../evidence/motion/pilots/J56/check.json)、[颜色与时基](../evidence/motion/pilots/J56/decode.json)、[双份校对](../evidence/motion/pilots/J56/receipt.json)、[原始锚点](../evidence/motion/surfaces/anchors/J56.json)、[点位测量](../evidence/motion/pilots/J56/surfaces/patches.json)。
+
+![十二幅原始时间点](../evidence/motion/pilots/J56/review/time.jpg)
+
+[局部光流变化](../evidence/motion/pilots/J56/flow.json)最高的位置在第 72 帧下缘船灯倒影。暖色反射随短波分开、收拢，右下角有一组独立扩散的水环。它不固定在像素格上。
+
+![第 68 至 75 帧](../evidence/motion/pilots/J56/review/motion.png)
+
+## 云端取回
+
+使用已有授权的标准 GitHub 托管 Ubuntu 机器，每次只跑一个片段。每一帧都由 Cycles 独立渲染，传输临时使用无损 RGB 编码，按解码后的每帧像素 SHA-256 对照原图。恢复 PNG 时容器压缩及元数据会变，原始文件摘要与 RGB 摘要各自保留。片段按实际回收量记录，未用运动估计补帧。每段对应的 remote.json 给出运行号、代码 SHA、证据分支快照、工程 SHA 与传输文件摘要。画面记录在快照的 evidence/remote 目录中。取回工具核验来源、原始清单、码流和重存后的像素，遇到已存在的不同帧会拒绝写入。
+
+```bash
+python3 scripts/restore.py J56 J70
+scripts/cloud.sh scripts/receive_clip.py J56 49550615843 1b59ef77f16d755c7eab70a553ca95d7c1d2cb33 build/reel-J56
+python3 scripts/take_status.py build/reel-J56 --verify
+scripts/cloud.sh scripts/pick.py build/reel-J56 build/test-J56 {68..89}
+scripts/print-take.sh build/test-J56 build/test-issue build/test-grade evidence/jiangnan/J56/qa/trajectory.json evidence/motion/surfaces/anchors/J56.json R02 river-test 68 22
+```
+
+## 分段回读
+
+|镜头|实收帧|回读与逐帧摘要|
+|---|---|---|
+|东廊 J56|68–89|[49550615843](../evidence/motion/transfers/J56/49550615843/remote.json)|

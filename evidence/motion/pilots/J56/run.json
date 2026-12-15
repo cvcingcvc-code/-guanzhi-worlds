@@ -1,0 +1,171 @@
+{
+  "args": [
+    "checkpoints/J56.blend",
+    "/home/runner/work/_temp/take",
+    "--frames",
+    "68:100",
+    "--width",
+    "1280",
+    "--samples",
+    "12",
+    "--bounces",
+    "3",
+    "--limit-seconds",
+    "1300"
+  ],
+  "settings": {
+    "J-stern": {
+      "revision": 56,
+      "fps": 24,
+      "grey": false,
+      "sky": "brook",
+      "weather": {
+        "key": "Brook",
+        "sky": [
+          0.213,
+          0.319,
+          0.377
+        ],
+        "elevation": 27.63,
+        "azimuth": -30.87,
+        "direct": [
+          1.0,
+          0.709,
+          0.428
+        ],
+        "power": 2.784,
+        "size": 13.07,
+        "EV": 0.561,
+        "high": [
+          0.088,
+          0.179,
+          0.273
+        ],
+        "horizon": [
+          0.954,
+          0.88,
+          0.753
+        ],
+        "depth": 0.01854,
+        "roll": 49.66,
+        "veil": [
+          0.356,
+          0.569,
+          0.636
+        ]
+      },
+      "cut": 5.86,
+      "station": 0,
+      "base": "J50",
+      "source_sha256": "05d3482a9082cf1262d93150121b6dcd562a1d2632fc97075f57f1a25a5f6810",
+      "dolly": "J-stern"
+    }
+  },
+  "input_sha256": "4f671ea3838968396d2419777b9fa40f679d98f5f45efc2624763eb861354232",
+  "scene": "J56 · 烟雨江南",
+  "blender": "4.5.17 LTS",
+  "build": "2f5ec98689b8",
+  "camera": "J-stern",
+  "range": [
+    1,
+    168
+  ],
+  "fps": 24.0,
+  "size": [
+    1280,
+    720
+  ],
+  "samples": 12,
+  "bounces": 3,
+  "seed": 3527,
+  "exposure": 0.5609999895095825,
+  "selection": {
+    "source": "build/reel-J56",
+    "frames": [
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89
+    ]
+  },
+  "finishing": {
+    "version": "R02",
+    "proof": null,
+    "still": false,
+    "parameters": {
+      "mix": 0.4,
+      "gate": 20.0,
+      "limit": 8.0,
+      "protection": 0.71,
+      "curves": [
+        [
+          2,
+          11,
+          32,
+          60,
+          101,
+          158,
+          209,
+          243,
+          255
+        ],
+        [
+          4,
+          16,
+          39,
+          71,
+          114,
+          166,
+          211,
+          241,
+          254
+        ],
+        [
+          7,
+          20,
+          43,
+          77,
+          121,
+          168,
+          208,
+          235,
+          249
+        ]
+      ],
+      "centre": [
+        0.451,
+        0.476
+      ],
+      "corners": 0.181,
+      "saturation": 0.885,
+      "warm": [
+        1.045,
+        1.006,
+        0.978
+      ]
+    },
+    "pipeline_sha256": "57370cb2baad55600011c26ae21bd63e93e2cc22f74697052258c13c26d0b0ca",
+    "input_log": "d424bd3742381412b317f986c7f0058a6e816bf46646a7ebd72b0b44a60aec1d",
+    "opencv": "4.11.0",
+    "numpy": "1.26.4",
+    "temporal": "DIS medium, cubic, two adjacent samples. Unfiltered endpoints."
+  }
+}

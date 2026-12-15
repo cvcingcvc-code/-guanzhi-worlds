@@ -373,3 +373,19 @@ scripts/cloud.sh scripts/archtop.py checkpoints/J70.blend build/recheck-J70
 ```
 
 用复原的 J70 再查[船头行波](../evidence/jiangnan/J70/qa/wake.json)、[橹与持桨动作](../evidence/jiangnan/J70/qa/scull.json)、[柳枝](../evidence/jiangnan/J70/qa/arbor.json)、[雨线与时标](../evidence/jiangnan/J70/qa/rain.json)、[泊位和麻缆](../evidence/jiangnan/J70/qa/berth.json)，均通过对应检查。上述工程验证与成片的逐帧解码检查各自独立。
+
+### J73–J75 · 雨后的青色
+
+**J73**　[东廊原图](../showcase/stills/river/J56/J-stern.png)远山偏平，水下暗部染绿，茶寮牌匾的暖光与船灯相近。先用固定亮度曲线把雾和墙的颜色推向青绿，单独保护暖窗。看 [R01](../evidence/jiangnan/J73/J-stern.png)，桥洞更亮，船上油灯与水道出现冷暖对比。问题是白粉墙也泛绿，暖灯太橙，暗部略灰。
+
+**J74**　保持同一次 Cycles 原始曝光，收回 R01 的暖色放大，降低绿色中间调，将明度低端分成微蓝的水和偏褐的木。边角收光中心略向左。[R02](../showcase/stills/river/J56print/J-stern.png)保留了灯下方几段橙色，桥洞反而可以见到更蓝的水雾。白墙还带天光色，亮部暖灰，比 R01 的全景发青协调。保留此版，船头的暗处仍需在动态里看。
+
+|Cycles|R01|R02|
+|---|---|---|
+|![原](../showcase/stills/river/J56/J-stern.png)|![青绿](../evidence/jiangnan/J73/J-stern.png)|![蓝灰](../showcase/stills/river/J56print/J-stern.png)|
+
+**J75**　从[未调色的 22 帧](../evidence/motion/pilots/J56/source/river-test-raw.mp4)看桥檐和木纹轻闪，灯影随水纹断开，篷骨在低亮处很细。先将本帧与前后两幅按运动对齐，只取速度接近、差异有限的同一块面，减轻连续低采样时的跳动。高反差细线与水面不一致处保留本帧。叠用 R02 得到[试片](../evidence/motion/pilots/J56/river-test.mp4)。[实帧检查](motion-river.md)里木牌仍有轻微变化，石桥题额、麻缆和踏步较稳定。此段不含片头、片尾。保留整条轨道渲染，完成后单独复评接缝。
+
+### 第三十五次复盘 · 蒸汽和灯影
+
+J71、J72 保留独立测雾，茶不需要再加白色亮点。J73、J74 用一张底片分别看偏青和蓝灰，在两种显示尺度下选 R02。J75 的八处局部没有明显重影，湿石上微弱反射和水波的颜色没有变成同一片黑。下一步用过桥和茶席各自的原图比较，色调取舍按镜头决定。网页与离线分开[审图](realtime.md)。
