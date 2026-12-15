@@ -128,3 +128,5 @@ scripts/cloud.sh scripts/clothqa.py build/west-gable/cloth-qa.json
 **J26 · 西四一间**　原茶铺的门只是亮片，地台与岸石断开，窗棂整面一个式样。先把这间挖空，换双层推扇、三扇格窗、横披、槛墙和低石阶，室内做铺板、穿堂与后架。固定[茶铺](../evidence/jiangnan/J26/J-tea.png)和[河埠](../evidence/jiangnan/J26/J-quay.png)，从门缝能看见后架，开门一侧的拉环和两边格心能分开。[东廊](../evidence/jiangnan/J26/J-back.png)左侧却损失了一片有用的暖反射，右窗和店内都太空。先用檐下低灯测试水面。
 
 **J27 · 枕河茶寮**　J26 推门后损失水中灯火，架上空置，檐下没有可以识别的店面。先在檐下悬两盏朱纸灯，补原创店号和盛茶陶罐，四字从右至左。试装时茶罐脚本先取用了还未建立的船木材质，已换成独立的陶色，失败时没有成图。[近看](../evidence/jiangnan/J27/J-tea.png)能见白罐与一排小坛，[从河埠](../evidence/jiangnan/J27/J-quay.png)看招牌轮廓尚能分开。[东廊](../evidence/jiangnan/J27/J-back.png)水面左下重新接住一点暖反射。右灯与墙面略贴，门前缺使用痕迹。
+
+**J28 · 雨歇**　J27 的台阶两边没有生活尺度，窗下缺阴影，右窗空。屋檐下放榉木小案、矮凳、提梁壶、三盏和高低一叶兰。[正面](../evidence/jiangnan/J28/J-tea.png)两边压住了门槛高差，仍有完整的登阶空位。[侧面](../evidence/jiangnan/J28/J-quay.png)不抢行船位置，近岸整排长窗却过于简单。[靠近壶嘴](../evidence/jiangnan/J28/J-pour.png)能看出小件和格扇之间的距离，板面光滑、缺木纹的问题暴露得更明显。先用这一组门窗的分件方式做相邻住家。

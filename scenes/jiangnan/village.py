@@ -127,6 +127,9 @@ def build(b,g,m,revision):
             if revision>=27:
                 from .tea import inn
                 inn(b,g,m)
+            if revision>=28:
+                from .stalls import terrace
+                terrace(b,g,m)
         else:shell.block((0,.5*(front+d),.5*(ceiling+floor)),(w,d-front,ceiling-floor),m['wall'])
         wood.block((0,front-.037,ceiling-.214),(w+.11,.246,.228),m['timber'])
         if upper:
