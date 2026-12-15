@@ -3,6 +3,7 @@ import argparse, hashlib, json
 from pathlib import Path
 from PIL import Image
 import cv2
+from bt709 import Reader,DECODER
 
 
 def strip(folder, stem, subject, lo, hi, ncols, size, track=None, index=None):
@@ -35,7 +36,7 @@ def strip(folder, stem, subject, lo, hi, ncols, size, track=None, index=None):
     else:
         raise ValueError('Unrecognized subject')
     # Sequential decoding, even for input with B-frames and a nonzero start number.
-    stream=cv2.VideoCapture(str(movie))
+    stream=Reader(movie,hi-check['first_frame']+1)
     n=min(hi-lo+1,ncols)
     result=Image.new('RGB',(n*dx+(n-1)*2,(1+(hi-lo)//n)*(dy+2)-2),(15,15,15))
     cells=[]
@@ -53,7 +54,7 @@ def strip(folder, stem, subject, lo, hi, ncols, size, track=None, index=None):
             cells.append(dict(frame=f,xy=rows[f],crop_px=[left,top,dx,dy]))
     finally:stream.release()
     return result,dict(movie_sha256=check['sha256'],subject=subject,index=index,columns=n,
-                       cv2=cv2.__version__,cells=cells)
+                       cv2=cv2.__version__,decoder=DECODER,cells=cells)
 
 
 if __name__=='__main__':

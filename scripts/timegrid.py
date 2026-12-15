@@ -4,6 +4,7 @@ from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
 from review_track import strip
 import cv2
+from bt709 import Reader,DECODER
 import numpy as np
 
 
@@ -36,7 +37,7 @@ def contact(folder,target,cell=320):
     sheet=Image.new('RGB',(step[0]*3+13,4*step[1]+16),'#10171b')
     font=ImageFont.load_default(size=13)
     draw=ImageDraw.Draw(sheet)
-    stream=cv2.VideoCapture(str(movie))
+    stream=Reader(movie,n)
     cv2.setNumThreads(2)
     table=[]
     severe=peaks['brightness']
@@ -70,7 +71,7 @@ def contact(folder,target,cell=320):
     start=max(1,min(mid-4,n-7))+first-1
     shots,roi=strip(folder,movie.name,'hotspot',start,start+7,4,(min(176,w),min(126,h)))
     shots.save(target/'motion.png')
-    payload=dict(movie_sha256=proof['sha256'],frames=table,local_peak=roi,
+    payload=dict(movie_sha256=proof['sha256'],frames=table,decoder=DECODER,local_peak=roi,
                  brightest_signed_tile_on_largest_shift=hotspot,peak_indices_one_based=peaks)
     (target/'selection.json').write_text(json.dumps(payload,indent=2)+'\n')
     print(movie.name,peaks,hotspot)

@@ -185,3 +185,32 @@ scripts/cloud.sh scripts/verify_take.py build/C3-pilot steps.mp4 evidence/v3/S82
 scripts/cloud.sh scripts/flow.py build/C3-pilot/steps.mp4 build/C3-pilot/flow.json
 scripts/cloud.sh scripts/take_pair.py build/reel-C2 build/reel-C3 build/C3-pilot/treads.png 82 87 1070 481 1240 605
 ```
+
+## 材质随镜头移动时是否稳定
+
+第 84 帧从画面中心射线拾取六处表面，保留[命中物体、位置与屏幕坐标](../evidence/motion/surfaces/anchors/)。把命中点投影到每帧的实际相机，回到第 84 帧时最大偏差小于 0.0003 像素。跟随每个点取 9×9 像素的子像素采样均值，用 BT.709 亮度系数计算 0–255 码值。表中所列是中间帧与前后帧均值之差的绝对值。每段只有 6 帧、4 个可比较的时刻，只用来定位问题。相机视差、遮挡、雪、金属反光与压缩都会影响结果。
+
+| 画面与文件 | 观察 |
+|---|---|
+| [A 中轴 S70](../evidence/motion/surfaces/S70/patches.png) · [数据](../evidence/motion/surfaces/S70/patches.json) | 泥金窗边在 84 帧达到 1.83，细亮竖线跟着镜头移动。前墙 0.11。低采样下门楣窄边仍易软化。 |
+| [B 风雪 S55](../evidence/motion/surfaces/S55/patches.png) · [数据](../evidence/motion/surfaces/S55/patches.json) | 前门朱墙在 86 帧达到 4.14，旁边各处雪面中最高 2.77。暖窗只有 0.36。 |
+| [C 灯廊 S82](../evidence/motion/surfaces/S82/patches.png) · [数据](../evidence/motion/surfaces/S82/patches.json) | 朱柱 0.46，炉铜 1.24，铺地 1.73。金属上反射的灯带随视点平移，槛窗竖边在高反差处略软。 |
+
+![朱墙原片局部及对应的独立雪层](../evidence/motion/surfaces/S55/wall.png)
+
+上排是连续 82–87 帧的 PNG 原图，下排以相同工程、帧、快门和天气位姿独立渲染雪层的 160×112 裁切。第 86 帧墙前一条斜向雪迹通过采样区。雪层覆盖均值 0.470%，相邻两帧为 0.053% 和 0.059%。原图该点亮度 38.74，相邻帧 34.42 和 34.04。两个峰同时出现，支持飘雪经过的判断。独立通道尚未经深度裁切、虚化与色调变换，无法直接用覆盖率推出合成亮度。[坐标、原图与雪层校验值](../evidence/motion/surfaces/S55/wall.json)可逐项复核。
+
+同一红墙位置，最初直接用 OpenCV 解码第 82 帧得到 27.69，原图为 33.45。改用 FFmpeg 按文件声明的有限范围 BT.709 显式转换到全范围 BGR 得 33.80，六次与原图偏差均小于 0.6。局部彩色证据从本节开始使用该解码方式，见脚本 `bt709.py`。早期截图保留，旧光流仍按原灰度算法定位异常。没有对母片调亮。
+
+复查已存片段无需重新渲染。重建雪层时需要可编辑工程和未压制的原始序列。
+
+```bash
+src=evidence/motion
+data=$src/surfaces
+scripts/cloud.sh scripts/material_motion.py "$src/S70pilot" "$data/S70/trajectory.json" "$data/anchors/test.json" build/test-points
+scripts/cloud.sh scripts/material_motion.py "$src/S55" evidence/v3/S55/trajectory.json "$data/anchors/B.json" build/wall-points
+scripts/cloud.sh scripts/material_motion.py "$src/S82" evidence/v3/S82/restored-trajectory.json "$data/anchors/C.json" build/stair-points
+scripts/cloud.sh scripts/pick_surface.py checkpoints/S55.blend build/reel-B build/b-points.json 84 641,627 965,389 383,294 557,375 365,486 811,654
+scripts/cloud.sh scripts/snowcheck.py checkpoints/S55.blend build/wall-layers --frames 82:87 --crop 560 568 720 680
+scripts/cloud.sh scripts/snow_event.py build/reel-B build/wall-layers build/wall-points/patches.json build/wall-layers/wall.png
+```
