@@ -24,7 +24,7 @@ def record(src,dest,entry):
     if src.stat().st_size!=entry['bytes'] or digest(src)!=entry['sha256']:raise ValueError('Changed source '+str(src))
     link(src,dest)
 
-def collect(name,geometry,maps,assets,evidence):
+def collect(name,geometry,maps,assets,evidence,detail=None):
     target=assets/NAMES[name]
     archive=evidence/name
     snapshot=read(Path('docs/snapshots')/(name+'.json'))
@@ -43,8 +43,10 @@ def collect(name,geometry,maps,assets,evidence):
     if (geometry/'sightlines.json').is_file():link(geometry/'sightlines.json',archive/'sightlines.json')
     eye=None
     if not maps:return
-    for kind in ('poster','front','back'):
-        report=maps/(kind+'.json')
+    layers=[('poster',maps,'poster'),('front',maps,'front'),('back',maps,'back')]
+    if detail:layers.append(('back',detail,'detail'))
+    for kind,folder,slot in layers:
+        report=folder/(kind+'.json')
         info=read(report)
         if info['asset']!=snapshot['sha256'] or info['project']!=name or info['frame']!=84:
             raise ValueError('Incorrect texture '+str(report))
@@ -54,12 +56,13 @@ def collect(name,geometry,maps,assets,evidence):
             raise ValueError('Mismatched projector')
         if eye and eye!=info['rotation']:raise ValueError('Changed viewing direction')
         eye=info['rotation']
-        link(report,archive/report.name)
+        link(report,archive/(slot+'.json'))
         required={kind} if kind=='poster' else {kind,kind+'-light'}
         if set(info['files'])!=required:raise ValueError('Missing texture quality')
         for key,row in info['files'].items():
-            filename=target.name+('' if key=='poster' else '-'+key)+'.webp'
-            record(maps/(key+'.webp'),target.with_name(filename),row)
+            published=key.replace(kind,slot,1)
+            filename=target.name+('' if published=='poster' else '-'+published)+'.webp'
+            record(folder/(key+'.webp'),target.with_name(filename),row)
     print('Verified',name,target)
 
 if __name__=='__main__':
@@ -67,6 +70,7 @@ if __name__=='__main__':
     parser.add_argument('name',choices=NAMES)
     parser.add_argument('geometry',type=Path)
     parser.add_argument('maps',nargs='?',type=Path)
+    parser.add_argument('--detail',type=Path,help='Additional behind-layer folder for one restored mesh')
     parser.add_argument('--assets',type=Path,default=Path('web/assets'))
     parser.add_argument('--evidence',type=Path,default=Path('evidence/web/geometry'))
     collect(**vars(parser.parse_args()))

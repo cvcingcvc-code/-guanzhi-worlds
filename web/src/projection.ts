@@ -1,6 +1,6 @@
 import * as T from 'three'
 
-export type Fill = { texture:T.Texture, scale:number, omitted:string[] }
+export type Fill = { texture:T.Texture, scale:number, omitted:string[], detail?:{name:string;texture:T.Texture} }
 type Maps = {texture:T.Texture,rt:T.WebGLRenderTarget}
 
 /** Render the actual reduced GLB from an offline lens so the two depth tests agree. */
@@ -46,6 +46,7 @@ export function projectBake(gpu:T.WebGLRenderer, scene:T.Scene, camera:T.Perspec
     maps.length=0
     texture.dispose()
     fill?.texture.dispose()
+    fill?.detail?.texture.dispose()
   }
   try{
     const ref=camera.clone()
@@ -58,8 +59,16 @@ export function projectBake(gpu:T.WebGLRenderer, scene:T.Scene, camera:T.Perspec
     lens.updateProjectionMatrix()
     const back=fill?layer(gpu,scene,lens,fill.texture,Math.max(512,Math.floor(width*.67/16)*16),fill.omitted):first
     if(fill)maps.push(back)
+    let detail:{name:string;maps:Maps}|undefined
+    if(fill?.detail){
+      const {name,texture}=fill.detail
+      if(!fill.omitted.includes(name)||!scene.getObjectByName(name))throw new Error('Missing detail mesh')
+      const restored=layer(gpu,scene,lens,texture,back.rt.width,fill.omitted.filter(g=>g!==name))
+      maps.push(restored)
+      detail={name,maps:restored}
+    }
     return {
-      fill:fill?.omitted,
+      fill:fill?.omitted,detail,
       uniforms:{
         uPlate:{value:texture}, uZ:{value:first.rt.depthTexture},
         uBack:{value:back.texture},uBackZ:{value:back.rt.depthTexture},uBackScale:{value:scale},

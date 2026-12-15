@@ -57,6 +57,7 @@ export async function loadWorld(renderer:T.WebGLRenderer|CanvasRenderingContext2
   const variant=small?'-light':''
   const files=[stem+variant+'.glb',stem+'-front'+variant+'.webp',stem+'-back'+variant+'.webp']
   if(id==='axis')files.push('snow/flock.bin')
+  const detailIndex=meta.detail?files.push(stem+'-detail'+variant+'.webp')-1:-1
   const owned:Array<()=>void>=[]
   function dispose(){
     for(const fn of owned.splice(0).reverse())fn()
@@ -99,6 +100,8 @@ export async function loadWorld(renderer:T.WebGLRenderer|CanvasRenderingContext2
     const secondary=await decode(data[2])
     owned.push(()=>secondary.dispose())
     checkCurrent(signal)
+    const detail=detailIndex>=0?await decode(data[detailIndex]):undefined
+    if(detail)owned.push(()=>detail.dispose())
     mark('decodeMaps')
     progress(.83)
     checkCurrent(signal)
@@ -106,9 +109,10 @@ export async function loadWorld(renderer:T.WebGLRenderer|CanvasRenderingContext2
     const gpu=renderer instanceof T.WebGLRenderer?renderer:null
     let material:ReturnType<typeof lightModel>|undefined
     if(gpu){
-      // projectBake takes ownership of both textures, even if target creation fails.
-      owned.splice(-2)
-      const bake=projectBake(gpu,view,lens,primary,small?960:1536,{texture:secondary,omitted:meta.hidden,scale:meta.scale})
+      // projectBake takes ownership of the textures, even if target creation fails.
+      owned.splice(detail?-3:-2)
+      const bake=projectBake(gpu,view,lens,primary,small?960:1536,{texture:secondary,omitted:meta.hidden,
+        scale:meta.scale,detail:detail?{name:meta.detail!,texture:detail}:undefined})
       owned.push(()=>bake.dispose())
       material=lightModel(model,lens,water,bake,meta.fog,small)
       const sky=skyLight(bake)
@@ -126,11 +130,12 @@ export async function loadWorld(renderer:T.WebGLRenderer|CanvasRenderingContext2
       standIn.visible=false
       view.add(actors.flock)
     }
-    const cpu=renderer instanceof T.WebGLRenderer?null:await raster(renderer,model,lens,primary,secondary,meta,weather,actors)
+    const cpu=renderer instanceof T.WebGLRenderer?null:await raster(renderer,model,lens,primary,secondary,meta,weather,actors,detail)
     if(cpu){
       primary.dispose()
       secondary.dispose()
-      owned.splice(1,2)
+      detail?.dispose()
+      owned.splice(1,detail?3:2)
     }
     mark('prepareDepth')
     const camera=lens.clone()

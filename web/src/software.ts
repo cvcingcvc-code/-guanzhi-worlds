@@ -34,7 +34,7 @@ function pixels(texture:T.Texture){
 }
 let compiled:Promise<WebAssembly.Module>|undefined
 export async function raster(ctx:CanvasRenderingContext2D,model:T.Object3D,lens:T.PerspectiveCamera,
-                           front:T.Texture,back:T.Texture,meta:Shot,weather:Drops,actors:Actor|null){
+                           front:T.Texture,back:T.Texture,meta:Shot,weather:Drops,actors:Actor|null,detail?:T.Texture){
   compiled??=WebAssembly.compile(bytes)
   const instance=await WebAssembly.instantiate(await compiled)
   const k=instance.exports as unknown as Kernel
@@ -65,7 +65,8 @@ export async function raster(ctx:CanvasRenderingContext2D,model:T.Object3D,lens:
     const {w,h,bytes}=pixels(texture)
     return {w,h,rgba:put(bytes),z:space(w*h*4)}
   }
-  const hero=lamp(front),aux=lamp(back)
+  const hero=lamp(front),aux=lamp(back),extra=detail?lamp(detail):undefined
+  if(extra&&(extra.w!==aux.w||extra.h!==aux.h))throw new Error('Different auxiliary projections')
   const groups:BufferSet[]=[]
   let largest=0
   function add(geo:T.BufferGeometry,copies:number,kind:number,hidden:boolean,matrix?:T.Matrix4){
@@ -96,7 +97,7 @@ export async function raster(ctx:CanvasRenderingContext2D,model:T.Object3D,lens:
   model.traverse(node=>{
     if(!(node instanceof T.Mesh))return
     const name=node.name
-    const kind=name==='water'?1:name==='geese'?5:name==='boat'?6:name==='willow'?7:0
+    const kind=name==='water'?1:name==='geese'?5:name==='boat'?6:name==='willow'?7:name===meta.detail?8:0
     groups.push(add(node.geometry,1,kind,meta.hidden.includes(name),node.matrixWorld))
   })
   const flock=actors?.flock
@@ -115,6 +116,14 @@ export async function raster(ctx:CanvasRenderingContext2D,model:T.Object3D,lens:
       k.draw(g.pos,g.vertices,g.index,g.faces,scratch,ref,map.w,map.h,fx*map.w*(primary?1:meta.scale),
              lens.near,map.z,0,g.kind,0,0)
     }
+  }
+  if(extra){
+    const g=groups.find(x=>x.kind===8)
+    if(!g?.hidden)throw new Error('Missing detail group')
+    // Share the exact measured occluders. Only add triangles for the recovered group.
+    new Uint8Array(k.memory.buffer,extra.z,aux.w*aux.h*4).set(new Uint8Array(k.memory.buffer,aux.z,aux.w*aux.h*4))
+    k.draw(g.pos,g.vertices,g.index,g.faces,scratch,ref,extra.w,extra.h,fx*extra.w*meta.scale,
+           lens.near,extra.z,0,g.kind,0,0)
   }
   const skyRGB=sky(meta.sky)
   const report=space(16)
@@ -162,7 +171,7 @@ export async function raster(ctx:CanvasRenderingContext2D,model:T.Object3D,lens:
       metrics.calls++
     }
     k.shade(w,h,w*fx,z,color,rgba,relative,toWorld,ref,
-      hero.w,hero.h,hero.rgba,hero.z,aux.w,aux.h,aux.rgba,aux.z,meta.scale,skyRGB,time,rain,...meta.fog,report)
+      hero.w,hero.h,hero.rgba,hero.z,aux.w,aux.h,aux.rgba,aux.z,meta.scale,skyRGB,time,rain,...meta.fog,report,extra?.rgba??0,extra?.z??0)
     const read=new Uint32Array(k.memory.buffer,report,4)
     metrics.primary=read[0]
     metrics.neighbours=read[1]

@@ -352,3 +352,17 @@ J56 横移时右侧漏色、天空矩形接缝、桨后细线都很明显。先�
 scripts/cloud.sh web/tools/light_pass.py J82 build/radiance/J82quay --scale .8 --width 1024 --samples 12 --open-arch
 scripts/cloud.sh web/tools/texture.py J82 build/radiance/J82quay build/quay-light back --profile R04
 ```
+
+### W30 · 船灯后的一块青石
+
+|标准档桥面|轻量档桥面|
+|---|---|
+|![左、右端的灯](../evidence/web/W30Arch/lamp.png)|![左、右端的灯](../evidence/web/W30ArchG/lamp.png)|
+
+从上到下是 W28、W29、W30，左列向左看，右列向右看。灯右边多半圈纸，缆绳后有黑碎点，拱上石栏边还有极细的影。先处理最亮的灯。把 W28 的补图复用于桥石，W29 的补图留给桥后。桥石做深度测试时重新放回这座桥，其他建筑仍隔桥取光。每一处细节只在主层和自己的补层之间选择。石拱的灰面回来了，灯只剩一道纸边，缆绳与暗面能分开。[左拱后的窗柱](../evidence/web/W30Arch/quay.png)没有退回棕色断块，同一右端依次 W28、29、30。保留这个版本。
+
+标准档裁片从 617,251 取 227 × 195，轻量档从 420,162 取 170 × 148。窗柱从 144,148 取 272 × 217。三轮使用同一时间和 W27 姿态。仅过桥镜头增加[一对 WebP](../evidence/web/geometry/J82/detail.json)。[标准档](../evidence/web/W30Arch/browser.json)当次多下载 75630 字节，Wasm 线性内存从 30670848 增至 35389440 字节。[轻量档](../evidence/web/W30ArchG/browser.json)多下载 27718 字节。未计入海报与公共代码。收集 J82 时给 collect.py 加 `--detail` 并指向 W28 的补图目录，其 back 报告仍保留原始生成名，构建按用途映射。
+
+### 第六次五轮复盘 · W26–W30
+
+雨圈保留不规则亮边。茶席和桥洞均跟随最终离线工程，侧移能看见墙后的远岸。连续两轮检视同一个开口，发现靠多藏一组物体不能同时解决前后遮挡，改用分材质选择的两组补图。左右转到边界时，天空仍会露出石栏的虚轮廓。下组先查天空采样。中轴自动运镜另取了[定时序列](../evidence/web/W26Auto/sequence.json)，[雁阵检查图](../evidence/web/W26Auto/see-geese.jpg)可逐格查看队形和檐脊的相对运动。定时取样只用于复现与审图，性能以连续运行测试为准。

@@ -193,10 +193,12 @@ api void shade(int w,int h,float f,const float *depth,const u32 *paint,u32 *fram
           const float *toRef,const float *toWorld,const float *ref,
           int mw,int mh,const u32 *image,const float *first,
           int bw,int bh,const u32 *clean,const float *second,float backScale,
-          int sky,float clock,float rain,float fogStart,float fogGain,float fogLength,u32 *report) {
+          int sky,float clock,float rain,float fogStart,float fogGain,float fogLength,u32 *report,
+          const u32 *detail,const float *detailZ) {
     u32 covered=0,secondHit=0,edgeHit=0,fallback=0;
     const Lamp main={mw,mh,image,first,mw*f/w};
     const Lamp back={bw,bh,clean,second,bw*f/w*backScale};
+    const Lamp restored={bw,bh,detail,detailZ,back.scale};
     for(int j=0;j<h;++j){
         float v=(j+.5f-h*.5f)/f;
         float a=toRef[1]*v+toRef[2],b=toRef[5]*v+toRef[6],c=toRef[9]*v+toRef[10];
@@ -223,6 +225,8 @@ api void shade(int w,int h,float f,const float *depth,const u32 *paint,u32 *fram
             }
             u32 color=paint[k];
             int kind=(color>>24)&63,hidden=color>>31;
+            const Lamp *fill=&back;
+            if(kind==8&&detailZ){fill=&restored;hidden=0;}
             if(kind==5){frame[k]=color|0xff000000u;continue;}
             float u=(i+.5f-w*.5f)/f;
             float x=u*toRef[0]+a+z*toRef[3];
@@ -271,7 +275,7 @@ api void shade(int w,int h,float f,const float *depth,const u32 *paint,u32 *fram
                     first[ix-mw]>limit||first[ix+mw]>limit||
                     first[ix-mw*2-2]>limit||first[ix-mw*2+2]>limit||
                     first[ix+mw*2-2]>limit||first[ix+mw*2+2]>limit){
-                    if(!hidden&&valid(&back,x1,y1,z,.026f))ok=0;
+                    if(!hidden&&valid(fill,x1,y1,z,.026f))ok=0;
                     else if(close&&relight(&main,x0,y0,z,&color)){
                         ++edgeHit;frame[k]=color|0xff000000u;continue;
                     }
@@ -280,9 +284,9 @@ api void shade(int w,int h,float f,const float *depth,const u32 *paint,u32 *fram
             if(ok){
                 ++covered;
                 color=kind==1?water(&main,x0,y0,z,p.x,p.z,clock,rain):linear(&main,x0,y0);
-            }else if(!hidden&&valid(&back,x1,y1,z,.026f)){
+            }else if(!hidden&&valid(fill,x1,y1,z,.026f)){
                 ++secondHit;
-                color=kind==1?water(&back,x1,y1,z,p.x,p.z,clock,rain):linear(&back,x1,y1);
+                color=kind==1?water(fill,x1,y1,z,p.x,p.z,clock,rain):linear(fill,x1,y1);
             }else if(kind!=1&&relight(&main,x0,y0,z,&color)){
                 ++edgeHit;
             }else{

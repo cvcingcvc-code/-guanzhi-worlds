@@ -12,9 +12,9 @@ assert.deepEqual([...ordered].sort(),Object.keys(shots).sort())
 for(const key of ordered)assert.ok(source.scenes[shots[key].scene].shots.includes(key))
 export function confirmLayer(shot,key,layer){
   // Image digest alone cannot catch e.g. using the obscured depth map on a clear projection.
-  assert.equal(layer.scale,key==='back'?shot.scale:1,shot.source+' focal ratio')
+  assert.equal(layer.scale,key==='back'||key==='detail'?shot.scale:1,shot.source+' focal ratio')
   // The axis retains its original silhouettes in the main depth pass. The wider
   // auxiliary bake omits the static flock to expose the rooftops behind it.
-  const expected=key==='back'?shot.hidden:[]
+  const expected=key==='back'?shot.hidden:key==='detail'?shot.hidden.filter(m=>m!==shot.detail):[]
   assert.deepEqual([...layer.omitted].sort(),[...expected].sort(),shot.source+' '+key+' visibility')
 }

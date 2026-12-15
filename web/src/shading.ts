@@ -18,10 +18,14 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
     const kind=node.name==='water'?1:node.name==='lantern'?2:node.name==='hills'?3:node.name==='winter'?4:node.name==='geese'?5:node.name==='boat'?6:node.name==='willow'?7:0
     const prev=Array.isArray(node.material)?node.material:[node.material]
     prev.forEach(mat=>replaced.add(mat))
-    const back=!!bake?.fill&&!bake.fill.includes(node.name)
-    const key=kind+(back?10:0)
+    // Only the exposed near mesh needs the extra projection. Its fragments
+    // still sample at most two depth maps, regardless of how many we built.
+    const restored=bake?.detail?.name===node.name?bake.detail.maps:undefined
+    const override=restored?{uBack:{value:restored.texture},uBackZ:{value:restored.rt.depthTexture}}:{}
+    const back=!!restored||!!bake?.fill&&!bake.fill.includes(node.name)
+    const key=kind+(restored?20:back?10:0)
     if(!shared.has(key))shared.set(key,new T.ShaderMaterial({
-      defines:bake?{HAS_PLATE:1,HAS_FILL:back?1:0,QUICK:light&&kind!==1?1:0}:{},vertexColors:true,side:T.DoubleSide,uniforms:{...uniforms,uKind:{value:kind}},
+      defines:bake?{HAS_PLATE:1,HAS_FILL:back?1:0,QUICK:light&&kind!==1?1:0}:{},vertexColors:true,side:T.DoubleSide,uniforms:{...uniforms,...override,uKind:{value:kind}},
       vertexShader:`
         #ifdef HAS_PLATE
         varying vec4 uvz;

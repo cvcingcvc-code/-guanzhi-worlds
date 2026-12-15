@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url'
 import {join} from 'node:path'
 import {createHash} from 'node:crypto'
 import {execFileSync} from 'node:child_process'
-import {build} from 'esbuild'
+import {shots} from './catalog.mjs'
 import assert from 'node:assert/strict'
 
 const root=fileURLToPath(new URL('..',import.meta.url))
@@ -16,9 +16,7 @@ const digest=buf=>createHash('sha256').update(buf).digest('hex')
 const manifest=await json('dist/manifest.json')
 const plates=await json('../evidence/web/plates.json')
 const font=await json('../evidence/web/lettering.json')
-const {outputFiles}=await build({entryPoints:[join(root,'src/scenes.ts')],format:'esm',write:false,bundle:true})
-const {shots}=await import('data:text/javascript;base64,'+Buffer.from(outputFiles[0].contents).toString('base64'))
-const artwork={},lenses={},films={},sizes={}
+const artwork={},lenses={},films={},studies={},sizes={}
 const copy=async(from,to,sha)=>{
   const buf=await read(from)
   assert.equal(digest(buf),sha,from)
@@ -42,14 +40,8 @@ for(const pair of plates.alignment){
 for(const [id,entry] of Object.entries(shots)){
   const {name,description,scene}=entry
   const file=scene+'/'+id+'.webp'
-  let shot=true
-  if(study&&!manifest[file]&&id==='arch'){
-    // Only used to test the page while the clean-light render is running.
-    const rec=await json('../build/maps/J70/poster.json')
-    await copy('../build/maps/J70/poster.webp','assets/'+file,rec.files.poster.sha256)
-    shot=false
-  }else assert.ok(manifest[file],file)
-  artwork[id]={name,scene,description,shot,src:'./assets/'+file}
+  assert.ok(manifest[file],file)
+  artwork[id]={name,scene,description,shot:true,src:'./assets/'+file}
 }
 for(const [id,name,description] of [
   ['sign','承霁殿','抬头看重檐下的一方匾额，朱柱与蓝绿彩画分出明暗。'],
@@ -60,13 +52,15 @@ for(const suffix of ['-light','']){
   const costs=Object.entries(shots).flatMap(([id,s])=>{
     const name=s.scene+'/'+id
     if(!artwork[id].shot)return []
-    return [['','glb'],['-front','webp'],['-back','webp']].reduce((sum,[side,ext])=>
+    const parts=[['','glb'],['-front','webp'],['-back','webp']]
+    if(s.detail)parts.push(['-detail','webp'])
+    return parts.reduce((sum,[side,ext])=>
       sum+manifest[name+side+suffix+'.'+ext].bytes,id==='axis'?manifest['snow/flock.bin'].bytes:0)
   })
-  assert.ok(costs.length===(study?Object.values(artwork).filter(p=>p.shot).length:6))
+  assert.equal(costs.length,Object.keys(shots).length)
   sizes[suffix?'light':'standard']=[Math.min(...costs),Math.max(...costs)].map(n=>(n/1e6).toFixed(2)).join('–')+' MB'
 }
-async function movie(id,title,directory){
+async function movie(id,title,directory,collection=films){
   const record=await json(directory+'/check.json')
   const src=directory+'/'+record.video
   const dest='films/'+id+'.mp4'
@@ -78,7 +72,7 @@ async function movie(id,title,directory){
   const [n,d]=avg_frame_rate.split('/').map(Number)
   assert.equal(record.count,Number(nb_frames))
   assert.equal(record.fps,n/d)
-  films[id]={title,width,height,src:'./'+dest,frames:record.count,fps:record.fps,seconds:record.count/record.fps,sha256:record.sha256}
+  collection[id]={title,width,height,src:'./'+dest,frames:record.count,fps:record.fps,seconds:record.count/record.fps,sha256:record.sha256}
 }
 await mkdir(join(target,'films'),{recursive:true})
 if(study)await movie('reel','雁过宫门 · 七秒试片','../evidence/motion/S70')
@@ -88,7 +82,16 @@ else{
     await movie(id,artwork[id].name,'../showcase/films/'+key)
   }
 }
-const catalog={artwork,lenses,sizes,films}
+for(const [id,title] of [['joinery','明间拆解'],['skiff','乌篷船拆解']]){
+  const folder='../showcase/films/studies/'+id
+  if(study){
+    try{await read(folder+'/check.json')}catch(e){if(e.code==='ENOENT')continue;throw e}
+  }
+  await movie(id,title,folder,studies)
+  assert.equal(studies[id].frames,48)
+  assert.equal(studies[id].fps,24)
+}
+const catalog={artwork,lenses,sizes,films,studies}
 await writeFile(join(target,'catalogue.js'),Object.entries(catalog).map(
   ([name,value])=>'export const '+name+'='+JSON.stringify(value)+'\n').join(''))
 for(const name of ['index.html','folio.css','folio.js','mark.svg'])await cp(join(root,'site',name),join(target,name))
