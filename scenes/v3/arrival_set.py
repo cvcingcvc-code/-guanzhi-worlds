@@ -172,6 +172,7 @@ def install(sc,step):
     layout=parasol(base,m,g)
     layout.update(base=list(base),crown=list(crown),variant=step)
     if step>=3:layout['bridge']=bridge(sc)
+    if step>=5:layout['bounce']=return_light(base)
     return layout
 
 
@@ -283,3 +284,19 @@ def boots(body,m,shoe,s):
         rows.append(row)
     body.strip(rows,m['boot'],True,True)
     body.rod(shoe+Z*.093,shoe+V((-.012*s,.013,.433)),(.052,.077),m['boot'],21)
+
+
+def return_light(o):
+    from meshkit import lamp
+    g=group('49 · 御桥 · 檐灯回光')
+    target=o+Z*1.396
+    records=[]
+    for tag,rel,rgb,power,width,height in [
+          ('宫门侧 · 绢灯返光',(-4.763,-2.759,2.872),(1.,.664,.434),132.2,2.783,1.421),
+          ('雪岸侧 · 青天光',(4.573,2.482,4.17),(.493,.681,1.),237.,3.194,2.857)]:
+        ob=lamp(g,tag,o+V(rel),rgb,power,width,target)
+        ob.data.shape='RECTANGLE'
+        ob.data.size_y=height
+        records.append(dict(name=tag,position=list(ob.location),target=list(target),energy=power,
+                            width=width,height=height,spectrum=rgb))
+    return records
