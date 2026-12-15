@@ -94,7 +94,7 @@ def canal(b):
 
     b.new('东廊听雨',
         '船灯、桥心和斗笠三处以外，让更多地方留在暗里。透过真实的拱洞看远岸，低机位保留橹划过的整段水面。柳梢和明亮天空相接的地方需要在运动中检查。',
-        ['docs/jiangnan.md','docs/air.md','docs/snapshots/J91.json'],BLACK)
+        ['docs/jiangnan.md','docs/air.md','docs/snapshots/J133.json'],BLACK)
     whole(b,STERN,'烟雨江南    /    倚栏','东廊听雨','廊里只挂一盏近灯，远处一扇亮窗正好落在船夫身后。')
 
     b.new('摇一支长橹',
@@ -108,7 +108,7 @@ def canal(b):
 
     b.new('桨声过拱',
         '回到桥南一侧。桥题从右向左读，檐下暖窗照亮斗笠后方的一小块空气。移动相机时，桥外用于提亮船的光源曾经露进画面，因此同一秒需要复拍。',
-        ['docs/motion-river.md','docs/snapshots/J92.json','evidence/motion/comparison/bridge/comparison.json'],DARK)
+        ['docs/motion-river.md','docs/snapshots/J134.json','evidence/motion/comparison/bridge/comparison.json'],DARK)
     whole(b,BRIDGE,'烟雨江南    /    回首','桨声过拱','拱顶和篷顶一大一小，沿同一方向弯下去。斗笠下的人影刚好经过亮窗。')
 
 

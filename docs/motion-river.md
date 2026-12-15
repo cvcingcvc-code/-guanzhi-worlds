@@ -235,3 +235,23 @@ scripts/cloud.sh scripts/tea_cut.py build/tea-study build/focus-source
 ```bash
 scripts/print-take.sh build/reel-J90 build/pilot-tea build/pilot-grade evidence/jiangnan/J90/qa/trajectory.json evidence/motion/surfaces/anchors/J90.json R02 river-tea 96 24
 ```
+
+## 蓑衣 · 两镜高清回看
+
+J133 和 J134 从证据分支复原工程后，各用第 84 帧、36 样、4 次反弹重新输出 1920 × 1080，保留景深，关闭快门模糊。对照时锁定两版相机位置、旋转、移轴、焦距、随机种子和曝光。画面都是同一位置的原像素。上行看肩头，下两行检查改动以外的位置。[裁切坐标与文件摘要](../evidence/jiangnan/garment/prints/check.json)。
+
+### 东廊 J91 → J133
+
+![肩头、逆光树梢与廊窗](../evidence/jiangnan/garment/prints/M01.png)
+
+此前衣袖的青色在左肩成片露出。修正后草束从领边斜落，肘以下留出抓桨的衣袖。肩膀比原先宽一些，边缘仍在桥洞里的亮雾中。下两行没有看到屋脊或廊柱轮廓发生位移。继续使用 R02。[J133 高清](../showcase/stills/river/J133print/J-stern.png)。
+
+### 听雨桥 J92 → J134
+
+![肩头、桥额与船灯](../evidence/jiangnan/garment/prints/M02.png)
+
+从另一侧能看到袖布在绳圈下露出一道弧线。新版由草束盖住，上臂与袖口之间留出弯曲空间。斗笠下沿仍能辨出脸部侧影。桥额上的刻字、船灯和篷口看不出明显形变。继续使用 R04。[J134 高清](../showcase/stills/river/J134print/J-archway.png)。两张图只验证这一帧。其他姿势的检查归入[整段运动复核](#衣袖与原声同步)。
+
+```bash
+scripts/cloud.sh scripts/air_prints.py build/shoulder-check --series shoulder
+```

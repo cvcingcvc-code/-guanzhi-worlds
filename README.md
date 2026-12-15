@@ -6,9 +6,9 @@
 
 **P7 · [烟雨江南](docs/jiangnan.md)**　[东廊早版运镜](showcase/films/J56/river-stern.mp4) · [三镜接片表](docs/motion-river.md) · [南岸回望](docs/cove.md)
 
-| [东廊听雨](showcase/stills/river/J91print/J-stern.png) | [隔水问茶](showcase/stills/river/J83print/J-after.png) |
+| [东廊听雨](showcase/stills/river/J133print/J-stern.png) | [隔水问茶](showcase/stills/river/J83print/J-after.png) |
 |---|---|
-| ![](showcase/stills/river/J91print/J-stern.png) | ![](showcase/stills/river/J83print/J-after.png) |
+| ![](showcase/stills/river/J133print/J-stern.png) | ![](showcase/stills/river/J83print/J-after.png) |
 
 **P6 · 雪落京华**　[最新接续点](PROJECT_STATE.md) · [风雪轨道与审片](docs/motion.md) · [实图制作日志](docs/production.md) · [S55 可编辑工程](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/3f5844435525c0d9d902b418de2e521a798f7a94/evidence/v3/S55.blend)
 

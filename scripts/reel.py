@@ -13,7 +13,7 @@ from soundscape import measure,HZ,FPS
 
 BOOK=Path('showcase/films')
 ROLL=[('A','S85','T05'),('B','S55','T04'),('C','S82','T02'),
-      ('J90','J90','R02'),('J92','J92','R04'),('J91','J91','R02')]
+      ('J90','J90','R02'),('J134','J134','R04'),('J133','J133','R02')]
 CARD=CUT*len(ROLL)
 MUSIC=BOOK/'soundtrack/wind.flac'
 

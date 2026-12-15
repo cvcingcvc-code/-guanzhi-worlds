@@ -12,8 +12,19 @@ shots={
 }
 
 
-def compare(out,case):
-    left,right,grade,points=shots[case]
+wardrobe={
+    'M01':('J91','J133','R02',[(930,461),(441,6),(1504,357)]),
+    'M02':('J92','J134','R04',[(706,464),(639,131),(1018,596)]),
+}
+shore={
+    'M03':('J117P','J132P','R02',[(984,443),(984,631),(1276,850)]),
+    'M04':('J112P','J132H','R02',[(615,0),(987,0),(1099,689)]),
+}
+groups={'air':shots,'shoulder':wardrobe,'landing':shore}
+
+
+def compare(out,case,series='air'):
+    left,right,grade,points=groups[series][case]
     printed=[]
     checks=[]
     for name in (left,right):
@@ -48,6 +59,8 @@ def compare(out,case):
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('out',type=Path)
-    out=cli.parse_args().out
+    cli.add_argument('--series',choices=groups,default='air')
+    args=cli.parse_args()
+    out=args.out
     out.mkdir(exist_ok=False,parents=True)
-    save(out/'check.json',{i:compare(out,i) for i in shots})
+    save(out/'check.json',{i:compare(out,i,args.series) for i in groups[args.series]})

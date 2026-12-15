@@ -18,7 +18,7 @@ SHOT_NAMES=['万重宫阙','风雪长廊','檐下灯','隔水问茶','桨声过�
 
 
 def files():
-    return [AXIS,WALL,LAMP,TEA,JIANG+'J92print/J-archway.png',JIANG+'J91print/J-stern.png']
+    return [AXIS,WALL,LAMP,TEA,JIANG+'J134print/J-archway.png',JIANG+'J133print/J-stern.png']
 
 
 def first(b):
