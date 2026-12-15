@@ -173,4 +173,11 @@ def refine(sc,variant):
     if variant>=1:platform(m)
     if variant>=2:porticoes(sc,m)
     if variant>=3:side_stairs(m)
+    if variant>=4:
+        import json
+        from lightstudy import fog
+        settings=json.loads(sc['settings'])
+        settings['sky']['depth']=.00278
+        fog(sc,settings['sky'],settings['cut'],settings['clear'])
+        sc['settings']=json.dumps(settings)
     sc['court_refined']=variant
