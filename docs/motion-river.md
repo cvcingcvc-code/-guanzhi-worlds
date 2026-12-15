@@ -135,3 +135,28 @@ scripts/cloud.sh scripts/take.py checkpoints/J90.blend build/reel-J90 --frames 9
 ```bash
 scripts/cloud.sh scripts/pick_surface.py checkpoints/J90.blend build/reel-J90 build/check-tea-hits.json 96 290,420 261,209 217,608 692,178 508,124 436,602 --through-steam
 ```
+
+## J56 东廊听雨全片
+
+[七秒展示版](../showcase/films/J56/river-stern.mp4) · [调色前直编](../showcase/films/J56/source/river-stern-raw.mp4) · [逐帧原件配对](../showcase/films/J56/receipt.json) · [时间格](../showcase/films/J56/review/time.jpg) · [同镜头高清静帧](../showcase/stills/river/J56print/J-stern.png)
+
+从柱后退开时，前景先露出右侧埠头的竹篮，乌篷由几乎迎面转向横过桥洞。近柱出画快、远桥缓移，船首灯下的金色倒影被水纹打断。第 124 帧前后全画面均值变化最大，对应左下水面，16 × 9 分区中变化最大的格在第 3 列第 9 行，平均上升 4.75 码值。第 166 帧绝对变化最大，近岸已大部出画。没有复帧。[光流](../showcase/films/J56/flow.json)指向第 155 帧顶部逆光柳梢，那里有短促的青白细边和碎点，另做局部试验，保留全片作同条件对照。
+
+|原片与展示版|原片|R02|
+|---|---:|---:|
+|[原片解码](../showcase/films/J56/source/decode.json)与[展示版解码](../showcase/films/J56/decode.json)的文件字节数|10,133,973|9,168,980|
+|相邻帧全画面平均亮度差最大值，0–255|0.307|0.301|
+|光流对齐后全画面残差中位数|1.904|1.686|
+|最强局部残差峰值|12.295|12.570|
+|桥额、拱肩、缆绳 9 × 9 窗的偏差 95 分位|0.87、0.70、2.31|0.61、0.56、1.99|
+
+相同 168 个不同原始画面。固定 0.561 EV，12 样，3 次反弹。相机行进 2.792 米，最慢每秒 0.179 米，最快每秒 0.736 米。核对 24 帧每秒，逐帧时间戳相等，BT.709，1280 × 720。[相机复核](../showcase/films/J56/check.json) · [原片锚点](../showcase/films/J56/source/surfaces/patches.json) · [展示版锚点](../showcase/films/J56/surfaces/patches.json)。调色保留当前帧细边，前后实际帧只在同向且相近的地方少量混合，没有插帧。整体变化变小，最强局部柳叶略变大。
+
+### 台阶亮了一帧
+
+[八行局部图](../showcase/films/J56/surfaces/patches.png)的最后一行，第 105 帧比前后帧均值亮 8.21 码值，原片同一点相差 10.12。初看疑似廊柱遮挡。放大后发现柱身在测点左边。复开同一工程，向第 105 帧右下角发出 30 条针孔射线，[5 条命中距相机 3.33 米的余雨斜丝 2，另 25 条命中石阶](../showcase/films/J56/review/rain-edge.json)。在 1255、479 处先遇雨丝，向左和向右各偏两像素都回到 6.7 米以外的踏垛。与[雨丝位置和方向](../evidence/jiangnan/J56/qa/rain.json)相符，保留这次经过，不做局部抹除。射线不包含透明叠加和镜头散焦，无法给出精确能量占比。
+
+```bash
+scripts/cloud.sh scripts/pick_surface.py checkpoints/J56.blend build/reel-J56 build/step-check.json 105 {1253,1255,1257,1259,1261,1263},{475,477,479,481,483}
+scripts/print-take.sh build/reel-J56 build/test-issue-J56 build/test-grade-J56 evidence/jiangnan/J56/qa/trajectory.json evidence/motion/surfaces/anchors/J56.json R02 river-stern
+```

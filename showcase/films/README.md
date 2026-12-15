@@ -1,0 +1,20 @@
+# 观止·山河 · 镜头放映
+
+[回到作品](../../README.md)　[高清静帧](../stills/)　[雪景轨道](../../docs/motion.md)　[江南轨道](../../docs/motion-river.md)　[结构与装配](../../docs/structure.md)
+
+## 三维运镜
+
+各镜头 1280 × 720、24 帧每秒、7 秒，保留独立无声版本。点击片名打开文件，若浏览器不直接播放，使用文件页的下载按钮。右侧原片是逐帧 Cycles 输出直编的 H.264 参考，编码本身有损。离线像素和交付片有独立校验记录。
+
+|篇章|镜头|时间格与局部|原片与核对|
+|---|---|---|---|
+|烟雨江南|[东廊听雨](J56/river-stern.mp4) · 沿廊退开，船灯的倒影穿过桥洞|[十二格](J56/review/time.jpg) · [八处材质](J56/surfaces/patches.png)|[J56](J56/source/river-stern-raw.mp4) · [R02](J56/receipt.json)|
+
+## 结构短片
+
+|对象|拆解片|复核|
+|---|---|---|
+|皇城明间|[柱础、门扇、斗栱至瓦面](studies/joinery/joinery.mp4)|[48 帧](studies/joinery/check.json)|
+|江南乌篷船|[船壳、篷架到灯饰](studies/skiff/skiff.mp4)|[48 帧](studies/skiff/check.json)|
+
+每条主镜头目录内的 `check.json` 核对相机、曝光与时码，`decode.json` 检查播放文件，`flow.json` 定位光流补偿后相邻画面的亮度差，`surfaces` 记录由实物点回投的局部窗口。较亮的雪片、狭小倒影或穿过镜头的雨丝都可能是峰值。要结合时间格、原片、运动轨迹和复开后的几何判断。

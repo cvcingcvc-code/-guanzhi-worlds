@@ -87,3 +87,4 @@
 - 2026-12-16 · P8 [W36 铜炉](realtime.md)同视点比较高模。P9 [F06 明间和船的短屏布局](exhibition.md)检验两段拆解和首尾停帧。
 - 2026-12-16 · P7 [第三十八次复盘](jiangnan.md)，[J90](snapshots/J90.json)回读，比较四版茶烟和两版转焦。P8 [W37](realtime.md)用辅助层补齐炉后石面。
 - 2026-12-16 · P7 [J90 九项复核](motion-river.md#j90--窗前转焦)通过。P8 [第八次复盘](realtime.md)，铜炉和望柱的分层取光已在两条渲染路径对照。
+- 2026-12-16 · P7 [东廊听雨全片与第 105 帧雨丝复核](motion-river.md#j56-东廊听雨全片)，P8 W41 固定机位复用与[九组浏览器回归](../evidence/web/contract/browser08/viewer.json)。[放映目录](../showcase/films/)保留展示版、原片和两段装配。
