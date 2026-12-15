@@ -224,3 +224,13 @@ scripts/cloud.sh scripts/seams.py J56 build/review-J56-seams
 scripts/cloud.sh scripts/reassemble.py J90 --to build/focus-source --runs cloud-0096-0119 49610867284
 scripts/cloud.sh scripts/tea_cut.py build/tea-study build/focus-source
 ```
+
+### 一秒的转焦回放
+
+[第 96–119 帧 · R02](../evidence/motion/pilots/J90/river-tea.mp4) · [原色](../evidence/motion/pilots/J90/source/river-tea-raw.mp4) · [时间轴](../evidence/motion/pilots/J90/review/time.jpg) · [材质细节](../evidence/motion/pilots/J90/surfaces/patches.png)
+
+原定相机在这段内前移和侧移合计 33.40 毫米。位置、对焦距离逐帧一致。看时间轴时先能读清缠篾提梁，再出现拱下的灯火。转到远处时，杯沿由硬变软，桌沿和石缝没有忽然跳位。[解码检查](../evidence/motion/pilots/J90/decode.json)未见重复帧，最大整幅平均亮度差 0.220 码值。光流补偿后第 118 帧的局部变化最大。[第 112 至 119 帧](../evidence/motion/pilots/J90/review/motion.png)右下方有一圈水纹靠近岸石，倒影随水纹断开。提梁处的纤维有细碎抖动，和浅景深下的采样有关，需在七秒版回头检查。
+
+```bash
+scripts/print-take.sh build/reel-J90 build/pilot-tea build/pilot-grade evidence/jiangnan/J90/qa/trajectory.json evidence/motion/surfaces/anchors/J90.json R02 river-tea 96 24
+```
