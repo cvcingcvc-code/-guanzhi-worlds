@@ -54,3 +54,4 @@
 - 2026-12-15 · P6 [S96–S100](production.md) 脊端收口、引凤颌羽和釉色。[S100](snapshots/S100.json) 与 [S80 同条件高清](../showcase/stills/#d--引凤)比较，取 S100。
 - 2026-12-15 · P7 [J00–J10](jiangnan.md) 自弯水和券桥放样至北埠。保留 [J00 灰模](snapshots/J00.json)、[J05 波面](snapshots/J05.json)、[J10 后街](snapshots/J10.json)。
 - 2026-12-15 · P7 [J15](jiangnan.md) · 完成杉木船板、三段篾篷、提灯、系帘和橘筐。 [工程](snapshots/J15.json)
+- 2026-12-15 · P7 [J20](jiangnan.md) · 舟子、摇橹和八组动态水波已随船过桥，保留上游与东廊两段构图。 [工程](snapshots/J20.json)
