@@ -19,3 +19,19 @@ scripts/cloud.sh scripts/audit_frames.py build/axis
 ```
 
 若要核对素模，将输出换至新目录，指定 `--mode clay`。该模式保留镜头、物体和光向，覆盖可见材质并换中性光，关闭合成、粒子和布光用的云影挡板。另有 `--mode clear` 保持材质和照明，关闭合成雾与飘雪。重算不覆盖原有输出，原工程保持不变。
+
+### B · 雪过西城台
+
+[下载 1920×1080 原图](snow/B/B-gallery.png) · [原始参数](snow/B/run.json) · [可编辑 S55](../../docs/snapshots/S55.json)
+
+![转过城台看三桥与远殿](snow/B/B-gallery.png)
+
+S55 第 84 帧，城墙从左下推向右上，暖窗收在中景。远山被压到很浅的灰蓝，皇城远处的屋面也因此失去一部分轮廓。镜头前雪片、背后的匾额和山花一起检查，靠近镜头的雪有沿风向的短尾，瓦当和暖窗没有被全屏雾盖住。为保留 B 轨道一致性，本张采用 S55 的雪形，后续的分屋调整只用于 A。
+
+主场景 36 样、雪层 24 样、4 次反弹，采用动画快门。并行环境中墙钟时间 1186.825 秒，峰值 RSS 5170.8 MiB。Blender 进程在写图完成后退出时报告一个约 8 字节的未回收内存块。进程退出码正常，2,939,883 字节原图通过 PNG、尺寸、帧号与哈希验证。此记录未推断常驻内存表现。
+
+```bash
+python3 scripts/restore.py S55
+scripts/cloud.sh scripts/plates.py checkpoints/S55.blend build/gallery --mode beauty --frame 84 --width 1920 --samples 36 --bounces 4
+scripts/cloud.sh scripts/audit_frames.py build/gallery
+```
