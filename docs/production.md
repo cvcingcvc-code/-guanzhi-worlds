@@ -121,3 +121,5 @@ P3 的主要增益在近景承托、檐口、柱后门扇、石作和通道。�
 **S31 · 天光样板**　由 S30 存档生成；初轮用保存时的压缩底本及 build 内初版入口，现已原样纳入 scripts/cinema.py 和 scenes/v3。复现时改用 `scripts/cloud.sh scripts/cinema.py build/recheck A B2 D Axis Forecourt High --sky Frost --id S31 --base checkpoints/S30.blend`。照相天空和漫射天光分开，另用单太阳、暖窗与灯下实光，深度合成透明度依距离衰减，无辉光。S30 A 后殿一片空，D 暗处缺暖意，Silhouette 门顶遮桥。现在 [A](../evidence/v3/S31/A.png) 有后廷但前门过艳、正殿压灰，[D](../evidence/v3/S31/D.png) 匾额高光泛白；[Axis](../evidence/v3/S31/Axis.png) 留住券洞，[Forecourt](../evidence/v3/S31/Forecourt.png)、[High](../evidence/v3/S31/High.png) 切门。**退回雾值**，保留取景记录，延后近段消光。
 
 **S32 · 遥山与柔化雾层**　S31 正殿蒙灰、金匾过曝、尽头留硬直线。延迟近段消光，以 d²/(d+172 m) 过渡，换天光角度，三段真实远山遮掉世界边缘。有山的 [A](../evidence/v3/S32/A.png) 殿身保住深色，[D](../evidence/v3/S32/D.png) 匾字和描金恢复，[B2](../evidence/v3/S32/B2.png) 桥洞可读。保留薄雾版。Axis 左右几乎镜像，High 门洞被裁，窗亮度与屋脊的冷暖仍接近；接续同组试暮色。
+
+**S33 · 蓝调初灯**　固定 S32 A、B2、D 和 Axis，切换低色温夕照、蓝色散射天光、亮窗与实灯。保留 [A](../evidence/v3/S33/A.png) 暮色冷暖与御路反光作色彩参考，[B2](../evidence/v3/S33/B2.png) 远檐确有层次。但 [D](../evidence/v3/S33/D.png) 窗纱亮得失去织纹，匾额和斗栱过暗，殿内光在台基上留下直切亮块。**不留此曝光做成片**，继续测低角度日照，之后调低灯窗比。
