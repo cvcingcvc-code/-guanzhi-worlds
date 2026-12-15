@@ -1,0 +1,114 @@
+[
+  {
+    "source": "J56",
+    "candidate": "J91",
+    "original_sha256": "4f671ea3838968396d2419777b9fa40f679d98f5f45efc2624763eb861354232",
+    "candidate_sha256": "f7b49df9e12acb767ca01d6304d04a0322b8209720da54222328cf173625fbfa",
+    "region": "full frame",
+    "frame": 84,
+    "trial": "85147034d3db5cfb060cacc503331363859cae8ab8660c08c7aab018f7c4925b",
+    "reopened": "f120fb98b17e7d87f1108a6d4427993dfd1654a7c1461fccf827b97d5949ee05",
+    "size": [
+      704,
+      396
+    ],
+    "rgb_max_error": 0,
+    "rgb_different_px": 0,
+    "checks": {
+      "trajectory": {
+        "reference": "a41a7200174541150c1204522ef76f1ec4a902f66d9fbc56047ce0ff2386335f",
+        "actual": "708050c277d41f744f144d9b2c369d8a0e67c09d6ffb09e432cc916bef977469"
+      },
+      "voyage": {
+        "reference": "be487902f2db5108be3cdd1b017574b04a31a3502d9c5981b6a84d7561b813a1",
+        "actual": "ddc8737c38364199a70c3d1fa7fc9141ef6c2768d562a3578404f3d535c46ce2"
+      },
+      "rain": {
+        "reference": "743eb4725856344ce2284137ff11b8a91e9b44d1a78ad685661e62b02cb7d08a",
+        "actual": "8d4a4ff199c845cd6bf93a836805ac3f652f0f785202c6f6ed3695b8790aced3"
+      },
+      "arbor": {
+        "reference": "42b63c434313dcb50b9689330b499ba44b98e0ccd876daf073133be2b3d0b22f",
+        "actual": "1e723eb2a7b0e8b1b1247277f0b2f39d7c5b084f1e29645564d9056c77e5749a"
+      },
+      "wake": {
+        "reference": "6a839ec6a61a94f9cf5429e7f5b2adcff972f3ec2d7d330bfb13a012da72f200",
+        "actual": "0dc377506b0ba8763f8caab4afed026e5040d6cc23980f7d063d53ddba6eb79d"
+      },
+      "berth": {
+        "reference": "64146dc66ba040b55341b90cad54aa8473b9be268a7dfac24b4b50d19297cc89",
+        "actual": "d9944da5986e84e7a4b17b6188ac020ab60badb9ff1ff896ec391f4846326c4f"
+      },
+      "scull": {
+        "reference": "23b80f6e6faa754e4fe15741c7d91ed3131bce567beacf45a0364b352c9e5115",
+        "actual": "7ac64ea3863dd7b05c3e2b43dc1aed22a155c5b6fa83fb5719f2be58d7c4d8a8"
+      }
+    },
+    "projection": {
+      "reference_width": 608,
+      "new_width": 704,
+      "matched_guide": "8422b1ca07579e5122e9af7bb26d44f8b59e81032c77cd98f2c9c073ffe9474a",
+      "native_max_normalized": 1.0000000005838672e-07,
+      "native_max_edge_change": 3.476091459120312e-08,
+      "native_max_px_at_1920": 0.0001920000001121025,
+      "full_guide_equal_at_608": true
+    },
+    "test": "With equal projection width, parsed QA documents match after omitting only project identifiers and the width flag. J91 native 704-wide margins are also checked against 608. Original pose and scull data also match all corresponding soundtrack input hashes."
+  },
+  {
+    "source": "J82",
+    "candidate": "J92",
+    "original_sha256": "312679abd146887522ee08f167814ef61a1bcd11543877bc33398abb85d69453",
+    "candidate_sha256": "c4cca21c2b1fd4b8d464b6261002c6909d1478256f002457781b3a088a304f27",
+    "region": "full frame",
+    "frame": 84,
+    "trial": "27a26af5ad8dd68f9e7a2cee70617f35c47f08c014dc222367ca1481e62368d7",
+    "reopened": "f43b024bee9c31fd3c9df8c90f419c7f89bb58f4e9554bf893ddb170bc431348",
+    "size": [
+      704,
+      396
+    ],
+    "rgb_max_error": 0,
+    "rgb_different_px": 0,
+    "checks": {
+      "trajectory": {
+        "reference": "6fc1b3c46447c2f94c6788a22cd137457a813d1b969e447aff9195ee26ab7b27",
+        "actual": "882c8e1255c429240b74f55905507bfaa1b644b92eb12719703767451ef4e1ad"
+      },
+      "voyage": {
+        "reference": "bf9f049db7ecf40742031de5fbf3b28d39ea0a7d2903dd7a4a54fb5dbe148304",
+        "actual": "e7bff817c9408e9ea31c1926fdb95cd7a79979d5329701b63886f6bac0ee117e"
+      },
+      "rain": {
+        "reference": "b4d8a427e5cfd569c056dc2d3d7496b87b0b210e2855bde0db0a244cd6439a81",
+        "actual": "2938f4dbab56b72746a1f36dc9477a98b4c2f6fbe1eaaba1094c3dbd1a3b4fb1"
+      },
+      "arbor": {
+        "reference": "8c5b26ebfbde5d41e51fefd5291cbf7d53f07e43504ed1ee6feeeabf493c8469",
+        "actual": "b9a6aaa1c7b9d37c73646f33d99e52d7e0cde0c00ba018f1ce8648c60a1ede73"
+      },
+      "wake": {
+        "reference": "86910354ea15dc0e8a1a79047054f147f6616484cdd16a3dcd8302770eac8ad1",
+        "actual": "05bd4870134200aa6639eda604b029f1dfcda55fe57d5e64b097e8722b5dc77f"
+      },
+      "berth": {
+        "reference": "18cf1046c544aebf5c5608aeb70d4ed0de0945db4641647ed3f8105b745a98ea",
+        "actual": "5702c111e1f153c28fa3986b61ea3f0e6246527efa8dc5087d8430e28da6df05"
+      },
+      "scull": {
+        "reference": "d4a1bba82734e141d1159dd96da3ad8475a713faa170dfbdfb4ba2f8e8dc9207",
+        "actual": "dfe47ec5ba8777dfce47f60622177455aa0474eccb5a8fb0d434eb5d2bf7b9c4"
+      },
+      "headroom": {
+        "reference": "24d435d513b62f2ac25ef0639722999371d052f14cbb1ee50278af15eac86652",
+        "actual": "aa07b8a21d6585ebf5298d00610487231447c6f180ef4efa5dfef9ec1aba5c3d"
+      },
+      "silhouette": {
+        "reference": "eb34a6f721ff6c5fe857adb8c4e43f6fc77427a9d5afe2268f391a39a74fc8de",
+        "actual": "0a9837a21084d0f6c29a0a27a67c801e71d27c93b5fbf2f8fca07511e15f625f"
+      }
+    },
+    "projection": {},
+    "test": "With equal projection width, parsed QA documents match after omitting only project identifiers and the width flag. J91 native 704-wide margins are also checked against 608. Original pose and scull data also match all corresponding soundtrack input hashes."
+  }
+]

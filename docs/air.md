@@ -90,3 +90,15 @@ J91 从 J56、J92 从 J82 直接继承镜头。恢复原版后按下列命令生
 scripts/cloud.sh scripts/river.py build/arcade91 J-stern --id J91 --revision 91 --sky brook --base J56 --frames 84 --width 704 --samples 7 --bounces 3 --save
 scripts/cloud.sh scripts/river.py build/arch92 J-archway --id J92 --revision 92 --sky brook --base J82 --frames 84 --width 704 --samples 7 --bounces 3 --save
 ```
+
+## 双工程回读 · 同尺寸复核
+
+从证据分支还原两份独立可编辑文件，校验路径和原版 SHA，再按相同参数复开。704 × 396 第 84 帧的[东廊](../evidence/jiangnan/J91/J-stern.png)与[听雨桥](../evidence/jiangnan/J92/J-archway.png)逐点等于 K05base、K01arch 对应的 weighted 帧。两份工程均无外链依赖。对照[原始记录及核对结果](../evidence/jiangnan/air/reopen.json)，相机、船路、柳梢、雨丝、摇橹、尾波、系泊，以及过桥的斗笠轮廓与净空，共 16 份检查在相同投影设置下全部相符。轨道与桨位所用原始文件摘要也与[声音母带](../showcase/films/soundtrack/wind.json)一致。
+
+检验第一次停在东廊的取景余量。原 J56 存成 608 × 342，新工程为 704 × 396。两者算得的左界为 0.2248383203 与 0.2248382916，逐帧投影取七位小数后的最大差折合 1920 画面 0.000192 像素。保留[新尺寸结果](../evidence/jiangnan/J91/qa/voyage.json)，只把 J91 的检查用投影宽度改回 [608](../evidence/jiangnan/J91/qa/voyage-608.json)，168 帧画幅余量与轨迹均精确复现。工程文件没有改动。
+
+```bash
+python3 scripts/restore.py J91 J92
+scripts/cloud.sh scripts/voyageqa.py checkpoints/J91.blend build/align-608.json --frame-guide --guide-width 608
+scripts/cloud.sh scripts/air_verify.py build/air-compare.json
+```

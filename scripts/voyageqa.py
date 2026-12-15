@@ -1,5 +1,5 @@
 """Sample the evaluated moving boat against the stone arch and real near-bank triangle meshes."""
-import sys,json
+import argparse,json
 from pathlib import Path
 import numpy as np
 from studio import bpy,reopen,sha
@@ -53,8 +53,13 @@ def coverage(sc,dg,points):
     return [a,b,1.-e,1.-f,h[0],h[1],clip[:,3].min()]
 
 
-def measure(path,framing=False):
+def measure(path,framing=False,guide_width=None):
     sc=reopen(path.resolve())
+    if guide_width is not None:
+        if not framing or guide_width % 16 or not 16<=guide_width<=8192:
+            raise ValueError('Use a valid 16:9 width with --frame-guide')
+        sc.render.resolution_x=guide_width
+        sc.render.resolution_y=guide_width*9//16
     sc.frame_set(84)
     tree,x_edge=bank_tree(sc)
     group=bpy.data.collections['04 · 舟']
@@ -124,6 +129,13 @@ def measure(path,framing=False):
 
 
 if __name__=='__main__':
-    report=measure(Path(sys.argv[1]),'--frame-guide' in sys.argv)
-    with Path(sys.argv[2]).open('x') as fp:print(json.dumps(report,ensure_ascii=False),file=fp)
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('project',type=Path)
+    cli.add_argument('dest',type=Path)
+    cli.add_argument('--frame-guide',action='store_true')
+    cli.add_argument('--guide-width',type=int,help='Set the guide matrix width to compare identical projection settings')
+    opt=cli.parse_args()
+    report=measure(opt.project,opt.frame_guide,opt.guide_width)
+    if opt.guide_width:report['guide_width_override']=opt.guide_width
+    with opt.dest.open('x') as fp:print(json.dumps(report,ensure_ascii=False),file=fp)
     if not report['passed']:raise ValueError(report['limits'])
