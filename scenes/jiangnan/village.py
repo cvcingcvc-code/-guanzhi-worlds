@@ -139,6 +139,9 @@ def build(b,g,m,revision):
     if revision>=3:
         from .blacktiles import cover
         cover(b,g,m,revision)
+    if revision>=24:
+        from .gables import gables
+        gables(b,g,m)
     b.fit(shell,'粉墙与封火山墙',g)
     b.fit(wood,'檐廊与牖',g)
     b.fit(roof,'屋瓦与长脊',g)

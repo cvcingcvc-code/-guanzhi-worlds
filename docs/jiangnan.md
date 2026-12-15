@@ -106,3 +106,5 @@ scripts/cloud.sh scripts/waveqa.py build/live/J20.blend build/live/waves.json
 **J22 · 帘顶重裁**　近机看见中篷露蓝，帘子顶边与撑弓不同弧，橹周的水还太平。先把帘子按皱褶起伏和当地截面逐列裁到内衬以下，并对[前后两件的实际三角面](../evidence/jiangnan/J22/cloth.json)验交。去掉本来就缝在篷边的两条补片，旧帘与内外两层有 518 对相交面，新帘为零，所测顶点最近距离约 25.3 mm。[侧后原位](../evidence/jiangnan/J22/J-wash.png)的破口消失，[船头](../evidence/jiangnan/J22/J-fair.png)还看到对开的帘边。需要补实那段距离上的吊环。
 
 **J23 · 橹花**　J22 入水点的明暗与橹不相干，帘顶缺吊点，水阁山墙太空。先把橹轴和水平面的交点记成独立水纹坐标，按行程和攻角改变置换。在弯撑上系住新帘。[取中位看水纹](../evidence/jiangnan/J23/J-wash-0084.png)，长橹末端旁有一对弯折短反光，比[静波](../evidence/jiangnan/J22/J-wash.png)更清楚，推回两端的纹路随位置转移。[五个时刻回读](../evidence/jiangnan/J23/wavecheck.json)，坐标距橹轴和静水面交点小于 0.001 mm。水体表面有波高，实际波峰位置并不严格落在这一点上。远处采样与基础波面偏差小于 0.032 mm。[东廊](../evidence/jiangnan/J23b/J-back.png)和[西山墙](../evidence/jiangnan/J23b/J-patio.png)显示最迫切的问题转为浅墙空置，先停在这版水形。
+
+**J24 · 山墙里见花**　J23 西面露出一大块墙面，左右轮廓近似，封火墙压顶只有水平板。先给西侧加圆形砖套和八瓣木花窗，东侧做一对高窄窗，上层开小气孔。压顶逐段排小青瓦并转起角。[西墙近景](../evidence/jiangnan/J24/J-patio.png)的花格能读出内外两圈，[东廊](../evidence/jiangnan/J24/J-back.png)中圆窗仍可辨认。[顺水](../evidence/jiangnan/J24/J-lane.png)下半被临河低檐挡住，东岸窄窗位置能区分两侧。保留这种不对称。最抢眼的是新墙的干净表面。
