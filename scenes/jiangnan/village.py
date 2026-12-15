@@ -120,11 +120,15 @@ def build(b,g,m,revision):
     floor_levels=[(False,.0,f,b.split if b.two else h)]
     if b.two:floor_levels.append((True,-b.jetty,b.split,h))
     for upper,front,floor,ceiling in floor_levels:
-        shell.block((0,.5*(front+d),.5*(ceiling+floor)),(w,d-front,ceiling-floor),m['wall'])
+        shop=revision>=26 and b.key==(-1,4)
+        if shop:
+            from .shan import passage
+            passage(b,shell,g,m)
+        else:shell.block((0,.5*(front+d),.5*(ceiling+floor)),(w,d-front,ceiling-floor),m['wall'])
         wood.block((0,front-.037,ceiling-.214),(w+.11,.246,.228),m['timber'])
         if upper:
             wood.block((0,-b.jetty-.066,floor+.114),(w+.124,.263,.196),m['timber'])
-        simple_bay(b,wood,m,upper,front,floor,ceiling,revision)
+        if not shop:simple_bay(b,wood,m,upper,front,floor,ceiling,revision)
     shell.block((0,d*.5,f+.166),(w+.097,d+.095,.366),m['stone'])
     if b.gallery:
         near=-b.jetty-b.gallery*.77
@@ -160,6 +164,9 @@ def window(b,j,upper,m):
 
 
 def village(g,m,revision):
+    if revision>=26:
+        from .shan import paints
+        paints(m)
     if revision>=25:
         from .lime import plaster
         plaster(m)

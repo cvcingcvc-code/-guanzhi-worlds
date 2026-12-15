@@ -124,3 +124,5 @@ scripts/cloud.sh scripts/river.py build/west-gable J-back --revision 25 --sky ja
 scripts/cloud.sh scripts/wakeqa.py build/west-gable/J25.blend build/west-gable/wake-qa.json
 scripts/cloud.sh scripts/clothqa.py build/west-gable/cloth-qa.json
 ```
+
+**J26 · 西四一间**　原茶铺的门只是亮片，地台与岸石断开，窗棂整面一个式样。先把这间挖空，换双层推扇、三扇格窗、横披、槛墙和低石阶，室内做铺板、穿堂与后架。固定[茶铺](../evidence/jiangnan/J26/J-tea.png)和[河埠](../evidence/jiangnan/J26/J-quay.png)，从门缝能看见后架，开门一侧的拉环和两边格心能分开。[东廊](../evidence/jiangnan/J26/J-back.png)左侧却损失了一片有用的暖反射，右窗和店内都太空。先用檐下低灯测试水面。
