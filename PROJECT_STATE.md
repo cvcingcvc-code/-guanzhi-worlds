@@ -4,7 +4,7 @@
 
 ## 保留版本
 
-- 京华 [静帧](showcase/stills/)与[二十一次复盘](docs/production.md)。中轴 S85、风雪 S55、灯廊 S82。独立的御桥 S95、引凤 S100 可回读。从 S56P 改进到 [S105P](docs/snapshots/S105P.json)，已回读新的[檐下彩作](docs/production.md#承霁殿的檐下彩作--s101-起)，不改变前三条运镜。
+- 京华 [静帧](showcase/stills/)与[二十一次复盘](docs/production.md)。中轴 S85、风雪 S55、灯廊 S82。独立的御桥 S95、引凤 S100 可回读。从 S56P 改进到 [S105P](docs/snapshots/S105P.json)，[檐下彩作](docs/production.md#檐下彩作的整幅回读--s105p)完成同条件高清对照，选用 [P2](showcase/stills/snow/P2/C-plaque.png)，不改变前三条运镜。
 - 江南 [场景](docs/jiangnan.md)、[逆光柳](docs/air.md)、[南岸](docs/cove.md)。东廊 J133、过桥 J134、茶席 J90 的工程均可恢复。[J133 与 J134 高清对照](docs/motion-river.md#蓑衣--两镜高清回看)已回读。南岸 [J132P、J132H](docs/cove.md#从水面到楼上--两张-1080p) 两图均已回读，[J139P](docs/cove.md#第九次南岸复盘)独立回读，13 处射线吻合，正在输出高清。J70 有灯光穿拱，J56 有柳梢闪点，J91 与 J92 有袖口穿插，仅作对照。
 - [网页 W63](docs/realtime.md#小于两个采样点的远岸--w61w63)双景六镜、两档 GLB，复查软件与 WebGL 两条路径同一小窗，暗点消失。[展示站 F07](docs/exhibition.md)和[接入](web/README.md)已在云端环回测试。换用 J133、J134 后要重建资源、复测加载和帧率。
 - [结构与灰模](showcase/breakdown/)、[材质](docs/materials.md)、[声轨](docs/music.md)、[实剪](docs/edit.md)、[答辩 D05](docs/defense.md)、[作品集 Q05](docs/portfolio.md)、[分工与追问](docs/interview.md)。两本均为可复开校样。

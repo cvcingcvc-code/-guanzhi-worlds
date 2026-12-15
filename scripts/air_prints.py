@@ -1,4 +1,4 @@
-"""Compare the two pairs of 1080p prints. Display matched, unscaled crops without changing the source."""
+"""Compare pairs of 1080p images. Display matched, unscaled crops without changing the source."""
 from pathlib import Path
 import json,argparse
 from PIL import Image
@@ -20,25 +20,38 @@ shore={
     'M03':('J117P','J132P','R02',[(984,443),(984,631),(1276,850)]),
     'M04':('J112P','J132H','R02',[(615,0),(987,0),(1099,689)]),
 }
-groups={'air':shots,'shoulder':wardrobe,'landing':shore}
+eaves={'M05':('J132H','J139P','R02',[(10,0),(122,305),(134,457)])}
+paint={'P01':('P','P2',None,[(371,49),(818,395),(357,766)]),
+       'P02':('P','P2',None,[(768,165),(1261,489),(1401,809)])}
+groups={'air':shots,'shoulder':wardrobe,'landing':shore,'paint':paint,'eaves':eaves}
 
 
 def compare(out,case,series='air'):
     left,right,grade,points=groups[series][case]
     printed=[]
     checks=[]
+    files=[]
+    snow=series=='paint'
     for name in (left,right):
-        base=Path('showcase/stills/river')/name
-        dest=base.with_name(name+'print')
+        base=Path('showcase/stills')/('snow' if snow else 'river')/name
         raw,=inspect(base)
-        row,=inspect(dest)
-        profile=json.loads((dest/'receipt.json').read_text())
-        if profile['profile']!=grade or row['size']!=[1920,1080] or row['frame']!=84:
+        dest=base if snow else base.with_name(name+'print')
+        if snow:
+            row=raw
+            if row['camera']!='C-plaque':raise ValueError('Unexpected camera')
+        else:
+            row,=inspect(dest)
+            profile=json.loads((dest/'receipt.json').read_text())
+            if profile['profile']!=grade:raise ValueError('Different profile')
+        if row['size']!=[1920,1080] or row['frame']!=(1 if snow else 84):
             raise ValueError('Unexpected still')
+        files.append(sha(dest/row['image']))
         if raw['samples']!=36 or raw['bounces']!=4:raise ValueError('Different print quality')
         checks.append({k:raw[k] for k in ('camera','lens','eye','rotation','shift','samples','bounces',
             'seed','frame','exposure','size')})
         with Image.open(dest/row['image']) as im:printed.append(im.convert('RGB'))
+        if series in ('paint','eaves'):
+            checks[-1].update({k:raw[k] for k in ('engine','view','look','denoise','mist')})
     if checks[0]!=checks[1]:raise ValueError('Different cameras or sampling')
     w,h=384,188
     graph=Image.new('RGB',(w*2+8,len(points)*(h+8)-8),(21,39,41))
@@ -52,7 +65,7 @@ def compare(out,case,series='air'):
     dest=out/(case+'.png')
     with dest.open('xb') as f:graph.save(f,'PNG')
     return dict(versions=[left,right],profile=grade,region=panels,params=checks[0],
-        files=[sha(Path('showcase/stills/river')/(i+'print')/row['image']) for i in (left,right)],
+        files=files,
         output=sha(dest),note='Identical sensor coordinates, no resizing. RGB differences indicate change only.')
 
 

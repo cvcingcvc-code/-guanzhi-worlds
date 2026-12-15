@@ -1,0 +1,164 @@
+{
+  "P01": {
+    "versions": [
+      "P",
+      "P2"
+    ],
+    "profile": null,
+    "region": [
+      {
+        "box": [
+          371,
+          49,
+          755,
+          237
+        ],
+        "mean_abs_rgb": 3.790170656028369,
+        "max_channel": 166
+      },
+      {
+        "box": [
+          818,
+          395,
+          1202,
+          583
+        ],
+        "mean_abs_rgb": 7.11096797429078,
+        "max_channel": 137
+      },
+      {
+        "box": [
+          357,
+          766,
+          741,
+          954
+        ],
+        "mean_abs_rgb": 6.7129783540189125,
+        "max_channel": 103
+      }
+    ],
+    "params": {
+      "camera": "C-plaque",
+      "lens": 44.4119987487793,
+      "eye": [
+        -12.685999870300293,
+        -43.93000030517578,
+        11.189000129699707
+      ],
+      "rotation": [
+        1.782494306564331,
+        5.939357450301941e-09,
+        -0.4325666129589081
+      ],
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "samples": 36,
+      "bounces": 4,
+      "seed": 731,
+      "frame": 1,
+      "exposure": 0.09799999743700027,
+      "size": [
+        1920,
+        1080
+      ],
+      "engine": "CYCLES",
+      "view": "AgX",
+      "look": "AgX - Medium High Contrast",
+      "denoise": "OPENIMAGEDENOISE",
+      "mist": [
+        0.0,
+        2030.0,
+        "LINEAR"
+      ]
+    },
+    "files": [
+      "dc125659ac54f386578e3d9405ad21532697bdcf64e41f989421b591c0cd6794",
+      "68996b971dcef3b0d7228a99adc78a3adae4650a11238f373f604d5058838ce7"
+    ],
+    "output": "e826b2ba60600ed144d84c45d109bdcba97e186dfcc4f09ee7762d29edbdad53",
+    "note": "Identical sensor coordinates, no resizing. RGB differences indicate change only."
+  },
+  "P02": {
+    "versions": [
+      "P",
+      "P2"
+    ],
+    "profile": null,
+    "region": [
+      {
+        "box": [
+          768,
+          165,
+          1152,
+          353
+        ],
+        "mean_abs_rgb": 0.4884797946217494,
+        "max_channel": 96
+      },
+      {
+        "box": [
+          1261,
+          489,
+          1645,
+          677
+        ],
+        "mean_abs_rgb": 5.580562943262412,
+        "max_channel": 118
+      },
+      {
+        "box": [
+          1401,
+          809,
+          1785,
+          997
+        ],
+        "mean_abs_rgb": 1.5568853427895981,
+        "max_channel": 89
+      }
+    ],
+    "params": {
+      "camera": "C-plaque",
+      "lens": 44.4119987487793,
+      "eye": [
+        -12.685999870300293,
+        -43.93000030517578,
+        11.189000129699707
+      ],
+      "rotation": [
+        1.782494306564331,
+        5.939357450301941e-09,
+        -0.4325666129589081
+      ],
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "samples": 36,
+      "bounces": 4,
+      "seed": 731,
+      "frame": 1,
+      "exposure": 0.09799999743700027,
+      "size": [
+        1920,
+        1080
+      ],
+      "engine": "CYCLES",
+      "view": "AgX",
+      "look": "AgX - Medium High Contrast",
+      "denoise": "OPENIMAGEDENOISE",
+      "mist": [
+        0.0,
+        2030.0,
+        "LINEAR"
+      ]
+    },
+    "files": [
+      "dc125659ac54f386578e3d9405ad21532697bdcf64e41f989421b591c0cd6794",
+      "68996b971dcef3b0d7228a99adc78a3adae4650a11238f373f604d5058838ce7"
+    ],
+    "output": "9c9837295fda6bb1b8dfa4d31c8a1fa435c3397e1fcf4cd4f488a0759477cee7",
+    "note": "Identical sensor coordinates, no resizing. RGB differences indicate change only."
+  }
+}

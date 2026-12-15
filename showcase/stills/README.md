@@ -98,7 +98,21 @@ scripts/cloud.sh scripts/audit_frames.py build/porch
 scripts/cloud.sh scripts/pick_surface.py checkpoints/S68.blend build/porch build/surfaces.json 84 1599,405 1602,405 1605,405 1609,405 1602,459 1726,795 1726,804 1734,802 1720,818 1698,820 1027,542 1021,543 1018,541 1201,423 674,387 825,352 1228,815 1665,1018 1358,735 1159,559 1463,200
 ```
 
-### P · 承霁殿
+### P2 · 承霁殿
+
+[1920×1080 原图](snow/P2/C-plaque.png) · [参数](snow/P2/run.json) · [用时和签名](snow/P2/frames.jsonl) · [S105P 工程](../../docs/snapshots/S105P.json) · [六处同位对照](../../docs/production.md#檐下彩作的整幅回读--s105p)
+
+![匾额两侧的枋心彩作、层叠的斗栱和灯下的朱漆隔扇](snow/P2/C-plaque.png)
+
+题额自右向左读“承霁殿”。框上的金色凸点与瓦当相接，视线沿着枋心的卷草与斗口转向两盏灯。晴光下仍保留檐下阴影。此幅用于细部展示。44.412 mm，36 样，4 次反弹。与其他任务并行时耗时 1849.691 秒，峰值 RSS 5077.47 MiB。
+
+```bash
+python3 scripts/restore.py S56P
+scripts/cloud.sh scripts/paint_study.py build/paint-again --id S105P --revision 105 --width 1920 --samples 36 --bounces 4 --save
+scripts/cloud.sh scripts/audit_frames.py build/paint-again
+```
+
+### P · 承霁殿旧稿
 
 [下载 1920×1080 原图](snow/P/C-plaque.png) · [原始参数](snow/P/run.json) · [可编辑 S56P](../../docs/snapshots/S56P.json)
 

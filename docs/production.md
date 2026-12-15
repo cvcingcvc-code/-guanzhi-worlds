@@ -467,3 +467,21 @@ scripts/cloud.sh scripts/paint_study.py build/new-plaque --id S105P --revision 1
 ```
 
 [可编辑 S105P](snapshots/S105P.json) 以 S20 为完整底本建立一层差量，压缩差量 19,261,991 字节。独立取回后得到 263,891,198 字节，和原始保存件展开后逐字节一致。重新打开使用 `python3 scripts/restore.py S105P`。原先的 S56P 仍然可恢复。
+
+### 檐下彩作的整幅回读 · S105P
+
+[旧幅](../showcase/stills/snow/P/C-plaque.png) · [采用稿](../showcase/stills/snow/P2/C-plaque.png) · [同机位核对](../evidence/v3/paint/check.json) · [输出签名](../showcase/stills/snow/P2/frames.jsonl)
+
+将局部试验带回全画幅。两个工程都用 44.412 mm、种子 731、36 样、4 次反弹、AgX，1920×1080 原图直比。以下每行左 S56P，右 S105P。放大检查六处，再缩回整幅检查主次。
+
+![梁枋与斗口、椽底、宫灯和隔扇](../evidence/v3/paint/P01.png)
+
+原画里花心左右的空蓝枋像缺了一截。新画两端有了回转，金线遇到花心收住。下檐的青绿色只有靠近亮边时才抬出来，后排斗口仍处于阴影里。灯后能看出隔扇交点的金色与门扇的接缝。右侧窗纸过渡有了冷暖差，灯穗下端暗红更接近柱色，局部反差有损失。
+
+![匾额、暗部斗栱、右侧柱后](../evidence/v3/paint/P02.png)
+
+匾额仍保留金面斑驳与笔画下沿的阴影。整幅缩至约一半，先看到牌匾和两盏灯，再沿梁枋读到下一开间。保留 S105P 用于题额特写。长枋上的重复纹仍明显，不将这组近景线饰强行铺到中轴的远殿。三条原有雪景轨道各自独立。
+
+```bash
+scripts/cloud.sh scripts/air_prints.py build/check-paint --series paint
+```
