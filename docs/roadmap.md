@@ -37,3 +37,4 @@
 - 2026-12-15 · P3 [S16–S20](production.md) 记录丹陛、宫门、城台、角楼和桥岸的前后比较，转入 P4。[S20 离线工程校验](snapshots/S20.json)。
 - 2026-12-15 · P4 [S21–S25](production.md) 漆、石、风积与冬树。[首个增量](snapshots/S25.json)已回读、逐像素复渲对照。
 - 2026-12-15 · P4 [S26–S30](production.md) 碎雪、六方宫灯、河冰、透雕铜炉与远屋雪面。保留 [S30](snapshots/S30.json) 进入 P5。
+- 2026-12-15 · P5 [固定机位冷暖与风雪](production.md) 及 [S37 雪粒分层校验](../evidence/v3/S37/compare.json)。晴光、风雪各有用途，继续调取景。

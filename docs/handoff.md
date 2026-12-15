@@ -124,3 +124,13 @@ blender -b --factory-startup "$dir/$rel/S05-day.blend" -t 4 -o "$dir/recheck/###
 ## 后续
 
 优先解决评审中保留的问题。三幅静帧选定后再补横移和推进。在授权托管作业中核验 FFmpeg、ffprobe、NumPy 后再用 [编码](../scripts/encode.py)与[检查](../scripts/check_motion.py)入口。对连续段逐帧看穿插、闪烁、亮度、雪和速度。P2 验收后依次做 P3 雪景 Web、P4 江南。不要把旧工程关键帧当作新片的进度。每轮回写总纲。
+
+## V3.0 · P5 天光
+
+已恢复 S30 后，以真实渲染清单中的参数重放。例如下列命令，改输出目录即可。底本为 S30 的原始 BLENDER 数据。S31 首轮底本为同数据的压缩文件。运行时使用本仓库 Python 入口，复原旧版时优先按各自提交，检查 run.json 的 sky、cut、样本和 seed。相机命名见 scenes/v3/direction.py。S35、S37 用相同种子。最后一项参数使 S37 启用独立几何雪通道及深度遮挡。分析数据只供定位，不代替看图。
+
+```bash
+scripts/cloud.sh scripts/cinema.py build/new-sun A B2 D Axis Water --sky Sun --id S34 --test 1 --land 1
+scripts/cloud.sh scripts/cinema.py build/new-snow A B2 --sky Squall --id S37 --test 1 --land 1 --flakes 1.68 --snow-layer
+scripts/cloud.sh scripts/compare_snow.py evidence/v3/S36 evidence/v3/S35 evidence/v3/S37
+```
