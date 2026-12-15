@@ -114,3 +114,60 @@ scripts/cloud.sh scripts/river.py build/j102check J-porcelain J-starboard --base
 ### 第二次复盘 · J98–J102
 
 J98 居中嵌窗，近檐却切掉整圈。J99 顺墙面移动后才看见窗。J100 的贴水机位能检验船侧和岸上悬物，J101 高位保留从船到石桥再到白墙的视线。J102 只改檐下局部，船灯仍是船侧的第一亮点。下一步让东七铺地有人使用的迹象，复查右岸暗部与雾中过分整齐的窗光。
+
+## J103 · 青盆与一篮秋柑
+
+东埠铺地空，右侧暗阶看不清，远窗太白。先看最靠近观众的左下角。[J102](../evidence/jiangnan/J102/J-porcelain.png)四排石材的颜色近似。用实测铺地坐标放一篮柑和一盆绿叶，篮沿错编，叶长、下垂和叶色独立。落脚处仍有余地。[J103](../evidence/jiangnan/J103/J-porcelain.png)篮与盆分开，冷绿和热橙沿石岸依次走向檐灯，位置没有压到水面。保留。
+
+## J104 · 灯照石阶
+
+石阶下端没入水中，上端与墙脚一样暗，暖窗正下方却少一块投光。先让人读出落脚处。用原纸灯构件在西七的上岸平台造一架小灯，灯罩、骨架、竹杆与点光源分开。
+
+|原阶|试灯|
+|---|---|
+|![原阶](../evidence/jiangnan/J103/J-porcelain.png)|![高机位](../evidence/jiangnan/J104/J-porcelain.png)|
+|![船侧](../evidence/jiangnan/J102/J-starboard.png)|![灯紧贴桩头](../evidence/jiangnan/J104/J-starboard.png)|
+
+高机位看见两点同高的亮光，近景灯压住系船桩。按出图参数恢复工程，用求值后的实际网格在世界坐标下计算面相交。[竹编与流苏有 64 对面和系船桩相交](../evidence/jiangnan/J104/clearance.json)，灯罩没有相交。退回这次摆位。
+
+## J105 · 抬灯入岸
+
+流苏会碰桩，灯光压在船灯同一高度，投在上岸处的光不够。先按原平台边界向岸内移 0.503 米，同时沿阶口挪 0.279 米，竹架提高 0.387 米。换较深的红笺，用较大的纸罩和稍强的近照。[复开原始网格](../evidence/jiangnan/J105/clearance.json)检查，灯笼三件和桩的相交面均为零，流苏最低处 1.723 米，桩最高处 1.413 米。这里测了两组网格的表面相交及高度差，未做运动碰撞模拟。
+
+|远处|近处|
+|---|---|
+|![高位](../evidence/jiangnan/J105/J-porcelain.png)|![贴水](../evidence/jiangnan/J105/J-starboard.png)|
+
+高位画面中灯在上岸处，浅橙光扫过平台。近处可以辨认挑臂和立架，右岸暖窗往下和岸灯连成一组。仍然有重叠的风险，留到更高分辨率查看。保留放置和投光。
+
+## J106 · 压低南埠的两扇窗
+
+灯已分开，南埠两个高亮的长方形很像开洞，右侧柳枝与桥栏融在一起，船夫的蓑衣暗。先让窗光退后。改变暖纸的发光强度，较高建筑用 0.347、矮屋 0.526，原来均为 0.838。未改变开间和屋顶。[瓷白机位](../evidence/jiangnan/J106/J-porcelain.png)窗光低于近处的檐灯，[贴水](../evidence/jiangnan/J106/J-starboard.png)远岸倒影也淡下去，保留。细看那两扇窗的格子依然太大。下一步先比较换一个方向的斜照。
+
+```bash
+scripts/cloud.sh scripts/river.py build/j103check J-porcelain --base J91 --revision 103 --width 496 --samples 4 --station -15.862
+for i in 104 105 106; do
+  scripts/cloud.sh scripts/river.py "build/j${i}check" J-porcelain J-starboard --base J91 --revision "$i" --width 496 --samples 4 --station -15.862
+done
+scripts/cloud.sh scripts/quay_fit.py evidence/jiangnan/J104 build/before-fit.json
+scripts/cloud.sh scripts/quay_fit.py evidence/jiangnan/J105 build/after-fit.json
+```
+
+## J107 · 迎光和背光
+
+船夫的肩膀陷入暗处，右岸石阶暗，左岸和桥过于均匀。把相同功率和色温的主光由 −30.87° 转到 149.54°，同步重定向天空中太阳的反射。海拔角、空气通道、显色和镜头均不改。
+
+|J106|J107|
+|---|---|
+|![亮桥](../evidence/jiangnan/J106/J-porcelain.png)|![阴桥](../evidence/jiangnan/J107/J-porcelain.png)|
+|![左光](../evidence/jiangnan/J106/J-starboard.png)|![右光](../evidence/jiangnan/J107/J-starboard.png)|
+
+瓷白的花窗和门前果篮失去层次，远景大面积落在阴影里，退回 J106 用于高位。贴水机位出现新的重点，船篷上横向的光沿弧线滑落，水里看到石阶，下层竹帘和上层晾布分开，船夫的斗笠也更明亮。问题是右侧木窗的亮部压过小船，桥面显平。保留两版，用更偏北的光角比较。
+
+```bash
+scripts/cloud.sh scripts/river.py build/j107check J-porcelain J-starboard --base J91 --revision 107 --width 496 --samples 4 --station -15.862
+```
+
+### 第三次复盘 · J103–J107
+
+实测地面位置后，果篮、青盆让视线从街道进到河湾。J104 的暗桩和流苏远处几乎粘成一体，重开网格才证实相交，J105 已修。J106 的远窗亮度让出船灯。高处选 J106，贴水选 J107 继续。两个角度都要留一段清楚的橹和水，加窗格并调整照射方向，优先确认高位的白墙、桥、船能否同时保留质感。

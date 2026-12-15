@@ -158,7 +158,8 @@ def apply(sc,opts,shots,base,signature):
     add_layers(sc,old,opts)
     if old<96<=opts.revision:
         from .south import farther
-        settings['south']=farther(sc)
+        settings['south']=farther(sc,opts.revision)
+        if opts.revision>=106:settings['south']['windows']='screened'
     if old<97<=opts.revision:
         from .south import distances
         settings['hill_height']=distances(sc)
@@ -168,6 +169,15 @@ def apply(sc,opts,shots,base,signature):
     if old<102<=opts.revision:
         from .south import airing
         settings['laundry']=airing(sc)
+    if old<103<=opts.revision:
+        from .south import shop
+        settings['stalls']=shop(sc)
+    if old<104<=opts.revision:
+        from .south import stair_light
+        settings['keeper']=stair_light(sc,opts.revision)
+    if old<107<=opts.revision:
+        from .south import raking
+        settings['rake']=raking(sc,settings,149.54)
     if sc.camera.name in ('J-archway','J-stern'):
         from .glide import animate
         animate(sc,opts)

@@ -24,7 +24,7 @@ def roofs(k,x,y,z,w,reach,h,mat,ridge,hip=.16,up=.47):
     k.tube([pt(i/10,0,1)+Z*.187 for i in range(-10,11)],.166,ridge,8)
 
 
-def waterfront(k,m,x,y,w,depth,upper,shade,portico):
+def waterfront(k,m,x,y,w,depth,upper,shade,portico,quiet=False):
     h=upper
     t=m['临河杉木']
     dark=m['旧杉 · 扇梃']
@@ -46,6 +46,8 @@ def waterfront(k,m,x,y,w,depth,upper,shade,portico):
         for j in range(count):
             a=x+room*(j-.5*(count-1))
             pane=m['纱格 · '+str((j+n+shade)%3)] if j+3*n!=shade else m['温纸 · 1']
+            glowing=pane==m['温纸 · 1']
+            if quiet and glowing:pane=m['温纸 · '+('3' if h>5 else '0')]
             k.block((a,y+.033,.5*(top+bottom)),(room-.116,.101,top-bottom),dark)
             for s in (-1,1):
                 k.block((a+s*.22*room,y+.099,bottom+.58*(top-bottom)),(.376*room,.064,.632*(top-bottom)),pane)
@@ -60,7 +62,7 @@ def waterfront(k,m,x,y,w,depth,upper,shade,portico):
     roofs(k,x,y-.5*depth,h+.08,w+1.226,depth*.5+.91,depth*.319,slate,ridge,.239,.514)
 
 
-def farther(sc):
+def farther(sc,revision):
     g=group('52 · 南埠')
     m=bpy.data.materials
     prior=sc.objects['下塘 · 南岸']
@@ -72,7 +74,7 @@ def farther(sc):
         (-2.91,-31.62,6.218,4.9,4.54,2,False),(4.148,-29.351,7.82,6.121,6.87,3,True),
         (11.76,-30.184,7.22,5.136,5.189,7,False),(18.492,-31.481,6.068,5.047,7.088,1,True),
         (-7.28,-41.763,7.364,5.86,8.293,1,False),(.912,-44.166,8.669,5.74,6.835,4,True)]:
-        waterfront(shapes,m,*spec)
+        waterfront(shapes,m,*spec,quiet=revision>=106)
     shapes.block((.43,-36.982,.10),(43,8.417,1.542),m['驳岸石 · 0'])
     shapes.finish('小埠 · 临水茶棚与两进后街',g,.0)
     # The northern hills already have the verified air output. Instance only mesh data.
@@ -162,3 +164,92 @@ def airing(sc):
         record.append([cx,width,fall])
     lot.fit(pieces,'雨歇 · 晾蓝布',g)
     return dict(pieces=record,height=crown)
+
+
+def shop(sc):
+    from math import sin,cos
+    from random import Random
+    from .provisions import basket
+    from .stalls import plant
+    from .village import Lot
+    lot=Lot(1,7)
+    g=bpy.data.collections['52 · 南埠']
+    m=bpy.data.materials
+    k=Mesh()
+    p=V((-.93,.784,1.099))
+    basket(k,dict(reed=m['箍篾 · 老竹'],joint=m['箍篾 · 淡竹'],rope=m['竹篾']),p,.243,.295,True)
+    rng=Random(125)
+    # The top fruit sit in the gaps between the ones below.
+    for n,r,h,angle in [(11,.165,.263,.12),(6,.081,.279,.11),(8,.116,.337,.331),(3,.051,.39,.12)]:
+        for i in range(n):
+            a=2*pi*i/n+angle
+            q=p+V((r*cos(a),r*sin(a),h+rng.uniform(-.005,.005)))
+            k.ball(q,(.045,.044,.039),m['柑'+str(rng.randrange(4))],11,8)
+            k.rod(q+Z*.037,q+Z*.045,.004,m['藕尖 · 叶'],6)
+    k2=Mesh()
+    plant(k2,dict(soil=m['盆栽 · 湿土'],leaf=[m['湿叶 · '+str(i)] for i in range(5)]),
+          (.49,.852,1.099),.214,.342,Random(13),m['釉陶 · 竹青'])
+    at={}
+    for name,shape in [('秋柑',k),('青盆',k2)]:
+        ob=shape.finish('东七 · '+name,g)
+        lot.place(ob)
+        at[name]=[list(ob.matrix_basis@V(c)) for c in ob.bound_box]
+    return at
+
+
+def stair_light(sc,revision):
+    from .quay import LANDINGS
+    from .village import Lot
+    from .firelight import paper
+    from meshkit import X,Y,lamp
+    g=bpy.data.collections['52 · 南埠']
+    data=bpy.data.materials
+    m={key:data[value] for key,value in [('lac','灯骨 · 黑漆'),('knot','绛穗'),
+       ('hoop','灯骨 · 旧黄铜'),('joint','箍篾 · 淡竹'),('reed','箍篾 · 老竹'),('rope','竹篾')]}
+    m['silk']=[data['灯衣 · '+s] for s in ('蜜黄','浅杏','红笺')]
+    b=Lot(-1,7)
+    x,s,d=LANDINGS[b.key]
+    higher=revision>=105
+    side=V((x+s*1.687,-d+.577,1.106)) if higher else V((x+s*1.966,-d+.074,1.106))
+    post,shade,wire=Mesh(),Mesh(),Mesh()
+    top=side+Z*(1.428 if higher else 1.041)
+    heel=side+s*X*.047
+    post.rod(heel-Z*.021,top,(.036,.026),m['reed'],10)
+    post.rod(heel-Z*.001,heel+Z*.096,.049,m['lac'],10)
+    start=top-Z*.058
+    tip=start-Y*.429
+    post.rod(start+Y*.094,tip-Y*.042,.021,m['joint'],9)
+    post.rod(start-Z*.214,start-Y*.223,.012,m['reed'],7)
+    post.ball(tip-Y*.043,.028,m['hoop'],10,7)
+    p=tip-Z*.413
+    eye=paper(shade,wire,p,.158 if higher else .143,.363,m,2 if higher else 1)
+    post.rod(eye,tip,.008,m['rope'],6)
+    b.place(post.finish('西七 · 临水檠',g))
+    b.place(shade.finish('西七 · 纸灯',g)).visible_shadow=False
+    b.place(wire.finish('西七 · 竹编与流苏',g)).visible_shadow=False
+    # A small physical source under the eaves, well outside the block and above the river.
+    world=b.pt(*p)
+    lamp(g,'西七 · 守渡',world,(1.,.263 if higher else .32,.076),32.61 if higher else 14.62,.137)
+    if not higher:return dict(position=list(world),hook=list(b.pt(*tip)))
+    cap=V((x+s*(1.841+.203),-d-.278,1.41))
+    delta=p-cap
+    zmin=delta.z-.937*.363-.004
+    if higher and zmin<.18:raise ValueError('Check the tassels against the mooring timber')
+    return dict(position=list(world),hook=list(b.pt(*tip)),pole_to_tassel_z_min=zmin,
+                horizontal_to_pole=delta.xy.length)
+
+
+def raking(sc,settings,azimuth):
+    # Reorient the physical key and the glossy sky reflection together. Leave the two air passes intact.
+    from math import sin,cos,radians
+    from meshkit import aim
+    day=sc.objects['斜照']
+    w=settings['weather']
+    el,az=map(radians,(w['elevation'],azimuth))
+    sun=V((sin(az)*cos(el),cos(az)*cos(el),sin(el)))
+    day.location=sun*162
+    aim(day,(0,0,0))
+    dot,=[n for n in sc.world.node_tree.nodes if n.type=='VECT_MATH' and n.operation=='DOT_PRODUCT']
+    dot.inputs[1].default_value=sun
+    w['azimuth']=azimuth
+    return dict(azimuth=azimuth,vector=list(sun))

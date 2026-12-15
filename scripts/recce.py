@@ -7,7 +7,7 @@ from pick_surface import cast
 from studio import bpy,sha
 
 
-def trace(folder,camera,points):
+def replay(folder,camera):
     record=json.loads((folder/'run.json').read_text())
     cfg=record['settings']
     shot,=[json.loads(line) for line in (folder/'frames.jsonl').read_text().splitlines()
@@ -22,6 +22,11 @@ def trace(folder,camera,points):
     sc.frame_set(shot['frame'])
     bpy.context.view_layer.update()
     if json.loads(sc['settings'])!=cfg:raise ValueError('Variant differs')
+    return sc,shot,cfg
+
+
+def trace(folder,camera,points):
+    sc,shot,cfg=replay(folder,camera)
     data=cast(sc,shot,cfg['source_sha256'],points)
     data.update(replayed_from=cfg['base'],camera=camera,revision=cfg['revision'],
                 station=cfg['station'],inputs=sha(folder/'run.json'))

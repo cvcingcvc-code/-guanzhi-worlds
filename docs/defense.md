@@ -9,7 +9,7 @@
 |1–2|两幅图的暖色分别落在哪里，人在画面里有多大|40 秒|[朱伞](../showcase/stills/snow/E/C.png) · [热茶](../showcase/stills/river/J83print/J-after.png)|
 |3–7|先看无色宫阙，再拆开明间，回到雪落何处|2 分 10 秒|[明间分解](../showcase/films/studies/joinery/joinery.mp4) · [彩画和釉面](materials.md)|
 |8–10|调桥洞、船和石阶之间的空间，给橹和视线留路|1 分 15 秒|[舟体](../showcase/films/studies/skiff/skiff.mp4) · [茶席转焦](motion-river.md)|
-|11–12|桥下突然冒出的白斑、柳梢边缘的青色跳点|1 分钟|[同秒前后](motion-river.md#退回-j70) · [逐光线雾量](air.md)|
+|11–12|桥下突然冒出的白斑、柳梢边缘的青色跳点|1 分钟|[同秒前后](motion-river.md#退回-j70-运镜--右侧券石随船亮起) · [逐光线雾量](air.md)|
 |13|从雪景到水声，六个镜头和一段落款|1 分钟，含短片 45 秒|[剪辑记录](edit.md) · [声音](music.md)|
 |14–16|三维视差为什么需要遮挡面，如何复测帧率和首帧|1 分 40 秒|[相机背后的表面](realtime.md) · [两种接法](../web/README.md)|
 |17–18|创作者的决定、辅助执行与适用范围|35 秒|[创作方向](vision.md) · [版本规则](roadmap.md) · [资源来源](assets.md)|
