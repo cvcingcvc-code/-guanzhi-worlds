@@ -1,17 +1,30 @@
 /** Exercise the optional exhibition via loopback, with scripts, font and H.264 from this build only. */
 import {readFile,mkdir,writeFile} from 'node:fs/promises'
-import {join} from 'node:path'
+import {join,resolve} from 'node:path'
 import {createHash} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
 import {local,launch,diagnostics} from './serve.mjs'
 import assert from 'node:assert/strict'
-const [dest='../build/exhibition',...subset]=process.argv.slice(2).filter(x=>x!=='--study')
-const room=new URL(process.argv.includes('--study')?'../study/':'../exhibition/',import.meta.url)
-const base=fileURLToPath(room).slice(0,-1)
+const argv=process.argv.slice(2)
+const study=argv.includes('--study')
+const option=argv.find(x=>x.startsWith('--directory='))
+const [dest='../build/exhibition',...subset]=argv.filter(x=>x!=='--study'&&x!==option)
+assert(subset.every(s=>['desk','pocket','small','wide'].includes(s)),'Unknown layout')
+if(option)assert(option.length>'--directory='.length)
+const base=option?resolve(option.slice('--directory='.length)):fileURLToPath(new URL(study?'../study':'../exhibition',import.meta.url))
+// Read data only. An unpacked catalogue never needs to execute inside the test runner.
+const editions={}
+for(const line of (await readFile(join(base,'catalogue.js'),'utf8')).trim().split('\n')){
+  const match=/^export const (artwork|lenses|sizes|films|studies)=(.+)$/.exec(line)
+  assert(match&&!Object.hasOwn(editions,match[1]),'Unexpected catalogue entry')
+  editions[match[1]]=JSON.parse(match[2])
+}
+assert.equal(Object.keys(editions.artwork).length,11)
+assert.deepEqual(Object.keys(editions.films),study?['reel']:['reel','axis','gallery','lantern','tea','arch','stern'])
+if(!study)assert.deepEqual(Object.keys(editions.studies),['joinery','skiff'])
 const server=await local({directory:base,csp:"default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'"})
 const browser=await launch()
 const results={}
-const editions=await import(new URL('catalogue.js',room))
 await mkdir(dest,{recursive:true})
 async function portrait(name,width,height,touch=false){
   const page=await browser.newPage({viewport:{width,height},isMobile:touch,hasTouch:touch,reducedMotion:'reduce',locale:'zh-CN'})

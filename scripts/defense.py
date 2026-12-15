@@ -275,8 +275,8 @@ def playback(b):
 
 def end(b):
     b.new('工程如何交接',
-        '工程有两条输出路径。离线部分保留版本化三维文件、镜头、真实帧记录和调色参数。网页侧保留按视域处理的几何、光照贴图和组件。下面的验证案例来自 W53 的独立导出。重建复用了归档的光照底图，不能推断换机器重渲 Cycles 时仍会逐像素相同。',
-        ['docs/handoff.md','web/README.md','scripts/restore.py','web/tools/rebuild.py','evidence/web/rebuild/W53/check.json'],DARK)
+        '工程有两条输出路径。离线部分保留版本化三维文件、镜头、真实帧记录和调色参数。网页侧保留按视域处理的几何、光照贴图和组件。下面的验证案例来自 W80 的独立导出。重建复用了归档的光照底图，不能推断换机器重渲 Cycles 时仍会逐像素相同。',
+        ['docs/handoff.md','web/README.md','scripts/restore.py','web/tools/rebuild.py','evidence/web/rebuild/W80/check.json'],DARK)
     b.header('技术架构    /    交接','从同一个场景，交付影片和网页','工程保留可编辑的相机、节点与网格')
     b.photo(LAMP,72,224,545,329,name='渲染输出的光照基准')
     b.text('原始场景',73,588,481,33,WHITE,SERIF,True)
@@ -291,7 +291,7 @@ def end(b):
         b.text(kind,786,y+2,719,24,BRASS,bold=True)
         b.text(a,784,y+52,742,33,WHITE,SERIF,True)
         b.lines(detail,787,y+128,719,26,44,MUTED)
-    b.foot('W53 六工程重建    /    复用归档光照，51 项资产逐字节相同')
+    b.foot('W80 六工程重建    /    复用归档光照，51 项资产逐字节相同')
 
     b.new('创作决定与工具分工',
         '选题、作品用途、双景方向和质量标准由项目发起人提出。发起人选择 S05 的皇城方向，并允许自主精修。Codex 依据这些要求在云端执行程序建模、构图试验、渲染、声音合成、网页开发和测试。参考资料用于研究，不把软件或辅助执行归为独立手工劳动。答辩者只补充本人确实完成并能出示记录的工作。',

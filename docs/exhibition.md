@@ -108,3 +108,14 @@ sed '/.picture\[data-print="walking"\]:last-child/d' web/site/folio.css >build/F
 node web/tests/landing.mjs build/landing-first web/study build/F09.css boat build/F08.css
 node web/tests/landing.mjs build/landing-final web/study web/site/folio.css both build/F08.css
 ```
+
+### F11 · 十一幅与六台相机联测
+
+保留 F10 的裁切，接入 S105P 的匾额、J139P 的挑檐和 W80 三维组件。用上面的最后一条命令重跑，桌面、竖屏、横屏的两张图与 F10 的源文件摘要、裁切位置和输出像素摘要[全部一致](../evidence/web/folio/framing/F10.json)。这是换件后的复验，展页仍接 S70 的七秒试片。
+
+![桌面首页、静帧目录、南埠和三维窗口](../evidence/web/folio/F11/desktop.jpg)
+![模拟触摸竖屏下的相同四处](../evidence/web/folio/F11/pocket.jpg)
+
+[桌面](../evidence/web/folio/F11/desk.json)、[窄屏](../evidence/web/folio/F11/pocket.json)、[320 像素](../evidence/web/folio/F11/small.json)、[横屏](../evidence/web/folio/F11/wide.json)分别复核字号加载、两张首页、分类、静帧放大、作品拆解、影片和三维入口。切换两张首页的当次请求共 1,667,675、1,376,677、1,376,677、2,011,331 字节。根据可见范围，浏览器也预载了邻近的画廊图片。这一段没有载入 GLB、三维主程序或影片。横屏的三维画面受屏高限制，画布左右留暗边，控件与标题仍在窗口内。
+
+[测试](../web/tests/site.mjs)可加 `--directory=目录` 复验解压的站点。从站点目录读取五组静态数据，并分别检查校样版和完整版应有的片名集合。影片和三维在浏览器中实际打开。

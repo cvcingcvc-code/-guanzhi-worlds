@@ -189,8 +189,8 @@ scripts/cloud.sh scripts/audit_frames.py build/bridge-print
 Codex Cloud 的环境草稿把 Python 包限制在项目虚拟环境内，只在生产分支已有 Web 清单且缺少模块时用锁文件装依赖。环境初始检出仍可能为 main。按本页第一项进入功能分支后，在根目录按任务选择所需命令。无需新开工作树。现有模块不一致时先查版本、锁文件与运行中的测试，保留现场。
 
 ```bash
-scripts/setup-cloud.sh S85 S55 S82 J91 J92 J83
-scripts/cloud.sh scripts/audit_frames.py evidence/v3/S85 evidence/jiangnan/J92
+scripts/setup-cloud.sh S85 S55 S82 J133 J134 J83
+scripts/cloud.sh scripts/audit_frames.py evidence/v3/S85 evidence/jiangnan/J134
 scripts/cloud.sh scripts/bridge_review.py
 scripts/setup-web.sh
 npm --prefix web test
@@ -203,23 +203,27 @@ npm --prefix web test
 复开相机、导出实际网格、作遮挡测试、减面和量化，最后把已核验的 Cycles 光照底图压成 WebP。保留光照样本能避开重新采样造成的微小 CPU 差异。云端项目根目录，安装步骤会跳过已经验证过的依赖。
 
 ```bash
-scripts/setup-cloud.sh S85 S55 S82 J91 J92 J83
+scripts/setup-cloud.sh S85 S55 S82 J133 J134 J83
 scripts/setup-web.sh
 g++ -std=c++17 -O3 -fPIC -shared -Wall -Wextra -o build/visibility.so web/tools/visibility.cpp
 scripts/cloud.sh web/tools/rebuild.py build/alternate
 scripts/cloud.sh web/tools/rebuild.py build/alternate --verify
+scripts/cloud.sh web/tools/pier_lookup.py build/alternate/meshes/J133 build/alternate/calibration.json
+cmp build/alternate/calibration.json evidence/web/W75lookup/indirect.json
 ```
 
 可在输出目录后列工程号只做选中的机位。若需重算光照，各组有独立的帧记录、相机和遮挡组清单。开始前留好原图。新光照若产生像素差须重新对照，不覆盖原有证据。
 
 ```bash
-web/tools/relight.sh build/lights J91 J91quay J91front J91sky J92 J92front J92quay J92sky J83 S55 S55front S82stone S82rail S85B
+web/tools/relight.sh build/lights J133edge J133quay J133front J133sky J134 J134front J134quay J134sky J83 S55 S55front S82stone S82rail S85B
 scripts/cloud.sh web/tools/rebuild.py build/recast --plates build/lights
 ```
 
 在 W43 完成一次独立的六工程重建。第一次调用雁群对照脚本时把刚复制的发行目录当成计算中间目录，找不到它旁边的 flock.json。改从导出目录读姿态元数据，同时核对分发与导出二进制相同。在已完成的六组文件上用 `--verify` 独立再验，[49 项、12,502,250 字节全部一致](../evidence/web/rebuild/W43/check.json)。[雁行记录](../evidence/web/rebuild/W43/flight.json)复核 6,030 个顶点、168 帧五雁的位置及权重。第 84 帧最大顶点误差 0.039 毫米。结果仅涵盖使用现存光照底图、固定依赖和工具链的同机重建。
 
 W53 再从六份已还原的场景、[新东廊与过桥](air.md)和归档的原始光照重建，含两张岸墙补层。完整导出和分开的 `--verify` 都返回 51/51。[12,602,940 字节逐项一致](../evidence/web/rebuild/W53/check.json)，合计含全部六个镜头、两档模型、光照与静帧和雁阵，不含 JS、CSS 和离线影片。[雁群的形变与轨迹](../evidence/web/rebuild/W53/flight.json)再次从 S85 导出。此后 W54、W55 只改取光算法，资源不变。保留 W43 的首次核对作为历史版本。
+
+W80 用当前六份工程再跑一遍以上导出与验证。[51 项合计 12,618,794 字节](../evidence/web/rebuild/W80/check.json)，每项都与组件分发件相同。[J133](../evidence/web/rebuild/W80/J133.json) 用保留压顶石的桥层 J133edge 和移除整桥后的岸墙层 J133quay。[J134](../evidence/web/rebuild/W80/J134.json) 单独取光。左右偏移与两张向上偏移的 Cycles 局部图，经同一份新网格重新定位，[东廊的间接光采样表](../evidence/web/W75lookup/indirect.json)不变。[雁群复核](../evidence/web/rebuild/W80/flight.json)与 W53 一致。完整分发件的解压回读另见[独立包](../showcase/web/)。
 
 ## 当前十二个镜头文件的独立恢复
 
