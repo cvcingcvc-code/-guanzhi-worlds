@@ -103,3 +103,27 @@ J82 用缩小并移近船身的反射补光。逐帧核对两次试片交集第 
 scripts/cloud.sh scripts/bridge_review.py
 # 另可在恢复两段无损 RGB 序列后，加 --rgb build/spot-check.png 生成同样的八块对照
 ```
+
+## J90 · 窗前转焦
+
+|起镜|船头初现|收镜|
+|---|---|---|
+|![壶盖](../evidence/jiangnan/J90/J-after-0001.png)|![茶气](../evidence/jiangnan/J90/J-after-0084.png)|![转焦](../evidence/jiangnan/J90/J-after-0168.png)|
+
+[已恢复的独立快照](snapshots/J90.json) · [渲染设置](../evidence/jiangnan/J90/run.json) · [第 37、38 次复盘](jiangnan.md)。这些首中尾图用 640 × 360、7 样、3 次反弹。窗前朱泥向深色木柱靠近，壶嘴到收镜时仍与蒸汽有短暂重叠。纸灯与篷面仍在画内，船头靠近右边框。
+
+- [相机轨迹](../evidence/jiangnan/J90/qa/trajectory.json)有 168 个不同位置，24 fps，7 秒，位移合计 19.42 厘米，每秒 0.98–3.71 厘米，转角速率每秒 0.19–0.86 度。相机曝光固定 0.561 EV。间隔六帧的九点视线最先命中近处的蒸汽包围盒，不能用它代替窗框净距。对[逐帧窗框检查](../evidence/jiangnan/J90/qa/window.json)另核实实际相机和 J86 解析轨道一致。最近相距 80.25 毫米，未检出相交或近裁切入。
+- [镜头与蒸汽回放](../evidence/jiangnan/J90/qa/focus.json)逐帧取出实际焦距、焦点、灯位、体积噪声偏移和相位。对焦距离从 0.614 米转到 9.269 米，再跟随来船到 8.585 米。按 1280 像素宽、圆形入瞳估算，壶盖与船灯的弥散圆都超过两像素的时段为第 105–115 帧。估算忽略八片光圈、像素滤波与遮挡，供定位看片。第 96 帧到第 119 帧先做连续试片。船上的反射补光盘在这一段水路没有进入桥体厚度的采样范围。
+- [舟迹与桥岸](../evidence/jiangnan/J90/qa/voyage.json)逐帧检查 5.790 米行程，近岸抽样到 0.46 米上限，101 帧有船体部分经过拱下，内缩拱口的最小保守余量为 1.126 米。另测[橹与舟子](../evidence/jiangnan/J90/qa/scull.json)、[水迹](../evidence/jiangnan/J90/qa/wake.json)、[细雨](../evidence/jiangnan/J90/qa/rain.json)、[岸柳](../evidence/jiangnan/J90/qa/arbor.json)、[系缆与埠头](../evidence/jiangnan/J90/qa/berth.json)。这里只验证轨迹、位置和参数，画面的连续性仍需看片。
+- 拟按 J90 → J82 → J56 剪辑。相邻两镜的第 168 帧与第 1 帧，船体原点沿前进方向分别跨过约 0.553 米与 0.643 米。三个镜头分别有完整的摇橹周期片段和独立水纹时间，切换机位时保留这段时间省略。不要插入溶解或帧间补算来假装这是一条不间断的航程。
+
+```bash
+python3 scripts/restore.py J90
+mkdir -p build/tea-reopen
+for key in motion voyage rain scull wake arbor berth;do
+  scripts/cloud.sh "scripts/${key}qa.py" checkpoints/J90.blend "build/tea-reopen/$key.json"
+done
+scripts/cloud.sh scripts/tea_clearance.py checkpoints/J90.blend build/tea-reopen/window.json
+scripts/cloud.sh scripts/tea_focus.py checkpoints/J90.blend build/tea-reopen/focus.json
+scripts/cloud.sh scripts/take.py checkpoints/J90.blend build/reel-J90 --frames 96:119 --width 1280 --samples 12 --bounces 3
+```
