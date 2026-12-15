@@ -7,6 +7,9 @@ from meshkit import lamp, Mesh, V, TAU
 from palette import finish
 from cinema import save
 
+RIVER=['石灰白垩','小青瓦 · 黛','浸润石 · 2','旧杉 · 扇梃',
+       '乌篷 · 油篾2','蓝印花布 · 靛青','提梁 · 紫砂','茶罐 · 影青']
+
 SNOW=['朱髹','石绿','琥珀釉','炉铜 · 雀斑绿','金砖 · 黛','青白石','初凝 · 河冰','snow']
 
 
@@ -57,7 +60,7 @@ def blanks(centre, backing, rim, material, g, index, variant):
 def make(source,keys,variant):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc=bpy.context.scene
-    sc.name='雪落京华 · 材质小样'
+    sc.name=('烟雨江南' if source.stem.startswith('J') else '雪落京华')+' · 材质小样'
     with bpy.data.libraries.load(str(source),link=False) as (src,dest):
         missing=set(keys).difference(src.materials)
         if missing:raise KeyError(missing)
@@ -101,6 +104,12 @@ def make(source,keys,variant):
     box('主光',(-1.95,-1.48,2.641),(1.,.901,.776),262,2.19,1.046)
     box('反光幕',(2.5,-1.59,.47),(.526,.722,1.),118,.6,2.1)
     box('顶灯',(.77,-.084,1.931),(.91,.962,1.),46,2.117,.176)
+    if variant==4:
+        # Change the studio only. Probe relief under a long, low grazing source.
+        sc.objects['主光'].data.energy=197.
+        sc.objects['反光幕'].data.energy=73.
+        sc.objects['顶灯'].data.energy=29.
+        box('侧光',(-1.61,-.287,.548),(1.,.957,.869),91,.226,1.99)
     sc.world=bpy.data.worlds.new('暗棚')
     sc.world.use_nodes=True
     sc.world.node_tree.nodes['Background'].inputs['Color'].default_value=(.113,.14,.193,1.)
@@ -131,8 +140,8 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('folder',type=Path)
     p.add_argument('--base',type=Path,default=Path('checkpoints/S68.blend'))
-    p.add_argument('--keys',nargs=8,default=SNOW)
-    p.add_argument('--variant',type=int,choices=[1,2,3],default=1)
+    p.add_argument('--keys',nargs=8)
+    p.add_argument('--variant',type=int,choices=[1,2,3,4],default=1)
     p.add_argument('--samples',type=int,default=8)
     p.add_argument('--width',type=int,default=640)
     p.add_argument('--save',action='store_true')
@@ -140,7 +149,7 @@ if __name__=='__main__':
     a=p.parse_args()
     start=time.perf_counter()
     src=a.base.resolve()
-    sc,records=make(src,a.keys,a.variant)
+    sc,records=make(src,a.keys or (RIVER if src.stem.startswith("J") else SNOW),a.variant)
     folder=a.folder.resolve()
     folder.mkdir(parents=True,exist_ok=False)
     sc.render.resolution_x=a.width

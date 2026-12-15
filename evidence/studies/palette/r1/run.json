@@ -1,0 +1,156 @@
+{
+  "scene": "烟雨江南 · 材质小样",
+  "args": [
+    "build/PaletteJ1",
+    "--base",
+    "checkpoints/J80.blend",
+    "--id",
+    "PaletteJ",
+    "--variant",
+    "3",
+    "--width",
+    "768",
+    "--samples",
+    "8",
+    "--save"
+  ],
+  "build_seconds": 4.982,
+  "blender": "4.5.17 LTS",
+  "build": "2f5ec98689b8",
+  "input_sha256": "ee1a5aaba99a87452cddf2b28ec913a03623c759c9710c6e2b7dbb7dbb4cab8a",
+  "diameter_m": 0.41,
+  "palette": [
+    {
+      "index": 1,
+      "material": "石灰白垩",
+      "position": [
+        -0.7680000066757202,
+        0.0,
+        0.2615000009536743
+      ],
+      "asset": "样件 01 · 石灰白垩",
+      "output": [
+        "OUTPUT_MATERIAL"
+      ],
+      "labels": [
+        "粉墙旧灰",
+        "雨水返碱",
+        "水迹",
+        "剥蚀"
+      ]
+    },
+    {
+      "index": 2,
+      "material": "小青瓦 · 黛",
+      "position": [
+        -0.25600001215934753,
+        0.0,
+        0.2615000009536743
+      ],
+      "asset": "样件 02 · 小青瓦 · 黛",
+      "output": [
+        "OUTPUT_MATERIAL"
+      ],
+      "labels": []
+    },
+    {
+      "index": 3,
+      "material": "浸润石 · 2",
+      "position": [
+        0.25600001215934753,
+        0.0,
+        0.2615000009536743
+      ],
+      "asset": "样件 03 · 浸润石 · 2",
+      "output": [
+        "OUTPUT_MATERIAL"
+      ],
+      "labels": [
+        "片石",
+        "砂眼",
+        "潮间藓"
+      ]
+    },
+    {
+      "index": 4,
+      "material": "旧杉 · 扇梃",
+      "position": [
+        0.7680000066757202,
+        0.0,
+        0.2615000009536743
+      ],
+      "asset": "样件 04 · 旧杉 · 扇梃",
+      "output": [
+        "OUTPUT_MATERIAL"
+      ],
+      "labels": [
+        "早晚材",
+        "鬃纹"
+      ]
+    },
+    {
+      "index": 5,
+      "material": "乌篷 · 油篾2",
+      "position": [
+        -0.7680000066757202,
+        0.0,
+        -0.2615000009536743
+      ],
+      "asset": "样件 05 · 乌篷 · 油篾2",
+      "output": [
+        "OUTPUT_MATERIAL"
+      ],
+      "labels": [
+        "篾与布"
+      ]
+    },
+    {
+      "index": 6,
+      "material": "蓝印花布 · 靛青",
+      "position": [
+        -0.25600001215934753,
+        0.0,
+        -0.2615000009536743
+      ],
+      "asset": "样件 06 · 蓝印花布 · 靛青",
+      "output": [
+        "OUTPUT_MATERIAL"
+      ],
+      "labels": [
+        "篾与布"
+      ]
+    },
+    {
+      "index": 7,
+      "material": "提梁 · 紫砂",
+      "position": [
+        0.25600001215934753,
+        0.0,
+        -0.2615000009536743
+      ],
+      "asset": "样件 07 · 提梁 · 紫砂",
+      "output": [
+        "OUTPUT_MATERIAL"
+      ],
+      "labels": []
+    },
+    {
+      "index": 8,
+      "material": "茶罐 · 影青",
+      "position": [
+        0.7680000066757202,
+        0.0,
+        -0.2615000009536743
+      ],
+      "asset": "样件 08 · 茶罐 · 影青",
+      "output": [
+        "OUTPUT_MATERIAL"
+      ],
+      "labels": []
+    }
+  ],
+  "sha256": "b4ba2484927ba45107574a85fafd3186364a2a80d074583154c3ffd6696c9df2",
+  "bytes": 1401962,
+  "reopened": true,
+  "external_files": 0
+}

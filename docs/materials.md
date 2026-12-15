@@ -57,3 +57,20 @@ python3 scripts/restore.py PaletteS
 scripts/cloud.sh scripts/plates.py checkpoints/PaletteS.blend build/recheck --mode beauty --width 640 --frame 1 --samples 8 --bounces 5 --no-blur
 scripts/cloud.sh scripts/verify_pixels.py evidence/studies/palette/v3/Enamel.png build/recheck/Enamel.png build/check-swatch.json
 ```
+
+## 江南 · 从粉墙到茶案
+
+直接从 J80 复制一组建筑、器物与船体材质，保留它们在原工程里的节点、连接和尺度。将材质分别赋给同一件直径 41 厘米、带十六瓣浮雕的试样。与雪景共用基座，八种材质按原样呈现，真实瓦缝、篾丝和刻柳仍要回到瓦面、船篷和壶身看几何。
+
+|上排从左到右|下排从左到右|
+|---|---|
+|石灰白垩，白墙的竖向水痕|乌篷 · 油篾2，篾片受潮的油膜和交叉纤维|
+|小青瓦 · 黛，封火墙和两岸坡顶的一档灰瓦|蓝印花布 · 靛青，布帘的底布|
+|浸润石 · 2，低处常湿的驳岸与苔痕|提梁 · 紫砂，茶室器物的陶土色|
+|旧杉 · 扇梃，门窗立梃的竖纹与湿光|茶罐 · 影青，釉面茶罐的底色|
+
+|M01 · 雪景棚光|M02 · 侧向长光|
+|---|---|
+|![棚光](../evidence/studies/palette/r1/Enamel.png)|![侧光](../evidence/studies/palette/r2/Enamel.png)|
+
+M01 取雪景第 3 版灯位、曝光和造型换一组原材质。瓦与油篾乍看都是黑亮色，靛蓝布面中部与周边反差小，漆木左边的纹路被宽高光盖住。M02 减少三盏柔光的功率，加一盏很低的长条形侧光，其他维持 768 × 432、8 样、5 次反弹、种子 731、曝光 −0.365 EV。瓦上出现较平滑的弧线，乌篷左上亮区能看到暖褐与深黑相间，湿石的绿点连成群。影青釉下半圈更暗。取 M02，保留两档试验。色泽受到灯光和坐标影响，不能直接当作建筑表面的纯反照率。
