@@ -74,3 +74,5 @@ scripts/cloud.sh scripts/pick_surface.py build/north/J10.blend build/north build
 scripts/cloud.sh scripts/river.py build/skiff J-market --revision 15 --sky jade --save
 scripts/cloud.sh scripts/river.py build/skiff-wide J-east J-lane --revision 15 --sky jade
 ```
+
+**J16 · 一叶舟**　J15 舟尾太空，没有人的尺度，也缺少行船的支撑。先做一位穿靛蓝短褐、草蓑和箬笠的原创舟子。双手搭在有枕托的斜橹上，下端浸水。[东廊同机](../evidence/jiangnan/J16/J-east.png)斗笠在拱洞下留了细细的亮边，长橹接上倒影。[顺水](../evidence/jiangnan/J16/J-lane.png)斗笠和暗桥肩贴在一起，效果弱。[东廊后移](../evidence/jiangnan/J16/J-back.png)时能读出人、篷和船头，灯影下部出框。[船尾近机](../evidence/jiangnan/J16/J-hat.png)双手接上橹柄，衣着和下颌混成黑影。保留人物，以后移的东廊为取景起点。
