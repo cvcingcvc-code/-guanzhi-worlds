@@ -114,3 +114,51 @@ def screen(sc,revision):
     wheel(k,point,-1,radius,swatch,mats['纱格 · 1'])
     ob=lot.fit(k,'南望 · 八瓣花窗',bpy.data.collections['52 · 南埠'],.0)
     return dict(name=ob.name,radius=radius,world_center=list(lot.point(*point)))
+
+
+def airing(sc):
+    # Two damp pieces over the timber handrail. Both faces of each fold share the overhang.
+    from math import cos,sin
+    from meshkit import X,Y
+    from .village import Lot
+    from .gallery import stations
+    lot=Lot(-1,6)
+    g=bpy.data.collections['52 · 南埠']
+    m=bpy.data.materials
+    left,middle,right=stations(lot)[-3:]
+    edge=-lot.jetty-lot.gallery*.77
+    crown=lot.split+.719+.0385
+    pieces=Mesh()
+    record=[]
+    for cx,width,fall,inset,tint,hem,phase in [
+        (.5*(middle+right),.998,1.188,.527,'蓝印花布 · 靛青','窗帘边 · 象牙',.42),
+        (.5*(left+middle)+.224,.503,.675,.332,'窗帘边 · 象牙','蓝印 · 花布',2.537)]:
+        def pt(s,d):
+            outside=max(0.,d-.098)
+            inside=max(0.,-.098-d)
+            a=max(-.5*pi,min(.5*pi,d*16.03))
+            u=s-.5
+            crease=(.014*cos(s*19+phase+outside*.92)+.01*sin(34*s+.5*phase+inside))
+            x=cx+width*u*(1.-.067*outside)+outside*.034*cos(phase)
+            y=edge-.067*sin(a)-.015-.123*outside**.46+.104*inside**.42+crease*(outside+inside)
+            z=crown+.019+.069*(cos(a)-1)-outside-inside+.003*sin(28*s+phase)
+            z+=(.012*sin(8*s+phase)+.024*u)*(outside+inside)
+            return V((x,y,z))
+        samples=[-.098-inset*(1.-i/18) for i in range(18)]+[.098*(i/7-1) for i in range(15)]
+        samples+=[.098+fall*i/33 for i in range(1,34)]
+        grid=[[pt(j/41,t) for j in range(42)] for t in samples]
+        pieces.strip(grid,m[tint],False,True)
+        for k in [0,-1]:pieces.tube([r[k] for r in grid],.0053,m[hem],6)
+        for delta,w in [(0,.013),(.042,.011),(.078,.021),(.133,.006)]:
+            pieces.strip([[pt(j/41,.098+fall-h)-Y*.003 for j in range(42)] for h in (delta+w,delta)],
+                         m[hem],False,True)
+        if width>.9:
+            for i in range(-5,6):
+                for row in range(6):
+                    cxu=.5+i*.084
+                    h=.25+.148*row+.029*(i%2)
+                    motif=[pt(cxu+ds,h+t)-Y*.003 for ds,t in [(0,-.024),(.018,0),(0,.024),(-.018,0),(0,-.024)]]
+                    pieces.tube(motif,.004,m[hem],5)
+        record.append([cx,width,fall])
+    lot.fit(pieces,'雨歇 · 晾蓝布',g)
+    return dict(pieces=record,height=crown)

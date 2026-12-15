@@ -87,3 +87,30 @@ scripts/cloud.sh scripts/river.py build/j98check J-cove J-oxbow --base J91 --rev
 scripts/cloud.sh scripts/river.py build/j99check J-cove J-oxbow --base J91 --revision 99 --width 496 --samples 4 --station -15.862
 scripts/cloud.sh scripts/river.py build/j100check J-forebay J-downstream J-marsh J-starboard --base J91 --revision 100 --width 496 --samples 4 --station -15.862
 ```
+
+## J101 · 把橹尖留在水上
+
+贴水能看清船夫，但失掉了近处街巷、对岸石阶和花窗。先把拍摄位置移上东岸，在相同船位、帧、天气下以 35.12 毫米左右重排两岸。选[瓷白](../evidence/jiangnan/J101/J-porcelain.png)。船从下方偏右指向桥下的水路，粉墙与远处小窗有三层距离，檐角下能看见完整花窗。[停泊](../evidence/jiangnan/J101/J-moor.png)截掉橹尖，[家书](../evidence/jiangnan/J101/J-letter.png)左上压住瓦檐，右岸只见深色墙脚。留瓷白，贴水作细节检查。
+
+[反查 16 条视线](../evidence/jiangnan/J101/hits.json)。左近木栏和粉墙属于东八、东七，左下两个采样点都是东七铺地。右岸上层是西六临河的木楼，右下压水的暗部是西七入水石阶。
+
+## J102 · 晾蓝布
+
+右侧二层木格重复、左岸空、西七石阶太暗。先在西六的木栏上搭两块不同宽度和垂长的湿布，顶折按横木高度回绕，边缘独立滚边，蓝布带下摆和碎菱。沿用船舱的靛青和象牙边，避免把相同母题重复铺满河岸。
+
+|原栏|加布|
+|---|---|
+|![船侧](../evidence/jiangnan/J100/J-starboard.png)|![晾布](../evidence/jiangnan/J102/J-starboard.png)|
+|![两岸](../evidence/jiangnan/J101/J-porcelain.png)|![远看](../evidence/jiangnan/J102/J-porcelain.png)|
+
+同条件贴水检查，蓝布落在暖窗左侧，向外垂下，隔开二层木格和楼下披檐。瓷白远景只剩一处冷色，白布和暗部边缘相融。保留，不为读出纹样放大布面。
+
+```bash
+scripts/cloud.sh scripts/river.py build/j101check J-moor J-letter J-porcelain --base J91 --revision 101 --width 496 --samples 4 --station -15.862
+scripts/cloud.sh scripts/recce.py evidence/jiangnan/J101 J-porcelain build/porcelain-hits.json 12,124 32,169 72,189 91,218 139,199 106,236 136,240 58,258 418,96 425,152 444,177 455,201 468,220 445,243 445,265 386,198
+scripts/cloud.sh scripts/river.py build/j102check J-porcelain J-starboard --base J91 --revision 102 --width 496 --samples 4 --station -15.862
+```
+
+### 第二次复盘 · J98–J102
+
+J98 居中嵌窗，近檐却切掉整圈。J99 顺墙面移动后才看见窗。J100 的贴水机位能检验船侧和岸上悬物，J101 高位保留从船到石桥再到白墙的视线。J102 只改檐下局部，船灯仍是船侧的第一亮点。下一步让东七铺地有人使用的迹象，复查右岸暗部与雾中过分整齐的窗光。

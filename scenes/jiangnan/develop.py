@@ -165,6 +165,9 @@ def apply(sc,opts,shots,base,signature):
     if old<98<=opts.revision:
         from .south import screen
         settings['lace']=screen(sc,opts.revision)
+    if old<102<=opts.revision:
+        from .south import airing
+        settings['laundry']=airing(sc)
     if sc.camera.name in ('J-archway','J-stern'):
         from .glide import animate
         animate(sc,opts)
