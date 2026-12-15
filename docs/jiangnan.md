@@ -170,3 +170,5 @@ scripts/cloud.sh scripts/river.py build/west-shop J-court J-quay J-back --revisi
 python3 scripts/restore.py J30
 scripts/cloud.sh scripts/river.py build/hearth J-back --revision 35 --sky jade --base J30 --save
 ```
+
+**J36 · 临水一株**　上轮桥畔天空太空，房屋轮廓过直，茶铺和桥之间缺少承接。用实际枝杈截面、下垂软梢和脊状叶片做一株试植。[顺水](../evidence/jiangnan/J36/J-lane.png)的树能压住桥头，[西埠](../evidence/jiangnan/J36/J-quay.png)有了与木柱不同的线条。退回[东廊](../evidence/jiangnan/J36/J-back.png)主干正好穿过圆窗，且细叶在天光下离散得像噪点。保持根部位置，改主干倾角与枝叶密度。

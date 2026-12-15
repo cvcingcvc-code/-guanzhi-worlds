@@ -22,6 +22,9 @@ def add_layers(sc,old,opts):
     if old<35<=rev:
         from .hearth import chandlers
         chandlers()
+    if old<36<=rev:
+        from .willow import first
+        first()
 
 
 def apply(sc,opts,shots,base,signature):
