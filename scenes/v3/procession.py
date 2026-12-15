@@ -231,4 +231,7 @@ def install(sc,variant):
     if variant>=4:
         from caps import fit
         fit(m)
+    if variant>=5:
+        from margin import decorate
+        decorate(m)
     sc['ridge_figures']=variant
