@@ -234,4 +234,7 @@ def install(sc,variant):
     if variant>=5:
         from margin import decorate
         decorate(m)
+    if variant>=6:
+        from runnel import freeze
+        freeze()
     sc['ridge_figures']=variant
