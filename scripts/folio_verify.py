@@ -10,6 +10,13 @@ from PIL import Image
 
 def hx(data):return hashlib.sha256(data).hexdigest()
 def text(s):return ''.join(unicodedata.normalize('NFKC',s).split())
+def compare_or_record(path,data):
+    if path.exists():
+        if path.read_bytes()!=data:raise ValueError('Changed proof '+str(path))
+        return
+    with path.open('xb') as fp:fp.write(data)
+
+
 def read(folder,stem,preview):
     def f(end):return folder/(stem+end)
     meta=json.loads(f('-layout.json').read_text())
@@ -77,14 +84,16 @@ def read(folder,stem,preview):
         w,h=thumbs[0].size
         sheet=Image.new('RGB',(3*(w+4),((len(pdf)+2)//3)*(h+4)),(73,88,91))
         for i,im in enumerate(thumbs):sheet.paste(im,(2+(i%3)*(w+4),2+(i//3)*(h+4)))
-        sheet.save(f('-overview.jpg'),quality=92,subsampling=0)
+        encoded=BytesIO()
+        sheet.save(encoded,'JPEG',quality=92,subsampling=0)
+        compare_or_record(f('-overview.jpg'),encoded.getvalue())
     evidence=dict(edition='study' if meta['study'] else 'delivery',
         pdf=hx(f('.pdf').read_bytes()),deck=meta['sha256'],notes=hx(f('-notes.md').read_bytes()),
         rendered_pages=len(pdf),original_images=len(meta['images']),
         tests=['16:9 dimensions','native notes and reference paths','source and placed media hashes',
                'native strings and PDF text including punctuation','page and slide bounds',
                'line centre overlaps with text and renderings','rasterize every page'],slides=summary)
-    with f('-verify.json').open('x') as out:print(json.dumps(evidence,indent=2),file=out)
+    compare_or_record(f('-verify.json'),(json.dumps(evidence,indent=2)+'\n').encode())
     print(len(pdf),'pages,',sum(e['texts'] for e in summary),'text boxes,',
           sum(e['note_length'] for e in summary),'non-space speaker characters')
     pdf.close()
