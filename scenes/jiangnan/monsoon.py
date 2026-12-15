@@ -4,6 +4,12 @@ from lightstudy import sky,fog
 from meshkit import lamp,group
 
 PRESETS={
+    'brook':dict(key='Brook',sky=(.213,.319,.377),elevation=27.63,azimuth=-30.87,
+        direct=(1.,.709,.428),power=2.784,size=13.07,EV=.561,
+        high=(.088,.179,.273),horizon=(.954,.88,.753),depth=.01854,roll=49.66,veil=(.356,.569,.636)),
+    'reed':dict(key='Reed',sky=(.302,.429,.433),elevation=27.18,azimuth=-29.48,
+        direct=(1.,.758,.472),power=2.616,size=12.86,EV=.536,
+        high=(.114,.219,.252),horizon=(1.084,1.009,.757),depth=.0191,roll=54.76,veil=(.52,.658,.611)),
     'jade':dict(key='Jade',sky=(.237,.35,.387),elevation=23.16,azimuth=141.1,
         direct=(1.,.85,.693),power=1.652,size=29.,EV=.503,
         high=(.111,.231,.278),horizon=(.769,.866,.846),depth=.0175,roll=63.65,veil=(.536,.708,.73)),

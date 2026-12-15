@@ -228,3 +228,20 @@ scripts/cloud.sh scripts/berthqa.py build/banks/J45.blend build/banks/seat.json
 **J49 · 余雨渐歇**　上一版右下有一根很亮的雨丝，[桥拱前](../evidence/jiangnan/J48b/J-through.png)恰好有一条直指斗笠，船尾出现高反差白点。把最近一段淡出，快门等效长度减到 9.6–16.7 ms，稀疏的大雨滴换成更多短雨。看[东廊](../evidence/jiangnan/J49/J-back.png)、[船边](../evidence/jiangnan/J49/J-wash.png)、[过桥](../evidence/jiangnan/J49b/J-through.png)和[同裁区](../evidence/jiangnan/J49/streaks.json)，亮点少了，水圈还在，取 J49。气氛偏暗，另试两种天光。
 
 在 J48b 的 -6.43 m 航程上重开复核。[雨时钟与三组速度](../evidence/jiangnan/J48b/rain.json)在整段连续，桥洞区没有雨片，船舱的遮雨渐隐绑在船体的局部坐标上。遮雨近似采用包围区，水圈按着色计算，逐滴与雨丝没有强制一一配对。[五帧水面检查](../evidence/jiangnan/J48b/wake.json)通过，近处橹花随轴心移动。[168 帧](../evidence/jiangnan/J48b/voyage.json)与内缩的桥洞净距最小 0.557 m。右边缘到最后会裁入约 22% 画宽的船组范围，包含橹和水下点。后面需要真正移机跟随。从本轮起逐次诊断记录额外的进程 CPU 时间，不把并发耗时当作独占耗时。
+
+**J50 · 江明雨歇**　原青灰天光压平了屋瓦，远处白墙和天空接近，廊下的物件不够分明。先固定船位、焦距和 5 采样，改变整组天光、雾色和曝光。[冷光](../evidence/jiangnan/J50i/J-back.png)的桥后能看清山影，左侧店铺偏暗。[暖光](../evidence/jiangnan/J50r/J-back.png)照出了瓦面和湿石的亮边，远楼又显淡。另在同一工程试制 Brook，保留暖侧光，同时把天空和纵深雾调回偏青的色相。[实渲](../evidence/jiangnan/J50/J-back.png)里廊下近石、茶寮白墙和桥后小楼各自能读，主方向选这版。关掉雾、雨丝和雨圈的[原景](../evidence/jiangnan/J50clear/J-back.png)中，柳树托住桥肩，乌篷和桥洞的轮廓依然错开，远山偏硬，楼阁与桥贴近，需在实拍运动中再查。
+
+## 第三十次复盘 · J46–J50
+
+| 原青灰 | 冷调 | 暖调 | 冷雾与侧光 |
+|---|---|---|---|
+| ![](../evidence/jiangnan/J49/J-back.png) | ![](../evidence/jiangnan/J50i/J-back.png) | ![](../evidence/jiangnan/J50r/J-back.png) | ![](../evidence/jiangnan/J50/J-back.png) |
+
+选择雨歇时刻。近水保留两种波长，空中只留短雨。J50 重开后[雨层时间](../evidence/jiangnan/J50/rain.json)与[首尾波](../evidence/jiangnan/J50/wake.json)重测通过。后续用两条独立轨道检查入画、船头留白、舟子的剪影和短雨。优先解决固定过桥机位在片尾丢失船头的问题。
+
+```bash
+python3 scripts/restore.py J45
+scripts/cloud.sh scripts/river.py build/riverlight J-back --revision 50 --base J45 --sky brook --save
+scripts/cloud.sh scripts/rainqa.py build/riverlight/J50.blend build/riverlight/rain.json
+scripts/cloud.sh scripts/plates.py build/riverlight/J50.blend build/off --mode clear --width 608 --samples 5 --bounces 3 --frame 84 --no-blur
+```
