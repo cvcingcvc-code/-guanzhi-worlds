@@ -127,3 +127,19 @@ python3 scripts/restore.py S80
 scripts/cloud.sh scripts/plates.py checkpoints/S80.blend build/finch --mode beauty --frame 1 --width 1920 --samples 36 --bounces 4 --no-blur
 scripts/cloud.sh scripts/audit_frames.py build/finch
 ```
+
+### E · 御桥霏雪
+
+[1920×1080 原图](snow/E/C.png) · [实拍参数](snow/E/run.json) · [S95 工程](../../docs/snapshots/S95.json) · [灰模与清场对照](../breakdown/bridge/clear/C.png)
+
+![承霁殿与执伞人](snow/E/C.png)
+
+宫殿的地面视角保留了 P2 的相机名 C。站在御桥边向上看，红伞与暖窗分开，承霁殿三字、滴水下的彩绘、中央浮雕和两侧的扫雪台阶都能读出。湿石只接到几处橙色灯影，桥面上没有整片发白。伞上的梅梢、衣摆的双层细边和鞋底接触均可辨认，肩部的毛领仍偏块状。这是带原创静态人物的定帧。
+
+S95 第 84 帧，24.2 mm，36 样，4 次反弹，另算 24 样静止雪层，未开快门模糊。并行墙钟 776.515 秒，峰值 RSS 5355.54 MiB。Blender 退出时有约 8 字节的未释放内存提示，退出码、PNG 尺寸、字节数和签名检查均通过。
+
+```bash
+python3 scripts/restore.py S95
+scripts/cloud.sh scripts/plates.py checkpoints/S95.blend build/bridge95 --mode beauty --frame 84 --width 1920 --samples 36 --bounces 4 --no-blur
+scripts/cloud.sh scripts/audit_frames.py build/bridge95
+```
