@@ -2,10 +2,11 @@ import * as T from 'three'
 import type {projectBake} from './projection'
 
 /** Only open rays see distant sky. Rotation changes their directions; translation has no parallax at infinity. */
-export function skyLight(bake:ReturnType<typeof projectBake>){
+export function skyLight(bake:ReturnType<typeof projectBake>,clouds?:T.Texture){
+  if(clouds){clouds.colorSpace=T.SRGBColorSpace;clouds.needsUpdate=true}
   const mat=new T.ShaderMaterial({
     depthTest:true,depthWrite:false,depthFunc:T.LessEqualDepth,
-    uniforms:bake.uniforms,
+    uniforms:clouds?{...bake.uniforms,uSky:{value:clouds}}:bake.uniforms,
     vertexShader:`
       uniform mat4 uVP;
       varying vec3 skyRay;
@@ -15,7 +16,15 @@ export function skyLight(bake:ReturnType<typeof projectBake>){
         skyRay=(uVP*vec4(ray,0.)).xyw;
         gl_Position=vec4(position.xy,1.,1.);
       }`,
-    fragmentShader:`
+    fragmentShader:clouds?`
+      uniform sampler2D uSky;
+      uniform float uBackScale;
+      varying vec3 skyRay;
+      void main(){
+        vec2 q=skyRay.xy/skyRay.z*(.5*uBackScale)+.5;
+        gl_FragColor=vec4(texture2D(uSky,q).rgb,1.);
+        #include <colorspace_fragment>
+      }`:`
       uniform sampler2D uPlate,uZ,uBack,uBackZ;
       uniform float uBackScale;
       varying vec3 skyRay;

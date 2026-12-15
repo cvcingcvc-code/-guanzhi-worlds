@@ -34,7 +34,7 @@ function pixels(texture:T.Texture){
 }
 let compiled:Promise<WebAssembly.Module>|undefined
 export async function raster(ctx:CanvasRenderingContext2D,model:T.Object3D,lens:T.PerspectiveCamera,
-                           front:T.Texture,back:T.Texture,meta:Shot,weather:Drops,actors:Actor|null,detail?:T.Texture){
+                           front:T.Texture,back:T.Texture,meta:Shot,weather:Drops,actors:Actor|null,detail?:T.Texture,clouds?:T.Texture){
   compiled??=WebAssembly.compile(bytes)
   const instance=await WebAssembly.instantiate(await compiled)
   const k=instance.exports as unknown as Kernel
@@ -67,6 +67,8 @@ export async function raster(ctx:CanvasRenderingContext2D,model:T.Object3D,lens:
   }
   const hero=lamp(front),aux=lamp(back),extra=detail?lamp(detail):undefined
   if(extra&&(extra.w!==aux.w||extra.h!==aux.h))throw new Error('Different auxiliary projections')
+  const clear=clouds?pixels(clouds):undefined
+  const dome=clear?{rgba:put(clear.bytes),w:clear.w,h:clear.h}:null
   const groups:BufferSet[]=[]
   let largest=0
   function add(geo:T.BufferGeometry,copies:number,kind:number,hidden:boolean,matrix?:T.Matrix4){
@@ -171,7 +173,8 @@ export async function raster(ctx:CanvasRenderingContext2D,model:T.Object3D,lens:
       metrics.calls++
     }
     k.shade(w,h,w*fx,z,color,rgba,relative,toWorld,ref,
-      hero.w,hero.h,hero.rgba,hero.z,aux.w,aux.h,aux.rgba,aux.z,meta.scale,skyRGB,time,rain,...meta.fog,report,extra?.rgba??0,extra?.z??0)
+      hero.w,hero.h,hero.rgba,hero.z,aux.w,aux.h,aux.rgba,aux.z,meta.scale,skyRGB,time,rain,...meta.fog,report,extra?.rgba??0,extra?.z??0,
+      dome?.rgba??0,dome?.w??0,dome?.h??0)
     const read=new Uint32Array(k.memory.buffer,report,4)
     metrics.primary=read[0]
     metrics.neighbours=read[1]

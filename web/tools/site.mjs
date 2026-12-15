@@ -55,7 +55,7 @@ for(const suffix of ['-light','']){
     const parts=[['','glb'],['-front','webp'],['-back','webp']]
     if(s.detail)parts.push(['-detail','webp'])
     return parts.reduce((sum,[side,ext])=>
-      sum+manifest[name+side+suffix+'.'+ext].bytes,id==='axis'?manifest['snow/flock.bin'].bytes:0)
+      sum+manifest[name+side+suffix+'.'+ext].bytes,(id==='axis'?manifest['snow/flock.bin'].bytes:0)+(s.clouds?manifest[name+'-sky.webp'].bytes:0))
   })
   assert.equal(costs.length,Object.keys(shots).length)
   sizes[suffix?'light':'standard']=[Math.min(...costs),Math.max(...costs)].map(n=>(n/1e6).toFixed(2)).join('–')+' MB'

@@ -21,9 +21,10 @@ def bake(name,folder,out,quality,profile):
     graded=meta.get('finishing',{}).get('version')
     if profile and graded:raise ValueError('Only grade an original')
     if quality=='back' and meta.get('mode')!='behind':raise ValueError('Need the clean plate')
-    if quality!='back' and meta.get('scale',1.)!=1.:raise ValueError('Need original lens')
+    if quality=='sky' and (meta.get('mode')!='sky' or meta.get('hidden')!=['*']):raise ValueError('Expected the sky only')
+    if quality not in ('back','sky') and meta.get('scale',1.)!=1.:raise ValueError('Need original lens')
     source=folder/image['image']
-    parameters={'poster':[(1600,91)],'front':[(1792,94),(1024,87)],'back':[(1088,90),(688,82)]}[quality]
+    parameters={'poster':[(1600,91)],'front':[(1792,94),(1024,87)],'back':[(1088,90),(688,82)],'sky':[(416,95)]}[quality]
     out.mkdir(parents=True,exist_ok=True)
     entries={}
     with Image.open(source) as img:
@@ -56,6 +57,6 @@ if __name__=='__main__':
     parser.add_argument('name')
     parser.add_argument('folder',type=Path)
     parser.add_argument('out',type=Path)
-    parser.add_argument('quality',choices=['poster','front','back'])
+    parser.add_argument('quality',choices=['poster','front','back','sky'])
     parser.add_argument('--profile',choices=[key for key in PROFILES if 'curves' in PROFILES[key]])
     bake(**vars(parser.parse_args()))

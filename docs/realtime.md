@@ -374,3 +374,20 @@ scripts/cloud.sh web/tools/texture.py J82 build/radiance/J82quay build/quay-ligh
 ![轻量档，同组](../evidence/web/W31ArchG/sky.png)
 
 上 W30，下 W31。原来向左看，望柱靠天空的一侧有一圈虚线，屋檐上方有斜线，右移时柳树下有蓝色条纹。先处理天空与石栏。取一小圈相邻深度判断天空采样是否接近前景。深色的细线消退，但底色与旁边的天光有色差，放大看望柱的浅轮廓还在。标准档来自 365,0 的 368 × 102，轻量档来自 234,0 的 285 × 72。保留试验，回到原始三维场景验证单独的天光。
+
+### W32 · 真正移开望柱
+
+|CPU 标准|WebGL 轻量|
+|---|---|
+|![从上到下 W30、W31、W32](../evidence/web/W32Arch/sky.png)|![相同时刻，最左与最右](../evidence/web/W32ArchG/sky.png)|
+
+W31 的浅色望柱和墙边、柳后偏蓝的竖痕、远山和天空的交界仍一起挤在一张补图里。继续扩大检测范围只会让色斑变大。回到第 84 帧的 [J82 原场](snapshots/J82.json)，隐藏建筑、树、远山和水面，保留世界材质的云与相机合成。以 0.8 倍焦距、416 × 234、4 样[单独渲染](../evidence/web/light/J82sky/radiance.png)。浏览时天空仅随相机旋转。只有当前三维视线不落在物体上时才取这一层，远山仍由网格遮挡。
+
+上两行是之前的两个版本，最下一行的石栏与屋檐已能干净地移开，左端的斜线也消失了。桥边墙上的细杆和石栏镂空还存在锯齿。标准档从 358,0 取 417 × 116，轻量档从 236,0 取 284 × 84。保留，两档共用 [4698 字节](../evidence/web/geometry/J82/sky.json)的 WebP。接下来复核柳梢更多的东廊。
+
+```bash
+scripts/cloud.sh web/tools/light_pass.py J82 build/radiance/J82sky --layer sky --width 416 --scale .8 --samples 4
+scripts/cloud.sh web/tools/texture.py J82 evidence/web/light/J82sky build/maps/J82sky sky --profile R04
+# 另存目标可避免覆盖已验资产。J82quay 目录里使用新远岸，J82 的 back 恢复桥石。
+scripts/cloud.sh web/tools/collect.py J82 build/geo/J82 build/maps/J82quay --detail build/maps/J82 --sky build/maps/J82sky --assets build/check/assets --evidence build/check/logs
+```

@@ -24,7 +24,7 @@ def record(src,dest,entry):
     if src.stat().st_size!=entry['bytes'] or digest(src)!=entry['sha256']:raise ValueError('Changed source '+str(src))
     link(src,dest)
 
-def collect(name,geometry,maps,assets,evidence,detail=None):
+def collect(name,geometry,maps,assets,evidence,detail=None,sky=None):
     target=assets/NAMES[name]
     archive=evidence/name
     snapshot=read(Path('docs/snapshots')/(name+'.json'))
@@ -45,6 +45,7 @@ def collect(name,geometry,maps,assets,evidence,detail=None):
     if not maps:return
     layers=[('poster',maps,'poster'),('front',maps,'front'),('back',maps,'back')]
     if detail:layers.append(('back',detail,'detail'))
+    if sky:layers.append(('sky',sky,'sky'))
     for kind,folder,slot in layers:
         report=folder/(kind+'.json')
         info=read(report)
@@ -57,7 +58,7 @@ def collect(name,geometry,maps,assets,evidence,detail=None):
         if eye and eye!=info['rotation']:raise ValueError('Changed viewing direction')
         eye=info['rotation']
         link(report,archive/(slot+'.json'))
-        required={kind} if kind=='poster' else {kind,kind+'-light'}
+        required={kind} if kind in ('poster','sky') else {kind,kind+'-light'}
         if set(info['files'])!=required:raise ValueError('Missing texture quality')
         for key,row in info['files'].items():
             published=key.replace(kind,slot,1)
@@ -71,6 +72,7 @@ if __name__=='__main__':
     parser.add_argument('geometry',type=Path)
     parser.add_argument('maps',nargs='?',type=Path)
     parser.add_argument('--detail',type=Path,help='Additional behind-layer folder for one restored mesh')
+    parser.add_argument('--sky',type=Path,help='Camera rays with foreground and terrain hidden')
     parser.add_argument('--assets',type=Path,default=Path('web/assets'))
     parser.add_argument('--evidence',type=Path,default=Path('evidence/web/geometry'))
     collect(**vars(parser.parse_args()))

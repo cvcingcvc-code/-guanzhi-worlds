@@ -28,6 +28,8 @@ export type Shot={
   hidden:string[]
   /** Bring back this group alone on a third depth-tested projection (same focal scale). */
   detail?:string
+  /** Small environment pass, sharing the wider lens. */
+  clouds?:boolean
   /** Linear colour chosen from the sky, used beyond all geometry. */
   sky:number
   weather:number
@@ -58,7 +60,7 @@ export const shots:Record<ShotId,Shot>={
     travel:[.58,.44,.56],near:.12,weather:.36
   },
   arch:{
-    ...canal,hidden:[...canal.hidden,'bridge'],detail:'bridge',scene:'river',name:'桨声过拱',source:'J82',description:'柳梢垂到石拱上，船夫的斗笠在远窗前划出一道剪影。',
+    ...canal,hidden:[...canal.hidden,'bridge'],detail:'bridge',clouds:true,scene:'river',name:'桨声过拱',source:'J82',description:'柳梢垂到石拱上，船夫的斗笠在远窗前划出一道剪影。',
     travel:[.64,.55,.63],near:.12,weather:.28
   },
   tea:{

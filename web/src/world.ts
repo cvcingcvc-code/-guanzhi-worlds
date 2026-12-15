@@ -58,6 +58,7 @@ export async function loadWorld(renderer:T.WebGLRenderer|CanvasRenderingContext2
   const files=[stem+variant+'.glb',stem+'-front'+variant+'.webp',stem+'-back'+variant+'.webp']
   if(id==='axis')files.push('snow/flock.bin')
   const detailIndex=meta.detail?files.push(stem+'-detail'+variant+'.webp')-1:-1
+  const skyIndex=meta.clouds?files.push(stem+'-sky.webp')-1:-1
   const owned:Array<()=>void>=[]
   function dispose(){
     for(const fn of owned.splice(0).reverse())fn()
@@ -94,6 +95,9 @@ export async function loadWorld(renderer:T.WebGLRenderer|CanvasRenderingContext2
     lens.updateMatrixWorld(true)
     if(!lens.matrixWorld.elements.every(Number.isFinite))throw new Error('Invalid reference transform')
     progress(.72)
+    const clouds=skyIndex>=0?await decode(data[skyIndex]):undefined
+    if(clouds)owned.push(()=>clouds.dispose())
+    checkCurrent(signal)
     const primary=await decode(data[1])
     owned.push(()=>primary.dispose())
     checkCurrent(signal)
@@ -115,7 +119,7 @@ export async function loadWorld(renderer:T.WebGLRenderer|CanvasRenderingContext2
         scale:meta.scale,detail:detail?{name:meta.detail!,texture:detail}:undefined})
       owned.push(()=>bake.dispose())
       material=lightModel(model,lens,water,bake,meta.fog,small)
-      const sky=skyLight(bake)
+      const sky=skyLight(bake,clouds)
       view.add(sky.screen)
       owned.push(()=>sky.dispose())
     }
@@ -130,12 +134,13 @@ export async function loadWorld(renderer:T.WebGLRenderer|CanvasRenderingContext2
       standIn.visible=false
       view.add(actors.flock)
     }
-    const cpu=renderer instanceof T.WebGLRenderer?null:await raster(renderer,model,lens,primary,secondary,meta,weather,actors,detail)
+    const cpu=renderer instanceof T.WebGLRenderer?null:await raster(renderer,model,lens,primary,secondary,meta,weather,actors,detail,clouds)
     if(cpu){
       primary.dispose()
       secondary.dispose()
       detail?.dispose()
-      owned.splice(1,detail?3:2)
+      clouds?.dispose()
+      owned.splice(1,(detail?3:2)+(clouds?1:0))
     }
     mark('prepareDepth')
     const camera=lens.clone()

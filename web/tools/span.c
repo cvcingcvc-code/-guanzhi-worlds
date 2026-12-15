@@ -204,10 +204,11 @@ api void shade(int w,int h,float f,const float *depth,const u32 *paint,u32 *fram
           int mw,int mh,const u32 *image,const float *first,
           int bw,int bh,const u32 *clean,const float *second,float backScale,
           int sky,float clock,float rain,float fogStart,float fogGain,float fogLength,u32 *report,
-          const u32 *detail,const float *detailZ) {
+          const u32 *detail,const float *detailZ,const u32 *clouds,int cw,int ch) {
     u32 covered=0,secondHit=0,edgeHit=0,fallback=0;
     const Lamp main={mw,mh,image,first,mw*f/w};
     const Lamp back={bw,bh,clean,second,bw*f/w*backScale};
+    const Lamp dome={cw,ch,clouds,0,cw*f/w*backScale};
     const Lamp restored={bw,bh,detail,detailZ,back.scale};
     for(int j=0;j<h;++j){
         float v=(j+.5f-h*.5f)/f;
@@ -219,6 +220,10 @@ api void shade(int w,int h,float f,const float *depth,const u32 *paint,u32 *fram
                 float u=(i+.5f-w*.5f)/f;
                 float q=1.f/(u*toRef[8]+c);
                 float x=(u*toRef[0]+a)*q,y=(u*toRef[4]+b)*q;
+                if(clouds){
+                    frame[k]=0xff000000u|linear(&dome,cw*.5f+dome.scale*x,ch*.5f+dome.scale*y);
+                    continue;
+                }
                 float ax=mw*.5f+main.scale*x,ay=mh*.5f+main.scale*y;
                 float bx=bw*.5f+back.scale*x,by=bh*.5f+back.scale*y;
                 u32 color=sky;

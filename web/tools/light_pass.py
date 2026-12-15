@@ -43,7 +43,7 @@ def main(name,out,scale,width,samples,layer,open_arch):
         cam.data.dof.aperture_fstop*=scale
     else:cam.data.dof.use_dof=False
     if layer=='ground' and name!='S85':raise ValueError('Only the axis contains the animated flock')
-    omitted=HIDE[name] if layer=='behind' else ['geese'] if layer=='ground' else []
+    omitted=['*'] if layer=='sky' else HIDE[name] if layer=='behind' else ['geese'] if layer=='ground' else []
     if open_arch:
         if name!='J82' or layer!='behind':raise ValueError('Requires the behind layer of J82')
         omitted=omitted+['bridge']
@@ -51,6 +51,12 @@ def main(name,out,scale,width,samples,layer,open_arch):
     for ob in sc.objects:
         if ob.get('air_effect') or ob.get('weather'):
             ob.hide_render=True
+        elif layer=='sky' and ob.type not in ('CAMERA','EMPTY','LIGHT'):
+            # A separate environment at infinity. Hide all solids, including distant hills,
+            # which are still drawn using real geometry and the ordinary light maps.
+            if not ob.hide_render:
+                ob.hide_render=True
+                changed.append(ob.name)
         elif ob.type=='MESH' and ob.users_collection:
             label=bucket(name,dict(name=ob.name,group=ob.users_collection[0].name))
             if label in omitted and ob.visible_camera:
@@ -95,7 +101,7 @@ if __name__=='__main__':
     parser.add_argument('--scale',default=.8,type=float)
     parser.add_argument('--width',default=1024,type=int)
     parser.add_argument('--samples',default=12,type=int)
-    parser.add_argument('--layer',choices=['full','behind','ground'],default='behind')
+    parser.add_argument('--layer',choices=['full','behind','ground','sky'],default='behind')
     parser.add_argument('--open-arch',action='store_true',help='Also recover the quay behind the near stone arch')
     args=parser.parse_args()
     if args.width%16 or not .6<=args.scale<=1.:parser.error('Require a 16:9 width and .6 to 1 focal scale')

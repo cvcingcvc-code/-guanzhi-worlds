@@ -21,11 +21,11 @@ for(const [key,shot] of Object.entries(shots)){
     if(mesh.source!==snapshot.sha256||mesh.project!==id||mesh.quality!==k)throw new Error(id+' mesh')
     entries.set(stem+(k==='light'?'-light':'')+'.glb',mesh)
   }
-  for(const k of ['front','back','poster',...(shot.detail?['detail']:[])]){
+  for(const k of ['front','back','poster',...(shot.detail?['detail']:[]),...(shot.clouds?['sky']:[])]){
     const map=await get(k)
     if(map.asset!==snapshot.sha256||map.project!==id||map.frame!==84)throw new Error(id+' texture')
     confirmLayer(shot,k,map)
-    for(const key of k==='poster'?[k]:[k,k+'-light'])
+    for(const key of ['poster','sky'].includes(k)?[k]:[k,k+'-light'])
       entries.set(stem+(key==='poster'?'':'-'+key)+'.webp',map.files[key.replace('detail','back')])
   }
 }
