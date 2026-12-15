@@ -9,7 +9,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scenes'))
 from jiangnan.air import sample
 
 
-def run(project,dest,frames,crop,width,samples):
+def run(project,dest,frames,crop,width,samples,premix,keep_lights):
     sc=reopen(project.resolve())
     sc.frame_set(frames[0])
     r=sc.render
@@ -27,7 +27,9 @@ def run(project,dest,frames,crop,width,samples):
     r.border_min_y=1.-(y+h)/r.resolution_y
     r.border_max_x=(x+w)/r.resolution_x
     r.border_max_y=1.-y/r.resolution_y
-    count,signals=sample(sc)
+    if keep_lights and not premix:raise ValueError('Only meaningful on the camera closure')
+    count,signals=sample(sc,premix,keep_lights)
+    if premix:signals=dict(ray=signals['weighted'],sky=signals['alpha'],hit=signals['hit'])
     dest.mkdir(exist_ok=False,parents=True)
     for k,sig in signals.items():
         o=sc.node_tree.nodes.new('CompositorNodeOutputFile')
@@ -66,4 +68,6 @@ if __name__=='__main__':
     parser.add_argument('--crop',nargs=4,type=int,default=[320,0,448,192])
     parser.add_argument('--width',type=int,default=1280)
     parser.add_argument('--samples',type=int,default=12)
+    parser.add_argument('--premix',action='store_true',help='Test an atmospheric contribution on camera hits only')
+    parser.add_argument('--keep-lights',action='store_true',help='Preserve sampling for real emitters only')
     run(**vars(parser.parse_args()))

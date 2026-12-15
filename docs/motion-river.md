@@ -141,7 +141,7 @@ scripts/cloud.sh scripts/pick_surface.py checkpoints/J90.blend build/reel-J90 bu
 
 [七秒展示版](../showcase/films/J56/river-stern.mp4) · [调色前直编](../showcase/films/J56/source/river-stern-raw.mp4) · [逐帧原件配对](../showcase/films/J56/receipt.json) · [时间格](../showcase/films/J56/review/time.jpg) · [同镜头高清静帧](../showcase/stills/river/J56print/J-stern.png)
 
-从柱后退开时，前景先露出右侧埠头的竹篮，乌篷由几乎迎面转向横过桥洞。近柱出画快、远桥缓移，船首灯下的金色倒影被水纹打断。第 124 帧前后全画面均值变化最大，对应左下水面，16 × 9 分区中变化最大的格在第 3 列第 9 行，平均上升 4.75 码值。第 166 帧绝对变化最大，近岸已大部出画。没有复帧。[光流](../showcase/films/J56/flow.json)指向第 155 帧顶部逆光柳梢，那里有短促的青白细边和碎点，另做局部试验，保留全片作同条件对照。
+从柱后退开时，前景先露出右侧埠头的竹篮，乌篷由几乎迎面转向横过桥洞。近柱出画快、远桥缓移，船首灯下的金色倒影被水纹打断。第 124 帧前后全画面均值变化最大，对应左下水面，16 × 9 分区中变化最大的格在第 3 列第 9 行，平均上升 4.75 码值。第 166 帧绝对变化最大，近岸已大部出画。没有复帧。[光流](../showcase/films/J56/flow.json)指向第 155 帧顶部逆光柳梢，那里有短促的青白细边和碎点，另做[局部试验](air.md)，保留全片作同条件对照。
 
 |原片与展示版|原片|R02|
 |---|---:|---:|

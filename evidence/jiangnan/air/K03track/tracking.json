@@ -1,0 +1,128 @@
+{
+  "method": "DIS medium on the common ungraded camera pass without atmosphere. Apply the same vectors to both composites, then measure OpenCV grayscale deltas against two aligned neighbours. Exclude 8 pixels on each edge.",
+  "limits": "Sensitive to occlusion, parallax, blur and wind. Does not estimate the full motion picture.",
+  "input_log": "39901c5f5f7cd97323a6099447a0e8842019bf752e722ad335df98bc7a3e05ee",
+  "origin": [
+    432,
+    0
+  ],
+  "dimensions": [
+    224,
+    128
+  ],
+  "frames": [
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158
+  ],
+  "opencv": "4.11.0",
+  "composites": {
+    "old": [
+      {
+        "frame": 152,
+        "mean": 6.665500640869141,
+        "p95": 31.5,
+        "over25": 1375,
+        "count": 23296
+      },
+      {
+        "frame": 153,
+        "mean": 6.752596855163574,
+        "p95": 31.125,
+        "over25": 1369,
+        "count": 23296
+      },
+      {
+        "frame": 154,
+        "mean": 6.773072719573975,
+        "p95": 31.0,
+        "over25": 1385,
+        "count": 23296
+      },
+      {
+        "frame": 155,
+        "mean": 6.883627891540527,
+        "p95": 32.0,
+        "over25": 1438,
+        "count": 23296
+      },
+      {
+        "frame": 156,
+        "mean": 6.992659568786621,
+        "p95": 32.125,
+        "over25": 1437,
+        "count": 23296
+      },
+      {
+        "frame": 157,
+        "mean": 7.1860833168029785,
+        "p95": 33.5,
+        "over25": 1522,
+        "count": 23296
+      }
+    ],
+    "weighted": [
+      {
+        "frame": 152,
+        "mean": 4.919042110443115,
+        "p95": 17.0,
+        "over25": 401,
+        "count": 23296
+      },
+      {
+        "frame": 153,
+        "mean": 5.060267925262451,
+        "p95": 17.5,
+        "over25": 422,
+        "count": 23296
+      },
+      {
+        "frame": 154,
+        "mean": 5.089285850524902,
+        "p95": 17.0,
+        "over25": 422,
+        "count": 23296
+      },
+      {
+        "frame": 155,
+        "mean": 5.209349155426025,
+        "p95": 18.0,
+        "over25": 457,
+        "count": 23296
+      },
+      {
+        "frame": 156,
+        "mean": 5.399252891540527,
+        "p95": 18.5,
+        "over25": 519,
+        "count": 23296
+      },
+      {
+        "frame": 157,
+        "mean": 5.448253154754639,
+        "p95": 18.5,
+        "over25": 481,
+        "count": 23296
+      }
+    ]
+  },
+  "summary": {
+    "old": {
+      "median_mean": 6.828350305557251,
+      "worst_mean": 7.1860833168029785,
+      "fraction_gt25": 0.06099759615384615,
+      "sheet": "75306462d1194a79846a97a7f54768df56c3b6a05aec7bcb8acb01104b158a62"
+    },
+    "weighted": {
+      "median_mean": 5.149317502975464,
+      "worst_mean": 5.448253154754639,
+      "fraction_gt25": 0.019330929487179488,
+      "sheet": "e61939a78fcc7a292b95606a2fb5868d7c021fa12785a8f71ee65432d98dac76"
+    }
+  }
+}

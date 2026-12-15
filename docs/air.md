@@ -26,3 +26,39 @@
 scripts/cloud.sh scripts/ray_mist.py checkpoints/J56.blend build/restudy-arcade
 scripts/cloud.sh scripts/ray_mist.py checkpoints/J82.blend build/restudy-bridge --frames 84 --width 704 --crop 0 0 704 396 --samples 7
 ```
+
+## K02 · 让雾色跟随叶片
+
+K01 恢复了对天的柳梢，叠在远山前的小枝却仍有明显杂点，右下檐脊有亮锯齿，窗缝里的灯色也被雾量影响。尝试把每次相机命中的雾量直接乘在该次命中的着色结果上。保留原材质，加入只对相机方向起效的混合，未命中的天光部分仍由合成接回。
+
+|逐样雾量，再混合像素|着色时逐次混合|
+|---|---|
+|![估计](../evidence/jiangnan/air/K01/weighted-0155.png)|![逐次](../evidence/jiangnan/air/K02/ray-0155.png)|
+
+同一个工程、帧、裁切、种子和曝光。山前青色碎块减少，原檐脊的亮点收束，叶子显得略软。需要重新渲染，材质变化也改变了采样过程，不能把两图逐个像素相减当作只有雾色的差异。计算出现副作用。加入的颜色端口让原本不会发光的物件也有机会参与光源树构建。进程峰值从 1942.57 MiB 上升到 3781.34 MiB。[第二次渲染日志](../evidence/jiangnan/air/K02/frames.jsonl)。把雾量公式集中到同一个可编辑着色器节点组，后续检验两条路径。
+
+## K03 · 八帧逆光柳
+
+K02 未解决灯光计算，K01 还需确认跳变幅度、细叶的保留及局部暗化。固定 J56 的第 151–158 帧，每帧只渲原画面左上角 320、0 起的 448 × 192 区域。每次向新的雾量组和原合成同时送入同一幅 12 样的 Cycles 成像。第 155 帧六张 PNG 的解码 RGB 均与 K01 相同，包括原始光照和两种雾量。文件中另有时间等信息。
+
+![第 151 至 158 帧，原来](../evidence/jiangnan/air/K03track/old.png)
+![第 151 至 158 帧，更新后](../evidence/jiangnan/air/K03track/weighted.png)
+
+青白虚边消退，亮天里的叶尖在移动中能沿枝条追下去。下方建筑边有些细叶仍被空气颜色淹没。用同一份未加雾的连续影像估计两侧光流，回投两版邻帧。对图示 224 × 128 中间内收 8 像素的区域，按中心帧灰度与两侧配准灰度均值的差值绝对值统计。六次平均值的中位数从 6.828 降到 5.149，差大于 25 码值的像素占比从 6.10% 降到 1.93%。这只是第二到第七格的局部结果，遮挡、风、景深和插值都会计入。[原始记录](../evidence/jiangnan/air/K03/frames.jsonl) · [逐帧统计](../evidence/jiangnan/air/K03track/tracking.json) · [核对脚本](../scripts/willow_review.py)
+
+## K04 · 只采样原有光源
+
+优先检查 K02 改动是否意外改变间接照明，再看檐脊、柳条。递归检查材质中的发光节点和 Principled 发光强度、颜色，已有发光材质保留原采样设置。只有因相机雾色引入新端口的其余材质关闭发光面直接采样。第 155–157 帧重新实算，峰值 1930.37 MiB。[逐帧日志](../evidence/jiangnan/air/K04/frames.jsonl)。不以耗时断言效率，几次计算都和整片渲染共享 CPU。
+
+|第 155 帧|第 156 帧|第 157 帧|
+|---|---|---|
+|![柳梢一](../evidence/jiangnan/air/K04/ray-0155.png)|![柳梢二](../evidence/jiangnan/air/K04/ray-0156.png)|![柳梢三](../evidence/jiangnan/air/K04/ray-0157.png)|
+
+比上一种方案，柳枝遮住山的位置没有大块青色亮片，远屋的翘角更完整。白墙和侧窗压暗程度接近，最细的叶子仍会随去噪出现软化。下一轮看全画面中的灯、拱后和船身变化。
+
+```bash
+scripts/cloud.sh scripts/ray_mist.py checkpoints/J56.blend build/ray-emission --premix
+scripts/cloud.sh scripts/ray_mist.py checkpoints/J56.blend build/ray-eight --frames 151 152 153 154 155 156 157 158
+scripts/cloud.sh scripts/willow_review.py build/ray-eight build/ray-tracked
+scripts/cloud.sh scripts/ray_mist.py checkpoints/J56.blend build/ray-surface --frames 155 156 157 --premix --keep-lights
+```
