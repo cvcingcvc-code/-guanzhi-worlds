@@ -17,6 +17,7 @@ def arguments():
     cli.add_argument('--clear',action='store_true')
     cli.add_argument('--replay',action='store_true',help='Render saved lighting and rig as-is')
     cli.add_argument('--flakes',type=float,default=0.)
+    cli.add_argument('--snow-layer',action='store_true')
     cli.add_argument('--land',type=int,default=0)
     cli.add_argument('--test',type=int,default=0)
     cli.add_argument('--frames',default='1',help='comma-separated integers and inclusive first:last[:step]')

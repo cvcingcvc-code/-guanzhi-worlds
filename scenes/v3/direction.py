@@ -42,4 +42,7 @@ def take(sc,opts,key):
         from snowfall import passes
         for coll in bpy.data.collections:
             if coll.name.startswith('28 · 飞雪 · '):coll.hide_render=True
-        passes(sc,opts.flakes,w['key'],max(1,opts.film),opts.fps,opts.blur)
+        cell=passes(sc,opts.flakes,w['key'],max(1,opts.film),opts.fps,opts.blur)
+        if opts.snow_layer:
+            from snowfall import layer
+            layer(sc,cell,opts)

@@ -95,3 +95,84 @@ def passes(sc,density,key,nframes,fps,shutter):
                     kf.handle_left_type=kf.handle_right_type='AUTO_CLAMPED'
     sc.frame_set(base)
     return c
+
+def layer(sc,cell,opts):
+    """Trace the same 3D grains over transparency in a separate Cycles scene.
+    Average distance is weighted by subpixel coverage, independent of the mist pass.
+    """
+    if cell is None:return
+    key=sc.camera.name
+    aux=bpy.data.scenes.new('雪粒通道 · '+key)
+    aux.render.engine='CYCLES'
+    aux.cycles.device='CPU'
+    aux.cycles.max_bounces=0
+    aux.cycles.samples=24
+    aux.cycles.use_denoising=False
+    aux.cycles.use_adaptive_sampling=False
+    aux.cycles.seed=sc.cycles.seed
+    aux.render.film_transparent=True
+    aux.render.use_persistent_data=True
+    aux.render.use_compositing=False
+    aux.render.threads_mode='FIXED'
+    aux.render.threads=4
+    aux.render.resolution_percentage=100
+    aux.render.resolution_x=sc.render.resolution_x
+    aux.render.resolution_y=sc.render.resolution_y
+    aux.render.fps=sc.render.fps
+    aux.frame_start=sc.frame_start
+    aux.frame_end=sc.frame_end
+    aux.render.use_motion_blur=bool(opts.blur)
+    if opts.blur:
+        aux.render.motion_blur_shutter=opts.blur
+    aux.collection.children.link(cell)
+    sc.collection.children.unlink(cell)
+    aux.collection.objects.link(sc.camera)
+    aux.camera=sc.camera
+    distance=aux.view_layers[0].aovs.add()
+    distance.name='Travel'
+    distance.type='VALUE'
+    intensity={'Twilight':.789,'Squall':1.272,'Sun':1.627}.get(opts.sky,1.193)
+    for m in set(m for ob in cell.objects for m in ob.data.materials):
+        mat=m.node_tree
+        mat.nodes.clear()
+        out=mat.nodes.new('ShaderNodeOutputMaterial')
+        out.location=421,88
+        scatter=mat.nodes.new('ShaderNodeEmission')
+        scatter.location=38,88
+        scatter.inputs[0].default_value=(.832,.922,1,1)
+        scatter.inputs[1].default_value=intensity*([.754,1.026,1.382][int(m.name[-1])])
+        mat.links.new(scatter.outputs[0],out.inputs['Surface'])
+        view=mat.nodes.new('ShaderNodeCameraData')
+        view.location=35,-149
+        length=mat.nodes.new('ShaderNodeOutputAOV')
+        length.location=421,-146
+        length.aov_name='Travel'
+        mat.links.new(view.outputs['View Distance'],length.inputs['Value'])
+    sc.view_layers[0].use_pass_z=True
+    aux.view_layers[0].update_render_passes()
+    tree=sc.node_tree
+    base=next(n for n in tree.nodes if n.type=='R_LAYERS')
+    end=next(n for n in tree.nodes if n.type=='COMPOSITE')
+    end.location=(1623,88)
+    premist=end.inputs[0].links[0].from_socket
+    snow=tree.nodes.new('CompositorNodeRLayers')
+    snow.location=(406,-461)
+    snow.scene=aux
+    snow.layer=aux.view_layers[0].name
+    def op(name,p,q,x,y):
+        node=tree.nodes.new('CompositorNodeMath')
+        node.operation=name
+        node.location=x,y
+        tree.links.new(p,node.inputs[0])
+        tree.links.new(q,node.inputs[1])
+        return node.outputs[0]
+    depth=op('DIVIDE',snow.outputs['Travel'],snow.outputs['Alpha'],743,-516)
+    near=op('LESS_THAN',depth,base.outputs['Depth'],989,-275)
+    over=tree.nodes.new('CompositorNodeAlphaOver')
+    over.location=1278,87
+    tree.links.new(near,over.inputs[0])
+    tree.links.new(premist,over.inputs[1])
+    tree.links.new(snow.outputs['Image'],over.inputs[2])
+    tree.links.new(over.outputs[0],end.inputs[0])
+    aux.frame_set(sc.frame_current)
+    sc['aux_scene']=aux.name
