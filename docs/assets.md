@@ -72,3 +72,7 @@ Windows x64 ZIP SHA-256 为 `282b9bfc14065d6341c0d70d83992f80bde09d99e0099bff260
 [S06–S10](production.md) 用 R07 的皇家重檐、柱网与台基关系及 R02 的门扇退让作构图依据。瓦件剖面、莲瓣、三层出挑、旋云、格心、兽面、匾额位置及尺寸为原创美术设计，未复测文物或依据营造则例校核。程序由 AI 按用户指定的创作方向编写。未引用外部模型、纹理或参考图作为素材。
 
 [匾额](../scenes/v3/tablet.py) 用云端 Debian fonts-noto-cjk 提供的 [Noto Serif CJK Bold](https://github.com/notofonts/noto-cjk/tree/main/Serif)，SIL Open Font License 1.1（本机包版权文件 /usr/share/doc/fonts-noto-cjk/copyright）。系统字库 SHA-256 1505ee3b9c0890fae6302ee0e9c6fd74d690f4a55a6ace1d9944f3f6352d622d。渲染「承霽殿」三个繁体字形成从右至左的立体题字，字库本身不打包。S10 的 [Tablet](../evidence/v3/S10/Tablet.png) 中有可辨识的殿名。仅重新生成需系统安装字库。
+
+### P3 扩展
+
+临霄门、雁翼楼、栖云阁使用同一 Noto Serif CJK 系统字体的指定题字转网格，出处和许可同上；其余资产由 S05 和本轮程序生成。鱼龙吻、坐兽、角梁、海水与双龙丹陛为原创组合，不据此判断古代建筑等级或历史形制。S20 完整压缩工程 60,018,192 字节，GitHub 提示超出建议的 50 MiB，已普通推送并从独立对象库回读。未开通 LFS 或新存储。

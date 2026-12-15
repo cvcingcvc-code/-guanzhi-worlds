@@ -34,3 +34,4 @@
 
 - 2026-12-15 · P3 [S06–S10 明间试装与五轮复盘](production.md)，[独立工程](snapshots/S10.json)与[恢复说明](handoff.md)。下一项以[短进度](../PROJECT_STATE.md)为准。
 - 2026-12-15 · P3 [S11–S15](production.md) 覆盖两重檐、南面十一间、台基；[独立工程](snapshots/S15.json)。
+- 2026-12-15 · P3 [S16–S20](production.md) 记录丹陛、宫门、城台、角楼和桥岸的前后比较，转入 P4。[S20 离线工程校验](snapshots/S20.json)。

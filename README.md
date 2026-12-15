@@ -1,5 +1,9 @@
 # 观止·山河 Guanzhi Worlds
 
+**P3 · 正殿、台基、宫门和三桥**　[结构工程](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/9683633e60fdc45a70bd5fe6d9833ce3f7870baa/evidence/v3/S20.blend) · [实图与复盘](docs/production.md) · [当前状态](PROJECT_STATE.md)
+
+![承霁殿檐下](evidence/v3/S20/D.png)
+
 **P3 · 承霁殿明间**　[五轮实图对照](docs/production.md) · [S10 可编辑试装](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/e5fcc60597b5e4331edbd5a19d32b86df67c8546/evidence/v3/S10.blend) · [云端复开](docs/handoff.md)
 
 | S05 | S10 |
