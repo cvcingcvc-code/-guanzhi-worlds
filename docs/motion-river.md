@@ -47,3 +47,18 @@ scripts/cloud.sh scripts/reassemble.py J56 --to build/recovered-J56
 |东廊 J56|68–89|[49550615843](../evidence/motion/transfers/J56/49550615843/remote.json)|
 |东廊 J56|1–28|[49557374597](../evidence/motion/transfers/J56/49557374597/remote.json)|
 |听雨桥 J70|72–103|[49558939886](../evidence/motion/transfers/J70/49558939886/remote.json)|
+
+### 退回 J70 运镜 · 右侧券石随船亮起
+
+[32 帧原片](../evidence/motion/pilots/J70/source/bridge-test-raw.mp4) · [R04 试片](../evidence/motion/pilots/J70/bridge-test.mp4) · [时间格](../evidence/motion/pilots/J70/review/time.jpg) · [相机](../evidence/motion/pilots/J70/check.json) · [取点](../evidence/motion/surfaces/anchors/J70-arch.json)
+
+第 72–103 帧走了 0.935 米，速度 0.631–0.822 米/秒，曝光固定 0.561 EV。初查桥名、栏杆、窗、墙等十处，调色后九像素见方的局部亮度相对左右两帧均值的最大偏差为 2.282 个码值。实际看时间格，拱面右下方有白色三角从小变大。原来的取点没有覆盖那里，均值也可能掩盖一段持续变化。
+
+![沿着五处异常和一处正常栏板追踪](../evidence/motion/pilots/J70/light/patches.png)
+
+回到第 103 帧在原三维表面取五处异常点，外加扶栏作对照。[相机直编](../evidence/motion/pilots/J70/source/light/patches.json)中 (800,295) 在 84 至 103 帧从 73.28 上升到 163.25，而 (844,252) 从 74.51 到 74.07。[调色后](../evidence/motion/pilots/J70/light/patches.json) 分别为 76.38 → 170.32 和 77.23 → 76.21。均为 BT.709 8 位亮度的局部均值，像素点按三维姿态重投影。这段保留作问题示例，整条运镜另按 [J82](jiangnan.md) 的新灯位重做。J70 单帧留在静帧档，84 帧的白点很小，不能据此判断整段正常。
+
+```bash
+scripts/cloud.sh scripts/pick_surface.py checkpoints/J70.blend build/reel-J70 build/check-arch.json 103 789,254 794,270 800,295 805,307 814,322 844,252
+scripts/cloud.sh scripts/material_motion.py evidence/motion/pilots/J70 evidence/jiangnan/J70/qa/trajectory.json build/check-arch.json build/check-arch
+```
