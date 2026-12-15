@@ -161,3 +161,5 @@ P3 的主要增益在近景承托、檐口、柱后门扇、石作和通道。�
 第一行保留同机位和风场，差别为雪粒明暗、覆盖与雾的合成次序。余下三行各行内固定光照，改变相机。A 要能从中门一路走到台基，B 要有足够的近檐视差与负空间，C 的静帧看匾和灯，运镜加铜炉与柱后层次。下一步合并三桥和中门的取景优点，处理山顶硬边和露瓦的重复，确认故意关闭雪、雾、辉光后的表现。成片不沿用测试图的低采样作为验收依据。
 
 **S41 · 三门与三桥**　S38 门顶梳齿、后墙贴顶、摄像机侧移影响轴线。按世界位置深浅叠加三种尺度的损雪，炉与宫灯位置不变。压低山体、延长边缘，减小雾颜色和天空的色差。对照 [S38 Long](../evidence/v3/S38/Long.png) / [S41 Long](../evidence/v3/S41/Long.png)，门顶几块金釉边缘有破口。[Lateral](../evidence/v3/S41/Lateral.png) 透视明显偏折，[Royal](../evidence/v3/S41/Royal.png) 稍松，[Coronation](../evidence/v3/S41/Coronation.png) 保住门、桥、阶和两檐，先留作 A。还需给背后的内廷多一点高度，测试退远半步与前场疏密。
+
+**S42 · 近翼与城台**　S39 山侧硬断、主殿被切、墙的宽度不够。延用 S41 延长的山势与雾天色，降低亮窗和远山对比，同条件看 [Fork](../evidence/v3/S42/Fork.png) 近后层次。[Eave](../evidence/v3/S42/Eave.png)、[Landing](../evidence/v3/S42/Landing.png) 近兽有视差，桥露出，主殿翼角完整；[Gates](../evidence/v3/S42/Gates.png) 左檐被切，[Passage](../evidence/v3/S42/Passage.png) 翼角贴边，[Procession](../evidence/v3/S42/Procession.png)、[Northward](../evidence/v3/S42/Northward.png) 和 B2 阳面在右。继续两版，保留近檐作运镜，城台略放宽作静帧候选。
