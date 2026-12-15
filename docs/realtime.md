@@ -176,3 +176,24 @@ W12 在直对镜头、已有高质量主光图的墙面上也做边缘膨胀、�
 |![多次取样](../evidence/web/timings/speed02/cold.png)|![有条件取样](../evidence/web/timings/speed03/cold.png)|
 
 [同条件测量](../evidence/web/timings/speed03/measure.json)，6 帧首访 0.440 FPS、刷新 0.834 FPS，首像素分别 24.91 和 10.95 秒。屋脊、台阶、门楼的横梁更容易分清，但雾里树杈几点深色过重。轻量 WebGL 先取 W13。这个云端环境下远未达到 30 FPS 的目标。继续试独立的 CPU 三维光栅化，以区分软件图形驱动开销和几何本身的成本。保留 WebGL 路线，不能把 CPU 结果当作显卡测试。
+
+### W14 · CPU 逐三角形绘制
+
+前几版软件 WebGL 的首帧仍慢，纹理缓存不能抵消每帧开销，自动运镜也会大步跳过。另写一个只针对这里不透明模型的 CPU 光栅器，借用同一套 Three.js 读 GLB、还原原位与实时相机、变形翼尖。C 程序编成 WebAssembly，无宿主函数导入，逐帧从真实几何计算深度。先变换每个三角形并裁近面，按重心坐标插值深度倒数，留下最近表面。在相机空间还原表面点，换回取光的两个机位，检查光色来源的深度。水面顶点和船体每帧在世界坐标中运动，雨雪与实体共用深度。最后由 Canvas 2D 写出 RGBA 缓冲。GLB 的静态相机、颜色和翼群没有因试验被覆盖。
+
+|SwiftShader 标准档|CPU 标准档|
+|---|---|
+|![GL](../evidence/web/W11/mid.png)|![CPU](../evidence/web/W14/mid.png)|
+|![GL左](../evidence/web/W11/left.png)|![CPU左](../evidence/web/W14/left.png)|
+
+中轴宫门和展翅的雁位置对齐，原先发糊的阶石更清楚，换来的是细边跳点和远景暗斑。[标准档三姿态](../evidence/web/W14/browser.json)均走光栅器。另用 W13 的同一套轻量档、640 × 360、相同视点和时间驱动方式[测量](../evidence/web/timings/speed04/measure.json)。换成 CPU 后用 getImageData 回读中心像素。首访 13.86 秒，刷新 3.61 秒，6 帧分别 1.575 和 1.928 FPS。浏览器和 CPU 负载都影响这组短测，待停下离线渲染再测。光栅器报告的 calls 包含逐组合批与一次天气调用，不能当成 WebGL Draw Call；rasterBytes 是当前实例的 Wasm 线性内存。
+
+编译用 [Zig 0.14.1](https://ziglang.org/download/0.14.1/release-notes.html) 内的 C 编译器。[Linux x86-64 编译器包](https://pypi.org/project/ziglang/0.14.1/)取自 PyPI，校验 SHA-256，包内 Zig 许可 MIT（Expat）。只用于构建，浏览器包中只嵌入本项目编写的 C 编译结果。可选择复编校对，常规网页构建不需安装编译器。
+
+```bash
+UV_CACHE_DIR="$PWD/build/cache/uv" uv pip install --target build/compiler/pypi --no-deps --require-hashes -r web/tools/zig.txt
+web/tools/compile-span.sh
+node web/tools/build.mjs --study
+node web/tests/perf.mjs build/check-speed axis light 640 6 2 desktop cpu
+node web/tests/inspect.mjs build/check-camera axis standard 1024 dolly cpu
+```

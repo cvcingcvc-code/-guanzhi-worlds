@@ -42,7 +42,7 @@ await writeFile(join(out,'manifest.json'),JSON.stringify(manifest,null,2)+'\n')
 const result=await build({
   absWorkingDir:root,
   entryPoints:['src/index.ts','src/viewer.css'],
-  minify:true,format:'esm',platform:'browser',target:'es2022',bundle:true,
+  loader:{'.wasm':'binary'},minify:true,format:'esm',platform:'browser',target:'es2022',bundle:true,
   legalComments:'eof',metafile:true,outdir:out
 })
 for(const [name,info] of Object.entries(result.metafile.outputs))console.log(name,info.bytes)

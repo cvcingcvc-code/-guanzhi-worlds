@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {local,launch,diagnostics,fixture,base} from './serve.mjs'
 
-const [out,shot='axis',quality='standard',w='1024',n='12',runs='2',profile='desktop']=process.argv.slice(2)
+const [out,shot='axis',quality='standard',w='1024',n='12',runs='2',profile='desktop',engine='webgl']=process.argv.slice(2)
 const width=Number(w),count=Number(n),mobile=profile==='touch'
 if(!out||count<3||!Number.isSafeInteger(count))throw Error('Usage: node tests/perf.mjs dest shot quality width frames runs [desktop|touch]')
 const raw=async p=>(await readFile(p,'utf8')).trim()
@@ -38,23 +38,26 @@ try{
     const offset=http.requests.length
     const before=await memory()
     await page.goto(http.origin+'/probe.html')
-    const first=await page.evaluate(async({shot,quality})=>{
+    const first=await page.evaluate(async({shot,quality,backend})=>{
       const engine=await import('./index.js')
       const loaded=performance.now()
       window.events=[]
       window.world.addEventListener('gz:error',e=>window.events.push(String(e.detail.error)))
-      const player=window.player=engine.initialize(window.world,{shot,quality,auto:true,paused:true})
+      const player=window.player=engine.initialize(window.world,{shot,quality,engine:backend,auto:true,paused:true})
       const mounted=performance.now()
       const ok=await player.ready
       const submit=performance.now()
       if(!ok)throw Error('Player failed '+window.events.join(' '))
-      const gl=document.querySelector('canvas').getContext('webgl2')
-      const gpu=gl.getExtension('WEBGL_debug_renderer_info')
+      const canvas=document.querySelector('canvas')
+      const gl=backend==='cpu'?null:canvas.getContext('webgl2')
+      const ctx=gl?null:canvas.getContext('2d')
+      const gpu=gl?.getExtension('WEBGL_debug_renderer_info')
       const data=new Uint8Array(4)
       const times=window.times=[]
       window.sample=()=>{
-        gl.readPixels(gl.drawingBufferWidth>>1,gl.drawingBufferHeight>>1,1,1,gl.RGBA,gl.UNSIGNED_BYTE,data)
-        const now=performance.now(),error=gl.getError()
+        if(gl)gl.readPixels(gl.drawingBufferWidth>>1,gl.drawingBufferHeight>>1,1,1,gl.RGBA,gl.UNSIGNED_BYTE,data)
+        else data.set(ctx.getImageData(canvas.width>>1,canvas.height>>1,1,1).data)
+        const now=performance.now(),error=gl?.getError()??0
         if(error||!data[3])throw Error('Invalid pixel readback, error '+error+' alpha '+data[3])
         const st=player.getState()
         times.push({now,pose:st.pose,time:st.time,frame:st.frames,rgba:[...data],triangles:st.triangles,calls:st.calls})
@@ -66,10 +69,10 @@ try{
       const resources=performance.getEntriesByType('resource').map(r=>({
         file:new URL(r.name).pathname,bytes:r.encodedBodySize,transfer:r.transferSize,decoded:r.decodedBodySize,
         start:r.startTime,end:r.responseEnd,duration:r.duration}))
-      return {loaded,mounted,submit,firstPixel,gpu:gpu&&gl.getParameter(gpu.UNMASKED_RENDERER_WEBGL),
-        attributes:gl.getContextAttributes(),hardwareConcurrency:navigator.hardwareConcurrency,
+      return {loaded,mounted,submit,firstPixel,gpu:gl?gpu&&gl.getParameter(gpu.UNMASKED_RENDERER_WEBGL):"CPU · Wasm",
+        attributes:(gl??ctx).getContextAttributes(),hardwareConcurrency:navigator.hardwareConcurrency,
         dpr:devicePixelRatio,state:player.getState(),resources,heap:performance.memory?.usedJSHeapSize}
-    },{shot,quality})
+    },{shot,quality,backend:engine})
     const prepared=await memory()
     await page.locator('canvas').screenshot({path:join(out,i?'warm.png':'cold.png')})
     // The probe callback is enqueued just after the player's own callback on every frame.

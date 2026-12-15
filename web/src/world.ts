@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {raster} from './software'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'meshoptimizer/decoder'
 import { projectBake } from './projection'
@@ -46,7 +47,7 @@ async function decode(data:ArrayBuffer) {
   finally{URL.revokeObjectURL(uri)}
 }
 
-export async function loadWorld(gpu:T.WebGLRenderer,assets:URL,id:ShotId,level:Level,signal:AbortSignal,
+export async function loadWorld(renderer:T.WebGLRenderer|CanvasRenderingContext2D,assets:URL,id:ShotId,level:Level,signal:AbortSignal,
                                 progress:(value:number)=>void) {
   const start=performance.now()
   const milestones:Record<string,number>={}
@@ -101,13 +102,16 @@ export async function loadWorld(gpu:T.WebGLRenderer,assets:URL,id:ShotId,level:L
     mark('decodeMaps')
     progress(.83)
     checkCurrent(signal)
-    // projectBake takes ownership of both textures, even if target creation fails.
-    owned.splice(-2)
-    const bake=projectBake(gpu,view,lens,primary,small?960:1536,{texture:secondary,omitted:meta.hidden,scale:meta.scale})
-    owned.push(()=>bake.dispose())
-    mark('prepareDepth')
     const water=meta.scene==='river'
-    const material=lightModel(model,lens,water,bake,meta.fog,small)
+    const gpu=renderer instanceof T.WebGLRenderer?renderer:null
+    let material:ReturnType<typeof lightModel>|undefined
+    if(gpu){
+      // projectBake takes ownership of both textures, even if target creation fails.
+      owned.splice(-2)
+      const bake=projectBake(gpu,view,lens,primary,small?960:1536,{texture:secondary,omitted:meta.hidden,scale:meta.scale})
+      owned.push(()=>bake.dispose())
+      material=lightModel(model,lens,water,bake,meta.fog,small)
+    }
     const weather=precipitation(lens,water,level,ref.focus)
     owned.push(()=>weather.dispose())
     view.add(weather.mesh)
@@ -119,6 +123,13 @@ export async function loadWorld(gpu:T.WebGLRenderer,assets:URL,id:ShotId,level:L
       standIn.visible=false
       view.add(actors.flock)
     }
+    const cpu=renderer instanceof T.WebGLRenderer?null:await raster(renderer,model,lens,primary,secondary,meta,weather,actors)
+    if(cpu){
+      primary.dispose()
+      secondary.dispose()
+      owned.splice(1,2)
+    }
+    mark('prepareDepth')
     const camera=lens.clone()
     const delta=new T.Vector3()
     const range=new T.Vector3(...info.range).multiply(new T.Vector3(...meta.travel))
@@ -129,17 +140,22 @@ export async function loadWorld(gpu:T.WebGLRenderer,assets:URL,id:ShotId,level:L
       camera.position.copy(lens.position).add(delta)
       if(pose.x||pose.y)camera.lookAt(target)
       else camera.quaternion.copy(lens.quaternion)
-      material.uLevel.value=Math.max(0,Math.log2(1024/gpu.domElement.width)-.47)
-      material.uClock.value=time
-      material.uWeather.value=amount
-      weather.update(time,amount,gpu.domElement.height)
       actors?.position(time)
-      gpu.render(view,camera)
+      if(gpu&&material){
+        material.uLevel.value=Math.max(0,Math.log2(1024/gpu.domElement.width)-.47)
+        material.uClock.value=time
+        material.uWeather.value=amount
+        weather.update(time,amount,gpu.domElement.height)
+        gpu.render(view,camera)
+      }else if(cpu){
+        weather.update(time,amount,(renderer as CanvasRenderingContext2D).canvas.height)
+        cpu.frame(camera,time,amount)
+      }
     }
     progress(.94)
     checkCurrent(signal)
     mark('setup')
-    return {frame,dispose,id,level,bytes,camera,milestones}
+    return {frame,dispose,id,level,bytes,camera,milestones,software:cpu?.metrics}
   } catch(e) {
     dispose()
     throw e

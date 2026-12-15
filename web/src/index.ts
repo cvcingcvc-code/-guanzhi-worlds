@@ -17,6 +17,7 @@ export interface Options {
   auto?:boolean
   paused?:boolean
   controls?:boolean
+  engine?:'webgl'|'cpu'
 }
 const active=new WeakSet<HTMLElement>()
 const origin=()=>({x:0,y:0,z:0})
@@ -35,12 +36,15 @@ export function initialize(host:HTMLElement,o:Options={}) {
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)')
   const state:UiState={phase:'loading',shot:first,scene:shots[first].scene,quality,level:'light',
     auto:o.auto??!reduced.matches,paused:o.paused??reduced.matches,weather:amount(o.weather??shots[first].weather)}
+  const engine=o.engine??'webgl'
+  if(!['webgl','cpu'].includes(engine))throw new RangeError('Unknown engine')
   const ui=controls(host,o.controls!==false)
   active.add(host)
   const {canvas,poster,stage,container}=ui
   const events=new AbortController(), subscription={signal:events.signal}
   let controller:AbortController|undefined
   let gpu:WebGLRenderer|undefined
+  let cpu:CanvasRenderingContext2D|null=null
   let world:World|undefined
   let pose=origin(),base=origin()
   let time=0,track=0,last=0,token=0,frames=0
@@ -51,9 +55,10 @@ export function initialize(host:HTMLElement,o:Options={}) {
   const current=()=>{if(state.phase==='destroyed')throw new Error('Viewer already disposed')}
   function stats(){
     const info=gpu?.info
-    return { ...state,time,pose:{...pose},milestones:{...world?.milestones},frames,visible:document.visibilityState!=='hidden'&&visible,
+    return { ...state,engine,time,pose:{...pose},milestones:{...world?.milestones},frames,visible:document.visibilityState!=='hidden'&&visible,
       width:canvas.width,height:canvas.height,bytes:world?.bytes??0,
-      calls:world?info?.render.calls??0:0,triangles:world?info?.render.triangles??0:0,
+      calls:world?world.software?.calls??info?.render.calls??0:0,triangles:world?world.software?.triangles??info?.render.triangles??0:0,
+      rasterBytes:world?.software?.rasterBytes??0,weatherPixels:world?.software?.weatherPixels??0,
       geometries:info?.memory.geometries??0,textures:info?.memory.textures??0,programs:info?.programs?.length??0 }
   }
   const broadcast=()=>host.dispatchEvent(new CustomEvent('gz:state',{detail:stats()}))
@@ -64,10 +69,13 @@ export function initialize(host:HTMLElement,o:Options={}) {
     return connection?.saveData||stage.clientWidth<=690||(navigator.hardwareConcurrency||8)<=4?'light':'standard'
   }
   function fit(){
-    if(!gpu)return
+    if(!gpu&&!cpu)return
     const light=state.level==='light'
     const width=Math.max(16,Math.round(Math.min(light?896:1792,stage.clientWidth*Math.min(devicePixelRatio,light?1.45:1.8))/16)*16)
-    if(canvas.width!==width||canvas.height!==width*9/16)gpu.setSize(width,width*9/16,false)
+    if(canvas.width!==width||canvas.height!==width*9/16){
+      if(gpu)gpu.setSize(width,width*9/16,false)
+      else {canvas.width=width;canvas.height=width*9/16}
+    }
   }
   function stop(){
     if(token)cancelAnimationFrame(token)
@@ -158,14 +166,17 @@ export function initialize(host:HTMLElement,o:Options={}) {
     if(task.signal.aborted)return false
     try{
       if(lost)throw new Error('WebGL unavailable')
-      if(!gpu){
+      if(engine==='cpu'){
+        cpu??=canvas.getContext('2d',{alpha:false,willReadFrequently:true})
+        if(!cpu)throw new Error('Image buffer unavailable')
+      }else if(!gpu){
         const antialias=state.level==='standard'
         const context=canvas.getContext('webgl2',{alpha:false,antialias,stencil:false,powerPreference:'high-performance'})
         if(!context)throw new Error('WebGL 2 unavailable')
         gpu=new WebGLRenderer({canvas,context,alpha:false,antialias})
       }
       fit()
-      const made=await loadWorld(gpu,assets,id,state.level,task.signal,v=>{ui.progress.value=v})
+      const made=await loadWorld((gpu??cpu)!,assets,id,state.level,task.signal,v=>{ui.progress.value=v})
       if(task.signal.aborted){made.dispose();return false}
       world=made
       draw()
@@ -226,6 +237,7 @@ export function initialize(host:HTMLElement,o:Options={}) {
     gpu?.dispose()
     gpu?.forceContextLoss()
     gpu=undefined
+    cpu=null
     poster.removeAttribute('src')
     container.remove()
     active.delete(host)
