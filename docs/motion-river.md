@@ -258,3 +258,14 @@ J133 和 J134 从证据分支复原工程后，各用第 84 帧、36 样、4 次
 ```bash
 scripts/cloud.sh scripts/air_prints.py build/shoulder-check --series shoulder
 ```
+
+### 转焦物面复验
+
+给高处机位抽取公共射线函数时，将水汽体的名字留在了函数作用域之外。只在跳过透明水汽壳寻找杯沿等固体时会出错。把水汽的操作和备注归回同一处，用 J90 第 96 帧和原像素复测。六处命中物体、三维坐标、材质和图源签名都与[原记录](../evidence/motion/surfaces/anchors/J90.json)逐字节一致。渲染始终保留水汽。
+
+```bash
+scripts/cloud.sh scripts/pick_surface.py checkpoints/J90.blend build/reel-J90 build/check-cup.json 96 --repick evidence/motion/surfaces/anchors/J90.json
+cmp evidence/motion/surfaces/anchors/J90.json build/check-cup.json
+```
+
+默认重取必须使用原工程。若要沿用早期试片的像素检查改模后的结果，另传 `--matched-source` 指向早期试片的 source 目录。先核验旧工程、旧帧摘要、相机位置、转角、偏移、焦距与像素尺寸，重新投射射线，单独保存新工程结果。用同一 J90 的试片凭据检验此路径，结果也相同。

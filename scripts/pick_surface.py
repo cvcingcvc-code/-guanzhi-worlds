@@ -20,10 +20,13 @@ def trace(asset,folder,pixels,frame,through_steam=False):
                 vapour.active_material.name=='白气 · 水汽' and vapour.display_type=='WIRE'):
             raise ValueError('Expected the volumetric steam container in the tea camera')
         vapour.hide_set(True)
-    return cast(sc,image,sha(asset),pixels,through_steam)
+    result=cast(sc,image,sha(asset),pixels)
+    if through_steam:
+        result.update(omitted=[vapour.name],note='Ray tests skip the transparent steam boundary. Rendered frames retain scattering.')
+    return result
 
 
-def cast(sc,image,signature,pixels,through_steam=False):
+def cast(sc,image,signature,pixels):
     frame=sc.frame_current
     if frame!=image['frame']:raise ValueError('Changed frame')
     w,h=image['size']
@@ -58,8 +61,6 @@ def cast(sc,image,signature,pixels,through_steam=False):
         readings.append(info)
     result=dict(scene=sc.name,asset=signature,image=image['sha256'],frame=frame,size=[w,h],
                 method='perspective centre rays, viewport dependency graph, no DOF or compositor',points=readings)
-    if through_steam:
-        result.update(omitted=[vapour.name],note='Ray tests skip the transparent steam boundary. Rendered frames retain scattering.')
     return result
 
 
@@ -71,15 +72,28 @@ if __name__=='__main__':
     p.add_argument('frame',type=int)
     p.add_argument('--through-steam',action='store_true',help='Ignore the tea vapour bounding box when locating solids')
     p.add_argument('--repick',type=Path,help='Ray-cast the pixel coordinates recorded for an earlier render')
+    p.add_argument('--matched-source',type=Path,help='For a new asset, validate the complete prior camera against these prior source records')
     p.add_argument('points',nargs='*',help='x,y in final image from upper left')
     a=p.parse_args()
     if bool(a.repick)==bool(a.points):p.error('Provide coordinates or --repick')
+    if a.matched_source and not a.repick:p.error('--matched-source requires --repick')
     if a.repick:
         ref=json.loads(a.repick.read_text())
         if ref['frame']!=a.frame:raise ValueError('Use the same reference frame')
+        if a.matched_source:
+            def pose(folder):
+                meta=json.loads((folder/'run.json').read_text())
+                row,=[r for r in map(json.loads,(folder/'frames.jsonl').read_text().splitlines()) if r['frame']==a.frame]
+                return meta,row
+            hdr,previous=pose(a.matched_source)
+            if (ref['asset'],ref['scene'],ref['image'],ref['size'])!=(hdr['input_sha256'],hdr['scene'],previous['sha256'],previous['size']):
+                raise ValueError('Different reference project or source image')
+            _,current=pose(a.folder)
+            for key in ('camera','eye','rotation','lens','shift','size'):
+                if previous[key]!=current[key]:raise ValueError('Changed camera '+key)
         pixels=[p['xy'] for p in ref['points']]
     else:pixels=[map(int,t.split(',')) for t in a.points]
     result=trace(a.asset,a.folder,pixels,a.frame,a.through_steam or bool(a.repick and ref.get('omitted')))
-    if a.repick and any(result[k]!=ref[k] for k in ['scene','size','asset']):
+    if a.repick and not a.matched_source and any(result[k]!=ref[k] for k in ['scene','size','asset']):
         raise ValueError('Use the same original project, scene and pixel dimensions')
     with a.out.open('x') as fp:print(json.dumps(result,indent=2,ensure_ascii=False),file=fp)
