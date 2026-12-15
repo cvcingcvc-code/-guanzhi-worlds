@@ -78,3 +78,5 @@ scripts/cloud.sh scripts/river.py build/skiff-wide J-east J-lane --revision 15 -
 **J16 · 一叶舟**　J15 舟尾太空，没有人的尺度，也缺少行船的支撑。先做一位穿靛蓝短褐、草蓑和箬笠的原创舟子。双手搭在有枕托的斜橹上，下端浸水。[东廊同机](../evidence/jiangnan/J16/J-east.png)斗笠在拱洞下留了细细的亮边，长橹接上倒影。[顺水](../evidence/jiangnan/J16/J-lane.png)斗笠和暗桥肩贴在一起，效果弱。[东廊后移](../evidence/jiangnan/J16/J-back.png)时能读出人、篷和船头，灯影下部出框。[船尾近机](../evidence/jiangnan/J16/J-hat.png)双手接上橹柄，衣着和下颌混成黑影。保留人物，以后移的东廊为取景起点。
 
 **J17 · 蓑草还光**　J16 的手和袖子都读不清，帽檐下空，肩线过硬。先在船尾模拟一块来自对岸的暖反光，补内领、蓑草第二层、帽绳与短须。[近景同机](../evidence/jiangnan/J17/J-hat.png)能见左右手的高度差，身前抬起的橹柄与底下的枕托也分开了。[略退机位](../evidence/jiangnan/J17/J-row.png)还能见脚。人物近看仍偏写意，选择[远一点的东廊](../evidence/jiangnan/J17/J-back.png)让主次回到小舟和桥。反射带在船篷背上略宽。
+
+**J18 · 推橹与回橹**　J17 只能摆拍，手腕和衣袖未连接到动作，鞋底预留了 1 mm。给橹枕一个水平旋转支点，橹叶绕柄换攻角，手掌跟随支点，身躯按两端姿态转移重心，双脚落回实际铺板。固定 J-row，第 [69](../evidence/jiangnan/J18/J-row-0069.png)、[84](../evidence/jiangnan/J18/J-row-0084.png)、[99](../evidence/jiangnan/J18/J-row-0099.png) 帧可见橹柄、手指与肩膀联动。中位与 J17 的握点重合，右肘还偏直。[复开后检查全部 168 帧](../evidence/jiangnan/J18/scull.json)，鞋底与所测脚板的间距接近零，袖口和手掌最近采样点间距最大约 6.63 mm，柄末半米扣除半径后距后篷至少 0.101 m。此处只验证分件接触与摇橹，船和水面还没有随之运动。

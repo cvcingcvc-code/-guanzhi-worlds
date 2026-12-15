@@ -62,10 +62,10 @@ def oar(g,m):
     return handle,fingers
 
 
-def suit(g,m):
+def suit(g,m,revision):
     body,coat,limbs,collar=Mesh(),Mesh(),Mesh(),Mesh()
     for side,u in zip((-1,1),GRIPS):
-        foot=V((.053+.064*side,-2.244+.188*side,SOLE))
+        foot=V((.053+.064*side,-2.244+.188*side,SOLE-(.001 if revision>=18 else 0)))
         ankle=foot+X*.032+Z*.077
         knee=V((-.053+.035*side,-2.234+.168*side,.852))
         hip=V((.152,-2.244+.087*side,1.191))
@@ -148,7 +148,7 @@ def conical(g,m):
 def install(g,m,revision):
     stains(m)
     oar(g,m)
-    suit(g,m)
+    suit(g,m,revision)
     conical(g,m)
     if revision>=17:soften(g,m)
 

@@ -204,6 +204,9 @@ def hull(g,m,revision):
         if ob!=root:ob.parent=root
     root.location=(.78,-3.23,0)
     root.rotation_euler.z=2.58
+    if revision>=18:
+        from .scull import rig
+        rig(g,root)
     return root
 
 
