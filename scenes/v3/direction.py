@@ -34,7 +34,7 @@ def stage(sc,opts):
         bargeboards.install(opts.test>=9)
     if opts.test>=10:
         import crust
-        crust.clumps(sc)
+        crust.clumps(sc,opts.test>=11)
     cameras({k:v for k,v in SHOTS.items() if k not in sc.objects})
 
 def take(sc,opts,key):

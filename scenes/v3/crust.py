@@ -3,7 +3,7 @@ from mathutils import noise
 from math import cos
 from meshkit import TAU
 
-def clumps(sc):
+def clumps(sc,shelter=False):
     changed=set()
     for o in sc.objects:
         if '歇山 · 风蚀雪层' not in o.name or o.data in changed:continue
@@ -29,6 +29,35 @@ def clumps(sc):
             growth=min(1,max(0,(above-.41)/.213))
             cluster=.47*mass+.36*field+.17*fleck
             dz=(.043*crest-.046+cluster*.289+.024*fleck)*growth
+            if shelter:
+                if abs(y0-row)<.05:
+                    # Side pitches end at the bargeboard. Protect a tapering pocket.
+                    lane=(i%height)/(height-1)
+                    lee=(1-min(1,lane*1.932))**1.61
+                    dz=.397*dz+(.092+.023*field)*lee+.014
+                else:
+                    dz+=.026*growth+.011*crest*growth
             v.co.z+=min(.128,max(-.105,dz))
         o.data.update()
+        if shelter:
+            # Break the linear cross-section at the exposed edge without re-tiling the roof.
+            tex=sc.get('frost_texture')
+            if not tex:
+                import bpy
+                ice=bpy.data.textures.new('瓦沿 · 冰晶',type='CLOUDS')
+                ice.noise_scale=.134
+                ice.noise_depth=2
+                sc['frost_texture']=ice.name
+            else:
+                import bpy
+                ice=bpy.data.textures[tex]
+            mod=o.modifiers.new('雪的细缘','SUBSURF')
+            mod.subdivision_type='SIMPLE'
+            mod.levels=0
+            mod.render_levels=1
+            drift=o.modifiers.new('融结的残雪','DISPLACE')
+            drift.strength=.078
+            drift.texture_coords='GLOBAL'
+            drift.texture=ice
+            drift.direction='Z'
     sc['clumped_pitches']=len(changed)
