@@ -138,3 +138,19 @@ blender -b --factory-startup "$dir/$rel/S05-day.blend" -t 4 -o "$dir/recheck/###
 ## 后续
 
 优先解决评审中保留的问题。三幅静帧选定后再补横移和推进。在授权托管作业中核验 FFmpeg、ffprobe、NumPy 后再用 [编码](../scripts/encode.py)与[检查](../scripts/check_motion.py)入口。对连续段逐帧看穿插、闪烁、亮度、雪和速度。P2 验收后依次做 P3 雪景 Web、P4 江南。不要把旧工程关键帧当作新片的进度。每轮回写总纲。
+
+## P6 · 回读与动态检查
+
+```bash
+scripts/setup-cloud.sh S30 S54
+scripts/cloud.sh scripts/audit_frames.py evidence/v3/S53 evidence/v3/S54
+scripts/cloud.sh scripts/motionqa.py checkpoints/S54.blend build/reopened-track.json
+```
+
+第三个参数指定新文件。核对 168 帧、11 个雪层和 7 秒。原始压缩文件和独立取回的 [S54](snapshots/S54.json) 都运行过最后一项，两个结果除工程文件 SHA-256 外一致。相机、雪、雾、日光、门窗光和主场景都在工程内。大图和连续段用 [take.py 与实片检查](motion.md)。此处开始使用 FFmpeg、ffprobe 与 OpenCV。
+
+### Linux 包标记的已知差异
+
+Debian x86_64 的 Python 3.11，uv 0.13.9。检查 `uv pip check` 返回 1，唯一提示为 bpy 的平台标签。2026-12-15 重新核对了 [PyPI 发布清单](https://pypi.org/pypi/bpy/4.5.17/json) 和[官方文件、安装后二进制与元数据摘要](bpy-4.5.17-linux.json)。官方文件名为 cp311，Requires-Python 要求 3.11，解包后 WHEEL 内部标记为 cp39。下载文件 SHA-256 与清单相符，当前虚拟环境的扩展、WHEEL、METADATA 三项都与原包按字节匹配。没有改包或降级 Python。保留这一检查警告。已用 3.11 的 bpy 核对版本与构建、复开、轨迹检查和 Cycles 实渲。
+
+重复调用 uv 安装同一版本会因标签导致重复替换。脚本现在先核对四个库版本，再按需安装，之后实际导入并验证 Blender。不要在有渲染进程运行时升级或替换环境。首次安装需要 uv 的 Python 发行源与 PyPI 可访问。虚拟环境里还需要的系统字体见[素材清单](assets.md)。
