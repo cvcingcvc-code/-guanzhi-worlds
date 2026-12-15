@@ -292,3 +292,13 @@ scripts/cloud.sh scripts/receive.py J50 49544811295 88dee9d250c66ac8a4270d9826a7
 |![东廊](../evidence/jiangnan/J56/J-stern-0084.png)|![拱下](../evidence/jiangnan/J57/J-archway-0084.png)|![茶席](../evidence/jiangnan/J60/J-sip.png)|
 
 细雨已进入高清复核。桥下和东廊仍是两条正式运镜候选。茶寮保留视线与水路，需重制近景提梁、杯盏、水面和光线。J59 的北侧和 J58 的沿河不入选。
+
+### 复开成片工程 · 东廊与船头细雨
+
+两条轨道从 J45 分别恢复 [J56](snapshots/J56.json)、[J57](snapshots/J57.json)，不是渲染小样的临时相机。东廊 [J56 高清原片](../showcase/stills/river/J56/J-stern.png)来自[实际托管渲染](https://github.com/cvcingcvc-code/-guanzhi-worlds/actions/runs/49548121711)。第 84 帧，1920×1080，36 采样，4 反弹，四线程 CPU。300.253 秒，1183.697 CPU 秒，峰值 3378.75 MiB。用 `scripts/cloud.sh scripts/receive.py J56 49548121711 92c0af725c57fbf86048490993a2ed269dc1ef76` 核验。
+
+![上 J50，下 J56，原大裁切](../evidence/jiangnan/J56/rain-compare.png)
+
+原图像素左上 (372,723)，宽 784、高 258。相同帧、位置、朝向、焦段、灯光、种子和采样。上为 J50，有几滴接近白色椭圆。下为 J56，还可看见水面上斜落的细线，横向已明显收窄，船帮上的铜钉和弧线保留。J56 的相机也启用了跟焦，f/3.84，11.025 米，这张高清比较包含这项变量。J52 和 J56 的小样则有相同景深。选 J56 作为东廊原片。
+
+[东廊逐项记录](../evidence/jiangnan/J56/qa/)显示 168 个相机位置，累计移动 2.792 米，速度从 0.179 到 0.736 m/s，镜头最小采样距离 2.731 米。船头最接近底边时还有约 8.12% 画高。帧间路径逐段投射，中心、四角与四边中点每六帧及尾帧抽查。三组真实落雨几何不参与镜头碰撞判定。水纹时钟和雨线运动、摇橹支点和掌握位置、舟子两脚、桥孔净空、行波与泊位另有专项检查。
