@@ -270,3 +270,24 @@ cmp evidence/motion/surfaces/anchors/J90.json build/check-cup.json
 ```
 
 默认重取必须使用原工程。若要沿用早期试片的像素检查改模后的结果，另传 `--matched-source` 指向早期试片的 source 目录。先核验旧工程、旧帧摘要、相机位置、转角、偏移、焦距与像素尺寸，重新投射射线，单独保存新工程结果。用同一 J90 的试片凭据检验此路径，结果也相同。
+
+### 东廊 · 在六张连续原图上复查
+
+云端从 J133 的无损记录还原第 60–87 帧。先看 59→60 的接缝，再看 82–87 的肩头、柳梢和桥栏。桥与廊的相对位移延续上一帧，船头灯的倒影分成几段，橹在船后方入水。复查第 84 帧，用早期 J56 取样记录逐项核对相机后，对[八处表面](../evidence/motion/surfaces/anchors/J133.json)重新取点。桥额、砖石、远店铺、缆绳、近柱和石阶命中的物体和坐标均与原记录相同。
+
+上下两排为原始的 J56、J133。每列是同一帧，从 82 到 87。像素尺寸、镜头、曝光、色彩管理、反弹、种子和采样一致，未调色。
+
+![在橹手转动时看肩部](../evidence/motion/comparison/J133/shoulder.png)
+
+[肩头](../evidence/motion/comparison/J133/shoulder.json)上方那块蓝袖子被草束遮住。第 86、87 帧向下伸出的胳膊仍能看见衣袖和木橹，手指在这个距离已合在一起。
+
+![逆光的柳梢](../evidence/motion/comparison/J133/willow.png)
+
+[柳梢](../evidence/motion/comparison/J133/willow.json)由一团比天空更浅的青色碎片变为从枝条向下垂的暗叶，风中细梢的方向更容易跟。迎空的叶尖仍有轻微软化。这里同时换了衣物和空气透视。拆开验证雾量的试验见[同一份采样的局部对照](air.md#k03--八帧逆光柳)。这段只代表六帧，不把此前的局部比例套到整条影片。
+
+```bash
+scripts/cloud.sh scripts/pick_surface.py checkpoints/J133.blend build/reel-J133 build/anchors-east.json 84 --repick evidence/motion/surfaces/anchors/J56.json --matched-source evidence/motion/pilots/J56/source
+cmp build/anchors-east.json evidence/motion/surfaces/anchors/J133.json
+scripts/cloud.sh scripts/take_pair.py build/reel-J56 build/reel-J133 build/shoulder.png 82 87 688 329 810 445
+scripts/cloud.sh scripts/take_pair.py build/reel-J56 build/reel-J133 build/willow.png 82 87 372 0 558 137
+```
