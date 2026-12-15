@@ -35,6 +35,12 @@ static inline P project(P a,const Screen *s) {
     return (P){s->w*.5f+a.x*s->f*z,s->h*.5f+a.y*s->f*z,z};
 }
 
+static inline void half(float u,float slope,float *lo,float *hi) {
+    if(slope>0) *lo=big(*lo,(-.00004f-u)/slope);
+    else if(slope<0) *hi=small(*hi,(-.00004f-u)/slope);
+    else if(u<-.00004f)*hi=-4;
+}
+
 static inline void triangle(P a,P b,P c,const Screen *s,u32 tint) {
     const int x0=(int)big(0,small(s->w,__builtin_ceilf(small(a.x,small(b.x,c.x))-.5f)));
     const int x1=(int)small(s->w,big(0,__builtin_floorf(big(a.x,big(b.x,c.x))+.5f)));
@@ -51,8 +57,21 @@ static inline void triangle(P a,P b,P c,const Screen *s,u32 tint) {
     for(int y=y0;y<y1;y++) {
         float dy=y+.5f-a.y;
         float u=(x0+.5f-a.x)*du-cx*inv*dy,v=(x0+.5f-a.x)*dv+bx*inv*dy;
-        int k=y*s->w+x0;
-        for(int x=x0;x<x1;++x,++k,u+=du,v+=dv){
+        int start=x0,end=x1;
+        if(x1-x0>36){
+            float a=0,b=x1-x0;
+            half(u,du,&a,&b);
+            half(v,dv,&a,&b);
+            half(1.f-u-v,-du-dv,&a,&b);
+            if(a>b+1.f)continue;
+            int step=(int)big(0,a-1);
+            start+=step;
+            end=x0+(int)small(x1-x0,b+2);
+            u+=step*du;
+            v+=step*dv;
+        }
+        int k=y*s->w+start;
+        for(int x=start;x<end;++x,++k,u+=du,v+=dv){
             if(u<-.00002f||v<-.00002f||u+v>1.00002f)continue;
             float z=a.z+u*bz+v*cz;
             if(z>s->z[k]){
