@@ -36,7 +36,9 @@ scripts/cloud.sh scripts/plates.py checkpoints/S55.blend build/gallery --mode be
 scripts/cloud.sh scripts/audit_frames.py build/gallery
 ```
 
-### C · 宫灯初上
+### C · 宫灯初上 · 原 S68
+
+右下首级与台缘同高的黑块已在 [S82 试片](../../evidence/v3/S82/C-lantern-0084.png)修正。保留这张原图用于回溯。
 
 [下载 1920×1080 原图](snow/C/C-lantern.png) · [原始参数](snow/C/run.json) · [可编辑 S68](../../docs/snapshots/S68.json) · [像素与构件对应](snow/C/surfaces.json)
 
@@ -53,4 +55,20 @@ python3 scripts/restore.py S68
 scripts/cloud.sh scripts/plates.py checkpoints/S68.blend build/porch --mode beauty --frame 84 --width 1920 --samples 40 --bounces 4 --no-blur
 scripts/cloud.sh scripts/audit_frames.py build/porch
 scripts/cloud.sh scripts/pick_surface.py checkpoints/S68.blend build/porch build/surfaces.json 84 1599,405 1602,405 1605,405 1609,405 1602,459 1726,795 1726,804 1734,802 1720,818 1698,820 1027,542 1021,543 1018,541 1201,423 674,387 825,352 1228,815 1665,1018 1358,735 1159,559 1463,200
+```
+
+### P · 承霁殿
+
+[下载 1920×1080 原图](snow/P/C-plaque.png) · [原始参数](snow/P/run.json) · [可编辑 S56P](../../docs/snapshots/S56P.json)
+
+![朱柱间的题额、上下重檐与两盏梅花宫灯](snow/P/C-plaque.png)
+
+沿用 S56 的光位和构图。匾额按横匾传统自右至左读“承霁殿”。右上留一线晴空，顺着瓦当和滴水的斜线向下看，门扇前两盏灯分别落在明暗不同的开间。放大后能看到金字面的斑点、斗口的金线和灯穗分股。梁枋间的斗栱大半藏在暗部，远排门扇的窗纸色泽仍偏整齐。这张补充轴线镜头不易看清的檐下细部。
+
+44.412 mm，36 样、4 次反弹。并行时墙钟时间 1998.833 秒，峰值 RSS 5319.3 MiB。录入额外的 S56P 以固定此静帧。重算时使用空的输出目录。
+
+```bash
+python3 scripts/restore.py S30
+scripts/cloud.sh scripts/cinema.py build/plaque C-plaque --id S56P --sky Sun --base checkpoints/S30.blend --land 1 --test 13 --width 1920 --samples 36 --bounces 4 --save
+scripts/cloud.sh scripts/audit_frames.py build/plaque
 ```

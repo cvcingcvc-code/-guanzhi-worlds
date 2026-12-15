@@ -127,3 +127,14 @@ scripts/cloud.sh scripts/verify_take.py build/axis-trim flock.mp4 build/axis-rig
 scripts/cloud.sh scripts/flow.py build/axis-trim/flock.mp4 build/axis-trim/flow.json
 scripts/cloud.sh scripts/review_track.py build/axis-trim flock.mp4 build/wing.png wing 82 87 --columns 3 --size 84 56 --track build/geese.json
 ```
+
+### 灯廊复拍
+
+在 S68 的 960 像素中灰和 1920 像素静帧都看到同一处黑斑。[查明首级与雪面共面](production.md)后采用 [S82 工程](snapshots/S82.json)，先验证第 84 帧并复查原始几何，再重算 168 帧。S68 已渲的 16 帧留作同参数对照。S82 从证据分支还原为解压工程，[重开轨迹与灯摆](../evidence/v3/S82/restored-trajectory.json)和[台阶](../evidence/v3/S82/restored-joints.json)同压缩版逐字段相等，只有工程文件的 SHA-256 因打包不同而改变。为打包方式一致，新机器可以从还原后的工程直接开始。
+
+```bash
+python3 scripts/restore.py S82
+scripts/cloud.sh scripts/motionqa.py checkpoints/S82.blend build/porch82.json
+scripts/cloud.sh scripts/stairqa.py checkpoints/S82.blend build/steps82.json
+scripts/cloud.sh scripts/take.py checkpoints/S82.blend build/reel-C3 --frames 82:87,1:81,88:168
+```

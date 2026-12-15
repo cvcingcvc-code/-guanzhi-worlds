@@ -4,7 +4,7 @@
 
 ![万重宫阙](showcase/stills/snow/A/A-rise.png)
 
-[高清静帧](showcase/stills/) · [灰模对照](showcase/breakdown/) · [结构拆解](docs/structure.md) · [材质拆解](docs/materials.md) · [S70 中轴雁行](docs/snapshots/S70.json) · [S68 灯廊](docs/snapshots/S68.json)
+[高清静帧](showcase/stills/) · [灰模对照](showcase/breakdown/) · [结构拆解](docs/structure.md) · [材质拆解](docs/materials.md) · [S70 中轴雁行](docs/snapshots/S70.json) · [S82 灯廊](docs/snapshots/S82.json) · [正檐题额](showcase/stills/snow/P/C-plaque.png)
 
 | 西城台 · 高清 | 承霁殿灯廊 · 高清 |
 |---|---|
