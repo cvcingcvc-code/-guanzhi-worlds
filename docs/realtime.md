@@ -769,3 +769,29 @@ GZ_PRIOR_RUN=build/W51c GZ_PRIOR_BUNDLE=build/W51.js GZ_PRIOR_ASSETS=build/W50.j
   GZ_COMPARE_BUNDLE=build/W53.js node web/tests/relight.mjs build/W53c arch . cpu light 704
 python3 web/tools/layer_review.py build/W53c evidence/web/W53c 175 206 202 119
 ```
+
+### W54–W55 · 斜看廊柱和远窗
+
+W53 分辨出了船与倒影。向右移后，近处木柱后还有一块竖直灰斑。其次是斗笠右侧一列黑点、柳枝边缘的亮点。先检查三张照片里都有的窗柱。下列每组左、中、右依次为三个位姿，上行是原输出，下行是改后。固定相机、时间、天气、模型与图像资源，改动仅在组件取光。
+
+**W54**　原来软件渲染在主图与宽幅光照都没有投中这一点时，只去主图附近搜相近深度。恰好主图里这一片景物被遮住了。对有补层、离相机超过约 3.23 米的非水面，先去宽幅找上下和左右深度连续的同面样本。只在找到这样的样本时使用。在东廊 960 宽的[右窗](../evidence/web/W54e/crops.png)能看到柱后浅墙的灰块消退，靠下方柱根仍有零碎轮廓。[斗笠外](../evidence/web/W54a/crops.png)仍能找到几粒暗点。过桥用轻量档 704 宽，原本[斗笠下方的暗阶](../evidence/web/W54c/crops.png)略短了些。茶席标准档 960 宽，[壶柄后墙](../evidence/web/W54d/crops.png)几乎相同。
+
+**W55**　WebGL 同样有窗后的灰面，轻量档尤其明显。要兼顾斗笠旁杂点和拱下柳丝。把同面搜索写成共用的 GLSL 函数，用各自的深度图、贴图尺寸和缩放级。东廊 704 宽[廊柱后的色差](../evidence/web/W55e/crops.png)收窄。[船夫右边](../evidence/web/W55b/crops.png)仍有一点黑色。过桥 960 宽[柳枝旁](../evidence/web/W55c/crops.png)少了几条伸到对岸的黑线，[拱左上](../evidence/web/W55f/crops.png)露出树后木窗的暗纹。相机位姿、档位与三角面数在每对读取中相同。两种渲染路径分别使用 W53 和 W52 的读回结果作基线，清单摘要与脚本、浏览器必须匹配。
+
+|软件 · 东廊|WebGL · 东廊|WebGL · 过桥|
+|---|---|---|
+|![柱后](../evidence/web/W54e/crops.png)|![窗格](../evidence/web/W55e/crops.png)|![左上拱口](../evidence/web/W55f/crops.png)|
+
+### 第十一次五轮复盘 · W51–W55
+
+依次解决水面虚桨、远水横线和斜看窗边的灰斑。第一项靠分开遮挡关系，第二项用真实水面所在平面推算纹素中心深度，第三项从另一个视角取样。保留 W55。仍可见斜看时的少数窗边黑点和植物断线。仅检索同一深度不足以判断相邻细线的前后，接下来检查前层覆盖范围、对比整帧成本。六个镜头的光照与几何文件没有因这两次改动增加。
+
+```bash
+bash web/tools/compile-span.sh
+npm --prefix web run build
+# 从保存的上一版程序，与新构建分别打开同一组姿态。
+GZ_COMPARE_BUNDLE=web/dist/index.js node web/tests/relight.mjs build/window-check stern . cpu standard 960
+python3 web/tools/layer_review.py build/window-check build/window-check-review 798 143 160 209
+```
+
+如用当前版本作基线，上面的命令是同版一致性检查。复现前后差别时，先从 W53 的 `e4942fe` 构建旧版 dist，再以当前版本的 JS 作为 GZ_COMPARE_BUNDLE。原始对照有各次脚本的 SHA-256。

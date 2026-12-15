@@ -91,29 +91,38 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
           }
           return (c.z-nearZ)/divisor;
         }
-        bool onSurface(vec3 c,float divisor,out vec3 colour){
+        bool neighbour(sampler2D depthMap,sampler2D plate,float level,vec3 c,float divisor,out vec3 colour){
           // Only reached on disocclusions or on a close object passing over its own shadow.
           const vec2 axis[8]=vec2[8](vec2(1.,0.),vec2(-1.,0.),vec2(0.,1.),vec2(0.,-1.),
                                        vec2(1.),vec2(-1.),vec2(-1.,1.),vec2(1.,-1.));
           const float radius[5]=float[5](2.,3.,5.,8.,13.);
-          vec2 pixel=1./vec2(textureSize(uZ,0));
+          vec2 pixel=1./vec2(textureSize(depthMap,0));
           for(int i=0;i<5;i++){
             for(int j=0;j<8;j++){
               vec2 at=c.xy+axis[j]*pixel*radius[i];
               vec2 bound=min(at,1.-at);
               if(min(bound.x,bound.y)<.001)continue;
-              if(abs(textureLod(uZ,at,0.).r-c.z)/divisor<.0085+.0018*radius[i]){
+              if(abs(textureLod(depthMap,at,0.).r-c.z)/divisor<.0085+.0018*radius[i]){
                 // Reject a second mixed footprint at the far edge of the same occlusion.
                 vec2 m=vec2(pixel.x,0.),n=vec2(0.,pixel.y);
-                float spread=max(abs(textureLod(uZ,at+m,0.).r-textureLod(uZ,at-m,0.).r),
-                                 abs(textureLod(uZ,at+n,0.).r-textureLod(uZ,at-n,0.).r));
+                float spread=max(abs(textureLod(depthMap,at+m,0.).r-textureLod(depthMap,at-m,0.).r),
+                                 abs(textureLod(depthMap,at+n,0.).r-textureLod(depthMap,at-n,0.).r));
                 if(spread<.028*divisor){
-                  colour=textureLod(uPlate,at,uLevel).rgb;return true;
+                  colour=textureLod(plate,at,level).rgb;return true;
                 }
               }
             }
           }
           return false;
+        }
+        bool onSurface(vec3 c,float divisor,out vec3 colour){
+          #if HAS_FILL == 1
+          if(uvz.w>=3.23){
+            vec3 wide=vec3((c.xy-.5)*uBackScale+.5,c.z);
+            if(neighbour(uBackZ,uBack,max(0.,uLevel-.55),wide,divisor,colour))return true;
+          }
+          #endif
+          return neighbour(uZ,uPlate,uLevel,c,divisor,colour);
         }
         #endif
         varying vec3 paint;

@@ -1,0 +1,197 @@
+{
+  "date": "2026-12-15T20:09:04.432Z",
+  "browser": "156.0.8078.79",
+  "shot": "stern",
+  "platform": "cpu",
+  "quality": "standard",
+  "width": 960,
+  "bundle": "d8f8a4e60910ee59e9decdfe93c84c328e8a7c69dcb0b80e81f8310143b856fa",
+  "glb": "d8da8533a5ad2ac53da1cd66f753127526ee97427debcdccc23959f72d5809e5",
+  "routes": {},
+  "variant": "19ddf6f189c265f81eee967a8090d4618e9104cfb08043efa4712c214d82955a",
+  "passes": {
+    "old": {
+      "mid": {
+        "file": "old-mid.png",
+        "sha256": "fd8944a95c3bb77ef18f0a1fac9f0c272f4777fcdd60d02651646a84f66c9679",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "weather": 0.36,
+          "level": "standard",
+          "engine": "cpu",
+          "triangles": 85016,
+          "width": 960,
+          "height": 540
+        },
+        "raster": {
+          "reused": true,
+          "calls": 4,
+          "triangles": 85016,
+          "rasterBytes": 40894464,
+          "weatherPixels": 2467,
+          "primary": 440181,
+          "neighbours": 12401,
+          "back": 23641,
+          "unlit": 229
+        }
+      },
+      "left": {
+        "file": "old-left.png",
+        "sha256": "9556ff0013ef15518a32e2862f67f2bd5729fd430da499b05b678884b92b3f80",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": -1,
+            "y": 0.62,
+            "z": 0.45
+          },
+          "weather": 0.36,
+          "level": "standard",
+          "engine": "cpu",
+          "triangles": 85016,
+          "width": 960,
+          "height": 540
+        },
+        "raster": {
+          "reused": true,
+          "calls": 4,
+          "triangles": 85016,
+          "rasterBytes": 40894464,
+          "weatherPixels": 2548,
+          "primary": 395016,
+          "neighbours": 35020,
+          "back": 45631,
+          "unlit": 11720
+        }
+      },
+      "right": {
+        "file": "old-right.png",
+        "sha256": "6402b0c683db72caa6c4620be144453970440dcef11f9a91128f58390a33a0cf",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": 1,
+            "y": -0.81,
+            "z": -0.86
+          },
+          "weather": 0.36,
+          "level": "standard",
+          "engine": "cpu",
+          "triangles": 85016,
+          "width": 960,
+          "height": 540
+        },
+        "raster": {
+          "reused": true,
+          "calls": 4,
+          "triangles": 85016,
+          "rasterBytes": 40894464,
+          "weatherPixels": 2029,
+          "primary": 404172,
+          "neighbours": 26041,
+          "back": 35593,
+          "unlit": 9244
+        }
+      }
+    },
+    "candidate": {
+      "mid": {
+        "file": "candidate-mid.png",
+        "sha256": "a40bc4a43b93f5aa6f79a9dda3eb0d5cac0d6d2eb05d89b26f38ab3dfa943c72",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "weather": 0.36,
+          "level": "standard",
+          "engine": "cpu",
+          "triangles": 85016,
+          "width": 960,
+          "height": 540
+        },
+        "raster": {
+          "reused": true,
+          "calls": 4,
+          "triangles": 85016,
+          "rasterBytes": 40894464,
+          "weatherPixels": 2467,
+          "primary": 440181,
+          "neighbours": 12430,
+          "back": 23641,
+          "unlit": 200
+        }
+      },
+      "left": {
+        "file": "candidate-left.png",
+        "sha256": "9489d9813a8f9f624949e35c24ed3257f1450bb33861cfe98a93fc8fb2dfda37",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": -1,
+            "y": 0.62,
+            "z": 0.45
+          },
+          "weather": 0.36,
+          "level": "standard",
+          "engine": "cpu",
+          "triangles": 85016,
+          "width": 960,
+          "height": 540
+        },
+        "raster": {
+          "reused": true,
+          "calls": 4,
+          "triangles": 85016,
+          "rasterBytes": 40894464,
+          "weatherPixels": 2548,
+          "primary": 395016,
+          "neighbours": 37424,
+          "back": 45631,
+          "unlit": 9316
+        }
+      },
+      "right": {
+        "file": "candidate-right.png",
+        "sha256": "726940b1e083c75c2ec7e9b476b1a5545a8362fd22e087d295029eb3e3ca7160",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": 1,
+            "y": -0.81,
+            "z": -0.86
+          },
+          "weather": 0.36,
+          "level": "standard",
+          "engine": "cpu",
+          "triangles": 85016,
+          "width": 960,
+          "height": 540
+        },
+        "raster": {
+          "reused": true,
+          "calls": 4,
+          "triangles": 85016,
+          "rasterBytes": 40894464,
+          "weatherPixels": 2029,
+          "primary": 404172,
+          "neighbours": 29255,
+          "back": 35593,
+          "unlit": 6030
+        }
+      }
+    }
+  },
+  "assets": "ed5d174421f1dc5059f1c92c395c5ad18014d6d3219b07c4127d74e39851e61c",
+  "previous": {
+    "date": "2026-12-15T19:54:57.448Z",
+    "report": "d68e984cc58e7350a32b5729e4457a336c506de990df15f8d8e5e9d20fadb46d"
+  }
+}

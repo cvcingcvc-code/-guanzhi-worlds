@@ -348,7 +348,8 @@ api void shade(int w,int h,float f,const float *depth,const u32 *paint,u32 *fram
             }else if(!hidden&&valid(fill,x1,y1,backDepth,.026f)){
                 ++secondHit;
                 color=kind==1?water(fill,x1,y1,z,p.x,p.z,clock,rain):linear(fill,x1,y1);
-            }else if(kind!=1&&relight(&main,x0,y0,z,&color)){
+            }else if(kind!=1&&((!hidden&&!close&&relight(fill,x1,y1,z,&color))||
+                               relight(&main,x0,y0,z,&color))){
                 ++edgeHit;
             }else{
                 ++fallback;
