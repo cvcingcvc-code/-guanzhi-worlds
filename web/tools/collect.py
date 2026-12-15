@@ -4,7 +4,8 @@ from pathlib import Path
 import numpy as np
 
 NAMES={'S85':'snow/axis','S55':'snow/gallery','S82':'snow/lantern',
-       'J56':'river/stern','J70':'river/arch','J80':'river/tea'}
+       'J56':'river/stern','J70':'river/arch','J80':'river/tea',
+       'J82':'river/arch','J83':'river/tea'}
 
 
 def digest(src):return hashlib.sha256(src.read_bytes()).hexdigest()

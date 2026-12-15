@@ -14,8 +14,10 @@ from batches import bucket
 HIDE={
     'J56':['boat','willow','lantern','wares'],
     'J70':['boat','willow','lantern','wares'],
+    'J82':['boat','willow','lantern','wares'],
     'J72':['tea','wares','willow'],
     'J80':['tea','wares','willow'],
+    'J83':['tea','wares','willow'],
     'S85':['geese','winter'],
     'S55':['winter','lantern'],
     'S82':['lantern','ice']
@@ -34,7 +36,12 @@ def main(name,out,scale,width,samples,layer):
     cam.data=cam.data.copy()
     cam.data.animation_data_clear()
     cam.data.lens=lens*scale
-    cam.data.dof.use_dof=False
+    # The cup is under a metre from the camera. Keep the distant bridge out of focus
+    # in both projections by preserving the entrance pupil's physical diameter.
+    if name=='J83' and layer=='behind':
+        assert cam.data.dof.use_dof
+        cam.data.dof.aperture_fstop*=scale
+    else:cam.data.dof.use_dof=False
     if layer=='ground' and name!='S85':raise ValueError('Only the axis contains the animated flock')
     omitted=HIDE[name] if layer=='behind' else ['geese'] if layer=='ground' else []
     changed=[]
@@ -70,7 +77,8 @@ def main(name,out,scale,width,samples,layer):
     out.mkdir(exist_ok=False,parents=True)
     record=dict(scene=sc.name,input_sha256=sha(path),blender=bpy.app.version_string,build=bpy.app.build_hash.decode(),
                 source=name,argv=sys.argv[1:],source_mm=lens,scale=scale,mode=layer,hidden=omitted,objects=changed,
-                particles=False,dof=False,blur=False,post=sc.render.use_compositing)
+                particles=False,dof=cam.data.dof.use_dof,blur=False,post=sc.render.use_compositing,
+                focus_m=cam.data.dof.focus_distance,aperture=cam.data.dof.aperture_fstop)
     (out/'run.json').write_text(json.dumps(record,indent=2,ensure_ascii=False)+'\n')
     with (out/'frames.jsonl').open('x') as fp:capture(sc,out,'radiance',fp)
     logged=json.loads((out/'frames.jsonl').read_text())

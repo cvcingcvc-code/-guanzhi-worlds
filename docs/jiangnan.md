@@ -451,3 +451,25 @@ scripts/cloud.sh scripts/arch_light.py build/arch-local
 scripts/cloud.sh scripts/arch_light.py build/stern-local --source J56 --variants 70 --frames
 scripts/cloud.sh scripts/river.py build/through J-archway --id J82 --revision 82 --width 608 --samples 5 --bounces 3 --sky brook --base J70 --save --frames 84,103,168,1
 ```
+
+#### J82 整幅与 J83 隔岸
+
+|J70 首尾|J82 首尾|
+|---|---|
+|![开头](../evidence/jiangnan/J70/J-archway-0001.png)|![新开头](../evidence/jiangnan/J82/J-archway-0001.png)|
+|![结尾](../evidence/jiangnan/J70/J-archway-0168.png)|![新结尾](../evidence/jiangnan/J82/J-archway-0168.png)|
+
+[第 84 帧](../evidence/jiangnan/J82/J-archway-0084.png) · [第 103 帧](../evidence/jiangnan/J82/J-archway-0103.png) · [工程](snapshots/J82.json) · [复开轨迹](../evidence/jiangnan/J82/qa/trajectory.json)
+
+第 1 帧拱顶一小片亮色、第 168 帧船头灯上方泛白的石块都回到暗处。首尾的水位、反射与船的剪影保留。608 × 342，5 样，3 次反弹。远端独立取回的工程解压后逐字节匹配，对比 J70 全部 168 个相机姿态、视线、焦点和曝光，差别只在工程名和文件摘要。
+
+|J80 茶席|J83 茶席|
+|---|---|
+|![亮角](../evidence/jiangnan/J80/J-after.png)|![收回](../evidence/jiangnan/J83/J-after.png)|
+
+在[无前景茶席的辅助图](../evidence/web/light/J80/radiance.png)里看到拱内偏上的白角，回到原片，茶壶上方的窗与亮角连成了一团，水面短反光略抢眼，仓篷很暗。先换成刚刚测过的 J82 小灯，保持 J80 船位 −8.28 米和原有景深、分层雾。640 × 360，6 样，3 次反弹。白角退去，远窗仍亮，水里一道白反光也窄了。茶盏和壶口没有变化。保留 [J83](snapshots/J83.json)，下一步核对高清与网页遮挡。
+
+```bash
+python3 scripts/restore.py J80
+scripts/cloud.sh scripts/river.py build/tea-lamp J-after --id J83 --revision 83 --width 640 --samples 6 --bounces 3 --sky brook --base J80 --station -8.28 --save --frames 84
+```
