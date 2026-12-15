@@ -71,6 +71,24 @@ def apply(sc,opts,shots,base,signature):
     old=settings['revision']
     if old<30 or old>opts.revision or settings['grey'] or sc.name.split(' ')[0]!=base:
         raise ValueError((sc.name,base,old))
+    if opts.revision in (133,134):
+        # Keep the approved movement, corrected arch light and air AOV. No new lights.
+        expected=('J91','J-stern') if opts.revision==133 else ('J92','J-archway')
+        if ((base,sc.camera.name)!=expected or opts.shots!=[expected[1]] or settings['station']!=opts.station or
+            opts.sky not in (None,settings['sky'])):raise ValueError('Expected original lens, boat and sky')
+        from .raincoat import drape
+        garment=drape(sc,124)
+        sc.name=opts.id+' · 烟雨江南'
+        sc.render.resolution_x=opts.width
+        sc.render.resolution_y=round(opts.width*9/16)
+        sc.cycles.samples=opts.samples
+        sc.cycles.max_bounces=opts.bounces
+        sc.render.use_persistent_data=True
+        settings.update(base=base,source_sha256=signature,revision=opts.revision,
+                        garment=dict(revision=124,**garment))
+        sc['settings']=json.dumps(settings,ensure_ascii=False)
+        bpy.context.view_layer.update()
+        return sc
     if opts.revision in (91,92):
         from .air import link
         expected=('J56','J-stern') if opts.revision==91 else ('J82','J-archway')

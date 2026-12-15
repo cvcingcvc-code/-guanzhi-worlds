@@ -404,3 +404,17 @@ python3 scripts/restore.py J117P
 scripts/cloud.sh scripts/river.py build/rower J-weir --base J117P --revision 127 --id J127 --station -16.573 --frames 84 --width 1920 --samples 12 --bounces 3 --crop 1008 432 360 384
 scripts/cloud.sh scripts/mantle_qa.py checkpoints/J117P.blend build/inward.json --trial 124 --check
 ```
+
+## 近岸的光与衣褶
+
+**J128**　手肘方，袖口的平行线偏硬，膝弯衬得衣袖过于光滑。给原来的袖子加挽袖，明确向手腕收拢的拉力，保留里面的青灰袖边。中段的斜褶变得可辨。沿用原来的两种运动形态和握橹位置。
+
+**J129**　帽檐下的脸几乎全黑，领口也暗，草蓑层次不太清楚。把这条船在岸边机位的反光从侧前改到斜下，靠船尾。光照亮了眉眼，但肤色过于鲜亮，草蓑的颜色和橙色灯光太近。退回试光。
+
+**J130**　反光从 10.922 W 降到 3.183 W，向前移动，直径从 0.833 m 变为 1.096 m，降低黄红比例，仍然能看到眉、鼻尖和胡须之间的层次。保留这盏柔光用于近岸。远镜里过桥时的光不动。
+
+|J128 · 挽袖|J129 · 强反光|J130 · 柔光|
+|---|---|---|
+|![宽窄袖褶](../evidence/jiangnan/J128/J-weir.png)|![太亮](../evidence/jiangnan/J129/J-weir.png)|![减光](../evidence/jiangnan/J130/J-weir.png)|
+
+近岸原图揭示的穿插在[东廊](../showcase/stills/river/J91print/J-stern.png)和[拱下](../showcase/stills/river/J92print/J-archway.png)的 1080p 版也可见。为这两条运动镜头独立转用 J124 修正，保留各自已验证的 AOV、袖口、船与相机曲线和原主光。远镜编号 J133、J134，近岸仍用 J131、J132 作最后的对照。

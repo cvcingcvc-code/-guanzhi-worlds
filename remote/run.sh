@@ -27,7 +27,7 @@ case "$(cut -d' ' -f1 remote/take.txt)" in
   Film)
     read -r kind shot first last width spp bounces extra < remote/take.txt
     test -z "$extra"
-    [[ "$shot" =~ ^(J56|J57|J70|J82|J90|J91|J92|S55|S82|S85)$ ]]
+    [[ "$shot" =~ ^(J56|J57|J70|J82|J90|J91|J92|J133|J134|S55|S82|S85)$ ]]
     [[ "$first" =~ ^[1-9][0-9]{0,2}$ && "$last" =~ ^[1-9][0-9]{0,2}$ ]]
     (( first <= last && last <= 168 && last - first < 56 ))
     [[ "$width" =~ ^(960|1024|1152|1280)$ && "$spp" =~ ^(9|10|12|14|16)$ && "$bounces" = 3 ]]

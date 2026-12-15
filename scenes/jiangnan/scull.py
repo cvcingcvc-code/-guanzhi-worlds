@@ -30,7 +30,7 @@ def shape(ob,sign):
     weight=bend((z-.548)/.82)
     drift=np.stack((-.038*weight-.023*bend((z-1.065)/.84),
                     .014*weight+.027*weight*(x-.14),-.024*weight),axis=1)*sign
-    if ob.name in ('舟子 · 衣袖','舟子 · 袖褶'):
+    if ob.name in ('舟子 · 衣袖','舟子 · 袖褶','舟子 · 挽袖'):
         # Forearm roll follows the actual hand at the same y, the elbow only partially.
         angle=sign*ARC
         delta=points-np.array(PIN)

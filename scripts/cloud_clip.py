@@ -85,7 +85,7 @@ def archive(stage,name,record):
 
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('name',choices=('J90','J91','J92'))
+    cli.add_argument('name',choices=('J90','J91','J92','J133','J134'))
     cli.add_argument('src',type=Path)
     cli.add_argument('first',type=int)
     cli.add_argument('last',type=int)

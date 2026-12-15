@@ -46,7 +46,23 @@ def drape(sc,revision):
         mod.levels=mod.render_levels=2
         mod.boundary_smooth='PRESERVE_CORNERS'
     if revision>=126:trousers(coat,revision)
-    return dict(offset_max_m=changes)
+    if revision>=128:cuffs(sc)
+    settings=dict(offset_max_m=changes)
+    if revision>=129:
+        from meshkit import aim
+        light=sc.objects['船尾 · 对岸漫反光']
+        if not light.parent or light.parent.name!='乌篷 · 船体轴':raise ValueError('Unknown lamp frame')
+        light.location=(-1.201,-2.967,1.654)
+        light.data.energy=10.922
+        light.data.size=.833
+        if revision>=130:
+            light.location=(-1.317,-2.588,1.772)
+            light.data.color=(.958,.862,.733)
+            light.data.energy=3.183
+            light.data.size=1.096
+        aim(light,(-.092,-2.234,1.722))
+        settings['bounce']=dict(position=list(light.location),diameter=light.data.size,watts=light.data.energy,rgb=list(light.data.color))
+    return settings
 
 
 def shoulders(ob):
@@ -129,3 +145,56 @@ def trousers(coat,revision):
     keys.animation_data.action=source.action
     keys.animation_data.action_slot=source.action_slot
     return ob.name
+
+
+def cuffs(sc):
+    """A gathered outer sleeve from the elbow to the original blue cuff."""
+    from math import exp,cos,sin
+    from meshkit import Mesh,V,X,Z,TAU,bpy
+    from .scull import shape
+    from .ferryman import GRIPS,staff
+    indigo=bpy.data.materials['短褐 · 靛蓝']
+    source=sc.objects['舟子 · 袖褶']
+    source.hide_render=True
+    source.hide_set(True)
+    folds=Mesh()
+    for sign,u in zip((-1,1),GRIPS):
+        elbow=V((.017-.057*sign,-2.246+.221*sign,1.349+.023*sign))
+        wrist=staff(u)+X*.057
+        sleeve=wrist-elbow
+        along=sleeve.normalized()
+        outside=along.cross(Z).normalized()
+        cross=along.cross(outside).normalized()
+        def thread(t,a):
+            edge=outside*cos(a)+cross*sin(a)
+            # A cloth roll has no closed metal rim. Fade the ridges into a seam on the inside.
+            def fold(centre,width,slant):
+                d=(t-centre+slant*sin(a+.196*sign)+.014*sin(2*a))/width
+                return exp(-d*d)-.29*exp(-(d-1.46)**2)
+            shoulder=.101-.026*t
+            edgefold=.0107*fold(.675,.031,.035)+.0104*fold(.785,.029,.019)
+            offset=.0134*fold(.179,.049,-.086)+.0097*fold(.378,.046,.079)
+            wobble=.0029*sin(6*a+6*t)+.0024*cos(4*a-2*t)
+            radius=(shoulder+.0032+(.847+.215*cos(a+sign))*(offset+edgefold)+wobble)
+            return elbow+sleeve*t+edge*radius
+        rows=[[thread(i*.861/46,TAU*j/31) for j in range(31)] for i in range(47)]
+        for sign_ in (-1,1):
+            row=rows[0] if sign_<0 else rows[-1]
+            base=elbow if sign_<0 else elbow+sleeve*.861
+            seam=[base+(pt-base)*.73+along*(.007*sign_) for pt in row]
+            if sign_<0:
+                # Round the elbow underneath the heavier overcoat.
+                rows.insert(0,[base+along*(-.045)+(pt-base)*.856 for pt in row])
+                rows.insert(0,[base+along*(-.064)+(pt-base)*.428 for pt in row])
+                rows.insert(0,[base+along*(-.069)+(pt-base)*.004 for pt in row])
+            else:rows.append(seam)
+        folds.strip(rows,indigo,True,True)
+    ob=folds.finish('舟子 · 挽袖',source.users_collection[0])
+    ob.parent=source.parent
+    ob.shape_key_add(name='静止',from_mix=False)
+    for sign in (-1,1):shape(ob,sign)
+    keys=ob.data.shape_keys
+    motion=source.data.shape_keys.animation_data
+    keys.animation_data_create()
+    keys.animation_data.action=motion.action
+    keys.animation_data.action_slot=motion.action_slot
