@@ -8,7 +8,8 @@
 
 |篇章|镜头|时间格与局部|原片与核对|
 |---|---|---|---|
-|烟雨江南|[东廊听雨](J56/river-stern.mp4) · 沿廊退开，船灯的倒影穿过桥洞|[十二格](J56/review/time.jpg) · [八处材质](J56/surfaces/patches.png)|[J56](J56/source/river-stern-raw.mp4) · [R02](J56/receipt.json)|
+|烟雨江南|[隔水问茶](J90/river-tea.mp4) · 从壶身刻柳转焦到桥洞船灯|[十二格](J90/review/time.jpg) · [六处材质](J90/surfaces/patches.png)|[J90](J90/source/river-tea-raw.mp4) · [R02](J90/receipt.json)|
+|江南早版|[东廊听雨](J56/river-stern.mp4) · 沿廊退开，船灯的倒影穿过桥洞|[十二格](J56/review/time.jpg) · [八处材质](J56/surfaces/patches.png)|[J56](J56/source/river-stern-raw.mp4) · [R02](J56/receipt.json)|
 
 ## 结构短片
 

@@ -296,3 +296,25 @@ scripts/cloud.sh scripts/take_pair.py build/reel-J56 build/reel-J133 build/willo
 ### 茶席 · 两种 PNG 记录
 
 茶席第 96–119 帧在 Codex Cloud 的首次写出与 Git 证据包的 RGB 还原使用不同的 PNG 压缩方式。逐一打开两边对应的 24 张图，在相同的 1280 × 720 RGB 排列中逐字节比较，全部相同。原始 PNG 的摘要和还原后的文件摘要分别记录，印片统一使用还原后的序列。用第 96 帧重取物面时，除图像文件 SHA-256 外，[首次写出](../evidence/motion/surfaces/anchors/J90.json)与[无损还原](../evidence/motion/surfaces/anchors/J90-rgb.json)的所有字段一致。
+
+### 隔水问茶 · 十段合成七秒
+
+[成片](../showcase/films/J90/river-tea.mp4) · [直编](../showcase/films/J90/source/river-tea-raw.mp4) · [轨道](../showcase/films/J90/check.json) · [首尾原图](../evidence/portfolio/tea/) · [九处接缝](../evidence/motion/seams/J90/seams.json)
+
+![镜头从桌沿移向水面](../showcase/films/J90/review/time.jpg)
+
+取 J90 同一工程的十段 RGB，含云端的 96–119 和九段托管执行器回传。重新从档案还原 168 张，先核对每帧 RGB、轨迹、曝光、焦距、采样和工程摘要，再全段一起做 R02，调色没有在分段处重新开始。1280 × 720，12 样，3 次反弹，24 fps，时长 7 秒。光轴略上移，壶盖下落至画面左下。第 89 帧可见船头，105 前后灯笼进入视野，121 帧前景已柔，船舱外缘转清晰。尾幅壶身仍保留轮廓。实走 0.1942 米，速度 0.0098–0.0371 米每秒，0.561 EV 固定曝光。轨道与[重放](../showcase/films/J90/decode.json)通过，画面无完全重帧。
+
+- 逐格看[九个剪接点](../evidence/motion/seams/J90/cuts.png)。每两排是未调色与调色解码，同一处各取交界前后两格。18 和 35 帧周围的提梁和倒影连续。85 交界的全画面平均亮度差在九处中最大，0.1439 个码值，低于 121 帧的 0.2197。两次跨机器切换 96 和 120 的差为 0.0229 和 0.0134。水纹和灯的位移都能在交界两边接上。
+- 三个可疑处先查提梁。分别对照[直编测量](../showcase/films/J90/source/surfaces/patches.json)、[印片测量](../showcase/films/J90/surfaces/patches.json)和[邻帧](../showcase/films/J90/surfaces/patches.png)。9 × 9 亮度窗对前后邻格均值的绝对差，篾丝的 95 分位 5.37 → 5.41，峰值 9.41 → 8.84。[94–101 原尺寸](../evidence/motion/comparison/J90/handle.png)上直出下印片。弧顶细线有轻微游动，转焦后渐软，没看见两道边。板石 95 分位 1.17 → 0.81，树皮 0.51 → 0.61。保留印片，未加重全局降噪。
+- 第二处是第 128 帧的[局部运动峰值](../showcase/films/J90/review/motion.png)。亮线来自灯影边缘的水圈，向外扩开，右下石边没有同样的抖动。第三处是最后的 155 接缝。[151–158](../evidence/motion/comparison/J90/lantern.png)灯笼上细黑线在八格里横过灯罩，能向上接回柳梢。影子短时遮住灯面，和船头移动的方向分开。此处保留遮挡。百分位不排除局部纹理闪烁。
+
+在已取回证据分支的干净输出目录重建，接缝程序直接读取已提交的片和回执。
+
+```bash
+scripts/cloud.sh scripts/reassemble.py J90 --to build/reel-J90R
+scripts/print-take.sh build/reel-J90R build/screen-J90 build/graded-J90 evidence/jiangnan/J90/qa/trajectory.json evidence/motion/surfaces/anchors/J90-rgb.json R02 river-tea
+scripts/cloud.sh scripts/seams.py J90 build/check-tea
+scripts/cloud.sh scripts/take_pair.py build/reel-J90R build/graded-J90 build/handle.png 94 101 171 165 347 284
+scripts/cloud.sh scripts/take_pair.py build/reel-J90R build/graded-J90 build/lamp.png 151 158 893 130 1081 286
+```
