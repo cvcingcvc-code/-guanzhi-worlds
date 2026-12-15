@@ -95,3 +95,22 @@ def distances(sc):
         ob=sc.objects['苍岭 · 南埠'+str(i)]
         ob.matrix_world=Matrix.Rotation(-.231+i*.114,4,'Z')@Matrix.Diagonal((1.,1.,step,1.))@ob.matrix_world
     return [.59,.65,.688]
+
+
+def screen(sc,revision):
+    # North side of the east sixth lot faces the boat. Avoid the weather strip at the upper storey.
+    from .gables import wheel
+    from .village import Lot
+    lot=Lot(1,6)
+    mats=bpy.data.materials
+    swatch={k:mats[v] for k,v in dict(mortar='屋脊 · 灰泥',tile='小青瓦 · 铅',stone='驳岸石 · 2',
+        timber='旧杉 · 扇梃',shade='虚室').items()}
+    k=Mesh()
+    point=V((-.5*lot.w,lot.depth*.5+.018,5.566))
+    if revision>=99:
+        point.y-=1.235
+        point.z+=.077
+    radius=.643 if revision==98 else .524
+    wheel(k,point,-1,radius,swatch,mats['纱格 · 1'])
+    ob=lot.fit(k,'南望 · 八瓣花窗',bpy.data.collections['52 · 南埠'],.0)
+    return dict(name=ob.name,radius=radius,world_center=list(lot.point(*point)))

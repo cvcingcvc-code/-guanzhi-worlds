@@ -59,3 +59,31 @@ J96 新山压顶，东六房白墙太整，船和拱仍有同心感。先处理�
 ### 反向取景第一次复盘 · J93–J97
 
 船原来在桥后，只露半边篷。先升高再后撤会截掉船尾。J95 放低后，画面两侧从近处窗口和埠头读到桥洞，又能看到船。通过射线定位旧简模后，临水茶棚比一排窗更能延续住宅沿岸的层次。J97 留足亮天，保留该高度。接下来把精力放在画左大墙、近岸和手摇橹的行进方向。三架主运动相机不随这项试验变化。
+
+## J98–J99 · 八瓣花窗
+
+J97 东六房粉墙空白，檐线切向墙心，侧光下窗和瓦的深浅相近。按这间房自己的局部坐标复用原八瓣花窗做法，在灰砖套内排八个木圈与中间十字棂。第一版居中，半径 0.643 米，偏深的窗纱不另加光源。
+
+|角度|J98|J99|
+|---|---|---|
+|河湾|![近檐切窗](../evidence/jiangnan/J98/J-cove.png)|![檐尖与窗分开](../evidence/jiangnan/J99/J-cove.png)|
+|正桥|![截到窗边](../evidence/jiangnan/J98/J-oxbow.png)|![刚好纳入画幅](../evidence/jiangnan/J99/J-oxbow.png)|
+
+J98 能读出木棂，但是整圈被屋檐切掉，下方一排花格发黑，正桥上只见一弧。先保证看得见。J99 调整至 0.524 米，向河一侧移 1.235 米，抬高 77 毫米。河湾中整圈与檐尖分开，靠近檐线处的粉墙仍可以看到雨水痕迹。正桥左缘仍挤。保留 J99。
+
+## J100 · 从船尾转到船侧
+
+原来离橹太近，船仍然顺着镜头中线，桥后的新楼顶正贴着船灯。先平移机位看船舷。船、橹、风、雾量和花窗都不动。
+
+|试片|观察|
+|---|---|
+|[东埠](../evidence/jiangnan/J100/J-forebay.png)|斗笠从暗篷里抬出来，船首离开圆拱中心。代价是左边挡住山墙，右上只见半排亮窗。|
+|[东岸后撤](../evidence/jiangnan/J100/J-downstream.png)|摇橹和左侧灯影都能看见，圆窗重新被左框切掉，视线被亮墙吸走。|
+|[西岸](../evidence/jiangnan/J100/J-marsh.png)|临水灯窗回到完整画幅，但船尾与桥洞同心，橹杆被下沿截断。|
+|[贴水侧后方](../evidence/jiangnan/J100/J-starboard.png)|船夫、舱灯和水里的橹最明白。石拱与柳干贴近，右岸上层牖扇显得单薄。单独留作近景参照。|
+
+```bash
+scripts/cloud.sh scripts/river.py build/j98check J-cove J-oxbow --base J91 --revision 98 --width 496 --samples 4 --station -15.862
+scripts/cloud.sh scripts/river.py build/j99check J-cove J-oxbow --base J91 --revision 99 --width 496 --samples 4 --station -15.862
+scripts/cloud.sh scripts/river.py build/j100check J-forebay J-downstream J-marsh J-starboard --base J91 --revision 100 --width 496 --samples 4 --station -15.862
+```

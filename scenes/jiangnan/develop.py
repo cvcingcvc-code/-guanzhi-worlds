@@ -162,6 +162,9 @@ def apply(sc,opts,shots,base,signature):
     if old<97<=opts.revision:
         from .south import distances
         settings['hill_height']=distances(sc)
+    if old<98<=opts.revision:
+        from .south import screen
+        settings['lace']=screen(sc,opts.revision)
     if sc.camera.name in ('J-archway','J-stern'):
         from .glide import animate
         animate(sc,opts)
