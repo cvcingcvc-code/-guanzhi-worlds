@@ -66,19 +66,27 @@ async function movie(id,title,directory,collection=films){
   const dest='films/'+id+'.mp4'
   await copy(src,dest,record.sha256)
   const video=JSON.parse(execFileSync('ffprobe',['-v','error','-of','json','-show_streams',join(target,dest)]).toString())
-  assert.equal(video.streams.length,1)
+  const audio=id==='reel'&&!study
+  assert.deepEqual(video.streams.map(s=>s.codec_type),audio?['video','audio']:['video'])
+  if(audio){
+    const sound=video.streams[1]
+    assert.deepEqual([sound.codec_name,sound.channels,Number(sound.sample_rate)],['aac',2,48000])
+    assert.ok(Math.abs(Number(sound.start_time))<.001)
+    assert.ok(Math.abs(Number(sound.duration)-record.count/record.fps)<.022)
+    assert.equal(record.audio.codec_name,sound.codec_name)
+  }
   const {width,height,nb_frames,codec_name,pix_fmt,avg_frame_rate}=video.streams[0]
   assert.deepEqual([codec_name,pix_fmt],['h264','yuv420p'])
   const [n,d]=avg_frame_rate.split('/').map(Number)
   assert.equal(record.count,Number(nb_frames))
   assert.equal(record.fps,n/d)
-  collection[id]={title,width,height,src:'./'+dest,frames:record.count,fps:record.fps,seconds:record.count/record.fps,sha256:record.sha256}
+  collection[id]={title,width,height,audio,src:'./'+dest,frames:record.count,fps:record.fps,seconds:record.count/record.fps,sha256:record.sha256}
 }
 await mkdir(join(target,'films'),{recursive:true})
 if(study)await movie('reel','雁过宫门 · 七秒试片','../evidence/motion/S70')
 else{
   await movie('reel','观止·山河','../showcase/films/reel')
-  for(const [key,id] of Object.entries({A:'axis',B:'gallery',C:'lantern',J56:'stern',J82:'arch'})){
+  for(const [key,id] of Object.entries({A:'axis',B:'gallery',C:'lantern',J90:'tea',J82:'arch',J56:'stern'})){
     await movie(id,artwork[id].name,'../showcase/films/'+key)
   }
 }

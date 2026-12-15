@@ -335,14 +335,14 @@ exclusive('.choices button',data=>{step=data.step;compare()})
 compare()
 divide()
 
-const detailsOf=film=>film.seconds+' 秒 · '+film.width+' × '+film.height+' · '+film.fps+' 帧／秒 · 无声'
+const detailsOf=film=>film.seconds+' 秒 · '+film.width+' × '+film.height+' · '+film.fps+' 帧／秒 · '+(film.audio?'立体声':'无声')
 function play(id){
   const film=films[id]
   open('movie',film.title,detailsOf(film))
   const video=document.createElement('video')
   video.controls=true
   video.playsInline=true
-  video.muted=true
+  video.muted=!film.audio
   video.src=film.src
   video.setAttribute('aria-label',film.title)
   video.addEventListener('error',()=>{if(video.isConnected)$('#context').textContent='视频加载失败，请检查浏览器是否支持 H.264。'})
@@ -358,4 +358,4 @@ for(const [i,[id,film]] of Object.entries(films).entries()){
 }
 all('[data-film]').forEach(b=>b.onclick=()=>play(b.dataset.film))
 $('#film-info').textContent=detailsOf(films.reel)
-$('#weights').textContent='单机位模型与两张光照贴图合计，轻量档 '+sizes.light+'，标准档 '+sizes.standard+'。'
+$('#weights').textContent='每个镜头的模型、分层贴图及动画数据合计，轻量档 '+sizes.light+'，标准档 '+sizes.standard+'。'

@@ -160,9 +160,10 @@ async function portrait(name,width,height,touch=false){
       await page.waitForFunction(()=>{const v=document.querySelector('video');return v&&(v.currentTime>.05||v.error)})
       const facts=await page.evaluate(()=>{
         const v=document.querySelector('video')
-        return [v.videoWidth,v.videoHeight,v.duration,v.error?.code??0]
+        return [v.videoWidth,v.videoHeight,v.duration,v.error?.code??0,v.muted,document.querySelector('#context').textContent]
       })
-      assert.deepEqual(facts,[movie.width,movie.height,movie.seconds,0])
+      assert.deepEqual(facts.slice(0,5),[movie.width,movie.height,movie.seconds,0,!movie.audio])
+      assert.ok(facts[5].endsWith(movie.audio?'立体声':'无声'))
       if(key==='reel')await shot('film')
       await close()
       report.clips.push({key,facts})

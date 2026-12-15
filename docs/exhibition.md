@@ -72,3 +72,9 @@
 |![上个船](../evidence/web/folio/joinery/before/narrow-skiff.png)|![当前船](../evidence/web/folio/joinery/after/narrow-skiff.png)|
 
 [调整前](../evidence/web/folio/joinery/before/layout.json)明间和船都在 351 高的窗口里需要 385 像素，[调整后](../evidence/web/folio/joinery/after/layout.json)均为 342。两张材质页从 364 降到 305。四处横向都不溢出。增加这一尺寸的整体高度断言。复核命令为 `node web/tests/layout.mjs build/small-screen narrow`，先按上文生成试放页。
+
+### F07 · 放映信息按媒体文件生成
+
+旧版把放映页音频写死为无声，把镜头成本写成固定两张贴图，原生视频也一直静音。现在按文件清单逐段查验解码格式和时长。合辑入口只在用户点击后开始播放，单镜头和结构短片保持无声。过桥、东廊和檐下灯包含附加光照层，中轴另有雁群动画数据，一并计入各镜头按需加载的体积。数字不含封面、代码和界面。
+
+[试片构建](../evidence/web/folio/cinema/check.json)在[桌面](../evidence/web/folio/cinema/desk.json)和[模拟手机](../evidence/web/folio/cinema/pocket.json)都走完画廊、结构片、试片、交互切景和关闭。[无声试片](../evidence/web/folio/cinema/pocket-film.png)与[技术说明](../evidence/web/folio/cinema/pocket-access.png)实测可见。当时用的是 S70，合辑完成后另测声画和七个放映入口。
