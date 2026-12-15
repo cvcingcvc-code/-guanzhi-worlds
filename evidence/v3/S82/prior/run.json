@@ -1,0 +1,93 @@
+{
+  "args": [
+    "checkpoints/S68.blend",
+    "build/reel-C2",
+    "--include",
+    "build/S68",
+    "--frames",
+    "82:87,1:81,88:168"
+  ],
+  "settings": {
+    "C-lantern": {
+      "sky": {
+        "key": "Sun",
+        "sky": [
+          0.219,
+          0.31,
+          0.477
+        ],
+        "elevation": 11.32,
+        "azimuth": -99.45,
+        "direct": [
+          1,
+          0.672,
+          0.397
+        ],
+        "power": 5.833,
+        "size": 3.41,
+        "EV": 0.162,
+        "veil": [
+          0.762,
+          0.744,
+          0.721
+        ],
+        "depth": 0.003279,
+        "lantern": 1.094,
+        "windows": 0.536,
+        "gate": 0.339,
+        "high": [
+          0.072,
+          0.199,
+          0.443
+        ],
+        "horizon": [
+          0.7722399999999999,
+          0.7017599999999999,
+          0.6441600000000001
+        ],
+        "roll": 87.0
+      },
+      "cut": 2.4,
+      "clear": false,
+      "flakes": 0.0,
+      "land": 1,
+      "cloud": {
+        "height": 286,
+        "angle": -0.681,
+        "center": -12.23,
+        "span": 76.441,
+        "edge_transmittance": 0.193
+      },
+      "grey": false,
+      "test": 20,
+      "film": 168,
+      "fps": 24,
+      "blur": 0.41,
+      "breeze": true
+    }
+  },
+  "input_sha256": "06beef853cca30b746eff372bd042ad288c9c541b53ac53d2da18e0f70a0531a",
+  "scene": "S68 · 雪落京华",
+  "blender": "4.5.17 LTS",
+  "build": "2f5ec98689b8",
+  "camera": "C-lantern",
+  "range": [
+    1,
+    168
+  ],
+  "fps": 24.0,
+  "size": [
+    1280,
+    720
+  ],
+  "samples": 12,
+  "bounces": 3,
+  "seed": 731,
+  "exposure": 0.16200000047683716,
+  "selection": {
+    "source": "build/reel-C2",
+    "frames": [
+      84
+    ]
+  }
+}

@@ -24,12 +24,39 @@ def examine(path):
         mesh=ob.data
         return BVHTree.FromPolygons([ob.matrix_world@v.co for v in mesh.vertices],
                                     [tuple(f.vertices) for f in mesh.polygons])
+    stringer_clearances=[]
+    lip_samples=[]
+    nosings=[]
     sides=0
     open_joints=[]
     bearings=[]
     for i in range(3):
         y=-39+7.2*i
         h=2.7*(i+1)
+        if 'tread_clearance' in sc:
+            steps=bvh('阶石 · '+str(i+1))
+            coping=bvh('须弥座 · '+str(i+1))
+            # Evaluate the rendered bevel, not just the transform of the source box.
+            for cx,half,n in [(-30,5,5),(0,10,9),(30,5,5)]:
+                for j in range(n):
+                    x=cx-half+(2*half/n)*(j+.5)
+                    # Keep probes on the tread, clear of the 492 mm sloping
+                    # parapet bases at x=±2.66 and at the two flight edges.
+                    axes=[cx-half+.16,cx+half-.16]+([-2.66,2.66] if not cx else [])
+                    step_size=min(.522,min(abs(x-axis) for axis in axes)-.315)
+                    if step_size<.10:raise ValueError('Inadequate probe span')
+                    for u in (-step_size,0.,step_size):
+                        stringer_clearances.append(min(abs(x+u-axis) for axis in axes)-.246)
+                        for v in (.069,.17,.239,.304):
+                            origin=V((x+u,y-v,h+.121))
+                            p=steps.ray_cast(origin,-Z,.173)[0]
+                            q=coping.ray_cast(origin,-Z,.173)[0]
+                            if p is None or q is None:raise ValueError('Missing tread or backing')
+                            diff=p.z-q.z
+                            is_end=v>.25
+                            if abs(diff-(.0085 if is_end else .006))>.0001:
+                                raise ValueError((i,x,u,v,diff))
+                            (nosings if is_end else lip_samples).append(diff)
         core=bvh('阶心 · '+str(i+1))
         cheeks=bvh('垂带下 · 镶面石 '+str(i+1))
         for cx,w in [(-30,5),(0,10),(30,5)]:
@@ -58,9 +85,14 @@ def examine(path):
                             if not all(check) or not behind:raise ValueError('Unbacked gap in facing')
                             open_joints.append(dict(level=i+1,cx=cx,side=side,row=row,t=fraction,
                                                     at_24mm_left_right=check,core_behind=behind))
-    return dict(digest=sha(path),camera=sc.camera.name,meshes=bodies,flights=9,treads=162,
+    report=dict(digest=sha(path),camera=sc.camera.name,meshes=bodies,flights=9,treads=162,
                 depth_below_nominal_tread_m=[min(bearings),max(bearings)],bearing_rays=len(bearings),
                 facing_rays=sides,facing_misses=open_joints)
+    if lip_samples:
+        report.update(first_tread_m=[min(lip_samples),max(lip_samples)],lip_m=[min(nosings),max(nosings)],
+                      first_tread_samples=len(lip_samples),lip_samples=len(nosings),
+                      clear_of_sloped_bases_m=min(stringer_clearances))
+    return report
 
 
 if __name__=='__main__':
