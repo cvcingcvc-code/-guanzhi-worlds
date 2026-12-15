@@ -6,15 +6,17 @@ from palette import finish
 from .village import Lot,HOUSES
 
 
+LANDINGS={
+    (-1,3):(-.11,-1,1.556),(-1,7):(-.5,-1,1.125),
+    (1,4):(-.2,1,1.247),(1,8):(.4,1,1.126),(-1,10):(.28,1,.984)}
+
+
 def build(g,m,revision):
     tones=[(.125,.137,.131),(.213,.209,.186),(.274,.265,.238),(.187,.195,.198),(.145,.135,.129)]
     m['bank']=[finish('驳岸石 · '+str(i),c,.478) for i,c in enumerate(tones)]
     m['wet']=[finish('浸润石 · '+str(i),tuple(v*.566 for v in c),.294) for i,c in enumerate(tones)]
     m['slate']=[finish('铺地 · '+str(i),tuple(v*1.31 for v in c),.351) for i,c in enumerate(tones)]
     m['shoe']=finish('桩头 · 锻铁',(.054,.032,.018),.445,.54)
-    landing={
-        (-1,3):(-.11,-1,1.556),(-1,7):(-.5,-1,1.125),
-        (1,4):(-.2,1,1.247),(1,8):(.4,1,1.126),(-1,10):(.28,1,.984)}
     for side in HOUSES:
         for i in HOUSES[side]:
             b=Lot(side,i)
@@ -51,8 +53,8 @@ def build(g,m,revision):
                 wrap=[centre+V((cos(j*TAU/13)*wide*1.071,sin(j*TAU/13)*wide*1.071,-.116-.0024*j))
                       for j in range(54)]
                 posts.tube(wrap,.014,m['rope'],6)
-            if b.key in landing:
-                centre,s,depth=landing[b.key]
+            if b.key in LANDINGS:
+                centre,s,depth=LANDINGS[b.key]
                 low=-.265
                 for k in range(9):
                     height=1.102-(8-k)*.164

@@ -28,6 +28,9 @@ def add_layers(sc,old,opts):
     if old<39<=rev:
         from .hills import distant
         distant()
+    if old<41<=rev:
+        from .banks import plant
+        plant()
 
 
 def apply(sc,opts,shots,base,signature):

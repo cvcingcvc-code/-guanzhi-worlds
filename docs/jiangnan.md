@@ -194,3 +194,5 @@ python3 scripts/restore.py J35
 scripts/cloud.sh scripts/river.py build/wind J-back --id J40 --revision 40 --base J35 --sky jade --save --frames 69,84,99
 scripts/cloud.sh scripts/arborqa.py build/wind/J40.blend build/wind/tree.json
 ```
+
+**J41 · 石缝菖蒲**　[西阶原片](../evidence/jiangnan/J40b/J-steps.png)石面太齐、低处暗成一条线，木桩缺少使用痕迹。用有折面的窄叶试做水边菖蒲。重看[西阶](../evidence/jiangnan/J41/J-steps.png)有草从水平灰缝探出，但[对岸](../evidence/jiangnan/J41/J-tide.png)能看出每级一簇的重复规律。远退至[顺水](../evidence/jiangnan/J41/J-lane.png)只影响近处的埠头。留岸脚，台阶改为只在少数大灰缝留草，并让潮线连起来。
