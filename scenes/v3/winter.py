@@ -27,3 +27,9 @@ def finish(sc,rev):
     if rev>=27:
         import festival
         festival.place(sc)
+    if rev>=28:
+        festival.refit(sc)
+        import ice
+        ice.canal(sc)
+        cameras({'Vessel': ((-11.55,-26.7,10.86),(-15,-22,9.86),47),
+                 'Ornament': ((-2.77,-22.49,12.36),(-5.74,-18.038,13.91),35)})

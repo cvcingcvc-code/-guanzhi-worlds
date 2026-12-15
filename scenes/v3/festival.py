@@ -113,3 +113,29 @@ def place(sc):
             obj.rotation_euler.z=pi/6+.087*sin(i*11.353)
         source=lamp(lights,'暖光 · 灯下',(x,y-.094,z-size*1.69),(1,.311,.073),23*size*size,.423*size)
         source['size']=size
+
+def refit(sc):
+    # Set out from the bay axes. The grille was hidden by a column at ±15.69.
+    offsets=(5.746,18.382,30.163,5.539,16.246)
+    sizes=(1.104,.975,.927,.771,.739)
+    from itertools import chain
+    for obj in chain(bpy.data.collections['22 · 六方梅花宫灯'].objects,
+                     bpy.data.collections['23 · 宫灯实光'].objects):
+        old=abs(obj.location.x)
+        index=min(range(5),key=lambda i:abs(old-(4.52,15.69,27.37,4.45,14.31)[i]))
+        x=offsets[index]*(1 if obj.location.x>0 else -1)
+        size=sizes[index]
+        obj.location.x=x
+        if obj.type=='LIGHT':
+            obj.location.z+=1.69*(obj['size']-size)
+            obj['size']=size
+            obj.data.energy=16.0*size**2
+            obj.data.shadow_soft_size=.41*size
+        else:
+            obj.scale=(size,)*3
+        spacing=68/11 if index<3 else 38/7
+        # Conservative lateral clearance including bracket arms and canopy tips.
+        support_clearance=min(abs(offsets[index]-(j+.5)*spacing) for j in range(6))-size*.79-1.46
+        obj['minimum_clearance_m']=support_clearance
+        assert support_clearance>0
+    sc.world['light_note']='梅花六方灯 · 灯位按柱距及雀替校核'

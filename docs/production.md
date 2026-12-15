@@ -97,3 +97,5 @@ P3 的主要增益在近景承托、檐口、柱后门扇、石作和通道。�
 **S26 · 融雪与道牙**　上轮道牙是悬起 93 mm 的面，御路像裁剪过的纸，台阶扫痕不够。补道牙两侧立面、平缓处桥面堆雪、路沿破碎雪块，压低踏步中央的雪面。[Street](../evidence/v3/S26/Street.png) 与 [S25](../evidence/v3/S25/Street.png) 对照黑边消失。[C](../evidence/v3/S26/C.png)、[Steps](../evidence/v3/S26/Steps.png)、[Bridge](../evidence/v3/S26/Bridge.png) 的通行带清晰。碎雪还偏大偏齐，[水面](../evidence/v3/S26/Water.png) 无反射，[柱廊](../evidence/v3/S26/Gallery.png) 单调且铜缸棱角太硬。先做宫灯，随后处理水与铜缸。
 
 **S27 · 梅花六方灯试装**　以 S26 柱列单调、深檐下无层次和铜炉过硬为起点。先原创六面柿绢、双圈梅花、回纹、翘顶、璎珞和分束穗。灯的织纹、渐变和实际暖光分开调。[Lamp](../evidence/v3/S27/Lamp.png) 梅花和镂边在中距离可辨，[D](../evidence/v3/S27/D.png) 不挡匾，C 屋檐下出现节奏；[Gallery](../evidence/v3/S27/Gallery.png) 外组直接穿柱，中组贴雀替，Gate 也过近。**灯位退回**，保留造型，下一轮按柱距计算侧向安全余量。
+
+**S28 · 灯位与初冰**　S27 穿柱、灯顶与雀替相切、S26 水面像实板。按 68/11 m 与 38/7 m 的柱列重新布灯，计入 1.46 m 雀替及灯冠包络半径。最小横向余量保存在每件灯的 minimum_clearance_m。固定 [Gallery](../evidence/v3/S28/Gallery.png)、[Gate](../evidence/v3/S28/Gate.png)、[Lamp](../evidence/v3/S28/Lamp.png)、[D](../evidence/v3/S28/D.png) 复查，灯在开间内，吊梗连到梁底。另在 S05 水道保留未冻的中流，岸线实铺薄冰、浮雪。对照 [S26](../evidence/v3/S26/Water.png) / [S28](../evidence/v3/S28/Water.png)，桥下有水光和细波，保留。[Vessel](../evidence/v3/S28/Vessel.png) 旧炉多边形、盖雪均匀、耳部是折管，优先重建。
