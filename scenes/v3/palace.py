@@ -6,11 +6,15 @@ def develop(sc,rev):
     m=palette()
     if rev>=6:
         roof.prototype(m)
-    if rev>=8:
+    if rev>=11:
+        import carpentry as wood
+        import elevation
+        g=elevation.main(m)
+    elif rev>=8:
         import carpentry as wood
         wood.expose(wood.BAY)
         wood.bay(wood.group('11 · 明间木构'),m)
-    if rev>=9:
+    if 9<=rev<=10:
         import joinery
         g=wood.group('12 · 明间装修')
         wood.ties(g,m)
