@@ -102,3 +102,4 @@
 - 2026-12-16 · P7 [疏林整幅与近岸高清复查](cove.md)。P8 [W55 九项回归](../evidence/web/contract/browser09/viewer.json)通过。
 - 2026-12-16 · P7 [J123–J127 第七次南岸复盘](cove.md)，解决衣下穿插并保留动作极限实图，按姿势改变膝下余布。
 - 2026-12-16 · P8 [六个 Web 工程独立复建](handoff.md#六个-web-镜头从已归档原件重建)，51 项共 12,602,940 字节相同，另复核五雁运动与权重。
+- 2026-12-16 · P7 [东廊 J133](snapshots/J133.json)、[过桥 J134](snapshots/J134.json) 已还原。[J133](../evidence/jiangnan/J133/qa/mantle.json) 与 [J134](../evidence/jiangnan/J134/qa/mantle.json) 逐帧检查 168 帧肩部均无穿出。

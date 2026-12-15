@@ -1,0 +1,95 @@
+{
+  "args": [
+    "build/J133",
+    "J-stern",
+    "--base",
+    "J91",
+    "--revision",
+    "133",
+    "--id",
+    "J133",
+    "--frames",
+    "84",
+    "--width",
+    "704",
+    "--samples",
+    "7",
+    "--bounces",
+    "3",
+    "--sky",
+    "brook",
+    "--save"
+  ],
+  "scene": "J133 · 烟雨江南",
+  "blender": "4.5.17 LTS",
+  "build": "2f5ec98689b8",
+  "settings": {
+    "revision": 133,
+    "fps": 24,
+    "grey": false,
+    "sky": "brook",
+    "weather": {
+      "key": "Brook",
+      "sky": [
+        0.213,
+        0.319,
+        0.377
+      ],
+      "elevation": 27.63,
+      "azimuth": -30.87,
+      "direct": [
+        1.0,
+        0.709,
+        0.428
+      ],
+      "power": 2.784,
+      "size": 13.07,
+      "EV": 0.561,
+      "high": [
+        0.088,
+        0.179,
+        0.273
+      ],
+      "horizon": [
+        0.954,
+        0.88,
+        0.753
+      ],
+      "depth": 0.01854,
+      "roll": 49.66,
+      "veil": [
+        0.356,
+        0.569,
+        0.636
+      ]
+    },
+    "cut": 5.86,
+    "station": 0,
+    "base": "J91",
+    "source_sha256": "f7b49df9e12acb767ca01d6304d04a0322b8209720da54222328cf173625fbfa",
+    "dolly": "J-stern",
+    "air": {
+      "method": "camera path AOV, sky at 8 percent",
+      "materials": 128,
+      "passes": [
+        "AirWeight",
+        "AirSurface"
+      ],
+      "curve": "1 - exp(-depth * d*d / (d+roll))"
+    },
+    "garment": {
+      "revision": 124,
+      "offset_max_m": {
+        "蓑衣内胎": 0.08740830396090145,
+        "草蓑": 0.08854875383667454,
+        "叠蓑": 0.08734736535754922,
+        "衣袖": 0.03139580646612063
+      }
+    }
+  },
+  "sha256": "1a53ef5453ddfa18604d43e3ef6f989a610b870d41e131bd09c07bf8fd53a130",
+  "bytes": 56772500,
+  "reopened": true,
+  "external_files": 0,
+  "build_seconds": 22.755
+}
