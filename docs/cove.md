@@ -430,3 +430,20 @@ scripts/cloud.sh scripts/mantle_qa.py checkpoints/J117P.blend build/inward.json 
 ### 第八次南岸复盘
 
 近岸保留 J128 的挽袖、J130 的柔光和 J132 的蓑脚。头巾下的脸仍偏暗，角色只承担河上的生活与尺度参照。没有为了照亮面部再加大原来的反光。与两条远镜共用 J124 的肩袖修正，近岸两幅的补光和草束单独保存。检查 800 宽全幅后，以同角度 1920 宽回看披肩、倒影和山脊。
+
+## 南岸双机位回读
+
+[J132P](snapshots/J132P.json) 与 [J132H](snapshots/J132H.json) 都从证据分支恢复，用 zstd 解开最初的源工程，再用 cmp 逐字节比较。低位 154,834,711 字节，高位 169,693,004 字节。下面两组都是展色前 800 × 450、10 样、3 次反弹、第 84 帧。
+
+|视点|原图|修正|
+|---|---|---|
+|临水|![J117P](../evidence/jiangnan/J117P/J-weir.png)|![J132P](../evidence/jiangnan/J132P/J-weir.png)|
+|楼上|![J122P](../evidence/jiangnan/J122P/J-porcelain.png)|![J132H](../evidence/jiangnan/J132H/J-porcelain.png)|
+
+临水看，肩头的蓝孔消失，挽袖、手腕和橹柄都能读出来。楼上看，蓑衣形成一块连续的暗色。船艏灯和堤上灯的间距没变，高位保留 J122P 的山林。下一步按[低位](../evidence/jiangnan/J132P/R02/J-weir.png)与[高位](../evidence/jiangnan/J132H/R02/J-porcelain.png)的 R02 分色出高清。
+
+```bash
+python3 scripts/restore.py J117P J122P
+scripts/cloud.sh scripts/river.py build/landing-low J-weir --base J117P --revision 132 --id J132P --station -16.573 --frames 84 --width 800 --samples 10 --bounces 3 --save
+scripts/cloud.sh scripts/river.py build/landing-high J-porcelain --base J122P --revision 132 --id J132H --station -15.862 --frames 84 --width 800 --samples 10 --bounces 3 --save
+```

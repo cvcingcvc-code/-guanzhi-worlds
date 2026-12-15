@@ -1,5 +1,6 @@
 """Compare the corrected sleeve rig with the two takes used to time the score."""
 import argparse,json
+from collections import Counter
 from pathlib import Path
 from present import sha
 from restore import catalog
@@ -7,6 +8,31 @@ from restore import catalog
 
 def read(path):
     return json.loads(path.read_text())
+
+
+def verify_occlusion(out,ref,path,old,master,candidate,reference):
+    """Reconcile each change in first-hit surface before comparing identical camera records."""
+    report=out/'sleeve-rays.json'
+    proof=read(report)
+    if (proof['cast']!=261 or proof['source']!=dict(project=old['sha256'],camera=sha(ref)) or
+        proof['current']!=dict(project=master['sha256'],camera=sha(path))):
+        raise ValueError('Stale projection check')
+    fibres={'舟子 · 草蓑','舟子 · 叠蓑'}
+    expected=Counter(reference['sampled_hits'])
+    changes=proof['changes']
+    if [(c['frame'],c['ray']) for c in changes]!=[(f,0) for f in range(115,152,6)]:
+        raise ValueError('Unexpected surface changes')
+    for record in changes:
+        a,b=record['before'],record['after']
+        if (a['eye']!=b['eye'] or a['direction']!=b['direction'] or b['surface'] not in fibres or
+            not 0<a['distance']-b['distance']<.12 or
+            (a['surface']=='舟子 · 衣袖')!=(record['frame'] in [145,151]) or
+            a['surface'] not in fibres|{'舟子 · 衣袖'}):
+            raise ValueError('Unaccounted change in projection')
+        expected[a['surface']]-=1
+        expected[b['surface']]+=1
+    if +expected!=candidate['sampled_hits'] or -expected:raise ValueError('Surface count mismatch')
+    return dict(report=sha(report),rays=proof['cast'],changed=len(changes),covered_sleeves=[145,151])
 
 
 def compare(name,out):
@@ -39,16 +65,25 @@ def compare(name,out):
             return data
         ref=root/base/'qa'/path.name
         candidate=verified(path,master)
-        if verified(ref,old)!=candidate:raise ValueError('Divergence at '+label)
+        previous=verified(ref,old)
         results[label]=dict(previous=sha(ref),current=sha(path))
+        if name=='J134' and label=='trajectory':
+            results[label]['visibility']=verify_occlusion(out,ref,path,old,master,candidate,previous)
+        if previous!=candidate and not (name=='J134' and label=='trajectory' and
+                previous|{'sampled_hits':candidate['sampled_hits']}==candidate):
+            raise ValueError('Divergence at '+label)
         if label in ['trajectory','scull']:
             cue=root/score/'qa'/path.name
-            if score_inputs[str(cue)]!=sha(cue) or verified(cue,original)!=candidate:
+            if score_inputs[str(cue)]!=sha(cue) or verified(cue,original)!=previous:
                 raise ValueError('Invalid soundtrack timing '+label)
             results[label]['score_input']=sha(cue)
+    if name=='J134':
+        note=('All camera, timing and motion records match. Visibility changed at seven of 261 sampled rays '
+              'on the corrected mantle. Each ray and the resulting first-hit histogram were separately verified.')
+    else:note='Every parsed report is unchanged after removing the checked project identity.'
     return dict(name=name,base=base,score=score,frames=168,project=master['sha256'],checks=results,
         shoulder=dict(report=sha(out/'mantle.json'),min_inward_m=body['min_inward_m'],contacts=body['max_contacts']),
-        method='Every parsed report is unchanged after removing the checked project identity. The original '
+        method=note+' The original '
                'camera and rowing records that time the sound mix were separately checked against the score manifest.')
 
 

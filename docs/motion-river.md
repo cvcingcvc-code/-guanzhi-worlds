@@ -179,3 +179,22 @@ scripts/cloud.sh scripts/reassemble.py J82 --to build/readback-first --runs 4960
 ```
 
 只在本项目已有的云端授权内操作。打包命令默认只在 build 中写文件。指定 `--archive` 时只允许江南未归档的短片段，拒绝带有远端或复用标记的帧，追加到现有证据分支并在独立镜像取回校验。Codex Cloud 记录为 cloud-起帧-止帧，与托管作业 ID 分开。不得将临时测试当成正式移交。
+
+## 衣袖与原声同步
+
+东廊 J91 和听雨桥 J92 的高清图里都能看到肩上的一小块青蓝。两份工程各自派生一个独立版本，复用[近岸 J124](cove.md)的肩部轮廓和移重，不动两条原有相机与橹支点，也不把南岸反光带进桥洞。两份文件都已独立拉取，解压后与保存的 .blend 逐字节相等。先交叉核对轨迹和工程，成片需另做画面验证。J91 的排队任务在开始前已由 J133 替换。
+
+|镜头|近景前后|复核|
+|---|---|---|
+|东廊 · 2.792 米|[J91](../evidence/jiangnan/J91/J-stern.png) → [J133](../evidence/jiangnan/J133/J-stern.png)|[七项与配乐同步](../evidence/jiangnan/J133/qa/compare.json) · [肩部](../evidence/jiangnan/J133/qa/mantle.json)|
+|过桥 · 5.147 米|[J92](../evidence/jiangnan/J92/J-archway.png) → [J134](../evidence/jiangnan/J134/J-archway.png)|[九项与配乐同步](../evidence/jiangnan/J134/qa/compare.json) · [肩部](../evidence/jiangnan/J134/qa/mantle.json)|
+
+按 168 个整数帧检查，袖顶两环至蓑衣内胎表面最小内向距离均约 4.153 毫米，受检肩面与内胎三角形没有相交。轨迹与摇橹、船路、雨丝、船波、柳梢和系泊均检查。过桥另核对画幅及斗笠中心投影。第 71 帧上边界最窄，留 3.57% 画高。第 158 帧斗笠中心最接近桥洞投影边缘，中心仍在拱内。此值单独不能证明整个笠沿的可见度。
+
+第一次比较停在 J134 的射线命中计数。复开 J92 与 J134 后，对 29 帧的画面中心、四角与四条边中点分别重放[261 条射线](../evidence/jiangnan/J134/qa/sleeve-rays.json)。起点和方向逐一相同。七条中心射线的首个落点变化，第 115、121、127、133、139 帧仍落在不同层的草蓑上，第 145、151 帧由袖子变成了草蓑。落点前移约 8.1–10.1 厘米。校验程序单独核对每个变化及累计首个落点统计。其余 254 个记录完全相同。两条轨道每帧眼点、朝向、焦距、焦点、曝光与两份原始摇橹记录符合[音轨清单](../showcase/films/soundtrack/wind.json)，继续沿用原声时间点。
+
+```bash
+python3 scripts/restore.py J92 J133 J134
+scripts/river-dailies.sh J133 build/east-dailies
+scripts/river-dailies.sh J134 build/arch-dailies
+```

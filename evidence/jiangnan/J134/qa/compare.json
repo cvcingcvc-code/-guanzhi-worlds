@@ -1,0 +1,62 @@
+{
+  "name": "J134",
+  "base": "J92",
+  "score": "J82",
+  "frames": 168,
+  "project": "1bfad65db0c3e72dde86d93b42ad1e03d39f17930c94d976cb7f4254fbdf075f",
+  "checks": {
+    "trajectory": {
+      "previous": "882c8e1255c429240b74f55905507bfaa1b644b92eb12719703767451ef4e1ad",
+      "current": "539feaba3dd0f752ff8f44a845e03316c4a553ace2ef2ce3d8725ed925d27f60",
+      "visibility": {
+        "report": "cc306699dee8129c756369ba9f3c15a198ffe8cd2d643a96101bdeea1cc95ec0",
+        "rays": 261,
+        "changed": 7,
+        "covered_sleeves": [
+          145,
+          151
+        ]
+      },
+      "score_input": "6fc1b3c46447c2f94c6788a22cd137457a813d1b969e447aff9195ee26ab7b27"
+    },
+    "scull": {
+      "previous": "dfe47ec5ba8777dfce47f60622177455aa0474eccb5a8fb0d434eb5d2bf7b9c4",
+      "current": "4ab7064a0239cab80b1ea247bc53e78e538a1fe625625a9987c53071053b6f97",
+      "score_input": "d4a1bba82734e141d1159dd96da3ad8475a713faa170dfbdfb4ba2f8e8dc9207"
+    },
+    "voyage": {
+      "previous": "e7bff817c9408e9ea31c1926fdb95cd7a79979d5329701b63886f6bac0ee117e",
+      "current": "9040f7820cea2efbc54c7e41f44c638b44ade827dae4ca9f3404b25e3ac6073e"
+    },
+    "rain": {
+      "previous": "2938f4dbab56b72746a1f36dc9477a98b4c2f6fbe1eaaba1094c3dbd1a3b4fb1",
+      "current": "df41055fee1f1f6d6fbf434b28898062511b4326d34d5d3422c3a6300d5faf92"
+    },
+    "wake": {
+      "previous": "05bd4870134200aa6639eda604b029f1dfcda55fe57d5e64b097e8722b5dc77f",
+      "current": "f2c228def0efb27e549e72473f6184b451d2fd07d915634011a5415a76b08560"
+    },
+    "arbor": {
+      "previous": "b9a6aaa1c7b9d37c73646f33d99e52d7e0cde0c00ba018f1ce8648c60a1ede73",
+      "current": "e84e3384be99d4c3182d6bedb84de4c62d437187825216b5d72ac6aea2f75851"
+    },
+    "berth": {
+      "previous": "5702c111e1f153c28fa3986b61ea3f0e6246527efa8dc5087d8430e28da6df05",
+      "current": "1d8541e8e4371ce5384ab418b45df8bd8a8fc9177cb7551c7cd93f582f7cc932"
+    },
+    "headroom": {
+      "previous": "aa07b8a21d6585ebf5298d00610487231447c6f180ef4efa5dfef9ec1aba5c3d",
+      "current": "13f6a406316678d14d37951992205f7248494950974100fcea6d42e2fa3da46f"
+    },
+    "silhouette": {
+      "previous": "0a9837a21084d0f6c29a0a27a67c801e71d27c93b5fbf2f8fca07511e15f625f",
+      "current": "bc4cd791880f4ec17534f0837fe213f0d18ecb304ae45dfdba5958027666a977"
+    }
+  },
+  "shoulder": {
+    "report": "16b9fe6a96619f6d1d401f8f383239496a5a69c801338e05e864678ed6d80dab",
+    "min_inward_m": 0.004153282556044795,
+    "contacts": 0
+  },
+  "method": "All camera, timing and motion records match. Visibility changed at seven of 261 sampled rays on the corrected mantle. Each ray and the resulting first-hit histogram were separately verified. The original camera and rowing records that time the sound mix were separately checked against the score manifest."
+}

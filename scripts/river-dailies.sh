@@ -19,6 +19,7 @@ run_check motionqa trajectory
 run_check scullqa scull
 run_check voyageqa voyage --frame-guide
 if [[ "$1" = J134 ]];then
+  if [[ ! -e "$out/sleeve-rays.json" ]];then scripts/cloud.sh scripts/sleeve_rays.py "$out/sleeve-rays.json";fi
   if [[ ! -e "$out/headroom.json" ]];then scripts/cloud.sh scripts/archtop.py "$asset" "$out";fi
   if [[ ! -e "$out/silhouette.json" ]];then scripts/cloud.sh scripts/archview.py "$out";fi
 fi
