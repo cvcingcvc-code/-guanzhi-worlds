@@ -214,3 +214,7 @@ scripts/cloud.sh scripts/pick_surface.py checkpoints/S55.blend build/reel-B buil
 scripts/cloud.sh scripts/snowcheck.py checkpoints/S55.blend build/wall-layers --frames 82:87 --crop 560 568 720 680
 scripts/cloud.sh scripts/snow_event.py build/reel-B build/wall-layers build/wall-points/patches.json build/wall-layers/wall.png
 ```
+
+### 母片色彩标记
+
+FFmpeg 7.1.5 初次输出的 H.264 明确了有限范围与 BT.709 矩阵，原色和传输特性却写成未指定。用原始 S55 第 82–87 帧重跑，滤镜最后添加 `setparams`，并用 ffprobe 检查四项标记。对[旧片](../evidence/motion/S55/after.mp4)与[新片](../evidence/motion/color/tags.mp4)分别解码，原始 YUV 4:2:0 像素的 [SHA-256 完全相同](../evidence/motion/color/metadata.json)。这是视频信令调整，未对输出的 RGB 码值额外施加曲线，不能据此保证所有显示设备观感一致。后续完整母片沿用显式标记与检查。

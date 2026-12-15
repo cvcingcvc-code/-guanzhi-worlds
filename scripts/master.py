@@ -47,11 +47,17 @@ def encode(src,folder,stem,count,fps,crf,start=1,trajectory=None):
     out=folder/(stem+'.mp4')
     args=['ffmpeg','-loglevel','error','-nostdin','-n','-threads','2','-framerate',str(fps),
           '-start_number',str(start),'-i',str(src/(camera+'-%04d.png')),'-frames:v',str(count),'-an',
-          '-vf','scale=out_color_matrix=bt709,format=yuv420p','-color_range','tv','-colorspace','bt709',
+          '-vf','scale=out_color_matrix=bt709,format=yuv420p,'
+          'setparams=range=limited:color_primaries=bt709:color_trc=bt709:colorspace=bt709','-color_range','tv','-colorspace','bt709',
           '-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-threads','4','-preset','slow',
           '-crf',str(crf),'-movflags','+faststart',str(out)]
     subprocess.run(args,check=True)
+    color,=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-of','json',
+        '-show_entries','stream=color_space,color_range,color_transfer,color_primaries',str(out)]))['streams']
+    if color!=dict(color_range='tv',color_space='bt709',color_transfer='bt709',color_primaries='bt709'):
+        raise ValueError(('Incorrect output tags',color))
     data=check(str(out))
+    data['summary']['color']=color
     summary=data['summary']
     if (summary['exact_repeats'] or Fraction(summary['r_frame_rate'])!=fps or
            int(summary['nb_frames'])!=count or abs(float(summary['duration'])-count/fps)>.001 or
