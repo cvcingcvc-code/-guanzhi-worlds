@@ -114,6 +114,35 @@ class Clay:
                            (.162-j*.011,.372+j*.032,s*.059,.015),
                            (.092-j*.014,.357+j*.027,s*.069,.005)],'topaz')
 
+    def saddle_cloud(self):
+        # A three-lobed cloud links the underside of the tail to the cast plinth.
+        self.form([(-.268,.19,.008,.012),(-.205,.17,.039,.034),
+                   (-.148,.135,.071,.072),(-.074,.132,.086,.066),
+                   (-.021,.124,.064,.057),(.063,.115,.022,.024)],'ochre')
+        for s in (-1,1):
+            self.line([(-.259,.168,.021*s,.007),(-.233,.166,.043*s,.014),
+                       (-.188,.131,.061*s,.022),(-.191,.105,.091*s,.016),
+                       (-.149,.102,.097*s,.013),(-.096,.136,.093*s,.021),
+                       (-.051,.114,.096*s,.013),(-.019,.099,.084*s,.003)],'honey')
+            self.line([(-.14,.107,.104*s,.004),(-.149,.136,.094*s,.009),
+                       (-.128,.152,.082*s,.014),(-.116,.133,.092*s,.011),
+                       (-.095,.148,.107*s,.007)],'topaz')
+            # Lower legs and the two recurved outer talons.
+            for q in (-1,1):
+                self.line([(.112,.116,.088*s,.012),(.146,.104,(.094+.013*q)*s,.012),
+                           (.178,.095,(.082+.016*q)*s,.009),(.193,.079,(.081+.014*q)*s,.004)],'topaz')
+            # A raised vein on the front feathers, directly following the wing arc.
+            for j in range(1,7):
+                t=j/6
+                self.line([(.042-.112*t,.239+.102*t,s*.118,.003),
+                           (-.09,.264+t*.135,s*.181,.0065),(-.185,.269+t*.199,s*.197,.0054),
+                           (-.288+.108*t,.304+t*.253,s*(.188+.044*t),.0009)],'topaz')
+            # Delineate the brow and the lower beak.
+            self.line([(.156,.659,s*.056,.005),(.202,.663,s*.064,.007),(.247,.675,s*.057,.006),
+                       (.278,.675,s*.051,.003)],'ochre')
+            self.line([(.262,.647,s*.028,.005),(.293,.648,s*.019,.011),
+                       (.321,.638,s*.012,.006),(.352,.633,s*.006,.002)],'ochre')
+
     def guardian(self,kind):
         self.saddle()
         mane=kind in (1,4)
@@ -215,7 +244,9 @@ def install(sc,variant):
         origin=centre(v)
         tilt=(centre(v-.01).z-centre(v+.01).z)/.028284
         fig=Clay(origin,f,factor,tilt,m)
-        if not i:fig.phoenix()
+        if not i:
+            fig.phoenix()
+            if variant>=8:fig.saddle_cloud()
         else:fig.guardian(i-1)
         ob=fig.mesh.finish('垂脊 · '+label,g)
         for j,(sx,sy) in enumerate(((1,1),(-1,1),(-1,-1)),1):
