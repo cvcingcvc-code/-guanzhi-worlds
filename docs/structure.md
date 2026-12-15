@@ -152,3 +152,23 @@ mkdir -p build/first-study
 git archive 21ff641 showcase/films/studies/skiff | tar -x -C build/first-study
 scripts/cloud.sh scripts/hold_transition.py build/first-study/showcase/films/studies/skiff showcase/films/studies/skiff build/hold-diff
 ```
+
+## M12 · 明间从合到分
+
+[看 2 秒短片](../showcase/films/studies/joinery/joinery.mp4) · [时序核验](../showcase/films/studies/joinery/check.json) · [可编辑工程](snapshots/Mingjian.json)
+
+![随相机后退，瓦陇、板瓦、椽和斗栱依次离开](../showcase/films/studies/joinery/strip.png)
+
+M09 的三张样图没覆盖瓦面刚分离的间隔、半程窗格的辨认和最后一格的接片。沿用 M11 的实测关键帧位置，在恢复的明间工程逐格渲染第 7–42 帧。先核对[两端的相机与分件矩阵](../evidence/motion/studies/Mingjian.json)，首尾各延续 6 帧。片长 48 帧，24 fps，706 × 1024，H.264 BT.709。第一处倾斜的金色亮面是上层筒瓦。两层黄瓦刚分开时还能看见中间一线深色，展开后两面齿口错开。半程朱柱与门格仍有一段叠在一起，结合站内拖动看最后 7 帧更容易辨认。保留收镜的高分辨率静帧。
+
+![从左到右为半程深浅底、收镜解码和海报](../evidence/motion/studies/joinery/handoff.png)
+
+[解码回查](../evidence/motion/studies/joinery/handoff.json)里收镜与高清透明原片在底纸上缩至同一规格，8 位 RGB 通道的平均绝对差为 1.8042，与页面 WebP 为 1.7089。第 42 帧和最后一帧的平均绝对差为 0.0004，峰值 42，少量压缩差仍在。网页首尾均使用浅纸，左图深色只用来看瓦口亮边与透明边界。
+
+```bash
+python3 scripts/restore.py Mingjian
+scripts/cloud.sh scripts/hold_check.py checkpoints/Mingjian.blend build/Mingjian-check.json
+scripts/cloud.sh scripts/assembly_view.py build/Mingjian-move --asset-id Mingjian --frames 7:42 --height 1024 --samples 12
+scripts/cloud.sh scripts/assemble_study.py build/Mingjian-move build/Mingjian-check.json build/ship-bay joinery
+scripts/cloud.sh scripts/study_compare.py joinery build/Mingjian-move build/joinery-compare
+```
