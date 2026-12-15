@@ -76,7 +76,13 @@ def take(sc,opts,key):
                      direct=(1,.674,.406),size=2.95,roll=136.,depth=.00386,
                      veil=(.784,.723,.646))
     lightstudy.apply(sc,w,cut,opts.clear)
-    sc['settings']=json.dumps(dict(sky=w,cut=cut,clear=opts.clear,flakes=opts.flakes,land=opts.land,
+    cloud=None
+    if opts.test>=13 and opts.sky=='Sun':
+        import breaklight
+        if 'cloud' not in sc:
+            sc['cloud']=json.dumps(breaklight.cast(sc,w))
+        cloud=json.loads(sc['cloud'])
+    sc['settings']=json.dumps(dict(sky=w,cut=cut,clear=opts.clear,flakes=opts.flakes,land=opts.land,cloud=cloud,
                       grey=opts.grey,test=opts.test,film=opts.film,fps=opts.fps,blur=opts.blur))
     if opts.flakes and not opts.clear:
         from snowfall import passes
