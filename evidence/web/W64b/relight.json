@@ -1,0 +1,241 @@
+{
+  "date": "2026-12-15T21:16:08.036Z",
+  "browser": "156.0.8078.79",
+  "shot": "stern",
+  "platform": "webgl",
+  "quality": "light",
+  "width": 704,
+  "bundle": "6709d621e231424aa1e64244f3525a21beb9c622f51c75747f870e4cb1a65049",
+  "glb": "1e97a0d0964185d83a00702a7cf3a9f83a541fc5ac025aceea9d329445770b39",
+  "routes": {
+    "stern-light.glb": {
+      "path": "build/rowgeo/J133/light.glb",
+      "old": "1e97a0d0964185d83a00702a7cf3a9f83a541fc5ac025aceea9d329445770b39",
+      "candidate": "84576a1521b782f18c42d55972267010ad34216c00b5fa7959f9852aa01c2f1b",
+      "size": [
+        404180,
+        404440
+      ],
+      "originalMesh": {
+        "project": "J91",
+        "source": "f7b49df9e12acb767ca01d6304d04a0322b8209720da54222328cf173625fbfa",
+        "camera": {
+          "name": "J-stern",
+          "matrix": [
+            [
+              0.981471598148346,
+              0.0027716371696442366,
+              0.1915876716375351,
+              3.305999994277954
+            ],
+            [
+              -1.0677575268402961e-8,
+              0.9998953938484192,
+              -0.014465109445154667,
+              1.774999976158142
+            ],
+            [
+              -0.19160771369934082,
+              0.01419709250330925,
+              0.981368899345398,
+              14.430000305175781
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "mm": 31.06999969482422,
+          "sensor": 36,
+          "focus": 11.024794578552246,
+          "clip": [
+            0.08299999684095383,
+            350
+          ],
+          "frame": 84
+        },
+        "quality": "light",
+        "range": [
+          0.89,
+          0.415,
+          1.064
+        ],
+        "triangles": 69340
+      },
+      "candidateMesh": {
+        "project": "J133",
+        "source": "87074880788141006ea490db385c4500be915386111a0be20d36c850a8315d49",
+        "camera": {
+          "name": "J-stern",
+          "matrix": [
+            [
+              0.981471598148346,
+              0.0027716371696442366,
+              0.1915876716375351,
+              3.305999994277954
+            ],
+            [
+              -1.0677575268402961e-8,
+              0.9998953938484192,
+              -0.014465109445154667,
+              1.774999976158142
+            ],
+            [
+              -0.19160771369934082,
+              0.01419709250330925,
+              0.981368899345398,
+              14.430000305175781
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "mm": 31.06999969482422,
+          "sensor": 36,
+          "focus": 11.024794578552246,
+          "clip": [
+            0.08299999684095383,
+            350
+          ],
+          "frame": 84
+        },
+        "quality": "light",
+        "range": [
+          0.89,
+          0.415,
+          1.064
+        ],
+        "triangles": 69323
+      }
+    },
+    "stern-front-light.webp": {
+      "path": "build/rowmaps/J133/front-light.webp",
+      "old": "1438139b35972079bbab8b8f476dfe8c78495f27df30c268fb6c3ef338ac501b",
+      "candidate": "64016d8f98015f977d1680a62046824c50b20fd7adc0f7cb242a944ecdc3e4e9",
+      "size": [
+        82640,
+        82674
+      ]
+    }
+  },
+  "variant": "0c2a9ed4ec9d6503321c9d42e61adb793d5664cdf35b1bb44a66df9a453db246",
+  "passes": {
+    "old": {
+      "mid": {
+        "file": "old-mid.png",
+        "sha256": "f85020e2d305e83d8528f2a09672bfa51353ee0cbad7d4e86c0f196f8d5fc17f",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "weather": 0.36,
+          "level": "light",
+          "engine": "webgl",
+          "width": 704,
+          "height": 396
+        },
+        "drawnTriangles": 71248
+      },
+      "left": {
+        "file": "old-left.png",
+        "sha256": "3464dc3973cf9811b84cf3e8f9028f01b97deb84e69cbcfa946703f650938902",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": -1,
+            "y": 0.62,
+            "z": 0.45
+          },
+          "weather": 0.36,
+          "level": "light",
+          "engine": "webgl",
+          "width": 704,
+          "height": 396
+        },
+        "drawnTriangles": 71248
+      },
+      "right": {
+        "file": "old-right.png",
+        "sha256": "e77555cde1d3805c7877b710ff9f8bb8869e70243053437c76d798c85013bb72",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": 1,
+            "y": -0.81,
+            "z": -0.86
+          },
+          "weather": 0.36,
+          "level": "light",
+          "engine": "webgl",
+          "width": 704,
+          "height": 396
+        },
+        "drawnTriangles": 71248
+      }
+    },
+    "candidate": {
+      "mid": {
+        "file": "candidate-mid.png",
+        "sha256": "1447335dbab9c87352cd7b3cd9cd0ea6b54909c1c901d51bcaca6f367f8af026",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "weather": 0.36,
+          "level": "light",
+          "engine": "webgl",
+          "width": 704,
+          "height": 396
+        },
+        "drawnTriangles": 71231
+      },
+      "left": {
+        "file": "candidate-left.png",
+        "sha256": "1fc51825ad8bffe6aaf66858c1ded8d75c3ce1018f17fba9d9316c305a25be60",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": -1,
+            "y": 0.62,
+            "z": 0.45
+          },
+          "weather": 0.36,
+          "level": "light",
+          "engine": "webgl",
+          "width": 704,
+          "height": 396
+        },
+        "drawnTriangles": 71231
+      },
+      "right": {
+        "file": "candidate-right.png",
+        "sha256": "f3b6e052082d81bc6600e6cb753ac57c82b91d85541d3e61f6ba751313ea6ac4",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": 1,
+            "y": -0.81,
+            "z": -0.86
+          },
+          "weather": 0.36,
+          "level": "light",
+          "engine": "webgl",
+          "width": 704,
+          "height": 396
+        },
+        "drawnTriangles": 71231
+      }
+    }
+  }
+}

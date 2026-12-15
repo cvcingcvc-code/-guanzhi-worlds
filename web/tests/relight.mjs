@@ -21,6 +21,29 @@ assert((js||layers.length) && layers.every(v=>['front','back','detail','sky'].in
 const digest=v=>createHash('sha256').update(v).digest('hex')
 const alt=quality==='light'?'-light':''
 const routes={}
+const mesh=process.env.GZ_COMPARE_MESH
+if(mesh){
+  assert(js&&!prior&&layers.includes('front'),'Pair geometry, viewer and primary light bake')
+  const name=shot+alt+'.glb'
+  const old=await readFile(join(base,'assets/river',name))
+  const candidate=await readFile(mesh)
+  const read=b=>{
+    assert.equal(b.readUInt32LE(0),0x46546c67)
+    assert.equal(b.readUInt32LE(4),2)
+    assert.equal(b.readUInt32LE(8),b.length)
+    const g=JSON.parse(b.subarray(20,20+b.readUInt32LE(12)).toString())
+    const meta=g.asset.extras
+    assert.equal(meta.quality,quality==='light'?'light':'fine')
+    const triangles=g.meshes.flatMap(m=>m.primitives).reduce((a,p)=>a+g.accessors[p.indices].count/3,0)
+    assert(triangles>0&&Number.isInteger(triangles))
+    return {...meta,triangles}
+  }
+  const a=read(old),b=read(candidate)
+  assert.deepEqual(a.camera,b.camera,'Cameras must be identical')
+  assert.notEqual(a.source,b.source)
+  routes[name]={path:mesh,old:digest(old),candidate:digest(candidate),size:[old.length,candidate.length],
+    originalMesh:a,candidateMesh:b}
+}
 for(const layer of layers){
   const opt=layer==='sky'?'':alt
   const name=shot+'-'+layer+opt+'.webp'
@@ -76,7 +99,7 @@ try{
     if(mode==='candidate')for(const [name,source] of Object.entries(routes)){
       await page.route('**/river/'+name,async r=>{
         switched.push(name)
-        await r.fulfill({path:source.path,contentType:'image/webp'})
+        await r.fulfill({path:source.path,contentType:name.endsWith('.glb')?'model/gltf-binary':'image/webp'})
       })
     }
     const ready=await open(page,host.origin,{shot,quality,engine:platform,auto:false,paused:true})
@@ -93,9 +116,12 @@ try{
       const file=mode+'-'+label+'.png'
       const pixels=await page.locator('canvas').screenshot({path:join(out,file),timeout:180000})
       const {time,pose,weather,level,engine,triangles,width,height,raster}=state
-      const packet={time,pose,weather,level,engine,triangles,width,height}
+      // With changed geometry report both draw counts explicitly. Only the
+      // drawing workload may differ, never the camera, renderer or atmosphere.
+      const packet={time,pose,weather,level,engine,...(mesh?{}:{triangles}),width,height}
+      assert(Number.isInteger(triangles)&&triangles>0)
       if(mode==='candidate')assert.deepEqual(packet,analysis.passes.old[label].settings)
-      frames[label]={file,sha256:digest(pixels),settings:packet,raster}
+      frames[label]={file,sha256:digest(pixels),settings:packet,raster,...(mesh?{drawnTriangles:triangles}:{})}
     }
     await page.evaluate(()=>player.destroy())
     assert.deepEqual(errors,[])
