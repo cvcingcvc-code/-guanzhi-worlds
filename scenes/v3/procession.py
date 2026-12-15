@@ -228,4 +228,7 @@ def install(sc,variant):
     if variant>=2:
         from rime import dust
         dust(g)
+    if variant>=4:
+        from caps import fit
+        fit(m)
     sc['ridge_figures']=variant
