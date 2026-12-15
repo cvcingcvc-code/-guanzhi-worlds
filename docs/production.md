@@ -465,3 +465,5 @@ scripts/cloud.sh scripts/paint_study.py build/look-new --id S104 --revision 104 
 scripts/cloud.sh scripts/paint_study.py build/look-silk --id S105 --revision 105 --crop 164 386 788 262
 scripts/cloud.sh scripts/paint_study.py build/new-plaque --id S105P --revision 105 --width 1920 --samples 36 --bounces 4 --save
 ```
+
+[可编辑 S105P](snapshots/S105P.json) 以 S20 为完整底本建立一层差量，压缩差量 19,261,991 字节。独立取回后得到 263,891,198 字节，和原始保存件展开后逐字节一致。重新打开使用 `python3 scripts/restore.py S105P`。原先的 S56P 仍然可恢复。
