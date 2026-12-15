@@ -63,6 +63,32 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
         uniform float uBackScale;
         #endif
         uniform float uNear,uFar,uLevel;
+        // A fragment behind a rim must never sample the rim's radiance.
+        float nearestDelta(vec3 c,float divisor){
+          vec2 p=vec2(1.6)/vec2(textureSize(uZ,0));
+          vec2 q=p*vec2(1.,-1.);
+          float nearZ=min(min(textureLod(uZ,c.xy+p,0.).r,textureLod(uZ,c.xy-p,0.).r),
+                          min(textureLod(uZ,c.xy+q,0.).r,textureLod(uZ,c.xy-q,0.).r));
+          return (c.z-nearZ)/divisor;
+        }
+        bool onSurface(vec3 c,float divisor,out vec3 colour){
+          // Only reached on disocclusions or on a close object passing over its own shadow.
+          const vec2 axis[8]=vec2[8](vec2(1.,0.),vec2(-1.,0.),vec2(0.,1.),vec2(0.,-1.),
+                                       vec2(1.),vec2(-1.),vec2(-1.,1.),vec2(1.,-1.));
+          const float radius[5]=float[5](2.,3.,5.,8.,13.);
+          vec2 pixel=1./vec2(textureSize(uZ,0));
+          for(int i=0;i<5;i++){
+            for(int j=0;j<8;j++){
+              vec2 at=c.xy+axis[j]*pixel*radius[i];
+              vec2 bound=min(at,1.-at);
+              if(min(bound.x,bound.y)<.001)continue;
+              if(abs(textureLod(uZ,at,0.).r-c.z)/divisor<.0085+.0018*radius[i]){
+                colour=textureLod(uPlate,at,uLevel).rgb;return true;
+              }
+            }
+          }
+          return false;
+        }
         #endif
         varying vec3 paint;
         varying vec3 world;
@@ -104,18 +130,27 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
               if(any(lessThan(abs(z-coord.z),vec4(.019*farZ))))gap=0.;
             }
           }
-          if(inside&&gap<.017*farZ){
+          bool local=uvz.w<3.23;
+          bool blocked=inside&&nearestDelta(coord,farZ)>(local?.047:.16);
+          if(inside&&gap<.017*farZ&&!blocked){
             lit=textureLod(uPlate,coord.xy,uLevel).rgb;
           }else{
             vec3 mist=uRiver>.5?vec3(.447,.584,.625):
               ((uCut.x>100.&&uCut.x<200.)?vec3(.344,.433,.533):vec3(.529,.475,.429));
             lit=mix(paint*vec3(.344,.396,.476),mist,fog(distance(world,cameraPosition)));
+            bool matched=false;
             #if HAS_FILL == 1
             vec2 secondary=(coord.xy-.5)*uBackScale+.5;
             float fill=abs(coord.z-textureLod(uBackZ,secondary,0.).r);
-            if(fill<.025*farZ&&uvz.w>0.&&all(greaterThan(secondary,vec2(0.)))&&all(lessThan(secondary,vec2(1.))))
-              lit=textureLod(uBack,secondary,max(0.,uLevel-.55)).rgb;
+            if(fill<.025*farZ&&uvz.w>0.&&all(greaterThan(secondary,vec2(0.)))&&all(lessThan(secondary,vec2(1.)))){
+              lit=textureLod(uBack,secondary,max(0.,uLevel-.55)).rgb;matched=true;
+            }
             #endif
+            if(!matched){
+              vec3 closest;
+              if(inside&&(local||gap>=.017*farZ)&&onSurface(coord,farZ,closest))lit=closest;
+              else if(inside&&gap<.017*farZ)lit=textureLod(uPlate,coord.xy,uLevel).rgb;
+            }
           }
           #else
           vec3 normal=normalize(cross(dFdx(world),dFdy(world)));
@@ -168,20 +203,23 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
             drift*=1.-smoothstep(.052,.126,abs(coord.z-edge)/max(.00001,1.-coord.z+uNear/(uFar-uNear)));
           }
           vec3 art=texture2D(uPlate,coord.xy+drift).rgb;
+          float divisor=max(.00001,1.-coord.z+uNear/(uFar-uNear));
+          float blocker=nearestDelta(coord,divisor);
+          float hidden=smoothstep(.047,.116,blocker);
+          float cleanMatch=0.;
           #if HAS_FILL == 1
           vec2 secondary=(coord.xy-.5)*uBackScale+.5;
           vec2 pad=min(secondary,1.-secondary);
           float delta=abs(coord.z-texture2D(uBackZ,secondary).r)/max(.00001,1.-coord.z+uNear/(uFar-uNear));
           float secondaryMatch=smoothstep(.0,.012,min(pad.x,pad.y))*step(.0,uvz.w)*(1.-smoothstep(.006,.028,delta));
-          // Dilation catches the sub-pixel rim of nearer occluders, which the single centre sample misses.
-          vec2 pixel=vec2(1.45)/vec2(textureSize(uZ,0));
-          vec2 opposite=pixel*vec2(1.,-1.);
-          float edgeZ=min(min(texture2D(uZ,coord.xy+pixel).r,texture2D(uZ,coord.xy-pixel).r),
-                          min(texture2D(uZ,coord.xy+opposite).r,texture2D(uZ,coord.xy-opposite).r));
-          float hidden=(coord.z-edgeZ)/max(.00001,1.-coord.z+uNear/(uFar-uNear));
-          mask*=1.-smoothstep(.062,.122,hidden)*secondaryMatch;
+          mask*=1.-hidden*secondaryMatch;
+          cleanMatch=secondaryMatch;
           lit=mix(lit,texture2D(uBack,secondary+uBackScale*drift).rgb,secondaryMatch);
           #endif
+          if(uKind!=1.&&inside>.01&&cleanMatch<.5&&(mask<.5||(uvz.w<3.23&&blocker>.047))){
+            vec3 closest;
+            if(onSurface(coord,divisor,closest)){art=closest;mask=inside;}
+          }
           lit=mix(lit,art,mask);
           if(uKind==1.)lit=max(vec3(.001),lit+impact*vec3(.021,.031,.035));
           #endif
