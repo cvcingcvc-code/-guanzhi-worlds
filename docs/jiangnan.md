@@ -30,3 +30,5 @@ scripts/cloud.sh scripts/river.py build/start-color J-water J-high J-cabin
 留用眼平主视角和转弯后的背街，暂不沿用原来的高视点。水面有反射之后必须先解决船头过暗、白墙缺少远近和桥体压住船篷的问题，再确定灯与门窗在画面的面积。下一轮按实景相同条件加天光和薄雾，校正构图。
 
 **J06 · 雨后天光**　[原图](../evidence/jiangnan/J05/J-water.png)的桥、篷和门廊暗成一片，天色只有纯色，反射内没有高亮。用有方向的软光、分层云天及随距离衰减的水汽，镜面也接入天穹。保持相机与几何不变。[新图](../evidence/jiangnan/J06/J-water.png)的水线、桩头和拱底分开了，窗前有了天光。但桥洞后的铺面几乎被吞没，右岸太灰，桥拱和船篷轮廓相接。先用这一光线测试机位。
+
+**J07 · 从桥前选视线**　原镜头的船篷贴着桥孔，左右岸相似，老高机位压了一片瓦。保留光线与第 84 帧，换眼位与焦段。[西侧低机](../evidence/jiangnan/J07/J-arch.png)被木桩挡着，[东廊](../evidence/jiangnan/J07/J-east.png)能看全篷侧和窗柱，船头稍近。[顺水](../evidence/jiangnan/J07/J-lane.png)最利于交代两岸，[俯看](../evidence/jiangnan/J07/J-loft.png)终于看见桥面但切了船头。[斜角](../evidence/jiangnan/J07/J-corner.png)切船也切桥，[桥下回看](../evidence/jiangnan/J07/J-window.png)适合做近景。保留东廊、顺水，俯角后移后再看。
