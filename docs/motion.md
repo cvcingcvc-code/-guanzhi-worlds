@@ -289,3 +289,16 @@ scripts/cloud.sh scripts/verify_take.py build/flight flight.mp4 "$track" --out b
 scripts/cloud.sh scripts/flow.py build/flight/flight.mp4 build/flight/flow.json
 scripts/cloud.sh scripts/timegrid.py build/flight build/flight/review
 ```
+
+### 灯廊 · 远炉顶的莲苞
+
+[第 130 帧原图记录](../evidence/motion/reviews/S82-lotus/frame.json)中，右上方最远的铜炉看似有一颗悬空的铜钮。近处第二座还能看出透雕炉条，最远一座的顶雪接近后面的屋面亮度。另需注意右侧台阶的承托与灯影在柱身的明暗交界。先查远炉。
+
+![第 130 帧原像素放大](../evidence/motion/reviews/S82-lotus/right.png)
+
+在完整的 1280 × 720 画面，取左上角为原点，沿横坐标 1228 从纵坐标 324 至 346 隔一点查一次。复开 [S82](snapshots/S82.json) 后穿过针孔相机的[十二条射线](../evidence/motion/reviews/S82-lotus/rays.json)，先命中两次铜盖、五次积雪、三次透雕炉盖、两次炉身。顶雪距镜头约 70 米。另核对[几何](../scenes/v3/censer.py)，中央盖座截面顶端高 2.825 米，莲苞内芯从 2.722 米开始，二者相交。这里是雪与浅色背景的边界在远景被景深弱化。保留铜钮和原本的雪层。裁片从原图 (1084, 287) 起取 196 × 131 像素，最近邻放大四倍。射线不含景深。
+
+```bash
+scripts/cloud.sh scripts/pick_surface.py checkpoints/S82.blend build/reel-C3 build/lotus.json 130 --repick evidence/motion/reviews/S82-lotus/rays.json
+cmp build/lotus.json evidence/motion/reviews/S82-lotus/rays.json
+```
