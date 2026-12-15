@@ -63,6 +63,11 @@ def whip(stem,tips,rng,p,d,length,m,full=1.):
         return p+d*x+side*t*(.076*sin(t*4.373+phase))+X*.124*t*t-Z*down
     path=[loc(i/12) for i in range(13)]
     stem.tube(path,[.0056*(1.-.839*i/12) for i in range(13)],twig,5)
+    def add_wind(mesh,t,count):
+        if hasattr(mesh,'wind'):
+            # Arc-dependent flex and a material phase shared by leaf and branch.
+            mesh.wind.extend([(min(length,2.411)*t**1.52,phase*.188+.72*p.x-.167*p.y+.918*t)]*count)
+    for j in range(13):add_wind(stem,j/12,5)
     n=round((length+.238)*rng.uniform(13.5,18.86)*full)
     for j in range(n):
         t=.057+.927*(j+rng.random())/n
@@ -71,12 +76,14 @@ def whip(stem,tips,rng,p,d,length,m,full=1.):
         v=V((cos(a),sin(a),-.477-1.128*t))+.379*d
         q=loc(t)
         col=rng.choices(colors,weights=(1,3,6,5,3,1,1))[0]
+        add_wind(tips,t,8)
         blade(tips,q,v.normalized()*length0,rng.uniform(.0092,.017),col,rng.uniform(-.89,.89))
 
 
-def tree(g,m,base,name,seed,strength=1.,angle=0.,detail=1.,offset=0,lush=False,open_crown=False):
+def tree(g,m,base,name,seed,strength=1.,angle=0.,detail=1.,offset=0,lush=False,open_crown=False,wind=False):
     rng=Random(seed)
     hard,stem,tips=Mesh(),Mesh(),Mesh()
+    if wind:stem.wind,tips.wind=[],[]
     bark,twig,colors=m
     trunk=[(0,0,-.151),(.063,.037,.293),(.121,.042,.761),(.066,.19,1.494),
            (.254,.283,2.044),(.421,.258,2.451),(.371,.37,2.924),(.618,.417,3.421),
@@ -153,8 +160,34 @@ def tree(g,m,base,name,seed,strength=1.,angle=0.,detail=1.,offset=0,lush=False,o
         ob.scale=(strength,)*3
         ob['tree_id']=seed
         ob['phase']=offset
+        if wind and hasattr(mesh,'wind'):sway(ob,mesh.wind)
 
 
-def first(lush=False,open_crown=False):
+def first(lush=False,open_crown=False,wind=False):
     g=group('08 · 津柳')
-    tree(g,palette(),(-5.818,2.566,1.083),'津柳',7281,lush=lush,open_crown=open_crown)
+    tree(g,palette(),(-5.818,2.566,1.083),'津柳',7281,lush=lush,open_crown=open_crown,wind=wind)
+
+
+def sway(ob,wind):
+    import numpy as np
+    from breeze import smooth
+    if len(wind)!=len(ob.data.vertices):raise ValueError('Stale topology')
+    wave=np.asarray(wind)
+    points=np.empty(len(wind)*3,dtype='float32')
+    ob.data.vertices.foreach_get('co',points)
+    ob.shape_key_add(name='垂梢',from_mix=False)
+    amplitude,p=wave.T
+    amp=amplitude*.0385
+    for i,offset in enumerate([0.,pi*.5]):
+        key=ob.shape_key_add(name=('偏西','回荡')[i],from_mix=False)
+        key.slider_min=-1.
+        q=p+offset
+        motion=np.stack([np.cos(q),.593*np.sin(q),.079*np.cos(q+.226)],axis=1)
+        target=points.reshape(-1,3)+motion*amp[:,None]
+        key.data.foreach_set('co',np.asarray(target,dtype='float32').ravel())
+        for f in range(170):
+            t=(f-84)/24
+            phi=t*1.803+.34*sin(t*.721)+.113*sin(t*4.127)+ob['phase']
+            key.value=(.798+.187*sin(t*2.16))*cos(phi+offset)
+            key.keyframe_insert('value',frame=f)
+    smooth(ob.data.shape_keys)

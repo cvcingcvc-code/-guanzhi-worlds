@@ -178,3 +178,19 @@ scripts/cloud.sh scripts/river.py build/hearth J-back --revision 35 --sky jade -
 **J38 · 剪出一方白墙**　新增低叶遮窗，梢头扫进桥栏，天光下的树冠太小。保留右倾树干，提左分枝，缩短靠近石桥的披垂部分。用同一 J35 在 84 帧验交，[原版记录](../evidence/jiangnan/J38/old-tree.json)确实有垂枝和叶片穿过券石、栏杆与踏步，[新一轮](../evidence/jiangnan/J38/open-tree.json)对包围盒重叠的 64 组几何检查没有检出相交。[东廊](../evidence/jiangnan/J38/J-back.png)还留一根细枝经过花窗，能看清圆形，桥名和船夫都在。[顺水](../evidence/jiangnan/J38/J-lane.png)有几条在桥前的枝仍与弧线重叠。先保留，后面改善远处亮天与水面接缝。
 
 **J39 · 楼在远水**　J38 跨过桥弧后是一块空天，桥后浅屋在同一层，两种机位对远处的交代相似。沿水弯外另设一座原创的五层八角楼，后面以三片独立地形接山。固定[东廊](../evidence/jiangnan/J39/J-back.png)能见右上近灯和桥后雾中的楼尖，[顺水](../evidence/jiangnan/J39/J-lane.png)楼影被柳树遮住，只剩山色起伏。选择这组有视差的背景。山与天的反差还有些小，后续跟天气一起看。
+
+**J40 · 风过桥头**　枝叶不动，船水都在动，柳条和山墙叠处仍然显碎，船尾的堆栈台阶过净。这轮先解决枝叶。把柔梢及相连叶片按弧长加权，根部不动，摆幅与相位沿梢长变化。[69](../evidence/jiangnan/J40/J-back-0069.png) → [84](../evidence/jiangnan/J40/J-back-0084.png) → [99](../evidence/jiangnan/J40/J-back-0099.png) 帧能看到桥名始终清楚，叶隙的天光能从后墙上露出来。与 J39 的 84 帧[同位裁区](../evidence/jiangnan/J40/wind.json)分离了船和水的影响。[重开工程](../evidence/jiangnan/J40/tree.json)后五个时刻均未检出与桥及邻房、船的交叠。仍要在连续实帧验细叶闪烁。
+
+## 第二十八次复盘 · J36–J40
+
+| 初植 | 避开花窗与桥栏 | 远楼与风 |
+|---|---|---|
+| ![](../evidence/jiangnan/J36/J-back.png) | ![](../evidence/jiangnan/J38/J-back.png) | ![](../evidence/jiangnan/J40/J-back-0084.png) |
+
+留 J40。桥只是一个层次，视线还能穿到桥后。另拍 [西阶](../evidence/jiangnan/J40b/J-steps.png)、[东阶](../evidence/jiangnan/J40b/J-tide.png) 和 [水巷](../evidence/jiangnan/J40b/J-lane.png) 作下一轮对照。补岸脚草、潮线和岸上生活痕迹，随后做雨。
+
+```bash
+python3 scripts/restore.py J35
+scripts/cloud.sh scripts/river.py build/wind J-back --id J40 --revision 40 --base J35 --sky jade --save --frames 69,84,99
+scripts/cloud.sh scripts/arborqa.py build/wind/J40.blend build/wind/tree.json
+```

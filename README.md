@@ -2,9 +2,9 @@
 
 **P7 · [烟雨江南试制中](docs/jiangnan.md)**　[雪落京华 7 秒运镜小样](evidence/motion/S70/flight.mp4) · [抽帧](evidence/motion/S70/review/time.jpg)
 
-| [过桥与行舟](docs/jiangnan.md) | [系舟与绞篾](docs/snapshots/J15.json) |
+| [桥柳与行舟](docs/jiangnan.md) | [系舟与绞篾](docs/snapshots/J15.json) |
 |---|---|
-| ![](evidence/jiangnan/J20/J-back-0084.png) | ![](evidence/jiangnan/J15/J-market.png) |
+| ![](evidence/jiangnan/J40/J-back-0084.png) | ![](evidence/jiangnan/J15/J-market.png) |
 
 **P6 · 雪落京华**　[最新接续点](PROJECT_STATE.md) · [风雪轨道与审片](docs/motion.md) · [实图制作日志](docs/production.md) · [S55 可编辑工程](https://raw.githubusercontent.com/cvcingcvc-code/-guanzhi-worlds/3f5844435525c0d9d902b418de2e521a798f7a94/evidence/v3/S55.blend)
 
