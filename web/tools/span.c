@@ -34,10 +34,6 @@ static inline P project(P a,const Screen *s) {
     const float z=1.f/a.z;
     return (P){s->w*.5f+a.x*s->f*z,s->h*.5f+a.y*s->f*z,z};
 }
-static inline P invert(P a,const Screen *s){
-    const float z=1.f/a.z;
-    return (P){(a.x-s->w*.5f)*z/s->f,(a.y-s->h*.5f)*z/s->f,z};
-}
 
 static inline void triangle(P a,P b,P c,const Screen *s,u32 tint) {
     const int x0=(int)big(0,small(s->w,__builtin_ceilf(small(a.x,small(b.x,c.x))-.5f)));
@@ -53,7 +49,6 @@ static inline void triangle(P a,P b,P c,const Screen *s,u32 tint) {
     float du=cy*inv,dv=-by*inv;
     float bz=b.z-a.z,cz=c.z-a.z;
     for(int y=y0;y<y1;y++) {
-        // Narrow the row on large triangles, particularly near the camera plane.
         float dy=y+.5f-a.y;
         float u=(x0+.5f-a.x)*du-cx*inv*dy,v=(x0+.5f-a.x)*dv+bx*inv*dy;
         int k=y*s->w+x0;
@@ -164,7 +159,8 @@ api void shade(int w,int h,float f,const float *depth,const u32 *paint,u32 *fram
           const float *toRef,const float *toWorld,const float *ref,
           int mw,int mh,const u32 *image,const float *first,
           int bw,int bh,const u32 *clean,const float *second,float backScale,
-          int sky,float clock,float rain) {
+          int sky,float clock,float rain,float fogStart,float fogGain,float fogLength,u32 *report) {
+    u32 covered=0,secondHit=0,edgeHit=0,fallback=0;
     const Lamp main={mw,mh,image,first,mw*f/w};
     const Lamp back={bw,bh,clean,second,bw*f/w*backScale};
     for(int j=0;j<h;++j){
@@ -204,14 +200,34 @@ api void shade(int w,int h,float f,const float *depth,const u32 *paint,u32 *fram
             float x0=mw*.5f+main.scale*x,y0=mh*.5f+main.scale*y;
             float x1=bw*.5f+back.scale*x,y1=bh*.5f+back.scale*y;
             int ok=valid(&main,x0,y0,z,.017f);
+            if(!ok&&kind!=1&&x0>=1&&y0>=1&&x0<mw-1&&y0<mh-1){
+                // At sub-pixel edges, ask for proof of the same depth in the surrounding footprint.
+                int ix=((int)y0)*mw+(int)x0;
+                float tolerance=.019f*z;
+                if(__builtin_fabsf(z-first[ix-1])<tolerance||__builtin_fabsf(z-first[ix+1])<tolerance||
+                   __builtin_fabsf(z-first[ix-mw])<tolerance||__builtin_fabsf(z-first[ix+mw])<tolerance){
+                    ok=1;
+                    ++edgeHit;
+                }
+            }
             if(ok){
+                ++covered;
                 color=kind==1?water(&main,x0,y0,z,p.x,p.z,clock,rain):linear(&main,x0,y0);
             }else if(!hidden&&valid(&back,x1,y1,z,.026f)){
+                ++secondHit;
                 color=kind==1?water(&back,x1,y1,z,p.x,p.z,clock,rain):linear(&back,x1,y1);
+            }else{
+                ++fallback;
+                float range=big(0,1.f/z-fogStart);
+                float q=fogGain*range*range/(range+fogLength);
+                // Approximate camera-space attenuation for geometry hidden from both bakes.
+                float a=q*(1+.5f*q);
+                color=mix(color,sky,(u32)(255*a/(1+a)));
             }
             frame[k]=0xff000000u|color;
         }
     }
+    report[0]=covered;report[1]=edgeHit;report[2]=secondHit;report[3]=fallback;
 }
 
 // World-space drops/snow from the same seeded cell and lifetime arrays as WebGL.

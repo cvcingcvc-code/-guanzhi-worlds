@@ -58,7 +58,7 @@ export function initialize(host:HTMLElement,o:Options={}) {
     return { ...state,engine,time,pose:{...pose},milestones:{...world?.milestones},frames,visible:document.visibilityState!=='hidden'&&visible,
       width:canvas.width,height:canvas.height,bytes:world?.bytes??0,
       calls:world?world.software?.calls??info?.render.calls??0:0,triangles:world?world.software?.triangles??info?.render.triangles??0:0,
-      rasterBytes:world?.software?.rasterBytes??0,weatherPixels:world?.software?.weatherPixels??0,
+      raster:world?.software?{...world.software}:undefined,
       geometries:info?.memory.geometries??0,textures:info?.memory.textures??0,programs:info?.programs?.length??0 }
   }
   const broadcast=()=>host.dispatchEvent(new CustomEvent('gz:state',{detail:stats()}))

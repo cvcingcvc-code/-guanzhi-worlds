@@ -71,3 +71,4 @@
 - 2026-12-15 · P7 [第三十六次复盘](jiangnan.md)与 [J80 工程](snapshots/J80.json)。修茶盘格角、远处虚焦噪点。J72 高清保留作对照。
 - 2026-12-15 · P8 [W06–W10 复盘](realtime.md)。雪檐、雁群实例、水纹和雨线。完成双景六个机位的[两档模型](../web/assets/)，继续测试光色与组件。
 - 2026-12-15 · P8 [W11 实测图](realtime.md)，看中轴与灯廊的转角和光色。P7 东廊新增[第 1–28 帧](motion-river.md)。
+- 2026-12-15 · P8 [W11–15 复盘](realtime.md)保留双档 WebGL 和 CPU 光栅器，校核三雪景。P9 [江南材质](materials.md)独立复拍通过，[工程](snapshots/PaletteJ.json)可恢复。

@@ -74,3 +74,14 @@ scripts/cloud.sh scripts/verify_pixels.py evidence/studies/palette/v3/Enamel.png
 |![棚光](../evidence/studies/palette/r1/Enamel.png)|![侧光](../evidence/studies/palette/r2/Enamel.png)|
 
 M01 取雪景第 3 版灯位、曝光和造型换一组原材质。瓦与油篾乍看都是黑亮色，靛蓝布面中部与周边反差小，漆木左边的纹路被宽高光盖住。M02 减少三盏柔光的功率，加一盏很低的长条形侧光，其他维持 768 × 432、8 样、5 次反弹、种子 731、曝光 −0.365 EV。瓦上出现较平滑的弧线，乌篷左上亮区能看到暖褐与深黑相间，湿石的绿点连成群。影青釉下半圈更暗。取 M02，保留两档试验。色泽受到灯光和坐标影响，不能直接当作建筑表面的纯反照率。
+
+![江南原材质与侧光](../showcase/breakdown/swatch-river/Enamel.png)
+
+1536 × 864，20 样，5 次反弹。[正式工程](snapshots/PaletteJ.json) 1,400,536 字节。独立对象库回读后，按 M02 的原始设置复拍 768 × 432，和 M02 初次输出的 331,776 个像素[逐一相同](../showcase/breakdown/swatch-river/replay.json)。高清图里瓦面高光连续平滑，油篾高光内有小片深浅变化。旧杉同时有浅竖纹与湿亮层，靛蓝织物大面积是窄小明暗丝。紫砂和影青的主要差别来自底色与粗糙度，这两项未加额外微观划痕。
+
+```bash
+python3 scripts/restore.py J80 PaletteJ
+scripts/cloud.sh scripts/swatches.py build/river-colours --base checkpoints/J80.blend --id PaletteJ --variant 4 --width 1536 --samples 20 --save
+scripts/cloud.sh scripts/plates.py checkpoints/PaletteJ.blend build/river-sample --mode beauty --width 768 --frame 1 --samples 8 --bounces 5 --no-blur
+scripts/cloud.sh scripts/verify_pixels.py evidence/studies/palette/r2/Enamel.png build/river-sample/Enamel.png build/check-sample.json
+```

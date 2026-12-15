@@ -117,9 +117,10 @@ export async function raster(ctx:CanvasRenderingContext2D,model:T.Object3D,lens:
     }
   }
   const skyRGB=sky(meta.sky)
+  const report=space(16)
   const fixed=cursor
   const eye=new T.Matrix4(),world=new T.Matrix4(),transform=new T.Matrix4()
-  const metrics={calls:0,triangles:0,rasterBytes:k.memory.buffer.byteLength,weatherPixels:0}
+  const metrics={calls:0,triangles:0,rasterBytes:k.memory.buffer.byteLength,weatherPixels:0,primary:0,neighbours:0,back:0,unlit:0}
   let z=0,color=0,rgba=0,w=0,h=0,target:ImageData
   function frame(camera:T.PerspectiveCamera,time:number,rain:number){
     const canvas=ctx.canvas
@@ -161,7 +162,12 @@ export async function raster(ctx:CanvasRenderingContext2D,model:T.Object3D,lens:
       metrics.calls++
     }
     k.shade(w,h,w*fx,z,color,rgba,relative,toWorld,ref,
-      hero.w,hero.h,hero.rgba,hero.z,aux.w,aux.h,aux.rgba,aux.z,meta.scale,skyRGB,time,rain)
+      hero.w,hero.h,hero.rgba,hero.z,aux.w,aux.h,aux.rgba,aux.z,meta.scale,skyRGB,time,rain,...meta.fog,report)
+    const read=new Uint32Array(k.memory.buffer,report,4)
+    metrics.primary=read[0]
+    metrics.neighbours=read[1]
+    metrics.back=read[2]
+    metrics.unlit=read[3]
     metrics.weatherPixels=0
     if(weather.mesh.visible){
       const n=weather.mesh.geometry.instanceCount

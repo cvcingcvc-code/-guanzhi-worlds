@@ -197,3 +197,24 @@ node web/tools/build.mjs --study
 node web/tests/perf.mjs build/check-speed axis light 640 6 2 desktop cpu
 node web/tests/inspect.mjs build/check-camera axis standard 1024 dolly cpu
 ```
+
+### W15 · 雾里几笔细枝
+
+W14 中细枝与屋脊上有浓黑点，移动后没有取光的侧面过亮，远景和后山出现硬边。先修第一和第二项。深度投影刚好错过细长构件时，在相邻四格里找与当前表面相符的深度证据。取色仍在原位置。无法匹配两张图时，从实际距离和各镜头雾起点估算空气透视。
+
+|W14|W15|
+|---|---|
+|![原](../evidence/web/W14/mid.png)|![修](../evidence/web/W15/mid.png)|
+|![左](../evidence/web/W14/left.png)|![左修](../evidence/web/W15/left.png)|
+
+正位 5,781 个采样点通过相邻深度找回了主图，136 个表面点依靠基础色和雾，天空与动态雁群另算。向左移动后两张光色图都没有覆盖的表面增至 8,566 点，主要是遮挡后露出的新面。几条细树枝从黑点变成了有前后深浅的轮廓，远处两道红线消失。[全机位记录](../evidence/web/W15/browser.json)
+
+|风雪关闭|雪量最大|灯廊侧移|
+|---|---|---|
+|![关](../evidence/web/W15B/mid.png)|![开](../evidence/web/W15B/right.png)|![灯](../evidence/web/W15C/left.png)|
+
+[风雪长廊](../evidence/web/W15B/browser.json)固定机位时间 0，雪量 0、0.48、1 对应通过深度测试的落雪片元写入 0、777、2,065 次，主要看正殿和门下的雪。关闭时台阶和山体仍能读出。满雪的点偏小，天空比山巅暗，接缝明显。[檐下灯](../evidence/web/W15C/browser.json)近处的檐柱和后面格扇分离，旁侧檐灯小穗仍有闪亮点。三镜都用真实 GLB 和 1024 × 576 画布。
+
+### Web 第三次五轮复盘 · W11–W15
+
+标准 WebGL 保持 W11 的遮挡检查，轻量档考虑采用 W13 加邻域修正。软件渲染环境单独保留 W15。体积预算可守住，首屏时间和帧率还应在离线渲染不争用 CPU 时单独测量。继续补远山顶和天空，控制前景雪点尺度。江南等关雨取光完成后核对水面、壶嘴、石券。实际接入页面还要测多实例、离屏与错误处理。
