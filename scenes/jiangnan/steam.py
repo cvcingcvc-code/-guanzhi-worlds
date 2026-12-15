@@ -87,3 +87,22 @@ def separate_mist(sc):
     links=list(source.outputs['Mist'].links)
     if not links:raise ValueError('No foreground distance')
     for link in links:tree.links.new(reference.outputs['Mist'],link.to_socket)
+
+
+def out_of_focus(sc):
+    """Stabilize the opacity of distant openings without filtering the image or the tea."""
+    tree=sc.node_tree
+    mix=next(n for n in tree.nodes if n.type=='MIX_RGB' and n.location.x==464)
+    signal=mix.inputs[0].links[0].from_socket
+    blur=tree.nodes.new('CompositorNodeBlur')
+    blur.label='焦外 · 空气透视权重'
+    blur.location=(268,788)
+    blur.filter_type='GAUSS'
+    # The still is composed at 1920 pixels. This filter acts on the weight after the nonlinear fog ramp.
+    socket=blur.inputs['Size']
+    if socket.type=='VECTOR':socket.default_value=(7.,7.)
+    else:
+        blur.size_x=blur.size_y=7
+        socket.default_value=1.
+    tree.links.new(signal,blur.inputs[0])
+    tree.links.new(blur.outputs[0],mix.inputs[0])

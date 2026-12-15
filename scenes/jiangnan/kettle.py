@@ -235,3 +235,40 @@ def slip(lot,g):
         shape((x,y),(x+8*d,y-3),(x+rng.uniform(5,9.3)*d,y-rng.uniform(8.,14.1)),rng.uniform(1.02,1.874),
               light if rng.random()<.67 else shade)
     lot.fit(k,'雨柳 · 刻填',g)
+
+
+def mitre(sc):
+    """Replace the four overlapping case rails with separate 45-degree mitres."""
+    import bmesh
+    lot=Lot(-1,4)
+    top=sc.objects[lot.prefix+'雨歇 · 榉木凳与茶托']
+    bm=bmesh.new()
+    bm.from_mesh(top.data)
+    bm.verts.ensure_lookup_table()
+    rails=list(bm.verts)[-32:]
+    # Original four eight-corner solids. Guard against a changed upstream assembly.
+    if len({p for v in rails for p in v.link_faces})!=24:raise ValueError('Changed tray')
+    for v in rails:
+        if min(abs((top.matrix_world@v.co).z-TRAY.z-d) for d in (-.0135,.0255))>.00001:
+            raise ValueError('Expected tray rail')
+    teak=top.material_slots[next(iter(rails[0].link_faces)).material_index].material
+    bmesh.ops.delete(bm,geom=rails,context='VERTS')
+    bm.to_mesh(top.data)
+    bm.free()
+    top.data.update()
+    g=bpy.data.collections['48 · 隔水问茶']
+    lengths=(.337,.147)
+    # The upper lip sits on a 46 mm tray base. 0.16 mm relief at each end shows the fitted joint.
+    for i,(along,across) in enumerate(((X,Y),(Y,-X),(-X,-Y),(-Y,X))):
+        a,b=lengths[::1 if i%2==0 else -1]
+        k=Mesh()
+        for z in [-.00004,.0255]:
+            for x,y in ((-a+.01916,b-.019),(a-.01916,b-.019),(a-.00016,b),(-a+.00016,b)):
+                k.v.append(tuple(TRAY+x*along+y*across+z*Z))
+        k.face((3,2,1,0),teak)
+        k.face((4,5,6,7),teak)
+        for j in range(4):
+            q=(j+1)%4
+            k.face((j,q,q+4,j+4),teak)
+        bar=lot.fit(k,'茶盘 · 格角 %d'%(i+1),g,.00091)
+        bar.modifiers[0].segments=3

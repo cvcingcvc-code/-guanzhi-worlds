@@ -58,6 +58,12 @@ def add_layers(sc,old,opts):
         if rev>=71:
             from .steam import separate_mist
             separate_mist(sc)
+    if old<79<=rev and opts.shots==["J-after"]:
+        from .kettle import mitre
+        mitre(sc)
+    if old<80<=rev and opts.shots==["J-after"]:
+        from .steam import out_of_focus
+        out_of_focus(sc)
 
 
 def apply(sc,opts,shots,base,signature):

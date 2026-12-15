@@ -401,3 +401,26 @@ J71、J72 保留独立测雾，茶不需要再加白色亮点。J73、J74 用一
 |东廊用色|抬起近处|保留黑水|
 |---|---|---|
 |![R02](../evidence/jiangnan/J76/J-archway.png)|![R03](../evidence/jiangnan/J77/J-archway.png)|![R04](../showcase/stills/river/J70print/J-archway.png)|
+
+### J79–J80 · 把画面放到原大
+
+[J72 高清原件](../showcase/stills/river/J72/J-after.png)的提梁、茶汽与壶上刻柳都在焦内。盘沿有黑色斑点，最近端的边条不齐，远处桥栏虚化边缘有白蓝散粒。这些问题在 640 像素宽的小图上不够明显。保留整张原件，以下两轮先做 1920 × 1080 相机下的局部重渲。
+
+**J79**　茶盘的四条边框相互穿过，两片上表面等高，重合处出现方形黑斑。去掉原来的四个长方体，重做成各自有 45° 斜面的格角，单端退 0.16 毫米，口沿倒角 0.91 毫米。看近侧转角，黑斑消失，留下一道由内向外的木缝。边框略收窄，跟随原桌位置。
+
+|J72 原尺寸裁切|J79 同处重渲|
+|---|---|
+|![重面](../evidence/jiangnan/J72/crop/old-lip.png)|![木缝](../evidence/jiangnan/J79/lip.png)|
+
+**J80**　左上栏杆小孔的天光跳点，右侧柳叶前的空气发脏，体积茶汽仍需和远处区分。先处理最大一处栏杆孔。独立测距层为 3 样，近景景深使每个间隙的远近样本变化大。将高斯滤波放在雾浓度的非线性变换之后，只平滑雾的混合权重，半径参数横纵各 7 像素。栏杆外远处的天光柔和下来，暖窗仍能分开。保留这次改动。下图左侧按整张图的像素截取。右侧用 Blender 裁切，因归一化坐标取整比左侧高 1 像素。
+
+|J72 远处开口|J80 同处重渲|
+|---|---|
+|![颗粒](../evidence/jiangnan/J72/crop/old-pier.png)|![雾层](../evidence/jiangnan/J80/crop/pier.png)|
+
+```bash
+python3 scripts/restore.py J72
+scripts/cloud.sh scripts/tea_review.py build/check-lip 79 lip
+scripts/cloud.sh scripts/tea_review.py build/check-pier 80 pier
+scripts/cloud.sh scripts/river.py build/tea-screen J-after --id J80 --revision 80 --width 640 --samples 6 --bounces 3 --sky brook --base J72 --station -8.28 --save --frames 84
+```
