@@ -521,3 +521,35 @@ for n in 84 85 86;do
 done
 scripts/cloud.sh scripts/tea_clearance.py checkpoints/J83.blend build/window-83.json
 ```
+
+## J87–J89 · 热气从杯口升起
+
+J86 的白气停在杯上，一离开杯面就消失在木柱里，远看又像从壶嘴里出来。先让气流有自己的速度。在[取样对照](../evidence/jiangnan/J90-focus/comparison/reading.json)里，固定 1280 × 720 的镜头和实际曝光，截取 240 × 424 局部，12 样、3 次反弹。每行从左到右为 J86、J87、J88、J89，每列从上到下为第 17、48、84 帧。每个时间点内的相机、焦平面、采样和裁边逐项相同。跨行时相机在移动，裁框跟着杯口。
+
+![四版杯口蒸汽的相同裁边重渲](../evidence/jiangnan/J90-focus/comparison/vapour.png)
+
+- **J87** 固定体积外壳与杯中液面，把内部三维噪声和弯曲相位以每秒 85 毫米的参考速度向上输运。两次起镜用 480 × 270、4 样重渲，[J86](../evidence/jiangnan/J86/J-after-0001.png) 与 [J87](../evidence/jiangnan/J87/J-after-0001.png) 的 RGB 逐像素相同。第 48 帧白气的弯折偏到右侧，杯口上方仍看不太清。这是程序化体积动画，未求解流体。
+- **J88** 起雾偏淡，杯口附近缺少连续的细流，顺着壶嘴有一处叠影。保留运动，密度乘 1.89。第 17 帧茶面上方出现轻薄的一层，第 48 帧与木柱的暗色分开。看 [116](../evidence/jiangnan/J88/J-after-0116.png)、[143](../evidence/jiangnan/J88/J-after-0143.png) 和 [163](../evidence/jiangnan/J88/J-after-0163.png) 的整幅，最后一段很像壶嘴也在吹气。
+- **J89** 优先隔开壶嘴与杯口的白气，同时抑制液面附近的横摆与外壳切边。横摆从起点 6.8% 缓放到 84 毫米高度的 100%，振幅改为 14.3 毫米，向河面方向倾斜并放宽外壳。17 帧有细小的弯曲，48 帧壶嘴右上出现一线深色分隔，84 帧能看出白气从茶面延伸到木柱。143 帧远离焦平面时仍有局部重叠，保留这一版，用连帧检查。
+
+## J90 · 见灯转焦
+
+![左 J89，右 J90，96、116、143 帧](../evidence/jiangnan/J90-focus/comparison/focus.png)
+
+J89 的对焦过早离开壶身，中间两处都有些软，等船灯真正清晰时船头已快到画面右边。只动对焦曲线。以第 96 帧刚露出半盏灯为参照，把第 86–147 帧的变化收进第 92–129 帧。固定 512 × 288、5 样、3 次反弹和每帧位置。第 96 帧壶身刻纹稍锐，116 帧焦平面从 1.295 米变为 2.107 米，远窗、灯脚和船头更清楚，代价是铜边小碟的轮廓提早软化。143 帧两版都已能读出船篷的竹筋。取 [J90 可编辑工程](snapshots/J90.json)进入连帧试拍。恢复后与原始压缩工程解码逐字节比较，149711591 字节一致。
+
+### 第三十八次复盘 · 看见茶，也要看见来船
+
+这五轮从窗格穿镜开始。J86 回到实物净距，J87–89 将可动的体积留在茶面上方，J90 用来船决定转焦的时间。近处的壶身和船篷的比例已能在同一个镜头交代，灯是从拱后出现的。仍要看焦点变化在实际 24 fps 下会不会突兀、体积在低采样下的闪动和船头距画框右边的余量。J83 继续作静帧，J90 的船、光源和镜头按动态镜头单独核验。
+
+```bash
+python3 scripts/restore.py J83 J90
+for n in 86 87 88 89;do
+  scripts/cloud.sh scripts/tea_crop.py "build/tea-detail-$n" "$n" 17 48 84
+done
+for n in 89 90;do
+  scripts/cloud.sh scripts/river.py "build/tea-focus-$n" J-after --id "J$n" --revision "$n" --width 512 --samples 5 --bounces 3 --sky brook --base J83 --frames 116,96,143
+done
+scripts/cloud.sh scripts/tea_compare.py build/compare-porcelain
+scripts/cloud.sh scripts/river.py build/window-take J-after --id J90 --revision 90 --width 640 --samples 7 --bounces 3 --sky brook --base J83 --frames 1,84,168 --save
+```
