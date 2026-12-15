@@ -167,3 +167,17 @@ P3 的主要增益在近景承托、檐口、柱后门扇、石作和通道。�
 **S43 · 稳住大景和近景**　S41 冠脊贴边、S40 铜炉截断、近窗高光争眼。固定 640×360、4 采样，把太阳高度调至 12.72°，镜位退让，收雾深处的橙色。对比 [Coronation](../evidence/v3/S43/Coronation.png)、[A-hall](../evidence/v3/S43/A-hall.png)、[A-rise](../evidence/v3/S43/A-rise.png)、[A-flight](../evidence/v3/S43/A-flight.png)，选 A-rise 的门洞留白和后殿高度。近景 [C-plaque](../evidence/v3/S43/C-plaque.png) 题字更可读，[C-beam](../evidence/v3/S43/C-beam.png) 投影强；[C-window](../evidence/v3/S43/C-window.png) 首灯靠左但未切顶，[C-column](../evidence/v3/S43/C-column.png) 近柱挡左侧，炉截断。选前者做动镜起点，后者看反光。当前仍需检查近柱的镜面亮带、前景灯与画框、运镜中的炉顶位置。
 
 **S44 · 斜向飞雪复测**　S42 斜向机位易切主殿、天空尽头山色太平、近脊需要更多空间。扩大水平视角，在同一 Squall 灯光上启用独立真实雪阵，密度参数 1.89。[B-gallery](../evidence/v3/S44/B-gallery.png) 从西侧向右露出完整三门、侧檐和主殿，前后高差最清楚；[B-city](../evidence/v3/S44/B-city.png) 台右边贴边，[B-shadow](../evidence/v3/S44/B-shadow.png) 左门偏近边缘，[B2](../evidence/v3/S44/B2.png) 仍切断门台。[B-blizzard](../evidence/v3/S44/B-blizzard.png) 有前景脊兽与完整殿身，留两种风雪取景。近檐断雪仍偏直，远山背光露出界线，暂时的静态雪没有真正运动模糊。下一步去天气验结构。
+
+**S45 · 去效果验镜**　A、C 用 S43 的 Sun，B 用 S44 的 Squall。只关真实雪粒和雾合成，全程未用辉光。A 三门三桥中轴可读，后廷几重屋却近乎齐平。B 红墙斜线与三层空间仍清楚，远山太黑。C 低位彩绘、柱脚反光保留，右墙有高亮。S45b 与 S45 同一次验镜，分两个光线批次。
+
+### 第八次复盘 · S41–S45
+
+| 区域 | 光影方案 | 同机位关雪、关雾 |
+|---|---|---|
+| A 中轴 | ![](../evidence/v3/S43/A-rise.png) | ![](../evidence/v3/S45/A-rise.png) |
+| B 城台 | ![](../evidence/v3/S44/B-gallery.png) | ![](../evidence/v3/S45b/B-gallery.png) |
+| B 近脊 | ![](../evidence/v3/S44/B-blizzard.png) | ![](../evidence/v3/S45b/B-blizzard.png) |
+| C 匾额 | ![](../evidence/v3/S43/C-plaque.png) | ![](../evidence/v3/S45/C-plaque.png) |
+| C 廊下 | ![](../evidence/v3/S43/C-window.png) | ![](../evidence/v3/S45/C-window.png) |
+
+保留上表的三类镜位。P5 主色方向为低角度晴雪，取 S34 的投影与 S43 的灯窗强度，B 用 S44 含雪蓝灰层次。S33 过亮的窗留作失败案例。决定进一步错开远殿、降低裸山对比，试放松枝压住局部屋面重复；下一步进入 P6，检查取景在轨道两端的变化和快门下的雪。
