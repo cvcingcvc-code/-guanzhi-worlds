@@ -188,3 +188,18 @@ scripts/cloud.sh scripts/plates.py checkpoints/J70.blend build/rain-arch --frame
 scripts/cloud.sh scripts/finish.py build/east-gallery build/east-print R02 --still
 scripts/cloud.sh scripts/finish.py build/rain-arch build/arch-print R04 --still
 ```
+
+### 隔水问茶 · 雨后茶席
+
+[1920×1080 展示版](river/J80print/J-after.png) · [原图](river/J80/J-after.png) · [渲染记录](river/J80/frames.jsonl) · [分色记录](river/J80print/receipt.json) · [可编辑 J80](../../docs/snapshots/J80.json)
+
+![小木盘上的一杯茶，隔岸船篷正滑过石拱](river/J80print/J-after.png)
+
+近处提梁缠着一圈圈细藤，几片柳叶嵌进陶壶。远处的船只留一盏灯清楚可辨。沿用东廊 R02，壶身与茶汤保留暖色，桥头石和河面略转冷。[早版 J72](river/J72/J-after.png)可见茶盘角端的黑块和石栏上的跳点。第 84 帧，26.452 毫米，对焦约 0.702 米，f/4.67。36 样、4 次反弹，标准托管 CPU 360.37 秒，峰值 RSS 3580.23 MiB。
+
+```bash
+python3 scripts/restore.py J80
+scripts/cloud.sh scripts/plates.py checkpoints/J80.blend build/tea-shot --frame 84 --width 1920 --samples 36 --bounces 4 --no-blur
+scripts/cloud.sh scripts/finish.py build/tea-shot build/tea-print R02 --still
+scripts/cloud.sh scripts/verify_print.py build/tea-shot build/tea-print build/tea-print/receipt.json
+```

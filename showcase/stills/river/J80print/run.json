@@ -1,0 +1,133 @@
+{
+  "args": [
+    "checkpoints/J80.blend",
+    "evidence/remote/49563764687-1/J80",
+    "--mode",
+    "beauty",
+    "--width",
+    "1920",
+    "--frame",
+    "84",
+    "--samples",
+    "36",
+    "--bounces",
+    "4",
+    "--no-blur"
+  ],
+  "scene": "J80 · 烟雨江南",
+  "blender": "4.5.17 LTS",
+  "build": "2f5ec98689b8",
+  "input_sha256": "ee1a5aaba99a87452cddf2b28ec913a03623c759c9710c6e2b7dbb7dbb4cab8a",
+  "mode": "beauty",
+  "settings": {
+    "revision": 80,
+    "fps": 24,
+    "grey": false,
+    "sky": "brook",
+    "weather": {
+      "key": "Brook",
+      "sky": [
+        0.213,
+        0.319,
+        0.377
+      ],
+      "elevation": 27.63,
+      "azimuth": -30.87,
+      "direct": [
+        1.0,
+        0.709,
+        0.428
+      ],
+      "power": 2.784,
+      "size": 13.07,
+      "EV": 0.561,
+      "high": [
+        0.088,
+        0.179,
+        0.273
+      ],
+      "horizon": [
+        0.954,
+        0.88,
+        0.753
+      ],
+      "depth": 0.01854,
+      "roll": 49.66,
+      "veil": [
+        0.356,
+        0.569,
+        0.636
+      ]
+    },
+    "cut": 5.86,
+    "station": -8.28,
+    "base": "J72",
+    "source_sha256": "bf600f25d006c578798ee8ac2756d7c8a1e2250bdb66c8ddecfc1fef7a938b1f"
+  },
+  "post": true,
+  "motion_blur": false,
+  "shutter": null,
+  "build_seconds": 1.626,
+  "finishing": {
+    "version": "R02",
+    "proof": null,
+    "still": true,
+    "parameters": {
+      "mix": 0.4,
+      "gate": 20.0,
+      "limit": 8.0,
+      "protection": 0.71,
+      "curves": [
+        [
+          2,
+          11,
+          32,
+          60,
+          101,
+          158,
+          209,
+          243,
+          255
+        ],
+        [
+          4,
+          16,
+          39,
+          71,
+          114,
+          166,
+          211,
+          241,
+          254
+        ],
+        [
+          7,
+          20,
+          43,
+          77,
+          121,
+          168,
+          208,
+          235,
+          249
+        ]
+      ],
+      "centre": [
+        0.451,
+        0.476
+      ],
+      "corners": 0.181,
+      "saturation": 0.885,
+      "warm": [
+        1.045,
+        1.006,
+        0.978
+      ]
+    },
+    "pipeline_sha256": "14300179ff93ca78eb92fc54a6e3c7f473b220ce552503f771dca51ee911f50c",
+    "input_log": "513c563eca0f7869fab07843a46cd8d84a0e8dc55febcd7405c5f1c3d1892d81",
+    "opencv": "4.11.0",
+    "numpy": "1.26.4",
+    "temporal": null
+  }
+}
