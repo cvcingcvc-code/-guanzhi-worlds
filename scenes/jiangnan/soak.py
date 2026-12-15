@@ -52,3 +52,36 @@ def pavement():
         a.feed(a.bs,'Coat Weight',a.math('MULTIPLY',moisture,.288,468,523))
         a.feed(a.bs,'Coat Roughness',.133)
         a.feed(a.bs,'Coat IOR',1.333)
+
+
+def timber():
+    names={'旧杉 · 扇梃':True,'旧杉 · 绦环板':False,'老榉 · 棂':True,
+           '黑漆 · 门槛':False,'水阁 · 旧梁':False,'临河杉木':True,'乌木船壳':True}
+    for name,vertical in names.items():
+        mat=bpy.data.materials[name]
+        rgb=mat.diffuse_color[:3]
+        a=Surface(mat)
+        pos=a.pt
+        a.pt=a.create('TexCoord',-1861,744).outputs['Object']
+        long=(1.89,1.73,.213) if vertical else (.182,1.743,1.78)
+        short=(1.92,2.36,.097) if vertical else (.102,2.16,2.491)
+        band=a.field(3.14,1174,4,long,.836)
+        rings=a.field(23.68,635,5,short,1.437)
+        grain=a.field(98.71,192,2,short,.409)
+        a.pt=pos
+        moisture=a.field(2.124,-241,4,(1.568,1.711,.471),.451)
+        z=a.create('SeparateXYZ',-1183,-801)
+        a.feed(z,0,pos)
+        mix=a.mix(band,rings,.362,-845,1044)
+        color=tint(a,mix,rgb,[(.281,.358),(.442,.857),(.59,1.481),(.748,2.061)],-471,949,'早晚材')
+        chips=tint(a,rings,rgb,[(.266,.122),(.431,.436),(.773,1.87)],-378,398,'鬃纹')
+        colour=a.mix(color,chips,.332,-139,663)
+        drips=remap(a,moisture,.268,.724,.683,.058,-381,134)
+        foot=a.math('ADD',z.outputs[2],a.math('MULTIPLY',moisture,.454,-819,-491),-561,-563)
+        dark=remap(a,foot,1.429,1.958,.912,.0,-167,-491)
+        wet=a.math('MAXIMUM',drips,dark,132,-25)
+        stain=a.mix(colour,(.416,.469,.514,1),wet,389,877,'MULTIPLY')
+        height=a.mix(grain,rings,.424,-279,-123)
+        a.complete(stain,height,rings,.417,.00136,.347,.196)
+        a.feed(a.bs,'Roughness',remap(a,wet,.123,.9,.481,.211,418,328))
+        a.feed(a.bs,'Coat Roughness',.261)

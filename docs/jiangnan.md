@@ -149,3 +149,5 @@ scripts/cloud.sh scripts/river.py build/west-shop J-court J-quay J-back --revisi
 ```
 
 **J31 · 雨落在阶上**　J30 岸石干湿混成平板，阶前无灯光，上下水线缺落差。改为回读已验过的 J30 工程后叠加材质，保持摄影数据。按高程控制水脚的浸润，铺面改用低处积水的连续遮罩，每块石材的亮点和凹坑另算。[河埠近处](../evidence/jiangnan/J31/J-quay.png)下层明显变深，接水的一面有了潮带。[茶铺](../evidence/jiangnan/J31/J-tea.png)前灯光成了断续的几点，[东廊](../evidence/jiangnan/J31/J-back.png)左岸不再发白。茶铺第二级仍用原灰泥，过平。邻近门窗和茶案没有相称的旧痕。
+
+**J32 · 长纹入木**　茶案侧面像一片颜色，柱与槛没有纹理方向，临水的下端过亮。先为扇梃和长板分别指定纵、横纤维，用局部坐标做木纹，世界高度决定返潮。看[门面](../evidence/jiangnan/J32/J-tea.png)与[西三](../evidence/jiangnan/J32/J-quay.png)，灯下有了方向性反光和深浅木节。[茶壶近机](../evidence/jiangnan/J32/J-pour.png)的横纹更显眼，和 J28 的这张近机相比也包括了铺地变化。瓷杯依然简略，暂不拿它做主镜。另对准[拱洞](../evidence/jiangnan/J32b/J-portal.png)、[桥心](../evidence/jiangnan/J32b/J-brow.png)和[东廊](../evidence/jiangnan/J32b/J-back.png)，桥面色块生硬，栏杆和桥墩的材质过于相似。
