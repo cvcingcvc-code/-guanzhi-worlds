@@ -74,3 +74,5 @@ P3 的主要增益在近景承托、檐口、柱后门扇、石作和通道。�
 **S21 · 漆木和灰泥**　复开 S20 结构基线。固定观察 [D](../evidence/v3/S21/D.png)、[Inside](../evidence/v3/S21/Inside.png)、[Knocker](../evidence/v3/S21/Knocker.png)、[Gate](../evidence/v3/S21/Gate.png)、[A](../evidence/v3/S21/A.png)。木柱不再一色，彩漆更沉；门后掠射反光变灰，远景外墙斑点过粗，金属仍像黄色木头。保留柱、枋与墙脚分层，减小灰泥明度跨度并分开鎏金、铜、泥金与琉璃。
 
 **S22 · 分釉与金属**　[Tile](../evidence/v3/S22/Tile.png) 和 [Chi](../evidence/v3/S22/Chi.png) 的釉面深浅、细小瑕疵与反光更有区分。保留绢背斑驳，降低门内反射与灰泥高频对比，[Gate](../evidence/v3/S22/Gate.png) 与 A 比 S21 更整。Knocker 蚀纹可见，但门板四角有规律黑方块，怀疑压条面重叠；石栏太接近雪；桥面旧砖线交叉。下一轮检查压条，改石材和湿路。
+
+**S23 · 石与榫口**　S22 门裙四角有黑块，S20 桥面双重缝线、汉白玉和雪亮度相近。先改门板压边实长，收掉 38.2 mm 的共面搭头，再把桥铺从砖线节点改回按实物分块，以石英颗粒、湿痕和微坑区分御路与石栏。对照 [S22](../evidence/v3/S22/Knocker.png) / [S23](../evidence/v3/S23/Knocker.png) 黑块消失；[桥旧](../evidence/v3/S20/Bridge.png) / [桥新](../evidence/v3/S23/Bridge.png) 留一套石缝。[低机位](../evidence/v3/S23/C.png) 的路仍过于笔直干净，台阶边、基座和宫门根缺过渡，下一轮做风积雪。

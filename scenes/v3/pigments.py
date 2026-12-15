@@ -172,3 +172,71 @@ def mineral():
         a.complete(col,fibres,shade,.761,.0017,.187)
         a.feed(a.bs,'Emission Color',col)
         a.feed(a.bs,'Emission Strength',.129)
+
+def paving():
+    from palette import finish
+    paving=finish('踏雪乌石',(.203,.201,.193),.481)
+    for o in bpy.data.objects:
+        if o.name.startswith('桥面与纵缝'):
+            for i,material in enumerate(o.data.materials):
+                if material.name=='road': o.data.materials[i]=paving
+    for key,rgb in [('stone',(.486,.503,.499)),('云石',(.31,.316,.324)),('青白石',(.414,.429,.427)),
+                    ('ashlar',(.234,.221,.195)),('踏雪乌石',(.189,.184,.167))]:
+        m=bpy.data.materials[key]
+        m.diffuse_color=(*rgb,1)
+        a=Surface(m)
+        marble=key not in ['ashlar','踏雪乌石']
+        veins=a.field(.686,721,6,(.997,1,3.84),.583)
+        chips=a.field(31.16,278,5)
+        pits=a.field(151.3,-170,2)
+        water=a.field(.53,-568,5,(1.417,1.52,.412),.38)
+        color=a.ramp(veins,[(.171,scale(rgb,.614)),(.844,scale(rgb,1.363)),
+                            (.312,scale(rgb,.874)),(.334,scale(rgb,.693)),(.397,scale(rgb,.936))],
+                     -756,769,'石英脉与地色')
+        body=a.mix(color,chips,.456,-406,529,'MULTIPLY')
+        wet=a.ramp(water,[(.403,(0,)*3),(.657,((.21 if marble else .72),)*3)],-655,-722,'吸水')
+        patina=a.mix(body,(.061,.047,.027,1),wet,62,482)
+        pore=a.ramp(pits,[(.237,(0,)*3),(.393,(.758,)*3),(.688,(.92,)*3)],-772,-104)
+        grit=a.mix(chips,pore,.512,-376,-372)
+        rough=a.math('SUBTRACT',chips,wet,-36,-163)
+        a.complete(patina,grit,rough,.68 if marble else .586,.0096 if marble else .016,.422)
+    # Main axis is one continuous face outside the bridges. Use masonry
+    # joints here only, with darker damp centres and patchy sheltered edges.
+    a=Surface(bpy.data.materials['road'])
+    brick=a.create('TexBrick',-775,775)
+    a.feed(brick,'Vector',a.pt)
+    for name,val in [('Scale',1),('Brick Width',1.682),('Row Height',.947),('Mortar Size',.009),
+                     ('Mortar Smooth',.521),('Color1',(.131,.128,.121,1)),('Color2',(.238,.24,.226,1)),
+                     ('Mortar',(.096,.092,.089,1))]:
+        a.feed(brick,name,val)
+    water=a.field(.358,281,6,(1.26,.562,1),.32)
+    weather=a.field(4.18,-138,5)
+    pore=a.field(79,-557,4)
+    dark=a.ramp(water,[(.217,(.797,)*3),(.614,(.008,)*3)],-702,224,'水渍')
+    wet=a.mix(brick.outputs[0],(.041,.043,.044,1),dark,-361,686)
+    mottled=a.mix(wet,weather,.431,-75,586,'MULTIPLY')
+    scratches=a.mix(weather,pore,.561,-660,-355)
+    seam=a.math('SUBTRACT',scratches,brick.outputs[1],-226,-347)
+    rough=a.math('SUBTRACT',weather,dark,-51,-44)
+    a.complete(mottled,seam,rough,.55,.029,.467)
+
+def joints():
+    # S09's panel trim ran through the horizontal rails on the very same
+    # plane, producing self-shadowing squares. Fit the stiles between them.
+    seen=set()
+    corrected=0
+    for ob in bpy.context.scene.objects:
+        if '六扇边梃' not in ob.name or ob.data in seen: continue
+        seen.add(ob.data)
+        vs=ob.data.vertices
+        assert len(vs)%8==0
+        for start in range(0,len(vs),8):
+            a,b,c,d=vs[start].co,vs[start+1].co,vs[start+2].co,vs[start+4].co
+            if abs((b.x-a.x)-.039)>.0001 or abs((c.y-b.y)-.05)>.0001 or d.z-a.z<.102:
+                continue
+            for i in range(8):
+                vs[start+i].co.z+=.0382 if i<4 else -.0382
+            corrected+=1
+        ob.data.update()
+    if not corrected: raise ValueError('No matching door frames')
+    bpy.context.scene['panel_joints']=corrected

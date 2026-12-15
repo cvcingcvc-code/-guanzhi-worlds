@@ -6,3 +6,6 @@ def finish(sc,rev):
         pigments.timber()
     if rev>=22:
         pigments.mineral()
+    if rev>=23:
+        pigments.joints()
+        pigments.paving()
