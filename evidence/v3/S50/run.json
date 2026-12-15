@@ -1,0 +1,94 @@
+{
+  "args": [
+    "build/S50",
+    "B-gallery",
+    "--sky",
+    "Squall",
+    "--id",
+    "S50",
+    "--base",
+    "checkpoints/S30.blend",
+    "--test",
+    "8",
+    "--land",
+    "1",
+    "--width",
+    "960",
+    "--samples",
+    "10",
+    "--bounces",
+    "3",
+    "--film",
+    "168",
+    "--fps",
+    "24",
+    "--frames",
+    "84",
+    "--blur",
+    ".41",
+    "--save",
+    "--flakes",
+    "1.89",
+    "--snow-layer"
+  ],
+  "scene": "S50 · 雪落京华",
+  "blender": "4.5.17 LTS",
+  "build": "2f5ec98689b8",
+  "input_sha256": "4553250a08b016f82ac9de890d39ce612a16a82d9fdb9173f4fc94a0092308d1",
+  "settings": {
+    "B-gallery": {
+      "sky": {
+        "key": "Squall",
+        "sky": [
+          0.328,
+          0.427,
+          0.631
+        ],
+        "elevation": 25,
+        "azimuth": -112.0,
+        "direct": [
+          0.723,
+          0.807,
+          1
+        ],
+        "power": 1.541,
+        "size": 14.87,
+        "EV": 0.101,
+        "veil": [
+          0.498,
+          0.587,
+          0.712
+        ],
+        "depth": 0.00478,
+        "lantern": 2.073,
+        "windows": 0.734,
+        "gate": 0.525,
+        "high": [
+          0.096,
+          0.197,
+          0.325
+        ],
+        "horizon": [
+          0.629,
+          0.707,
+          0.81
+        ],
+        "roll": 201.0
+      },
+      "cut": 157,
+      "clear": false,
+      "flakes": 1.89,
+      "land": 1,
+      "grey": false,
+      "test": 8,
+      "film": 168,
+      "fps": 24,
+      "blur": 0.41
+    }
+  },
+  "sha256": "a66419c710e3bb80644abe797dc9ff214d0f095d8a166c6142f8d186f76f8f34",
+  "bytes": 86682352,
+  "reopened": true,
+  "external_files": 0,
+  "build_seconds": 17.651
+}
