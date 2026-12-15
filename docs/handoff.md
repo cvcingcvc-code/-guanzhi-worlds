@@ -175,3 +175,11 @@ scripts/cloud.sh scripts/audit_frames.py build/bridge-print
 ```
 
 按脚本重建可用 `scripts/cloud.sh scripts/arrival.py build/arrival C --id S95 --step 7 --light Dusk --width 640 --samples 4 --snow 1.536 --save`。此操作从还原的 S82 重新生成。带雪层的场景在此版本 Blender 退出时会报一个极小的内存块，见[连续拍摄说明](motion.md)。S95 复开后的鞋、伞、站位、画面范围与保存时按数值核对，详情见 [原测量](../evidence/v3/S95/bearing.json) 和 [复测](../evidence/v3/S95/recovered.json)。
+
+### 江南与双机位短片交接
+
+- J56、J57 依 J45 单跳复原。四线程、固定种子和镜头轨道都在工程内，执行 `python3 scripts/restore.py J56 J57`。常规出片入口为 `scripts/cloud.sh scripts/take.py checkpoints/J56.blend build/reel-J56 --width 1280 --samples 12 --bounces 3 --frames 82:87`，参数以实际采用的出片回执为准。再次运行同一配置、去掉 `--frames` 可续算余帧。
+- 原仓库的免费托管执行器沿用相同入口。只处理明确选中的静帧或一段相邻镜头，不增加工作流、定时任务和付费资源。仅在指定公开仓库、功能分支、GitHub 托管 Ubuntu 上使用。GitHub 自带 Linux 包的调用方式是 blender 后台运行 `remote/still.py`，脚本会核对官方 Blender 包、版本、工程哈希。独立的稀疏检出仍复核全部本次文件。
+- 原始序列只在计算节点和取回后的工作目录。短片转运用 `scripts/rgbclip.py` 给出 RGB 无损视频与每帧 RGB 哈希，编码前后的像素必须完全一致，检查帧序、源文件哈希、解码帧数及文件体积。仅用于交接，不供网页播放。先以真实 S85 的 82–87 帧测试，运行器同版编码工具生成 6,639,246 字节的片段，云端解码与原始 RGB 逐字节一致。二次取回不会重复写帧，错误来源和跨批覆盖均拒绝。
+- 取回指定已完成片段可执行 `scripts/cloud.sh scripts/receive_clip.py 工程编号 运行编号 源提交哈希 build/reel-工程编号`。先查 Actions 来源，再校验文件清单和解码像素。取回的新 PNG 使用独立的压缩方式，哈希区分原始 PNG、RGB 像素、新 PNG。时间轴和渲染参数仍逐帧对应。交接回执在 evidence/motion/transfers。镜头出片后另查相机轨道、光流、材质锚点和时码。不要把压缩包字节数、取回耗时或试片速度当作完整渲染性能。
+- 工具来源为 [imageio-ffmpeg 0.6.0](https://pypi.org/project/imageio-ffmpeg/0.6.0/) 的 Linux x86_64 轮包，哈希见 [remote/encoder.txt](../remote/encoder.txt)。包装库 BSD-2-Clause，内含的 FFmpeg 7.0.2 静态程序启用了 libx264rgb，按带 GPL 编码器的 [FFmpeg 许可](https://ffmpeg.org/legal.html)处理。仅在授权计算节点用作命令行工具，仓库不分发程序、轮包或库。
