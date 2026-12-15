@@ -138,3 +138,34 @@ scripts/cloud.sh scripts/motionqa.py checkpoints/S82.blend build/porch82.json
 scripts/cloud.sh scripts/stairqa.py checkpoints/S82.blend build/steps82.json
 scripts/cloud.sh scripts/take.py checkpoints/S82.blend build/reel-C3 --frames 82:87,1:81,88:168
 ```
+
+### 入画与取样
+
+[中轴小样原第 27–50 帧](../evidence/motion/S70-entry/arrival.mp4)共 24 张。先用一秒素材验证时间码、入画和细枝的局部稳定性。播放器从 0 开始，第 47 帧对应片段时间 0.833 秒，整片时间约 1.917 秒。解码后这一对的平均亮度跳动最大（0.192 / 255），无重复帧。第 43 帧的局部光流残差最高（5.57 / 255），在右阙瓦垄和树梢交叠处。细线仍有轻微断续，未见整帧亮暗闪变。首雁由左侧入画，翼梢先露出，脚本在第 46 帧报身体中心进入。
+
+| 原 43–50 帧的雁 | 残差峰值前后八帧 |
+|---|---|
+| ![](../evidence/motion/S70-entry/wing.png) | ![](../evidence/motion/S70-entry/motion.png) |
+
+[选帧表](../evidence/motion/S70-entry/time.jpg)中星号对应全幅变化、局部残差或平均亮度的峰值。[记录](../evidence/motion/S70-entry/selection.json)的 peak_indices_one_based 从片段的第 1 帧算，source 是对应的 Blender 帧。以 16 × 9 的格子定位变化最集中的地方，按原尺寸裁切相邻帧，避免只看全片缩略图。测量不能自动判定优劣。
+
+```bash
+scripts/cloud.sh scripts/pick.py build/axis-test build/entry-trim {27..50}
+scripts/cloud.sh scripts/master.py build/entry-trim build/entry-check arrival 24 --first 27 --trajectory evidence/v3/S70/restored-rig.json
+scripts/cloud.sh scripts/verify_take.py build/entry-check arrival.mp4 evidence/v3/S70/restored-rig.json --out build/entry-check/check.json
+scripts/cloud.sh scripts/flow.py build/entry-check/arrival.mp4 build/entry-check/flow.json
+scripts/cloud.sh scripts/timegrid.py build/entry-check build/entry-sheet
+scripts/cloud.sh scripts/review_track.py build/entry-check arrival.mp4 build/entry-sheet/wing.png wing 43 50 --columns 4 --size 144 92 --track evidence/v3/S70/restored-flock.json
+```
+
+### S85 中轴复开
+
+[还原轨迹](../evidence/v3/S85/restored-trajectory.json)、[雁群](../evidence/v3/S85/restored-flock.json)和[阶面](../evidence/v3/S85/restored-joints.json)均已从证据分支取回后按原参数复测。压缩和展开的工程文件哈希不同，三项结果的其他字段逐项相等。后续重拍使用还原后的工程。
+
+```bash
+python3 scripts/restore.py S85
+scripts/cloud.sh scripts/motionqa.py checkpoints/S85.blend build/axis85.json
+scripts/cloud.sh scripts/flock.py checkpoints/S85.blend build/axis85.json build/birds85.json
+scripts/cloud.sh scripts/stairqa.py checkpoints/S85.blend build/steps85.json
+scripts/cloud.sh scripts/take.py checkpoints/S85.blend build/reel-A --width 1280 --samples 12 --bounces 3 --frames 82:87,1:81,88:168
+```
