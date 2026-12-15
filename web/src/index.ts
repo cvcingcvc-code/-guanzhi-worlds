@@ -8,6 +8,7 @@ import { loadWorld,type Pose,type World } from './world'
 export {scenes,shots}
 export type {ShotId,SceneId,Quality,Level,Pose,UiState}
 
+export type Engine='auto'|'webgl'|'cpu'
 export interface Options {
   assets?:string|URL
   scene?:SceneId
@@ -17,7 +18,24 @@ export interface Options {
   auto?:boolean
   paused?:boolean
   controls?:boolean
-  engine?:'webgl'|'cpu'
+  engine?:Engine
+}
+// A 1x1 temporary canvas keeps the actual presentation canvas unbound until we choose its mode.
+// Probe once per document. Neither the GPU identification string nor probe data leave the browser.
+let preferred:Exclude<Engine,'auto'>|undefined
+function selectEngine(request:Engine='auto'){
+  if(request==='cpu'||request==='webgl')return request
+  if(request!=='auto')throw new RangeError('Unknown engine')
+  if(preferred)return preferred
+  const probe=document.createElement('canvas')
+  probe.width=probe.height=1
+  const gl=probe.getContext('webgl2',{failIfMajorPerformanceCaveat:true,antialias:false})
+  if(!gl)return preferred='cpu'
+  try{
+    const debug=gl.getExtension('WEBGL_debug_renderer_info')
+    const device=debug?String(gl.getParameter(debug.UNMASKED_RENDERER_WEBGL)):''
+    return preferred=/swiftshader|llvmpipe|softpipe|software rasterizer|microsoft basic render/i.test(device)?'cpu':'webgl'
+  }finally{gl.getExtension('WEBGL_lose_context')?.loseContext()}
 }
 const active=new WeakSet<HTMLElement>()
 const origin=()=>({x:0,y:0,z:0})
@@ -36,8 +54,7 @@ export function initialize(host:HTMLElement,o:Options={}) {
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)')
   const state:UiState={phase:'loading',shot:first,scene:shots[first].scene,quality,level:'light',
     auto:o.auto??!reduced.matches,paused:o.paused??reduced.matches,weather:amount(o.weather??shots[first].weather)}
-  const engine=o.engine??'webgl'
-  if(!['webgl','cpu'].includes(engine))throw new RangeError('Unknown engine')
+  const engine=selectEngine(o.engine)
   const ui=controls(host,o.controls!==false)
   active.add(host)
   const {canvas,poster,stage,container}=ui
@@ -49,6 +66,7 @@ export function initialize(host:HTMLElement,o:Options={}) {
   let pose=origin(),base=origin()
   let time=0,track=0,last=0,token=0,frames=0
   let visible=true,lost=false
+  let failedPoster=''
   let drag:{id:number;x:number;y:number;start:Pose}|undefined
   let notice=0
 
@@ -62,11 +80,15 @@ export function initialize(host:HTMLElement,o:Options={}) {
       geometries:info?.memory.geometries??0,textures:info?.memory.textures??0,programs:info?.programs?.length??0 }
   }
   const broadcast=()=>host.dispatchEvent(new CustomEvent('gz:state',{detail:stats()}))
-  function update(){ui.update(state);broadcast()}
+  function update(){
+    ui.update(state)
+    if(state.phase==='fallback'&&failedPoster===poster.src)ui.message.textContent='场景暂不可用'
+    broadcast()
+  }
   function choose():Level {
     if(state.quality!=='auto')return state.quality
     const connection=(navigator as Navigator&{connection?:{saveData:boolean}}).connection
-    return connection?.saveData||stage.clientWidth<=690||(navigator.hardwareConcurrency||8)<=4?'light':'standard'
+    return engine==='cpu'||connection?.saveData||stage.clientWidth<=690||(navigator.hardwareConcurrency||8)<=4?'light':'standard'
   }
   function fit(){
     if(!gpu&&!cpu)return
@@ -138,8 +160,10 @@ export function initialize(host:HTMLElement,o:Options={}) {
     queueMicrotask(()=>{if(state.phase==='fallback')void load(state.shot)})
   },subscription)
   poster.addEventListener('error',()=>{
+    failedPoster=poster.src
     if(state.phase==='fallback')ui.message.textContent='场景暂不可用'
   },subscription)
+  poster.addEventListener('load',()=>{failedPoster=''},subscription)
 
   async function load(id:ShotId):Promise<boolean> {
     current()
@@ -161,7 +185,7 @@ export function initialize(host:HTMLElement,o:Options={}) {
     base={...pose}
     track=0
     const src=new URL(assetStem(id)+'.webp',assets).href
-    if(poster.src!==src)poster.src=src
+    if(poster.src!==src||failedPoster===src){failedPoster='';poster.src=src}
     update()
     if(task.signal.aborted)return false
     try{
@@ -198,6 +222,7 @@ export function initialize(host:HTMLElement,o:Options={}) {
   }
   function setShot(id:ShotId):Promise<boolean>{
     current()
+    if(!validShot(id))throw new RangeError('Unknown shot')
     return state.shot===id&&state.phase==='ready'?Promise.resolve(true):load(id)
   }
   function setQuality(q:Quality){

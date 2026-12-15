@@ -65,3 +65,13 @@ scripts/cloud.sh scripts/skiff_study.py build/skiff-compare --variant 3 --frames
 scripts/cloud.sh scripts/skiff_study.py build/skiff-plates --variant 3 --width 1280 --samples 20 --frames 1 48
 scripts/cloud.sh scripts/audit_frames.py build/skiff-compare build/skiff-plates
 ```
+
+### 1280 × 1382 原图
+
+|原位 · 第 1 帧|展开 · 第 48 帧|
+|---|---|
+|![船](../showcase/breakdown/skiff/skiff-01.png)|![船体拆解](../showcase/breakdown/skiff/skiff-48.png)|
+
+[可编辑 Skiff](snapshots/Skiff.json) · [分件矩阵](../showcase/breakdown/skiff/run.json) · [出图记录](../showcase/breakdown/skiff/frames.jsonl)
+
+两次 Cycles CPU 同机位各 20 样、4 次反弹。展开后能沿着船首提灯找见横桩和铜环，从船侧看到三段篷的搭接方向。输出保留透明通道，适合放在浅灰或米白纸色上。

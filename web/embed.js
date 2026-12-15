@@ -7,8 +7,9 @@ const flag=key=>params.has(key)?params.get(key)==='1':undefined
 const shot=read('shot',Object.keys(shots))
 const scene=shot?undefined:read('scene',Object.keys(scenes))
 const quality=read('quality',['standard','light','auto'])
+const engine=read('engine',['auto','webgl','cpu'])
 const amount=Number(params.get('weather'))
-const viewer=initialize(host,{scene,shot,quality,paused:flag('paused'),auto:flag('auto'),
+const viewer=initialize(host,{scene,shot,quality,engine,paused:flag('paused'),auto:flag('auto'),
   controls:flag('controls'),weather:params.has('weather')&&Number.isFinite(amount)?amount:undefined})
 // Host must explicitly supply its exact origin. Never accept a wildcard or opaque origin.
 function hostOrigin(text){
@@ -35,9 +36,14 @@ if(origin&&window.parent!==window){
           ok=await viewer[action](value)
           break
         case 'setWeather':if(!Number.isFinite(value))throw new TypeError();viewer.setWeather(value);break
+        case 'setPose':
+          if(!value||![value.x,value.y,value.z].every(Number.isFinite))throw new TypeError()
+          viewer.setPose(value)
+          break
         case 'setAuto':if(typeof value!=='boolean')throw new TypeError();viewer.setAuto(value);break
         case 'resume':case 'pause':case 'reset':viewer[action]();break
         case 'getState':break
+        case 'retry':ok=await viewer.retry();break
         case 'destroy':observer.disconnect();viewer.destroy();break
         default:ok=false
       }

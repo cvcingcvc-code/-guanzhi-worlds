@@ -254,13 +254,19 @@ api void shade(int w,int h,float f,const float *depth,const u32 *paint,u32 *fram
             }
             // A bilinear footprint around the kettle can contain both its bright rim and a far wall.
             // Use the wider lens only if it can see the background at the measured distance.
-            if(ok&&!hidden&&kind!=1&&x0>=2&&y0>=2&&x0<mw-2&&y0<mh-2){
+            int close=z>.31f;
+            if(ok&&(!hidden||close)&&kind!=1&&x0>=2&&y0>=2&&x0<mw-2&&y0<mh-2){
                 int ix=(int)y0*mw+(int)x0;
-                float limit=z*1.16f;
-                if((first[ix]>limit||first[ix-1]>limit||first[ix+1]>limit||
+                float limit=z*(close?1.047f:1.16f);
+                if(first[ix]>limit||first[ix-1]>limit||first[ix+1]>limit||
                     first[ix-mw]>limit||first[ix+mw]>limit||
                     first[ix-mw*2-2]>limit||first[ix-mw*2+2]>limit||
-                    first[ix+mw*2-2]>limit||first[ix+mw*2+2]>limit)&&valid(&back,x1,y1,z,.026f))ok=0;
+                    first[ix+mw*2-2]>limit||first[ix+mw*2+2]>limit){
+                    if(!hidden&&valid(&back,x1,y1,z,.026f))ok=0;
+                    else if(close&&relight(&main,x0,y0,z,&color)){
+                        ++edgeHit;frame[k]=color|0xff000000u;continue;
+                    }
+                }
             }
             if(ok){
                 ++covered;
