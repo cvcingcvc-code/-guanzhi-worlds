@@ -62,6 +62,7 @@ scripts/cloud.sh scripts/reassemble.py J56 --to build/recovered-J56
 |茶席 J90|18–34|[49625019863](../evidence/motion/transfers/J90/49625019863/remote.json)|
 |茶席 J90|155–168|[49630060795](../evidence/motion/transfers/J90/49630060795/remote.json)|
 |茶席 J90|35–50|[49634725303](../evidence/motion/transfers/J90/49634725303/remote.json)|
+|茶席 J90|96–119|[Codex Cloud](../evidence/motion/transfers/J90/cloud-0096-0119/cloud.json)|
 
 ### 退回 J70 运镜 · 右侧券石随船亮起
 
@@ -209,4 +210,17 @@ scripts/river-dailies.sh J134 build/arch-dailies
 
 ```bash
 scripts/cloud.sh scripts/seams.py J56 build/review-J56-seams
+```
+
+## 茶烟之后 · 第 96–130 帧
+
+第 96 至 119 帧由 Codex Cloud 生成，原始 PNG 共 25,107,055 字节。将[24 帧原色](../evidence/motion/transfers/J90/cloud-0096-0119/rgb.json)编码成 17,548,475 字节的无损 RGB，推送至证据分支，在独立仓库取回检验完整文件，另从快照重建 24 个 PNG，逐帧通过。第 120 至 130 帧取自托管运行器。比较以下静态拼图时使用两处原始 RGB，不做插帧、缩放或调色。
+
+![壶钮、杯沿与船灯](../evidence/motion/seams/J90-focus/pull.png)
+
+从左到右是第 96、102、106、111、116、118、119、120、121、125、129、130 帧。每个局部以真实相机的[投影位置](../evidence/jiangnan/J90/qa/focus.json)为中心。前几格船灯还藏在券石后，后几格已露出灯骨和岸台。第 111 帧的壶钮和灯都稍软，茶面仍能看出隐约的一缕热气。第 119→120 帧焦距不变，对焦距离由 2.952 米变为 3.349 米，整幅平均亮度下降约 0.063 码值。灯影和杯沿都顺着之前的方向在移，没看到明显的明暗断口。记录[逐帧坐标、对焦距离和局部细节](../evidence/motion/seams/J90-focus/frames.json)。杯沿高频量降低、灯影高频量上升与观察一致，但船灯露出面积本身在变化，不把数值变化单独当作光学测量。
+
+```bash
+scripts/cloud.sh scripts/reassemble.py J90 --to build/focus-source --runs cloud-0096-0119 49610867284
+scripts/cloud.sh scripts/tea_cut.py build/tea-study build/focus-source
 ```
