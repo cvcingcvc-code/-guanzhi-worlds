@@ -177,12 +177,16 @@ def apply(sc,opts,shots,base,signature):
         settings['keeper']=stair_light(sc,opts.revision)
     if old<108<=opts.revision:settings['south']['lattice']=True
     azimuth={107:149.54,109:19.74,110:-152.1,111:-8.38,112:-15.74}
-    if old<opts.revision and (opts.revision in azimuth or opts.revision>=113):
+    if old<opts.revision and (opts.revision in azimuth or 113<=opts.revision<=117):
         from .south import raking
         settings['rake']=raking(sc,settings,azimuth.get(opts.revision,19.74))
-    if old<115<=opts.revision:
+    if old<115<=opts.revision<=117:
         sc.objects['斜照'].data.energy=2.021
         settings['weather']['power']=2.021
+    if old<118<=opts.revision:
+        if base not in ('J112P','J117P'):raise ValueError('Start this reverse shot from its saved camera')
+        from .southern_range import lay
+        settings['southern_valley']=lay(sc,opts.revision)
     if sc.camera.name in ('J-archway','J-stern'):
         from .glide import animate
         animate(sc,opts)

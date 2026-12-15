@@ -300,3 +300,38 @@ scripts/cloud.sh scripts/plates.py checkpoints/J112P.blend build/porcelain --mod
 scripts/cloud.sh scripts/finish.py build/porcelain build/porcelain-print R02 --still
 scripts/cloud.sh scripts/verify_print.py build/porcelain build/porcelain-print build/porcelain-print/receipt.json
 ```
+
+## J118–J122 · 山谷与林线
+
+使用 Cycles 的画框区域渲染保留原相机投影，左上起算。先复算 J112P 作为 [J118a 原位基线](../evidence/jiangnan/J118a/frames.jsonl)。每次都是第 84 帧，1280 × 720 画框，左上角 (336, 0)，区域 704 × 216，6 样、3 次反弹，种子 3527，不改变主光、天气和船位。边缘去噪的上下文与整幅略有不同，最后再回到全幅。复现时每轮使用新目录。
+
+```bash
+python3 scripts/restore.py J112P
+scripts/cloud.sh scripts/river.py build/ridge-test J-porcelain --base J112P --revision 122 --id J122 --station -15.862 --frames 84 --width 1280 --samples 6 --bounces 3 --crop 336 0 704 216
+```
+
+**J118**　旧轮廓折得很硬，遮住山谷，远处的瓦顶也太齐。按实际地面距离制作三条独立的[坡面](../scenes/jiangnan/southern_range.py)，沿河道约 70、115、182 米。不同尺度的石脊向山脚错位伸出。第一次能看到左侧一条低谷，但最高点几乎顶到边。
+
+|J118a · 远山旧版|J118 · 三条山脊|
+|---|---|
+|![旧山顶](../evidence/jiangnan/J118a/J-porcelain.png)|![分岭](../evidence/jiangnan/J118/J-porcelain.png)|
+
+**J119**　先看山巅与上沿，另两处是中岭和远山粘连、近坡没有起伏。按横向位置降低中远两道山，主峰上方从约 3 像素恢复到 34 像素。中间山口露出来，但山脚仍一片平涂。
+
+**J120**　先改山脚的空气，再判断山腰与沿河屋顶的关系。复制三块材质，各自读取原先的逐样本雾量。用世界高度和纵向压缩的噪声调整透射率。屋顶与柳丝仍走原有节点。现在左坡有一道较白的水汽，远山脚下和茶坡能分开，山脊还显得光秃。
+
+|J119 · 保留天际|J120 · 山脚的雾|
+|---|---|
+|![主峰高度](../evidence/jiangnan/J119/J-porcelain.png)|![分层水汽](../evidence/jiangnan/J120/J-porcelain.png)|
+
+**J121**　近坡裸露，山脊均质，最右侧小楼檐口几乎与山贴合。在近、中坡面上直接取点，长出杂树和零星高木。小图里出现整排圆头，左侧几株大过了前街房间的尺度，还盖住山腰。退回 J120 的坡面继续做。
+
+**J122**　缩小树丛、打散植株间距、打破圆顶三者一起解决。将树冠分为主干、斜向小枝和偏侧的树梢，删去矮密的小树，只保留少量高木。灰蓝林线与白雾相接，近处两坡遮住中段，中央低谷和山后留白还在。
+
+|J121 · 树冠过大|J122 · 小片杂木|
+|---|---|
+|![圆冠](../evidence/jiangnan/J121/J-porcelain.png)|![疏林](../evidence/jiangnan/J122/J-porcelain.png)|
+
+### 第六次南岸复盘
+
+选 J122。首先是变换了地形，较淡的水汽和林线使山脚读得出来。J120 是没有杂木的备选。原来的山在工程中隐藏，转回北方的镜头和前面已确认的运镜均未更动。全幅要复核的还有木梁端部、两侧瓦白与船桨约占画面的大小。

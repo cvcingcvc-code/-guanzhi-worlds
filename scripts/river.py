@@ -165,6 +165,7 @@ def main():
     cli.add_argument('--width',type=int,default=608)
     cli.add_argument('--samples',type=int,default=5)
     cli.add_argument('--bounces',type=int,default=3)
+    cli.add_argument('--crop',nargs=4,type=int,metavar=('X','Y','W','H'),help='Cycles border in film pixels from top left')
     cli.add_argument('--base')
     cli.add_argument('--save',action='store_true')
     cli.add_argument('--grey',action='store_true')
@@ -188,6 +189,18 @@ def main():
     meta=dict(args=sys.argv[1:],scene=sc.name,blender=bpy.app.version_string,build=bpy.app.build_hash.decode(),
               settings=json.loads(sc['settings']))
     if opts.save:sc=save(sc,opts,meta,directory)
+    if opts.crop:
+        # Set after saving and reopening so the editable file always keeps its complete film gate.
+        x,y,w,h=opts.crop
+        r=sc.render
+        W,H=r.resolution_x,r.resolution_y
+        if min(x,y,W-x-w,H-y-h)<0 or min(w,h)<=0:cli.error('Crop outside image')
+        r.use_border=r.use_crop_to_border=True
+        r.border_min_x=x/W
+        r.border_max_x=(x+w)/W
+        r.border_min_y=(H-y-h)/H
+        r.border_max_y=(H-y)/H
+        meta.update(crop_xywh=opts.crop,origin='top left',film_size=[W,H])
     meta['build_seconds']=round(time.perf_counter()-started,3)
     (directory/'run.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2)+'\n')
     print('READY',sc.name,meta['build_seconds'],flush=True)
@@ -199,7 +212,7 @@ def main():
                 sc.frame_set(f)
                 bpy.context.view_layer.update()
                 stem=name if len(timeline)==1 else f'{name}-{f:04}'
-                capture(sc,directory,stem,log)
+                capture(sc,directory,stem,log,crop=opts.crop)
 
 
 if __name__=='__main__':main()

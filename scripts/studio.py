@@ -74,7 +74,7 @@ def weather_at(sc):
             raise ValueError('Weather camera out of sync')
         return dict(scene=fx.name,frame=fx.frame_current,samples=fx.cycles.samples,wind=positions)
 
-def capture(sc,folder,stem,log):
+def capture(sc,folder,stem,log,*,crop=None):
     c=sc.camera
     path=folder/(stem+'.png')
     if path.exists():
@@ -89,7 +89,9 @@ def capture(sc,folder,stem,log):
     img=bpy.data.images.load(str(path),check_existing=False)
     size=list(img.size)
     bpy.data.images.remove(img)
-    assert size==[sc.render.resolution_x,sc.render.resolution_y]
+    film=[sc.render.resolution_x,sc.render.resolution_y]
+    expected=film if crop is None else list(crop[2:])
+    if size!=expected:raise ValueError(('Render size',size,expected))
     mist=sc.world.mist_settings
     rec=dict(image=path.name, camera=c.name, eye=list(c.location), rotation=list(c.rotation_euler),
              lens=c.data.lens,shift=[c.data.shift_x,c.data.shift_y],frame=sc.frame_current,size=size,
@@ -100,6 +102,7 @@ def capture(sc,folder,stem,log):
              device=sc.cycles.device,threads=sc.render.threads,seconds=round(elapsed,3),cpu_seconds=round(cpu_elapsed,3),
              rss_mib=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024,2),
              bytes=path.stat().st_size,sha256=sha(path))
+    if crop is not None:rec.update(crop_xywh=list(crop),film_size=film)
     if sc.render.use_motion_blur:
         rec['shutter']=sc.render.motion_blur_shutter
     if c.data.dof.use_dof:
