@@ -268,4 +268,7 @@ def install(sc,variant):
     if variant>=6:
         from runnel import freeze
         freeze()
+    if variant>=10:
+        from endcap import install as close_hip
+        close_hip(ridge,m)
     sc['ridge_figures']=variant
