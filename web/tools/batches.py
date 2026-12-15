@@ -30,6 +30,7 @@ def bucket(name,m):
     if group=='20':return 'cap'
     if group=='10':return 'tiles'
     if group in ('11','12','14','15','31'):return 'hall'
+    if group=='25' and name=='S82':return 'censer'
     if group in ('16','25'):return 'stone'
     if group=='18':return 'wing'
     if group=='17':return 'gate'

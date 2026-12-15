@@ -64,6 +64,29 @@
       ]
     },
     {
+      "group": "censer",
+      "faces": 126242,
+      "vertices": 65497,
+      "pixel_cutoff": 3,
+      "covered": 208816,
+      "centre": 88023,
+      "object_count": 9,
+      "goal": 7800,
+      "triangles": 7025,
+      "kept": 4501,
+      "error": 0.000634249416179955,
+      "lower": [
+        -16.592647552490234,
+        8.109999656677246,
+        20.89920425415039
+      ],
+      "span": [
+        57.14623260498047,
+        3.177000045776367,
+        2.1975936889648438
+      ]
+    },
+    {
       "group": "hall",
       "faces": 241728,
       "vertices": 141215,
@@ -157,16 +180,16 @@
     },
     {
       "group": "stone",
-      "faces": 183354,
-      "vertices": 100517,
+      "faces": 60116,
+      "vertices": 36585,
       "pixel_cutoff": 8,
-      "covered": 1129427,
-      "centre": 296312,
-      "object_count": 23,
+      "covered": 920644,
+      "centre": 208306,
+      "object_count": 14,
       "goal": 16000,
-      "triangles": 15769,
-      "kept": 12281,
-      "error": 0.0005304969381541014,
+      "triangles": 15809,
+      "kept": 12207,
+      "error": 0.0004225376178510487,
       "lower": [
         -48.422000885009766,
         2.263000011444092,
@@ -174,7 +197,7 @@
       ],
       "span": [
         100.27199935913086,
-        9.023999691009521,
+        7.493000507354736,
         69.78200149536133
       ]
     },
@@ -232,7 +255,7 @@
     0.41,
     0.82
   ],
-  "triangles": 166550,
+  "triangles": 173615,
   "encoding": {
     "validator": "2.0.0-dev.3.10",
     "expanded": {
@@ -246,8 +269,8 @@
     "codec": "EXT_meshopt_compression",
     "roundtrip": "every attribute and cyclic triangle index triple checked"
   },
-  "bytes": 659708,
-  "expanded": 2283700,
-  "sha256": "531547f72b64dcb91489b1f1e905e7b956c850a4ead496ef2759759dbba285a8",
-  "seconds": 17.229
+  "bytes": 692284,
+  "expanded": 2379928,
+  "sha256": "5e3c120817145fb874c8408506360300fc9c947b6e564d5c6534c32dbe5a963f",
+  "seconds": 8.605
 }
