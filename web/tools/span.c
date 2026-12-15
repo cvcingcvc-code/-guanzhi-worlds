@@ -129,6 +129,35 @@ static inline int valid(const Lamp *map,float x,float y,float z,float limit){
     if(x<0||y<0||x>=map->w||y>=map->h||z<=0)return 0;
     return __builtin_fabsf(z-map->z[(int)y*map->w+(int)x])<limit*z;
 }
+// For a disocclusion on the same object (the cup standing on its tray), the second view
+// does not contain that object. Look for another projected sample on the measured plane.
+static inline int relight(const Lamp *m,float x,float y,float z,u32 *out) {
+    int x0=(int)x, y0=(int)y;
+    if(x0<-18||y0<-18||x0>=m->w+18||y0>=m->h+18||z<=0)return 0;
+    int radii[6]={2,3,5,8,12,17};
+    const int ox[8]={1,-1,0,0,1,1,-1,-1},oy[8]={0,0,1,-1,1,-1,1,-1};
+    for(int k=0;k<6;k++){
+        int radius=radii[k];
+        float best=.0085f+radius*.0018f;
+        int hit=-1;
+        for(int d=0;d<8;d++){
+            int i=x0+ox[d]*radius,j=y0+oy[d]*radius;
+            if(i<1||j<1||i>=m->w-1||j>=m->h-1)continue;
+            int at=j*m->w+i;
+            float gap=__builtin_fabsf(m->z[at]-z);
+            if(gap<best*z&&__builtin_fabsf(m->z[at-1]-m->z[at+1])<.028f*z&&
+                    __builtin_fabsf(m->z[at-m->w]-m->z[at+m->w])<.028f*z){
+                hit=at;
+                best=gap/z;
+            }
+        }
+        if(hit>=0){
+            *out=m->rgba[hit];return 1;
+        }
+    }
+    return 0;
+}
+
 static inline float ring(float x,float y,float t){
     float a=fract(__builtin_floorf(x)*.1031f);
     float b=fract(__builtin_floorf(y)*.11369f);
@@ -239,6 +268,8 @@ api void shade(int w,int h,float f,const float *depth,const u32 *paint,u32 *fram
             }else if(!hidden&&valid(&back,x1,y1,z,.026f)){
                 ++secondHit;
                 color=kind==1?water(&back,x1,y1,z,p.x,p.z,clock,rain):linear(&back,x1,y1);
+            }else if(kind!=1&&relight(&main,x0,y0,z,&color)){
+                ++edgeHit;
             }else{
                 ++fallback;
                 float range=big(0,1.f/z-fogStart);
