@@ -1,0 +1,49 @@
+{
+  "args": [
+    "checkpoints/S05-grey.blend",
+    "build/breakdown-snow/old",
+    "--frame",
+    "84",
+    "--width",
+    "960",
+    "--samples",
+    "8",
+    "--bounces",
+    "3",
+    "--no-blur",
+    "--mode",
+    "clay",
+    "--pose-from",
+    "evidence/v3/S70/frames.jsonl",
+    "--sun",
+    "-115.46",
+    "14.16"
+  ],
+  "scene": "S05 · 万重宫阙",
+  "blender": "4.5.17 LTS",
+  "build": "2f5ec98689b8",
+  "input_sha256": "7ae7e9fdfeaee03c795a0eca9b31eb316a126ff5f9f2a7d71b4f446ce8a3906d",
+  "mode": "clay",
+  "settings": {},
+  "post": false,
+  "motion_blur": false,
+  "shutter": null,
+  "build_seconds": 4.322,
+  "source_pose": {
+    "log": "1e358b7501271651b27cc37abb316e59a31cc434f4f52dfbaff1fb93002794cc",
+    "pose_image": "7d281aeaa9a40d1dec2b598f6bde61fa7c0c1ab4c63538d6af0d86efaf89f8f1",
+    "frame": 84
+  },
+  "neutral_light": {
+    "key": "Winter key",
+    "rotation": [
+      1.323657751083374,
+      -2.3861495890287188e-08,
+      -1.126435399055481
+    ],
+    "energy": 4.125999927520752,
+    "diameter": 0.09200000017881393,
+    "overcast": 0.438,
+    "albedo": 0.467
+  }
+}
