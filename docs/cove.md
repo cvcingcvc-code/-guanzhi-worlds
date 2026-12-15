@@ -519,3 +519,10 @@ scripts/cloud.sh scripts/river.py build/attic J-porcelain --base J132H --revisio
 ![整幅小样](../evidence/jiangnan/J139P/J-porcelain.png)
 
 800 × 450 小样从新工程复开。左侧两条檐线不再顶出方角，花窗的亮度低于船头和对岸灯笼。上方第一段檐口只占小片暗角，近裁切看到的木纹不会挤到画面中心。留作大图候选。
+
+[可编辑工程 J139P](snapshots/J139P.json) 依托 J45 的 8,576,600 字节差量从独立存储取回。展开后 170,368,644 字节，与保存件解压结果一致。用[相机射线和网格检查](../scripts/eaves_review.py)比对两次打开的结果，13 个取样点一致。[测试记录](../evidence/jiangnan/J139P/edge.json)保留原始 J132H 作为参照。(260,179) 和 (457,551) 已经能看到后面的白墙，原先露出的两截尖角消失。(142,148) 和 (243,608) 落在新木板。两重望板和两道封檐板的每条边各有两个绕序一致的邻面，检查封闭性和体积，不代替穿插目检。
+
+```bash
+python3 scripts/restore.py J132H J139P
+scripts/cloud.sh scripts/eaves_review.py checkpoints/J139P.blend build/eaves-check.json
+```
