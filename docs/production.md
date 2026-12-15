@@ -53,3 +53,5 @@
 **S17 · 临霄门**　[South](../evidence/v3/S17/South.png) 与 [Gate](../evidence/v3/S17/Gate.png) 原位检查。三座空洞改为中门开启、侧门内退合扇。券石分缝、勒脚、门钉、楼上题匾和七间门扇可辨。[A](../evidence/v3/S17/A.png) 保留暗的中央入口；[B2](../evidence/v3/S17/B2.png) 左下墙根还薄，近楼瓦色整齐排成竖纹，翼楼窗格与山花过空。下一轮处理近楼及其屋面。
 
 **S18 · 三组门楼**　[Corner](../evidence/v3/S18/Corner.png) 确认前阙与翼楼分出山花、博风、圈瓦、脊兽、彩梁和槅扇，[South](../evidence/v3/S18/South.png) 两层暗檐都有层次。然而 [A](../evidence/v3/S18/A.png) 上正脊下方仍有两排过齐的亮黄竖纹，B2 的左下角楼显薄，通廊老坡面还在成片露金。木构保留，瓦色和雪缘这一项未达标，下一轮改控制方式。
+
+**S19 · 迎风坡**　[Corner](../evidence/v3/S19/Corner.png) 与 [South](../evidence/v3/S19/South.png) 中露瓦从一整排改成几片。远处廊庑降低明黄釉比例与高频法线，[A](../evidence/v3/S19/A.png) 背景安静，代价是部分配殿屋面显得过白。近雪边仍偏直，左右翼楼共用相同雪形，P4 用实例差异与风化打破。先完成三桥实心拱券；S05d 补拍 [Bridge](../evidence/v3/S05d/Bridge.png)、[Outer](../evidence/v3/S05d/Outer.png)、[Wing](../evidence/v3/S05d/Wing.png)，原桥侧是一道空壳、栏板连成墙、桥面与雪路交界生硬。

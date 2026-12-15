@@ -7,6 +7,9 @@ sys.path[:0] = [str(ROOT/'scenes'/key) for key in ('v3','snow','imperial','jiang
 from meshkit import bpy, attach, aim, group
 
 STUDIES = {
+    'Bridge': ((-29,-90,5.3),(-9,-75,.52),41),
+    'Outer': ((28,-132,13),(21,52,9),62),
+    'Wing': ((83,-246,19),(52,-161,13.4),49),
     'Hip': ((49,-44,30),(28,-14,25),52),
     'Chi': ((23,-15,37.5),(15.95,0,34.32),73),
     'Steps': ((-11,-57,5),(1,-32,5.8),41),

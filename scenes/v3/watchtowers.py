@@ -42,11 +42,17 @@ def pitch_mesh(g,m,p,salt,upper):
         for k in range(nc+1):
             v=(high+edge)*k/nc-edge
             u=max(0,v/d)
-            wind=sin(.326*s+.637*v+phase)*.036+.068*noise.noise((s*.227,v*.218,phase))
-            roll=max(0,u-.443)*.273
-            surface=.149+wind+.029*noise.noise((s*1.768,v*1.526,phase))-.045*abs(s/p.length)**5-roll
-            lip=min(1,((v+edge)*3.42)**.58)
-            z=.019+.083*crest+(surface-.066*crest)*lip
+            # Broad lee drifts alternate with small scoured saddles.
+            # The threshold works on a wind field, independently of the rib period.
+            macro=noise.noise((s*.294,v*.314,phase+11.37))
+            grain=noise.noise((s*1.598,v*2.414,phase))
+            shelter=.129*sin(s*.972+phase)+.219*macro+.081*grain
+            limit=.897+shelter+.126*cos(.514*s-.455*v)
+            drift=min(1,max(0,.48+5.8*(limit-u)))
+            surface=.144+.037*macro+.029*grain+.012*sin(s*6.12+v*.63)
+            surface-=.035*abs(s/p.length)**5
+            lip=min(1,((v+edge)*4.718)**.58)
+            z=.028+.078*crest+(surface-.066*crest)*lip-.174*(1-drift)
             col.append(p.pt(s,v,z))
         rows.append(col[::-1])
     cover.strip(rows,m['snow'],smooth=True)
@@ -150,3 +156,24 @@ def towers(m):
         pieces(g,lambda:doors(g,local,window=True,detail=False,tag=title+'扇'),positions,(delta/BAY,ratio,ratio))
         for x,_,_ in centers:
             tablet(g,m,inscription,x,Y0-b*.5+ratio*1.732,base+13.22*ratio,.513)
+
+def distant_snow(m):
+    nodes=m['powder'].node_tree.nodes
+    # Only the S05 background libraries still use powder. Bring the
+    # distant glaze values closer to the real tile sample, restrain contrast.
+    nodes['Math.010'].inputs[1].default_value=.054
+    nodes['Math.008'].inputs[0].default_value=.321
+    nodes['Noise Texture'].inputs['Scale'].default_value=.164
+    stops=nodes['Color Ramp'].color_ramp.elements
+    stops[0].position=.403
+    stops[1].position=.582
+    nodes['Mix (Legacy)'].inputs[1].default_value=(.206,.077,.016,1)
+    nodes['Mix (Legacy)'].inputs[2].default_value=(.39,.162,.037,1)
+    nodes['Bump'].inputs['Strength'].default_value=.327
+    # Vary the snow in the S05 distance instances via world coordinates.
+    for mat in ['topaz','honey','ochre']:
+        bs=m[mat].node_tree.nodes.get('Principled BSDF')
+        base=bs.inputs['Base Color'].default_value
+        base[0]*=.776
+        base[1]*=.819
+        base[2]*=1.152
