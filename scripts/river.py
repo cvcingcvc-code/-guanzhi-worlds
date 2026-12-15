@@ -1,0 +1,115 @@
+"""Build, save, reload and render the original Jiangnan water lane."""
+import argparse,json,sys,time
+from pathlib import Path
+from studio import bpy,ROOT,capture,sha
+from cinema import frames,save
+from meshkit import V,aim,attach,group
+sys.path.insert(0,str(ROOT/'scenes'))
+from jiangnan.blocks import catalogue,compose
+
+
+SHOTS={
+    'J-water':((-3.21,-15.61,1.62),(.302,4.14,2.378),34.3),
+    'J-high':((-9.11,-16.31,13.34),(.5,4.56,2.733),30.7),
+    'J-cabin':((-3.64,-9.83,1.2),(.767,-3.113,1.217),43.2),
+}
+
+
+def create(opts):
+    if bpy.app.version_string!='4.5.17 LTS':raise RuntimeError(bpy.app.version_string)
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    sc=bpy.context.scene
+    sc.name=opts.id+' · 烟雨江南'
+    sc.render.engine='CYCLES'
+    sc.cycles.device='CPU'
+    sc.render.threads_mode='FIXED'
+    sc.render.threads=4
+    sc.cycles.samples=opts.samples
+    sc.cycles.use_adaptive_sampling=False
+    sc.cycles.max_bounces=opts.bounces
+    sc.cycles.seed=3527
+    sc.cycles.use_animated_seed=False
+    sc.cycles.use_denoising=True
+    sc.cycles.denoiser='OPENIMAGEDENOISE'
+    sc.cycles.sample_clamp_indirect=5.0
+    sc.render.image_settings.file_format='PNG'
+    sc.render.image_settings.color_mode='RGB'
+    sc.render.resolution_percentage=100
+    sc.render.resolution_x=opts.width
+    sc.render.resolution_y=round(opts.width*9/16)
+    sc.render.fps=24
+    sc.frame_start,sc.frame_end=1,168
+    sc.view_settings.view_transform='AgX'
+    sc.view_settings.look='AgX - Medium High Contrast'
+    sc.view_settings.exposure=.214
+    env=group('90 · 天光')
+    sky=bpy.data.worlds.new('雨歇')
+    sky.use_nodes=True
+    sky.node_tree.nodes.get('Background').inputs['Color'].default_value=(.322,.431,.549,1.)
+    sc.world=sky
+    day=attach('斜照',bpy.data.lights.new('暮色','SUN'),env)
+    day.location=(-29,55,48)
+    aim(day,(0,0,0))
+    day.data.energy=1.732
+    day.data.color=(.98,.829,.67)
+    day.data.angle=.391
+    mats=catalogue()
+    compose(sc,opts.revision,mats)
+    cams=group('91 · 分镜')
+    for name,(eye,target,lens) in SHOTS.items():
+        data=bpy.data.cameras.new(name)
+        ob=attach(name,data,cams)
+        data.sensor_width=36
+        data.lens=lens
+        data.clip_start=.067
+        data.clip_end=350.
+        ob.location=eye
+        aim(ob,target)
+    sc.camera=bpy.data.objects[opts.shots[0]]
+    sc['settings']=json.dumps(dict(revision=opts.revision,fps=24,grey=opts.grey),ensure_ascii=False)
+    if opts.grey:
+        from plates import clay
+        clay(sc,[-45.,32.])
+    bpy.context.view_layer.update()
+    return sc
+
+
+def main():
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('out',type=Path)
+    cli.add_argument('shots',nargs='+',choices=list(SHOTS))
+    cli.add_argument('--revision',type=int,default=0)
+    cli.add_argument('--id')
+    cli.add_argument('--frames',default='84')
+    cli.add_argument('--width',type=int,default=608)
+    cli.add_argument('--samples',type=int,default=5)
+    cli.add_argument('--bounces',type=int,default=3)
+    cli.add_argument('--save',action='store_true')
+    cli.add_argument('--grey',action='store_true')
+    opts=cli.parse_args()
+    opts.id=opts.id or f'J{opts.revision:02d}'
+    if len(opts.shots)>1 and opts.save:cli.error('One active camera per archived project')
+    directory=opts.out.resolve()
+    directory.mkdir(exist_ok=False,parents=True)
+    started=time.perf_counter()
+    sc=create(opts)
+    timeline=frames(opts.frames)
+    sc.frame_set(timeline[0])
+    meta=dict(args=sys.argv[1:],scene=sc.name,blender=bpy.app.version_string,build=bpy.app.build_hash.decode(),
+              settings=json.loads(sc['settings']))
+    if opts.save:sc=save(sc,opts,meta,directory)
+    meta['build_seconds']=round(time.perf_counter()-started,3)
+    (directory/'run.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2)+'\n')
+    print('READY',sc.name,meta['build_seconds'],flush=True)
+    with (directory/'frames.jsonl').open('x') as log:
+        for name in opts.shots:
+            sc.camera=bpy.data.objects[name]
+            for f in timeline:
+                if not sc.frame_start<=f<=sc.frame_end:raise ValueError(f)
+                sc.frame_set(f)
+                bpy.context.view_layer.update()
+                stem=name if len(timeline)==1 else f'{name}-{f:04}'
+                capture(sc,directory,stem,log)
+
+
+if __name__=='__main__':main()
