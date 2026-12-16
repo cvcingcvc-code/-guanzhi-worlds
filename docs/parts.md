@@ -163,3 +163,19 @@ node web/tests/parts-drive.mjs build/modules-zip/parts build/test-drive auto
 ~~~
 
 第一次把两次完整 JSON 直接比较时，缩放比例和角度相同，但一次还在拖动分辨率，另一次已恢复高清。改成等待画布复原后，CSS 大小的截图仍出现过最大 1 级、平均 0.0172 级的颜色差，同时几个静态资源请求的先后顺序有变化。保留截图并增读画布原始 1080 × 1044 RGBA。本次[源目录](../evidence/web/parts/release/input.json)与[从成包解压后的目录](../evidence/web/parts/release/zip-input.json)原生像素 SHA-256 相同。两次触控姿态、缩放、错误、回退资源集合一致，本次三幅[合成截图](../evidence/web/parts/release/composite.json)也一致。复测以画布和姿态为准，截图记录浏览器当时的合成结果。
+
+### 旋转与拆合的独立实测
+
+[三轮数据](../evidence/web/parts/release/speed.json)来自 Chromium 156、四核配额，软件绘制，环回 HTTP，新浏览器上下文。先打开一件展品并读回画布。随后转动 24 次，再用滑杆逐次移到 24 个不同的分层时点。每次等待新帧并同步读像素。分别取三轮的中位数。字节数为初次请求的所有响应体总量，含脚本、字体、图标与当前模型等，不含 HTTP 头。
+
+|视口与展品|请求体积 B|首幅 ms|旋转 fps|旋转 P95 ms|拆合 fps|拆合 P95 ms|
+|---|---:|---:|---:|---:|---:|---:|
+|1440 × 900 明间|2,727,139|570.5|15.84|86.1|12.86|98.5|
+|390 × 844 篷船|2,123,943|364.5|58.55|19.1|45.27|24.1|
+
+明间第一轮到达 1,635.1 毫秒，另外两次为 570.5 和 485.8 毫秒。桌面大幅操作时不够流畅，保留交互时降采样、停稳后复原。两行展品、视口和起始姿态都不同，像素比均为 1，不支持推断不同设备的相对性能。与六镜测试的触屏模拟条件也不同。见[完整范围和散列](../evidence/web/parts/release/speed-summary.json)。
+
+~~~bash
+node web/tests/parts-rate.mjs build/modules build/rate.json desk,pocket auto 24 3
+python3 web/tools/parts_report.py build/rate.json evidence/web/parts/package.json build/rate-summary.json
+~~~
