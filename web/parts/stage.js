@@ -1,4 +1,5 @@
-import {Box3,DataTexture,EquirectangularReflectionMapping,FloatType,RGBAFormat,PCFShadowMap,NeutralToneMapping,DirectionalLight,Group,HemisphereLight,MeshStandardMaterial,
+import {studio} from './studio.js'
+import {Box3,CompressedCubeTexture,HalfFloatType,LinearSRGBColorSpace,LinearMipmapLinearFilter,LinearFilter,RGBAFormat,PCFShadowMap,NeutralToneMapping,DirectionalLight,Group,HemisphereLight,MeshStandardMaterial,
  OrthographicCamera,Scene,Vector3,WebGLRenderer} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'meshoptimizer/decoder'
@@ -48,29 +49,37 @@ export function releaseStudy(rig){
   for(const [mesh,m] of rig.palette){mesh.geometry.dispose();m.dispose()}
   rig.palette.clear()
 }
-// Two fabric frames and a long overhead light. This texture never leaves the browser.
-function studio(){
-  const w=256,h=w/2,rgba=new Float32Array(w*h*4)
-  for(let j=0;j<h;j++){
-    const lat=((j+.5)/h-.5)*Math.PI,y=Math.sin(lat)
-    for(let i=0;i<w;i++){
-      const lon=((i+.5)/w-.5)*2*Math.PI
-      const x=Math.cos(lon)*Math.cos(lat),z=Math.sin(lon)*Math.cos(lat)
-      const floor=.045+.19*Math.max(0,y)
-      const late=x>.36&&z>.38&&y>-.18&&y<.79?4.6:0
-      const sky=y>.7&&z<-.12?1.9:0
-      const cool=x<-.6&&z<.04&&z>-.52&&y>-.23?5.2:0
-      rgba.set([floor+late+sky+.7*cool,floor+.94*late+sky+.86*cool,floor+.84*late+sky+cool,1],(j*w+i)*4)
-    }
+// Cube mip levels use the roughness convention of the pinned Three.js r187.
+export async function studioCache(url){
+  if(!('DecompressionStream' in globalThis))return null
+  try{
+    const res=await fetch(url)
+    if(!res.ok)throw Error('Missing prefiltered light')
+    const bin=await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+    if(bin.byteLength!==262080)throw Error('Incomplete prefiltered light')
+    let pos=0
+    const faces=Array.from({length:6},()=>({
+      width:64,height:64,mipmaps:[64,32,16,8,4,2].map(width=>{
+        const data=new Uint16Array(bin,pos,width*width*4)
+        pos+=data.byteLength
+        return {width,height:width,data}
+      })
+    }))
+    const map=new CompressedCubeTexture(faces,RGBAFormat,HalfFloatType)
+    map.minFilter=LinearMipmapLinearFilter
+    map.magFilter=LinearFilter
+    map.colorSpace=LinearSRGBColorSpace
+    map.isPMREMTexture=true
+    map.needsUpdate=true
+    return map
+  }catch(e){
+    console.warn(e)
+    return null
   }
-  const map=new DataTexture(rgba,w,h,RGBAFormat,FloatType)
-  map.mapping=EquirectangularReflectionMapping
-  map.needsUpdate=true
-  return map
 }
 
 export class Stage{
-  constructor(canvas){
+  constructor(canvas,cached=null){
     this.renderer=new WebGLRenderer({canvas,alpha:true,antialias:true,preserveDrawingBuffer:true})
     this.scene=new Scene()
     this.renderer.toneMapping=NeutralToneMapping
@@ -80,7 +89,8 @@ export class Stage{
     this.shadowKey=null
     this.scene.environmentIntensity=.48
     const ext=this.renderer.extensions
-    if(ext.has('EXT_color_buffer_float')&&ext.has('OES_texture_float_linear'))this.scene.environment=studio()
+    if(cached)this.scene.environment=cached
+    else if(ext.has('EXT_color_buffer_float')&&ext.has('OES_texture_float_linear'))this.scene.environment=studio()
     this.camera=new OrthographicCamera(-1,1,1,-1,.05,230)
     this.clay=new MeshStandardMaterial({color:'#bdb7a9',roughness:.88,side:2,vertexColors:true})
     this.mount=new Group()
@@ -97,7 +107,7 @@ export class Stage{
     this.key.shadow.mapSize.setScalar(1536)
     this.key.shadow.radius=2.9
     this.key.shadow.bias=-.00018
-    add(0xe3eaff,.37,-4,1,2)
+    this.fill=add(0xe3eaff,.37,-4,1,2)
     add(0xe7edff,.83,-4,5,-5)
     this.width=0
     this.height=0
@@ -106,6 +116,11 @@ export class Stage{
   install(rig){
     this.mount.clear()
     this.mount.add(rig.scene)
+    const boat=rig.layers.length===7
+    this.fill.position.set(...(boat?[4.4,3.5,2.65]:[-4,1,2]))
+    this.fill.intensity=boat ? 2.3 : .37
+    this.key.intensity=boat ? 2.25 : 3.05
+    this.scene.environmentIntensity=boat ? .65 : .48
     this.rig=rig
     this.shadowKey=null
     for(const mesh of rig.palette.keys())mesh.castShadow=mesh.receiveShadow=true

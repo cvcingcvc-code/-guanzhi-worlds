@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f0e7">
+  <title>一间殿 · 构件拆装 | 观止·山河</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./parts.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="orbit" viewBox="0 0 24 24"><path d="m5 14 3 4-4 1M8 18C-1 16 0 9 8 7m8 0c9 2 8 9-1 11M10 4h4l2 9H8Z"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10c2-8 15-8 16 1 1 9-11 12-15 5M4 4v6h6"/></symbol>
+    <symbol id="in" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8Z" fill="currentColor"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="all" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5Zm1 5 9 4 9-4M3 17l9 4 9-4"/></symbol>
+    <symbol id="front" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4v11l-9 4-9-4ZM3 7l9 4 9-4m-9 4v11"/></symbol>
+  </svg>
+  <header>
+    <span class="wordmark"><img width="29" height="32" alt="" src="./mark.svg">观止·山河</span>
+    <nav aria-label="展品切换">
+      <button type="button" data-id="bay" aria-pressed="true">一间殿</button>
+      <button type="button" data-id="boat" aria-pressed="false">一叶舟</button>
+    </nav>
+    <a id="return" hidden href="../#making"><svg aria-hidden="true"><use href="#arr"/></svg>回到展页</a>
+    <span id="folio">构件拆装</span>
+  </header>
+  <main>
+    <section class="sheet" aria-label="模型观察">
+      <div class="upper">
+        <p id="scene">承霁殿 · 前檐明间</p>
+        <div class="finish" role="group" aria-label="表面">
+          <button type="button" data-finish="color" aria-pressed="true">原色</button>
+          <button type="button" data-finish="clay" aria-pressed="false">灰模</button>
+        </div>
+      </div>
+      <div id="viewer">
+        <canvas tabindex="0" aria-label="转动模型。方向键旋转，按住 Shift 平移，加减号缩放，R 复位。" aria-describedby="hint"></canvas>
+        <img id="poster" hidden alt="">
+        <div id="load" role="status" aria-live="polite">正在打开构件</div>
+      </div>
+      <div class="tools">
+        <p id="hint"><svg aria-hidden="true"><use href="#orbit"/></svg><span>拖动旋转 · 滚轮缩放</span></p>
+        <div class="cameras" role="group" aria-label="视角">
+          <button type="button" id="face" title="转到正面" aria-label="转到正面"><svg aria-hidden="true"><use href="#front"/></svg></button>
+          <button type="button" id="minus" title="缩小" aria-label="缩小"><svg aria-hidden="true"><use href="#out"/></svg></button>
+          <button type="button" id="plus" title="放大" aria-label="放大"><svg aria-hidden="true"><use href="#in"/></svg></button>
+          <button type="button" id="reset" title="复位" aria-label="复位"><svg aria-hidden="true"><use href="#reset"/></svg></button>
+        </div>
+      </div>
+      <div class="motion">
+        <button type="button" id="playback"><svg aria-hidden="true"><use href="#play"/></svg><span>拆开</span></button>
+        <label for="timeline">合</label>
+        <input id="timeline" type="range" min="7" max="42" value="7" step=".1" aria-label="构件分离程度">
+        <label for="timeline">分</label>
+        <button type="button" id="assembled" hidden><svg aria-hidden="true"><use href="#all"/></svg>返回整体</button>
+      </div>
+    </section>
+    <section class="guide" aria-labelledby="title">
+      <div class="intro" aria-live="polite" aria-atomic="true">
+        <p class="issue"><span id="world">雪落京华</span><span id="page">壹</span></p>
+        <h1 id="title">一间殿</h1>
+        <p id="story"></p>
+      </div>
+      <div class="contents">
+        <div class="contents-head"><h2>构件目录</h2><button id="together" aria-pressed="true" type="button">看整体</button></div>
+        <ol id="families"></ol>
+      </div>
+    </section>
+  </main>
+  <noscript>请开启 JavaScript 以使用三维拆装。</noscript>
+</body>
+</html>

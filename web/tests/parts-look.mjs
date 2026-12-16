@@ -16,7 +16,8 @@ const code=(await build({stdin:{contents:source,resolveDir:resolve('web/parts'),
 const test=new Map([['/test.html','<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><style>body{margin:0;background:#f2efe6}canvas{display:block}</style><canvas></canvas>'],['/stage.js',code]])
 const server=await local({directory:target,files:test})
 const browser=await launch()
-const report={browser:browser.version(),stage:sha(source),images:{},entries:{}}
+const ratio=Number(process.env.GZ_DENSITY??1)
+const report={ratio,browser:browser.version(),stage:sha(source),images:{},entries:{}}
 try{
  const p=await browser.newPage({viewport:{width:900,height:940}})
  const errors=diagnostics(p)
@@ -51,16 +52,16 @@ try{
            [['whole',7,null],['open',42,null],['ribs',7,4],['roof',24,5],['lantern',42,3]]
    for(const [key,frame,layer] of plan){
       const label=name+'-'+key
-      const detail=await p.evaluate(({frame,layer,name})=>{
+      const detail=await p.evaluate(({frame,layer,name,ratio})=>{
         const width=name==='bay'&&layer==null?560:744
         const height=layer==null?768:480
         canvas.style.width=width+'px'
         canvas.style.height=height+'px'
-        st.resize(width,height)
+        st.resize(width*ratio,height*ratio)
         st.draw(frame,layer)
         const stats=st.renderer.info.render
         return {width,height,triangles:stats.triangles,calls:stats.calls,err:st.renderer.getContext().getError()}
-      },{frame,layer,name})
+      },{frame,layer,name,ratio})
       assert.equal(detail.err,0)
       assert(detail.triangles>0)
       const shot=await p.locator('canvas').screenshot({path:join(out,label+'.png')})

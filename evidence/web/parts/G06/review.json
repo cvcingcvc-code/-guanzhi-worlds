@@ -1,0 +1,72 @@
+{
+ "browser": "156.0.8078.79",
+ "stage": "843ec17e905f4615c8041a427cca34a7570c31314519dfbb99865239bd5543b2",
+ "images": {
+  "boat-whole": {
+   "width": 744,
+   "height": 768,
+   "triangles": 174942,
+   "calls": 52,
+   "err": 0,
+   "sha256": "7f77c6c22ffebb9af0b5a51dac45f1e374e3ca31dcc63f2bcf0e83f1983be034",
+   "frame": 7,
+   "layer": null
+  },
+  "boat-open": {
+   "width": 744,
+   "height": 768,
+   "triangles": 349860,
+   "calls": 102,
+   "err": 0,
+   "sha256": "a363a57fb486dc1e15bae97c2e51913f75d33e78007ad9ecab0dc663e7238082",
+   "frame": 42,
+   "layer": null
+  },
+  "boat-ribs": {
+   "width": 744,
+   "height": 480,
+   "triangles": 134968,
+   "calls": 16,
+   "err": 0,
+   "sha256": "181b11cf311c7ea2b9af1d3a88554b143093e9ebcdfba3f8eb1e020b32f76887",
+   "frame": 7,
+   "layer": 4
+  },
+  "boat-roof": {
+   "width": 744,
+   "height": 480,
+   "triangles": 35712,
+   "calls": 10,
+   "err": 0,
+   "sha256": "f5d6a013dcf5a8e05341c2f97489f1df58f46fb39c3e1fb61e5fd9d315fe648e",
+   "frame": 24,
+   "layer": 5
+  },
+  "boat-lantern": {
+   "width": 744,
+   "height": 480,
+   "triangles": 23468,
+   "calls": 24,
+   "err": 0,
+   "sha256": "b7022a53714903b5c3c66370fe5e0caf8646ac1f75887054670a2b75f43aa3fa",
+   "frame": 42,
+   "layer": 3
+  }
+ },
+ "entries": {
+  "boat": {
+   "labels": [
+    "01 船壳与铆钉",
+    "02 舱骨与舷边",
+    "03 脚板与横凳",
+    "04 缆桩与提灯",
+    "05 弯弓与系帘",
+    "06 黑油篾席与里衬",
+    "07 长橹与舵枕"
+   ],
+   "max_axis_motion_error_m": 2.384185791015625e-07,
+   "sha256": "f82527accc93fb70c39769c882706300b42504f2f4b54783d5fe16f916716acb",
+   "frames": 48
+  }
+ }
+}

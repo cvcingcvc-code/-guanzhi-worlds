@@ -42,3 +42,28 @@ cmp build/parts-asset/bay.glb web/parts/assets/bay.glb
 cmp build/parts-asset/boat.glb web/parts/assets/boat.glb
 GZ_RAW=build/parts-source node web/tests/parts-look.mjs build/parts-asset build/parts-views
 ~~~
+
+## 第二次五轮复盘 · G06–G10
+
+| G06 舟篷侧光 | G07 细线 | G09 展开入场 |
+|---|---|---|
+| ![船头](../evidence/web/parts/G06/boat-whole.png) | ![梁上金线](../evidence/web/parts/G07/bay-whole.png) | ![在竖屏展开船骨](../evidence/web/parts/G09/pocket-start.png) |
+
+1. [G06](../evidence/web/parts/G06/review.json) 对着油篾看，外侧死黑、脚板有一层浅紫反光、船体和水线难分。移开正对着脚板的补光，改在油篾外侧，弧面亮带回来。船壳底部仍然很深。保留殿与舟各自独立的灯位。
+2. [G07](../evidence/web/parts/G07/review.json) 窄金线和弓架斜杆有锯齿，端面花饰有断笔，弓顶绳头发虚。按原 CSS 尺寸，以 1.5 倍缓冲再看。金线和细杆稳定些，代价是像素约 2.25 倍。用于停止操作后的细看，设置总像素上限。
+3. [G08](../evidence/web/parts/G08/review.json) 把分散测试页合并成[可切换的结构页](../evidence/web/parts/G08/desk-start.png)。石青底目录、浅纸背景与展页同色。初版[竖屏](../evidence/web/parts/G08/pocket-start.png)的船只占一小条，[矮横屏](../evidence/web/parts/G08/wide-start.png)的控制条在下方，亮灯前还要等一段时间。先解决竖屏的构图。
+4. [G09](../evidence/web/parts/G09/review.json) 当画布高宽比达到 0.84，乌篷船以第 42 帧入场，船肋和篷面同时可读，能从[单独的篾席](../evidence/web/parts/G09/pocket-layer.png)回到展开状态。尚有首帧慢、全景旋转慢和矮屏折行三项。下一项先处理首屏成本。
+5. [G10](../evidence/web/parts/G10/review.json) 在云端 WebGL2 把同两片柔光和顶光做成[六级半浮点反射](../evidence/web/parts/G10/studio.json)。每一级四乘四取均值，保留六面方向和粗糙度对应，gzip 后共 63,933 字节。逐像素比较[相同画布](../evidence/web/parts/G10/pairs.json)，五种尺寸的 RGB 通道平均绝对差均小于 0.35 级，99 分位不大于 3 级。船席暗面有少量变化。保留小贴图和无解压支持时现算的入口。构建命令在根目录执行。
+
+~~~bash
+node web/tools/parts_light.mjs build/studio-cache
+cmp build/studio-cache/studio.bin web/parts/assets/studio.bin
+node web/tools/parts_site.mjs build/parts-site build/parts-files.json
+node web/tests/parts.mjs build/parts-site build/parts-report
+~~~
+
+[早版界面源码](../evidence/web/parts/G08/source.json)与[竖屏调整](../evidence/web/parts/G09/source.json)包含 G06 以来共享的立体棚灯和操作文件。重看 G06、G07 用其中的 stage.js，G06 仅看舟，G07 设置 GZ_DENSITY=1.5。新旧入口共用原始 GLB。
+
+### 负载诊断
+
+[在三项 Cycles 同时进行时](../evidence/web/parts/G10/shared.json)，Chromium SwiftShader 的 390 × 844 窄屏视口在每次提交后同步读一像素。首次可读约 20.23 秒，6 次旋转约 0.16 帧每秒、6 次拆分约 0.13 帧每秒。样本极短，运行器还在分时。这个测试能排除仅靠更换灯光就足以流畅操作的假设。保留 WebGL2 棚拍模式，继续试验软件环境下的几何绘制。硬件显卡和真机手机速度待单独实测。
