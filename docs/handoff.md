@@ -244,3 +244,16 @@ cmp build/recount.json build/measure-release/desktop-summary.json
 ```
 
 [计算脚本](../web/tools/visit_report.py)重算首个可见像素的等待时间、连续 24 个间隔的帧率和第 95 百分位帧时。按资源计时记录，把三维资产、单独的静帧封面、所有响应传输量分开核对。回访若命中缓存，响应体尺寸仍存在，而传输量可以为零。不混用不同引擎、不同脚本、不同清单或重复的记录。仅在复核旧版本时加 `--historical`，历史结果不进入成片汇总。
+
+## 从新环境取回放映和剪辑
+
+在现有云端功能分支根目录运行。只恢复四轨文件可直接使用[小型时间线归档](edit.md#原样恢复剪辑文件)。连同正式网页、四份制作工程、答辩与求职放映一起准备时用以下命令。需系统 Python 的 PyMuPDF、Pillow、Node.js 22 以上、npm、FFprobe、zstd 和 Git。用上面验证的工具版本才能逐位比较同一份制版结果。恢复已有媒体无需启动 Cycles。
+
+~~~bash
+scripts/reissue.sh build/rehydrate --prepare
+python3 build/rehydrate/projection/serve.py
+~~~
+
+`--prepare` 安装缺少的网页依赖，校验 GLB 与贴图，生成 `web/exhibition/` 和放映目录，独立复开所需的三份拆件和 J149P 展板工程，组装剪辑目录。这里的放映目录供测试讲稿和同页交互。整站和完整 ZIP [另见交付](../showcase/delivery/)。只绑定环回地址，退出服务后可继续制包。
+
+在无工作副本构建产物的独立目录用 `git archive` 取出已提交材料。首次手选归档缺少 `evidence/web/flock/flock.json`，构建明确报错。补取相同提交中跟踪的该项，使用 npm 锁文件重装依赖。另用独立对象库作为 Git 读取来源，取回 J45 与四个交付用工程。从已有 PDF 和讲稿重新生成 32 个放映页面，从五件原稿和七份媒体装配可移位的时间线。复核重建的展页、放映、剪辑三个目录与首次制作时各自的文件名和全部字节，均相同。普通恢复直接使用完整检出。不要删掉证据目录来减少检出体积。

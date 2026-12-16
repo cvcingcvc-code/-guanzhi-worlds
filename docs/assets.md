@@ -106,3 +106,7 @@ J34 的“听雨桥”沿用同一来源和许可。题额的正反两面按各�
 浏览器代码使用 [Three.js 0.187.0](https://github.com/mrdoob/three.js) 读 GLB、处理镜头变换和 WebGL2 绘制，[meshoptimizer 1.3.0](https://github.com/zeux/meshoptimizer) 做网格简化、压缩与浏览器解码。版本锁定在 [package-lock](../web/package-lock.json)，安装时禁用生命周期脚本。两者 MIT 许可全文见[组件声明](../web/THIRD_PARTY.md)。[Web 实测](realtime.md)保留实际构建与图像对照。Wasm 光栅器由本项目的 [C 源码](../web/tools/span.c) 编译。浏览器不用远程 CDN，不引入第三方模型、贴图库、画作或配乐。
 
 [展示站](exhibition.md)标题沿用题额字库的第 2 号字面（从 0 起，简体中文），用系统 fontTools 4.61.1 选取页面需要的字符，去 hint，重命名为 Guanzhi Title，保留版权和 SIL OFL 1.1 许可说明，转成 WOFF。原字体文件没有随站点分发。子集随附[完整许可](../web/THIRD_PARTY.md)，源摘要与导出摘要见[字形记录](../evidence/web/lettering.json)。正文和交互控件由设备字库排版。印形标记为本项目原创 SVG，用三条屋脊和水纹标识两个场景。
+
+## P9 · 水边展板与声画
+
+[舟子、竹笠、握姿与题额两侧的莲纹](../scenes/jiangnan/portrait.py)使用自定截面、曲线、材料和原场景骨架关系。没有扫描人像、第三方角色或现成纹样。桥名仍取原来的三个题字。画面上的章名和落款用[分镜题字](../scripts/film_titles.py)生成，字面同上，片内分发的是像素。展板和两本演示文稿使用 Noto Serif CJK SC 与 Noto Sans CJK SC，字库许可与子集方法见[声明](../web/THIRD_PARTY.md)。PDF 的字形嵌入按实测报告记录。配乐、风和水的声音在[声场脚本](../scripts/soundscape.py)中合成，[45 秒无损原声与采样检查](music.md)可回读。未从网络取用现成音乐与效果音。
