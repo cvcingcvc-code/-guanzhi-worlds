@@ -6,6 +6,8 @@
 
 ## 变更与反馈记录
 
+- 2026-12-16 · [PR #1](https://github.com/cvcingcvc-code/-guanzhi-worlds/pull/1) 按项目发起人要求将双景作品与源码集中到 `main`。新增[看图讲解](../showcase/README.md)和[源码导读](../scenes/README.md)，保留原路径、制作分支与独立的工程归档。
+
 - [V1.0](https://github.com/cvcingcvc-code/-guanzhi-worlds/tree/e486504d25b43b9005e6241f24064b3ea333fbd6) 确立双景与作品集目标。S02 用户未验收，保留对照。[V1.1](https://github.com/cvcingcvc-code/-guanzhi-worlds/tree/60039ebb20aa70cf1d0d92b080fa42eea21c5b20) 转向中轴群殿，P1 远程复开已完成。
 - [V2.0 总纲原文](roadmap-v2.md) · [完整版本](https://github.com/cvcingcvc-code/-guanzhi-worlds/tree/6edf358ad651d03b261fde741672632c853bc483)。P2 已有[三机位与实图](imperial-review.md)，S01–S05 用过五次修改，历史数字留档。
 - V3.0 用户认可 S05《万重宫阙》皇城规模、皇家建筑方向，机位可自主调整，继续提高质量。解除总次数和等回复约束，阶段和评审节奏以下文为准。保留其他质量目标、历史交付目标和安全边界。此项不代表任何成片已获用户验收。

@@ -1,6 +1,8 @@
 # 观止·山河 · V3.0 接续点
 
-2026-12-16 · P3 至 P9 的两景成片、工程、网页与毕业材料已完成云端自验。用户确认了 S05 的皇城方向，成片尚未由用户验收。[草稿 PR #1](https://github.com/cvcingcvc-code/-guanzhi-worlds/pull/1) · [长期规则](AGENTS.md) · [历次修改与反馈](docs/roadmap.md) · [上一版详细进度](https://github.com/cvcingcvc-code/-guanzhi-worlds/blob/8c420bb26b48f57a3239590881685a6cb272eeae/PROJECT_STATE.md)
+2026-12-16 · P3 至 P9 的两景成片、工程、网页与毕业材料已完成云端自验。用户确认了 S05 的皇城方向，成片尚未由用户验收。[PR #1](https://github.com/cvcingcvc-code/-guanzhi-worlds/pull/1) · [长期规则](AGENTS.md) · [历次修改与反馈](docs/roadmap.md) · [上一版详细进度](https://github.com/cvcingcvc-code/-guanzhi-worlds/blob/8c420bb26b48f57a3239590881685a6cb272eeae/PROJECT_STATE.md)
+
+浏览作品从 [main 首页](README.md)进入。查看[作品与讲解](showcase/README.md)或[建模源码导读](scenes/README.md)无需下载工程。
 
 ## 当前保留版
 
@@ -11,8 +13,8 @@
 
 ## 下一次操作
 
-1. 按[恢复说明](docs/handoff.md)核对已授权的云端实例、工作区和分支 `codex/snow-courtyard`。检查 `git status -sb` 与活动任务，运行 `python3 scripts/check_show.py` 复验媒体。只做普通推送，保持草稿，不合并、不公开部署。
-2. 放映时在解压的 `guanzhi-portfolio/` 中运行 `python3 serve.py`。同一云端从 `/screen/` 演示答辩，从 `/exhibition/` 展示作品。新检出中如需重建作品包，在功能分支根目录运行 `scripts/reissue.sh build/resumed`，指定未占用的路径。无需重渲动画。
+1. 按[恢复说明](docs/handoff.md)核对云端实例、工作区、分支与活动任务。完整检出 `main` 后可在根目录运行 `python3 scripts/check_show.py` 复验媒体。制作分支 `codex/snow-courtyard` 保留给归档脚本及托管渲染。PR #1 的合并授权仅适用于本次整理，后续合并或公开部署另行确认。
+2. 放映时在解压的 `guanzhi-portfolio/` 中运行 `python3 serve.py`。同一云端从 `/screen/` 演示答辩，从 `/exhibition/` 展示作品。新检出中如需重建作品包，在仓库根目录运行 `scripts/reissue.sh build/resumed`，指定未占用的路径。无需重渲动画。
 3. 收到改图或剪辑意见后，按镜头和时间码定位。例如 `scripts/setup-cloud.sh S85 J149P` 只加取两份展板工程。另存改动，先同条件局部对照，确认收益后再更新受影响的输出和清单。每五次实图迭代复盘后继续。保留[京华](docs/production.md)、[江南](docs/jiangnan.md)与[埠头](docs/cove.md)的对照。
 
 ## 验证边界

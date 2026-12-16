@@ -1,6 +1,6 @@
 # 《观止·山河》长期项目规则 V3.0
 
-2026-12-15 起执行[自主持续制作总纲](docs/roadmap.md)。先看 [PROJECT_STATE.md](PROJECT_STATE.md)、[创作方向](docs/vision.md)、[恢复入口](docs/handoff.md)，核对未提交改动、分支、版本、草稿 PR #1、云端身份和授权。main 只有说明，作品在 codex/snow-courtyard。使用现有检出，不自行另建 worktree。
+2026-12-15 起执行[自主持续制作总纲](docs/roadmap.md)。先看 [PROJECT_STATE.md](PROJECT_STATE.md)、[创作方向](docs/vision.md)、[恢复入口](docs/handoff.md)，核对未提交改动、分支、版本、相关 PR、云端身份和授权。作品入口为 `main` 的 [README](README.md)，制作分支为 `codex/snow-courtyard`。使用现有检出，不自行另建 worktree。
 
 - 用户确认 S05 皇城方向，授权自主取舍 A、B2、C 并进入 P3。方向确认和成片验收分别记。V2.0 的 5/5、等用户美术确认、阶段暂停、旧阶段编号自此失效。V3.0 每五次视觉修改复盘一次，立即继续，无预设总次数。随时吸收新反馈，保护验证有效的成果。
 - 按 P3 皇家建筑 → P4 材质环境 → P5 光影天气 → P6 静帧与运镜 → P7 江南 → P8 双景 Web → P9 答辩与求职推进。自主评审、实图对照、保存工程、提交、回读验证、更新进度和草稿 PR 后直接进入下一项。先做一个完整开间，验证近景和主镜头后再复用。

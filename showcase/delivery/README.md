@@ -21,7 +21,7 @@
 
 ### 按需重建与复核
 
-从功能分支完整检出，在授权云端运行。先按[环境说明](../../docs/handoff.md#从新环境取回放映和剪辑)准备 Node.js 22 或更新版、npm、Git、zstd、FFprobe、系统 Python 3.12、Pillow 和 PyMuPDF。需能读取存档分支。用空闲的新路径，保留原件。
+在授权云端完整检出 `main` 后运行。先按[环境说明](../../docs/handoff.md#从新环境取回放映和剪辑)准备 Node.js 22 或更新版、npm、Git、zstd、FFprobe、系统 Python 3.12、Pillow 和 PyMuPDF。需能读取存档分支。用空闲的新路径，保留原件。
 
 ```bash
 python3 scripts/check_show.py
@@ -64,7 +64,7 @@ cmp "$out/editor/timeline.jpg" showcase/films/edit/timeline.jpg
 
 解压后，在 `guanzhi-scenes/` 内运行 `sha256sum -c SHA256SUMS`。已验证 15 项摘要并在解压副本中重放全部工程，11 处原始静帧与六条运镜的 1,008 个时间点通过。回执与[归档前的结果](../editable/poses.json)逐字节一致。此步骤检查静帧档案、场景、相机及其参数，无需重渲整片。Blender 在退出时报告两个未释放的小块，合计 0.000015 MB，退出码为 0。详见[恢复记录](../../docs/handoff.md)。
 
-需要从 Git 的原始快照重新制包时，从功能分支根目录运行以下命令。保留原件，用新目录输出。
+需要从 Git 的原始快照重新制包时，从仓库根目录运行以下命令。保留原件，用新目录输出。
 
 ```bash
 scripts/setup-cloud.sh

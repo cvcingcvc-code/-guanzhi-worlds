@@ -1,47 +1,42 @@
 # 观止·山河　Guanzhi Worlds
 
-[观看 45 秒合辑](showcase/films/reel/guanzhi.mp4)　·　[24 秒制作拆解](showcase/films/making/process.mp4)　·　[精选静帧](showcase/stills/)　·　[作品集 PDF](showcase/portfolio/portfolio.pdf)　·　[交付与恢复](showcase/delivery/)
+AI 辅助的国风三维场景设计与交互展示。用六个镜头，走过《雪落京华》和《烟雨江南》。
 
-冬日的皇城里，一队雁飞过正殿。视线越过宫门和三座桥，停在檐下一盏灯前。换到江南，茶烟后面的灯光慢慢清晰，一条乌篷船从桥洞里划了出来。
+**[45 秒双景成片](showcase/films/reel/guanzhi.mp4)　·　[24 秒制作拆解](showcase/films/making/process.mp4)　·　[建模源码导读](scenes/README.md)　·　[作品集 PDF](showcase/portfolio/portfolio.pdf)**
 
-![雪落京华，晨光照进承霁殿](showcase/stills/snow/Aprint/A-rise.png)
+一队雁飞过雪后的皇城，镜头从重重宫门推向檐下的一盏灯。转到江南，焦点从茶壶移向窗外，一条挂着灯的乌篷船从桥洞里划出来。
 
-![烟雨江南，从东廊看柳树、石桥和船灯](showcase/stills/river/J133print/J-stern.png)
+| 雪落京华 · 万重宫阙 | 烟雨江南 · 东廊听雨 |
+|:---:|:---:|
+| [![雁群飞过雪后皇城，三座石桥通向承霁殿](web/assets/snow/axis.webp)](showcase/stills/snow/Aprint/A-rise.png) | [![乌篷船经过听雨桥，船灯映在水巷里](web/assets/river/stern.webp)](showcase/stills/river/J133print/J-stern.png) |
 
-## 六个镜头
+两处场景用 **Blender 和 Python** 程序化建模，由 **Cycles** 逐帧渲染。在 **Three.js** 网页版里，可以切换机位、调节雨雪，还能拆看宫殿明间和乌篷船。
 
-两处原创三维空间，Blender Cycles 逐帧渲染。单镜各 7 秒，1280 × 720，每秒 24 帧。合辑含原创立体声和 3 秒落款。[镜头与声音](docs/edit.md)　·　[单镜原色、调色与回看](showcase/films/)　·　[工程和相机](showcase/editable/)
+成片为 1280 × 720、24 帧每秒，含原创立体声。如果 GitHub 没有显示播放器，可[直接下载成片（34 MB）](showcase/films/reel/guanzhi.mp4?raw=true)，或先看[六镜画面](showcase/films/reel/sequence.jpg)。
 
-|雪落京华|烟雨江南|
+## 从哪里看起
+
+- **介绍作品**　[看图讲解与六个镜头](showcase/README.md) · [一分钟介绍与答辩问答](docs/interview.md) · [双景展板](showcase/panels/panels-overview.jpg)
+- **学习建模**　[宫殿木构](scenes/v3/carpentry.py) · [乌篷船](scenes/jiangnan/skiff.py) · [灰模与成品对照](showcase/breakdown/) · [材质试验](docs/materials.md)
+- **查看制作过程**　[京华的建筑与光影](docs/production.md) · [江南的水巷与行船](docs/jiangnan.md) · [运镜与剪辑](docs/edit.md) · [风雨与配乐](docs/music.md)
+- **体验三维交互**　[双景组件 ZIP](showcase/web/guanzhi-viewer.zip) · [构件拆装 ZIP](showcase/web/guanzhi-parts.zip) · [网页接入说明](web/README.md) · [实测与限制](docs/realtime.md#正式双景六镜的连续读回)
+
+## 代码和工程
+
+| 目录 | 内容 |
 |---|---|
-|[万重宫阙](showcase/films/A/snow-a.mp4)　缓进中轴，看雁飞过屋脊|[隔水问茶](showcase/films/J90/river-tea.mp4)　从壶身刻柳转焦到窗外|
-|[风雪长廊](showcase/films/B/snow-b.mp4)　越过近檐，远殿在风雪中显现|[桨声过拱](showcase/films/J134/river-arch.mp4)　随船靠近听雨桥|
-|[檐下灯](showcase/films/C/snow-c.mp4)　贴近廊柱、彩作和铜炉|[东廊听雨](showcase/films/J133/river-stern.mp4)　退向岸边，等船靠近|
+| [scenes/](scenes/) | 三维建模、材质、天气与动画，先看[皇城](scenes/v3/palace.py)或[江南](scenes/jiangnan/develop.py) |
+| [scripts/](scripts/) | [雪景制作](scripts/studio.py)、[江南制作](scripts/river.py)、[音轨合成](scripts/soundscape.py)与[成片剪辑](scripts/reel.py) |
+| [web/](web/) | [三维组件](web/src/index.ts)、[展示站](web/site/)与[嵌入示例](web/example.js) |
+| [showcase/](showcase/) | 成片、高清静帧、展板、演示文稿和可编辑工程索引 |
+| [docs/](docs/) · [evidence/](evidence/) | 设计依据、制作手记、版本快照清单、试渲图与验证记录 |
 
-|雪下的琉璃|窗前的紫砂|
-|---|---|
-|[![引凤与琉璃](showcase/stills/snow/D/D-sky.png)](docs/materials.md)|[![隔水问茶](showcase/stills/river/J83print/J-after.png)](docs/motion-river.md)|
-|[![檐下灯](showcase/stills/snow/C/C-lantern.png)](docs/structure.md)|[![水巷回望](showcase/stills/river/J139Pprint/J-porcelain.png)](docs/cove.md)|
+**只看作品无需克隆仓库。** 要打开 Blender 工程，请按[十二份工程索引](showcase/editable/)选取镜头，从归档快照恢复。大型工程包和原始帧序列另行保存，[交付清单](showcase/delivery/)列出了各包的内容与恢复方法。
 
-## 看作品怎样做成
+## 创作与引用
 
-- **京华**　先在一个开间里做板瓦、筒瓦、斗栱和隔扇。再沿中轴组织宫墙、重檐、御阶与群殿。[从 S05 到成片](docs/production.md)　·　[运镜与飞雪检查](docs/motion.md)　·　[近看檐下彩作](showcase/stills/snow/P2/C-plaque.png)
-- **江南**　沿弯河安排茶席、石桥和埠头。水纹从船身和入水的橹叶处展开。[造景与行船](docs/jiangnan.md)　·　[逆光与树梢](docs/air.md)　·　[过桥亮斑的改动](docs/motion-river.md#桨声过拱--七段合成七秒)　·　[舟子与桥刻](docs/cove.md#听雨桥与握橹--j145j149)
-- **制作证据**　[灰模对照](showcase/breakdown/)　·　[结构装配](docs/structure.md)　·　[同形材质试件](docs/materials.md)　·　[剪辑与复剪](docs/edit.md)　·　[声音制作](docs/music.md)　·　[素材与工具来源](docs/assets.md)
-- **毕业与求职**　[18 页中文答辩 PDF](showcase/defense/defense.pdf)　·　[可编辑答辩](showcase/defense/defense.pptx)　·　[14 页作品集 PPTX](showcase/portfolio/portfolio.pptx)　·　[A2 展板 PDF](showcase/panels/panels.pdf)　·　[原生 4K 与印前检查](docs/exhibit.md#一橹近岸--最终制版)　·　[个人贡献与问答](docs/interview.md)
+项目发起人确定双景选题、审美标准与展示目标，选定皇城的创作方向。Codex 在云端完成建模、编程、渲染、剪辑和测试。两处场景借鉴传统建筑，空间和构件按镜头需要原创设计。
 
-## 三维与放映
+欢迎参考制作方法。用于课程或毕设时，请注明借鉴之处，说明自己的设计与实现。复用或再分发项目代码、模型和影像前请先确认授权。第三方组件和字体遵循各自许可。
 
-[双景组件 ZIP](showcase/web/guanzhi-viewer.zip)　·　[明间与船体拆装 ZIP](showcase/web/guanzhi-parts.zip)　·　[嵌入示例](web/README.md)　·　[浏览器性能与限制](docs/realtime.md#正式双景六镜的连续读回)
-
-可在六个机位附近环顾、推拉和调节雨雪。独立的明间和船体可旋转到背面，逐层展开复位。答辩放映页能从讲稿切换到影片或三维，退出后回到刚才的页码。云端作品包解压后在根目录运行 `python3 serve.py`，用同一云端浏览器打开输出的环回地址。[放映说明与按键](docs/screen.md)　·　[展页实测](docs/exhibition.md)
-
-|三维实演|答辩提纲|
-|---|---|
-|![桌面实演](evidence/web/folio/release/desk-viewer.png)|![第十三页](evidence/screen/release/desk-notes.png)|
-
-## 制作记录
-
-在 `codex/snow-courtyard` 分支维护，[草稿 PR #1](https://github.com/cvcingcvc-code/-guanzhi-worlds/pull/1)。只在已授权云端制作。项目发起人选定双景、审美标准、目标和皇城方向，Codex 依此完成云端建模、制作、渲染、编程和检查。具体分工及引用来源见[说明](docs/interview.md)。用户对 S05 的认可限于制作方向，成片待本人验收。
-
-[当前进度](PROJECT_STATE.md)　·　[V3.0 规则](AGENTS.md)　·　[阶段与变更记录](docs/roadmap.md)　·　[云端复开](docs/handoff.md)　·　[三机位历史试片](docs/imperial-review.md)　·　[旧版首页与历次评审](https://github.com/cvcingcvc-code/-guanzhi-worlds/blob/3d9e8e283b821599bfcceff01ba1d489a1f37743/README.md)
+[创作分工](docs/interview.md) · [素材来源](docs/assets.md) · [第三方许可](web/THIRD_PARTY.md) · [项目状态](PROJECT_STATE.md) · [云端恢复](docs/handoff.md) · [历次制作记录](docs/roadmap.md)

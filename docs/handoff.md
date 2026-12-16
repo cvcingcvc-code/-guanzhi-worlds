@@ -1,11 +1,16 @@
 # 远程接续 · V3.0
 
-1. 核实 Codex Cloud 对应实例为 running、connected 且观察有效，先检查 git status、远端分支和草稿 PR #1。使用现有检出。若初始只有 main 的 README，在工作区干净、没有本地同名分支时，执行如下命令。有现存分支时先检查其与 FETCH_HEAD 的差异，保留未提交内容和本地提交。
+[作品导览](../showcase/README.md)和[源码导读](../scenes/README.md)可以直接在线查看。
+
+1. 恢复已有工程时，使用 `main` 的完整检出。制作前核实 Codex Cloud 对应实例为 running、connected 且观察有效，使用现有检出，先检查分支与改动，保留本地提交和未提交内容。
 
 ```bash
-git fetch --no-tags origin refs/heads/codex/snow-courtyard
-git switch --no-track -c codex/snow-courtyard FETCH_HEAD
+git status -sb
+git log -1 --oneline
+git ls-remote origin refs/heads/main refs/heads/codex/snow-courtyard
 ```
+
+[新快照归档](../scripts/snapshot.py)、[帧序列归档](../scripts/cloud_clip.py)和[托管渲染](../.github/workflows/palace-study.yml)仍限定在 `codex/snow-courtyard`。只为查看成片、构建网页或取回镜头时，无需切换制作分支。
 
 2. 读根目录 PROJECT_STATE.md。云端 Python 3、uv、Git、Noto Serif CJK Bold 字库与 4 核 CPU。安装脚本仅在项目虚拟环境中安装 bpy、Pillow、NumPy 与无界面 OpenCV，恢复 S05 日景和所选快照。底层是 Blender 4.5.17，勿用系统 4.3.2 改写。以 S10 为例，三个输出目录应未使用过。
 
@@ -54,7 +59,7 @@ scripts/cloud.sh scripts/compare_snow.py evidence/v3/S36 evidence/v3/S35 evidenc
 
 ## Codex Cloud 复开已保存的宫城
 
-2026-12-15。请先核实执行器由平台标记为 cloud、状态为 running / connected，当前观察有效，且环境标识匹配。以下仅限已获授权的云端 Linux。上一轮 GitHub 托管作业另有身份校验，切勿在云端伪装运行器。使用现有检出，核实本地改动和远端 PR #1。主分支只有项目说明，作品在 codex/snow-courtyard。
+2026-12-15。请先核实执行器由平台标记为 cloud、状态为 running / connected，当前观察有效，且环境标识匹配。以下仅限已获授权的云端 Linux。上一轮 GitHub 托管作业另有身份校验，切勿在云端伪装运行器。当时的制作分支为 `codex/snow-courtyard`，当前入口见[本页开头](#远程接续--v30)。
 
 1. **原件与工具**　进入功能分支的仓库根目录。用原清单固定的 Git 对象和 SHA-256 恢复到忽略目录 checkpoints。短名 S03 会同时取回灰模与白昼，只需一份可写 S03-day。保留已编辑的副本，校验不符时先改用独立文件名。匹配版本的环境已经可用时直接复用 Python。云端系统 Blender 4.3.2 与此处的 bpy 是独立的。
 
@@ -112,7 +117,7 @@ tar -xf "$archive/pack.tar" -C "$archive"
 
 ## 从哪一版继续
 
-- 功能分支 codex/snow-courtyard，保留 [草稿 PR #1](https://github.com/cvcingcvc-code/-guanzhi-worlds/pull/1)。代码和精选图在功能分支，工程与原始记录在 codex/s03-evidence 的不同提交。每个作业生成独立目录。见[逐版清单](imperial-checkpoints.json)。S00 至 S02 仍在[原分支](https://github.com/cvcingcvc-code/-guanzhi-worlds/tree/449909eca8684b9b1d2df6f5a0db350d15124a3e/checkpoints)。
+- 当时的功能分支为 `codex/snow-courtyard`，见 [PR #1](https://github.com/cvcingcvc-code/-guanzhi-worlds/pull/1)。代码和精选图在功能分支，工程与原始记录在 codex/s03-evidence 的不同提交。每个作业生成独立目录。见[逐版清单](imperial-checkpoints.json)。S00 至 S02 仍在[原分支](https://github.com/cvcingcvc-code/-guanzhi-worlds/tree/449909eca8684b9b1d2df6f5a0db350d15124a3e/checkpoints)。
 - **P1 已通过**。[作业](https://github.com/cvcingcvc-code/-guanzhi-worlds/actions/runs/49279570210)从[旧版清单](checkpoints.json)取回 S02 并实渲，检查了实图和第二份独立检出。S02 用户未验收。后续以万重宫阙的实图为准。
 - [生成与渲染入口](../remote/palace.py)包含镜头和灰模设置。[场地](../scenes/imperial/precinct.py)管理桥、院、台阶、楼群分布。[殿身](../scenes/imperial/halls.py)与[屋顶](../scenes/imperial/vaulted.py)管理构件。[白昼](../scenes/imperial/daylight.py)控制色样、材质和分机位雾深。旧版的 [meshkit](../scenes/snow/meshkit.py) 与 [冬枝](../scenes/snow/garden.py)复用。直接修改旧脚本里的版本号不会出现新建筑。
 - 编辑主工程时按集合选择。远景复用同一网格，改一个实例前按需将数据独立。分镜的距离雾参数写在 daylight.depth，手动换相机还须同步更换。S05-day 默认相机为 A，保存时雪幕关闭，当前无连续动画。需要实图验证的下一项见[进度表](roadmap.md)。
@@ -186,7 +191,7 @@ scripts/cloud.sh scripts/audit_frames.py build/bridge-print
 
 ### 双景复核与网页构建
 
-Codex Cloud 的环境草稿把 Python 包限制在项目虚拟环境内，只在生产分支已有 Web 清单且缺少模块时用锁文件装依赖。环境初始检出仍可能为 main。按本页第一项进入功能分支后，在根目录按任务选择所需命令。无需新开工作树。现有模块不一致时先查版本、锁文件与运行中的测试，保留现场。
+Codex Cloud 的环境草稿把 Python 包限制在项目虚拟环境内，只在生产分支已有 Web 清单且缺少模块时用锁文件装依赖。在含有 `web/package-lock.json` 的完整检出根目录按任务选择所需命令。无需新开工作树。现有模块不一致时先查版本、锁文件与运行中的测试，保留现场。
 
 ```bash
 scripts/setup-cloud.sh S85 S55 S82 J133 J134 J83
@@ -227,11 +232,11 @@ W80 用当前六份工程再跑一遍以上导出与验证。[51 项合计 12,61
 
 ## 当前十二个镜头文件的独立恢复
 
-[镜头名、选帧、轨迹与恢复命令](../showcase/editable/)集中在一处。运行目录为功能分支根目录。普通路径使用 Git 已有对象及按需取回的 `codex/s03-evidence` 历史。独立路径用 `scripts/edition.py --mirror` 指向一个单独的裸 Git 对象库。此轮根据提交、路径、对象编号和内容摘要分别验证两个完整基准文件和十二个镜头的存档。独立库的读取不走工作区原件。两个基准项目 S20 与 J45 只用于一次解差。
+[镜头名、选帧、轨迹与恢复命令](../showcase/editable/)集中在一处。运行目录为仓库根目录。普通路径使用 Git 已有对象及按需取回的 `codex/s03-evidence` 历史。独立路径用 `scripts/edition.py --mirror` 指向一个单独的裸 Git 对象库。此轮根据提交、路径、对象编号和内容摘要分别验证两个完整基准文件和十二个镜头的存档。独立库的读取不走工作区原件。两个基准项目 S20 与 J45 只用于一次解差。
 
 独立恢复目录下 [12 份可编辑文件](../showcase/editable/edition.json)共 2,398,871,858 字节。重开时不执行内嵌脚本，拒绝外部素材依赖和链接库。核对 Cycles、场景、相机、11 张 1920×1080 直出的签名与成像参数。S105P 使用保存时的压缩文件摘要，其他帧按原输入摘要查证。[第二次只读复验](../showcase/editable/poses.json)覆盖 6 × 168 个时间点。逐帧检查位置、朝向、焦距、对焦距离、曝光、帧率和连续帧号。先校验文件再检查参数。这一过程不对画面质量或用户验收下结论。解释器退出时的微量内存告警也记入镜头目录。
 
-此组命令和稿件按 V3.0 保存。环境配置草稿第 4 版把同一套 Python、网页构建依赖、中文字体与文稿工具检查列入安装步骤。先切回功能分支再运行项目命令。制作期无需常驻进程。环境版本的发布与作品部署相互独立。
+此组命令和稿件按 V3.0 保存。环境配置草稿第 4 版把同一套 Python、网页构建依赖、中文字体与文稿工具检查列入安装步骤。运行前确认仓库内可以找到 `scripts/edition.py` 和快照清单。制作期无需常驻进程。环境版本的发布与作品部署相互独立。
 
 ### 三维组件的连续访问测量
 
@@ -247,7 +252,7 @@ cmp build/recount.json build/measure-release/desktop-summary.json
 
 ## 从新环境取回放映和剪辑
 
-在现有云端功能分支根目录运行。只恢复四轨文件可直接使用[小型时间线归档](edit.md#原样恢复剪辑文件)。连同正式网页、四份制作工程、答辩与求职放映一起准备时用以下命令。需系统 Python 的 PyMuPDF、Pillow、Node.js 22 以上、npm、FFprobe、zstd 和 Git。用上面验证的工具版本才能逐位比较同一份制版结果。恢复已有媒体无需启动 Cycles。
+在云端仓库根目录运行。只恢复四轨文件可直接使用[小型时间线归档](edit.md#原样恢复剪辑文件)。连同正式网页、四份制作工程、答辩与求职放映一起准备时用以下命令。需系统 Python 的 PyMuPDF、Pillow、Node.js 22 以上、npm、FFprobe、zstd 和 Git。用上面验证的工具版本才能逐位比较同一份制版结果。恢复已有媒体无需启动 Cycles。
 
 ~~~bash
 scripts/reissue.sh build/rehydrate --prepare

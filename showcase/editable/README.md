@@ -19,7 +19,7 @@
 
 ## 只做一个镜头
 
-在 [codex/snow-courtyard](https://github.com/cvcingcvc-code/-guanzhi-worlds/tree/codex/snow-courtyard) 根目录，用一个新目录保存准备编辑的副本。例如同时取回中轴和东廊。
+在完整检出的[仓库根目录](../../README.md)运行下列命令，用一个新目录保存准备编辑的副本。例如同时取回中轴和东廊。
 
 ```bash
 scripts/setup-cloud.sh
