@@ -357,3 +357,32 @@ scripts/cloud.sh scripts/pick_surface.py checkpoints/J134.blend build/local-J134
 scripts/cloud.sh scripts/pick_surface.py checkpoints/J134.blend build/reel-J134 build/arch-samples.json 103 --repick evidence/motion/surfaces/anchors/J82-arch.json --matched-source evidence/motion/pilots/J82/source
 cmp build/arch-samples.json evidence/motion/surfaces/anchors/J134-arch.json
 ~~~
+
+### 东廊听雨 · 六段合成七秒
+
+[放映 R02](../showcase/films/J133/river-stern.mp4) · [直出编码](../showcase/films/J133/source/river-stern-raw.mp4) · [两套回执](../showcase/films/J133/receipt.json) · [六段五处接缝](../evidence/motion/seams/J133/seams.json) · [八个固定位置](../showcase/films/J133/surfaces/patches.json)
+
+![东廊七秒十二个时间点](../showcase/films/J133/review/time.jpg)
+
+首帧船在桥心，柱与廊灯在右。船身转横，左岸的槛窗和枕河茶寮进入画面，片尾小舟和桥洞的暖色倒影分开。保留蓑衣版。1280 × 720，24 fps，第 1–168 帧，12 样、3 次反弹，沿原轨道移动 2.792 米，速度 0.179 至 0.736 米每秒。两片时码精确，曝光 0.561，位置和对焦距离偏差为零，旋转最大差小于 0.000017 度。两次解码均无整帧重复。
+
+[五处接缝](../evidence/motion/seams/J133/cuts.png)各看前后两帧，按直出和展示交替排列。34、60、121 帧在灯下碎影，88、146 帧在银白水纹。146 的全屏平均亮度变化为 0.234 级，邻域中位数 0.066。仔细看尾部的两处冷光水面，波峰持续分开，暗部没有整块抬起。全片最大均值变化为 124 帧的 0.294 级，画面左下有浅色反光。
+
+[四种峰值的五帧窗口](../evidence/motion/reviews/J133/peaks.png)同时看直出和展示。166 的帧间差集中在左岸横移的窗棂，165 的运动补偿残差集中在水面。第 35 帧的局部残差最高，恰在一次交接后，对照 33–37 帧，船灯倒影先窄后宽，灯影外的水纹和桥身连续。低采样下，倒影里仍有极细碎的亮点。不能把有运动的反光直接判成不连续。
+
+### 石阶上的雨 · 第 105 帧
+
+[踏垛测点](../showcase/films/J133/source/surfaces/patches.json)在出画前 111 帧可见，第 105 帧对前后两帧的 9 × 9 邻域平均亮度差为 9.45 级。整体曝光和石阶本身都没有关键帧切换。在同一份 J133 中保持运动模糊、相机、种子、采样、反弹、雾和水面不动，只关闭余雨网格，分别重渲右侧 160 × 216 像素。
+
+![上排原始 103 至 107 帧。下排完整画面裁切、同设置局部重渲、隐藏余雨及四倍差分](../evidence/motion/comparison/J133/step105/step.png)
+
+[重渲记录](../evidence/motion/comparison/J133/step105/run.json) · [采样和视角](../evidence/motion/comparison/J133/step105/frames.jsonl) · [带雨](../evidence/motion/comparison/J133/step105/wet.png) · [隐藏](../evidence/motion/comparison/J133/step105/hidden.png) · [四倍差分](../evidence/motion/comparison/J133/step105/difference.png)
+
+中心在 (1257.681, 478.954)。原始 PNG 亮度 63.36，保留余雨局部重渲 63.29，关雨后 55.44。裁切重算与原图在全裁切区的通道平均绝对差为 0.55 级。两次重渲之间有 96 个像素的至少一个通道变化大于 10，阶沿上方两条倾斜短雨迹清楚分开。保留原图。此结论限于该位置和时间。
+
+~~~bash
+scripts/cloud.sh scripts/reassemble.py J133 --to build/river133-restore
+scripts/cloud.sh scripts/rain_outlier.py build/river133-restore build/step105-test
+scripts/cloud.sh scripts/seams.py J133 build/stern-joints
+scripts/cloud.sh scripts/peak_strips.py showcase/films/J133 build/stern-pairs
+~~~

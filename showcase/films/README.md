@@ -12,6 +12,7 @@
 |雪落京华|[风雪长廊](B/snow-b.mp4) · 从近檐金脊看向大殿与桥|[十二格](B/review/time.jpg) · [六处材质](B/surfaces/patches.png) · [飞雪](../../evidence/motion/reviews/B/snow.png)|[S55](B/source/snow-b-raw.mp4) · [T04](B/receipt.json)|
 |雪落京华|[檐下灯](C/snow-c.mp4) · 沿朱柱向檐下宫灯与铜炉推进|[十二格](C/review/time.jpg) · [六处材质](C/surfaces/patches.png) · [柱间天光](../../evidence/motion/reviews/S82-pillars/pillars.png)|[S82](C/source/snow-c-raw.mp4) · [T02](C/receipt.json)|
 |烟雨江南|[隔水问茶](J90/river-tea.mp4) · 从壶身刻柳转焦到桥洞船灯|[十二格](J90/review/time.jpg) · [六处材质](J90/surfaces/patches.png)|[J90](J90/source/river-tea-raw.mp4) · [R02](J90/receipt.json)|
+|烟雨江南|[东廊听雨](J133/river-stern.mp4) · 沿东廊后退，船尾从桥下转向茶寮|[十二格](J133/review/time.jpg) · [八处材质](J133/surfaces/patches.png)|[直出](J133/source/river-stern-raw.mp4) · [轨道](J133/check.json) · [灯影与雨](../../docs/motion-river.md#东廊听雨--六段合成七秒)|
 |江南早版|[东廊听雨](J56/river-stern.mp4) · 沿廊退开，船灯的倒影穿过桥洞|[十二格](J56/review/time.jpg) · [八处材质](J56/surfaces/patches.png)|[J56](J56/source/river-stern-raw.mp4) · [R02](J56/receipt.json)|
 
 ## 从灰模到成片
