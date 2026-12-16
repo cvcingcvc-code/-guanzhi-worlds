@@ -71,6 +71,22 @@ def apply(sc,opts,shots,base,signature):
     old=settings['revision']
     if old<30 or old>opts.revision or settings['grey'] or sc.name.split(' ')[0]!=base:
         raise ValueError((sc.name,base,old))
+    if 140<=opts.revision<=144 or (base=='J132P' and opts.revision==132):
+        if (base!='J132P' or sc.camera.name!='J-weir' or opts.shots!=[sc.camera.name]
+                or settings['station']!=opts.station or opts.sky not in (None,settings['sky'])):
+            raise ValueError('Expected the saved landing camera and station')
+        from .portrait import apply as relief
+        settings.update(base=base,source_sha256=signature,revision=opts.revision,
+                        detail=relief(sc,opts.revision))
+        sc.name=opts.id+' · 烟雨江南'
+        sc.render.resolution_x=opts.width
+        sc.render.resolution_y=round(opts.width*9/16)
+        sc.render.use_motion_blur=False
+        sc.cycles.samples=opts.samples
+        sc.cycles.max_bounces=opts.bounces
+        sc['settings']=json.dumps(settings,ensure_ascii=False)
+        bpy.context.view_layer.update()
+        return sc
     if 135<=opts.revision<=139 or (base=='J132H' and opts.revision==132):
         if (base!='J132H' or sc.camera.name!='J-porcelain' or opts.shots!=[sc.camera.name]
                 or settings['station']!=opts.station or opts.sky not in (None,settings['sky'])):

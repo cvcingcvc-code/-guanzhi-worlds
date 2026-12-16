@@ -540,3 +540,24 @@ scripts/cloud.sh scripts/eaves_review.py checkpoints/J139P.blend build/eaves-che
 ```bash
 scripts/cloud.sh scripts/air_prints.py build/arc-check --series eaves
 ```
+
+## 展板上的舟子 · J140–J144
+
+放到原生 3840 × 2160 时，蓑衣、篾条与面部之间的精细度落差从局部变成了印刷问题。单开 J132P 的展板分支。以下都从同一工程重载，舟行站位 −16.573 米，J-weir 第 84 帧，16 样、四反弹，R02。另用三倍线性分辨率与 24 样复查眼角。以 [U144 的四处对照记录](../evidence/exhibit/landing/U144pick/print.json)核准裁切区仍取整幅的暗角坐标。下文的放大检查不计入交付画幅。
+
+![左至右为原稿、J143、J144 的原生局部](../evidence/exhibit/landing/U144pick/print.png)
+
+- J140。原稿眉毛像两根板条，耳朵只有外轮廓，胡须在下巴结成一球。先做眼眉和颅面。沿帽轴下方取截面，以鼻翼、颧弓、眼窝和口轮匝的起伏改变截面，另接眼睑和耳轮。[放大](../evidence/exhibit/landing/U140close/print.png)后看得见眼眶，眼耳却有灰蓝漏底，暂不采用。
+- J141。新眼发灰、耳甲发蓝、胡髭盖嘴。先查合成。[复看](../evidence/exhibit/landing/U141close/print.png)发现新材质没有写入 AirWeight 和 AirSurface，改从已有面部材质继承两路输出后冷斑消失。保留材质修复，继续处理须形。
+- J142。下颌整球过重、唇线看不到、八字髭折向僵硬。隐藏原件，沿下巴布分束渐尖的短须，单独建唇与髭。[小样](../evidence/exhibit/landing/U142pick/print.png)能辨认嘴唇，代价是鬓角倒刺，铜色细丝过密，须尖也太长。
+- J143。优先把上翘的须根收进头巾下，再缩短两侧和压低亮色须的比例。[小样](../evidence/exhibit/landing/U143pick/print.png)下颌的体积合适了，直线分段在下巴处形成齐整折痕。保留长度和色比。
+- J144。须束的折痕、鬓角上边太齐、须尾像一刀切断。沿控制点和半径作贝塞尔插值，错开须根，给须尾少量方向差。[三倍检查](../evidence/exhibit/landing/U144close/print.png)显示下颌到衣领之间的折断高光收掉，绳子仍在颊外。鬓角上端和脸颊之间还留了一道尖缝。保留曲线做法。
+
+### 第十次南岸复盘
+
+五轮最有效的是眼眶的明暗与下巴的负形。斗笠下能分清目光、口唇和颌线，视线仍朝着行船方向。三倍放大仍有笔触化的鬓须和简化的耳甲。人物只服务于这张环境画面。用遮罩保留原始网格，新件随原摇橹动作，另验动画。下一组先处理过分像两圈铁丝的桥额两端，再回看帽缘与脸的关系。不改 J134 片中人物或 J132P 已发行的高清画面。
+
+~~~bash
+scripts/cloud.sh scripts/river.py build/check144 J-weir --base J132P --revision 144 --id J144P --station -16.573 --frames 84 --width 3840 --samples 16 --bounces 4 --crop 2176 944 416 336
+scripts/cloud.sh scripts/landing_print.py build/proof144 evidence/exhibit/landing/U140base build/check144
+~~~

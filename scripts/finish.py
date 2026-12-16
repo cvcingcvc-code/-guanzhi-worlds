@@ -44,7 +44,7 @@ def refine(source,others,dis,grid,params):
 STOPS=(0,16,40,72,112,160,200,231,255)
 
 
-def print_color(frame,params):
+def print_color(frame,params,*,region=None):
     """Per-shot display curves independent of frame number or the content of neighbouring shots."""
     h,w=frame.shape[:2]
     table=np.stack([np.interp(np.arange(256),STOPS,line) for line in params['curves']],axis=1).astype('float32')
@@ -63,8 +63,11 @@ def print_color(frame,params):
         rgb+=t*(warmer-rgb)
     y=cv2.transform(rgb,np.array([[.2126,.7152,.0722]],dtype='float32'))
     x0,y0=params['centre']
-    dx=((np.arange(w,dtype='float32')+.5)/w-x0)*2
-    dy=((np.arange(h,dtype='float32')+.5)/h-y0)*2
+    # A Cycles border is already in original pixels. Preserve the full-film falloff.
+    u,v,W,H=(0,0,w,h) if region is None else region
+    if min(u,v,W-u-w,H-v-h)<0:raise ValueError('Crop beyond original film gate')
+    dx=((np.arange(u,u+w,dtype='float32')+.5)/W-x0)*2
+    dy=((np.arange(v,v+h,dtype='float32')+.5)/H-y0)*2
     r2=(dx[None,:]**2+.64*dy[:,None]**2)/1.64
     fall=1./(1+params['corners']*r2**1.55)
     out=(y[:,:,None]+(rgb-y[:,:,None])*params['saturation'])*fall[:,:,None]
