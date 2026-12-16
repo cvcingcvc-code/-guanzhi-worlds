@@ -1,10 +1,18 @@
 """Preserve ungraded Cycles PNGs as ordinary editable sequences in Cloud. No network or Git writes."""
 import argparse
+import hashlib
+import subprocess
+import sys
 import json
 from pathlib import Path
 
 from deliver import ROOT,REPO,digest,json_bytes,package
-from finish import process
+# Retain the exact pre-UHD utility for the five takes graded before the crop option.
+def pipeline(key):
+    if key=='J134':return 'scripts/bridge/',(ROOT/'scripts/finish.py').read_bytes()
+    original='8212b4839ed243235477f523a0cdc2c81abb71e8:scripts/finish.py'
+    return 'scripts/',subprocess.check_output(['git','show',original],cwd=ROOT)
+
 
 SETS={
     'snow':(('A','S85','万重宫阙','T05'),('B','S55','风雪长廊','T04'),('C','S82','檐下灯','T02')),
@@ -26,7 +34,7 @@ def entries(edition,project,folder,profile):
     if (release['count'],release['distinct_input_images'],release['profile'],meta['size'],meta['fps'])!=(
             168,168,profile,[1280,720],24):raise ValueError('Wrong take settings '+edition)
     if (meta['input_sha256']!=snapshot['sha256'] or grade['version']!=profile or
-        grade['pipeline_sha256']!=digest(ROOT/'scripts/finish.py')['sha256']):
+        grade['pipeline_sha256']!=hashlib.sha256(pipeline(edition)[1]).hexdigest()):
         raise ValueError('Wrong project or finishing code '+edition)
     files={}
     for key in ['run.json','frames.jsonl']:
@@ -52,13 +60,16 @@ def entries(edition,project,folder,profile):
 
 
 def content(shots,folders):
-    files={'scripts/'+s:ROOT/'scripts'/s for s in ('finish.py','audit_frames.py')}
+    files={}
     lines=['# 观止·山河   /   原始帧序列','',
            '每个镜头单独导入为 PNG 图像序列。1280 × 720，每秒 24 帧，方形像素，逐行，起始编号 0001，各 168 帧。各镜头无声。制片顺序如下。','',
            '| 片名 | 工程 | 第一帧 | 调色方案 |','|---|---|---|---|']
     for (key,project,title,profile),folder in zip(shots,folders,strict=True):
         fileset,camera=entries(key,project,folder,profile)
         files.update(fileset)
+        prefix,script=pipeline(key)
+        files[prefix+'finish.py']=script
+        files[prefix+'audit_frames.py']=ROOT/'scripts/audit_frames.py'
         frame=key+'/'+camera+'-0001.png'
         lines.append(f'| {title} | {project} | [{frame}]({frame}) | {profile} |')
     key,_,_,profile=shots[0]
@@ -67,6 +78,9 @@ def content(shots,folders):
             '在包目录用 `sha256sum -c SHA256SUMS` 核对完整性。用仓库云环境的 Python 加载脚本，可在新目录重做样张。将下列命令最后的 `--proof 84` 去掉并换用新目录就能处理整镜。','',
             '```bash',f'python3 scripts/finish.py {key} sample-{key} {profile} --proof 84','```','',
             f'[项目依赖和恢复]({REPO}/docs/handoff.md) · [合辑与镜头]({REPO}/showcase/films)','']
+    if any(key=='J134' for key,*_ in shots):
+        lines+=['桨声过拱使用加了展板裁切选项的脚本。包内保留成片时实际用的两份代码，另外两个江南镜头仍用上面的版本。','',
+                '```bash','python3 scripts/bridge/finish.py J134 sample-J134 R04 --proof 84','```','']
     files['README.md']='\n'.join(lines).encode()
     return files
 
@@ -76,7 +90,10 @@ def verify(shots,destination,extracted):
     for key,project,title,profile in shots:
         folder=extracted/key
         target=destination/('proof-'+key)
-        process(folder,target,profile,proof=84)
+        prefix,source=pipeline(key)
+        script=extracted/prefix/'finish.py'
+        if source!=script.read_bytes():raise ValueError('Changed finishing script')
+        subprocess.run([sys.executable,'-B',str(script),str(folder),str(target),profile,'--proof','84'],check=True)
         rows=map(json.loads,(extracted/'checks'/key/'frames.jsonl').read_bytes().splitlines())
         sample,=[r for r in rows if r['frame']==84]
         rebuilt=read(target/'frames.jsonl')

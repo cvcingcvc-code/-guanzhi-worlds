@@ -390,3 +390,25 @@ scripts/cloud.sh scripts/rain_outlier.py build/river133-restore build/step105-te
 scripts/cloud.sh scripts/seams.py J133 build/stern-joints
 scripts/cloud.sh scripts/peak_strips.py showcase/films/J133 build/stern-pairs
 ~~~
+
+### 桨声过拱 · 七段合成七秒
+
+[原色](../showcase/films/J134/source/river-arch-raw.mp4) · [R04](../showcase/films/J134/river-arch.mp4) · [十二格](../showcase/films/J134/review/time.jpg) · [输入与输出配对](../showcase/films/J134/receipt.json) · [解码](../showcase/films/J134/decode.json)
+
+七段归回 J134 的同一相机，1–168 各一张。1280 × 720，每秒 24 帧，曝光 0.561。[轨道](../showcase/films/J134/check.json)全程 5.147 米，速度 0.293–1.329 米每秒。片头桥字挨着树枝，灯光从桥洞里分离，片尾橹柄转向画面中部，右边的沿街檐口进入。柳叶仍会有细密的亮暗变化。没有重复帧。
+
+![七个独立渲染段的相邻帧](../evidence/motion/seams/J134/cuts.png)
+
+第 27、45、69、95、101、135 帧是新段起点。[六处接缝](../evidence/motion/seams/J134/seams.json)全画面均值差最大 0.1481 级。第 69 帧碰巧也是[光流回读](../showcase/films/J134/flow.json)补偿后全幅平均残差最高的一帧。检查[峰值前后](../evidence/motion/reviews/J134/peaks.png)，柳叶在天空前交迭，石栏依次离开叶丛，轮廓延续。第 165 帧的亮度变化最大，约 0.398 级。第 166 帧相邻画面平均差最大，6.099 级，均落在桥下倒影随水流偏移的位置。十个[材质样区](../showcase/films/J134/surfaces/patches.png)中亮窗在 165 帧也有跳变，局部峰值 6.804。保留细节并标注这一边缘。
+
+![同一段拱肩，上中下为 J70、J82、J134](../evidence/motion/comparison/J134/arch.png)
+
+[二十四帧六处复查](../evidence/motion/comparison/J134/arch.json)中最明显一处，原 J70 的 105.480 收到 J82 的 1.172，J134 为 1.268。图上 J70 石券有三角形亮斑，后两版保留石缝与暗部色温，三角亮斑消失。[J134 跟踪点](../showcase/films/J134/light/patches.png)和[原色复查](../showcase/films/J134/source/light/patches.png)独立留存。采用 J134。
+
+[江南三镜原图归档](../showcase/delivery/#烟雨江南--504-张原图)时，脚本版本核对挡下了首次打包。J134 成片时调色代码已有整幅坐标裁切选项，J90、J133 沿用较早版本。保留两份实际用过的脚本，逐一核验源码摘要，用解压出来的对应脚本各重做一张，三镜的调色结果、原图和相邻帧记录都对上。各序列不依赖在线取帧。
+
+~~~bash
+scripts/cloud.sh scripts/seams.py J134 build/bridge-seams
+scripts/cloud.sh scripts/peak_strips.py showcase/films/J134 build/bridge-peaks
+scripts/cloud.sh scripts/bridge_review.py --output build/bridge-check/arch.json --rgb build/bridge-check/arch.png --final
+~~~

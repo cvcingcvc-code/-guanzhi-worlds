@@ -49,3 +49,16 @@ c75167c67fc13bf908a624e233aaa4e09959c46eae70f46d3d2ad60932fcf078  guanzhi-snow.z
 scripts/cloud.sh scripts/sequences.py snow build/delivery build/verify-snow build/reel-{A,B,C3} --check
 (cd build/verify-snow/guanzhi-snow && sha256sum --check --quiet SHA256SUMS)
 ~~~
+
+## 烟雨江南 · 504 张原图
+
+云端文件 `guanzhi-river.zip` 共 587,265,820 字节，含 [逐文件校验表](river.json)对应的 525 项。解压后核对 SHA256SUMS 的 524 项，再从三个镜头各自的原始序列[重做第 84 帧](river-proof.json)，与成片时留存的调色 PNG 和参数一致。以下复验命令需要保留原始输入，解压目录使用新名称。
+
+~~~text
+91418ddd018ae1d90aacc40a9b6f07717f0efec15081061e1b8361a28a72f2f3  guanzhi-river.zip
+~~~
+
+~~~bash
+scripts/cloud.sh scripts/sequences.py river build/delivery build/verify-river build/reel-{J90R,J134,J133} --check
+(cd build/verify-river/guanzhi-river && sha256sum --check --quiet SHA256SUMS)
+~~~
