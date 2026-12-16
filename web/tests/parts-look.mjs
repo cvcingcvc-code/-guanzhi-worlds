@@ -12,7 +12,7 @@ await mkdir(out,{recursive:true})
 const file=process.env.GZ_STAGE??'web/parts/stage.js'
 const source=await readFile(file,'utf8')
 const code=(await build({stdin:{contents:source,resolveDir:resolve('web/parts'),loader:'js'},format:'esm',target:'es2022',
-  bundle:true,minify:true,write:false})).outputFiles[0].contents
+  bundle:true,loader:{'.wasm':'base64'},minify:true,write:false})).outputFiles[0].contents
 const test=new Map([['/test.html','<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><style>body{margin:0;background:#f2efe6}canvas{display:block}</style><canvas></canvas>'],['/stage.js',code]])
 const server=await local({directory:target,files:test})
 const browser=await launch()

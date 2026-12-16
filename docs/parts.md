@@ -67,3 +67,25 @@ node web/tests/parts.mjs build/parts-site build/parts-report
 ### 负载诊断
 
 [在三项 Cycles 同时进行时](../evidence/web/parts/G10/shared.json)，Chromium SwiftShader 的 390 × 844 窄屏视口在每次提交后同步读一像素。首次可读约 20.23 秒，6 次旋转约 0.16 帧每秒、6 次拆分约 0.13 帧每秒。样本极短，运行器还在分时。这个测试能排除仅靠更换灯光就足以流畅操作的假设。保留 WebGL2 棚拍模式，继续试验软件环境下的几何绘制。硬件显卡和真机手机速度待单独实测。
+
+## 第三次五轮复盘 · G11–G15
+
+| 同机位的三维绘制 | G10 软件 GL | G11 深度缓冲 | G12 停留加密 |
+|---|---|---|---|
+| 明间 | ![GL](../evidence/web/parts/G10/desk-start.png) | ![自绘](../evidence/web/parts/G11/desk-start.png) | ![细线](../evidence/web/parts/G12/desk-start.png) |
+| 篷架 | ![GL](../evidence/web/parts/G10/pocket-start.png) | ![自绘](../evidence/web/parts/G11/pocket-start.png) | ![细线](../evidence/web/parts/G12/pocket-start.png) |
+
+1. [G11](../evidence/web/parts/G11/review.json) 纯软件下首次着色太慢，拖动停顿，分解耗时更长。继续沿用同一 GLB、世界坐标、正交镜头、六级灯光和 48 帧运动。把[三角形绘制](../web/tools/parts_raster.c)写成独立 WebAssembly。先从光源投影到深度图，再从观察点记录每个像素最近的三角形、深度和重心坐标，最后只对可见点求法线、顶点色、金属性反射、漫反射和阴影。由 Canvas 显示实际算出的 RGBA。原色反光位置接近，软件版的深浅、轮廓和遮蔽过滤有差异。[并行负载下同样六次短测](../evidence/web/parts/G11/shared.json)旋转约 6.72、拆装约 3.20 帧每秒。与 G10 测试时的具体 CPU 份额不同，不能换算成固定倍数。
+2. [G12](../evidence/web/parts/G12/review.json) 船肋易断，椽端金线过锐，竹篷有锯齿。停下时按窄边给 2 或 3 倍像素密度，上限约 221 万像素。弓架和窗格更连贯。运动时少算像素，保留几何。
+3. [G13](../evidence/web/parts/G13/review.json) 矮横屏的滑杆落在折页下，单列目录太长，标头占高。切成紧凑的双列目录，实机浏览器的 932 × 465 视口从[原先 648 像素长](../evidence/web/parts/G08/wide-start.png)收到[正好一屏](../evidence/web/parts/G13/wide-start.png)。
+4. [G14](../evidence/web/parts/G14/review.json) 旋转不必更新灯光深度，移动分件却需要更新。拆分中把软件阴影图从 1152 方形降到 544，停止后恢复。修复复位图标与按钮重名。看灰模时发现[船肋与纸色太接近](../evidence/web/parts/G14/wide-grey.png)，[瓦行](../evidence/web/parts/G14/desk-grey.png)也容易消失，选中的箭头还伸出按钮 4 像素。
+5. [G15](../evidence/web/parts/G15/review.json) 灰模改为稍冷的灰，收回箭头。五个视口各核对合拢或初始位置、展开、独立一层、灰模正视，检查页面宽度、控件和唯一标识。[转动、缩放、平移、暂停、正反向播放、切换、复位](../evidence/web/parts/G15/drive.json)已实际操作。保留[冷灰](../evidence/web/parts/G15/wide-grey.png)与[舱骨全角度](../evidence/web/parts/G15/ribs.png)。[转到背后](../evidence/web/parts/G15/reverse.png)会露出原正面布景的整片素板，下一组优先补内檐。
+
+用与双景组件[相同的 Zig 工具链](realtime.md)编译，模块无宿主导入。G11 至 G15 的 source.json 是[按散列存放的源码](../evidence/web/parts/orbit.json)索引。G15 之前沿用 G05 的 GLB。软件光照算法和 WebGL2 版均使用项目生成的表面色和环境。中性高光压缩参考随附许可的 Three.js r187 中 NeutralToneMapping。页面无外部纹理请求。
+
+~~~bash
+web/tools/compile-parts.sh
+node web/tools/parts_site.mjs build/structure-page
+node web/tests/parts.mjs build/structure-page build/structure-check --full
+node web/tests/parts-drive.mjs build/structure-page build/drive auto
+~~~

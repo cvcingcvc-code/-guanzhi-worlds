@@ -28,14 +28,18 @@ async function test(screen){
   const p=await browser.newPage({viewport:{width,height},hasTouch:mobile,isMobile:mobile})
   const errors=diagnostics(p),start=server.requests.length
   const begin=now()
+  p.on('console',m=>{if(m.type()==='warning')console.log('Warning',m.text().slice(0,420))})
   await p.goto(server.origin+'/test/parts/index.html?study='+key+'&from=folio')
   await p.waitForFunction(()=>['ready','poster'].includes(document.body.dataset.state))
   const read=()=>p.evaluate(()=>JSON.parse(document.body.dataset.view))
   const first=await read()
+  const engine=await p.locator('body').getAttribute('data-engine')
   assert.equal(await p.locator('body').getAttribute('data-state'),'ready')
+  assert.equal(engine,'cpu')
   assert.equal(first.key,key)
+  assert.deepEqual(await p.evaluate(()=>Array.from(document.querySelectorAll('[id]'),el=>el.id).filter((v,i,a)=>a.indexOf(v)!==i)),[])
   assert.equal(first.frame,screen==='pocket'?42:7)
-  const data=report.pages[screen]={width,height,key,load_ms:Math.round(now()-begin),first,shots:{}}
+  const data=report.pages[screen]={width,height,key,engine,load_ms:Math.round(now()-begin),first,shots:{}}
   const shot=async tag=>{
     await p.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))})
     const box=await p.evaluate(()=>{
@@ -71,6 +75,17 @@ async function test(screen){
     await p.locator('#assembled').click()
     await ready('selected',null)
     await ready('frame',42)
+  }
+  if(args.includes('--grey')||full){
+    await p.locator('[data-finish=clay]').click()
+    await ready('mode','clay')
+    await p.locator('#face').click()
+    await ready('pitch',0)
+    await shot('grey')
+    await p.locator('[data-finish=color]').click()
+    await ready('mode','color')
+    await p.locator('#reset').click()
+    await ready('yaw',first.yaw)
   }
   assert.deepEqual(errors,[])
   data.errors=errors

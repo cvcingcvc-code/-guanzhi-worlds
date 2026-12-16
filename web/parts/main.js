@@ -4,6 +4,18 @@ const all=s=>Array.from(document.querySelectorAll(s))
 const canvas=$('canvas'),view=$('#viewer'),poster=$('#poster'),loading=$('#load')
 const slider=$('#timeline'),play=$('#playback'),root=document.body
 const params=new URL(location.href).searchParams
+function preferred(){
+  const mode=params.get('quality')
+  if(['cpu','webgl'].includes(mode))return mode
+  const probe=document.createElement('canvas')
+  const gl=probe.getContext('webgl2')
+  if(!gl)return 'cpu'
+  const info=gl.getExtension('WEBGL_debug_renderer_info')
+  const renderer=info?gl.getParameter(info.UNMASKED_RENDERER_WEBGL):''
+  gl.getExtension('WEBGL_lose_context')?.loseContext()
+  return /SwiftShader|llvmpipe|software|lavapipe/i.test(renderer)?'cpu':'webgl'
+}
+const route=preferred()
 const panels=all('.sheet button,#timeline,#together')
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v))
 const live=new Map()
@@ -104,7 +116,11 @@ function draw(now){
   if(!w||!h)return
   size=w+'×'+h
   const travel=moving||settle
-  const ratio=Math.min(travel?1:Math.max(1.5,Math.min(devicePixelRatio,2)),Math.sqrt((travel?385000:1280000)/(w*h)))
+  const soft=!!stage.software
+  const density=soft ? (Math.min(w,h)<420?3:2) : Math.max(1.5,Math.min(devicePixelRatio,2))
+  const budget=travel ? 385000 : soft ? 2210000 : 1280000
+  const ratio=Math.min(travel?1:density,Math.sqrt(budget/(w*h)))
+  stage.travel=!!travel
   stage.resize(w*ratio,h*ratio)
   stage.draw(frame,selected)
   notify()
@@ -167,7 +183,7 @@ async function install(id,force=false){
   const url=new URL(location.href)
   url.searchParams.set('study',id)
   history.replaceState(null,'',url)
-  if(!canvas.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:true})){
+  if(route==='webgl'&&!canvas.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:true})){
     fallback('无 WebGL 2')
     return
   }
@@ -179,7 +195,13 @@ async function install(id,force=false){
       stage?null:library.studioCache('./assets/studio.bin')
     ])
     if(ticket!==generation){library.releaseStudy(result);cache?.dispose();return}
-    stage??=new library.Stage(canvas,cache)
+    if(!stage){
+      let cpu
+      if(route==='cpu'&&cache)cpu=await library.software(canvas,cache)
+      if(ticket!==generation){library.releaseStudy(result);cache?.dispose();cpu?.dispose();return}
+      stage=new library.Stage(canvas,cache,cpu)
+      root.dataset.engine=cpu?'cpu':'webgl'
+    }
     rig=result
     const names=book[id].layers
     if(rig.layers.length!==names.length||rig.layers.some((n,i)=>normal(n.userData.label)!==names[i][0])){

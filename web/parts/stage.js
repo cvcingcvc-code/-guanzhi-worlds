@@ -79,8 +79,9 @@ export async function studioCache(url){
 }
 
 export class Stage{
-  constructor(canvas,cached=null){
-    this.renderer=new WebGLRenderer({canvas,alpha:true,antialias:true,preserveDrawingBuffer:true})
+  constructor(canvas,cached=null,software=null){
+    this.software=software
+    this.renderer=software??new WebGLRenderer({canvas,alpha:true,antialias:true,preserveDrawingBuffer:true})
     this.scene=new Scene()
     this.renderer.toneMapping=NeutralToneMapping
     this.renderer.shadowMap.enabled=true
@@ -92,7 +93,7 @@ export class Stage{
     if(cached)this.scene.environment=cached
     else if(ext.has('EXT_color_buffer_float')&&ext.has('OES_texture_float_linear'))this.scene.environment=studio()
     this.camera=new OrthographicCamera(-1,1,1,-1,.05,230)
-    this.clay=new MeshStandardMaterial({color:'#bdb7a9',roughness:.88,side:2,vertexColors:true})
+    this.clay=new MeshStandardMaterial({color:'#8c9697',roughness:.88,side:2,vertexColors:true})
     this.mount=new Group()
     this.scene.add(this.mount,new HemisphereLight(0xe0eeff,0xe0cbb8,this.scene.environment ? .45 : 1.55))
     const add=(color,power,...axis)=>{
@@ -186,7 +187,8 @@ export class Stage{
     camera.bottom=-unit
     camera.top=unit
     camera.updateProjectionMatrix()
-    renderer.render(this.scene,camera)
+    if(this.software)this.software.draw(this,view,centre,unit)
+    else renderer.render(this.scene,camera)
   }
   dispose(){
     this.mount.clear()
@@ -196,3 +198,4 @@ export class Stage{
     this.renderer.dispose()
   }
 }
+export {software} from './solid.js'

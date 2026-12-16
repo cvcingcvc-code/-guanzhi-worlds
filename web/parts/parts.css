@@ -83,9 +83,9 @@ h2,#together{font:500 14px/1.65 var(--hei);letter-spacing:.13em}
 .contents li button{align-items:center;width:100%;min-height:clamp(43px,5.65vh,69px);border-bottom:1px solid var(--rule);font-size:16px;gap:22px;letter-spacing:.1em}
 .contents li i{font:15px/1 Georgia,serif;color:#c5b598;letter-spacing:.05em}
 .contents li span{margin-right:auto}
-.contents li svg{width:21px;color:#c4cfc7}
+.contents li svg{width:21px;color:#c4cfc7;transform:translateX(-4px)}
 #together:not(:disabled):hover,.contents li button[aria-pressed=true],.contents li button:hover:not(:disabled){color:var(--gold)}
-.contents li button[aria-pressed=true] svg,.contents li button:hover:not(:disabled) svg{color:inherit;transform:translateX(4px)}
+.contents li button[aria-pressed=true] svg,.contents li button:hover:not(:disabled) svg{color:inherit;transform:translateX(0)}
 @media(max-height:810px) and (min-width:821px){
   :root{--mast:65px}
   .guide{padding-top:23px;padding-bottom:23px;gap:23px}
@@ -152,4 +152,26 @@ h2,#together{font:500 14px/1.65 var(--hei);letter-spacing:.13em}
   .upper p:before{display:none}
   .motion button{padding:10px 12px}
   .contents li button{font-size:13px}
+}
+/* Keep both the model and the time control in the frame on a low projector. */
+@media(min-width:821px) and (max-height:660px){
+  :root{--mast:52px;--inset:clamp(20px,2.5vw,48px)}
+  main{height:max(352px,100svh - var(--mast));min-height:0}
+  .wordmark,nav{font-size:17px}
+  .wordmark img{width:24px;height:auto}
+  .sheet{height:100%;min-height:0;grid-template-rows:42px 1fr 42px 60px;padding:5px var(--inset) 0}
+  .guide{min-height:0;overflow:auto;justify-content:flex-start;gap:14px;padding-block:16px 24px;scrollbar-color:#a88862 var(--jade)}
+  .intro{min-height:auto}
+  .issue{font-size:13px}
+  #story{font-size:14px;line-height:1.7}
+  h1{margin-block:7px;font-size:30px}
+  h1.long{font-size:26px}
+  .contents-head{padding-bottom:4px}
+  .contents ol{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  .contents li button{font-size:14px;letter-spacing:.01em;gap:7px;min-height:44px}
+  .contents li svg{display:none}
+  .contents li i{font-size:12px}
+  .motion button{padding:9px 17px}
+  .cameras button{height:38px}
+  .finish button{padding:4px 12px}
 }

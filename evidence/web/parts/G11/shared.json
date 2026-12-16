@@ -1,0 +1,310 @@
+{
+  "browser": "156.0.8078.79",
+  "mode": "auto",
+  "labels": [
+    "pocket"
+  ],
+  "repeat": 1,
+  "method": "loopback Chromium SwiftShader, DPR 1, synchronous 1x1 readPixels or getImageData after drawing; JS wall time includes presentation wait",
+  "files": {
+    "main.js": {
+      "sha256": "e14f2fbf4fa9ebf1b61c0e8d72aa6e2acd1d1e7704c1476f2bb1e8215968ba70",
+      "bytes": 11812
+    },
+    "studio.js": {
+      "sha256": "374c22f8500aee7414487109ae0690247af8fa88040b7e6c675cf4246a6ac977",
+      "bytes": 666165
+    },
+    "assets/studio.bin": {
+      "sha256": "42b796a8df6d21cc8d260ca5f69e83ac2f6ae97eeab777903e404b02429bd5a6",
+      "bytes": 63933
+    },
+    "assets/bay.glb": {
+      "sha256": "f2548e33081cb397e10957e35bd7543161ea1de580ee3bb415caff5caa5db4f1",
+      "bytes": 1337404
+    },
+    "assets/boat.glb": {
+      "sha256": "f82527accc93fb70c39769c882706300b42504f2f4b54783d5fe16f916716acb",
+      "bytes": 1241624
+    }
+  },
+  "runs": [
+    {
+      "pass": 1,
+      "size": "pocket",
+      "width": 390,
+      "height": 844,
+      "key": "boat",
+      "requested": [
+        {
+          "path": "/index.html",
+          "size": 4484,
+          "cross": false
+        },
+        {
+          "path": "/parts.css",
+          "size": 8932,
+          "cross": false
+        },
+        {
+          "path": "/main.js",
+          "size": 11812,
+          "cross": false
+        },
+        {
+          "path": "/mark.svg",
+          "size": 319,
+          "cross": false
+        },
+        {
+          "path": "/studio.js",
+          "size": 666165,
+          "cross": false
+        },
+        {
+          "path": "/title.woff",
+          "size": 124936,
+          "cross": false
+        },
+        {
+          "path": "/assets/studio.bin",
+          "size": 63933,
+          "cross": false
+        },
+        {
+          "path": "/assets/boat.glb",
+          "size": 1241624,
+          "cross": false
+        },
+        {
+          "path": "/mark.svg",
+          "size": 319,
+          "cross": false
+        }
+      ],
+      "payload": 2122524,
+      "initial": {
+        "key": "boat",
+        "frame": 42,
+        "selected": null,
+        "mode": "color",
+        "moving": 0,
+        "yaw": 2.03444387909367,
+        "pitch": 0.34753975358768496,
+        "zoom": 1,
+        "panX": 0,
+        "panY": 0,
+        "width": 540,
+        "height": 609
+      },
+      "first": 6754.79999999702,
+      "driver": "WebAssembly",
+      "engine": "cpu",
+      "paint": [
+        [
+          "first-paint",
+          5460
+        ],
+        [
+          "first-contentful-paint",
+          5460
+        ]
+      ],
+      "orbit": {
+        "out": [
+          {
+            "ms": 452,
+            "key": "boat",
+            "frame": 42,
+            "selected": null,
+            "mode": "color",
+            "moving": 0,
+            "yaw": 1.8944438790936697,
+            "pitch": 0.34753975358768496,
+            "zoom": 1,
+            "panX": 0,
+            "panY": 0,
+            "width": 540,
+            "height": 609
+          },
+          {
+            "ms": 312.20000000298023,
+            "key": "boat",
+            "frame": 42,
+            "selected": null,
+            "mode": "color",
+            "moving": 0,
+            "yaw": 1.7544438790936696,
+            "pitch": 0.34753975358768496,
+            "zoom": 1,
+            "panX": 0,
+            "panY": 0,
+            "width": 360,
+            "height": 406
+          },
+          {
+            "ms": 41.099999994039536,
+            "key": "boat",
+            "frame": 42,
+            "selected": null,
+            "mode": "color",
+            "moving": 0,
+            "yaw": 1.6144438790936695,
+            "pitch": 0.34753975358768496,
+            "zoom": 1,
+            "panX": 0,
+            "panY": 0,
+            "width": 360,
+            "height": 406
+          },
+          {
+            "ms": 16.700000002980232,
+            "key": "boat",
+            "frame": 42,
+            "selected": null,
+            "mode": "color",
+            "moving": 0,
+            "yaw": 1.4744438790936694,
+            "pitch": 0.34753975358768496,
+            "zoom": 1,
+            "panX": 0,
+            "panY": 0,
+            "width": 360,
+            "height": 406
+          },
+          {
+            "ms": 35.70000000298023,
+            "key": "boat",
+            "frame": 42,
+            "selected": null,
+            "mode": "color",
+            "moving": 0,
+            "yaw": 1.3344438790936692,
+            "pitch": 0.34753975358768496,
+            "zoom": 1,
+            "panX": 0,
+            "panY": 0,
+            "width": 360,
+            "height": 406
+          },
+          {
+            "ms": 34.69999998807907,
+            "key": "boat",
+            "frame": 42,
+            "selected": null,
+            "mode": "color",
+            "moving": 0,
+            "yaw": 1.1944438790936691,
+            "pitch": 0.34753975358768496,
+            "zoom": 1,
+            "panX": 0,
+            "panY": 0,
+            "width": 360,
+            "height": 406
+          }
+        ],
+        "fps": 6.7234424025774455,
+        "median": 41.099999994039536,
+        "p95": 452
+      },
+      "move": {
+        "out": [
+          {
+            "ms": 264.40000000596046,
+            "key": "boat",
+            "frame": 12.8,
+            "selected": null,
+            "mode": "color",
+            "moving": 0,
+            "yaw": 1.1944438790936691,
+            "pitch": 0.34753975358768496,
+            "zoom": 1,
+            "panX": 0,
+            "panY": 0,
+            "width": 360,
+            "height": 406
+          },
+          {
+            "ms": 543.7000000029802,
+            "key": "boat",
+            "frame": 18.7,
+            "selected": null,
+            "mode": "color",
+            "moving": 0,
+            "yaw": 1.1944438790936691,
+            "pitch": 0.34753975358768496,
+            "zoom": 1,
+            "panX": 0,
+            "panY": 0,
+            "width": 540,
+            "height": 609
+          },
+          {
+            "ms": 339.3999999910593,
+            "key": "boat",
+            "frame": 24.5,
+            "selected": null,
+            "mode": "color",
+            "moving": 0,
+            "yaw": 1.1944438790936691,
+            "pitch": 0.34753975358768496,
+            "zoom": 1,
+            "panX": 0,
+            "panY": 0,
+            "width": 360,
+            "height": 406
+          },
+          {
+            "ms": 181.70000000298023,
+            "key": "boat",
+            "frame": 30.3,
+            "selected": null,
+            "mode": "color",
+            "moving": 0,
+            "yaw": 1.1944438790936691,
+            "pitch": 0.34753975358768496,
+            "zoom": 1,
+            "panX": 0,
+            "panY": 0,
+            "width": 360,
+            "height": 406
+          },
+          {
+            "ms": 276.5,
+            "key": "boat",
+            "frame": 36.2,
+            "selected": null,
+            "mode": "color",
+            "moving": 0,
+            "yaw": 1.1944438790936691,
+            "pitch": 0.34753975358768496,
+            "zoom": 1,
+            "panX": 0,
+            "panY": 0,
+            "width": 360,
+            "height": 406
+          },
+          {
+            "ms": 269.29999999701977,
+            "key": "boat",
+            "frame": 42,
+            "selected": null,
+            "mode": "color",
+            "moving": 0,
+            "yaw": 1.1944438790936691,
+            "pitch": 0.34753975358768496,
+            "zoom": 1,
+            "panX": 0,
+            "panY": 0,
+            "width": 360,
+            "height": 406
+          }
+        ],
+        "fps": 3.2,
+        "median": 276.5,
+        "p95": 543.7000000029802
+      },
+      "error": 0
+    }
+  ]
+}

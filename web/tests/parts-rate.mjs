@@ -1,4 +1,4 @@
-/** Time real WebGL2 interactions. A 1 px synchronous read is included on each sample to drain the GPU queue. */
+/** Time real WebGL2 or software interactions. A 1 px synchronous read is included on each sample to drain the GPU queue. */
 import {launch,diagnostics,local} from './serve.mjs'
 import {writeFile,readFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
@@ -10,7 +10,7 @@ const sha=bytes=>createHash('sha256').update(bytes).digest('hex')
 const server=await local({directory:folder})
 const browser=await launch()
 const log={browser:browser.version(),mode,labels:sizes.split(','),repeat:+repeat,
-  method:'loopback Chromium SwiftShader, DPR 1, synchronous RGBA 1x1 readPixels after WebGL2 drawing; JS wall time includes presentation wait',
+  method:'loopback Chromium SwiftShader, DPR 1, synchronous 1x1 readPixels or getImageData after drawing; JS wall time includes presentation wait',
   files:{},runs:[]}
 for(const path of ['main.js','studio.js','assets/studio.bin','assets/bay.glb','assets/boat.glb']){
   const bytes=await readFile(join(folder,path))
@@ -26,17 +26,19 @@ try{
    await p.goto(server.origin+'/index.html?study='+key+'&quality='+mode,{waitUntil:'domcontentloaded'})
    await p.waitForFunction(()=>document.body.dataset.state==='ready')
    const t=await p.evaluate(async samples=>{
-     const cn=document.querySelector('canvas'),gl=cn.getContext('webgl2')
+     const cn=document.querySelector('canvas'),engine=document.body.dataset.engine??'webgl'
+     const gl=engine==='webgl'?cn.getContext('webgl2'):null
+     const ctx=gl?null:cn.getContext('2d')
      const body=document.body
      const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve))
      const view=()=>JSON.parse(body.dataset.view)
      const pixel=new Uint8Array(4)
-     const complete=()=>gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel)
+     const complete=()=>gl?gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel):ctx.getImageData(0,0,1,1)
      const now=()=>performance.now()
      await frame();complete()
      const first=now(),initial=view()
-     const info=gl.getExtension('WEBGL_debug_renderer_info')
-     const driver=info?gl.getParameter(info.UNMASKED_RENDERER_WEBGL):'unknown'
+     const info=gl?.getExtension('WEBGL_debug_renderer_info')
+     const driver=ctx?'WebAssembly':info?gl.getParameter(info.UNMASKED_RENDERER_WEBGL):'unknown'
      const times=async run=>{
        const out=[]
        let start=now()
@@ -57,7 +59,7 @@ try{
        slider.dispatchEvent(new Event('input',{bubbles:true}))
      })
      const paint=performance.getEntriesByType('paint').map(e=>[e.name,e.startTime])
-     return {initial,first,driver,paint,orbit,move,error:gl.getError()}
+     return {initial,first,driver,engine,paint,orbit,move,error:gl?.getError()??0}
    },Number(samples))
    const requested=server.requests.slice(before)
    const payload=requested.reduce((n,r)=>n+r.size,0)

@@ -21,7 +21,7 @@ export async function assemble(directory){
     files[name]=entry
   }
   const result=await build({entryPoints:[join(root,'parts/main.js')],outdir:out,bundle:true,
-    format:'esm',splitting:true,chunkNames:'studio',minify:true,legalComments:'none',target:'es2022',write:false})
+    format:'esm',splitting:true,loader:{'.wasm':'base64'},chunkNames:'studio',minify:true,legalComments:'none',target:'es2022',write:false})
   for(const item of result.outputFiles){
     const name=item.path.slice(out.length+1)
     assert(['main.js','studio.js'].includes(name))
