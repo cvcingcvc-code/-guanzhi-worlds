@@ -1,0 +1,375 @@
+{
+  "trial": false,
+  "blender": "4.5.17 LTS",
+  "project": "29787974482fc4ebd72dd862129428c4fcc6aa2322d71efeec8f2c22a51cf405",
+  "tracks": [
+    {
+      "name": "风与雨",
+      "type": "SOUND",
+      "layer": 1,
+      "start": 1,
+      "last": 1080,
+      "relative": "//../process/wind.flac",
+      "file": "process/wind.flac",
+      "sha256": "510a387b9408b1c4e2c0f47bc529e635c0948f02c251b35cd88e3967ac776073",
+      "opacity_frames": 0
+    },
+    {
+      "name": "万重宫阙",
+      "type": "MOVIE",
+      "layer": 2,
+      "start": 1,
+      "last": 168,
+      "relative": "//../exhibition/films/axis.mp4",
+      "file": "exhibition/films/axis.mp4",
+      "sha256": "897153b0afdac48fd8befbad1edd6fa5d7cc11652b9c5b7f51ed8c4cd1a79a8f",
+      "opacity_frames": 0
+    },
+    {
+      "name": "风雪长廊",
+      "type": "MOVIE",
+      "layer": 2,
+      "start": 169,
+      "last": 336,
+      "relative": "//../exhibition/films/gallery.mp4",
+      "file": "exhibition/films/gallery.mp4",
+      "sha256": "bff548d2d50266644e4e4cec23f9d7209cb86be882aa6c2319a932c2e19c08da",
+      "opacity_frames": 0
+    },
+    {
+      "name": "檐下灯",
+      "type": "MOVIE",
+      "layer": 2,
+      "start": 337,
+      "last": 504,
+      "relative": "//../exhibition/films/lantern.mp4",
+      "file": "exhibition/films/lantern.mp4",
+      "sha256": "4cf1a61785f6e17b82f5bdf09d628f3291908fa4ef503a2b3cb55451a30eeb81",
+      "opacity_frames": 0
+    },
+    {
+      "name": "隔水问茶",
+      "type": "MOVIE",
+      "layer": 2,
+      "start": 505,
+      "last": 672,
+      "relative": "//../exhibition/films/tea.mp4",
+      "file": "exhibition/films/tea.mp4",
+      "sha256": "0fb0856414474141da7775c22dbb7d98c9eaf080c660986ad527eaf88d1aca10",
+      "opacity_frames": 0
+    },
+    {
+      "name": "桨声过拱",
+      "type": "MOVIE",
+      "layer": 2,
+      "start": 673,
+      "last": 840,
+      "relative": "//../exhibition/films/arch.mp4",
+      "file": "exhibition/films/arch.mp4",
+      "sha256": "900afbfc8505e972ffeba452285c4c4d7b41224824b726ef6f3ccebec14dc74d",
+      "opacity_frames": 0
+    },
+    {
+      "name": "东廊听雨",
+      "type": "MOVIE",
+      "layer": 2,
+      "start": 841,
+      "last": 1008,
+      "relative": "//../exhibition/films/stern.mp4",
+      "file": "exhibition/films/stern.mp4",
+      "sha256": "17a95843406fb310e6a7d93dfcbb198093df195bfc14ca5667f12d066bfdb45e",
+      "opacity_frames": 0
+    },
+    {
+      "name": "雪落京华",
+      "type": "IMAGE",
+      "layer": 3,
+      "start": 1,
+      "last": 96,
+      "relative": "//snow.png",
+      "file": "edit/snow.png",
+      "sha256": "21d6ece31136e7821d8202d7f0ad087182a11a52812d1f7aa8470041b87285b3",
+      "opacity_frames": 96
+    },
+    {
+      "name": "烟雨江南",
+      "type": "IMAGE",
+      "layer": 3,
+      "start": 505,
+      "last": 600,
+      "relative": "//river.png",
+      "file": "edit/river.png",
+      "sha256": "05f78d1469cbd390cceb6b4fbdd05ccc04fd66d2d74d119954207c4d6413f52c",
+      "opacity_frames": 96
+    },
+    {
+      "name": "收暗",
+      "type": "IMAGE",
+      "layer": 3,
+      "start": 996,
+      "last": 1080,
+      "relative": "//ink.png",
+      "file": "edit/ink.png",
+      "sha256": "d575e91acc0e35740c6b73bfcf79598d090902163d950b3201dedbfc7e06d773",
+      "opacity_frames": 85
+    },
+    {
+      "name": "落款",
+      "type": "IMAGE",
+      "layer": 4,
+      "start": 1009,
+      "last": 1080,
+      "relative": "//colophon.png",
+      "file": "edit/colophon.png",
+      "sha256": "e02ad18794a6c93099cdaa86b1eddf1d16b2e2ba7457b10769bc2d1fe87fd776",
+      "opacity_frames": 72
+    }
+  ],
+  "markers": [
+    [
+      "万重宫阙",
+      1
+    ],
+    [
+      "风雪长廊",
+      169
+    ],
+    [
+      "檐下灯",
+      337
+    ],
+    [
+      "隔水问茶",
+      505
+    ],
+    [
+      "桨声过拱",
+      673
+    ],
+    [
+      "东廊听雨",
+      841
+    ],
+    [
+      "观止·山河",
+      1009
+    ]
+  ],
+  "script": "5501e48380b975c17990c9518ae4a230e99fd0d3357f25ac45884a04f97d513d",
+  "timeline": [
+    1,
+    1080
+  ],
+  "fps": 24,
+  "frames": [
+    {
+      "frame": 1,
+      "mae": 0.8112,
+      "p99": 7.0,
+      "rgb_sha256": "865aa0deb8df0ad6a318e97427f62b3237eec773c678cf1ed54bc15126edf68a"
+    },
+    {
+      "frame": 18,
+      "mae": 0.8229,
+      "p99": 7.0,
+      "rgb_sha256": "7533851a1001e5216cf63b6d93aafe77b345909aa89f884a5a444232d0a1a136"
+    },
+    {
+      "frame": 47,
+      "mae": 0.698,
+      "p99": 6.0,
+      "rgb_sha256": "27d7d98cc7c13464da1539db1ad706da3df82c935187e150a4bafdeb9c465099"
+    },
+    {
+      "frame": 84,
+      "mae": 0.8018,
+      "p99": 6.0,
+      "rgb_sha256": "9c866e74ef1eb3293e28efb03e9f651fff11c9256f4448d909d0ba57900d818a"
+    },
+    {
+      "frame": 86,
+      "mae": 0.8574,
+      "p99": 7.0,
+      "rgb_sha256": "c22a54f3427af266faa289d8fe7293046293027f957bf0a6eb389565a02f1307"
+    },
+    {
+      "frame": 96,
+      "mae": 0.768,
+      "p99": 7.0,
+      "rgb_sha256": "521bccff97db82668e9de3c80bd4ac24a89868a8a33eebafe76fdb172549b4bd"
+    },
+    {
+      "frame": 168,
+      "mae": 0.7897,
+      "p99": 7.0,
+      "rgb_sha256": "0fadee0157b03526c3d344e9f9ea722acf5a7290b275b39ff81346ee2d429f99"
+    },
+    {
+      "frame": 169,
+      "mae": 0.6577,
+      "p99": 9.0,
+      "rgb_sha256": "a55b36ff793b1f4fda028e54f27e0ed5d210177da20a604a7810c7135749d2ae"
+    },
+    {
+      "frame": 252,
+      "mae": 0.5921,
+      "p99": 8.0,
+      "rgb_sha256": "20d954951a78812ec91200dd64e5dba323dcdb53f760c22c2b84bf22dbb90685"
+    },
+    {
+      "frame": 336,
+      "mae": 0.5907,
+      "p99": 7.0,
+      "rgb_sha256": "6dbf7410991e66a3dfd4afe83fd2605bab7c3f88bba64c84338c08ebdb6b39e9"
+    },
+    {
+      "frame": 337,
+      "mae": 0.6401,
+      "p99": 6.0,
+      "rgb_sha256": "82c5f4fa590f737bda31360125e29ec081c370df76d33c1da69b02c735ed9903"
+    },
+    {
+      "frame": 420,
+      "mae": 0.5949,
+      "p99": 6.0,
+      "rgb_sha256": "43b1b531cbb58892a885bdccba40a931f8a843a84831a0248450bf7d259fb08c"
+    },
+    {
+      "frame": 504,
+      "mae": 0.6109,
+      "p99": 6.0,
+      "rgb_sha256": "61766caab690caadf5f481a46eee044edf6e137fc86d9b73b72b13d1204f58a3"
+    },
+    {
+      "frame": 505,
+      "mae": 0.2982,
+      "p99": 3.0,
+      "rgb_sha256": "f17398f3394ced6825f92b89ce7b64bcb2c2c8667ac543d9d170d640f39e6680"
+    },
+    {
+      "frame": 522,
+      "mae": 0.3741,
+      "p99": 3.0,
+      "rgb_sha256": "1ffe368360215def39e80b85c90374e6e3aa64e57d290da70ef3fd5db1180b21"
+    },
+    {
+      "frame": 551,
+      "mae": 0.2929,
+      "p99": 3.0,
+      "rgb_sha256": "2a775270998c808cb000fe23092689650e66f12ff95c97b3800d4b643feea708"
+    },
+    {
+      "frame": 588,
+      "mae": 0.3682,
+      "p99": 3.0,
+      "rgb_sha256": "82c6dffa9619dab432778f7cfe1f1c380b5084e29f37457e7702820a531149ae"
+    },
+    {
+      "frame": 590,
+      "mae": 0.3671,
+      "p99": 3.0,
+      "rgb_sha256": "0b8a4d92fcc917944eb6cadf72d89a046644449897038a73154559f730583bb1"
+    },
+    {
+      "frame": 600,
+      "mae": 0.2778,
+      "p99": 3.0,
+      "rgb_sha256": "c21b9b9ac1ef5a4894059f26f82f4e40f6bfad099edf7583369227f9dc8935ca"
+    },
+    {
+      "frame": 672,
+      "mae": 0.3036,
+      "p99": 3.0,
+      "rgb_sha256": "4b41aea33f345cd691e0f005d79ff2ed4304303e9cf030b5b985b4dbe07a44f0"
+    },
+    {
+      "frame": 673,
+      "mae": 0.3583,
+      "p99": 4.0,
+      "rgb_sha256": "5f6963b743fcaa6fcaaeb076f7f3c8a49d9fbc28258cd2d1d8d173b28603eab1"
+    },
+    {
+      "frame": 756,
+      "mae": 0.3319,
+      "p99": 3.0,
+      "rgb_sha256": "7c52a9d19161cec99fd686b9c40929f241beffeae627b0e2d26b4784b7e83b2a"
+    },
+    {
+      "frame": 840,
+      "mae": 0.3534,
+      "p99": 4.0,
+      "rgb_sha256": "182d319de11ca9acd644f6ebd26ae8b4097dc62bc45a4af9101c98e9502a98f0"
+    },
+    {
+      "frame": 841,
+      "mae": 0.4041,
+      "p99": 5.0,
+      "rgb_sha256": "ac588aec8b9225698a2d561a3fc38d1c05f5a3f8fa11e4fc3bbb6567837ad49e"
+    },
+    {
+      "frame": 924,
+      "mae": 0.4042,
+      "p99": 4.0,
+      "rgb_sha256": "ca27cd68b489804fe3e5002da60413ab1bd54e3429956170e382d5edc1f69677"
+    },
+    {
+      "frame": 995,
+      "mae": 0.4022,
+      "p99": 5.0,
+      "rgb_sha256": "65d90337791a834079ae0a1be63d13c2b868e3f5395f6e7d8a19683661bddcf5"
+    },
+    {
+      "frame": 1002,
+      "mae": 0.5615,
+      "p99": 2.0,
+      "rgb_sha256": "406b2fd9887c90846256ae8a87b9abbbe6c6e237c8f2c415bdc39f5474195493"
+    },
+    {
+      "frame": 1008,
+      "mae": 0.5008,
+      "p99": 1.0,
+      "rgb_sha256": "0fa2444f2c5c008a4fb01a344f8e9e4afd7c3fd86b36eb73c07a1624e5e19c8d"
+    },
+    {
+      "frame": 1009,
+      "mae": 0.0071,
+      "p99": 0.0,
+      "rgb_sha256": "1c6a3e506c32f2243559d8a7e62badeb32c03281383bd84912b37e89acfd0e12"
+    },
+    {
+      "frame": 1013,
+      "mae": 0.5405,
+      "p99": 1.0,
+      "rgb_sha256": "4253ca7085e7630a180f586e72bf23f058aa7071b64b355ba4613250737a86ac"
+    },
+    {
+      "frame": 1023,
+      "mae": 0.0,
+      "p99": 0.0,
+      "rgb_sha256": "7c7fa7ef7cca07b0ecaf377cfb9d6560254bfb7f59e7d3538381ae7943743f5a"
+    },
+    {
+      "frame": 1073,
+      "mae": 0.4584,
+      "p99": 1.0,
+      "rgb_sha256": "47de883b93deff666698032e55b6cda36eb0c0f9e71e677ec60f13c2f7f039a4"
+    },
+    {
+      "frame": 1080,
+      "mae": 0.0,
+      "p99": 0.0,
+      "rgb_sha256": "88bb143fad4272cff6da49bd9196b39f59082c8813eb382205801497cdabb3e4"
+    }
+  ],
+  "mix": {
+    "channels": 2,
+    "hz": 48000,
+    "per_channel": 2160000,
+    "padding": 128,
+    "max_delta": 1.9431114196777344e-05,
+    "max_padding": 3.0518509447574615e-05,
+    "exact_int16": true,
+    "accuracy": 128
+  },
+  "board": "4b898737aa42e61c43aa860c1ac8ec03edb2bf529112e1bcb285de736dcb799a"
+}

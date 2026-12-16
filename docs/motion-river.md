@@ -403,12 +403,12 @@ scripts/cloud.sh scripts/peak_strips.py showcase/films/J133 build/stern-pairs
 
 ![同一段拱肩，上中下为 J70、J82、J134](../evidence/motion/comparison/J134/arch.png)
 
-[二十四帧六处复查](../evidence/motion/comparison/J134/arch.json)中最明显一处，原 J70 的 105.480 收到 J82 的 1.172，J134 为 1.268。图上 J70 石券有三角形亮斑，后两版保留石缝与暗部色温，三角亮斑消失。[J134 跟踪点](../showcase/films/J134/light/patches.png)和[原色复查](../showcase/films/J134/source/light/patches.png)独立留存。采用 J134。
+[二十四帧六处复查](../evidence/motion/comparison/J134/arch.json)中取坐标 (789,254) 的 R04 亮度极差，原 J70 的 105.480 收到 J82 的 1.172，J134 为 1.268。图上 J70 石券有三角形亮斑，后两版保留石缝与暗部色温，三角亮斑消失。[J134 跟踪点](../showcase/films/J134/light/patches.png)和[原色复查](../showcase/films/J134/source/light/patches.png)独立留存。采用 J134。
 
 [江南三镜原图归档](../showcase/delivery/#烟雨江南--504-张原图)时，脚本版本核对挡下了首次打包。J134 成片时调色代码已有整幅坐标裁切选项，J90、J133 沿用较早版本。保留两份实际用过的脚本，逐一核验源码摘要，用解压出来的对应脚本各重做一张，三镜的调色结果、原图和相邻帧记录都对上。各序列不依赖在线取帧。
 
 ~~~bash
 scripts/cloud.sh scripts/seams.py J134 build/bridge-seams
 scripts/cloud.sh scripts/peak_strips.py showcase/films/J134 build/bridge-peaks
-scripts/cloud.sh scripts/bridge_review.py --output build/bridge-check/arch.json --rgb build/bridge-check/arch.png --final
+scripts/cloud.sh scripts/bridge_review.py --output build/bridge-check.json --rgb build/bridge-check.png --final
 ~~~

@@ -70,3 +70,29 @@ cmp build/test-read/edit.json build/test-read-again/edit.json
 保留章名第三版的留白，第四版的暗底交接和第五版的分轨。茶壶远焦时，字仍能从右侧黑木上读出，末镜压暗时没有直接跳到亮标题。相机快门、题字时长、进出点和声音保持一套参数。使用独立镜头剪辑的代价是 H.264 已经转换为 4:2:0，重复输出会再编码。正式合辑用调色后的 RGB 原帧，交给剪辑师的时间线用体积更小的单镜头。J56 仅作试验，正式东廊使用 J133。
 
 17 个时点的解码 RGB 与独立合成相比，最大平均绝对差为 0.563 码值，最大第 99 百分位为 5。Blender 写入 PNG 的时间与用时元数据会变化，逐帧取全部 RGB 字节核验，两次抽查完全相同。声轨比对全部通过。解压目录与原目录的 edit.json 及 timeline.jpg 也逐字节一致。
+
+## 四轨成片 · 六镜与落款
+
+[45 秒成片](../showcase/films/reel/guanzhi.mp4) · [剪辑表](../showcase/films/reel/plan.json) · [解码与声画](../showcase/films/reel/check.json) · [逐帧对照](../showcase/films/reel/comparison.json) · [四轨回读](../showcase/films/edit/edit.json)
+
+![成片的章名、转场和落款](../showcase/films/reel/sequence.jpg)
+
+第 168 帧之后由中轴切向斜檐，再从暗部切入朱柱。第 505 帧换到江南，壶口接住上镜宫灯的暖色，右侧题名避开窗子的天空反光。最后保留三秒落款。这里按 Blender 的一基帧号读图。每一剪都从原调色 PNG 取图，未用剪辑预览代替原帧。逐帧核时间戳并对缩小到 160 × 90 的编解码前后 RGB 比较，最大帧均差 0.806 级。1280 × 720，BT.709，24 帧每秒，共 1,080 帧。AAC 双声道 48 kHz，实测综合响度 −20.04 LUFS，真峰值 −3.87 dBTP。解码尾端另有 640 个填充采样。
+
+![搬运版剪辑工程，四通道十一条片段](../showcase/films/edit/timeline.jpg)
+
+四条轨道分别存声轨、影片、章名与转暗、落款。33 个时点独立解码与 Blender 渲染画面之间最大帧均差 0.8574 级，最差帧的第 99 百分位 9。声轨有效区每侧 2,160,000 个采样按整数核对相同，混音尾端多 128 个采样。标题图可替换，位置、淡入淡出和切点可在序列编辑器中调节。包内工程借同级目录读影片与原声，移动时连同上级目录一起移动。
+
+### 在没有原序列的情况下复剪
+
+![每对左边从原图剪辑，右边从存档短片复剪](../evidence/motion/edit/rebuild/matched.png)
+
+从六条已提交的 H.264 和无损声轨重新剪辑，按[全尺寸解码回执](../evidence/motion/edit/rebuild/review.json)逐帧检查。顺序、时长与声音一致。每个 RGB 通道的平均差为 1.579 级，第 167 帧（从零计）平均差最高，2.539 级。檐下格扇、斗笠和逆光枝条的边缘有轻微软化。发布文件保留原图剪辑，仓库可独立恢复第二种交付，不保证重复压缩像素等价。
+
+~~~bash
+scripts/cloud.sh scripts/reel.py build/recut
+scripts/cloud.sh scripts/rebuild_movie.py reel showcase/films/reel build/recut build/recut-compare
+scripts/cloud.sh scripts/cut_project.py build/fresh-editor build/fresh-timeline
+scripts/cloud.sh scripts/cut_project.py build/fresh-editor build/second-read --check
+cmp build/fresh-timeline/edit.json build/second-read/edit.json
+~~~
