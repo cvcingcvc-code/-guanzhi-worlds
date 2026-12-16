@@ -348,3 +348,12 @@ scripts/cloud.sh scripts/take_pair.py build/reel-J82 build/local-J134 build/shou
 scripts/cloud.sh scripts/take_pair.py build/reel-J82 build/local-J134 build/water.png 106 111 444 395 605 535
 scripts/cloud.sh scripts/pick_surface.py checkpoints/J134.blend build/local-J134 build/near-handle.json 103 664,379 664,380 660,382 658,382 653,383 636,374 622,375 628,353 503,518 528,497
 ~~~
+
+### 听雨桥 · 对齐拱肩和石券
+
+在实际归档并回读的第 103 帧上重新发射六条相机射线。从[旧桥 J82](../evidence/motion/surfaces/anchors/J82-arch.json)到[蓑衣版 J134](../evidence/motion/surfaces/anchors/J134-arch.json)，相机记录通过核对。六个像素命中拱肩、券眉、三处合拢石或券石及扶栏，世界坐标差均为零。此处只验证取样位置，亮度变化还要看连续帧。
+
+~~~bash
+scripts/cloud.sh scripts/pick_surface.py checkpoints/J134.blend build/reel-J134 build/arch-samples.json 103 --repick evidence/motion/surfaces/anchors/J82-arch.json --matched-source evidence/motion/pilots/J82/source
+cmp build/arch-samples.json evidence/motion/surfaces/anchors/J134-arch.json
+~~~
