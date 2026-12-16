@@ -109,3 +109,16 @@ scripts/cloud.sh scripts/cut_project.py build/editor build/editor-check --check
 cmp showcase/films/edit/edit.json build/editor-check/edit.json
 cmp showcase/films/edit/timeline.jpg build/editor-check/timeline.jpg
 ~~~
+
+## 从两份原图包复剪成片
+
+使用[交付的两组原图序列](../showcase/delivery/)和版本库中对应的脚本、标题、配乐与镜头回执，不读取首轮制作目录。实际从解压目录逐个核对 523 项和 525 项。用各镜头原有的代码版本再调色 1,008 帧，保留各次独立运行的耗时记录。全部新 PNG 与存档摘要匹配，其余逐帧字段也逐项一致。
+
+重新合成标题、落款和 48 kHz 声轨，重新编码，逐字节对比 45 秒完整 MP4，包括音频。成片、缩略时间格和逐帧对照记录与原版完全相同。只在比较两份制作清单时消除不同目录导致的文件路径和对应清单摘要差异。[复剪记录](../showcase/delivery/recut.json)列出两个输入包签名、各镜头重新处理的耗时、原始日志与重算日志的摘要、成片校验值。该结果使用制作环境中固定的工具版本，换用其他编码器构建、字体或架构时应独立检查。
+
+下例假定在云端项目根下已将两个 ZIP 展开到 `build/raw/`。用新输出目录，约需 1.4 GB 额外空间。只希望查看时直接播放[合辑](../showcase/films/reel/guanzhi.mp4)。
+
+~~~bash
+scripts/cloud.sh scripts/recut.py build/raw/guanzhi-snow build/raw/guanzhi-river build/print-recovery
+cmp showcase/films/reel/guanzhi.mp4 build/print-recovery/reel/guanzhi.mp4
+~~~
