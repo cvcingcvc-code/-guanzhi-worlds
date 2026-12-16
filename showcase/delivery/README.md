@@ -62,3 +62,11 @@ scripts/cloud.sh scripts/sequences.py snow build/delivery build/verify-snow buil
 scripts/cloud.sh scripts/sequences.py river build/delivery build/verify-river build/reel-{J90R,J134,J133} --check
 (cd build/verify-river/guanzhi-river && sha256sum --check --quiet SHA256SUMS)
 ~~~
+
+## 核对仓库中的画面和两部成片
+
+不需要 Blender、原图序列或未提交的制作目录。直接运行 `python3 scripts/check_show.py`，需要 FFprobe。用[六镜和两部成片清单](masters.json)复核工程对应的十一张高清图、六份轨迹、六个原色与六个调色版本、45 秒合辑和 24 秒制作拆解。
+
+逐条匹配工程签名、原始直接输出、印片来源、相机姿态、帧号和相邻采样。对每个运动文件读取解码时间戳，核实每秒 24 帧。对两部成片另核切点与关键帧、声道数和时长。合辑使用 48 kHz 的立体声，制作拆解无声。完整数值重建用于核实数据，视觉评审请看[京华](../../docs/motion.md)和[江南](../../docs/motion-river.md)的连续画面和边界案例。
+
+在系统 Python 3.12.14 初次复查时，C 镜的轨道累计长度为 4.037020083761309 米，制作环境 3.11.18 为 4.037020083761308 米，其他相机字段一致。原因是 [3.12 的浮点求和](https://docs.python.org/3/library/functions.html#sum)改用了更高精度算法。为逐项复查原回执，将累计顺序、四元数点积和耗时求和明确为制作时的顺序。原始回执未重写，比对未加宽容差。两个解释器复核的清单相同。

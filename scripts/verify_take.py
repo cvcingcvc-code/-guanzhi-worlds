@@ -10,6 +10,14 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def ordered_total(values):
+    # Replay the exact left-to-right binary64 additions used by Python 3.11.
+    # Python 3.12 changed sum() for floats. The stored camera records are compared exactly.
+    total=0.0
+    for item in values:total+=item
+    return total
+
+
 def q_xyz(x,y,z):
     cx,cy,cz=map(lambda v:math.cos(v/2),(x,y,z))
     sx,sy,sz=map(lambda v:math.sin(v/2),(x,y,z))
@@ -30,7 +38,7 @@ def match_camera(rows,track,meta):
         # Normalize both before comparing because the archived pose is float32.
         a=q_xyz(*r['rotation'])
         b=pose['quaternion']
-        half=sum(x*y for x,y in zip(a,b))/(math.hypot(*a)*math.hypot(*b))
+        half=ordered_total(x*y for x,y in zip(a,b))/(math.hypot(*a)*math.hypot(*b))
         turns.append(math.degrees(2*math.acos(min(1.,abs(half)))))
         focus.append(abs(r.get('focus',pose['focus'])-pose['focus']))
         if i:
@@ -39,7 +47,7 @@ def match_camera(rows,track,meta):
         raise ValueError('Recorded rig drift or repeated pose')
     return dict(max_position_delta_m=max(errors),max_rotation_delta_deg=max(turns),
                 max_focus_delta_m=max(focus),min_speed=min(rates),max_speed=max(rates),
-                median_speed=median(rates),distance_m=sum(rates)/track['fps'])
+                median_speed=median(rates),distance_m=ordered_total(rates)/track['fps'])
 
 
 def report(folder,movie,trajectory):

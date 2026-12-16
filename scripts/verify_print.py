@@ -1,7 +1,7 @@
 """Check correspondence of original Cycles media, derived frames, and delivery files."""
 import argparse,hashlib,json
 from pathlib import Path
-from verify_take import report
+from verify_take import ordered_total,report
 
 
 def audit(raw,grade,path=None):
@@ -36,7 +36,7 @@ def audit(raw,grade,path=None):
         profile=cfg['version'],count=len(b),first_frame=a[0]['frame'],last_frame=a[-1]['frame'],
         paired_by='immutable PNG receipt SHA-256, frame number and camera metadata',
         distinct_input_images=len({r['sha256'] for r in a}),temporal=cfg['temporal'],
-        seconds=round(sum(r['finish_seconds'] for r in b),3),movies=comparison)
+        seconds=round(ordered_total(r['finish_seconds'] for r in b),3),movies=comparison)
 
 
 if __name__=='__main__':
