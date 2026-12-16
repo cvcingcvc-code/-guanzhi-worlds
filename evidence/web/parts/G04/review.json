@@ -1,0 +1,139 @@
+{
+ "browser": "156.0.8078.79",
+ "stage": "c84d800a068ab0365a0ff40a15a1e9b286bdacdeb4f8fe0c9079ad1c66fe83ec",
+ "images": {
+  "bay-whole": {
+   "width": 560,
+   "height": 768,
+   "triangles": 150212,
+   "calls": 47,
+   "err": 0,
+   "sha256": "9185d44ab6f1e4e98c4f14cd3b3117eb5a33a2b114defcee83c87fe57531f37f",
+   "frame": 7,
+   "layer": null
+  },
+  "bay-open": {
+   "width": 560,
+   "height": 768,
+   "triangles": 300400,
+   "calls": 92,
+   "err": 0,
+   "sha256": "1b8b95fabbe28a9db10c99973a4a100d9f05318fc7e86465739d5385046138cb",
+   "frame": 42,
+   "layer": null
+  },
+  "bay-tiles": {
+   "width": 744,
+   "height": 480,
+   "triangles": 45344,
+   "calls": 6,
+   "err": 0,
+   "sha256": "6d1a2ac1da2095be3ce10902d4ed1c752597099ab490836b00e5c13b51086be3",
+   "frame": 7,
+   "layer": 7
+  },
+  "bay-brackets": {
+   "width": 744,
+   "height": 480,
+   "triangles": 50808,
+   "calls": 16,
+   "err": 0,
+   "sha256": "3653f7ffc3d981ddaa136662fa985d5a9f39bdd59fc37f58a09959ab2c167183",
+   "frame": 24,
+   "layer": 4
+  },
+  "bay-door": {
+   "width": 744,
+   "height": 480,
+   "triangles": 128848,
+   "calls": 28,
+   "err": 0,
+   "sha256": "0a809abad3546734d4d69cdb45609fe8b3e442d7823dbb4baa9dffedb738400a",
+   "frame": 42,
+   "layer": 2
+  },
+  "boat-whole": {
+   "width": 744,
+   "height": 768,
+   "triangles": 349860,
+   "calls": 102,
+   "err": 0,
+   "sha256": "80a48afe67d077281592527dc0e16c13dbe0779504a8c8b620fb1850ac650928",
+   "frame": 7,
+   "layer": null
+  },
+  "boat-open": {
+   "width": 744,
+   "height": 768,
+   "triangles": 349860,
+   "calls": 102,
+   "err": 0,
+   "sha256": "ee73deed29cb96a07c6ca0470857110e036cb4480d9819f7db6d83b15be77e55",
+   "frame": 42,
+   "layer": null
+  },
+  "boat-ribs": {
+   "width": 744,
+   "height": 480,
+   "triangles": 134968,
+   "calls": 16,
+   "err": 0,
+   "sha256": "c20d7ece20ded32bec644f0557c41a0421b709d8e524d78d27f8b8fae883adc9",
+   "frame": 7,
+   "layer": 4
+  },
+  "boat-roof": {
+   "width": 744,
+   "height": 480,
+   "triangles": 35712,
+   "calls": 10,
+   "err": 0,
+   "sha256": "ead71611ca16184b1568611529cd43be5bd6e742e025fda5d2c5684e31bee65e",
+   "frame": 24,
+   "layer": 5
+  },
+  "boat-lantern": {
+   "width": 744,
+   "height": 480,
+   "triangles": 23468,
+   "calls": 24,
+   "err": 0,
+   "sha256": "366cc95c8ab6e385a938c5938eef7f1cc1896ab8c6bbf9bd4134b814ec80b0ed",
+   "frame": 42,
+   "layer": 3
+  }
+ },
+ "entries": {
+  "bay": {
+   "labels": [
+    "01 · 石础",
+    "02 · 檐柱",
+    "03 · 隔扇",
+    "04 · 枋与彩画",
+    "05 · 斗栱与拽枋",
+    "06 · 飞椽与瓦口木",
+    "07 · 板瓦",
+    "08 · 筒瓦及滴水"
+   ],
+   "max_axis_motion_error_m": 9.5367431640625e-07,
+   "sha256": "d7315851c1912a0cb988ff7d434e95897c94be4b0956d5f80549db865d50aded",
+   "poses_sha256": "896ad7c9576f5f50cf5f2f983fa1cea5f57c9fa8e0d4b838fd29b30c16db6f66",
+   "frames": 48
+  },
+  "boat": {
+   "labels": [
+    "01 船壳与铆钉",
+    "02 舱骨与舷边",
+    "03 脚板与横凳",
+    "04 缆桩与提灯",
+    "05 弯弓与系帘",
+    "06 黑油篾席与里衬",
+    "07 长橹与舵枕"
+   ],
+   "max_axis_motion_error_m": 2.384185791015625e-07,
+   "sha256": "7791933218f200007f6c0a56bbb4cd33bc5923f49bc15ba91e27199adcfef4b9",
+   "poses_sha256": "b2c8f1564e6af621400906a875e5068689f59ca9f477e101b6b1ba8b860c50b3",
+   "frames": 48
+  }
+ }
+}

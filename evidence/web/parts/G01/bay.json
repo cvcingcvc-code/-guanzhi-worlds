@@ -1,0 +1,665 @@
+{
+  "source": "Mingjian",
+  "blend": "706e33b72b206b1bbe2412e26fa274fe62e9fd5cd53043e7a5eb867a3a5fa082",
+  "extraction": "527a0219e71391d93fca0c267f86c0acd1e12cfdcee10e03fc79745a82a0be14",
+  "sha256": "0d6615299d14b90fe85bc5eda85fc21916bf2a8e3119308a916238afefab941a",
+  "bytes": 976952,
+  "expanded": 2453196,
+  "groups": [
+    {
+      "name": "01 · 石础",
+      "low": [
+        -3.8549091815948486,
+        0,
+        -1.146925926208496
+      ],
+      "high": [
+        3.8549091815948486,
+        0.6429996490478516,
+        0.3810739517211914
+      ],
+      "parts": [
+        {
+          "vertices": 48,
+          "triangles": 24,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 11.089928129273176,
+          "max_axis_error_m": 0.00003607115393045035,
+          "material": "ashlar"
+        },
+        {
+          "vertices": 3584,
+          "triangles": 5280,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 10.155078410652363,
+          "max_axis_error_m": 0.00005867530890857342,
+          "material": "stone"
+        }
+      ]
+    },
+    {
+      "name": "02 · 檐柱",
+      "low": [
+        -3.6709089279174805,
+        0.6110000610351562,
+        -0.962925910949707
+      ],
+      "high": [
+        3.6709089279174805,
+        7.590000152587891,
+        0.19707393646240234
+      ],
+      "parts": [
+        {
+          "vertices": 720,
+          "triangles": 1152,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 2.7489917672058404,
+          "max_axis_error_m": 0.00005590116949516499,
+          "material": "bronze"
+        },
+        {
+          "vertices": 720,
+          "triangles": 1152,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 2.5981622432061684,
+          "max_axis_error_m": 0.000055787218984137965,
+          "material": "gold"
+        },
+        {
+          "vertices": 480,
+          "triangles": 800,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 45.67872449811279,
+          "max_axis_error_m": 0.000055732091849947096,
+          "material": "朱髹"
+        },
+        {
+          "vertices": 360,
+          "triangles": 576,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 1.2636194081790817,
+          "max_axis_error_m": 0.000055900223606464294,
+          "material": "泥金"
+        },
+        {
+          "vertices": 360,
+          "triangles": 576,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 2.006519033213098,
+          "max_axis_error_m": 0.00005590183161718887,
+          "material": "石绿"
+        }
+      ]
+    },
+    {
+      "name": "03 · 隔扇",
+      "low": [
+        -3.090909004211426,
+        0.006999015808105469,
+        -2.670926094055176
+      ],
+      "high": [
+        3.090909004211426,
+        7.689999580383301,
+        -1.9109258651733398
+      ],
+      "parts": [
+        {
+          "vertices": 56,
+          "triangles": 108,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 13.341124341802745,
+          "max_axis_error_m": 0.00005752470779446517,
+          "material": "ashlar"
+        },
+        {
+          "vertices": 956,
+          "triangles": 1248,
+          "original": 200,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 0.4923185547930574,
+          "max_axis_error_m": 0.0000583065622974388,
+          "material": "bronze"
+        },
+        {
+          "vertices": 336,
+          "triangles": 648,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 68.70944832391567,
+          "max_axis_error_m": 0.000058004091576691064,
+          "material": "door"
+        },
+        {
+          "vertices": 6558,
+          "triangles": 8920,
+          "original": 312,
+          "collapsed": 16,
+          "inverted": 0,
+          "dropped": 5.474322668324288e-10,
+          "area": 3.570565795203103,
+          "max_axis_error_m": 0.00005861571790655162,
+          "material": "gold"
+        },
+        {
+          "vertices": 22644,
+          "triangles": 20196,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 52.67003735496162,
+          "max_axis_error_m": 0.00005843192441279399,
+          "material": "wood"
+        },
+        {
+          "vertices": 6048,
+          "triangles": 11664,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 16.696440425002066,
+          "max_axis_error_m": 0.00005840777411769693,
+          "material": "丹砂"
+        },
+        {
+          "vertices": 4888,
+          "triangles": 9292,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 63.46018847675167,
+          "max_axis_error_m": 0.000058606925089854656,
+          "material": "朱髹"
+        },
+        {
+          "vertices": 5032,
+          "triangles": 5160,
+          "original": 304,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 1.8441454967381508,
+          "max_axis_error_m": 0.00005812869425270151,
+          "material": "泥金"
+        },
+        {
+          "vertices": 56,
+          "triangles": 108,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 10.76649059391103,
+          "max_axis_error_m": 0.00005777107547855209,
+          "material": "石绿"
+        },
+        {
+          "vertices": 1120,
+          "triangles": 1296,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 0.12784700017828893,
+          "max_axis_error_m": 0.00005857544486653765,
+          "material": "石青"
+        },
+        {
+          "vertices": 288,
+          "triangles": 144,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 36.58954980382498,
+          "max_axis_error_m": 0.000058367167401929265,
+          "material": "窗纱"
+        },
+        {
+          "vertices": 3968,
+          "triangles": 2264,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 133.07701663325375,
+          "max_axis_error_m": 0.00005836896822852822,
+          "material": "绛木"
+        },
+        {
+          "vertices": 160,
+          "triangles": 144,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 0.01863673665142377,
+          "max_axis_error_m": 0.00005773279653631391,
+          "material": "蛤粉"
+        },
+        {
+          "vertices": 2084,
+          "triangles": 3232,
+          "original": 80,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 0.5014662449901517,
+          "max_axis_error_m": 0.00005858617706788749,
+          "material": "鎏金"
+        }
+      ]
+    },
+    {
+      "name": "04 · 枋与彩画",
+      "low": [
+        -3.090909004211426,
+        6.396000862121582,
+        -0.9619264602661133
+      ],
+      "high": [
+        3.090909004211426,
+        8.133499145507812,
+        0.1960744857788086
+      ],
+      "parts": [
+        {
+          "vertices": 56,
+          "triangles": 108,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 15.43527233268138,
+          "max_axis_error_m": 0.00004632172444818394,
+          "material": "丹砂"
+        },
+        {
+          "vertices": 2460,
+          "triangles": 3928,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 28.98718642906387,
+          "max_axis_error_m": 0.00004716424817585718,
+          "material": "泥金"
+        },
+        {
+          "vertices": 658,
+          "triangles": 1112,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 20.632948896690927,
+          "max_axis_error_m": 0.00004716424817585718,
+          "material": "石绿"
+        },
+        {
+          "vertices": 168,
+          "triangles": 324,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 19.695012805861857,
+          "max_axis_error_m": 0.000046337002828300555,
+          "material": "石青"
+        },
+        {
+          "vertices": 56,
+          "triangles": 108,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 12.570492929149182,
+          "max_axis_error_m": 0.00004562485761017143,
+          "material": "绛木"
+        },
+        {
+          "vertices": 1132,
+          "triangles": 2160,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 1.6834255168335472,
+          "max_axis_error_m": 0.00004713167367143001,
+          "material": "蛤粉"
+        }
+      ]
+    },
+    {
+      "name": "05 · 斗栱与拽枋",
+      "low": [
+        -3.967409133911133,
+        8.128000259399414,
+        -0.7309255599975586
+      ],
+      "high": [
+        3.967409133911133,
+        9.649999618530273,
+        2.020575523376465
+      ],
+      "parts": [
+        {
+          "vertices": 168,
+          "triangles": 324,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 8.90058003106633,
+          "max_axis_error_m": 0.000059402624730253706,
+          "material": "gold"
+        },
+        {
+          "vertices": 224,
+          "triangles": 432,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 22.964158842459124,
+          "max_axis_error_m": 0.00006032901378816291,
+          "material": "green"
+        },
+        {
+          "vertices": 168,
+          "triangles": 324,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 9.967994812973874,
+          "max_axis_error_m": 0.0000599103487992636,
+          "material": "wood"
+        },
+        {
+          "vertices": 2712,
+          "triangles": 4716,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 10.461637103323206,
+          "max_axis_error_m": 0.00006035870014819977,
+          "material": "丹砂"
+        },
+        {
+          "vertices": 1496,
+          "triangles": 2076,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 7.436639886403034,
+          "max_axis_error_m": 0.00006016835819311339,
+          "material": "泥金"
+        },
+        {
+          "vertices": 5215,
+          "triangles": 8960,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 34.142959467971835,
+          "max_axis_error_m": 0.000060462438697506116,
+          "material": "石绿"
+        },
+        {
+          "vertices": 1928,
+          "triangles": 2956,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 34.89824684799722,
+          "max_axis_error_m": 0.00006030718558314163,
+          "material": "石青"
+        },
+        {
+          "vertices": 2912,
+          "triangles": 5616,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 12.319000548721233,
+          "max_axis_error_m": 0.00006030391135247726,
+          "material": "蛤粉"
+        }
+      ]
+    },
+    {
+      "name": "06 · 飞椽与瓦口木",
+      "low": [
+        -3.090909004211426,
+        9.45199966430664,
+        1.4516229629516602
+      ],
+      "high": [
+        3.090909004211426,
+        10.085315704345703,
+        3.665074348449707
+      ],
+      "parts": [
+        {
+          "vertices": 168,
+          "triangles": 160,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 4.030550483569852,
+          "max_axis_error_m": 0.00004716424817585718,
+          "material": "丹砂"
+        },
+        {
+          "vertices": 1128,
+          "triangles": 1040,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 3.9742003894305724,
+          "max_axis_error_m": 0.00004716424817585718,
+          "material": "泥金"
+        },
+        {
+          "vertices": 168,
+          "triangles": 160,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 5.093813112006452,
+          "max_axis_error_m": 0.00004716424817585718,
+          "material": "瓦胎"
+        },
+        {
+          "vertices": 968,
+          "triangles": 880,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 34.261073623226494,
+          "max_axis_error_m": 0.00004716424817585718,
+          "material": "石绿"
+        },
+        {
+          "vertices": 5360,
+          "triangles": 5920,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 2.4550511225539746,
+          "max_axis_error_m": 0.0000470153907254911,
+          "material": "石青"
+        }
+      ]
+    },
+    {
+      "name": "07 · 板瓦",
+      "low": [
+        -3.090909004211426,
+        10.069765090942383,
+        -3.8109254837036133
+      ],
+      "high": [
+        3.090909004211426,
+        12.272628784179688,
+        3.7000741958618164
+      ],
+      "parts": [
+        {
+          "vertices": 872,
+          "triangles": 792,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 8.116314907614933,
+          "max_axis_error_m": 0.00005706643916347787,
+          "material": "明黄釉"
+        },
+        {
+          "vertices": 2208,
+          "triangles": 2016,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 20.608969741675445,
+          "max_axis_error_m": 0.0000571139664433673,
+          "material": "深赭釉"
+        },
+        {
+          "vertices": 9720,
+          "triangles": 9432,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 96.54844207094634,
+          "max_axis_error_m": 0.0000571139664433673,
+          "material": "琥珀釉"
+        }
+      ]
+    },
+    {
+      "name": "08 · 筒瓦及滴水",
+      "low": [
+        -3.1899170875549316,
+        9.944000244140625,
+        -3.758925437927246
+      ],
+      "high": [
+        3.1899170875549316,
+        12.327550888061523,
+        3.8109254837036133
+      ],
+      "parts": [
+        {
+          "vertices": 5652,
+          "triangles": 4576,
+          "original": 280,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 8.768537829328327,
+          "max_axis_error_m": 0.00005769099870533978,
+          "material": "明黄釉"
+        },
+        {
+          "vertices": 4776,
+          "triangles": 4420,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 21.120106507831657,
+          "max_axis_error_m": 0.00005762718667368105,
+          "material": "深赭釉"
+        },
+        {
+          "vertices": 15250,
+          "triangles": 13676,
+          "original": 0,
+          "collapsed": 0,
+          "inverted": 0,
+          "dropped": 0,
+          "area": 82.02589553235488,
+          "max_axis_error_m": 0.00005766656202865761,
+          "material": "琥珀釉"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "vertices": 126089,
+    "triangles": 150200,
+    "original": 1176,
+    "collapsed": 16,
+    "inverted": 0,
+    "dropped": 5.474322668324288e-10,
+    "area": 1004.5048110435557,
+    "max_axis_error_m": 0.000060462438697506116
+  },
+  "validation": {
+    "software": "2.0.0-dev.3.10",
+    "expanded": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    },
+    "compression": "attribute bytes and every cyclic triangle triple checked"
+  },
+  "timeline": {
+    "fps": 24,
+    "frames": 48,
+    "duration": 2,
+    "max_motion_error_m": 9.5367431640625e-7
+  },
+  "ambient": false
+}
