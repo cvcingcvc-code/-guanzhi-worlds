@@ -89,3 +89,33 @@ node web/tools/parts_site.mjs build/structure-page
 node web/tests/parts.mjs build/structure-page build/structure-check --full
 node web/tests/parts-drive.mjs build/structure-page build/drive auto
 ~~~
+
+## 第四次五轮复盘 · G16–G20
+
+转到门后，原来用于外景与固定视点的隔扇只有一块平整的朱色衬板。保留外景、原明间动画以及 S10 的调用关系，仅从明间原件另存内外两面均供观察的版本。依据本项目原有的[外檐隔扇](../scenes/v3/joinery.py)推演内侧，金属饰件及云纹均为原创，未引入外部模型。中缝处有插闩，拆解仍按整组门扇移动，未模拟闩杆开合或透光纸的双面透射。
+
+| [原件](../evidence/web/parts/G16/base/run.json) | G16 | G17 |
+|---|---|---|
+| ![朱色衬板](../evidence/web/parts/G16/base/back.png) | ![六扇并立](../evidence/web/parts/G16/back.png) | ![格心](../evidence/web/parts/G17/back.png) |
+| G18 | G19 | G20 |
+| ![裙板](../evidence/web/parts/G18/back.png) | ![门闩](../evidence/web/parts/G19/back.png) | ![内檐上槛](../evidence/web/parts/G20/back.png) |
+
+第一次借用带动画的相机拍背面，位置被关键帧改写，全透明，弃用。之后另建检视相机，固定正交范围 8.52 米、侧光、484 × 568、Cycles 9 采样三次反弹，单独看第三组。与机位一同创建的检视灯不写入工程。前后比较如下。
+
+1. 原件翻转后看不到扇缝、格心和开门位置。G16 先把窗扇分到与外檐相同的六个中心，立边梃、抹头、裙板和格眼。轮廓清楚，方格与外侧棂心不合，底部还是整片暗红，上边空。
+2. G17 先把主扇每列十二格与顶窗三格对齐，四角斜接，形成和正面呼应的八边亮口。窗纸不再像方砖，裙板、上槛和中缝仍无层次。
+3. G18 先让裙板退后，添朱色压条和窄金线，在上沿留一道冷色。下段有厚度。中线不清、看不到转动点、上方色带单薄，先处理手能摸到的部分。
+4. G19 在中扇安插闩、闩托与环，外沿分上中下安合页。两侧密度合适，背面可以判断从哪里开门。顶窗上过空，闩与暖底对比弱，合页小钉在远处会消失。保持五金尺度，先平衡上半部。
+5. G20 加石青石绿底、低对比的金线云头和四个小门簪。上边收住，未压过格心，中线还看得见。采用这一版，保留远处钉头并入暗缝、闩杆在暗处不鲜亮的限制。细部适合单层拉近看。
+
+[复开记录](../evidence/web/parts/G20/run.json)包括 48 个相机时点和四个新增对象。均随原第三层移动，原有八条轨道不变，构图最小余量 3.53%。保存前后隔扇背面解码 RGBA 一致。在原相机上用 496 × 720、相同采样复看，第 7、42 帧全幅每通道绝对差均值约 0.186、0.078 级，左侧板边稍加厚，屋面和分层次序保留。
+
+| 原合拢 | 内外版合拢 | 原展开 | 内外版展开 |
+| --- | --- | --- | --- |
+| ![第七帧](../evidence/web/parts/G16/base/front-07.png) | ![复开后第七帧](../evidence/web/parts/G20/front-07.png) | ![原拆开](../evidence/web/parts/G16/base/front-42.png) | ![内外拆开](../evidence/web/parts/G20/front-42.png) |
+
+~~~bash
+scripts/cloud.sh scripts/inner_study.py 0 build/back-base --front
+for n in 16 17 18 19; do scripts/cloud.sh scripts/inner_study.py "$n" "build/back-$n"; done
+scripts/cloud.sh scripts/inner_study.py 20 build/back-20 --front --save
+~~~
