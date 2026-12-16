@@ -327,3 +327,21 @@ scripts/cloud.sh scripts/take_pair.py build/reel-J90R build/graded-J90 build/lam
 ![全幅变化最大时对应的局部，上排为直出，下排为 R02](../evidence/motion/reviews/J90/peaks.png)
 
 沿用[六镜检查方式](motion.md#六镜成片检查)和[四项定位](../evidence/motion/reviews/J90/peaks.json)。第 121 帧右下水面，浅反光随视点退至画外。第 58 帧在焦外的暖灯倒影被水纹打散。第 128、129 帧主要是转焦后的雨圈扩开，金色半环离岸边几道暗波还有距离。原片已经有这些形变，R02 保留亮边，压低水色后右侧暗波的区分略弱。保留对焦在船灯的落点，不再把高反差雨圈当作去噪目标。
+
+### 听雨桥 · 檐篷后露出的铜色
+
+![上排 J82，下排 J134，101 到 106 帧](../evidence/motion/comparison/J134/crossing.png)
+
+取云端渲出的 [101–106 帧](../evidence/motion/comparison/J134/crossing.json)和早版 J82 的同一时间，逐帧比较镜头、位姿、焦距、曝光、种子、采样与像素来源。先看领口向右侧延伸的青色袖片是否漏出，再看篷沿右侧橙色的小点、船后波纹与桨叶的交界。上排的蓝灰袖闪到亮雾中，下排是连续的褐色草束。颈侧深色属于头巾，留着这条暗边。
+
+第 103 帧的[十条采样射线](../evidence/motion/comparison/J134/hand.json)中，(664,379) 和 (664,380) 落在橹柄上的淡竹，(658,382) 和 (660,382) 落在铜钉。离相机约 12.20–12.24 米。左侧 (653,383) 落在篷口压边，约 11.28 米。这里对比的是相邻视线上的距离。细亮点跟随橹柄运动，保留。针孔抽样不含景深和快门积分。
+
+![同样的两条轨迹，106–111 帧](../evidence/motion/comparison/J134/lower.png)
+
+[水下与艇侧](../evidence/motion/comparison/J134/lower.json)看得到倒影随水波断开，两版桨和船的相对位置没有可见的错位。受遮挡和低反差影响，深色桨叶入水处与倒影有少量粘连。复验旧的两镜券石对照表逐字节相符，裁图的 PNG 编码字节不同，解码 RGB 与旧图相同，摘要为 `d63de8b8c82683dd2f0e938c063753072eb4864b534cc248bd9a76c06e38eff8`。
+
+~~~bash
+scripts/cloud.sh scripts/take_pair.py build/reel-J82 build/local-J134 build/shoulder.png 101 106 552 309 684 439
+scripts/cloud.sh scripts/take_pair.py build/reel-J82 build/local-J134 build/water.png 106 111 444 395 605 535
+scripts/cloud.sh scripts/pick_surface.py checkpoints/J134.blend build/local-J134 build/near-handle.json 103 664,379 664,380 660,382 658,382 653,383 636,374 622,375 628,353 503,518 528,497
+~~~

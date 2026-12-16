@@ -1,0 +1,194 @@
+{
+  "input_sha256": [
+    "312679abd146887522ee08f167814ef61a1bcd11543877bc33398abb85d69453",
+    "1bfad65db0c3e72dde86d93b42ad1e03d39f17930c94d976cb7f4254fbdf075f"
+  ],
+  "camera": "J-archway",
+  "size": [
+    1280,
+    720
+  ],
+  "order": "first take on top, second below, frames increase left to right",
+  "crops": [
+    {
+      "frame": 106,
+      "brightness": [
+        {
+          "mean": 88.28172138420585,
+          "below_52": 5663
+        },
+        {
+          "mean": 88.13141082519965,
+          "below_52": 5676
+        }
+      ],
+      "names": [
+        "J-archway-0106.png",
+        "J-archway-0106.png"
+      ],
+      "sources": [
+        "03a7f0677f9f31199519292119ed1b8db95f3b351ea794f77e4c4dd192084211",
+        "6604376580229bf340007b22b16692550bae3983e3c05016102c624d9359e7a5"
+      ],
+      "roi_px": [
+        444,
+        395,
+        605,
+        535
+      ],
+      "inside_mae": 0.2798284531203785,
+      "elsewhere_mae": 0.7766989967299186,
+      "inside_changed_over10": 5
+    },
+    {
+      "frame": 107,
+      "brightness": [
+        {
+          "mean": 88.51903283052351,
+          "below_52": 5529
+        },
+        {
+          "mean": 88.37453416149069,
+          "below_52": 5549
+        }
+      ],
+      "names": [
+        "J-archway-0107.png",
+        "J-archway-0107.png"
+      ],
+      "sources": [
+        "4f368816c4c2db1c4d736dca14bfc130ff7645dabb1be16089fe5f7dd3f10fe0",
+        "f520dfad2372bb10b6520c97d8f4934599788c96a78dfeb40ea8018d003dec32"
+      ],
+      "roi_px": [
+        444,
+        395,
+        605,
+        535
+      ],
+      "inside_mae": 0.2732475598935226,
+      "elsewhere_mae": 0.7690929044409348,
+      "inside_changed_over10": 7
+    },
+    {
+      "frame": 108,
+      "brightness": [
+        {
+          "mean": 88.61140195208519,
+          "below_52": 5468
+        },
+        {
+          "mean": 88.46632653061225,
+          "below_52": 5477
+        }
+      ],
+      "names": [
+        "J-archway-0108.png",
+        "J-archway-0108.png"
+      ],
+      "sources": [
+        "d3e6078b05dbb61a17676fbe9b5277cfca67f9c193afa9d95cd854ce06bd971e",
+        "ed9c3ae9bea81948af7402e628d4469740fbfadad68c9e34575d724a21405dd8"
+      ],
+      "roi_px": [
+        444,
+        395,
+        605,
+        535
+      ],
+      "inside_mae": 0.26529133392487425,
+      "elsewhere_mae": 0.763326511393381,
+      "inside_changed_over10": 6
+    },
+    {
+      "frame": 109,
+      "brightness": [
+        {
+          "mean": 88.94631765749779,
+          "below_52": 5368
+        },
+        {
+          "mean": 88.78039041703639,
+          "below_52": 5380
+        }
+      ],
+      "names": [
+        "J-archway-0109.png",
+        "J-archway-0109.png"
+      ],
+      "sources": [
+        "c3439799139f72d53585021cb1fed477b14e01b7cf51e9b34b7d32e815415640",
+        "78b94aa01b42e42fd04355740088278eeb0c763b2e324e89017c5b07357382a3"
+      ],
+      "roi_px": [
+        444,
+        395,
+        605,
+        535
+      ],
+      "inside_mae": 0.2853741496598639,
+      "elsewhere_mae": 0.7791441431420965,
+      "inside_changed_over10": 15
+    },
+    {
+      "frame": 110,
+      "brightness": [
+        {
+          "mean": 89.07173913043478,
+          "below_52": 5234
+        },
+        {
+          "mean": 88.94010647737356,
+          "below_52": 5261
+        }
+      ],
+      "names": [
+        "J-archway-0110.png",
+        "J-archway-0110.png"
+      ],
+      "sources": [
+        "ebde1c66c8299f3d9fba760668521c93dd61c9be6e2497746f6207baea29bb37",
+        "193c36d75d4a4bebdefb9811558da568f88901135e4c8e26c1c4b82167d9be2f"
+      ],
+      "roi_px": [
+        444,
+        395,
+        605,
+        535
+      ],
+      "inside_mae": 0.26688849452824603,
+      "elsewhere_mae": 0.7595043712321753,
+      "inside_changed_over10": 6
+    },
+    {
+      "frame": 111,
+      "brightness": [
+        {
+          "mean": 89.47728482697427,
+          "below_52": 5057
+        },
+        {
+          "mean": 89.32857142857142,
+          "below_52": 5075
+        }
+      ],
+      "names": [
+        "J-archway-0111.png",
+        "J-archway-0111.png"
+      ],
+      "sources": [
+        "d18be9c4dda62496c56a710385961e77e6d224484427cde9a70ef39252b5bf64",
+        "20a62bb5169ba5253671e83b4630a0aa78c220936cffd860a6a727683f9b2612"
+      ],
+      "roi_px": [
+        444,
+        395,
+        605,
+        535
+      ],
+      "inside_mae": 0.267036379769299,
+      "elsewhere_mae": 0.7610085348400912,
+      "inside_changed_over10": 6
+    }
+  ]
+}
