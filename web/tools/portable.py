@@ -45,8 +45,11 @@ def distribution():
     return payload
 
 
-def package(destination,out,check):
-    payload=distribution()
+def package(destination,out,check,payload=None):
+    if payload is None:payload=distribution()
+    if not payload or any(not re.fullmatch(r'[A-Za-z0-9._/-]+',n) or
+                          set(n.split('/'))&{'','.','..'} for n in payload):
+        raise ValueError('Unsafe or empty distribution')
     names=sorted(payload)
     if not check:
         destination.parent.mkdir(exist_ok=True,parents=True)

@@ -120,7 +120,8 @@ h3{font-size:clamp(24px,2.1vw,36px)}
 .exploded{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule);padding-top:clamp(30px,5vw,92px);margin-top:clamp(44px,5vw,92px);gap:4vw}
 .exploded article{display:flex;align-items:center;gap:18px}
 .exploded h3{margin-bottom:16px}
-.exploded .action-link{margin-top:12px}
+.exploded .action-link{display:flex;width:fit-content;margin-top:12px}
+.exploded button.action-link{margin-top:0;color:var(--graphite)}
 .object{flex:none;width:47%}
 .object img{width:100%;height:auto;max-height:370px;object-fit:contain;display:block}
 .tools,footer{background:#202a2a;color:var(--light)}

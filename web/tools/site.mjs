@@ -4,6 +4,7 @@ import {fileURLToPath} from 'node:url'
 import {join} from 'node:path'
 import {createHash} from 'node:crypto'
 import {execFileSync} from 'node:child_process'
+import {assemble} from './parts_site.mjs'
 import {shots} from './catalog.mjs'
 import assert from 'node:assert/strict'
 
@@ -23,6 +24,7 @@ const copy=async(from,to,sha)=>{
   await writeFile(join(target,to),buf)
 }
 await mkdir(join(target,'plates'),{recursive:true})
+await assemble(join(target,'parts'))
 for(const file of ['index.js','viewer.css','manifest.json','THIRD_PARTY.md','embed.html','embed.js','example.html','example.js','example.css']){
   await cp(join(root,'dist',file),join(target,file))
 }

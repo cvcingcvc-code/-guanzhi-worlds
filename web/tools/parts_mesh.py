@@ -5,7 +5,7 @@ import json
 import numpy as np
 from extract import ROOT,UP,swatch,bpy,reopen,catalog,verify,sha
 
-STUDIES={'Mingjian':'bay','Skiff':'boat'}
+STUDIES={'Mingjian':'bay','MingjianInner':'bay','Skiff':'boat'}
 
 
 def export(tag,folder):
@@ -16,7 +16,7 @@ def export(tag,folder):
     if (scene.frame_start,scene.frame_end,scene.render.fps)!=(1,48,24):
         raise ValueError('Check the assembly timeline')
     groups=sorted((obj for obj in scene.objects if obj.type=='EMPTY'),key=lambda ob:ob.name)
-    if len(groups)!=(8 if tag=='Mingjian' else 7):raise ValueError('Different split')
+    if len(groups)!=(8 if STUDIES[tag]=='bay' else 7):raise ValueError('Different split')
     bodies=sorted((obj for obj in scene.objects if obj.type=='MESH' and not obj.hide_render),key=lambda ob:ob.name)
     if any(obj.parent not in groups or obj.data.shape_keys or obj.animation_data for obj in bodies):
         raise ValueError('Expected rigid meshes parented to assembly layers')
@@ -89,6 +89,11 @@ def export(tag,folder):
     # Y up, resting on zero. The optical axis remains that of the Blender study.
     centre=(lo+hi)*.5
     centre[1]=lo[1]
+    if tag=='MingjianInner':
+        # Keep the original assembly origin when adding projecting hardware.
+        first=json.loads((ROOT/'evidence/web/parts/G01/bay-motion.json').read_bytes())
+        assert first['source']=='Mingjian' and first['sha256']==catalog()['Mingjian'][0]['sha256']
+        centre=np.asarray(first['origin'],dtype=np.float64)
     folder.mkdir(exist_ok=False,parents=True)
     data=dict(study=STUDIES[tag],source=tag,sha256=sha(asset),frames=48,fps=24,eye=eye,vertices='triangle corners <f4 xyz normal Y up',
               max_motion_error_m=error,triangles=total,origin=centre.tolist(),materials=palette,meshes=source_meshes,groups=[])
@@ -111,5 +116,6 @@ def export(tag,folder):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('folder',type=Path)
+    p.add_argument('--inner',action='store_true',help='Use the double-sided Mingjian')
     a=p.parse_args()
-    for tag,name in STUDIES.items():export(tag,a.folder/name)
+    for tag in ('MingjianInner' if a.inner else 'Mingjian','Skiff'):export(tag,a.folder/STUDIES[tag])

@@ -16,3 +16,16 @@ node web/tests/portable.mjs build/component-readback
 ```
 
 若要从源码另建压缩包，将第二条命令的压缩包名换成新路径并去掉 `--check`。可用 `cmp` 与本版逐字节比对。
+
+## 独立构件
+
+[下载 guanzhi-parts.zip](guanzhi-parts.zip)　·　[嵌入示例](../../web/parts/README.md)　·　[明间与篷船的拆装记录](../../docs/parts.md)
+
+浏览建筑和河道用上方的双景组件。要自由旋转、拆合、换灰模、看单层细节，用这个独立包。解压保留 `parts/`，由同一获准使用的静态服务提供。包内 13 项共 4,300,668 字节，ZIP 为 1,559,484 字节，见[校验清单](../../evidence/web/parts/package.json)。网页只请求当前展品的模型。
+
+~~~bash
+node web/tools/parts_site.mjs build/parts-readback
+python3 web/tools/parts_package.py build/parts-readback showcase/web/guanzhi-parts.zip build/parts-check --check
+cmp evidence/web/parts/package.json build/parts-check/package.json
+node web/tests/parts-input.mjs build/parts-check build/parts-input-check
+~~~

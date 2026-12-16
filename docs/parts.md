@@ -1,6 +1,6 @@
 # 一间殿与一叶舟 · 三维拆装
 
-双景六条网页镜头以[窄幅移动](realtime.md)保留离线光影。要从背后看斗栱，或把油篾掀起来看弯弓，可以转动这两套独立构件。这里直接重开[明间](snapshots/Mingjian.json)和[乌篷船](snapshots/Skiff.json)的两条分解动画，保留八层、七层各自的真实几何、法线与位移。两份 GLB 没有投影贴图。它们用于讲解原作的分组和外形，未绘制全套隐蔽榫卯，不能据此施工。
+双景六条网页镜头以[窄幅移动](realtime.md)保留离线光影。要从背后看斗栱，或把油篾掀起来看弯弓，可以转动这两套独立构件。[获取独立包](../showcase/web/guanzhi-parts.zip)，[嵌入示例](../web/parts/README.md)。正式网页选用双面明间。首版直接重开[明间](snapshots/Mingjian.json)和[乌篷船](snapshots/Skiff.json)的两条分解动画，保留八层、七层各自的真实几何、法线与位移。两份 GLB 没有投影贴图。它们用于讲解原作的分组和外形，未绘制全套隐蔽榫卯，不能据此施工。
 
 | 初次合拢 G01 | 柔光 G02 | 缝隙 G03 | 投影 G04 | 校准 G05 |
 | --- | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ scripts/setup-cloud.sh Mingjian Skiff
 scripts/cloud.sh web/tools/parts_mesh.py build/parts-source
 scripts/cloud.sh web/tools/parts_ao.py build/parts-source build/parts-light
 node web/tools/parts_glb.mjs build/parts-source build/parts-asset build/parts-light
-cmp build/parts-asset/bay.glb web/parts/assets/bay.glb
+python3 -c "import json,hashlib;assert hashlib.sha256(open('build/parts-asset/bay.glb','rb').read()).hexdigest()==json.load(open('evidence/web/parts/G05/bay.json'))['sha256']"
 cmp build/parts-asset/boat.glb web/parts/assets/boat.glb
 GZ_RAW=build/parts-source node web/tests/parts-look.mjs build/parts-asset build/parts-views
 ~~~
@@ -119,3 +119,47 @@ scripts/cloud.sh scripts/inner_study.py 0 build/back-base --front
 for n in 16 17 18 19; do scripts/cloud.sh scripts/inner_study.py "$n" "build/back-$n"; done
 scripts/cloud.sh scripts/inner_study.py 20 build/back-20 --front --save
 ~~~
+
+## G20 的两种显示路径
+
+[内外版明间](snapshots/MingjianInner.json)已从独立对象库回读。固定[原有坐标](../evidence/web/parts/G01/bay-motion.json)防止凸起的门簪令相邻层的中心漂移。重新提取并核对[八层各 48 组位移](../evidence/web/parts/G20/bay-motion.json)，另七层的材质组与二进制顶点数据不变。重新按层[烘焙遮蔽](../evidence/web/parts/G20/bay-ambient.json)，重新压缩。篷船 GLB 的 SHA-256 仍与 G05 相同。明间由 1,337,404 增到 [1,844,820 字节](../evidence/web/parts/G20/bay.json)，未量化前有 1,916 个退化面。量化后仍有 16 个面坍缩，面积损失约 5.47 × 10⁻¹⁰ 平方米，无翻转，单轴误差上界仍为 0.0605 毫米。
+
+| [原模型](../evidence/web/parts/G16/webgl/review.json) | [内外版](../evidence/web/parts/G20/webgl/review.json) |
+| --- | --- |
+| ![原背面](../evidence/web/parts/G16/webgl/bay-back.png) | ![内檐](../evidence/web/parts/G20/webgl/bay-back.png) |
+| ![原正面](../evidence/web/parts/G16/webgl/bay-door.png) | ![改后正面](../evidence/web/parts/G20/webgl/bay-door.png) |
+
+两次以 Chromium WebGL 2 相同的观察方向、同一正交比例和光源重画。单独显示第 3 层，背后可看见棂心、压条、合页和铜闩。正面变化局限在侧边厚度与间接遮蔽。灯光仍侧重外檐，背面较 Cycles 单独加灯的检查图暗，边缘斜线有取样锯齿。未强行把所有面提成一样亮。交互版把方盒键改成先看正面、再点看背面。可旋转到背光一侧对照。演示与文档保留原始明间的离线拆分镜头。
+
+重新生成正式 GLB 时用下列步骤。[第一次复盘](#第一次五轮复盘--g01g05)里的命令保留复现旧的单面版。
+
+~~~bash
+scripts/setup-cloud.sh MingjianInner Skiff
+scripts/cloud.sh web/tools/parts_mesh.py build/inner-source --inner
+scripts/cloud.sh web/tools/parts_ao.py build/inner-source build/inner-light
+node web/tools/parts_glb.mjs build/inner-source build/inner-glb build/inner-light
+cmp build/inner-glb/bay.glb web/parts/assets/bay.glb
+cmp build/inner-glb/boat.glb web/parts/assets/boat.glb
+GZ_RAW=build/inner-source node web/tests/parts-look.mjs build/inner-glb build/inner-check bay
+~~~
+
+### 从展页到独立嵌入
+
+| 试装 | 绕到背面 | 转动船篷 |
+| --- | --- | --- |
+| ![八层拆开](../evidence/web/parts/release/desk-open.png) | ![横闩与门环](../evidence/web/parts/release/door.png) | ![触屏入口](../evidence/web/parts/release/pocket-start.png) |
+
+在云端用有脚本限制的同源页面嵌入。自动识别 SwiftShader 后走 [Wasm 路径](../evidence/web/parts/release/review.json)，五个视口各核对打开、展开、单层、灰模。再强制 [WebGL 2](../evidence/web/parts/release/webgl.json)，复测 1440 × 900 和 390 × 844。[拖动、键盘与正反播放](../evidence/web/parts/release/drive.json)验证中途暂停和收拢。[额外输入](../evidence/web/parts/release/input.json)覆盖双指缩放平移、单指旋转、迟到的请求和禁用 WebGL 2 时的强制图形路径。最后一项显示[静态拆解](../evidence/web/parts/release/skiff.png)，不请求 GLB。自动模式无 WebGL 2 时仍会先尝试软件绘制。设备均为云端 Chromium，尺寸和触控为模拟。多任务期间的页面记录不作首屏基准。
+
+从现有 C 源重新编译软件绘制器，并用 Three.js 重新计算[六面棚光](../evidence/web/parts/release/light.json)，两份二进制均与项目文件逐字节一致。两次打包的 [ZIP 摘要](../evidence/web/parts/package.json)相同。展开后按 [接入说明](../web/parts/README.md)从子目录再次跑输入和拆装，不依赖开发目录。展页的两处文字链接都只在进入后才读取模型。
+
+~~~bash
+node web/tools/parts_site.mjs build/modules
+node web/tests/parts.mjs build/modules build/cpu-check --full
+node web/tests/parts.mjs build/modules build/webgl-check desk pocket --full --gl
+python3 web/tools/parts_package.py build/modules showcase/web/guanzhi-parts.zip build/modules-zip --check
+node web/tests/parts-input.mjs build/modules-zip build/test-gestures
+node web/tests/parts-drive.mjs build/modules-zip/parts build/test-drive auto
+~~~
+
+第一次把两次完整 JSON 直接比较时，缩放比例和角度相同，但一次还在拖动分辨率，另一次已恢复高清。改成等待画布复原后，CSS 大小的截图仍出现过最大 1 级、平均 0.0172 级的颜色差，同时几个静态资源请求的先后顺序有变化。保留截图并增读画布原始 1080 × 1044 RGBA。本次[源目录](../evidence/web/parts/release/input.json)与[从成包解压后的目录](../evidence/web/parts/release/zip-input.json)原生像素 SHA-256 相同。两次触控姿态、缩放、错误、回退资源集合一致，本次三幅[合成截图](../evidence/web/parts/release/composite.json)也一致。复测以画布和姿态为准，截图记录浏览器当时的合成结果。

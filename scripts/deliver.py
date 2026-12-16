@@ -93,6 +93,10 @@ def site_files(folder,study=False):
         name=source.removeprefix('guanzhi/')
         if name not in ('README.md','index.d.ts','scenes.d.ts','index.html'):
             fixed[name]=entry
+    models=load(proofs/'parts/package.json')['entries']
+    if len(models)!=13 or not all(k.startswith('parts/') for k in models):
+        raise ValueError('Unexpected parts package')
+    fixed.update({k:v for k,v in models.items() if k!='parts/README.md'})
     for name,entry in load(proofs/'plates.json')['files'].items():
         fixed['plates/'+name]=entry
     fixed['plates/title.woff']=load(proofs/'lettering.json')
@@ -108,7 +112,7 @@ def site_files(folder,study=False):
     if sorted(a['name'] for a in catalog['artwork'].values())!=sorted(a[1] for a in PRINTS):
         raise ValueError('Inconsistent print names')
     fixed['catalogue.js']=digest(folder/'catalogue.js')
-    report=load(proofs/('folio/F15/check.json' if study else 'folio/release/check.json'))
+    report=load(proofs/('folio/parts/check.json' if study else 'folio/release/check.json'))
     for item,value in report['versions'].items():
         if fixed[item]['sha256']!=value:raise ValueError('Outdated browser evidence '+item)
     if report['screens']!=['desk','pocket','small','wide']:raise ValueError('Missing screen test')
@@ -212,6 +216,12 @@ def process_files():
               if r['image']==file.name]
         if digest(file)['sha256']!=row['sha256']:raise ValueError(file)
         files['process/'+item]=file
+    for code in ['Mingjian','MingjianInner','Skiff']:
+        rec=json.loads((ROOT/'docs/snapshots'/(code+'.json')).read_bytes())
+        orig=ROOT/'checkpoints'/(code+'.blend')
+        if not rec['independent_fetch'] or any(rec[k]!=v for k,v in digest(orig).items()):
+            raise ValueError('Study master differs '+code)
+        files['process/studies/'+orig.name]=orig
     music=ROOT/'showcase/films/soundtrack/wind.flac'
     record=json.loads(music.with_suffix('.json').read_bytes())
     if digest(music)['sha256']!=record['sha256'] or record['seconds']!=45:raise ValueError(music)
@@ -296,6 +306,10 @@ def portfolio_files(edit=ROOT/'build/edit-bundle',projection=ROOT/'build/project
     if digest(viewer)!=json.loads((ROOT/'evidence/web/portable/package.json').read_bytes())['archive']:
         raise ValueError('Wrong component ZIP')
     files[viewer.name]=viewer
+    components=ROOT/'showcase/web/guanzhi-parts.zip'
+    if digest(components)!=json.loads((ROOT/'evidence/web/parts/package.json').read_bytes())['archive']:
+        raise ValueError('Wrong assembly ZIP')
+    files[components.name]=components
     lines=['# 观止·山河   /   雪落京华与烟雨江南','',
            '[45 秒合辑](exhibition/films/reel.mp4) · [24 秒制作拆解](exhibition/films/process.mp4) · [作品集](portfolio/portfolio.pdf) · [毕业答辩](defense/defense.pdf) · [面试与分工](process/interview.md)','',
            '## 放映','',
@@ -324,8 +338,10 @@ def portfolio_files(edit=ROOT/'build/edit-bundle',projection=ROOT/'build/project
             '[单间](exhibition/films/joinery.mp4) · [乌篷船](exhibition/films/skiff.mp4) · [京华材质](process/swatch-snow/Enamel.png) · [江南材质](process/swatch-river/Enamel.png) · [立体声母带](process/wind.flac)','',
             'process 目录中另有早期灰模、精修灰模、单间装配和两件分解原图。交互站的制作手记可以拖动查看同机位对比。点击双景拆解可以在六个章节之间跳转，暂停查看原始构件。','',
             '## 交互站与独立接入','',
+            '使用 Blender 4.5 LTS 打开两秒的[明间原件](process/studies/Mingjian.blend)、[明间内外版](process/studies/MingjianInner.blend)与[乌篷船](process/studies/Skiff.blend)。第 7 帧为合拢，第 42 帧为展开。','',
             '同一环回服务下进入 /exhibition/ 。避免直接双击 HTML。可切换场景、观察范围、降水和自动运镜。活动范围由各组相机贴图覆盖范围决定。打开页面无需第三方服务。主动点击资料链接会前往 GitHub。','',
-            '要接入其他页面，单独解压 [guanzhi-viewer.zip](guanzhi-viewer.zip)，按 guanzhi/README.md 使用。第三方说明见 [THIRD_PARTY.md](exhibition/THIRD_PARTY.md)。','',
+            '在制作手记中点「转动明间」或「拆看篷船」查看独立构件。也可在同一服务的 /exhibition/parts/ 打开。嵌入这两件展品用 [guanzhi-parts.zip](guanzhi-parts.zip)，按 parts/README.md 接入。','',
+            '接入双景六镜时，单独解压 [guanzhi-viewer.zip](guanzhi-viewer.zip)，按 guanzhi/README.md 使用。第三方说明见 [THIRD_PARTY.md](exhibition/THIRD_PARTY.md)。','',
             f'仓库保留[恢复说明]({REPO}/showcase/editable)和[技术记录]({REPO}/docs/handoff.md)。在解压目录运行 `sha256sum -c SHA256SUMS` 即可核对完整性。','']
     files['README.md']='\n'.join(lines).encode()
     return files

@@ -144,3 +144,17 @@ node web/tools/site.mjs --study
 node web/tests/process.mjs build/chapter-review web/study
 node web/tests/site.mjs build/exhibition-review --study
 ```
+
+## 从制作手记进入三维拆装
+
+在两张拆解图下保留放大与材质查看，旁边增加独立的入口。左边进入明间内外版，右边进入乌篷船。手机竖屏上两张图按先后排列。返回按钮回到制作手记。模型请求发生在进入[独立构件页](parts.md)后。
+
+| 桌面入口 | 触控入口 |
+| --- | --- |
+| ![转动明间](../evidence/web/folio/parts/bay.png) | ![拆看篷船](../evidence/web/folio/parts/boat.png) |
+
+试剪版在云端复查[四种视口](../evidence/web/folio/parts/check.json)与[两条来回路径](../evidence/web/folio/parts/routes.json)。使用前述 F15 命令和下列附加测试。连同可独立解压的构件页，试剪展页 95 个文件逐一对照来源。正式展页另以完整的影片内容复测。
+
+~~~bash
+node web/tests/parts-links.mjs web/study build/assembly-links
+~~~

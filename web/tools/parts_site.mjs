@@ -37,7 +37,7 @@ export async function assemble(directory){
   await put('assets/studio.bin',await read('parts/assets/studio.bin'),await proof('parts/G10/studio'))
   for(const key of ['bay','boat']){
     const name='assets/'+key+'.glb'
-    await put(name,await read('parts/'+name),await proof('parts/G05/'+key))
+    await put(name,await read('parts/'+name),await proof('parts/'+(key==='bay'?'G20/':'G05/')+key))
   }
   return Object.fromEntries(Object.entries(files).sort(([a],[b])=>a.localeCompare(b,'en')))
 }

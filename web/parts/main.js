@@ -27,7 +27,16 @@ $('#return').hidden=params.get('from')!=='folio'
 $('#folio').hidden=!$('#return').hidden
 const help=matchMedia('(pointer: coarse)').matches?'单指旋转 · 双指缩放':'拖动旋转 · 滚轮缩放'
 const message=txt=>$('#hint span').textContent=txt
-const notify=()=>{root.dataset.view=JSON.stringify({
+const face=$('#face')
+const frontYaw=()=>key==='bay'?0:Math.PI/2
+const headOn=()=>stage?.pitch===0&&stage.yaw===frontYaw()
+const notify=()=>{
+  const action=headOn()?'转到背面':'转到正面'
+  if(face.title!==action){
+    face.title=action
+    face.setAttribute('aria-label',action)
+  }
+  root.dataset.view=JSON.stringify({
   key,frame,selected,mode,moving,yaw:stage?.yaw,pitch:stage?.pitch,zoom:stage?.zoom,
   panX:stage?.panX,panY:stage?.panY,width:canvas.width,height:canvas.height
 })}
@@ -283,7 +292,13 @@ canvas.onkeydown=e=>{
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback('图形上下文中断')})
 canvas.addEventListener('webglcontextrestored',()=>{stage?.dispose();stage=null;install(key,true)})
 $('#reset').onclick=()=>{stage.reset();paint()}
-$('#face').onclick=()=>{stage.reset();stage.yaw=key==='bay'?0:Math.PI/2;stage.pitch=0;paint()}
+face.onclick=()=>{
+  const yaw=frontYaw()+(headOn()?Math.PI:0)
+  stage.reset()
+  stage.yaw=yaw
+  stage.pitch=0
+  paint()
+}
 $('#plus').onclick=()=>{zoom(1.25);paint()}
 $('#minus').onclick=()=>{zoom(.8);paint()}
 $('#assembled').onclick=$('#together').onclick=()=>focusLayer(null)

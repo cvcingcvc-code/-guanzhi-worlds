@@ -48,20 +48,21 @@ try{
    }
    assert(max<.000003,'Motion disagrees with Blender')
    study.max_axis_motion_error_m=max
-   const plan=name==='bay'?[['whole',7,null],['open',42,null],['tiles',7,7],['brackets',24,4],['door',42,2]]:
+   const plan=name==='bay'?[['whole',7,null],['open',42,null],['tiles',7,7],['brackets',24,4],['door',42,2],['back',7,2]]:
            [['whole',7,null],['open',42,null],['ribs',7,4],['roof',24,5],['lantern',42,3]]
    for(const [key,frame,layer] of plan){
       const label=name+'-'+key
-      const detail=await p.evaluate(({frame,layer,name,ratio})=>{
+      const detail=await p.evaluate(({frame,layer,name,ratio,key})=>{
         const width=name==='bay'&&layer==null?560:744
         const height=layer==null?768:480
         canvas.style.width=width+'px'
         canvas.style.height=height+'px'
         st.resize(width*ratio,height*ratio)
+        if(key==='back'){st.yaw=Math.PI;st.pitch=.1}
         st.draw(frame,layer)
         const stats=st.renderer.info.render
         return {width,height,triangles:stats.triangles,calls:stats.calls,err:st.renderer.getContext().getError()}
-      },{frame,layer,name,ratio})
+      },{frame,layer,name,ratio,key})
       assert.equal(detail.err,0)
       assert(detail.triangles>0)
       const shot=await p.locator('canvas').screenshot({path:join(out,label+'.png')})
