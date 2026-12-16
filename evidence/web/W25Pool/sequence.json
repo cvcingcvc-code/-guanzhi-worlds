@@ -1,0 +1,117 @@
+{
+  "browser": "156.0.8078.79",
+  "config": {
+    "shot": "stern",
+    "engine": "webgl",
+    "quality": "light",
+    "weather": 1,
+    "auto": false,
+    "paused": true
+  },
+  "width": 704,
+  "first": {
+    "ok": true,
+    "elapsed": 11289.5,
+    "phase": "ready",
+    "shot": "stern",
+    "scene": "river",
+    "quality": "light",
+    "level": "light",
+    "auto": false,
+    "paused": true,
+    "weather": 1,
+    "engine": "webgl",
+    "time": 0,
+    "pose": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "milestones": {
+      "fetch": 302.3999999985099,
+      "parseMesh": 346.70000000298023,
+      "decodeMaps": 686.3999999985099,
+      "prepareDepth": 3568.89999999851,
+      "setup": 3589.89999999851
+    },
+    "frames": 1,
+    "visible": true,
+    "width": 704,
+    "height": 396,
+    "bytes": 515106,
+    "calls": 15,
+    "triangles": 72298,
+    "geometries": 15,
+    "textures": 6,
+    "programs": 5,
+    "errors": []
+  },
+  "frames": [
+    {
+      "t": 0,
+      "file": "000.png",
+      "sha256": "7375ddba7738d494dbc45b258741a212939977d2a8aaf92877040d0d7b5d30e8",
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "triangles": 72298,
+      "calls": 15
+    },
+    {
+      "t": 0.25,
+      "file": "001.png",
+      "sha256": "f65b042af5775c4347efb09b8849ff0cdba9041eceb35bbae3ef97a55ce752fa",
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "triangles": 72298,
+      "calls": 15
+    },
+    {
+      "t": 0.5,
+      "file": "002.png",
+      "sha256": "ae2f5c6c42e1bf284124c6cadd1b9879cbc30382eb7356adcd21fa5986ac46e6",
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "triangles": 72298,
+      "calls": 15
+    },
+    {
+      "t": 0.75,
+      "file": "003.png",
+      "sha256": "9b7ba3673eb045fc8e59bc2dd482b55cf841368de72ff360d1238e4e2d459600",
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "triangles": 72298,
+      "calls": 15
+    },
+    {
+      "t": 1,
+      "file": "004.png",
+      "sha256": "6134dd85744ac1f07662734dcf7787af985348e904e9a42daf58176900bd1bef",
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "triangles": 72298,
+      "calls": 15
+    }
+  ],
+  "bundle": "63371124e971e7d2d5581fb00a908d62a852c280931ff10725bbb27d4942da26",
+  "assets": "088b8d09661c81e6fa7feb67b2946388fc5e85753f0ef027aeda963b7821c2ae",
+  "repeated": {
+    "t": 0,
+    "sha256": "7375ddba7738d494dbc45b258741a212939977d2a8aaf92877040d0d7b5d30e8"
+  }
+}

@@ -1,0 +1,169 @@
+{
+ "sha256": "292f4dcf4efd56b15c3a66f797dbf2ae6e876fdd57b1b87d838004243a2f15fa",
+ "input": "9ea33f0157a294bbef189a0ccf561579fdf24f7b723c6d1ba92eaaece1e49a2b",
+ "radius_m": 0.44,
+ "offset_m": 0.0018,
+ "samples_sphere": 96,
+ "version": "4.5.17 LTS",
+ "groups": [
+  {
+   "name": "01 · 石础",
+   "unique": 3632,
+   "triangles": 5304,
+   "parts": {
+    "00-00.bin.ao": "51cfa32fece0135f38198da2529e7c6a0c1f53747984d55705077b7f6920cc76",
+    "00-01.bin.ao": "87d829380205ef834748b9d1a11487292d6917660f9757c8c9f1b15d275f37b3"
+   },
+   "percentiles": [
+    27.0,
+    44.0,
+    193.0,
+    255.0,
+    255.0
+   ]
+  },
+  {
+   "name": "02 · 檐柱",
+   "unique": 2640,
+   "triangles": 4256,
+   "parts": {
+    "01-00.bin.ao": "9df9bf14b9f7d4c04c52b448d4b71b71c53d228d08fe8dfd3de32226c87359f2",
+    "01-01.bin.ao": "f4720a52b42c42e2ecdb69f92c95e192e9c925f30199db63d698fcf5299671ac",
+    "01-02.bin.ao": "cad80638120964ebf5dd74679d8419c48ebd6e11008726927cf63bb9fdc119ca",
+    "01-03.bin.ao": "56cb6a5c741da8b29893d988617fe9974939e02d250d4a86b47c6c9b856062de",
+    "01-04.bin.ao": "c065ddd6325e4c82fcfd1112e848647586a5a618815f350566ec1e2c4dd8c0ff"
+   },
+   "percentiles": [
+    27.0,
+    68.0,
+    235.0,
+    255.0,
+    255.0
+   ]
+  },
+  {
+   "name": "03 · 隔扇",
+   "unique": 180412,
+   "triangles": 124536,
+   "parts": {
+    "02-00.bin.ao": "e56d450445c5dcadaf5c4d103994dcddb4508d5a4e0bc23b9b19d5f62842e341",
+    "02-01.bin.ao": "72e1569a7fda669f9ad4ed9760e8d3f37eff57893ff596541a449a4d7b59d1e5",
+    "02-02.bin.ao": "324ee5ccf07fac8402edd661c02735c394d70bce351044df1d9f082fb960ca01",
+    "02-03.bin.ao": "55c560abf615672146805f6a8df69efa09e02101caabfc435d3359617ded33ce",
+    "02-04.bin.ao": "ccaf513266ce86d2ce257ae92502a9afa4acda1035adb6c4b80b21335d6ca90c",
+    "02-05.bin.ao": "e7cd25c5c8c16f2853d420f1215595fb2daa43c8ff98fbf63430b3974bf05e30",
+    "02-06.bin.ao": "27926404b89f0c3d759cd28b3082f72e6c7e164ae8bcd728967c779517f6ff71",
+    "02-07.bin.ao": "01dbc872d03229ddc6e998f96daf527858bd927404713571460a48c1b69dda37",
+    "02-08.bin.ao": "60e3565680cbad3ff2ff0c07b321508c0bbe3a3d5222bb805842b84e6961f0d0",
+    "02-09.bin.ao": "d3faa215cd9289931e9570e88f5736de764329a3b5358782de72ade1d00c0b4d",
+    "02-10.bin.ao": "435938f422ee73cff20828574271aad4b2b0004a5ebabd96d56d49b1eeb027c5",
+    "02-11.bin.ao": "e16436e7059e3a8c33db3c71a4dec406be375e422aa81cda96c792e1f242dd28",
+    "02-12.bin.ao": "be66bbd92e25d0a052015d98d5a693ca671091ef0c4121ad545cbfe4cba34c71",
+    "02-13.bin.ao": "7363218c7f8dadedf5ea7be6651e0afd76459523a0f7ed709b055444888f9915",
+    "02-14.bin.ao": "e3d6c35edd023dd41253c876399b1fca1ed3d54e57d9c58616c65d940163c8be"
+   },
+   "percentiles": [
+    24.0,
+    27.0,
+    42.0,
+    205.0,
+    255.0
+   ]
+  },
+  {
+   "name": "04 · 枋与彩画",
+   "unique": 8060,
+   "triangles": 7740,
+   "parts": {
+    "03-00.bin.ao": "f4bc28bd063aa588e36d0aeeb4fde3c1cc9b2ab0967e25dbda8bc1e618acc310",
+    "03-01.bin.ao": "564170e29affad6630d6165a9796e80a85c4504c09b78b06ba8b5220690f7e04",
+    "03-02.bin.ao": "10c83f1cabd8cbae6fced6044585e9a7d77a7e0f3f55d85e4f382797021c43d9",
+    "03-03.bin.ao": "5031bc4bc7248e9aca5f4f3cd1a351054ca55c96d55d74b07524b354b49e4717",
+    "03-04.bin.ao": "4d597504392af1ec29bfa6c05cb4921c4291da67dd525fd23d9fb8bc2f5d3fff",
+    "03-05.bin.ao": "1cafcdb60950ce5995e22fcf93dd52164bfc340fd3bf054d05a890fea007dc0f"
+   },
+   "percentiles": [
+    24.0,
+    38.0,
+    137.0,
+    252.0,
+    255.0
+   ]
+  },
+  {
+   "name": "05 · 斗栱与拽枋",
+   "unique": 50016,
+   "triangles": 25404,
+   "parts": {
+    "04-00.bin.ao": "8e25a2fdc98be4c64eade72ca139aeb7e995715c354924ad638591f614bab9e1",
+    "04-01.bin.ao": "3c435145c2fb35137d1b6fa0e3d7908d4f3b0e1b10776cbc4e97a86aec6fa429",
+    "04-02.bin.ao": "d1ffcc946950fea406e5c8aa2421801ea6ac896add7f2d7560325343515f9921",
+    "04-03.bin.ao": "333cdb6c0baf659673f3dca30ec9573e6a21920a0e6c900214424b3daebe5029",
+    "04-04.bin.ao": "e7165d1288e9ac1436b955290cbcf057055f2a03a6d30f1b6c66ca64c8dc38cb",
+    "04-05.bin.ao": "c52adc6d782d073ccf6037820a507e61127dde868fb49b9a3b62e6058e92188e",
+    "04-06.bin.ao": "dfab639fd657f2067fc650945618bb43f6adcecc35732f50d45c05fa134935cf",
+    "04-07.bin.ao": "34e6003d373c9ddba7b415ed2f8d0ed0d3248d430d6a35e5c70205d60fe4ec55"
+   },
+   "percentiles": [
+    24.0,
+    56.0,
+    210.0,
+    255.0,
+    255.0
+   ]
+  },
+  {
+   "name": "06 · 飞椽与瓦口木",
+   "unique": 8028,
+   "triangles": 8160,
+   "parts": {
+    "05-00.bin.ao": "d967b57f2f4a72a721d4fc04afd95377e570c1c490ea9e4d0d02f26422382975",
+    "05-01.bin.ao": "3d70ffaf635e06d86cacfc1393ccf23696521db0e7fa10cbfc700c4c4de76665",
+    "05-02.bin.ao": "38c034d1d192f137d00030b8cb0a475f5c3ebe302671056f0e181107e3bb5b17",
+    "05-03.bin.ao": "e6a1537a791c128f82b928ae6acdabeedd10c930357cf8e9932d200d9b3771c2",
+    "05-04.bin.ao": "2ce18b15d1e2e65ab826babf3d54f4ffa8cfaba41c2bfaf94de747c732272cdc"
+   },
+   "percentiles": [
+    25.0,
+    32.0,
+    124.0,
+    250.0,
+    255.0
+   ]
+  },
+  {
+   "name": "07 · 板瓦",
+   "unique": 13402,
+   "triangles": 12240,
+   "parts": {
+    "06-00.bin.ao": "90bf8768cdade13c20bc5541e47f53f88604e960a8a9e10ef3bbfc23e85ba813",
+    "06-01.bin.ao": "9f48e336beee5465d7fee357517edebabdc90c192940594ef63318ce716b6a4f",
+    "06-02.bin.ao": "42fcff8fdacfeca8ccc83c89bf95e39356cfb929c516f7d5ff759d37480b5047"
+   },
+   "percentiles": [
+    24.0,
+    33.0,
+    162.0,
+    252.0,
+    255.0
+   ]
+  },
+  {
+   "name": "08 · 筒瓦及滴水",
+   "unique": 25716,
+   "triangles": 22672,
+   "parts": {
+    "07-00.bin.ao": "5d0798d99050f02b43d7f1e07aaf93f625a68a5ca84fd7d04745fe81274c87d4",
+    "07-01.bin.ao": "833c5f87b61f1899c3e907f846c678fe2ae8d6c5879112d3e8dcade1d3d63043",
+    "07-02.bin.ao": "67cb588f568dbfafb62be5f29761c462498b2c08b40fca90da11d80bc0362f50"
+   },
+   "percentiles": [
+    26.0,
+    42.0,
+    167.0,
+    252.0,
+    255.0
+   ]
+  }
+ ]
+}

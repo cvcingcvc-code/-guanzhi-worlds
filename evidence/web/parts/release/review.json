@@ -1,0 +1,971 @@
+{
+  "browser": "156.0.8078.79",
+  "manifest": {
+    "THIRD_PARTY.md": {
+      "sha256": "91a506aad28047a56b160ddbf665a8e641d58293b0c721e7ae79348cbe7ff544",
+      "bytes": 7020
+    },
+    "index.html": {
+      "sha256": "fee5eda09e4b500a06609d86fa7ddeb067a91d88a860411a7f5d5ce5c0a39559",
+      "bytes": 4490
+    },
+    "joinery.webp": {
+      "sha256": "92b30ed8c279ae8cf026d9b91e66976026080dc2896d7d2edd6f2208d177d0ad",
+      "bytes": 138836
+    },
+    "main.js": {
+      "sha256": "14dd6d93a543b51c87a8c4ecfcc588fc158ef6bd0044a32ff9915006ed750369",
+      "bytes": 12069
+    },
+    "mark.svg": {
+      "sha256": "6cc62e43d252d6e0693655bc6ccfc8766fab3ee6e8e77294ccf709cde0c54f90",
+      "bytes": 319
+    },
+    "parts.css": {
+      "sha256": "8239dd7f0017921971e5c2a8d07fa9e42fde8cb55d37d64e76f3a833adda04be",
+      "bytes": 10017
+    },
+    "skiff.webp": {
+      "sha256": "86f3ad7840fe6a588587e6e610c0f419f7fa2aa9a1164c2adb20391edf8afc3e",
+      "bytes": 184350
+    },
+    "studio.js": {
+      "sha256": "eaaea56e10397cf8f58564897b8c62d809d9eaa4e25068445048188c9568db90",
+      "bytes": 666236
+    },
+    "title.woff": {
+      "sha256": "2a31cae1ad5024af139c46b698450d53772f6c87c73f0c1d680bd879b2c718d5",
+      "bytes": 124936
+    },
+    "assets/bay.glb": {
+      "sha256": "d21e7c331f1ce229d4f87b9152f7c1eff930dca75e20e29b8fc255499b5c815b",
+      "bytes": 1844820
+    },
+    "assets/boat.glb": {
+      "sha256": "f82527accc93fb70c39769c882706300b42504f2f4b54783d5fe16f916716acb",
+      "bytes": 1241624
+    },
+    "assets/studio.bin": {
+      "sha256": "42b796a8df6d21cc8d260ca5f69e83ac2f6ae97eeab777903e404b02429bd5a6",
+      "bytes": 63933
+    }
+  },
+  "pages": {
+    "desk": {
+      "width": 1440,
+      "height": 900,
+      "key": "bay",
+      "engine": "cpu",
+      "load_ms": 5717,
+      "first": {
+        "key": "bay",
+        "frame": 7,
+        "selected": null,
+        "mode": "color",
+        "moving": 0,
+        "yaw": -0.5920006446753119,
+        "pitch": 0.20628185771490395,
+        "zoom": 1,
+        "panX": 0,
+        "panY": 0,
+        "width": 1788,
+        "height": 1198
+      },
+      "shots": {
+        "start": {
+          "page": [
+            1440,
+            900
+          ],
+          "canvas": [
+            46.078125,
+            150,
+            894.25,
+            599
+          ],
+          "overflow": [],
+          "sha256": "15d53a4638f3c84a22b4487b7fa74b5d5df8532d72c90cf67145ceefe70e8731",
+          "state": {
+            "key": "bay",
+            "frame": 7,
+            "selected": null,
+            "mode": "color",
+            "moving": 0,
+            "yaw": -0.5920006446753119,
+            "pitch": 0.20628185771490395,
+            "zoom": 1,
+            "panX": 0,
+            "panY": 0,
+            "width": 1788,
+            "height": 1198
+          }
+        },
+        "open": {
+          "page": [
+            1440,
+            900
+          ],
+          "canvas": [
+            46.078125,
+            150,
+            894.25,
+            599
+          ],
+          "overflow": [],
+          "sha256": "e4e80162afdf2720c7a72fc3d28f9a21540091e7f94bbd2640d81b6d78bd7703",
+          "state": {
+            "key": "bay",
+            "frame": 42,
+            "selected": null,
+            "mode": "color",
+            "moving": 0,
+            "yaw": -0.5920006446753119,
+            "pitch": 0.20628185771490395,
+            "zoom": 1,
+            "panX": 0,
+            "panY": 0,
+            "width": 1788,
+            "height": 1198
+          }
+        },
+        "layer": {
+          "page": [
+            1440,
+            900
+          ],
+          "canvas": [
+            46.078125,
+            150,
+            894.25,
+            599
+          ],
+          "overflow": [],
+          "sha256": "393408d2d81b7a60c648e8ea5858c743dcc68444da8df4de5e4dfe1cf931d0dd",
+          "state": {
+            "key": "bay",
+            "frame": 42,
+            "selected": 4,
+            "mode": "color",
+            "moving": 0,
+            "yaw": -0.5920006446753119,
+            "pitch": 0.20628185771490395,
+            "zoom": 1,
+            "panX": 0,
+            "panY": 0,
+            "width": 1788,
+            "height": 1198
+          }
+        },
+        "grey": {
+          "page": [
+            1440,
+            900
+          ],
+          "canvas": [
+            46.078125,
+            150,
+            894.25,
+            599
+          ],
+          "overflow": [],
+          "sha256": "2c0f8292eec4c46d9b412e950b51afb012f0cbd599917a4eb21962542a8a7510",
+          "state": {
+            "key": "bay",
+            "frame": 42,
+            "selected": null,
+            "mode": "clay",
+            "moving": 0,
+            "yaw": 0,
+            "pitch": 0,
+            "zoom": 1,
+            "panX": 0,
+            "panY": 0,
+            "width": 1788,
+            "height": 1198
+          }
+        }
+      },
+      "initial": [
+        {
+          "path": "/test/parts/index.html",
+          "size": 4490,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/parts.css",
+          "size": 10017,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/main.js",
+          "size": 12069,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/mark.svg",
+          "size": 319,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/studio.js",
+          "size": 666236,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/title.woff",
+          "size": 124936,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/assets/bay.glb",
+          "size": 1844820,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/assets/studio.bin",
+          "size": 63933,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/mark.svg",
+          "size": 319,
+          "cross": false
+        }
+      ],
+      "errors": []
+    },
+    "pocket": {
+      "width": 390,
+      "height": 844,
+      "key": "boat",
+      "engine": "cpu",
+      "load_ms": 3731,
+      "first": {
+        "key": "boat",
+        "frame": 42,
+        "selected": null,
+        "mode": "color",
+        "moving": 0,
+        "yaw": 2.03444387909367,
+        "pitch": 0.34753975358768496,
+        "zoom": 1,
+        "panX": 0,
+        "panY": 0,
+        "width": 1080,
+        "height": 1218
+      },
+      "shots": {
+        "start": {
+          "page": [
+            390,
+            1107
+          ],
+          "canvas": [
+            15,
+            117,
+            360,
+            406.359375
+          ],
+          "overflow": [],
+          "sha256": "712bda6df99d2262cf877bc7817779dd899fd7d7445d50e48b667d706bfb16bd",
+          "state": {
+            "key": "boat",
+            "frame": 42,
+            "selected": null,
+            "mode": "color",
+            "moving": 0,
+            "yaw": 2.03444387909367,
+            "pitch": 0.34753975358768496,
+            "zoom": 1,
+            "panX": 0,
+            "panY": 0,
+            "width": 1080,
+            "height": 1218
+          }
+        },
+        "open": {
+          "page": [
+            390,
+            1107
+          ],
+          "canvas": [
+            15,
+            117,
+            360,
+            406.359375
+          ],
+          "overflow": [],
+          "sha256": "2e756d622297b3211acfbc5affd5d9818a8cd79659b06d442a2036184b6240b7",
+          "state": {
+            "key": "boat",
+            "frame": 42,
+            "selected": null,
+            "mode": "color",
+            "moving": 0,
+            "yaw": 2.03444387909367,
+            "pitch": 0.34753975358768496,
+            "zoom": 1,
+            "panX": 0,
+            "panY": 0,
+            "width": 1080,
+            "height": 1218
+          }
+        },
+        "layer": {
+          "page": [
+            390,
+            1099
+          ],
+          "canvas": [
+            15,
+            56,
+            360,
+            406.359375
+          ],
+          "overflow": [],
+          "sha256": "358ba28d70a6e40c4c581c6c94a14e792646190454738ffb728797cee379c1ce",
+          "state": {
+            "key": "boat",
+            "frame": 42,
+            "selected": 5,
+            "mode": "color",
+            "moving": 0,
+            "yaw": 2.03444387909367,
+            "pitch": 0.34753975358768496,
+            "zoom": 1,
+            "panX": 0,
+            "panY": 0,
+            "width": 1080,
+            "height": 1218
+          }
+        },
+        "grey": {
+          "page": [
+            390,
+            1107
+          ],
+          "canvas": [
+            15,
+            56,
+            360,
+            406.359375
+          ],
+          "overflow": [],
+          "sha256": "c50c2e2d3aedf942ddcee549eee2cf5dfedd4be558dee162c2328612855a7c4b",
+          "state": {
+            "key": "boat",
+            "frame": 42,
+            "selected": null,
+            "mode": "clay",
+            "moving": 0,
+            "yaw": 1.5707963267948966,
+            "pitch": 0,
+            "zoom": 1,
+            "panX": 0,
+            "panY": 0,
+            "width": 1080,
+            "height": 1218
+          }
+        }
+      },
+      "initial": [
+        {
+          "path": "/test/parts/index.html",
+          "size": 4490,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/parts.css",
+          "size": 10017,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/main.js",
+          "size": 12069,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/mark.svg",
+          "size": 319,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/title.woff",
+          "size": 124936,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/studio.js",
+          "size": 666236,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/mark.svg",
+          "size": 319,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/assets/boat.glb",
+          "size": 1241624,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/assets/studio.bin",
+          "size": 63933,
+          "cross": false
+        }
+      ],
+      "errors": []
+    },
+    "small": {
+      "width": 320,
+      "height": 640,
+      "key": "bay",
+      "engine": "cpu",
+      "load_ms": 3116,
+      "first": {
+        "key": "bay",
+        "frame": 7,
+        "selected": null,
+        "mode": "color",
+        "moving": 0,
+        "yaw": -0.5920006446753119,
+        "pitch": 0.20628185771490395,
+        "zoom": 1,
+        "panX": 0,
+        "panY": 0,
+        "width": 870,
+        "height": 888
+      },
+      "shots": {
+        "start": {
+          "page": [
+            320,
+            1024
+          ],
+          "canvas": [
+            15,
+            117,
+            290,
+            296
+          ],
+          "overflow": [],
+          "sha256": "e9405b55c26b4b4e7bbc0432eb9da53bd52cdb587588966c9173f548f1600758",
+          "state": {
+            "key": "bay",
+            "frame": 7,
+            "selected": null,
+            "mode": "color",
+            "moving": 0,
+            "yaw": -0.5920006446753119,
+            "pitch": 0.20628185771490395,
+            "zoom": 1,
+            "panX": 0,
+            "panY": 0,
+            "width": 870,
+            "height": 888
+          }
+        },
+        "open": {
+          "page": [
+            320,
+            1024
+          ],
+          "canvas": [
+            15,
+            117,
+            290,
+            296
+          ],
+          "overflow": [],
+          "sha256": "de0d80694d1f555d1c603d49e0ec6e98e2e731960232009c7c2f436bd348432b",
+          "state": {
+            "key": "bay",
+            "frame": 42,
+            "selected": null,
+            "mode": "color",
+            "moving": 0,
+            "yaw": -0.5920006446753119,
+            "pitch": 0.20628185771490395,
+            "zoom": 1,
+            "panX": 0,
+            "panY": 0,
+            "width": 870,
+            "height": 888
+          }
+        },
+        "layer": {
+          "page": [
+            320,
+            997
+          ],
+          "canvas": [
+            15,
+            56,
+            290,
+            296
+          ],
+          "overflow": [],
+          "sha256": "00fa4e2233548e190eea7fa7d7b0e61650f6f2d2f504920a9c11b92aa7c72c63",
+          "state": {
+            "key": "bay",
+            "frame": 42,
+            "selected": 4,
+            "mode": "color",
+            "moving": 0,
+            "yaw": -0.5920006446753119,
+            "pitch": 0.20628185771490395,
+            "zoom": 1,
+            "panX": 0,
+            "panY": 0,
+            "width": 870,
+            "height": 888
+          }
+        },
+        "grey": {
+          "page": [
+            320,
+            1024
+          ],
+          "canvas": [
+            15,
+            56,
+            290,
+            296
+          ],
+          "overflow": [],
+          "sha256": "006dafc64a4b54d8b536503e3e5d0eca27fe79c9b5793a409ea288e9791ea477",
+          "state": {
+            "key": "bay",
+            "frame": 42,
+            "selected": null,
+            "mode": "clay",
+            "moving": 0,
+            "yaw": 0,
+            "pitch": 0,
+            "zoom": 1,
+            "panX": 0,
+            "panY": 0,
+            "width": 870,
+            "height": 888
+          }
+        }
+      },
+      "initial": [
+        {
+          "path": "/test/parts/index.html",
+          "size": 4490,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/parts.css",
+          "size": 10017,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/main.js",
+          "size": 12069,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/mark.svg",
+          "size": 319,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/studio.js",
+          "size": 666236,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/title.woff",
+          "size": 124936,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/assets/bay.glb",
+          "size": 1844820,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/assets/studio.bin",
+          "size": 63933,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/mark.svg",
+          "size": 319,
+          "cross": false
+        }
+      ],
+      "errors": []
+    },
+    "wide": {
+      "width": 932,
+      "height": 465,
+      "key": "boat",
+      "engine": "cpu",
+      "load_ms": 4007,
+      "first": {
+        "key": "boat",
+        "frame": 7,
+        "selected": null,
+        "mode": "color",
+        "moving": 0,
+        "yaw": 2.03444387909367,
+        "pitch": 0.34753975358768496,
+        "zoom": 1,
+        "panX": 0,
+        "panY": 0,
+        "width": 1680,
+        "height": 792
+      },
+      "shots": {
+        "start": {
+          "page": [
+            932,
+            465
+          ],
+          "canvas": [
+            23.296875,
+            99,
+            560.40625,
+            264
+          ],
+          "overflow": [],
+          "sha256": "15b0c2ef7370595e8cc64cca8e92c1d3e5c0644b58191076b55156a0a2fef848",
+          "state": {
+            "key": "boat",
+            "frame": 7,
+            "selected": null,
+            "mode": "color",
+            "moving": 0,
+            "yaw": 2.03444387909367,
+            "pitch": 0.34753975358768496,
+            "zoom": 1,
+            "panX": 0,
+            "panY": 0,
+            "width": 1680,
+            "height": 792
+          }
+        },
+        "open": {
+          "page": [
+            932,
+            465
+          ],
+          "canvas": [
+            23.296875,
+            99,
+            560.40625,
+            264
+          ],
+          "overflow": [],
+          "sha256": "04847f276cc383c685179aec783d8053f0aaff045ff4bbcd62e2ab4c669f4d5b",
+          "state": {
+            "key": "boat",
+            "frame": 42,
+            "selected": null,
+            "mode": "color",
+            "moving": 0,
+            "yaw": 2.03444387909367,
+            "pitch": 0.34753975358768496,
+            "zoom": 1,
+            "panX": 0,
+            "panY": 0,
+            "width": 1680,
+            "height": 792
+          }
+        },
+        "layer": {
+          "page": [
+            932,
+            465
+          ],
+          "canvas": [
+            23.296875,
+            99,
+            560.40625,
+            264
+          ],
+          "overflow": [],
+          "sha256": "4532681a773e07d603356e9440ef1726126a74f7ab80da2d40c44cf06e84d294",
+          "state": {
+            "key": "boat",
+            "frame": 42,
+            "selected": 5,
+            "mode": "color",
+            "moving": 0,
+            "yaw": 2.03444387909367,
+            "pitch": 0.34753975358768496,
+            "zoom": 1,
+            "panX": 0,
+            "panY": 0,
+            "width": 1680,
+            "height": 792
+          }
+        },
+        "grey": {
+          "page": [
+            932,
+            465
+          ],
+          "canvas": [
+            23.296875,
+            99,
+            560.40625,
+            264
+          ],
+          "overflow": [],
+          "sha256": "be7c88ab1b495195a68cd23f6a4b7234dc3c01dd1b3c540f66b91fc2132d7f91",
+          "state": {
+            "key": "boat",
+            "frame": 42,
+            "selected": null,
+            "mode": "clay",
+            "moving": 0,
+            "yaw": 1.5707963267948966,
+            "pitch": 0,
+            "zoom": 1,
+            "panX": 0,
+            "panY": 0,
+            "width": 1680,
+            "height": 792
+          }
+        }
+      },
+      "initial": [
+        {
+          "path": "/test/parts/index.html",
+          "size": 4490,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/parts.css",
+          "size": 10017,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/main.js",
+          "size": 12069,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/mark.svg",
+          "size": 319,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/studio.js",
+          "size": 666236,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/title.woff",
+          "size": 124936,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/assets/boat.glb",
+          "size": 1241624,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/assets/studio.bin",
+          "size": 63933,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/mark.svg",
+          "size": 319,
+          "cross": false
+        }
+      ],
+      "errors": []
+    },
+    "laptop": {
+      "width": 1280,
+      "height": 720,
+      "key": "bay",
+      "engine": "cpu",
+      "load_ms": 2682,
+      "first": {
+        "key": "bay",
+        "frame": 7,
+        "selected": null,
+        "mode": "color",
+        "moving": 0,
+        "yaw": -0.5920006446753119,
+        "pitch": 0.20628185771490395,
+        "zoom": 1,
+        "panX": 0,
+        "panY": 0,
+        "width": 1590,
+        "height": 918
+      },
+      "shots": {
+        "start": {
+          "page": [
+            1280,
+            720
+          ],
+          "canvas": [
+            40.953125,
+            123,
+            794.90625,
+            459
+          ],
+          "overflow": [],
+          "sha256": "84aa343391fc0bfba7ed3fda65f5ae3af37bc4a5482a8500c0a40f25ffa4b9d0",
+          "state": {
+            "key": "bay",
+            "frame": 7,
+            "selected": null,
+            "mode": "color",
+            "moving": 0,
+            "yaw": -0.5920006446753119,
+            "pitch": 0.20628185771490395,
+            "zoom": 1,
+            "panX": 0,
+            "panY": 0,
+            "width": 1590,
+            "height": 918
+          }
+        },
+        "open": {
+          "page": [
+            1280,
+            720
+          ],
+          "canvas": [
+            40.953125,
+            123,
+            794.90625,
+            459
+          ],
+          "overflow": [],
+          "sha256": "8c1373fe0c981ffd67bb181df64b5cbff7d63249d7fff273f6b913be228c9f0a",
+          "state": {
+            "key": "bay",
+            "frame": 42,
+            "selected": null,
+            "mode": "color",
+            "moving": 0,
+            "yaw": -0.5920006446753119,
+            "pitch": 0.20628185771490395,
+            "zoom": 1,
+            "panX": 0,
+            "panY": 0,
+            "width": 1590,
+            "height": 918
+          }
+        },
+        "layer": {
+          "page": [
+            1280,
+            720
+          ],
+          "canvas": [
+            40.953125,
+            123,
+            794.90625,
+            459
+          ],
+          "overflow": [],
+          "sha256": "feb042807f5959f33584e0821191c4fe1ef6e858af5fed544c1f1a9fb6908302",
+          "state": {
+            "key": "bay",
+            "frame": 42,
+            "selected": 4,
+            "mode": "color",
+            "moving": 0,
+            "yaw": -0.5920006446753119,
+            "pitch": 0.20628185771490395,
+            "zoom": 1,
+            "panX": 0,
+            "panY": 0,
+            "width": 1590,
+            "height": 918
+          }
+        },
+        "grey": {
+          "page": [
+            1280,
+            720
+          ],
+          "canvas": [
+            40.953125,
+            123,
+            794.90625,
+            459
+          ],
+          "overflow": [],
+          "sha256": "6f926c12af20e8281e8249bb53f3ba9bf07e37aae6b71779136c48a024425b85",
+          "state": {
+            "key": "bay",
+            "frame": 42,
+            "selected": null,
+            "mode": "clay",
+            "moving": 0,
+            "yaw": 0,
+            "pitch": 0,
+            "zoom": 1,
+            "panX": 0,
+            "panY": 0,
+            "width": 1590,
+            "height": 918
+          }
+        }
+      },
+      "initial": [
+        {
+          "path": "/test/parts/index.html",
+          "size": 4490,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/parts.css",
+          "size": 10017,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/main.js",
+          "size": 12069,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/mark.svg",
+          "size": 319,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/studio.js",
+          "size": 666236,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/title.woff",
+          "size": 124936,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/assets/bay.glb",
+          "size": 1844820,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/assets/studio.bin",
+          "size": 63933,
+          "cross": false
+        },
+        {
+          "path": "/test/parts/mark.svg",
+          "size": 319,
+          "cross": false
+        }
+      ],
+      "errors": []
+    }
+  },
+  "full": true
+}

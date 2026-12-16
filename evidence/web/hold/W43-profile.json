@@ -1,0 +1,977 @@
+{
+  "browser": "156.0.8078.79",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "load": [
+    31.27,
+    27.66,
+    25.58
+  ],
+  "date": "2026-12-15T18:38:43.325Z",
+  "bundle": "8ba8372242ba313db943f30686f18fd126bf545587ef9aea7aa1e39fc1ae8ab7",
+  "manifest": "946cd21f4772767c58cc7bef1938287547b661fc52948118b3d7532e07c862a0",
+  "argv": [
+    "build/W43flight2",
+    "axis",
+    "light",
+    "704",
+    "24",
+    "manual"
+  ],
+  "info": {
+    "ok": true,
+    "elapsed": 6759.5,
+    "phase": "ready",
+    "shot": "axis",
+    "scene": "snow",
+    "quality": "light",
+    "level": "light",
+    "auto": false,
+    "paused": true,
+    "weather": 0,
+    "engine": "cpu",
+    "time": 0,
+    "pose": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "milestones": {
+      "fetch": 171,
+      "parseMesh": 231.39999999850988,
+      "decodeMaps": 3980.60000000149,
+      "prepareDepth": 5887.39999999851,
+      "setup": 5887.80000000447
+    },
+    "frames": 1,
+    "visible": true,
+    "width": 704,
+    "height": 396,
+    "bytes": 731724,
+    "calls": 12,
+    "triangles": 96624,
+    "raster": {
+      "reused": false,
+      "calls": 12,
+      "triangles": 96624,
+      "rasterBytes": 15204352,
+      "weatherPixels": 0,
+      "primary": 276839,
+      "neighbours": 3913,
+      "back": 1757,
+      "unlit": 10
+    },
+    "geometries": 0,
+    "textures": 0,
+    "programs": 0,
+    "errors": []
+  },
+  "initial": [
+    {
+      "method": "draw",
+      "ms": 2.2999999970197678,
+      "kind": 0
+    },
+    {
+      "method": "draw",
+      "ms": 33.79999999701977,
+      "kind": 0
+    },
+    {
+      "method": "draw",
+      "ms": 1.1000000014901161,
+      "kind": 5
+    },
+    {
+      "method": "draw",
+      "ms": 23.700000002980232,
+      "kind": 0
+    },
+    {
+      "method": "draw",
+      "ms": 0.6999999955296516,
+      "kind": 0
+    },
+    {
+      "method": "draw",
+      "ms": 0.3999999985098839,
+      "kind": 0
+    },
+    {
+      "method": "draw",
+      "ms": 0.20000000298023224,
+      "kind": 0
+    },
+    {
+      "method": "draw",
+      "ms": 103.79999999701977,
+      "kind": 0
+    },
+    {
+      "method": "draw",
+      "ms": 17,
+      "kind": 0
+    },
+    {
+      "method": "draw",
+      "ms": 21.69999999552965,
+      "kind": 0
+    },
+    {
+      "method": "draw",
+      "ms": 2.4000000059604645,
+      "kind": 0
+    },
+    {
+      "method": "draw",
+      "ms": 38.29999999701977,
+      "kind": 0
+    },
+    {
+      "method": "draw",
+      "ms": 22.200000002980232,
+      "kind": 0
+    },
+    {
+      "method": "draw",
+      "ms": 0.6999999955296516,
+      "kind": 0
+    },
+    {
+      "method": "draw",
+      "ms": 1.2000000029802322,
+      "kind": 0
+    },
+    {
+      "method": "draw",
+      "ms": 0.6999999955296516,
+      "kind": 0
+    },
+    {
+      "method": "draw",
+      "ms": 0.10000000149011612,
+      "kind": 0
+    },
+    {
+      "method": "draw",
+      "ms": 0.10000000149011612,
+      "kind": 0
+    },
+    {
+      "method": "draw",
+      "ms": 74,
+      "kind": 0
+    },
+    {
+      "method": "draw",
+      "ms": 1.7999999970197678,
+      "kind": 0
+    },
+    {
+      "method": "draw",
+      "ms": 0.9000000059604645,
+      "kind": 0
+    },
+    {
+      "method": "draw",
+      "ms": 17.399999998509884,
+      "kind": 0
+    },
+    {
+      "method": "clear",
+      "ms": 1
+    },
+    {
+      "method": "draw",
+      "ms": 0.3999999985098839,
+      "kind": 0
+    },
+    {
+      "method": "draw",
+      "ms": 0.5,
+      "kind": 0
+    },
+    {
+      "method": "draw",
+      "ms": 0.7999999970197678,
+      "kind": 0
+    },
+    {
+      "method": "draw",
+      "ms": 0.10000000149011612,
+      "kind": 0
+    },
+    {
+      "method": "draw",
+      "ms": 0.20000000298023224,
+      "kind": 0
+    },
+    {
+      "method": "draw",
+      "ms": 0,
+      "kind": 0
+    },
+    {
+      "method": "draw",
+      "ms": 62.599999994039536,
+      "kind": 0
+    },
+    {
+      "method": "draw",
+      "ms": 18.600000001490116,
+      "kind": 0
+    },
+    {
+      "method": "draw",
+      "ms": 1.2000000029802322,
+      "kind": 0
+    },
+    {
+      "method": "draw",
+      "ms": 1.5,
+      "kind": 0
+    },
+    {
+      "method": "draw",
+      "ms": 29.100000001490116,
+      "kind": 0
+    },
+    {
+      "method": "shade",
+      "ms": 163.40000000596046
+    },
+    {
+      "method": "draw",
+      "ms": 0.20000000298023224,
+      "kind": 5
+    }
+  ],
+  "start": {
+    "Timestamp": 48293.776106,
+    "AudioHandlers": 0,
+    "AudioWorkletProcessors": 0,
+    "Documents": 4,
+    "Frames": 4,
+    "JSEventListeners": 30,
+    "LayoutObjects": 71,
+    "MediaKeySessions": 0,
+    "MediaKeys": 0,
+    "Nodes": 133,
+    "Resources": 7,
+    "ContextLifecycleStateObservers": 9,
+    "V8PerContextDatas": 4,
+    "WorkerGlobalScopes": 0,
+    "UACSSResources": 0,
+    "RTCPeerConnections": 0,
+    "ResourceFetchers": 4,
+    "AdSubframes": 0,
+    "DetachedScriptStates": 2,
+    "ArrayBufferContents": 51,
+    "LayoutCount": 8,
+    "RecalcStyleCount": 11,
+    "LayoutDuration": 0.073331,
+    "RecalcStyleDuration": 0.103092,
+    "DevToolsCommandDuration": 0.088878,
+    "ScriptDuration": 0.028454,
+    "V8CompileDuration": 0,
+    "TaskDuration": 6.564088,
+    "TaskOtherDuration": 6.270333,
+    "ThreadTime": 0.285722,
+    "ProcessTime": 0.55,
+    "JSHeapUsedSize": 3246224,
+    "JSHeapTotalSize": 6291456,
+    "FirstMeaningfulPaint": 0,
+    "DomContentLoaded": 48286.77196,
+    "NavigationStart": 48286.624845
+  },
+  "end": {
+    "Timestamp": 48294.088066,
+    "AudioHandlers": 0,
+    "AudioWorkletProcessors": 0,
+    "Documents": 4,
+    "Frames": 4,
+    "JSEventListeners": 30,
+    "LayoutObjects": 74,
+    "MediaKeySessions": 0,
+    "MediaKeys": 0,
+    "Nodes": 205,
+    "Resources": 7,
+    "ContextLifecycleStateObservers": 9,
+    "V8PerContextDatas": 4,
+    "WorkerGlobalScopes": 0,
+    "UACSSResources": 0,
+    "RTCPeerConnections": 0,
+    "ResourceFetchers": 4,
+    "AdSubframes": 0,
+    "DetachedScriptStates": 2,
+    "ArrayBufferContents": 51,
+    "LayoutCount": 9,
+    "RecalcStyleCount": 13,
+    "LayoutDuration": 0.073584,
+    "RecalcStyleDuration": 0.103285,
+    "DevToolsCommandDuration": 0.315081,
+    "ScriptDuration": 0.028454,
+    "V8CompileDuration": 0,
+    "TaskDuration": 6.791477,
+    "TaskOtherDuration": 6.271073,
+    "ThreadTime": 0.318322,
+    "ProcessTime": 0.59,
+    "JSHeapUsedSize": 3288668,
+    "JSHeapTotalSize": 6291456,
+    "FirstMeaningfulPaint": 0,
+    "DomContentLoaded": 48286.77196,
+    "NavigationStart": 48286.624845
+  },
+  "rows": [
+    {
+      "t": 0,
+      "ms": 1.6999999955296516,
+      "frames": 6,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "raster": {
+        "reused": true,
+        "calls": 1,
+        "triangles": 9160,
+        "rasterBytes": 15204352,
+        "weatherPixels": 0,
+        "primary": 276839,
+        "neighbours": 3913,
+        "back": 1757,
+        "unlit": 10
+      },
+      "events": [
+        {
+          "method": "draw",
+          "ms": 0.19999999552965164,
+          "kind": 5
+        }
+      ]
+    },
+    {
+      "t": 0.4375,
+      "ms": 1.1000000014901161,
+      "frames": 7,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "raster": {
+        "reused": true,
+        "calls": 1,
+        "triangles": 9160,
+        "rasterBytes": 15204352,
+        "weatherPixels": 0,
+        "primary": 276839,
+        "neighbours": 3913,
+        "back": 1757,
+        "unlit": 10
+      },
+      "events": [
+        {
+          "method": "draw",
+          "ms": 0.3999999985098839,
+          "kind": 5
+        }
+      ]
+    },
+    {
+      "t": 0.875,
+      "ms": 14.100000001490116,
+      "frames": 8,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "raster": {
+        "reused": true,
+        "calls": 1,
+        "triangles": 9160,
+        "rasterBytes": 15204352,
+        "weatherPixels": 0,
+        "primary": 276839,
+        "neighbours": 3913,
+        "back": 1757,
+        "unlit": 10
+      },
+      "events": [
+        {
+          "method": "draw",
+          "ms": 0.30000000447034836,
+          "kind": 5
+        }
+      ]
+    },
+    {
+      "t": 1.3125,
+      "ms": 34.899999998509884,
+      "frames": 9,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "raster": {
+        "reused": true,
+        "calls": 1,
+        "triangles": 9160,
+        "rasterBytes": 15204352,
+        "weatherPixels": 0,
+        "primary": 276839,
+        "neighbours": 3913,
+        "back": 1757,
+        "unlit": 10
+      },
+      "events": [
+        {
+          "method": "draw",
+          "ms": 0.20000000298023224,
+          "kind": 5
+        }
+      ]
+    },
+    {
+      "t": 1.75,
+      "ms": 1.7999999970197678,
+      "frames": 10,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "raster": {
+        "reused": true,
+        "calls": 1,
+        "triangles": 9160,
+        "rasterBytes": 15204352,
+        "weatherPixels": 0,
+        "primary": 276839,
+        "neighbours": 3913,
+        "back": 1757,
+        "unlit": 10
+      },
+      "events": [
+        {
+          "method": "draw",
+          "ms": 0.3999999985098839,
+          "kind": 5
+        }
+      ]
+    },
+    {
+      "t": 2.1875,
+      "ms": 1.3999999985098839,
+      "frames": 11,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "raster": {
+        "reused": true,
+        "calls": 1,
+        "triangles": 9160,
+        "rasterBytes": 15204352,
+        "weatherPixels": 0,
+        "primary": 276839,
+        "neighbours": 3913,
+        "back": 1757,
+        "unlit": 10
+      },
+      "events": [
+        {
+          "method": "draw",
+          "ms": 0.30000000447034836,
+          "kind": 5
+        }
+      ]
+    },
+    {
+      "t": 2.625,
+      "ms": 45.400000005960464,
+      "frames": 12,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "raster": {
+        "reused": true,
+        "calls": 1,
+        "triangles": 9160,
+        "rasterBytes": 15204352,
+        "weatherPixels": 0,
+        "primary": 276839,
+        "neighbours": 3913,
+        "back": 1757,
+        "unlit": 10
+      },
+      "events": [
+        {
+          "method": "draw",
+          "ms": 0.29999999701976776,
+          "kind": 5
+        }
+      ]
+    },
+    {
+      "t": 3.0625,
+      "ms": 1.5,
+      "frames": 13,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "raster": {
+        "reused": true,
+        "calls": 1,
+        "triangles": 9160,
+        "rasterBytes": 15204352,
+        "weatherPixels": 0,
+        "primary": 276839,
+        "neighbours": 3913,
+        "back": 1757,
+        "unlit": 10
+      },
+      "events": [
+        {
+          "method": "draw",
+          "ms": 0.20000000298023224,
+          "kind": 5
+        }
+      ]
+    },
+    {
+      "t": 3.5,
+      "ms": 1,
+      "frames": 14,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "raster": {
+        "reused": true,
+        "calls": 1,
+        "triangles": 9160,
+        "rasterBytes": 15204352,
+        "weatherPixels": 0,
+        "primary": 276839,
+        "neighbours": 3913,
+        "back": 1757,
+        "unlit": 10
+      },
+      "events": [
+        {
+          "method": "draw",
+          "ms": 0.20000000298023224,
+          "kind": 5
+        }
+      ]
+    },
+    {
+      "t": 3.9375,
+      "ms": 25.19999999552965,
+      "frames": 15,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "raster": {
+        "reused": true,
+        "calls": 1,
+        "triangles": 9160,
+        "rasterBytes": 15204352,
+        "weatherPixels": 0,
+        "primary": 276839,
+        "neighbours": 3913,
+        "back": 1757,
+        "unlit": 10
+      },
+      "events": [
+        {
+          "method": "draw",
+          "ms": 0.20000000298023224,
+          "kind": 5
+        }
+      ]
+    },
+    {
+      "t": 4.375,
+      "ms": 1.2000000029802322,
+      "frames": 16,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "raster": {
+        "reused": true,
+        "calls": 1,
+        "triangles": 9160,
+        "rasterBytes": 15204352,
+        "weatherPixels": 0,
+        "primary": 276839,
+        "neighbours": 3913,
+        "back": 1757,
+        "unlit": 10
+      },
+      "events": [
+        {
+          "method": "draw",
+          "ms": 0.09999999403953552,
+          "kind": 5
+        }
+      ]
+    },
+    {
+      "t": 4.8125,
+      "ms": 15,
+      "frames": 17,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "raster": {
+        "reused": true,
+        "calls": 1,
+        "triangles": 9160,
+        "rasterBytes": 15204352,
+        "weatherPixels": 0,
+        "primary": 276839,
+        "neighbours": 3913,
+        "back": 1757,
+        "unlit": 10
+      },
+      "events": [
+        {
+          "method": "draw",
+          "ms": 0.20000000298023224,
+          "kind": 5
+        }
+      ]
+    },
+    {
+      "t": 5.25,
+      "ms": 1.1000000014901161,
+      "frames": 18,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "raster": {
+        "reused": true,
+        "calls": 1,
+        "triangles": 9160,
+        "rasterBytes": 15204352,
+        "weatherPixels": 0,
+        "primary": 276839,
+        "neighbours": 3913,
+        "back": 1757,
+        "unlit": 10
+      },
+      "events": [
+        {
+          "method": "draw",
+          "ms": 0.10000000149011612,
+          "kind": 5
+        }
+      ]
+    },
+    {
+      "t": 5.6875,
+      "ms": 0.8999999985098839,
+      "frames": 19,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "raster": {
+        "reused": true,
+        "calls": 1,
+        "triangles": 9160,
+        "rasterBytes": 15204352,
+        "weatherPixels": 0,
+        "primary": 276839,
+        "neighbours": 3913,
+        "back": 1757,
+        "unlit": 10
+      },
+      "events": [
+        {
+          "method": "draw",
+          "ms": 0.10000000149011612,
+          "kind": 5
+        }
+      ]
+    },
+    {
+      "t": 6.125,
+      "ms": 42.899999998509884,
+      "frames": 20,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "raster": {
+        "reused": true,
+        "calls": 1,
+        "triangles": 9160,
+        "rasterBytes": 15204352,
+        "weatherPixels": 0,
+        "primary": 276839,
+        "neighbours": 3913,
+        "back": 1757,
+        "unlit": 10
+      },
+      "events": [
+        {
+          "method": "draw",
+          "ms": 0.10000000149011612,
+          "kind": 5
+        }
+      ]
+    },
+    {
+      "t": 6.5625,
+      "ms": 1.3999999985098839,
+      "frames": 21,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "raster": {
+        "reused": true,
+        "calls": 1,
+        "triangles": 9160,
+        "rasterBytes": 15204352,
+        "weatherPixels": 0,
+        "primary": 276839,
+        "neighbours": 3913,
+        "back": 1757,
+        "unlit": 10
+      },
+      "events": [
+        {
+          "method": "draw",
+          "ms": 0.10000000149011612,
+          "kind": 5
+        }
+      ]
+    },
+    {
+      "t": 7,
+      "ms": 9.100000001490116,
+      "frames": 22,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "raster": {
+        "reused": true,
+        "calls": 1,
+        "triangles": 9160,
+        "rasterBytes": 15204352,
+        "weatherPixels": 0,
+        "primary": 276839,
+        "neighbours": 3913,
+        "back": 1757,
+        "unlit": 10
+      },
+      "events": [
+        {
+          "method": "draw",
+          "ms": 0,
+          "kind": 5
+        }
+      ]
+    },
+    {
+      "t": 7.4375,
+      "ms": 0.8999999985098839,
+      "frames": 23,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "raster": {
+        "reused": true,
+        "calls": 1,
+        "triangles": 9160,
+        "rasterBytes": 15204352,
+        "weatherPixels": 0,
+        "primary": 276839,
+        "neighbours": 3913,
+        "back": 1757,
+        "unlit": 10
+      },
+      "events": [
+        {
+          "method": "draw",
+          "ms": 0.10000000149011612,
+          "kind": 5
+        }
+      ]
+    },
+    {
+      "t": 7.875,
+      "ms": 1,
+      "frames": 24,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "raster": {
+        "reused": true,
+        "calls": 1,
+        "triangles": 9160,
+        "rasterBytes": 15204352,
+        "weatherPixels": 0,
+        "primary": 276839,
+        "neighbours": 3913,
+        "back": 1757,
+        "unlit": 10
+      },
+      "events": [
+        {
+          "method": "draw",
+          "ms": 0,
+          "kind": 5
+        }
+      ]
+    },
+    {
+      "t": 8.3125,
+      "ms": 0.20000000298023224,
+      "frames": 25,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "raster": {
+        "reused": true,
+        "calls": 0,
+        "triangles": 0,
+        "rasterBytes": 15204352,
+        "weatherPixels": 0,
+        "primary": 276839,
+        "neighbours": 3913,
+        "back": 1757,
+        "unlit": 10
+      },
+      "events": []
+    },
+    {
+      "t": 8.75,
+      "ms": 0.09999999403953552,
+      "frames": 26,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "raster": {
+        "reused": true,
+        "calls": 0,
+        "triangles": 0,
+        "rasterBytes": 15204352,
+        "weatherPixels": 0,
+        "primary": 276839,
+        "neighbours": 3913,
+        "back": 1757,
+        "unlit": 10
+      },
+      "events": []
+    },
+    {
+      "t": 9.1875,
+      "ms": 0.20000000298023224,
+      "frames": 27,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "raster": {
+        "reused": true,
+        "calls": 0,
+        "triangles": 0,
+        "rasterBytes": 15204352,
+        "weatherPixels": 0,
+        "primary": 276839,
+        "neighbours": 3913,
+        "back": 1757,
+        "unlit": 10
+      },
+      "events": []
+    },
+    {
+      "t": 9.625,
+      "ms": 0.10000000149011612,
+      "frames": 28,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "raster": {
+        "reused": true,
+        "calls": 0,
+        "triangles": 0,
+        "rasterBytes": 15204352,
+        "weatherPixels": 0,
+        "primary": 276839,
+        "neighbours": 3913,
+        "back": 1757,
+        "unlit": 10
+      },
+      "events": []
+    },
+    {
+      "t": 10.0625,
+      "ms": 0.19999999552965164,
+      "frames": 29,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "raster": {
+        "reused": true,
+        "calls": 0,
+        "triangles": 0,
+        "rasterBytes": 15204352,
+        "weatherPixels": 0,
+        "primary": 276839,
+        "neighbours": 3913,
+        "back": 1757,
+        "unlit": 10
+      },
+      "events": []
+    }
+  ],
+  "summary": {
+    "ms": 8.4333,
+    "cpuMs": 1.358,
+    "calls": 0.7917,
+    "clear": 0,
+    "draw": 0.1458,
+    "shade": 0,
+    "weather": 0
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "model": "cd182bea6f3e8f12872ebfa4f2699e6f61750fe384b5be85cfa1d4e53bcabb21",
+  "matched": {
+    "image": "A-rise.png",
+    "camera": "A-rise",
+    "eye": [
+      3.190694808959961,
+      -503.27880859375,
+      139.2821502685547
+    ],
+    "rotation": [
+      1.2913200855255127,
+      -1.3083988059658935e-10,
+      0.004861213732510805
+    ],
+    "lens": 76.37999725341797,
+    "shift": [
+      0.0,
+      0.0
+    ],
+    "frame": 84,
+    "exposure": 0.12700000405311584,
+    "view": "AgX",
+    "look": "AgX - Medium High Contrast",
+    "mist": [
+      0.0,
+      2030.0,
+      "LINEAR"
+    ],
+    "samples": 40,
+    "seed": 731,
+    "bounces": 4,
+    "denoise": "OPENIMAGEDENOISE",
+    "engine": "CYCLES",
+    "device": "CPU",
+    "threads": 4,
+    "focus": 471.4436340332031,
+    "fstop": 8.0
+  },
+  "profile": "T05",
+  "still1080": "517bf105e42c8c117270548234336dd391bab35e81e975d940f7c93542471d91",
+  "still2160": "93827ecd4e8d1365ccdd1b2c2b59b834cd8889da0fcb0463054b538038f34b39",
+  "rendering": [
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "raw": "2f2887a3417d206dde680ab20f2d44940b6b550cf1008ae862ea44a7dca9c315",
+      "seconds": 2604.334,
+      "rss": 5215.55
+    },
+    {
+      "size": [
+        3840,
+        2160
+      ],
+      "raw": "5053dd7774db34923b86252fd5679e1715b9f1bdea04e2b5dd22023ab24328db",
+      "seconds": 6480.806,
+      "rss": 7550.32
+    }
+  ],
+  "rows": [
+    {
+      "label": "雁行",
+      "rect1080": [
+        484,
+        44,
+        740,
+        196
+      ],
+      "rect2160": [
+        968,
+        88,
+        1480,
+        392
+      ]
+    },
+    {
+      "label": "正檐",
+      "rect1080": [
+        804,
+        314,
+        1060,
+        466
+      ],
+      "rect2160": [
+        1608,
+        628,
+        2120,
+        932
+      ]
+    },
+    {
+      "label": "御阶",
+      "rect1080": [
+        824,
+        476,
+        1080,
+        628
+      ],
+      "rect2160": [
+        1648,
+        952,
+        2160,
+        1256
+      ]
+    },
+    {
+      "label": "宫门",
+      "rect1080": [
+        816,
+        870,
+        1072,
+        1022
+      ],
+      "rect2160": [
+        1632,
+        1740,
+        2144,
+        2044
+      ]
+    }
+  ],
+  "sheet": "48e38e62076477d5d5fa2966a05d57a9e985d236793250925c69f9e7e5a794b5",
+  "mean_absolute_rgb_at_1080": [
+    2.45981819058642,
+    2.066638213734568,
+    2.103928915895062
+  ],
+  "method": "Left is the 1080p print doubled with Lanczos for comparison only. Right is native 2160p, no filtering. Mean absolute difference compares 1080p to the new render reduced using Lanczos. Includes noise and sampling."
+}

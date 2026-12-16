@@ -1,0 +1,30 @@
+{
+  "version": "4.5.17 LTS",
+  "devices": [
+    [
+      "NVIDIA GeForce GTX 1660 Ti with Max-Q Design",
+      "OPTIX",
+      false
+    ],
+    [
+      "Intel Core i7-9750H CPU @ 2.60GHz",
+      "CPU",
+      false
+    ],
+    [
+      "NVIDIA GeForce GTX 1660 Ti with Max-Q Design",
+      "CUDA",
+      true
+    ]
+  ],
+  "mode": "GPU",
+  "samples": 8,
+  "resolution": [
+    320,
+    180
+  ],
+  "times": [
+    3.725,
+    0.812
+  ]
+}

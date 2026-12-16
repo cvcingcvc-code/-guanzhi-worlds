@@ -1,0 +1,185 @@
+{
+  "source": "21d4927c81fcbe09ea3812537c8870e4b79c52a33b3c35841e03ddbae088d4c6",
+  "original_triangles": 12255076,
+  "xywh": [
+    399,
+    106,
+    305,
+    220
+  ],
+  "columns": [
+    "component RGB",
+    "unreduced depth",
+    "LOD depth"
+  ],
+  "rows": [
+    {
+      "id": "mid",
+      "whole": {
+        "pixels": 278784,
+        "sky_ref": 11182,
+        "sky_lod": 11523,
+        "lost": 349,
+        "covered": 8,
+        "deeper_30pct": 2286,
+        "farther_than_30pct_near_21m": 1273,
+        "closer_30pct": 47
+      },
+      "roi": {
+        "pixels": 67100,
+        "sky_ref": 3310,
+        "sky_lod": 3339,
+        "lost": 33,
+        "covered": 4,
+        "deeper_30pct": 1094,
+        "farther_than_30pct_near_21m": 591,
+        "closer_30pct": 28
+      },
+      "reference": "a36029ef8b92f92dd0de9495a193270b2814b15f7583f62abff077ac6b0bc853"
+    },
+    {
+      "id": "left",
+      "whole": {
+        "pixels": 278784,
+        "sky_ref": 12808,
+        "sky_lod": 13142,
+        "lost": 341,
+        "covered": 7,
+        "deeper_30pct": 2228,
+        "farther_than_30pct_near_21m": 1139,
+        "closer_30pct": 38
+      },
+      "roi": {
+        "pixels": 67100,
+        "sky_ref": 3504,
+        "sky_lod": 3542,
+        "lost": 41,
+        "covered": 3,
+        "deeper_30pct": 1169,
+        "farther_than_30pct_near_21m": 553,
+        "closer_30pct": 25
+      },
+      "reference": "d45fa95a4f1c163c3807cbbc37293fef7b88e44c4a31efabb9f9b9e6e60e6adf"
+    },
+    {
+      "id": "right",
+      "whole": {
+        "pixels": 278784,
+        "sky_ref": 9080,
+        "sky_lod": 9434,
+        "lost": 363,
+        "covered": 9,
+        "deeper_30pct": 2407,
+        "farther_than_30pct_near_21m": 1415,
+        "closer_30pct": 45
+      },
+      "roi": {
+        "pixels": 67100,
+        "sky_ref": 2805,
+        "sky_lod": 2840,
+        "lost": 41,
+        "covered": 6,
+        "deeper_30pct": 1108,
+        "farther_than_30pct_near_21m": 658,
+        "closer_30pct": 33
+      },
+      "reference": "29143327b7d5dd58af90fbd21e196a15448f53c8858f1a4da1dafcffd32b1a20"
+    }
+  ],
+  "measured": {
+    "models": [
+      {
+        "id": "lantern-light.glb",
+        "sha256": "e706cbcf682a53c0412a67d04b7867244b56bfaf663ca67e769f112440f79efa",
+        "bytes": 276752
+      }
+    ],
+    "browser": "156.0.8078.79",
+    "date": "2026-12-15T17:25:21.034Z",
+    "shot": "lantern",
+    "quality": "light",
+    "width": 704,
+    "bundle": "4515795fcb240dfbbb9ff7bbfd1d3d22dd79d1d0a2b2a10f9cbb2c3e006936eb",
+    "manifest": "87bb7babcdc927b9ba3fdae0d93353eec25dbd57daa54023da355ce9cecae709",
+    "rows": [
+      {
+        "id": "mid",
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 704,
+        "h": 396,
+        "near": 0.19,
+        "focal": 751.128885904948,
+        "basis": [
+          0.4655326008796692,
+          -0.04148740693926811,
+          0.8840578198432922,
+          -32.595645904541016,
+          8.71275176450581e-08,
+          -0.9989006519317627,
+          -0.04687684401869774,
+          12.70932388305664,
+          0.8850307464599609,
+          0.021822774782776833,
+          -0.4650208353996277,
+          28.305965423583984
+        ],
+        "image": "93dc6f7b1b7be6ba865068154d85602e7a76ecd64d45adc338b37bd9f6be85c4",
+        "depth": "6b3c067dee369602e58d9878ab63f1ed0597708755c11c2723f0d7ec521830d1"
+      },
+      {
+        "id": "left",
+        "x": -1,
+        "y": 0.62,
+        "z": 0.45,
+        "w": 704,
+        "h": 396,
+        "near": 0.19,
+        "focal": 751.128885904948,
+        "basis": [
+          0.44632989168167114,
+          -0.047156259417533875,
+          0.8936251997947693,
+          -32.95933532714844,
+          0,
+          -0.9986105561256409,
+          -0.05269630253314972,
+          12.830389976501465,
+          0.8948684930801392,
+          0.023519933223724365,
+          -0.445709764957428,
+          28.03084373474121
+        ],
+        "image": "f1a761e7549c4490f6b56db1fda50e6c33ced71b5f4b953804f8e5790df7090f",
+        "depth": "e5fb29fdec8a7c7e0ef65e2d96982631b7364815359145d678c83c25d064df75"
+      },
+      {
+        "id": "right",
+        "x": 1,
+        "y": -0.81,
+        "z": -0.86,
+        "w": 704,
+        "h": 396,
+        "near": 0.19,
+        "focal": 751.128885904948,
+        "basis": [
+          0.48509520292282104,
+          -0.03411103039979935,
+          0.8737958073616028,
+          -32.072879791259766,
+          -3.469446951953614e-18,
+          -0.9992388486862183,
+          -0.03900805115699768,
+          12.545509338378906,
+          0.8744613528251648,
+          0.01892261765897274,
+          -0.4847260117530823,
+          28.497411727905273
+        ],
+        "image": "b84564f632200b837fefad3b61017216889cd9dfd8f662461e500db24fed5503",
+        "depth": "2ee00b72f6d4ed2b11edf52e1ef6547e5bfce8a80ada2f834cc6426315ec596d"
+      }
+    ]
+  }
+}

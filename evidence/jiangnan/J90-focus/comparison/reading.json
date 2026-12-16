@@ -1,0 +1,195 @@
+{
+  "vapour": {
+    "setup": [
+      "build",
+      "blender",
+      "seed",
+      "samples",
+      "bounces",
+      "exposure",
+      "view",
+      "full_size",
+      "motion_blur"
+    ],
+    "per_frame": [
+      "frame",
+      "size",
+      "camera",
+      "lens",
+      "rotation",
+      "eye",
+      "fstop",
+      "cup",
+      "crop_xywh",
+      "focus"
+    ],
+    "pictures": [
+      {
+        "frame": 17,
+        "source": "J86/vapour",
+        "file": "vapour-0017.png",
+        "sha256": "682fcddfb9bcc163d9b622a537f84c0275989549f4913b911b81728b4bbc15dd",
+        "metres": 0.6210459470748901
+      },
+      {
+        "frame": 48,
+        "source": "J86/vapour",
+        "file": "vapour-0048.png",
+        "sha256": "61d7f7d946458ab519e9c87495cae3b5470de17053b59e773682237f4c0bc485",
+        "metres": 0.6439663767814636
+      },
+      {
+        "frame": 84,
+        "source": "J86/vapour",
+        "file": "vapour-0084.png",
+        "sha256": "4094ebab4065ab1eb1bcf105bbec8dc1fda4e80340124b06ce6aa24d3c824665",
+        "metres": 0.6792711615562439
+      },
+      {
+        "frame": 17,
+        "source": "J87/vapour",
+        "file": "vapour-0017.png",
+        "sha256": "883ef5f060e60a1bcba5dc6c8e31683e76ee77e07207f792867dc9b3c22b41de",
+        "metres": 0.6210459470748901
+      },
+      {
+        "frame": 48,
+        "source": "J87/vapour",
+        "file": "vapour-0048.png",
+        "sha256": "c77c1577a63ff4f2b347ea2a43dc65a3d2f9f5324a299858f674f772270a83bd",
+        "metres": 0.6439663767814636
+      },
+      {
+        "frame": 84,
+        "source": "J87/vapour",
+        "file": "vapour-0084.png",
+        "sha256": "0d6d00934e587b66484364e5a05b963aed3ade1c7f810872c13d9bd0696d4b18",
+        "metres": 0.6792711615562439
+      },
+      {
+        "frame": 17,
+        "source": "J88/vapour",
+        "file": "vapour-0017.png",
+        "sha256": "a797803b9c292c79427fbd32689b8bcb334c3c895677558ced86ded81bb22adc",
+        "metres": 0.6210459470748901
+      },
+      {
+        "frame": 48,
+        "source": "J88/vapour",
+        "file": "vapour-0048.png",
+        "sha256": "9cd8d916feae063aefbe39c6d021f14cbcfb3e35babd239391c2e4cf1e3ad3a7",
+        "metres": 0.6439663767814636
+      },
+      {
+        "frame": 84,
+        "source": "J88/vapour",
+        "file": "vapour-0084.png",
+        "sha256": "12093530a4b274ba4c82d4301c9bd68e56a71d6d4d4ede72ccdb71766995ace4",
+        "metres": 0.6792711615562439
+      },
+      {
+        "frame": 17,
+        "source": "J89/vapour",
+        "file": "vapour-0017.png",
+        "sha256": "013306f22ed5c2a27f3b519bc8e72ace55d19e7d1580100128e3b6da818819bb",
+        "metres": 0.6210459470748901
+      },
+      {
+        "frame": 48,
+        "source": "J89/vapour",
+        "file": "vapour-0048.png",
+        "sha256": "1f56f40ae0ac019e3e3fb32a3e90a71488f24875ecce9972276d97b5a8987969",
+        "metres": 0.6439663767814636
+      },
+      {
+        "frame": 84,
+        "source": "J89/vapour",
+        "file": "vapour-0084.png",
+        "sha256": "435a9c7992edf4fa5f19ef7a2b77915a7fe30b1c87d8071e32203bfde8121466",
+        "metres": 0.6792711615562439
+      }
+    ],
+    "panel": "a66afc6bf9196d53096f2c466792a520fd85cf4dce8a228c88b2ad04b1ae45a5"
+  },
+  "focus": {
+    "setup": [
+      "build",
+      "blender"
+    ],
+    "per_frame": [
+      "frame",
+      "size",
+      "camera",
+      "lens",
+      "rotation",
+      "eye",
+      "fstop",
+      "seed",
+      "samples",
+      "bounces",
+      "exposure",
+      "view",
+      "mist",
+      "shift",
+      "look",
+      "engine",
+      "device",
+      "denoise"
+    ],
+    "pictures": [
+      {
+        "frame": 96,
+        "source": "J89",
+        "file": "J-after-0096.png",
+        "sha256": "619b49a144e6cd37a41864dd1ffff0104c96f28afe6a3c10ddaee020780bf913",
+        "metres": 0.7408673763275146
+      },
+      {
+        "frame": 116,
+        "source": "J89",
+        "file": "J-after-0116.png",
+        "sha256": "34da6a0b0e31c168ae5313c0a39809ca70c88a4851ae5f3f89cff6d8e596e449",
+        "metres": 1.294620156288147
+      },
+      {
+        "frame": 143,
+        "source": "J89",
+        "file": "J-after-0143.png",
+        "sha256": "e54e17c2a5a87df78b4a5c5c51c3650e0ce5b823ddf36aa99bb45e5487ac7fdc",
+        "metres": 7.910007476806641
+      },
+      {
+        "frame": 96,
+        "source": "J90-focus",
+        "file": "J-after-0096.png",
+        "sha256": "b76a3315119235aaa94793aa31a1fd8d965269f77a3ecc8443ae96d6ccc2f9c3",
+        "metres": 0.7129542827606201
+      },
+      {
+        "frame": 116,
+        "source": "J90-focus",
+        "file": "J-after-0116.png",
+        "sha256": "c746c08a4244e1fb769dcd6f5c4675463310c2fb5b37df7f85e3a16e2c52e702",
+        "metres": 2.1073594093322754
+      },
+      {
+        "frame": 143,
+        "source": "J90-focus",
+        "file": "J-after-0143.png",
+        "sha256": "1d3b76b0c99e47da51bf497f732aa67971fbf7a2e6c0042e4d0e4ea84be43f03",
+        "metres": 9.015618324279785
+      }
+    ],
+    "panel": "ff7a6e7c28cff921c7c7cb4d9c414c5635354727e975a866c9cecaed36322614"
+  },
+  "equality": {
+    "frame": 1,
+    "compared": [
+      "J86",
+      "J87"
+    ],
+    "mean": 0.0,
+    "peak": 0,
+    "nonzero_pixel_count": 0
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "date": "2026-12-15T19:24:39.887Z",
+  "browser": "156.0.8078.79",
+  "shot": "stern",
+  "platform": "cpu",
+  "quality": "standard",
+  "width": 960,
+  "bundle": "8ba8372242ba313db943f30686f18fd126bf545587ef9aea7aa1e39fc1ae8ab7",
+  "glb": "3c6b607e2e4e2bd28d546495c245da6dd8f7bd6404978b3b308f69cd1282da6f",
+  "routes": {
+    "stern-front.webp": {
+      "path": "build/airmaps/J91/front.webp",
+      "old": "342e3cccb68ba46d676dd32a8bdf94bbb70e195d6e5ca48b72769bbd895c74a5",
+      "candidate": "fe78313daf02b38a1c1170e7a757eae230a30dc30e1165341a9e5f97f3eb69f0",
+      "size": [
+        289072,
+        287446
+      ]
+    },
+    "stern-back.webp": {
+      "path": "build/airmaps/J91/back.webp",
+      "old": "a60e99dcc6e68384ba4fc090c18e46b3214d719cc868065ac7e298f3fe432d07",
+      "candidate": "079cab8b56d4f6867c34f23b6b2039d8279e310273be42e354c3a9a7273220f0",
+      "size": [
+        86042,
+        86772
+      ]
+    },
+    "stern-sky.webp": {
+      "path": "build/airmaps/J91/sky.webp",
+      "old": "4143cf2a1fd7b730b53e72e619277428b07b7fccd4042d35ac6a8e1a201d8f39",
+      "candidate": "4143cf2a1fd7b730b53e72e619277428b07b7fccd4042d35ac6a8e1a201d8f39",
+      "size": [
+        4874,
+        4874
+      ]
+    }
+  },
+  "passes": {
+    "old": {
+      "mid": {
+        "file": "old-mid.png",
+        "sha256": "ebc480844a4934a0893faaf91969884595e62a79f96e628011570b0dc7d227cf",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "weather": 0.36,
+          "level": "standard",
+          "engine": "cpu",
+          "triangles": 215249,
+          "width": 960,
+          "height": 540
+        },
+        "raster": {
+          "reused": false,
+          "calls": 14,
+          "triangles": 215249,
+          "rasterBytes": 31457280,
+          "weatherPixels": 2467,
+          "primary": 441222,
+          "neighbours": 12405,
+          "back": 22596,
+          "unlit": 230
+        }
+      },
+      "left": {
+        "file": "old-left.png",
+        "sha256": "1f5e15fbd88b6f4bd2916d2d6c15d58f0c1aef95de7e29f8b1e859c5490db1e9",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": -1,
+            "y": 0.62,
+            "z": 0.45
+          },
+          "weather": 0.36,
+          "level": "standard",
+          "engine": "cpu",
+          "triangles": 215249,
+          "width": 960,
+          "height": 540
+        },
+        "raster": {
+          "reused": false,
+          "calls": 14,
+          "triangles": 215249,
+          "rasterBytes": 31457280,
+          "weatherPixels": 2548,
+          "primary": 395892,
+          "neighbours": 37878,
+          "back": 41277,
+          "unlit": 12340
+        }
+      },
+      "right": {
+        "file": "old-right.png",
+        "sha256": "c194f5167e854726fcc0580cc38cc8e6bbaaad50a3cd2ec42048d8330ae5ad8c",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": 1,
+            "y": -0.81,
+            "z": -0.86
+          },
+          "weather": 0.36,
+          "level": "standard",
+          "engine": "cpu",
+          "triangles": 215249,
+          "width": 960,
+          "height": 540
+        },
+        "raster": {
+          "reused": false,
+          "calls": 14,
+          "triangles": 215249,
+          "rasterBytes": 31457280,
+          "weatherPixels": 2029,
+          "primary": 404835,
+          "neighbours": 27996,
+          "back": 32639,
+          "unlit": 9580
+        }
+      }
+    },
+    "candidate": {
+      "mid": {
+        "file": "candidate-mid.png",
+        "sha256": "e7b75b514d20e67d8995132d83517a1c2ee9f9feca45d15e1e34c32c4cae572a",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "weather": 0.36,
+          "level": "standard",
+          "engine": "cpu",
+          "triangles": 215249,
+          "width": 960,
+          "height": 540
+        },
+        "raster": {
+          "reused": false,
+          "calls": 14,
+          "triangles": 215249,
+          "rasterBytes": 31457280,
+          "weatherPixels": 2467,
+          "primary": 441222,
+          "neighbours": 12405,
+          "back": 22596,
+          "unlit": 230
+        }
+      },
+      "left": {
+        "file": "candidate-left.png",
+        "sha256": "f8aa4824a42686f1e049f0e2db93e851ac8b9f5e9020fba7022e1d1a8f982751",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": -1,
+            "y": 0.62,
+            "z": 0.45
+          },
+          "weather": 0.36,
+          "level": "standard",
+          "engine": "cpu",
+          "triangles": 215249,
+          "width": 960,
+          "height": 540
+        },
+        "raster": {
+          "reused": false,
+          "calls": 14,
+          "triangles": 215249,
+          "rasterBytes": 31457280,
+          "weatherPixels": 2548,
+          "primary": 395892,
+          "neighbours": 37878,
+          "back": 41277,
+          "unlit": 12340
+        }
+      },
+      "right": {
+        "file": "candidate-right.png",
+        "sha256": "f86d7d1b79a47dd5f3cd2aabc0230fe74579c0eeb9a3e6146e3dca4a9954c0ba",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": 1,
+            "y": -0.81,
+            "z": -0.86
+          },
+          "weather": 0.36,
+          "level": "standard",
+          "engine": "cpu",
+          "triangles": 215249,
+          "width": 960,
+          "height": 540
+        },
+        "raster": {
+          "reused": false,
+          "calls": 14,
+          "triangles": 215249,
+          "rasterBytes": 31457280,
+          "weatherPixels": 2029,
+          "primary": 404835,
+          "neighbours": 27996,
+          "back": 32639,
+          "unlit": 9580
+        }
+      }
+    }
+  }
+}

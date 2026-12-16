@@ -1,0 +1,584 @@
+{
+ "files": {
+  "web/screen/index.html": "88b1ddac06792f16d28c527ec1d3d92ce2e5e8661b399fef7caafdb5ad81df8a",
+  "web/screen/show.css": "f181fbf6c8e63b56c1814875ff419f489c585aa700294f7425852a3040d7b3e5",
+  "web/screen/show.js": "9d9d3593bbbe71d07f252ba319bab4fcd2ed3cec9ed383bb25ee2c14bb462ea3",
+  "scripts/projector.py": "438086a09ba90a6d92676cab02b670d3d3a9d1f1dc5219c9e0459e715560cb26",
+  "web/tests/screen.mjs": "6f124a02883ce4ec3b3b258b08d5cb5d1ef3970bc26296f07940c064906ef9fa"
+ },
+ "objects": {
+  "dfbf49d483b2b8543322d3f6532b5246d4e86ffbd5ef4c07a07476b404f74b60": [
+   [
+    6,
+    7,
+    "  <meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; media-src 'self' file:; base-uri 'none'; form-action 'none'\">\n"
+   ],
+   [
+    10,
+    11,
+    ""
+   ],
+   [
+    20,
+    27,
+    ""
+   ],
+   [
+    57,
+    58,
+    "    <p>← → 翻页　V 放映　N 提纲　F 全屏　M 目录</p>\n"
+   ],
+   [
+    64,
+    71,
+    ""
+   ]
+  ],
+  "a00e0e6f568b69d1bb1ee06e1750b4f152106dd895c336f27dfa5626845e13be": [
+   [
+    88,
+    89,
+    "  #play{order:5;width:100%;justify-content:center;margin-top:4px}\n"
+   ],
+   [
+    103,
+    184,
+    ""
+   ]
+  ],
+  "40d8b4c759ffafe74c3d9cbf08a5a8566bef1215d8ba30cba29eb4e045fe56c7": [
+   [
+    2,
+    3,
+    "// A plain script can open on file URLs. No HTTP requests or browser storage are required.\n"
+   ],
+   [
+    17,
+    21,
+    ""
+   ],
+   [
+    25,
+    26,
+    "  if(document.fullscreenElement&&!menu.open&&notes.hidden){\n"
+   ],
+   [
+    58,
+    65,
+    "  play.hidden=!film\n"
+   ],
+   [
+    69,
+    82,
+    "  at('#cue').textContent=film?'V　播放'+film.title+'　'+film.seconds+' 秒'+(film.sound?' · 有声':' · 无声'):''\n"
+   ],
+   [
+    92,
+    93,
+    ""
+   ],
+   [
+    113,
+    118,
+    ""
+   ],
+   [
+    169,
+    201,
+    ""
+   ],
+   [
+    241,
+    243,
+    ""
+   ],
+   [
+    252,
+    255,
+    "play.onclick=screen\n"
+   ],
+   [
+    267,
+    269,
+    "  at('#full').textContent=state?'退出全屏':'全屏'\n"
+   ],
+   [
+    274,
+    278,
+    ""
+   ],
+   [
+    290,
+    291,
+    "    ' ':()=>move(1),n:()=>reveal(notes.hidden),m:browse,v:screen,f:full,escape:()=>reveal(false)\n"
+   ]
+  ],
+  "f40086a9b99526b69149c358688e638d5e695b96ae704f513a29ee814e1845ff": [
+   [
+    9,
+    10,
+    ""
+   ],
+   [
+    72,
+    80,
+    "            filename=key+'-'+index+'.png'\n            image.save(stage/'pages'/filename)\n"
+   ],
+   [
+    81,
+    82,
+    "                            rgb=hashlib.sha256(image.samples).hexdigest()))\n"
+   ],
+   [
+    113,
+    125,
+    ""
+   ],
+   [
+    128,
+    130,
+    "    report=dict(trial=data['trial'],script=digest(Path(__file__).resolve())['sha256'],pymupdf=fitz.VersionBind,\n"
+   ]
+  ],
+  "8fd8f2b72698bf944064aed27176ae878f66688952581e0b6f7b0de65b7a0dc0": [
+   [
+    6,
+    7,
+    "  <meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; media-src 'self' file:; base-uri 'none'; form-action 'none'\">\n"
+   ],
+   [
+    10,
+    11,
+    ""
+   ],
+   [
+    57,
+    58,
+    "    <p>← → 翻页　V 放映　N 提纲　F 全屏　M 目录</p>\n"
+   ],
+   [
+    64,
+    71,
+    ""
+   ]
+  ],
+  "9a8af438b4587b82729bcd9f8a27f210c348cc110011778eebbf938915522b11": [
+   [
+    88,
+    89,
+    "  #play{order:5;width:100%;justify-content:center;margin-top:4px}\n"
+   ],
+   [
+    104,
+    107,
+    "@media(max-width:720px) and (orientation:portrait){\n"
+   ],
+   [
+    110,
+    111,
+    "  body:not(.projecting) main:has(aside[hidden]) .stage{flex:0 0 56.25vw}\n"
+   ],
+   [
+    115,
+    117,
+    "  #adjacent button{text-align:left;white-space:normal;padding:0;min-width:0}\n  #adjacent button span{display:block;color:var(--ash);font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}\n"
+   ],
+   [
+    118,
+    123,
+    "  #later{grid-column:2;text-align:right!important}\n"
+   ],
+   [
+    127,
+    184,
+    ""
+   ]
+  ],
+  "9fcb2ed8a4231b3ab7cc640ef7fb383b924f119156bc1c17a1e80466ceb46951": [
+   [
+    2,
+    3,
+    "// A plain script can open on file URLs. No HTTP requests or browser storage are required.\n"
+   ],
+   [
+    17,
+    21,
+    ""
+   ],
+   [
+    25,
+    26,
+    "  if(document.fullscreenElement&&!menu.open&&notes.hidden){\n"
+   ],
+   [
+    58,
+    65,
+    "  play.hidden=!film\n"
+   ],
+   [
+    69,
+    70,
+    "  at('#cue').textContent=film?'V　播放'+film.title+'　'+film.seconds+' 秒'+(film.sound?' · 有声':' · 无声'):''\n"
+   ],
+   [
+    79,
+    80,
+    "      b.querySelector('span').textContent=(idx<i?'← ':'')+pages[idx].title+(idx>i?' →':'')\n"
+   ],
+   [
+    92,
+    93,
+    ""
+   ],
+   [
+    113,
+    118,
+    ""
+   ],
+   [
+    168,
+    200,
+    ""
+   ],
+   [
+    252,
+    255,
+    "play.onclick=screen\n"
+   ],
+   [
+    267,
+    269,
+    "  at('#full').textContent=state?'退出全屏':'全屏'\n"
+   ],
+   [
+    274,
+    278,
+    ""
+   ],
+   [
+    290,
+    291,
+    "    ' ':()=>move(1),n:()=>reveal(notes.hidden),m:browse,v:screen,f:full,escape:()=>reveal(false)\n"
+   ]
+  ],
+  "8d9986a43969e00d9885f086585979aee5ef72f27e6a46bb802b94b6aab7bc2b": [
+   [
+    115,
+    117,
+    "  #adjacent button{text-align:left;white-space:normal;padding:0;min-width:0}\n  #adjacent button span{display:block;color:var(--ash);font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}\n"
+   ],
+   [
+    119,
+    123,
+    ""
+   ],
+   [
+    150,
+    184,
+    ""
+   ]
+  ],
+  "fe720bba939504c0c020809aff73b875e94cd1a4abf52e94cd6465c8dccd30cf": [
+   [
+    2,
+    3,
+    "// A plain script can open on file URLs. No HTTP requests or browser storage are required.\n"
+   ],
+   [
+    17,
+    21,
+    ""
+   ],
+   [
+    25,
+    26,
+    "  if(document.fullscreenElement&&!menu.open&&notes.hidden){\n"
+   ],
+   [
+    58,
+    65,
+    "  play.hidden=!film\n"
+   ],
+   [
+    69,
+    70,
+    "  at('#cue').textContent=film?'V　播放'+film.title+'　'+film.seconds+' 秒'+(film.sound?' · 有声':' · 无声'):''\n"
+   ],
+   [
+    79,
+    80,
+    "      b.querySelector('span').textContent=(idx<i?'← ':'')+pages[idx].title+(idx>i?' →':'')\n"
+   ],
+   [
+    92,
+    93,
+    ""
+   ],
+   [
+    113,
+    118,
+    ""
+   ],
+   [
+    168,
+    200,
+    ""
+   ],
+   [
+    252,
+    255,
+    "play.onclick=screen\n"
+   ],
+   [
+    274,
+    278,
+    ""
+   ],
+   [
+    290,
+    291,
+    "    ' ':()=>move(1),n:()=>reveal(notes.hidden),m:browse,v:screen,f:full,escape:()=>reveal(false)\n"
+   ]
+  ],
+  "8ec204b7c9cf5b157086b1069721f03cba50192d3ce3a837b2108824ed67d70e": [
+   [
+    43,
+    44,
+    ""
+   ],
+   [
+    213,
+    266,
+    ""
+   ]
+  ],
+  "23ba11f268b8d81f9d46c85b4fab8bd8cc44e3ed98085817282b084ddba9366d": [
+   [
+    6,
+    7,
+    "  <meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'\">\n"
+   ],
+   [
+    10,
+    11,
+    ""
+   ],
+   [
+    57,
+    58,
+    "    <p>← → 翻页　V 放映　N 提纲　F 全屏　M 目录</p>\n"
+   ],
+   [
+    64,
+    71,
+    ""
+   ]
+  ],
+  "3824dcaae3901de0469fe503228f0f744c3461438d3c42b163b93121ae1f3cce": [
+   [
+    113,
+    125,
+    ""
+   ],
+   [
+    129,
+    130,
+    "    report=dict(trial=data['trial'],host=digest(out/'serve.py'),webp=features.version('webp'),script=digest(Path(__file__).resolve())['sha256'],pymupdf=fitz.VersionBind,\n"
+   ]
+  ],
+  "88b1ddac06792f16d28c527ec1d3d92ce2e5e8661b399fef7caafdb5ad81df8a": [],
+  "7c832aeee4e2835d96995e5dce03d332ada89e83f2f255be6e45332e123e3faa": [
+   [
+    115,
+    117,
+    "  #adjacent button{text-align:left;white-space:normal;padding:0;min-width:0}\n  #adjacent button span{display:block;color:var(--ash);font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}\n"
+   ],
+   [
+    119,
+    123,
+    ""
+   ],
+   [
+    160,
+    161,
+    "  #model .gz-viewer .gz-head{flex-direction:row;gap:4px;padding-inline:6px;min-height:40px}\n"
+   ],
+   [
+    166,
+    184,
+    ""
+   ]
+  ],
+  "cf0f806769dcc723819e8ff599ee3f710062fea52b09739f219b3747dee89fcc": [
+   [
+    2,
+    3,
+    "// A plain script can open on file URLs. No HTTP requests or browser storage are required.\n"
+   ],
+   [
+    79,
+    80,
+    "      b.querySelector('span').textContent=(idx<i?'← ':'')+pages[idx].title+(idx>i?' →':'')\n"
+   ]
+  ],
+  "438086a09ba90a6d92676cab02b670d3d3a9d1f1dc5219c9e0459e715560cb26": [],
+  "660d5e304540b3b232d6096d3304c0d5d8fe99ac1eeeb558c51bdeb8681188cb": [
+   [
+    115,
+    117,
+    "  #adjacent button{text-align:left;white-space:normal;padding:0;min-width:0}\n  #adjacent button span{display:block;color:var(--ash);font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}\n"
+   ],
+   [
+    119,
+    123,
+    ""
+   ],
+   [
+    160,
+    161,
+    "  #model .gz-viewer .gz-head{flex-direction:row;gap:4px;padding-inline:6px;min-height:40px}\n"
+   ],
+   [
+    172,
+    172,
+    "  #model .gz-head .gz-scenes .gz-text[aria-pressed=true]::before{display:none}\n"
+   ],
+   [
+    173,
+    184,
+    ""
+   ]
+  ],
+  "ca79aca359e3fb9b908d636bb8b9e3c7a1eebab1efd086299fc494c5a47d615b": [
+   [
+    255,
+    266,
+    ""
+   ]
+  ],
+  "8e4d30a9606556d4772819f307652bb1855fda68b811a12b719faca6cf5befc9": [
+   [
+    115,
+    117,
+    "  #adjacent button{text-align:left;white-space:normal;padding:0;min-width:0}\n  #adjacent button span{display:block;color:var(--ash);font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}\n"
+   ],
+   [
+    119,
+    123,
+    ""
+   ],
+   [
+    160,
+    161,
+    "  #model .gz-viewer .gz-head{flex-direction:row;gap:4px;padding-inline:6px;min-height:40px}\n"
+   ],
+   [
+    172,
+    172,
+    "  #model .gz-head .gz-scenes .gz-text[aria-pressed=true]::before{display:none}\n"
+   ],
+   [
+    174,
+    174,
+    "  #model .gz-viewer .gz-head{gap:0}\n"
+   ]
+  ],
+  "fd7a87c6c479f3166391e9b2a06e7e0ab9a3758322f31b4ba2af8f764cff4832": [
+   [
+    79,
+    80,
+    "      b.querySelector('span').textContent=(idx<i?'← ':'')+pages[idx].title+(idx>i?' →':'')\n"
+   ]
+  ],
+  "3346f548717c836e19b21afa2031380a8ac829b755abb5a315355e08ee09c3b9": [
+   [
+    115,
+    117,
+    "  #adjacent button{text-align:left;white-space:normal;padding:0;min-width:0}\n  #adjacent button span{display:block;color:var(--ash);font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}\n"
+   ],
+   [
+    119,
+    123,
+    ""
+   ]
+  ],
+  "68eaef3ed14d00191371b8309004cc57f6918f44997977b19d1331599b350967": [
+   [
+    120,
+    124,
+    ""
+   ]
+  ],
+  "9d9d3593bbbe71d07f252ba319bab4fcd2ed3cec9ed383bb25ee2c14bb462ea3": [],
+  "f181fbf6c8e63b56c1814875ff419f489c585aa700294f7425852a3040d7b3e5": [],
+  "6f124a02883ce4ec3b3b258b08d5cb5d1ef3970bc26296f07940c064906ef9fa": []
+ },
+ "editions": {
+  "L01": {
+   "web/screen/index.html": "dfbf49d483b2b8543322d3f6532b5246d4e86ffbd5ef4c07a07476b404f74b60",
+   "web/screen/show.css": "a00e0e6f568b69d1bb1ee06e1750b4f152106dd895c336f27dfa5626845e13be",
+   "web/screen/show.js": "40d8b4c759ffafe74c3d9cbf08a5a8566bef1215d8ba30cba29eb4e045fe56c7",
+   "scripts/projector.py": "f40086a9b99526b69149c358688e638d5e695b96ae704f513a29ee814e1845ff"
+  },
+  "L02": {
+   "web/screen/index.html": "8fd8f2b72698bf944064aed27176ae878f66688952581e0b6f7b0de65b7a0dc0",
+   "web/screen/show.css": "9a8af438b4587b82729bcd9f8a27f210c348cc110011778eebbf938915522b11",
+   "web/screen/show.js": "9fcb2ed8a4231b3ab7cc640ef7fb383b924f119156bc1c17a1e80466ceb46951",
+   "scripts/projector.py": "f40086a9b99526b69149c358688e638d5e695b96ae704f513a29ee814e1845ff"
+  },
+  "L03": {
+   "web/screen/index.html": "8fd8f2b72698bf944064aed27176ae878f66688952581e0b6f7b0de65b7a0dc0",
+   "web/screen/show.css": "8d9986a43969e00d9885f086585979aee5ef72f27e6a46bb802b94b6aab7bc2b",
+   "web/screen/show.js": "fe720bba939504c0c020809aff73b875e94cd1a4abf52e94cd6465c8dccd30cf",
+   "scripts/projector.py": "f40086a9b99526b69149c358688e638d5e695b96ae704f513a29ee814e1845ff",
+   "web/tests/screen.mjs": "8ec204b7c9cf5b157086b1069721f03cba50192d3ce3a837b2108824ed67d70e"
+  },
+  "L04": {
+   "web/screen/index.html": "23ba11f268b8d81f9d46c85b4fab8bd8cc44e3ed98085817282b084ddba9366d",
+   "web/screen/show.css": "8d9986a43969e00d9885f086585979aee5ef72f27e6a46bb802b94b6aab7bc2b",
+   "web/screen/show.js": "fe720bba939504c0c020809aff73b875e94cd1a4abf52e94cd6465c8dccd30cf",
+   "scripts/projector.py": "3824dcaae3901de0469fe503228f0f744c3461438d3c42b163b93121ae1f3cce",
+   "web/tests/screen.mjs": "8ec204b7c9cf5b157086b1069721f03cba50192d3ce3a837b2108824ed67d70e"
+  },
+  "L05": {
+   "web/screen/index.html": "88b1ddac06792f16d28c527ec1d3d92ce2e5e8661b399fef7caafdb5ad81df8a",
+   "web/screen/show.css": "7c832aeee4e2835d96995e5dce03d332ada89e83f2f255be6e45332e123e3faa",
+   "web/screen/show.js": "cf0f806769dcc723819e8ff599ee3f710062fea52b09739f219b3747dee89fcc",
+   "scripts/projector.py": "438086a09ba90a6d92676cab02b670d3d3a9d1f1dc5219c9e0459e715560cb26"
+  },
+  "L06": {
+   "web/screen/index.html": "88b1ddac06792f16d28c527ec1d3d92ce2e5e8661b399fef7caafdb5ad81df8a",
+   "web/screen/show.css": "660d5e304540b3b232d6096d3304c0d5d8fe99ac1eeeb558c51bdeb8681188cb",
+   "web/screen/show.js": "cf0f806769dcc723819e8ff599ee3f710062fea52b09739f219b3747dee89fcc",
+   "scripts/projector.py": "438086a09ba90a6d92676cab02b670d3d3a9d1f1dc5219c9e0459e715560cb26",
+   "web/tests/screen.mjs": "ca79aca359e3fb9b908d636bb8b9e3c7a1eebab1efd086299fc494c5a47d615b"
+  },
+  "L07": {
+   "web/screen/index.html": "88b1ddac06792f16d28c527ec1d3d92ce2e5e8661b399fef7caafdb5ad81df8a",
+   "web/screen/show.css": "8e4d30a9606556d4772819f307652bb1855fda68b811a12b719faca6cf5befc9",
+   "web/screen/show.js": "fd7a87c6c479f3166391e9b2a06e7e0ab9a3758322f31b4ba2af8f764cff4832",
+   "scripts/projector.py": "438086a09ba90a6d92676cab02b670d3d3a9d1f1dc5219c9e0459e715560cb26",
+   "web/tests/screen.mjs": "ca79aca359e3fb9b908d636bb8b9e3c7a1eebab1efd086299fc494c5a47d615b"
+  },
+  "L08": {
+   "web/screen/index.html": "88b1ddac06792f16d28c527ec1d3d92ce2e5e8661b399fef7caafdb5ad81df8a",
+   "web/screen/show.css": "3346f548717c836e19b21afa2031380a8ac829b755abb5a315355e08ee09c3b9",
+   "web/screen/show.js": "fd7a87c6c479f3166391e9b2a06e7e0ab9a3758322f31b4ba2af8f764cff4832",
+   "scripts/projector.py": "438086a09ba90a6d92676cab02b670d3d3a9d1f1dc5219c9e0459e715560cb26",
+   "web/tests/screen.mjs": "ca79aca359e3fb9b908d636bb8b9e3c7a1eebab1efd086299fc494c5a47d615b"
+  },
+  "L09": {
+   "web/screen/index.html": "88b1ddac06792f16d28c527ec1d3d92ce2e5e8661b399fef7caafdb5ad81df8a",
+   "web/screen/show.css": "68eaef3ed14d00191371b8309004cc57f6918f44997977b19d1331599b350967",
+   "web/screen/show.js": "9d9d3593bbbe71d07f252ba319bab4fcd2ed3cec9ed383bb25ee2c14bb462ea3",
+   "scripts/projector.py": "438086a09ba90a6d92676cab02b670d3d3a9d1f1dc5219c9e0459e715560cb26"
+  },
+  "L10": {
+   "web/screen/index.html": "88b1ddac06792f16d28c527ec1d3d92ce2e5e8661b399fef7caafdb5ad81df8a",
+   "web/screen/show.css": "f181fbf6c8e63b56c1814875ff419f489c585aa700294f7425852a3040d7b3e5",
+   "web/screen/show.js": "9d9d3593bbbe71d07f252ba319bab4fcd2ed3cec9ed383bb25ee2c14bb462ea3",
+   "scripts/projector.py": "438086a09ba90a6d92676cab02b670d3d3a9d1f1dc5219c9e0459e715560cb26",
+   "web/tests/screen.mjs": "6f124a02883ce4ec3b3b258b08d5cb5d1ef3970bc26296f07940c064906ef9fa"
+  }
+ }
+}

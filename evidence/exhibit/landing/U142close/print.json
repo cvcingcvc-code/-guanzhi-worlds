@@ -1,0 +1,90 @@
+{
+  "common": {
+    "eye": [
+      5.4670000076293945,
+      21.832000732421875,
+      1.590999960899353
+    ],
+    "rotation": [
+      1.6046226024627686,
+      -1.0882114054311387e-07,
+      2.5681233406066895
+    ],
+    "lens": 30.56100082397461,
+    "shift": [
+      0.0,
+      0.0
+    ],
+    "frame": 84,
+    "size": [
+      360,
+      420
+    ],
+    "exposure": 0.5609999895095825,
+    "view": "AgX",
+    "look": "AgX - Medium High Contrast",
+    "mist": [
+      0.0,
+      2030.0,
+      "LINEAR"
+    ],
+    "samples": 24,
+    "seed": 3527,
+    "bounces": 4,
+    "denoise": "OPENIMAGEDENOISE",
+    "engine": "CYCLES",
+    "crop_xywh": [
+      6880,
+      3104,
+      360,
+      420
+    ],
+    "film_size": [
+      11520,
+      6480
+    ]
+  },
+  "matched": {
+    "reference": "4a4c29ea87b2f43946d8aa0d6763879a2267b6f997232e73d03c436926426758",
+    "equal_rects": [
+      [
+        2176,
+        944,
+        2592,
+        1280
+      ],
+      [
+        880,
+        596,
+        1416,
+        880
+      ],
+      [
+        0,
+        0,
+        140,
+        175
+      ],
+      [
+        3666,
+        1970,
+        3840,
+        2160
+      ]
+    ]
+  },
+  "columns": [
+    {
+      "source": "U141-eye",
+      "original": "6dd179fd2f45bdb415721007bfbbbf5af3aa5c5d61651d600947bea38c382c94",
+      "setup": "ec6035829f35ee5e89c7a29c6cac416174fe8911c6f18496d5869ff22c4c7f5d"
+    },
+    {
+      "source": "U142-eye",
+      "original": "2e8d9e80eee2a71a1e4aca2de14146cd27a197aed16cf27d760c8c5c088eb33e",
+      "setup": "55fd27b2d9e5ba65b9ffd38eb40078247190a5421939e680b1c444d5d8ff05d5"
+    }
+  ],
+  "grade": "R02",
+  "sheet": "1acb37e843d69b24b03900c6175ff1a4892b90efdf8f5e5a283288ff188a59de"
+}

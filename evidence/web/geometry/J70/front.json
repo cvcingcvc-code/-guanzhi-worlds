@@ -1,0 +1,105 @@
+{
+  "project": "J70",
+  "asset": "bf92da05ea61463b260f64cc7a1231d01c4c3dbd1df36566a29c74a7ce408d9f",
+  "frame": 84,
+  "camera": "J-archway",
+  "eye": [
+    -2.4201250076293945,
+    -7.131750106811523,
+    1.2359999418258667
+  ],
+  "rotation": [
+    1.619869351387024,
+    1.4923314139991817e-08,
+    -0.26978570222854614
+  ],
+  "focal_mm": 32.34299850463867,
+  "input_image": "177f4a9e87b52b2a9e211587feea461d8fddfdf6ea79b2acf9a7c291aeea34f5",
+  "scale": 1.0,
+  "omitted": [],
+  "source": "build/radiance/J70front",
+  "version": "R04",
+  "grade": {
+    "mix": 0.409,
+    "gate": 19.0,
+    "limit": 8.0,
+    "protection": 0.675,
+    "curves": [
+      [
+        4,
+        15,
+        35,
+        64,
+        104,
+        159,
+        211,
+        243,
+        255
+      ],
+      [
+        6,
+        19,
+        43,
+        75,
+        116,
+        167,
+        211,
+        241,
+        254
+      ],
+      [
+        11,
+        25,
+        48,
+        81,
+        121,
+        165,
+        207,
+        234,
+        250
+      ]
+    ],
+    "centre": [
+      0.55,
+      0.568
+    ],
+    "corners": 0.157,
+    "saturation": 0.898,
+    "warm": [
+      1.066,
+      1.034,
+      1.007
+    ],
+    "wood": [
+      18.2,
+      10.44,
+      7.1
+    ]
+  },
+  "pillow": "13.0.0",
+  "libwebp": "1.6.0",
+  "files": {
+    "front": {
+      "size": [
+        1664,
+        936
+      ],
+      "q": 94,
+      "bytes": 287284,
+      "sha256": "70634daaaa380a6bbe7afa9f5686b809f7d3c281a46153bb986132402b14d25a",
+      "mean_absolute_error": 1.3473,
+      "p99": 8
+    },
+    "front-light": {
+      "size": [
+        1024,
+        576
+      ],
+      "q": 87,
+      "bytes": 81036,
+      "sha256": "d06dbf92aa9f6e62d3b5306d3c5da176db40a96723381644fb6c0c5c0d639ac2",
+      "mean_absolute_error": 1.9992,
+      "p99": 11
+    }
+  }
+}

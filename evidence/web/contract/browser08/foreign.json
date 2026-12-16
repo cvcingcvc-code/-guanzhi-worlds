@@ -1,0 +1,202 @@
+{
+  "name": "foreign",
+  "metrics": {
+    "ok": true,
+    "moved": true,
+    "back": true,
+    "old": {
+      "phase": "ready",
+      "shot": "stern",
+      "scene": "river",
+      "quality": "light",
+      "level": "light",
+      "auto": true,
+      "paused": true,
+      "weather": 0.36,
+      "engine": "cpu",
+      "time": 0,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "milestones": {
+        "fetch": 58.30000000447035,
+        "parseMesh": 171.89999999850988,
+        "decodeMaps": 1481.7000000029802,
+        "prepareDepth": 2762.60000000149,
+        "setup": 2763.2000000029802
+      },
+      "frames": 1,
+      "visible": true,
+      "width": 704,
+      "height": 396,
+      "bytes": 519980,
+      "calls": 14,
+      "triangles": 69340,
+      "raster": {
+        "reused": false,
+        "calls": 14,
+        "triangles": 69340,
+        "rasterBytes": 13697024,
+        "weatherPixels": 1111,
+        "primary": 231243,
+        "neighbours": 7284,
+        "back": 17315,
+        "unlit": 162
+      },
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    "suppliedCORS": true,
+    "cacheReuse": [
+      "/assets/river/stern-light.glb",
+      "/assets/snow/axis-light.glb"
+    ],
+    "before": {
+      "phase": "ready",
+      "shot": "stern",
+      "scene": "river",
+      "quality": "light",
+      "level": "light",
+      "auto": true,
+      "paused": true,
+      "weather": 0.36,
+      "engine": "cpu",
+      "time": 0,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "milestones": {
+        "fetch": 22.799999997019768,
+        "parseMesh": 52.899999998509884,
+        "decodeMaps": 186,
+        "prepareDepth": 608.6999999955297,
+        "setup": 609
+      },
+      "frames": 1,
+      "visible": true,
+      "width": 704,
+      "height": 396,
+      "bytes": 519980,
+      "calls": 14,
+      "triangles": 69340,
+      "raster": {
+        "reused": false,
+        "calls": 14,
+        "triangles": 69340,
+        "rasterBytes": 13697024,
+        "weatherPixels": 1111,
+        "primary": 231243,
+        "neighbours": 7284,
+        "back": 17315,
+        "unlit": 162
+      },
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    "final": {
+      "phase": "destroyed",
+      "shot": "stern",
+      "scene": "river",
+      "quality": "light",
+      "level": "light",
+      "auto": true,
+      "paused": true,
+      "weather": 0.36,
+      "engine": "cpu",
+      "time": 0,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "milestones": {},
+      "frames": 1,
+      "visible": true,
+      "width": 704,
+      "height": 396,
+      "bytes": 0,
+      "calls": 0,
+      "triangles": 0,
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    "closed": true,
+    "children": 0
+  },
+  "requests": [
+    {
+      "path": "/foreign.html",
+      "size": 338,
+      "cross": false
+    }
+  ],
+  "otherOrigin": [
+    {
+      "path": "/viewer.css",
+      "size": 5218,
+      "cross": false
+    },
+    {
+      "path": "/index.js",
+      "size": 711253,
+      "cross": true
+    },
+    {
+      "path": "/assets/river/stern-light.glb",
+      "size": 404180,
+      "cross": true
+    },
+    {
+      "path": "/assets/river/stern.webp",
+      "size": 206450,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/stern-front-light.webp",
+      "size": 81422,
+      "cross": true
+    },
+    {
+      "path": "/assets/river/stern-back-light.webp",
+      "size": 29504,
+      "cross": true
+    },
+    {
+      "path": "/assets/river/stern-sky.webp",
+      "size": 4874,
+      "cross": true
+    },
+    {
+      "path": "/assets/snow/axis-light.glb",
+      "size": 500320,
+      "cross": true
+    },
+    {
+      "path": "/assets/snow/axis-front-light.webp",
+      "size": 132086,
+      "cross": true
+    },
+    {
+      "path": "/assets/snow/axis-back-light.webp",
+      "size": 41384,
+      "cross": true
+    },
+    {
+      "path": "/assets/snow/flock.bin",
+      "size": 57934,
+      "cross": true
+    },
+    {
+      "path": "/assets/snow/axis.webp",
+      "size": 323630,
+      "cross": false
+    }
+  ]
+}

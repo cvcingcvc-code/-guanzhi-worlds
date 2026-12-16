@@ -1,0 +1,224 @@
+{
+  "browser": "156.0.8078.79",
+  "options": {
+    "width": 912,
+    "shot": "lantern",
+    "quality": "standard",
+    "test": "dolly"
+  },
+  "info": {
+    "ok": true,
+    "elapsed": 6790.79999999702,
+    "phase": "ready",
+    "shot": "lantern",
+    "scene": "snow",
+    "quality": "standard",
+    "level": "standard",
+    "auto": false,
+    "paused": true,
+    "weather": 0.13,
+    "engine": "webgl",
+    "time": 0,
+    "pose": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "milestones": {
+      "fetch": 1315.6999999955297,
+      "parseMesh": 1381.6999999955297,
+      "decodeMaps": 1549,
+      "prepareDepth": 3504.1999999955297,
+      "setup": 3504.60000000149
+    },
+    "frames": 1,
+    "visible": true,
+    "width": 912,
+    "height": 513,
+    "bytes": 1082508,
+    "calls": 12,
+    "triangles": 177945,
+    "geometries": 12,
+    "textures": 6,
+    "programs": 4,
+    "errors": []
+  },
+  "frames": [
+    {
+      "name": "mid",
+      "phase": "ready",
+      "shot": "lantern",
+      "scene": "snow",
+      "quality": "standard",
+      "level": "standard",
+      "auto": false,
+      "paused": true,
+      "weather": 0.13,
+      "engine": "webgl",
+      "time": 0,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "milestones": {
+        "fetch": 1315.6999999955297,
+        "parseMesh": 1381.6999999955297,
+        "decodeMaps": 1549,
+        "prepareDepth": 3504.1999999955297,
+        "setup": 3504.60000000149
+      },
+      "frames": 2,
+      "visible": true,
+      "width": 912,
+      "height": 513,
+      "bytes": 1082508,
+      "calls": 12,
+      "triangles": 177945,
+      "geometries": 12,
+      "textures": 6,
+      "programs": 4,
+      "glError": 0,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "name": "left",
+      "phase": "ready",
+      "shot": "lantern",
+      "scene": "snow",
+      "quality": "standard",
+      "level": "standard",
+      "auto": false,
+      "paused": true,
+      "weather": 0.13,
+      "engine": "webgl",
+      "time": 0,
+      "pose": {
+        "x": -1,
+        "y": 0.62,
+        "z": 0.45
+      },
+      "milestones": {
+        "fetch": 1315.6999999955297,
+        "parseMesh": 1381.6999999955297,
+        "decodeMaps": 1549,
+        "prepareDepth": 3504.1999999955297,
+        "setup": 3504.60000000149
+      },
+      "frames": 3,
+      "visible": true,
+      "width": 912,
+      "height": 513,
+      "bytes": 1082508,
+      "calls": 12,
+      "triangles": 177945,
+      "geometries": 12,
+      "textures": 6,
+      "programs": 4,
+      "glError": 0,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "name": "right",
+      "phase": "ready",
+      "shot": "lantern",
+      "scene": "snow",
+      "quality": "standard",
+      "level": "standard",
+      "auto": false,
+      "paused": true,
+      "weather": 0.13,
+      "engine": "webgl",
+      "time": 0,
+      "pose": {
+        "x": 1,
+        "y": -0.81,
+        "z": -0.86
+      },
+      "milestones": {
+        "fetch": 1315.6999999955297,
+        "parseMesh": 1381.6999999955297,
+        "decodeMaps": 1549,
+        "prepareDepth": 3504.1999999955297,
+        "setup": 3504.60000000149
+      },
+      "frames": 4,
+      "visible": true,
+      "width": 912,
+      "height": 513,
+      "bytes": 1082508,
+      "calls": 12,
+      "triangles": 177945,
+      "geometries": 12,
+      "textures": 6,
+      "programs": 4,
+      "glError": 0,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    }
+  ],
+  "destroy": {
+    "phase": "destroyed",
+    "shot": "lantern",
+    "scene": "snow",
+    "quality": "standard",
+    "level": "standard",
+    "auto": false,
+    "paused": true,
+    "weather": 0.13,
+    "engine": "webgl",
+    "time": 0,
+    "pose": {
+      "x": 1,
+      "y": -0.81,
+      "z": -0.86
+    },
+    "milestones": {},
+    "frames": 4,
+    "visible": true,
+    "width": 912,
+    "height": 513,
+    "bytes": 0,
+    "calls": 0,
+    "triangles": 0,
+    "geometries": 0,
+    "textures": 0,
+    "programs": 0
+  },
+  "requests": [
+    {
+      "path": "/probe.html",
+      "size": 316,
+      "cross": false
+    },
+    {
+      "path": "/viewer.css",
+      "size": 5218,
+      "cross": false
+    },
+    {
+      "path": "/index.js",
+      "size": 710890,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/lantern-front.webp",
+      "size": 296426,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/lantern.glb",
+      "size": 707192,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/lantern-back.webp",
+      "size": 78890,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/lantern.webp",
+      "size": 196870,
+      "cross": false
+    }
+  ]
+}

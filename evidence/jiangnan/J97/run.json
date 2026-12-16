@@ -1,0 +1,95 @@
+{
+  "args": [
+    "build/J97",
+    "J-cove",
+    "J-oxbow",
+    "--base",
+    "J91",
+    "--revision",
+    "97",
+    "--id",
+    "J97",
+    "--frames",
+    "84",
+    "--width",
+    "496",
+    "--samples",
+    "4",
+    "--bounces",
+    "3",
+    "--station",
+    "-15.862"
+  ],
+  "scene": "J97 · 烟雨江南",
+  "blender": "4.5.17 LTS",
+  "build": "2f5ec98689b8",
+  "settings": {
+    "revision": 97,
+    "fps": 24,
+    "grey": false,
+    "sky": "brook",
+    "weather": {
+      "key": "Brook",
+      "sky": [
+        0.213,
+        0.319,
+        0.377
+      ],
+      "elevation": 27.63,
+      "azimuth": -30.87,
+      "direct": [
+        1.0,
+        0.709,
+        0.428
+      ],
+      "power": 2.784,
+      "size": 13.07,
+      "EV": 0.561,
+      "high": [
+        0.088,
+        0.179,
+        0.273
+      ],
+      "horizon": [
+        0.954,
+        0.88,
+        0.753
+      ],
+      "depth": 0.01854,
+      "roll": 49.66,
+      "veil": [
+        0.356,
+        0.569,
+        0.636
+      ]
+    },
+    "cut": 5.86,
+    "station": -15.862,
+    "base": "J91",
+    "source_sha256": "f7b49df9e12acb767ca01d6304d04a0322b8209720da54222328cf173625fbfa",
+    "dolly": "J-stern",
+    "air": {
+      "method": "camera path AOV, sky at 8 percent",
+      "materials": 128,
+      "passes": [
+        "AirWeight",
+        "AirSurface"
+      ],
+      "curve": "1 - exp(-depth * d*d / (d+roll))"
+    },
+    "south": {
+      "changed": "下塘 · 南岸",
+      "base_hills": [
+        "横山 · 水汽0",
+        "横山 · 水汽1",
+        "横山 · 水汽2"
+      ]
+    },
+    "hill_height": [
+      0.59,
+      0.65,
+      0.688
+    ]
+  },
+  "build_seconds": 13.794
+}

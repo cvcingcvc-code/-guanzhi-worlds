@@ -1,0 +1,77 @@
+{
+  "args": [
+    "build/J56",
+    "J-stern",
+    "--id",
+    "J56",
+    "--revision",
+    "56",
+    "--width",
+    "608",
+    "--samples",
+    "5",
+    "--bounces",
+    "3",
+    "--sky",
+    "brook",
+    "--base",
+    "J50",
+    "--save",
+    "--frames",
+    "84,168,1"
+  ],
+  "scene": "J56 · 烟雨江南",
+  "blender": "4.5.17 LTS",
+  "build": "2f5ec98689b8",
+  "settings": {
+    "revision": 56,
+    "fps": 24,
+    "grey": false,
+    "sky": "brook",
+    "weather": {
+      "key": "Brook",
+      "sky": [
+        0.213,
+        0.319,
+        0.377
+      ],
+      "elevation": 27.63,
+      "azimuth": -30.87,
+      "direct": [
+        1.0,
+        0.709,
+        0.428
+      ],
+      "power": 2.784,
+      "size": 13.07,
+      "EV": 0.561,
+      "high": [
+        0.088,
+        0.179,
+        0.273
+      ],
+      "horizon": [
+        0.954,
+        0.88,
+        0.753
+      ],
+      "depth": 0.01854,
+      "roll": 49.66,
+      "veil": [
+        0.356,
+        0.569,
+        0.636
+      ]
+    },
+    "cut": 5.86,
+    "station": 0,
+    "base": "J50",
+    "source_sha256": "05d3482a9082cf1262d93150121b6dcd562a1d2632fc97075f57f1a25a5f6810",
+    "dolly": "J-stern"
+  },
+  "sha256": "cd4b5530a50b92bccdd13a02d1afc287786829f4464439f4b6a44de7ec63e1b1",
+  "bytes": 56724833,
+  "reopened": true,
+  "external_files": 0,
+  "build_seconds": 11.467
+}

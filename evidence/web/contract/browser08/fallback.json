@@ -1,0 +1,173 @@
+{
+  "name": "fallback",
+  "metrics": {
+    "result": {
+      "ok": false,
+      "elapsed": 228.40000000596046,
+      "phase": "fallback",
+      "shot": "tea",
+      "scene": "river",
+      "quality": "light",
+      "level": "light",
+      "auto": true,
+      "paused": true,
+      "weather": 0.04,
+      "engine": "cpu",
+      "time": 0,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "milestones": {},
+      "frames": 0,
+      "visible": true,
+      "width": 704,
+      "height": 396,
+      "bytes": 0,
+      "calls": 0,
+      "triangles": 0,
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0,
+      "errors": [
+        "Error: river/tea-light.glb HTTP 404"
+      ]
+    },
+    "expected": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "unsupported": {
+      "ok": false,
+      "state": {
+        "phase": "fallback",
+        "shot": "tea",
+        "scene": "river",
+        "quality": "auto",
+        "level": "standard",
+        "auto": true,
+        "paused": true,
+        "weather": 0.04,
+        "engine": "webgl",
+        "time": 0,
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "milestones": {},
+        "frames": 0,
+        "visible": true,
+        "width": 300,
+        "height": 150,
+        "bytes": 0,
+        "calls": 0,
+        "triangles": 0,
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      },
+      "signal": "Error: WebGL 2 unavailable"
+    },
+    "before": {
+      "phase": "fallback",
+      "shot": "tea",
+      "scene": "river",
+      "quality": "auto",
+      "level": "standard",
+      "auto": true,
+      "paused": true,
+      "weather": 0.04,
+      "engine": "webgl",
+      "time": 0,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "milestones": {},
+      "frames": 0,
+      "visible": true,
+      "width": 300,
+      "height": 150,
+      "bytes": 0,
+      "calls": 0,
+      "triangles": 0,
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    "final": {
+      "phase": "destroyed",
+      "shot": "tea",
+      "scene": "river",
+      "quality": "auto",
+      "level": "standard",
+      "auto": true,
+      "paused": true,
+      "weather": 0.04,
+      "engine": "webgl",
+      "time": 0,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "milestones": {},
+      "frames": 0,
+      "visible": true,
+      "width": 300,
+      "height": 150,
+      "bytes": 0,
+      "calls": 0,
+      "triangles": 0,
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    "closed": true,
+    "children": 0
+  },
+  "requests": [
+    {
+      "path": "/probe.html",
+      "size": 316,
+      "cross": false
+    },
+    {
+      "path": "/viewer.css",
+      "size": 5218,
+      "cross": false
+    },
+    {
+      "path": "/index.js",
+      "size": 711253,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/tea-light.glb",
+      "status": 404
+    },
+    {
+      "path": "/assets/river/tea-front-light.webp",
+      "size": 40242,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/tea-back-light.webp",
+      "size": 17762,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/tea.webp",
+      "size": 91516,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/tea-light.glb",
+      "size": 240924,
+      "cross": false
+    }
+  ],
+  "otherOrigin": []
+}

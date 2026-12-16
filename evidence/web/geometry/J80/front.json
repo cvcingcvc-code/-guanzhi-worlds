@@ -1,0 +1,49 @@
+{
+  "project": "J80",
+  "asset": "ee1a5aaba99a87452cddf2b28ec913a03623c759c9710c6e2b7dbb7dbb4cab8a",
+  "frame": 84,
+  "camera": "J-after",
+  "eye": [
+    -6.892000198364258,
+    0.06700000166893005,
+    2.1730000972747803
+  ],
+  "rotation": [
+    1.3115121126174927,
+    -4.709932710511566e-08,
+    -0.7079280018806458
+  ],
+  "focal_mm": 26.45199966430664,
+  "input_image": "20121b906e600198adbc153e5f08127d5abd5b8f8799996c7b8087b361ec6c64",
+  "scale": 1.0,
+  "omitted": [],
+  "source": "showcase/stills/river/J80print",
+  "version": "R02",
+  "grade": null,
+  "pillow": "13.0.0",
+  "libwebp": "1.6.0",
+  "files": {
+    "front": {
+      "size": [
+        1792,
+        1008
+      ],
+      "q": 94,
+      "bytes": 149638,
+      "sha256": "9e6156cef71c3b215a18eeb88d5bf0234cab7132355656f61b083fcac40acc38",
+      "mean_absolute_error": 0.9307,
+      "p99": 4
+    },
+    "front-light": {
+      "size": [
+        1024,
+        576
+      ],
+      "q": 87,
+      "bytes": 41684,
+      "sha256": "26845c25448ea333190cdcb0366bcd17a3b9f30cffc2f5e0b351ef191522e55c",
+      "mean_absolute_error": 1.4247,
+      "p99": 7
+    }
+  }
+}

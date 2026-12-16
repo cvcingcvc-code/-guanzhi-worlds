@@ -1,0 +1,99 @@
+{
+  "file": "S03-grey.blend",
+  "bytes": 7731953,
+  "objects": 1406,
+  "external_files": 0,
+  "reopened": true,
+  "build_save_reopen_s": 1.183,
+  "source": "e9e6efaa817bae800d5d46ded724fa3878b8a0ce",
+  "version": "4.5.17 LTS",
+  "frames": [
+    {
+      "image": "A.png",
+      "camera": "A",
+      "eye": [
+        0.0,
+        -468.0,
+        116.0
+      ],
+      "lens": 68.0,
+      "rotation_xyz": [
+        1.3379199504852295,
+        -0.0,
+        0.0
+      ],
+      "frame": 1,
+      "size": [
+        960,
+        540
+      ],
+      "samples": 5,
+      "seed": 731,
+      "bounces": 2,
+      "engine": "CYCLES",
+      "device": "CPU",
+      "denoise": "OPENIMAGEDENOISE",
+      "seconds": 7.785,
+      "bytes": 664620,
+      "peak_rss_mib": 1039.5
+    },
+    {
+      "image": "B.png",
+      "camera": "B",
+      "eye": [
+        102.0,
+        -227.0,
+        60.0
+      ],
+      "lens": 48.0,
+      "rotation_xyz": [
+        1.3150566816329956,
+        2.605952431622427e-08,
+        0.550284743309021
+      ],
+      "frame": 1,
+      "size": [
+        960,
+        540
+      ],
+      "samples": 5,
+      "seed": 731,
+      "bounces": 2,
+      "engine": "CYCLES",
+      "device": "CPU",
+      "denoise": "OPENIMAGEDENOISE",
+      "seconds": 8.209,
+      "bytes": 654220,
+      "peak_rss_mib": 1055.1
+    },
+    {
+      "image": "C.png",
+      "camera": "C",
+      "eye": [
+        -3.200000047683716,
+        -75.0,
+        3.1600000858306885
+      ],
+      "lens": 34.0,
+      "rotation_xyz": [
+        1.7339224815368652,
+        -8.319227973174748e-09,
+        -0.04772493243217468
+      ],
+      "frame": 1,
+      "size": [
+        960,
+        540
+      ],
+      "samples": 5,
+      "seed": 731,
+      "bounces": 2,
+      "engine": "CYCLES",
+      "device": "CPU",
+      "denoise": "OPENIMAGEDENOISE",
+      "seconds": 7.349,
+      "bytes": 582335,
+      "peak_rss_mib": 1062.5
+    }
+  ]
+}

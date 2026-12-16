@@ -1,0 +1,761 @@
+{
+  "name": "embed",
+  "metrics": {
+    "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; style-src 'self'; object-src 'none'; base-uri 'none'",
+    "distinctOrigins": true,
+    "mounted": {
+      "channel": "guanzhi/1",
+      "event": "ready",
+      "ok": true,
+      "state": {
+        "phase": "ready",
+        "shot": "tea",
+        "scene": "river",
+        "quality": "light",
+        "level": "light",
+        "auto": true,
+        "paused": true,
+        "weather": 0.29,
+        "engine": "cpu",
+        "time": 0,
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "milestones": {
+          "fetch": 139.79999999701977,
+          "parseMesh": 276.1000000014901,
+          "decodeMaps": 407.3999999985099,
+          "prepareDepth": 2388.2999999970198,
+          "setup": 2390.7000000029802
+        },
+        "frames": 1,
+        "visible": true,
+        "width": 560,
+        "height": 315,
+        "bytes": 306130,
+        "calls": 12,
+        "triangles": 55674,
+        "raster": {
+          "calls": 12,
+          "triangles": 55674,
+          "rasterBytes": 11403264,
+          "weatherPixels": 231,
+          "primary": 167805,
+          "neighbours": 2162,
+          "back": 7846,
+          "unlit": 52
+        },
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      }
+    },
+    "refuse": {
+      "channel": "guanzhi/1",
+      "event": "result",
+      "requestId": 1,
+      "ok": false,
+      "state": {
+        "phase": "ready",
+        "shot": "tea",
+        "scene": "river",
+        "quality": "light",
+        "level": "light",
+        "auto": true,
+        "paused": true,
+        "weather": 0.29,
+        "engine": "cpu",
+        "time": 0,
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "milestones": {
+          "fetch": 139.79999999701977,
+          "parseMesh": 276.1000000014901,
+          "decodeMaps": 407.3999999985099,
+          "prepareDepth": 2388.2999999970198,
+          "setup": 2390.7000000029802
+        },
+        "frames": 1,
+        "visible": true,
+        "width": 560,
+        "height": 315,
+        "bytes": 306130,
+        "calls": 12,
+        "triangles": 55674,
+        "raster": {
+          "calls": 12,
+          "triangles": 55674,
+          "rasterBytes": 11403264,
+          "weatherPixels": 231,
+          "primary": 167805,
+          "neighbours": 2162,
+          "back": 7846,
+          "unlit": 52
+        },
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      }
+    },
+    "invalid": {
+      "channel": "guanzhi/1",
+      "event": "result",
+      "requestId": 2,
+      "ok": false,
+      "state": {
+        "phase": "ready",
+        "shot": "tea",
+        "scene": "river",
+        "quality": "light",
+        "level": "light",
+        "auto": true,
+        "paused": true,
+        "weather": 0.29,
+        "engine": "cpu",
+        "time": 0,
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "milestones": {
+          "fetch": 139.79999999701977,
+          "parseMesh": 276.1000000014901,
+          "decodeMaps": 407.3999999985099,
+          "prepareDepth": 2388.2999999970198,
+          "setup": 2390.7000000029802
+        },
+        "frames": 1,
+        "visible": true,
+        "width": 560,
+        "height": 315,
+        "bytes": 306130,
+        "calls": 12,
+        "triangles": 55674,
+        "raster": {
+          "calls": 12,
+          "triangles": 55674,
+          "rasterBytes": 11403264,
+          "weatherPixels": 231,
+          "primary": 167805,
+          "neighbours": 2162,
+          "back": 7846,
+          "unlit": 52
+        },
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      }
+    },
+    "old": {
+      "channel": "guanzhi/1",
+      "event": "result",
+      "requestId": 3,
+      "ok": true,
+      "state": {
+        "phase": "ready",
+        "shot": "tea",
+        "scene": "river",
+        "quality": "light",
+        "level": "light",
+        "auto": true,
+        "paused": true,
+        "weather": 0.29,
+        "engine": "cpu",
+        "time": 0,
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "milestones": {
+          "fetch": 139.79999999701977,
+          "parseMesh": 276.1000000014901,
+          "decodeMaps": 407.3999999985099,
+          "prepareDepth": 2388.2999999970198,
+          "setup": 2390.7000000029802
+        },
+        "frames": 1,
+        "visible": true,
+        "width": 560,
+        "height": 315,
+        "bytes": 306130,
+        "calls": 12,
+        "triangles": 55674,
+        "raster": {
+          "calls": 12,
+          "triangles": 55674,
+          "rasterBytes": 11403264,
+          "weatherPixels": 231,
+          "primary": 167805,
+          "neighbours": 2162,
+          "back": 7846,
+          "unlit": 52
+        },
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      }
+    },
+    "village": {
+      "channel": "guanzhi/1",
+      "event": "result",
+      "requestId": 4,
+      "ok": true,
+      "state": {
+        "phase": "ready",
+        "shot": "stern",
+        "scene": "river",
+        "quality": "light",
+        "level": "light",
+        "auto": true,
+        "paused": true,
+        "weather": 0.36,
+        "engine": "cpu",
+        "time": 0,
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "milestones": {
+          "fetch": 85.5,
+          "parseMesh": 110.39999999850988,
+          "decodeMaps": 188.70000000298023,
+          "prepareDepth": 659.6000000014901,
+          "setup": 659.8999999985099
+        },
+        "frames": 1,
+        "visible": true,
+        "width": 560,
+        "height": 315,
+        "bytes": 498490,
+        "calls": 13,
+        "triangles": 65408,
+        "raster": {
+          "calls": 13,
+          "triangles": 65408,
+          "rasterBytes": 11927552,
+          "weatherPixels": 367,
+          "primary": 145957,
+          "neighbours": 4522,
+          "back": 11344,
+          "unlit": 106
+        },
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      }
+    },
+    "snow": {
+      "channel": "guanzhi/1",
+      "event": "result",
+      "requestId": 5,
+      "ok": true,
+      "state": {
+        "phase": "ready",
+        "shot": "axis",
+        "scene": "snow",
+        "quality": "light",
+        "level": "light",
+        "auto": true,
+        "paused": true,
+        "weather": 0,
+        "engine": "cpu",
+        "time": 0,
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "milestones": {
+          "fetch": 157.20000000298023,
+          "parseMesh": 177.80000000447035,
+          "decodeMaps": 1233.7000000029802,
+          "prepareDepth": 2425.8000000044703,
+          "setup": 2426
+        },
+        "frames": 1,
+        "visible": true,
+        "width": 560,
+        "height": 315,
+        "bytes": 731724,
+        "calls": 12,
+        "triangles": 96624,
+        "raster": {
+          "calls": 12,
+          "triangles": 96624,
+          "rasterBytes": 12845056,
+          "weatherPixels": 0,
+          "primary": 174953,
+          "neighbours": 2477,
+          "back": 1179,
+          "unlit": 8
+        },
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      }
+    },
+    "moved": {
+      "channel": "guanzhi/1",
+      "event": "result",
+      "requestId": 6,
+      "ok": true,
+      "state": {
+        "phase": "ready",
+        "shot": "axis",
+        "scene": "snow",
+        "quality": "light",
+        "level": "light",
+        "auto": false,
+        "paused": true,
+        "weather": 0,
+        "engine": "cpu",
+        "time": 0,
+        "pose": {
+          "x": 0.05,
+          "y": 0.12,
+          "z": 0.14
+        },
+        "milestones": {
+          "fetch": 157.20000000298023,
+          "parseMesh": 177.80000000447035,
+          "decodeMaps": 1233.7000000029802,
+          "prepareDepth": 2425.8000000044703,
+          "setup": 2426
+        },
+        "frames": 2,
+        "visible": true,
+        "width": 560,
+        "height": 315,
+        "bytes": 731724,
+        "calls": 12,
+        "triangles": 96624,
+        "raster": {
+          "calls": 12,
+          "triangles": 96624,
+          "rasterBytes": 12845056,
+          "weatherPixels": 0,
+          "primary": 173819,
+          "neighbours": 2892,
+          "back": 2362,
+          "unlit": 6
+        },
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      }
+    },
+    "level": {
+      "channel": "guanzhi/1",
+      "event": "result",
+      "requestId": 7,
+      "ok": true,
+      "state": {
+        "phase": "ready",
+        "shot": "axis",
+        "scene": "snow",
+        "quality": "light",
+        "level": "light",
+        "auto": false,
+        "paused": true,
+        "weather": 0.65,
+        "engine": "cpu",
+        "time": 0,
+        "pose": {
+          "x": 0.05,
+          "y": 0.12,
+          "z": 0.14
+        },
+        "milestones": {
+          "fetch": 157.20000000298023,
+          "parseMesh": 177.80000000447035,
+          "decodeMaps": 1233.7000000029802,
+          "prepareDepth": 2425.8000000044703,
+          "setup": 2426
+        },
+        "frames": 3,
+        "visible": true,
+        "width": 560,
+        "height": 315,
+        "bytes": 731724,
+        "calls": 13,
+        "triangles": 96624,
+        "raster": {
+          "calls": 13,
+          "triangles": 96624,
+          "rasterBytes": 12845056,
+          "weatherPixels": 585,
+          "primary": 173819,
+          "neighbours": 2892,
+          "back": 2362,
+          "unlit": 6
+        },
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      }
+    },
+    "auto": {
+      "channel": "guanzhi/1",
+      "event": "result",
+      "requestId": 8,
+      "ok": true,
+      "state": {
+        "phase": "ready",
+        "shot": "axis",
+        "scene": "snow",
+        "quality": "light",
+        "level": "light",
+        "auto": true,
+        "paused": true,
+        "weather": 0.65,
+        "engine": "cpu",
+        "time": 0,
+        "pose": {
+          "x": 0.05,
+          "y": 0.12,
+          "z": 0.14
+        },
+        "milestones": {
+          "fetch": 157.20000000298023,
+          "parseMesh": 177.80000000447035,
+          "decodeMaps": 1233.7000000029802,
+          "prepareDepth": 2425.8000000044703,
+          "setup": 2426
+        },
+        "frames": 3,
+        "visible": true,
+        "width": 560,
+        "height": 315,
+        "bytes": 731724,
+        "calls": 13,
+        "triangles": 96624,
+        "raster": {
+          "calls": 13,
+          "triangles": 96624,
+          "rasterBytes": 12845056,
+          "weatherPixels": 585,
+          "primary": 173819,
+          "neighbours": 2892,
+          "back": 2362,
+          "unlit": 6
+        },
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      }
+    },
+    "pause": {
+      "channel": "guanzhi/1",
+      "event": "result",
+      "requestId": 9,
+      "ok": true,
+      "state": {
+        "phase": "ready",
+        "shot": "axis",
+        "scene": "snow",
+        "quality": "light",
+        "level": "light",
+        "auto": true,
+        "paused": true,
+        "weather": 0.65,
+        "engine": "cpu",
+        "time": 0,
+        "pose": {
+          "x": 0.05,
+          "y": 0.12,
+          "z": 0.14
+        },
+        "milestones": {
+          "fetch": 157.20000000298023,
+          "parseMesh": 177.80000000447035,
+          "decodeMaps": 1233.7000000029802,
+          "prepareDepth": 2425.8000000044703,
+          "setup": 2426
+        },
+        "frames": 3,
+        "visible": true,
+        "width": 560,
+        "height": 315,
+        "bytes": 731724,
+        "calls": 13,
+        "triangles": 96624,
+        "raster": {
+          "calls": 13,
+          "triangles": 96624,
+          "rasterBytes": 12845056,
+          "weatherPixels": 585,
+          "primary": 173819,
+          "neighbours": 2892,
+          "back": 2362,
+          "unlit": 6
+        },
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      }
+    },
+    "home": {
+      "channel": "guanzhi/1",
+      "event": "result",
+      "requestId": 10,
+      "ok": true,
+      "state": {
+        "phase": "ready",
+        "shot": "axis",
+        "scene": "snow",
+        "quality": "light",
+        "level": "light",
+        "auto": false,
+        "paused": true,
+        "weather": 0.65,
+        "engine": "cpu",
+        "time": 0,
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "milestones": {
+          "fetch": 157.20000000298023,
+          "parseMesh": 177.80000000447035,
+          "decodeMaps": 1233.7000000029802,
+          "prepareDepth": 2425.8000000044703,
+          "setup": 2426
+        },
+        "frames": 4,
+        "visible": true,
+        "width": 560,
+        "height": 315,
+        "bytes": 731724,
+        "calls": 13,
+        "triangles": 96624,
+        "raster": {
+          "calls": 13,
+          "triangles": 96624,
+          "rasterBytes": 12845056,
+          "weatherPixels": 537,
+          "primary": 174953,
+          "neighbours": 2477,
+          "back": 1179,
+          "unlit": 8
+        },
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      }
+    },
+    "final": {
+      "channel": "guanzhi/1",
+      "event": "result",
+      "requestId": 11,
+      "ok": true,
+      "state": {
+        "phase": "destroyed",
+        "shot": "axis",
+        "scene": "snow",
+        "quality": "light",
+        "level": "light",
+        "auto": false,
+        "paused": true,
+        "weather": 0.65,
+        "engine": "cpu",
+        "time": 0,
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "milestones": {},
+        "frames": 4,
+        "visible": true,
+        "width": 560,
+        "height": 315,
+        "bytes": 0,
+        "calls": 0,
+        "triangles": 0,
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      }
+    },
+    "messages": [
+      [
+        "height",
+        null,
+        449
+      ],
+      [
+        "height",
+        null,
+        449
+      ],
+      [
+        "ready",
+        null,
+        null
+      ],
+      [
+        "result",
+        1,
+        null
+      ],
+      [
+        "result",
+        2,
+        null
+      ],
+      [
+        "result",
+        3,
+        null
+      ],
+      [
+        "result",
+        4,
+        null
+      ],
+      [
+        "result",
+        5,
+        null
+      ],
+      [
+        "result",
+        6,
+        null
+      ],
+      [
+        "result",
+        7,
+        null
+      ],
+      [
+        "result",
+        8,
+        null
+      ],
+      [
+        "result",
+        9,
+        null
+      ],
+      [
+        "result",
+        10,
+        null
+      ],
+      [
+        "result",
+        11,
+        null
+      ]
+    ]
+  },
+  "requests": [
+    {
+      "path": "/probe.html",
+      "size": 316,
+      "cross": false
+    },
+    {
+      "path": "/viewer.css",
+      "size": 5218,
+      "cross": false
+    }
+  ],
+  "otherOrigin": [
+    {
+      "path": "/embed.html",
+      "size": 591,
+      "cross": false
+    },
+    {
+      "path": "/viewer.css",
+      "size": 5218,
+      "cross": false
+    },
+    {
+      "path": "/embed.js",
+      "size": 2557,
+      "cross": false
+    },
+    {
+      "path": "/index.js",
+      "size": 704108,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/tea-light.glb",
+      "size": 240924,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/tea-front-light.webp",
+      "size": 41684,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/tea-back-light.webp",
+      "size": 23522,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/tea.webp",
+      "size": 93670,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/stern-front-light.webp",
+      "size": 81422,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/stern-back-light.webp",
+      "size": 28456,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/stern.webp",
+      "size": 206450,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/stern-light.glb",
+      "size": 388612,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/axis-light.glb",
+      "size": 500320,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/axis-front-light.webp",
+      "size": 132086,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/axis-back-light.webp",
+      "size": 41384,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/axis.webp",
+      "size": 323630,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/flock.bin",
+      "size": 57934,
+      "cross": false
+    }
+  ]
+}

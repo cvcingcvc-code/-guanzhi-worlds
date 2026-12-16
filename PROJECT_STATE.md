@@ -1,0 +1,22 @@
+# 观止·山河 · V3.0 接续点
+
+2026-12-16 · P3 至 P9 的两景成片、工程、网页与毕业材料已完成云端自验。用户确认了 S05 的皇城方向，成片尚未由用户验收。[PR #1](https://github.com/cvcingcvc-code/-guanzhi-worlds/pull/1) · [长期规则](AGENTS.md) · [历次修改与反馈](docs/roadmap.md) · [上一版详细进度](https://github.com/cvcingcvc-code/-guanzhi-worlds/blob/8c420bb26b48f57a3239590881685a6cb272eeae/PROJECT_STATE.md)
+
+浏览作品从 [main 首页](README.md)进入。查看[作品与讲解](showcase/README.md)或[建模源码导读](scenes/README.md)无需下载工程。
+
+## 当前保留版
+
+- [45 秒双景合辑](showcase/films/reel/guanzhi.mp4)和[24 秒制作拆解](showcase/films/making/process.mp4)。六个 7 秒镜头均为 Cycles 真实运镜，1280 × 720，24 fps。[雪落京华](docs/motion.md)用 S85 中轴、S55 风雪、S82 灯廊。[烟雨江南](docs/motion-river.md)用 J90 茶席、J134 过桥、J133 东廊。
+- [十一张高清静帧](showcase/stills/)中，题额为 S105P，茶席为 J83，埠头为 J132P。[两幅原生 4K 与 A2 展板](docs/exhibit.md)用 S85 与另修桥刻、斗笠和握姿的 J149P，未改写原镜头。[十二份拍摄工程和镜头对照](showcase/editable/)。
+- [双景网页与构件](showcase/web/)保留 W80 六镜与 G20 明间、乌篷船。场景围绕机位移动，独立构件可旋转与拆装。[18 页中文答辩](showcase/defense/defense.pdf) · [14 页作品集](showcase/portfolio/portfolio.pdf) · [个人贡献与答问](docs/interview.md) · [灰模与材料](showcase/breakdown/)
+- [四份交付包](showcase/delivery/)留在本次云端 `build/delivery/`。共 1,258 项均已回读。作品包独立重建一致，工程包复开核过 1,008 个相机时间点。[从两份原图包复剪](docs/edit.md#从两份原图包复剪成片)所得合辑与原版逐字节相同。Git 内有脚本、工程快照、成片、静帧和逐文件清单。原始动画序列未推送。
+
+## 下一次操作
+
+1. 按[恢复说明](docs/handoff.md)核对云端实例、工作区、分支与活动任务。完整检出 `main` 后可在根目录运行 `python3 scripts/check_show.py` 复验媒体。制作分支 `codex/snow-courtyard` 保留给归档脚本及托管渲染。PR #1 的合并授权仅适用于本次整理，后续合并或公开部署另行确认。
+2. 放映时在解压的 `guanzhi-portfolio/` 中运行 `python3 serve.py`。同一云端从 `/screen/` 演示答辩，从 `/exhibition/` 展示作品。新检出中如需重建作品包，在仓库根目录运行 `scripts/reissue.sh build/resumed`，指定未占用的路径。无需重渲动画。
+3. 收到改图或剪辑意见后，按镜头和时间码定位。例如 `scripts/setup-cloud.sh S85 J149P` 只加取两份展板工程。另存改动，先同条件局部对照，确认收益后再更新受影响的输出和清单。每五次实图迭代复盘后继续。保留[京华](docs/production.md)、[江南](docs/jiangnan.md)与[埠头](docs/cove.md)的对照。
+
+## 验证边界
+
+[交互性能](docs/realtime.md#正式双景六镜的连续读回)为云端 Chromium 环回实测，触屏为模拟。独显、手机实机、公网下载和印厂打样均未验证。主图在 A2 上约 252 ppi。官方 bpy 轮包的内部标签、Blender 退出时的微量未释放内存见[运行记录](docs/handoff.md)与[工程记录](showcase/editable/)。

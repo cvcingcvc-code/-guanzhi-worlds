@@ -1,0 +1,25 @@
+--- scripts/making.py
++++ scripts/making.py
+@@ -122 +122 @@
+-    # Track the visible fraction of both plates while a comparison is in flight.
++    active=cut+int(f>=.5)
+@@ -125,3 +125,2 @@
+-        share=(1-f if i==cut else f if i==cut+1 else 0.)
+-        write(page,label,left,667,23,GOLD if share>.005 else PALE,2)
+-        if share>.005:rule(page,(left,642,left+round(106*share),642),GOLD,3)
++        write(page,label,left,667,21,GOLD if i==active else PALE,2)
++        if i==active:rule(page,(left,642,left+62,642),GOLD,3)
+@@ -167 +165,0 @@
+-    highlights=[['朱髹','炉铜'],['紫砂','油篾']][which]
+@@ -169,5 +167 @@
+-        for i,label in enumerate(words.split()):
+-            focus=label in highlights
+-            x,y=97+84*i,322+250*j
+-            write(page,label,x,y,20,GOLD if focus else PALE,0 if focus else 2,'mm')
+-            if focus:rule(page,(x-19,y+19,x+19,y+19),GOLD,2)
++        for i,label in enumerate(words.split()):write(page,label,97+84*i,322+250*j,19,PALE,2,'mm')
+@@ -175,2 +169,2 @@
+-    detail=['朱漆映出一整道亮边，铜炉的高光聚在棱上。','焦点从紫砂上的刻柳移向桥下的油篾船篷。'][which]
+-    write(page,detail,432,632,25,PAPER,2)
++    detail=['朱柱有一整道亮边，炉铜的高光沿着棱线走。','焦点离开陶壶，落在桥洞里的船灯上。'][which]
++    write(page,detail,432,630,23,PAPER,1)

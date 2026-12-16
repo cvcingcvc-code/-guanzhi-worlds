@@ -1,0 +1,30 @@
+{
+  "scene": "J82 · 烟雨江南",
+  "input_sha256": "312679abd146887522ee08f167814ef61a1bcd11543877bc33398abb85d69453",
+  "blender": "4.5.17 LTS",
+  "build": "2f5ec98689b8",
+  "source": "J82",
+  "argv": [
+    "J82",
+    "build/radiance/J82front",
+    "--layer",
+    "full",
+    "--scale",
+    "1",
+    "--width",
+    "1664",
+    "--samples",
+    "20"
+  ],
+  "source_mm": 32.34299850463867,
+  "scale": 1.0,
+  "mode": "full",
+  "hidden": [],
+  "objects": [],
+  "particles": false,
+  "dof": false,
+  "blur": false,
+  "post": true,
+  "focus_m": 10.160985946655273,
+  "aperture": 4.5
+}

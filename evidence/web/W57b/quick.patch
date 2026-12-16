@@ -1,0 +1,53 @@
+diff --git a/web/src/shading.ts b/web/src/shading.ts
+index a71b778..079238f 100644
+--- a/web/src/shading.ts
++++ b/web/src/shading.ts
+@@ -25,7 +25,7 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
+     const back=!!restored||!!bake?.fill&&!bake.fill.includes(node.name)
+     const key=kind+(restored?20:back?10:0)
+     if(!shared.has(key))shared.set(key,new T.ShaderMaterial({
+-      defines:bake?{HAS_PLATE:1,HAS_FILL:back?1:0,QUICK:light&&kind!==1?1:0}:{},vertexColors:true,side:T.DoubleSide,uniforms:{...uniforms,...override,uKind:{value:kind}},
++      defines:bake?{HAS_PLATE:1,HAS_FILL:back?1:0,IS_BANK:river&&back&&kind===0&&bake.detail?.name==='bridge'?1:0,QUICK:light&&kind!==1?1:0}:{},vertexColors:true,side:T.DoubleSide,uniforms:{...uniforms,...override,uKind:{value:kind}},
+       vertexShader:`
+         #ifdef HAS_PLATE
+         varying vec4 uvz;
+@@ -84,7 +84,13 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
+           vec2 q=p*vec2(1.,-1.);
+           float nearZ=min(min(textureLod(uZ,c.xy+p,0.).r,textureLod(uZ,c.xy-p,0.).r),
+                           min(textureLod(uZ,c.xy+q,0.).r,textureLod(uZ,c.xy-q,0.).r));
++          // Check the complete cross around an exposed fragment of the far bank.
++          #if IS_BANK == 1
++          if(uvz.w<3.23||uvz.w>10.){
++            nearZ=min(nearZ,textureLod(uZ,c.xy,0.).r);
++          #else
+           if(uvz.w<3.23){
++          #endif
+             vec2 m=vec2(p.x*.6,0.),n=vec2(0.,p.y*.6);
+             nearZ=min(nearZ,min(min(textureLod(uZ,c.xy+m,0.).r,textureLod(uZ,c.xy-m,0.).r),
+                                 min(textureLod(uZ,c.xy+n,0.).r,textureLod(uZ,c.xy-n,0.).r)));
+@@ -184,7 +190,11 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
+             #endif
+             if(!matched){
+               vec3 closest;
+-              if(inside&&(local||gap>=.017*farZ)&&onSurface(coord,farZ,closest))lit=closest;
++              bool recover=local||gap>=.017*farZ;
++              #if IS_BANK == 1
++              recover=recover||(blocked&&uvz.w>10.);
++              #endif
++              if(inside&&recover&&onSurface(coord,farZ,closest))lit=closest;
+               else if(inside&&gap<.017*farZ)lit=textureLod(uPlate,coord.xy,uLevel).rgb;
+             }
+           }
+@@ -259,7 +269,11 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
+           cleanMatch=secondaryMatch;
+           lit=mix(lit,texture2D(uBack,secondary+uBackScale*drift).rgb,secondaryMatch);
+           #endif
+-          if(uKind!=1.&&inside>.01&&cleanMatch<.5&&(mask<.5||(uvz.w<3.23&&blocker>.047))){
++          bool recover=mask<.5||(uvz.w<3.23&&blocker>.047);
++          #if IS_BANK == 1
++          recover=recover||(uvz.w>10.&&blocker>.16);
++          #endif
++          if(uKind!=1.&&inside>.01&&cleanMatch<.5&&recover){
+             vec3 closest;
+             if(onSurface(coord,divisor,closest)){art=closest;mask=inside;}
+           }

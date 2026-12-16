@@ -1,0 +1,69 @@
+{
+  "args": [
+    "build/J50r",
+    "J-back",
+    "--id",
+    "J50r",
+    "--revision",
+    "50",
+    "--width",
+    "608",
+    "--samples",
+    "5",
+    "--bounces",
+    "3",
+    "--sky",
+    "reed",
+    "--base",
+    "J45"
+  ],
+  "scene": "J50r · 烟雨江南",
+  "blender": "4.5.17 LTS",
+  "build": "2f5ec98689b8",
+  "settings": {
+    "revision": 50,
+    "fps": 24,
+    "grey": false,
+    "sky": "reed",
+    "weather": {
+      "key": "Reed",
+      "sky": [
+        0.302,
+        0.429,
+        0.433
+      ],
+      "elevation": 27.18,
+      "azimuth": -29.48,
+      "direct": [
+        1.0,
+        0.758,
+        0.472
+      ],
+      "power": 2.616,
+      "size": 12.86,
+      "EV": 0.536,
+      "high": [
+        0.114,
+        0.219,
+        0.252
+      ],
+      "horizon": [
+        1.084,
+        1.009,
+        0.757
+      ],
+      "depth": 0.0191,
+      "roll": 54.76,
+      "veil": [
+        0.52,
+        0.658,
+        0.611
+      ]
+    },
+    "cut": 5.86,
+    "station": 0,
+    "base": "J45",
+    "source_sha256": "016d28598fa7de3a94de2fa44bc5e439649822e618ec14eef0686cd80a2c254a"
+  },
+  "build_seconds": 14.896
+}

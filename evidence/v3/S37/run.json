@@ -1,0 +1,125 @@
+{
+  "args": [
+    "build/S37",
+    "A",
+    "B2",
+    "--sky",
+    "Squall",
+    "--id",
+    "S37",
+    "--base",
+    "checkpoints/S30.blend",
+    "--test",
+    "1",
+    "--land",
+    "1",
+    "--flakes",
+    "1.68",
+    "--snow-layer"
+  ],
+  "scene": "S37 · 雪落京华",
+  "blender": "4.5.17 LTS",
+  "build": "2f5ec98689b8",
+  "input_sha256": "4553250a08b016f82ac9de890d39ce612a16a82d9fdb9173f4fc94a0092308d1",
+  "settings": {
+    "A": {
+      "sky": {
+        "key": "Squall",
+        "sky": [
+          0.326,
+          0.473,
+          0.685
+        ],
+        "elevation": 27,
+        "azimuth": -121,
+        "direct": [
+          0.723,
+          0.807,
+          1
+        ],
+        "power": 1.328,
+        "size": 22.79,
+        "EV": 0.217,
+        "veil": [
+          0.596,
+          0.748,
+          0.934
+        ],
+        "depth": 0.00633,
+        "lantern": 2.622,
+        "windows": 1.73,
+        "gate": 1.12,
+        "high": [
+          0.096,
+          0.197,
+          0.325
+        ],
+        "horizon": [
+          0.787,
+          0.844,
+          0.926
+        ],
+        "roll": 172.0
+      },
+      "cut": 414.0,
+      "clear": false,
+      "flakes": 1.68,
+      "land": 1,
+      "grey": false,
+      "test": 1,
+      "film": 0,
+      "fps": 24,
+      "blur": 0.0
+    },
+    "B2": {
+      "sky": {
+        "key": "Squall",
+        "sky": [
+          0.326,
+          0.473,
+          0.685
+        ],
+        "elevation": 27,
+        "azimuth": -121,
+        "direct": [
+          0.723,
+          0.807,
+          1
+        ],
+        "power": 1.328,
+        "size": 22.79,
+        "EV": 0.217,
+        "veil": [
+          0.596,
+          0.748,
+          0.934
+        ],
+        "depth": 0.00633,
+        "lantern": 2.622,
+        "windows": 1.73,
+        "gate": 1.12,
+        "high": [
+          0.096,
+          0.197,
+          0.325
+        ],
+        "horizon": [
+          0.787,
+          0.844,
+          0.926
+        ],
+        "roll": 172.0
+      },
+      "cut": 196.0,
+      "clear": false,
+      "flakes": 1.68,
+      "land": 1,
+      "grey": false,
+      "test": 1,
+      "film": 0,
+      "fps": 24,
+      "blur": 0.0
+    }
+  },
+  "build_seconds": 6.568
+}

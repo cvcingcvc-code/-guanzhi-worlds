@@ -1,0 +1,269 @@
+{
+  "browser": "156.0.8078.79",
+  "options": {
+    "width": 1024,
+    "shot": "stern",
+    "quality": "standard",
+    "test": "dolly"
+  },
+  "info": {
+    "ok": true,
+    "elapsed": 6124.0999999940395,
+    "phase": "ready",
+    "shot": "stern",
+    "scene": "river",
+    "quality": "standard",
+    "level": "standard",
+    "auto": false,
+    "paused": true,
+    "weather": 0.36,
+    "engine": "cpu",
+    "time": 0,
+    "pose": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "milestones": {
+      "fetch": 128.59999999403954,
+      "parseMesh": 258.69999999552965,
+      "decodeMaps": 2178.1999999955297,
+      "prepareDepth": 4986.39999999851,
+      "setup": 4993.79999999702
+    },
+    "frames": 1,
+    "visible": true,
+    "width": 1024,
+    "height": 576,
+    "bytes": 1474776,
+    "calls": 14,
+    "triangles": 215249,
+    "raster": {
+      "calls": 14,
+      "triangles": 215249,
+      "rasterBytes": 32309248,
+      "weatherPixels": 2648,
+      "primary": 501824,
+      "neighbours": 14339,
+      "back": 25769,
+      "unlit": 306
+    },
+    "geometries": 0,
+    "textures": 0,
+    "programs": 0,
+    "errors": []
+  },
+  "frames": [
+    {
+      "name": "mid",
+      "phase": "ready",
+      "shot": "stern",
+      "scene": "river",
+      "quality": "standard",
+      "level": "standard",
+      "auto": false,
+      "paused": true,
+      "weather": 0.36,
+      "engine": "cpu",
+      "time": 0,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "milestones": {
+        "fetch": 128.59999999403954,
+        "parseMesh": 258.69999999552965,
+        "decodeMaps": 2178.1999999955297,
+        "prepareDepth": 4986.39999999851,
+        "setup": 4993.79999999702
+      },
+      "frames": 2,
+      "visible": true,
+      "width": 1024,
+      "height": 576,
+      "bytes": 1474776,
+      "calls": 14,
+      "triangles": 215249,
+      "raster": {
+        "calls": 14,
+        "triangles": 215249,
+        "rasterBytes": 32309248,
+        "weatherPixels": 2648,
+        "primary": 501824,
+        "neighbours": 14339,
+        "back": 25769,
+        "unlit": 306
+      },
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0,
+      "glError": 0,
+      "gpu": "CPU · Wasm"
+    },
+    {
+      "name": "left",
+      "phase": "ready",
+      "shot": "stern",
+      "scene": "river",
+      "quality": "standard",
+      "level": "standard",
+      "auto": false,
+      "paused": true,
+      "weather": 0.36,
+      "engine": "cpu",
+      "time": 0,
+      "pose": {
+        "x": -1,
+        "y": 0.62,
+        "z": 0.45
+      },
+      "milestones": {
+        "fetch": 128.59999999403954,
+        "parseMesh": 258.69999999552965,
+        "decodeMaps": 2178.1999999955297,
+        "prepareDepth": 4986.39999999851,
+        "setup": 4993.79999999702
+      },
+      "frames": 3,
+      "visible": true,
+      "width": 1024,
+      "height": 576,
+      "bytes": 1474776,
+      "calls": 14,
+      "triangles": 215249,
+      "raster": {
+        "calls": 14,
+        "triangles": 215249,
+        "rasterBytes": 32309248,
+        "weatherPixels": 2694,
+        "primary": 450258,
+        "neighbours": 42971,
+        "back": 47064,
+        "unlit": 14048
+      },
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0,
+      "glError": 0,
+      "gpu": "CPU · Wasm"
+    },
+    {
+      "name": "right",
+      "phase": "ready",
+      "shot": "stern",
+      "scene": "river",
+      "quality": "standard",
+      "level": "standard",
+      "auto": false,
+      "paused": true,
+      "weather": 0.36,
+      "engine": "cpu",
+      "time": 0,
+      "pose": {
+        "x": 1,
+        "y": -0.81,
+        "z": -0.86
+      },
+      "milestones": {
+        "fetch": 128.59999999403954,
+        "parseMesh": 258.69999999552965,
+        "decodeMaps": 2178.1999999955297,
+        "prepareDepth": 4986.39999999851,
+        "setup": 4993.79999999702
+      },
+      "frames": 4,
+      "visible": true,
+      "width": 1024,
+      "height": 576,
+      "bytes": 1474776,
+      "calls": 14,
+      "triangles": 215249,
+      "raster": {
+        "calls": 14,
+        "triangles": 215249,
+        "rasterBytes": 32309248,
+        "weatherPixels": 2040,
+        "primary": 460615,
+        "neighbours": 31858,
+        "back": 37277,
+        "unlit": 10749
+      },
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0,
+      "glError": 0,
+      "gpu": "CPU · Wasm"
+    }
+  ],
+  "destroy": {
+    "phase": "destroyed",
+    "shot": "stern",
+    "scene": "river",
+    "quality": "standard",
+    "level": "standard",
+    "auto": false,
+    "paused": true,
+    "weather": 0.36,
+    "engine": "cpu",
+    "time": 0,
+    "pose": {
+      "x": 1,
+      "y": -0.81,
+      "z": -0.86
+    },
+    "milestones": {},
+    "frames": 4,
+    "visible": true,
+    "width": 1024,
+    "height": 576,
+    "bytes": 0,
+    "calls": 0,
+    "triangles": 0,
+    "geometries": 0,
+    "textures": 0,
+    "programs": 0
+  },
+  "requests": [
+    {
+      "path": "/probe.html",
+      "size": 316,
+      "cross": false
+    },
+    {
+      "path": "/viewer.css",
+      "size": 5218,
+      "cross": false
+    },
+    {
+      "path": "/index.js",
+      "size": 710120,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/stern-front.webp",
+      "size": 289072,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/stern-back.webp",
+      "size": 86042,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/stern.glb",
+      "size": 1094788,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/stern-sky.webp",
+      "size": 4874,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/stern.webp",
+      "size": 206450,
+      "cross": false
+    }
+  ]
+}

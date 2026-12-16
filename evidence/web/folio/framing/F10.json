@@ -1,0 +1,265 @@
+{
+  "browser": "156.0.8078.79",
+  "args": [
+    "--disable-gpu",
+    "--disable-gpu-rasterization",
+    "--disable-dev-shm-usage"
+  ],
+  "step": "both",
+  "source": {
+    "walking": "4b1acc3e5d1d90cdbcbfe2fceeed8a1c6509840c7c21457444005cd059203586",
+    "landing": "bc9bd9f19e7daae0c8a05d47b172665c7db6a2b3ffdc26977c123faf08c3918c"
+  },
+  "passes": {
+    "before": {
+      "css": "f6c6ade363c6440aa3d145c4f1ca06a475b4e0da4d0bb5167c7b02954d93cb76",
+      "photos": [
+        {
+          "key": "walking",
+          "tag": "desk",
+          "name": "desk-walking-before.png",
+          "sha256": "030618a3c50d03b8d3807cad5b673898fce58e00086952909313bd707d85b95d",
+          "source": [
+            1600,
+            900
+          ],
+          "rendered": [
+            1267,
+            507
+          ],
+          "fit": "cover",
+          "anchor": "50% 45%",
+          "visibleY": [
+            116.89,
+            757.14
+          ]
+        },
+        {
+          "key": "landing",
+          "tag": "desk",
+          "name": "desk-landing-before.png",
+          "sha256": "7aa5076e6a3a85adc5a7529c80b0ab56f51fcf8213e0f80a04b874129dac57fb",
+          "source": [
+            1600,
+            900
+          ],
+          "rendered": [
+            1267,
+            507
+          ],
+          "fit": "cover",
+          "anchor": "50% 45%",
+          "visibleY": [
+            116.89,
+            757.14
+          ]
+        },
+        {
+          "key": "walking",
+          "tag": "narrow",
+          "name": "narrow-walking-before.png",
+          "sha256": "0a2c45a28a1ea3a4eaaf93082c097c34c26b20d90b7f4ba35995c764d05e0867",
+          "source": [
+            1600,
+            900
+          ],
+          "rendered": [
+            343,
+            193
+          ],
+          "fit": "cover",
+          "anchor": "50% 45%",
+          "visibleY": [
+            0,
+            900
+          ]
+        },
+        {
+          "key": "landing",
+          "tag": "narrow",
+          "name": "narrow-landing-before.png",
+          "sha256": "3f095a82f7ac46e422454707044ca35adcfa3dc058c10c49c05c5ccc5715736b",
+          "source": [
+            1600,
+            900
+          ],
+          "rendered": [
+            343,
+            193
+          ],
+          "fit": "cover",
+          "anchor": "50% 45%",
+          "visibleY": [
+            0,
+            900
+          ]
+        },
+        {
+          "key": "walking",
+          "tag": "wide",
+          "name": "wide-walking-before.png",
+          "sha256": "c76032a7980ab94c8559c0ae355430c018fd4665c1e8af4bfba73c7fb59d79de",
+          "source": [
+            1600,
+            900
+          ],
+          "rendered": [
+            743,
+            297
+          ],
+          "fit": "cover",
+          "anchor": "50% 45%",
+          "visibleY": [
+            117.19,
+            756.76
+          ]
+        },
+        {
+          "key": "landing",
+          "tag": "wide",
+          "name": "wide-landing-before.png",
+          "sha256": "c97f2f0ac1770743bf9075c5717155f4daf7a13cc84beaa175682f5a946909d0",
+          "source": [
+            1600,
+            900
+          ],
+          "rendered": [
+            743,
+            297
+          ],
+          "fit": "cover",
+          "anchor": "50% 45%",
+          "visibleY": [
+            117.19,
+            756.76
+          ]
+        }
+      ]
+    },
+    "after": {
+      "css": "21a6ae7d7859c90d0a8f7911c1b7e211f29437171f5beaa63d7508ad6be80a11",
+      "photos": [
+        {
+          "key": "walking",
+          "tag": "desk",
+          "name": "desk-walking-after.png",
+          "sha256": "1e6b575be85fb5d316c700ad0c5dd481b7ffb8c44e5f54d613b3e3dca288e7c2",
+          "source": [
+            1600,
+            900
+          ],
+          "rendered": [
+            1267,
+            603
+          ],
+          "fit": "cover",
+          "anchor": "50% 64%",
+          "visibleY": [
+            88.65,
+            850.13
+          ]
+        },
+        {
+          "key": "landing",
+          "tag": "desk",
+          "name": "desk-landing-after.png",
+          "sha256": "7a0eb7f8ea1c1c36b20d138e9c6e2b117fa213b65331bf1f3761048f93963214",
+          "source": [
+            1600,
+            900
+          ],
+          "rendered": [
+            1267,
+            576
+          ],
+          "fit": "cover",
+          "anchor": "50% 84%",
+          "visibleY": [
+            144.99,
+            872.38
+          ]
+        },
+        {
+          "key": "walking",
+          "tag": "narrow",
+          "name": "narrow-walking-after.png",
+          "sha256": "0a2c45a28a1ea3a4eaaf93082c097c34c26b20d90b7f4ba35995c764d05e0867",
+          "source": [
+            1600,
+            900
+          ],
+          "rendered": [
+            343,
+            193
+          ],
+          "fit": "cover",
+          "anchor": "50% 45%",
+          "visibleY": [
+            0,
+            900
+          ]
+        },
+        {
+          "key": "landing",
+          "tag": "narrow",
+          "name": "narrow-landing-after.png",
+          "sha256": "3f095a82f7ac46e422454707044ca35adcfa3dc058c10c49c05c5ccc5715736b",
+          "source": [
+            1600,
+            900
+          ],
+          "rendered": [
+            343,
+            193
+          ],
+          "fit": "cover",
+          "anchor": "50% 45%",
+          "visibleY": [
+            0,
+            900
+          ]
+        },
+        {
+          "key": "walking",
+          "tag": "wide",
+          "name": "wide-walking-after.png",
+          "sha256": "0b97ce4fbede0d7f3d3a981ec993899fe8d5da353a765b966ebc674d7ddd0083",
+          "source": [
+            1600,
+            900
+          ],
+          "rendered": [
+            743,
+            354
+          ],
+          "fit": "cover",
+          "anchor": "50% 64%",
+          "visibleY": [
+            88.12,
+            850.43
+          ]
+        },
+        {
+          "key": "landing",
+          "tag": "wide",
+          "name": "wide-landing-after.png",
+          "sha256": "2fbeb9a94f8db2da0d526f500599cbae8e275c7f8963f82779d9e5c55ad05e7e",
+          "source": [
+            1600,
+            900
+          ],
+          "rendered": [
+            743,
+            338
+          ],
+          "fit": "cover",
+          "anchor": "50% 84%",
+          "visibleY": [
+            144.6,
+            872.46
+          ]
+        }
+      ]
+    }
+  }
+}

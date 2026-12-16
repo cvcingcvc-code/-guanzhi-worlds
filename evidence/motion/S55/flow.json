@@ -1,0 +1,120 @@
+{
+  "summary": {
+    "opencv": "4.11.0",
+    "frames": 6,
+    "fps": 24.0,
+    "size": [
+      1280,
+      720
+    ],
+    "grid": [
+      16,
+      9
+    ],
+    "excludes_border_px": 8,
+    "methods": "DIS medium, luma, no modification of source",
+    "mean_abs": {
+      "median": 1.5358,
+      "peak": 1.5918,
+      "peak_frame": 5,
+      "peak_tile": [
+        6,
+        6
+      ]
+    },
+    "fraction_over25": {
+      "median": 0.0035285,
+      "peak": 0.00354,
+      "peak_frame": 3,
+      "peak_tile": [
+        2,
+        5
+      ]
+    },
+    "hotspot": {
+      "median": 5.0517,
+      "peak": 5.6516,
+      "peak_frame": 3,
+      "peak_tile": [
+        2,
+        5
+      ]
+    },
+    "median_speed_px": {
+      "median": 0.44194999999999995,
+      "peak": 0.4524,
+      "peak_frame": 2,
+      "peak_tile": [
+        2,
+        5
+      ]
+    },
+    "speed_p95_px": {
+      "median": 1.5094,
+      "peak": 1.5304,
+      "peak_frame": 5,
+      "peak_tile": [
+        6,
+        6
+      ]
+    }
+  },
+  "neighbours": [
+    {
+      "frame": 2,
+      "time_s": 0.0417,
+      "median_speed_px": 0.4524,
+      "speed_p95_px": 1.4665,
+      "mean_abs": 1.5057,
+      "p99": 15.5,
+      "fraction_over25": 0.003538,
+      "hotspot": 5.3024,
+      "tile_xy": [
+        2,
+        5
+      ]
+    },
+    {
+      "frame": 3,
+      "time_s": 0.0833,
+      "median_speed_px": 0.4377,
+      "speed_p95_px": 1.5133,
+      "mean_abs": 1.5659,
+      "p99": 15.5,
+      "fraction_over25": 0.00354,
+      "hotspot": 5.6516,
+      "tile_xy": [
+        2,
+        5
+      ]
+    },
+    {
+      "frame": 4,
+      "time_s": 0.125,
+      "median_speed_px": 0.4462,
+      "speed_p95_px": 1.5055,
+      "mean_abs": 1.4738,
+      "p99": 15.0,
+      "fraction_over25": 0.003519,
+      "hotspot": 4.6449,
+      "tile_xy": [
+        7,
+        7
+      ]
+    },
+    {
+      "frame": 5,
+      "time_s": 0.1667,
+      "median_speed_px": 0.4101,
+      "speed_p95_px": 1.5304,
+      "mean_abs": 1.5918,
+      "p99": 15.5,
+      "fraction_over25": 0.003508,
+      "hotspot": 4.801,
+      "tile_xy": [
+        6,
+        6
+      ]
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "browser": "156.0.8078.79",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "load": [
+    27.97,
+    27.27,
+    23.16
+  ],
+  "date": "2026-12-15T18:25:05.346Z",
+  "bundle": "bf86d40f535a9c3c32582b38fc14b6738f0f4d711a375b930111a31e63198e9e",
+  "manifest": "946cd21f4772767c58cc7bef1938287547b661fc52948118b3d7532e07c862a0",
+  "candidate": "7ddee7dd40c3b2212940496c3a2573447b2aa1969ef5d63313aa073905c9b30a",
+  "argv": [
+    "build/w42test",
+    "build/w42edge.wasm",
+    "lantern",
+    "light",
+    "704",
+    "8"
+  ],
+  "info": {
+    "ok": true,
+    "elapsed": 9297,
+    "phase": "ready",
+    "shot": "lantern",
+    "scene": "snow",
+    "quality": "light",
+    "level": "light",
+    "auto": false,
+    "paused": true,
+    "weather": 0.13,
+    "engine": "cpu",
+    "time": 0,
+    "pose": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "milestones": {
+      "fetch": 5101.5,
+      "parseMesh": 5266.10000000149,
+      "decodeMaps": 5618.9000000059605,
+      "prepareDepth": 7901.5,
+      "setup": 7919.4000000059605
+    },
+    "frames": 1,
+    "visible": true,
+    "width": 704,
+    "height": 396,
+    "bytes": 432440,
+    "calls": 11,
+    "triangles": 62091,
+    "raster": {
+      "reused": false,
+      "calls": 11,
+      "triangles": 62091,
+      "rasterBytes": 15073280,
+      "weatherPixels": 160,
+      "primary": 260979,
+      "neighbours": 3287,
+      "back": 6188,
+      "unlit": 18
+    },
+    "geometries": 0,
+    "textures": 0,
+    "programs": 0,
+    "errors": []
+  },
+  "rows": [
+    {
+      "id": "mid",
+      "w": 704,
+      "h": 396,
+      "different": 148,
+      "significant": 119,
+      "max": 59,
+      "holes": 0,
+      "meanMax": 0.017124368686868688,
+      "calls": 14
+    },
+    {
+      "id": "left",
+      "w": 704,
+      "h": 396,
+      "different": 0,
+      "significant": 0,
+      "max": 0,
+      "holes": 0,
+      "meanMax": 0,
+      "calls": 13
+    },
+    {
+      "id": "right",
+      "w": 704,
+      "h": 396,
+      "different": 0,
+      "significant": 0,
+      "max": 0,
+      "holes": 0,
+      "meanMax": 0,
+      "calls": 13
+    }
+  ],
+  "passes": [
+    {
+      "candidate": false,
+      "n": 8,
+      "wall": 1907.1999999955297,
+      "thread": 382.77499999999986,
+      "threadMs": 47.84687499999998
+    },
+    {
+      "candidate": true,
+      "n": 8,
+      "wall": 1666.7999999970198,
+      "thread": 367.32699999999994,
+      "threadMs": 45.91587499999999
+    },
+    {
+      "candidate": true,
+      "n": 8,
+      "wall": 1700.7000000029802,
+      "thread": 340.9230000000001,
+      "threadMs": 42.615375000000014
+    },
+    {
+      "candidate": false,
+      "n": 8,
+      "wall": 1588.8000000044703,
+      "thread": 326.42799999999994,
+      "threadMs": 40.80349999999999
+    },
+    {
+      "candidate": false,
+      "n": 8,
+      "wall": 1520.7000000029802,
+      "thread": 329.809,
+      "threadMs": 41.226125
+    },
+    {
+      "candidate": true,
+      "n": 8,
+      "wall": 1582.8000000044703,
+      "thread": 322.31900000000024,
+      "threadMs": 40.28987500000003
+    },
+    {
+      "candidate": true,
+      "n": 8,
+      "wall": 1816.5,
+      "thread": 382.10399999999953,
+      "threadMs": 47.76299999999994
+    },
+    {
+      "candidate": false,
+      "n": 8,
+      "wall": 1804.8000000044703,
+      "thread": 337.06499999999994,
+      "threadMs": 42.13312499999999
+    }
+  ],
+  "summary": {
+    "first": 43.00240624999999,
+    "second": 44.14603124999999,
+    "ratio": 1.0265944420261366
+  }
+}

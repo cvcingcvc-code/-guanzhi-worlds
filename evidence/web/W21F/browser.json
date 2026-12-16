@@ -1,0 +1,224 @@
+{
+  "browser": "156.0.8078.79",
+  "options": {
+    "width": 960,
+    "shot": "tea",
+    "quality": "standard",
+    "test": "dolly"
+  },
+  "info": {
+    "ok": true,
+    "elapsed": 9100.09999999404,
+    "phase": "ready",
+    "shot": "tea",
+    "scene": "river",
+    "quality": "standard",
+    "level": "standard",
+    "auto": false,
+    "paused": true,
+    "weather": 0.04,
+    "engine": "webgl",
+    "time": 0,
+    "pose": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "milestones": {
+      "fetch": 609.5,
+      "parseMesh": 665.5999999940395,
+      "decodeMaps": 917.2999999970198,
+      "prepareDepth": 2104.39999999851,
+      "setup": 2104.6999999955297
+    },
+    "frames": 1,
+    "visible": true,
+    "width": 960,
+    "height": 540,
+    "bytes": 669790,
+    "calls": 13,
+    "triangles": 121608,
+    "geometries": 13,
+    "textures": 6,
+    "programs": 4,
+    "errors": []
+  },
+  "frames": [
+    {
+      "name": "mid",
+      "phase": "ready",
+      "shot": "tea",
+      "scene": "river",
+      "quality": "standard",
+      "level": "standard",
+      "auto": false,
+      "paused": true,
+      "weather": 0.04,
+      "engine": "webgl",
+      "time": 0,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "milestones": {
+        "fetch": 609.5,
+        "parseMesh": 665.5999999940395,
+        "decodeMaps": 917.2999999970198,
+        "prepareDepth": 2104.39999999851,
+        "setup": 2104.6999999955297
+      },
+      "frames": 2,
+      "visible": true,
+      "width": 960,
+      "height": 540,
+      "bytes": 669790,
+      "calls": 13,
+      "triangles": 121608,
+      "geometries": 13,
+      "textures": 6,
+      "programs": 4,
+      "glError": 0,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "name": "left",
+      "phase": "ready",
+      "shot": "tea",
+      "scene": "river",
+      "quality": "standard",
+      "level": "standard",
+      "auto": false,
+      "paused": true,
+      "weather": 0.04,
+      "engine": "webgl",
+      "time": 0,
+      "pose": {
+        "x": -1,
+        "y": 0.62,
+        "z": 0.45
+      },
+      "milestones": {
+        "fetch": 609.5,
+        "parseMesh": 665.5999999940395,
+        "decodeMaps": 917.2999999970198,
+        "prepareDepth": 2104.39999999851,
+        "setup": 2104.6999999955297
+      },
+      "frames": 3,
+      "visible": true,
+      "width": 960,
+      "height": 540,
+      "bytes": 669790,
+      "calls": 13,
+      "triangles": 121608,
+      "geometries": 13,
+      "textures": 6,
+      "programs": 4,
+      "glError": 0,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "name": "right",
+      "phase": "ready",
+      "shot": "tea",
+      "scene": "river",
+      "quality": "standard",
+      "level": "standard",
+      "auto": false,
+      "paused": true,
+      "weather": 0.04,
+      "engine": "webgl",
+      "time": 0,
+      "pose": {
+        "x": 1,
+        "y": -0.81,
+        "z": -0.86
+      },
+      "milestones": {
+        "fetch": 609.5,
+        "parseMesh": 665.5999999940395,
+        "decodeMaps": 917.2999999970198,
+        "prepareDepth": 2104.39999999851,
+        "setup": 2104.6999999955297
+      },
+      "frames": 4,
+      "visible": true,
+      "width": 960,
+      "height": 540,
+      "bytes": 669790,
+      "calls": 13,
+      "triangles": 121608,
+      "geometries": 13,
+      "textures": 6,
+      "programs": 4,
+      "glError": 0,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    }
+  ],
+  "destroy": {
+    "phase": "destroyed",
+    "shot": "tea",
+    "scene": "river",
+    "quality": "standard",
+    "level": "standard",
+    "auto": false,
+    "paused": true,
+    "weather": 0.04,
+    "engine": "webgl",
+    "time": 0,
+    "pose": {
+      "x": 1,
+      "y": -0.81,
+      "z": -0.86
+    },
+    "milestones": {},
+    "frames": 4,
+    "visible": true,
+    "width": 960,
+    "height": 540,
+    "bytes": 0,
+    "calls": 0,
+    "triangles": 0,
+    "geometries": 0,
+    "textures": 0,
+    "programs": 0
+  },
+  "requests": [
+    {
+      "path": "/probe.html",
+      "size": 316,
+      "cross": false
+    },
+    {
+      "path": "/viewer.css",
+      "size": 5218,
+      "cross": false
+    },
+    {
+      "path": "/index.js",
+      "size": 703440,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/tea.glb",
+      "size": 457204,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/tea-front.webp",
+      "size": 149638,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/tea-back.webp",
+      "size": 62948,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/tea.webp",
+      "size": 93670,
+      "cross": false
+    }
+  ]
+}

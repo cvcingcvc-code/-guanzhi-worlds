@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111819">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; img-src 'self' blob: data:; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>观止·山河　放映</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./show.css">
+  <link rel="stylesheet" href="../exhibition/viewer.css">
+  <script defer src="./book.js"></script>
+  <script defer src="./show.js"></script>
+</head>
+<body>
+  <main>
+    <div class="stage">
+      <img id="page" alt="" draggable="false">
+      <p id="error" role="alert" hidden></p>
+    </div>
+    <section id="reading" aria-label="相邻页面">
+      <small></small><h2></h2>
+      <div id="adjacent">
+        <button id="earlier"><img alt=""><span>上一页</span></button>
+        <button id="later"><img alt=""><span>下一页</span></button>
+      </div>
+    </section>
+    <aside id="notes" hidden aria-label="本页提纲">
+      <header><strong>演练提纲</strong><button id="dismiss" aria-label="收起提纲">收起</button></header>
+      <section><h1></h1><p id="speech"></p><p id="cue"></p></section>
+      <div id="practice">
+        <time>00:00</time>
+        <button id="timer">开始计时</button><button id="reset">归零</button>
+      </div>
+    </aside>
+  </main>
+  <footer>
+    <nav aria-label="放映控制">
+      <button id="menu" aria-haspopup="dialog"><img src="./mark.svg" alt=""><span>目录</span></button>
+      <div id="info" aria-live="polite" aria-atomic="true">
+        <small id="route"></small><strong id="title"></strong>
+      </div>
+      <button id="play" hidden><span>播放</span><b></b><small></small></button>
+      <button id="outline" aria-expanded="false" aria-controls="notes">提纲</button>
+      <button id="full">全屏</button>
+      <div id="turn">
+        <button id="prev" aria-label="上一页">‹</button>
+        <output id="number"></output>
+        <button id="next" aria-label="下一页">›</button>
+      </div>
+    </nav>
+    <progress value="1" max="18" aria-label="当前进度"></progress>
+  </footer>
+  <dialog id="contents" aria-labelledby="listTitle">
+    <header><strong id="listTitle">选择放映顺序</strong><button id="close">返回</button></header>
+    <div id="modes" aria-label="路线"></div>
+    <ol id="list"></ol>
+    <p>← → 翻页　V 放映　G 三维　N 提纲　F 全屏　M 目录</p>
+  </dialog>
+  <dialog id="cinema" aria-label="视频放映">
+    <video controls playsinline preload="none"></video>
+    <button id="back">返回本页</button>
+    <p id="notice" role="status" hidden></p>
+  </dialog>
+  <dialog id="model" aria-label="三维实演">
+    <header>
+      <strong id="model-status" role="status">正在载入三维场景</strong>
+      <button id="leave-model">返回本页</button>
+    </header>
+    <div id="mount"></div>
+  </dialog>
+  <noscript>本页需要 JavaScript。也可以直接打开同一作品包中的 PDF 与影片。</noscript>
+</body>
+</html>

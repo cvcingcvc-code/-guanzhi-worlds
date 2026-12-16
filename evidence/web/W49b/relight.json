@@ -1,0 +1,162 @@
+{
+  "date": "2026-12-15T19:35:13.332Z",
+  "browser": "156.0.8078.79",
+  "shot": "arch",
+  "platform": "webgl",
+  "quality": "light",
+  "width": 704,
+  "bundle": "6cf623c8613b787b115273ea6e12683f7539737ac32ab51d0e3099b871d4a04e",
+  "glb": "defd1088cf0eded2a69d6dd027a6e8e7c692fff0c102a6128bbd387d061a5431",
+  "routes": {
+    "arch-front-light.webp": {
+      "path": "build/airmaps/J92/front-light.webp",
+      "old": "52616f9b463fef3ee8099a871f588ac17f2649423359f0f4977b811f98b3da8f",
+      "candidate": "e9ea44467425876a091847847caeed6fdbd5019d12e15d84297f1efc75c29494",
+      "size": [
+        81164,
+        80262
+      ]
+    },
+    "arch-back-light.webp": {
+      "path": "build/airmaps/J92/back-light.webp",
+      "old": "6a0ff1a56a134a7db4de265aa775a114e80e3a9264f25451d38349e19e0da261",
+      "candidate": "930759d8cdac18435f68c3445da696266719ac17938b9e21520dcca4cdaaed10",
+      "size": [
+        24706,
+        25060
+      ]
+    },
+    "arch-sky.webp": {
+      "path": "build/airmaps/J92/sky.webp",
+      "old": "133430010932e59c6af3d9a1f21e7d3d81b44a5b6f0a1b173bf70f71f88f1c99",
+      "candidate": "133430010932e59c6af3d9a1f21e7d3d81b44a5b6f0a1b173bf70f71f88f1c99",
+      "size": [
+        4698,
+        4698
+      ]
+    },
+    "arch-detail-light.webp": {
+      "path": "build/airmaps/J92/detail/back-light.webp",
+      "old": "04dcf37b86a023878c293dcd3c3bb9b35e30be21b7fe68a78848e35e5861947d",
+      "candidate": "f3ed6fc3b53f5eb7957d55ffeb05ed710e20e851db0b5edecd956031c40d8fa0",
+      "size": [
+        27718,
+        28038
+      ]
+    }
+  },
+  "passes": {
+    "old": {
+      "mid": {
+        "file": "old-mid.png",
+        "sha256": "b22d64fb4336fe3d463b1dae3dde2d07faf9e43a94ecfe8ac769a35b0889ed36",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "weather": 0.28,
+          "level": "light",
+          "engine": "webgl",
+          "triangles": 64746,
+          "width": 704,
+          "height": 396
+        }
+      },
+      "left": {
+        "file": "old-left.png",
+        "sha256": "83507b9a6576b6970c398c2c3b3b62ebbd398205c7333d4a90b67956c6b08535",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": -1,
+            "y": 0.62,
+            "z": 0.45
+          },
+          "weather": 0.28,
+          "level": "light",
+          "engine": "webgl",
+          "triangles": 64746,
+          "width": 704,
+          "height": 396
+        }
+      },
+      "right": {
+        "file": "old-right.png",
+        "sha256": "a2421cf66a3f07c532d87405634f2c71bffc60d410d56ac8da260267e102366e",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": 1,
+            "y": -0.81,
+            "z": -0.86
+          },
+          "weather": 0.28,
+          "level": "light",
+          "engine": "webgl",
+          "triangles": 64746,
+          "width": 704,
+          "height": 396
+        }
+      }
+    },
+    "candidate": {
+      "mid": {
+        "file": "candidate-mid.png",
+        "sha256": "5af3b0ab09941410dc93a1f81c060eafaf1b079edf4d05968936bcb3b3fe852c",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "weather": 0.28,
+          "level": "light",
+          "engine": "webgl",
+          "triangles": 64746,
+          "width": 704,
+          "height": 396
+        }
+      },
+      "left": {
+        "file": "candidate-left.png",
+        "sha256": "dcafe06d16d1b2fed08c2d76105ee9dadeab509cc46bf6c45f93a51ecd3096ec",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": -1,
+            "y": 0.62,
+            "z": 0.45
+          },
+          "weather": 0.28,
+          "level": "light",
+          "engine": "webgl",
+          "triangles": 64746,
+          "width": 704,
+          "height": 396
+        }
+      },
+      "right": {
+        "file": "candidate-right.png",
+        "sha256": "b2c4d207e60622d959ba1ddd42b6299081918f3bbd5915c82d3f5ba9827d879f",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": 1,
+            "y": -0.81,
+            "z": -0.86
+          },
+          "weather": 0.28,
+          "level": "light",
+          "engine": "webgl",
+          "triangles": 64746,
+          "width": 704,
+          "height": 396
+        }
+      }
+    }
+  }
+}

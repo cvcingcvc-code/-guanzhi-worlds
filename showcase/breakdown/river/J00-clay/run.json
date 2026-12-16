@@ -1,0 +1,53 @@
+{
+  "args": [
+    "checkpoints/J00.blend",
+    "showcase/breakdown/river/J00-clay",
+    "--mode",
+    "clay",
+    "--frame",
+    "84",
+    "--width",
+    "1280",
+    "--samples",
+    "9",
+    "--bounces",
+    "3",
+    "--pose-from",
+    "showcase/stills/river/J56/frames.jsonl",
+    "--sun",
+    "-45",
+    "32",
+    "--no-blur"
+  ],
+  "scene": "J00 · 烟雨江南",
+  "blender": "4.5.17 LTS",
+  "build": "2f5ec98689b8",
+  "input_sha256": "fa330e43e486ac354c4f482141dc09bc31deec1f9918ed2b896d907ce717e343",
+  "mode": "clay",
+  "settings": {
+    "revision": 0,
+    "fps": 24,
+    "grey": true
+  },
+  "post": false,
+  "motion_blur": false,
+  "shutter": null,
+  "build_seconds": 0.535,
+  "source_pose": {
+    "log": "9c780697d917e437e18c63da1ad510be33a6a81d45fcf6d2606cc59dec4e15bc",
+    "pose_image": "e23a54371f34d8be69db2ed70d4269cd7fd95c663c8079734cf2f14a3545a684",
+    "frame": 84
+  },
+  "neutral_light": {
+    "key": "斜照",
+    "rotation": [
+      1.0122910737991333,
+      -2.78298344369432e-08,
+      -2.3561947345733643
+    ],
+    "energy": 4.125999927520752,
+    "diameter": 0.09200000017881393,
+    "overcast": 0.438,
+    "albedo": 0.467
+  }
+}

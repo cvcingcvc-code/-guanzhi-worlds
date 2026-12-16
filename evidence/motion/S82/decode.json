@@ -1,0 +1,108 @@
+{
+  "summary": {
+    "codec_type": "video",
+    "width": 1280,
+    "height": 720,
+    "r_frame_rate": "24/1",
+    "duration": "0.250000",
+    "nb_frames": "6",
+    "largest_mean_shift": 0.14600694444443718,
+    "largest_shift_frame": 5,
+    "median_delta": 2.5667209201388888,
+    "peak_delta": 2.5838020833333335,
+    "peak_delta_frame": 6,
+    "max_changed_fraction_gt45": 0.0016482204861111112,
+    "exact_repeats": 0,
+    "bytes": 288129,
+    "sha256": "8587c93727315d887db125112526921aa99d6ff551b2c398d2b8f909a544a4e1",
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "command": [
+      "ffmpeg",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-n",
+      "-threads",
+      "2",
+      "-framerate",
+      "24",
+      "-start_number",
+      "82",
+      "-i",
+      "build/C3-trim/C-lantern-%04d.png",
+      "-frames:v",
+      "6",
+      "-an",
+      "-vf",
+      "scale=out_color_matrix=bt709,format=yuv420p",
+      "-color_range",
+      "tv",
+      "-colorspace",
+      "bt709",
+      "-color_primaries",
+      "bt709",
+      "-color_trc",
+      "bt709",
+      "-c:v",
+      "libx264",
+      "-threads",
+      "4",
+      "-preset",
+      "slow",
+      "-crf",
+      "15",
+      "-movflags",
+      "+faststart",
+      "evidence/motion/S82/steps.mp4"
+    ],
+    "source_count": 6,
+    "start_frame": 82,
+    "verified_camera_rig": true,
+    "uncompressed_png_bytes": 7653595,
+    "render_seconds": 2235.292
+  },
+  "columns": [
+    "frame",
+    "mean",
+    "mean_shift",
+    "mad",
+    "fraction_gt45"
+  ],
+  "pairs": [
+    [
+      2,
+      69.35045247395833,
+      0.09571831597222058,
+      2.5796332465277776,
+      0.0016482204861111112
+    ],
+    [
+      3,
+      69.28824978298611,
+      -0.06220269097221376,
+      2.5667209201388888,
+      0.0015516493055555555
+    ],
+    [
+      4,
+      69.30238498263888,
+      0.014135199652770325,
+      2.534106987847222,
+      0.0015494791666666667
+    ],
+    [
+      5,
+      69.15637803819445,
+      -0.14600694444443718,
+      2.5512890625,
+      0.0015755208333333333
+    ],
+    [
+      6,
+      69.12039930555555,
+      -0.035978732638895394,
+      2.5838020833333335,
+      0.0016286892361111111
+    ]
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "browser": "156.0.8078.79",
+  "sample_count": 24,
+  "passes": 3,
+  "package": "a4b060c76535745cde55a0cf3fd7ef19ac6882910585eedbf283b8035a001e2d",
+  "observations": "81c4ead32647b925fbf019744de75ed6fbf1faa25019af8adf354ff17d47de93",
+  "scenarios": {
+    "desk": {
+      "study": "bay",
+      "viewport": [
+        1440,
+        900
+      ],
+      "body_bytes": 2727139,
+      "first_ms": {
+        "median": 570.5,
+        "span": [
+          485.8,
+          1635.1
+        ]
+      },
+      "orbit_fps": {
+        "median": 15.844,
+        "span": [
+          13.505,
+          16.31
+        ]
+      },
+      "orbit_p95_ms": {
+        "median": 86.1,
+        "span": [
+          83.3,
+          94.7
+        ]
+      },
+      "move_fps": {
+        "median": 12.862,
+        "span": [
+          12.587,
+          13.484
+        ]
+      },
+      "move_p95_ms": {
+        "median": 98.5,
+        "span": [
+          85.4,
+          123.4
+        ]
+      }
+    },
+    "pocket": {
+      "study": "boat",
+      "viewport": [
+        390,
+        844
+      ],
+      "body_bytes": 2123943,
+      "first_ms": {
+        "median": 364.5,
+        "span": [
+          359.1,
+          445.7
+        ]
+      },
+      "orbit_fps": {
+        "median": 58.551,
+        "span": [
+          58.437,
+          60.075
+        ]
+      },
+      "orbit_p95_ms": {
+        "median": 19.1,
+        "span": [
+          18.6,
+          25.4
+        ]
+      },
+      "move_fps": {
+        "median": 45.274,
+        "span": [
+          42.934,
+          45.995
+        ]
+      },
+      "move_p95_ms": {
+        "median": 24.1,
+        "span": [
+          23.9,
+          28.5
+        ]
+      }
+    }
+  }
+}

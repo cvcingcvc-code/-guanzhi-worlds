@@ -1,0 +1,31 @@
+{
+  "project": "1bfad65db0c3e72dde86d93b42ad1e03d39f17930c94d976cb7f4254fbdf075f",
+  "first_frame": 95,
+  "count": 6,
+  "format": "decoded rgb24 in display order",
+  "sha256": "f42c54c72dd419238ad7a5adfa33265696adab161bb75f68e73bdf144b873d83",
+  "bytes": 5758069,
+  "frames_sha256": [
+    "530d3229aba09f5bc7a96f5dbbbf9790d29f15075adc784f8101cec7eddde87e",
+    "616dff599b0d6cbd8d737408a13ee1d5f38e54261540f05034bf782855c9e55c",
+    "b1671e3b63d57c44f488b59caae2d5545842f61b4fe17f7cd6772e669fe602be",
+    "9d17cc5bf27542c4a87fb008452c38b7c94b7bb596b3e5135309437301fb4996",
+    "80a4a739df49d032b508e599894157a315e29302bc6bc848eeff4cae6d135558",
+    "3cfbf8f7731ea69755997cc166d5605b0d7ae63f0ac59174931c4e2fb4d1d9f1"
+  ],
+  "ffmpeg": "ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers",
+  "encoder": [
+    "-c:v",
+    "libx264rgb",
+    "-pix_fmt",
+    "rgb24",
+    "-threads",
+    "4",
+    "-preset",
+    "medium",
+    "-qp",
+    "0",
+    "-movflags",
+    "+faststart"
+  ]
+}

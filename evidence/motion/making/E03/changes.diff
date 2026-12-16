@@ -1,0 +1,45 @@
+--- scripts/making.py
++++ scripts/making.py
+@@ -30,2 +30,2 @@
+-DETAILS=[('八层木构与瓦作    /    柱心距约 6.18 米','筒瓦盖住板瓦接缝，斗栱逐层挑出。'),
+-         ('七组船体构件    /    船身长约 6.12 米','船板围住舱骨，篾篷搭在篷弓上。')]
++DETAILS=[('八层木构与瓦作','筒瓦压住板瓦的接缝，斗栱逐层挑出。'),
++         ('七组船体构件','船板围住舱骨，篾篷搭在弯弓上。')]
+@@ -122 +122 @@
+-    # Track the visible fraction of both plates while a comparison is in flight.
++    active=cut+int(f>=.5)
+@@ -125,3 +125,2 @@
+-        share=(1-f if i==cut else f if i==cut+1 else 0.)
+-        write(page,label,left,667,23,GOLD if share>.005 else PALE,2)
+-        if share>.005:rule(page,(left,642,left+round(106*share),642),GOLD,3)
++        write(page,label,left,667,21,GOLD if i==active else PALE,2)
++        if i==active:rule(page,(left,642,left+62,642),GOLD,3)
+@@ -143 +142 @@
+-def parts(which,image,n):
++def parts(which,image):
+@@ -149,8 +147,0 @@
+-    if n>55:
+-        labels=page.copy()
+-        for txt,y,right in ([('篾篷',137,892),('篷弓',225,902),('舱骨',446,825)] if which else
+-                            [('筒瓦',92,830),('板瓦',203,842),('斗栱',350,863)]):
+-            write(labels,txt,670,y,23,SLATE)
+-            rule(labels,(731,y+1,right,y+1),'#b78e6f',2)
+-            ImageDraw.Draw(labels).ellipse((right-3,y-2,right+3,y+4),fill=RED)
+-        page=Image.blend(page,labels,smooth((n-55)/7.))
+@@ -167 +157,0 @@
+-    highlights=[['朱髹','炉铜'],['紫砂','油篾']][which]
+@@ -169,5 +159 @@
+-        for i,label in enumerate(words.split()):
+-            focus=label in highlights
+-            x,y=97+84*i,322+250*j
+-            write(page,label,x,y,20,GOLD if focus else PALE,0 if focus else 2,'mm')
+-            if focus:rule(page,(x-19,y+19,x+19,y+19),GOLD,2)
++        for i,label in enumerate(words.split()):write(page,label,97+84*i,322+250*j,19,PALE,2,'mm')
+@@ -175,2 +161,2 @@
+-    detail=['朱漆映出一整道亮边，铜炉的高光聚在棱上。','焦点从紫砂上的刻柳移向桥下的油篾船篷。'][which]
+-    write(page,detail,432,632,25,PAPER,2)
++    detail=['朱柱有一整道亮边，炉铜的高光沿着棱线走。','焦点离开陶壶，落在桥洞里的船灯上。'][which]
++    write(page,detail,432,630,23,PAPER,1)
+@@ -195 +181 @@
+-        with Image.open(path) as img:return parts(which,img,n)
++        with Image.open(path) as img:return parts(which,img)

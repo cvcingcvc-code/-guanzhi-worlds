@@ -1,0 +1,16 @@
+--- web/site/folio.css
++++ web/site/folio.css
+@@ -305,6 +305 @@
+-.view-actions{display:flex;align-items:center;gap:0 clamp(13px,2.1vw,36px);flex-wrap:wrap}
+-.view-actions .action-link{gap:8px}
+-.view-actions .action-link svg{width:20px;height:20px}
+-.view-actions .action-link:hover{text-decoration:underline;text-underline-offset:.35em}
+-.view-actions .action-link:hover svg{transform:none}
+-@media (max-width:370px){.view-actions .action-link{font-size:14px;gap:5px}}
++#process{display:flex}
+@@ -339 +334 @@
+-.film-index button:focus-visible{outline-offset:-2px;padding-left:6px}
++.film-index button:focus-visible{outline-offset:-2px}
+@@ -348 +343 @@
+-  .film-index{grid-area:cuts;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);grid-auto-flow:column;align-self:center;gap:8px;margin:0}
++  .film-index{grid-area:cuts;grid-template-columns:1fr 1fr;align-self:center;gap:8px;margin:0}

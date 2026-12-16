@@ -1,0 +1,269 @@
+{
+  "window_xywh": [
+    436,
+    213,
+    16,
+    18
+  ],
+  "neighbour_xywh": [
+    454,
+    213,
+    16,
+    18
+  ],
+  "space": "Pillow L, display bytes, no image resizing",
+  "layout": "Columns are 13 left-to-right poses. Upper row original. Lower row trial.",
+  "measure": "A very dark pixel is below 107/255 in the marked area of distant fog. This diagnostic includes small changes in edge coverage. It is not an image grade.",
+  "old": {
+    "entries": [
+      {
+        "index": 0,
+        "dark_px": 1,
+        "darkest": 106,
+        "adjacent_min": 103,
+        "median": 157.0,
+        "adjacent_median": 152.0,
+        "avg_gap": 7.072916666666667
+      },
+      {
+        "index": 1,
+        "dark_px": 0,
+        "darkest": 130,
+        "adjacent_min": 147,
+        "median": 157.0,
+        "adjacent_median": 152.0,
+        "avg_gap": 6.934027777777778
+      },
+      {
+        "index": 2,
+        "dark_px": 3,
+        "darkest": 26,
+        "adjacent_min": 147,
+        "median": 157.0,
+        "adjacent_median": 152.0,
+        "avg_gap": 8.0
+      },
+      {
+        "index": 3,
+        "dark_px": 0,
+        "darkest": 110,
+        "adjacent_min": 147,
+        "median": 157.0,
+        "adjacent_median": 153.0,
+        "avg_gap": 7.465277777777778
+      },
+      {
+        "index": 4,
+        "dark_px": 0,
+        "darkest": 114,
+        "adjacent_min": 147,
+        "median": 157.0,
+        "adjacent_median": 153.0,
+        "avg_gap": 7.399305555555555
+      },
+      {
+        "index": 5,
+        "dark_px": 1,
+        "darkest": 27,
+        "adjacent_min": 147,
+        "median": 157.0,
+        "adjacent_median": 153.0,
+        "avg_gap": 7.746527777777778
+      },
+      {
+        "index": 6,
+        "dark_px": 0,
+        "darkest": 115,
+        "adjacent_min": 147,
+        "median": 157.0,
+        "adjacent_median": 153.0,
+        "avg_gap": 7.895833333333333
+      },
+      {
+        "index": 7,
+        "dark_px": 2,
+        "darkest": 92,
+        "adjacent_min": 147,
+        "median": 158.0,
+        "adjacent_median": 153.0,
+        "avg_gap": 8.618055555555555
+      },
+      {
+        "index": 8,
+        "dark_px": 0,
+        "darkest": 130,
+        "adjacent_min": 147,
+        "median": 158.0,
+        "adjacent_median": 153.0,
+        "avg_gap": 8.090277777777779
+      },
+      {
+        "index": 9,
+        "dark_px": 0,
+        "darkest": 120,
+        "adjacent_min": 147,
+        "median": 159.0,
+        "adjacent_median": 153.0,
+        "avg_gap": 8.739583333333334
+      },
+      {
+        "index": 10,
+        "dark_px": 1,
+        "darkest": 103,
+        "adjacent_min": 148,
+        "median": 159.0,
+        "adjacent_median": 153.5,
+        "avg_gap": 9.38888888888889
+      },
+      {
+        "index": 11,
+        "dark_px": 1,
+        "darkest": 98,
+        "adjacent_min": 149,
+        "median": 159.0,
+        "adjacent_median": 154.0,
+        "avg_gap": 9.256944444444445
+      },
+      {
+        "index": 12,
+        "dark_px": 0,
+        "darkest": 126,
+        "adjacent_min": 149,
+        "median": 160.5,
+        "adjacent_median": 154.0,
+        "avg_gap": 9.600694444444445
+      }
+    ],
+    "dark_px": 9,
+    "poses_with_dark": 6,
+    "peak_gap": 126.0,
+    "mean_adjacent_gap": 8.1699
+  },
+  "trial": {
+    "entries": [
+      {
+        "index": 0,
+        "dark_px": 0,
+        "darkest": 130,
+        "adjacent_min": 103,
+        "median": 157.0,
+        "adjacent_median": 152.0,
+        "avg_gap": 6.965277777777778
+      },
+      {
+        "index": 1,
+        "dark_px": 0,
+        "darkest": 130,
+        "adjacent_min": 147,
+        "median": 157.0,
+        "adjacent_median": 152.0,
+        "avg_gap": 6.916666666666667
+      },
+      {
+        "index": 2,
+        "dark_px": 0,
+        "darkest": 139,
+        "adjacent_min": 147,
+        "median": 157.0,
+        "adjacent_median": 152.0,
+        "avg_gap": 7.159722222222222
+      },
+      {
+        "index": 3,
+        "dark_px": 0,
+        "darkest": 129,
+        "adjacent_min": 147,
+        "median": 157.0,
+        "adjacent_median": 153.0,
+        "avg_gap": 7.371527777777778
+      },
+      {
+        "index": 4,
+        "dark_px": 0,
+        "darkest": 135,
+        "adjacent_min": 147,
+        "median": 157.0,
+        "adjacent_median": 153.0,
+        "avg_gap": 7.336805555555555
+      },
+      {
+        "index": 5,
+        "dark_px": 0,
+        "darkest": 131,
+        "adjacent_min": 147,
+        "median": 157.0,
+        "adjacent_median": 153.0,
+        "avg_gap": 7.381944444444445
+      },
+      {
+        "index": 6,
+        "dark_px": 0,
+        "darkest": 129,
+        "adjacent_min": 147,
+        "median": 157.0,
+        "adjacent_median": 153.0,
+        "avg_gap": 7.8125
+      },
+      {
+        "index": 7,
+        "dark_px": 0,
+        "darkest": 132,
+        "adjacent_min": 147,
+        "median": 158.0,
+        "adjacent_median": 153.0,
+        "avg_gap": 8.17013888888889
+      },
+      {
+        "index": 8,
+        "dark_px": 0,
+        "darkest": 130,
+        "adjacent_min": 147,
+        "median": 158.0,
+        "adjacent_median": 153.0,
+        "avg_gap": 8.090277777777779
+      },
+      {
+        "index": 9,
+        "dark_px": 0,
+        "darkest": 129,
+        "adjacent_min": 147,
+        "median": 159.0,
+        "adjacent_median": 153.0,
+        "avg_gap": 8.67361111111111
+      },
+      {
+        "index": 10,
+        "dark_px": 0,
+        "darkest": 143,
+        "adjacent_min": 148,
+        "median": 159.0,
+        "adjacent_median": 153.5,
+        "avg_gap": 9.125
+      },
+      {
+        "index": 11,
+        "dark_px": 0,
+        "darkest": 130,
+        "adjacent_min": 149,
+        "median": 159.0,
+        "adjacent_median": 154.0,
+        "avg_gap": 9.121527777777779
+      },
+      {
+        "index": 12,
+        "dark_px": 0,
+        "darkest": 134,
+        "adjacent_min": 149,
+        "median": 161.0,
+        "adjacent_median": 154.0,
+        "avg_gap": 9.552083333333334
+      }
+    ],
+    "dark_px": 0,
+    "poses_with_dark": 0,
+    "peak_gap": 24.0,
+    "mean_adjacent_gap": 7.9752
+  },
+  "capture": "e459dbbe7f5d41bcd629b6ef53914165bea6f5c8b1221f9c349fc006f7842573",
+  "atlas": "a631f2fd383dac5d092d9e546fff5355d0bfe7144fbe7ec05b7b1fe168361d50"
+}

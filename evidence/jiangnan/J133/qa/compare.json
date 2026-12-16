@@ -1,0 +1,45 @@
+{
+  "name": "J133",
+  "base": "J91",
+  "score": "J56",
+  "frames": 168,
+  "project": "87074880788141006ea490db385c4500be915386111a0be20d36c850a8315d49",
+  "checks": {
+    "trajectory": {
+      "previous": "708050c277d41f744f144d9b2c369d8a0e67c09d6ffb09e432cc916bef977469",
+      "current": "9e864de8155118da157bfc1035246c60a62c8433f2521078c433c373b6a7dbfa",
+      "score_input": "a41a7200174541150c1204522ef76f1ec4a902f66d9fbc56047ce0ff2386335f"
+    },
+    "scull": {
+      "previous": "7ac64ea3863dd7b05c3e2b43dc1aed22a155c5b6fa83fb5719f2be58d7c4d8a8",
+      "current": "f17f5dbafcb838d3fdee0870bdcc47bc892430ab9154975314a82178fa6aa597",
+      "score_input": "23b80f6e6faa754e4fe15741c7d91ed3131bce567beacf45a0364b352c9e5115"
+    },
+    "voyage": {
+      "previous": "ddc8737c38364199a70c3d1fa7fc9141ef6c2768d562a3578404f3d535c46ce2",
+      "current": "474108629c4827f7ef021ebd6b217b308ab7f675028c57dffa21647c23d221d1"
+    },
+    "rain": {
+      "previous": "8d4a4ff199c845cd6bf93a836805ac3f652f0f785202c6f6ed3695b8790aced3",
+      "current": "d155353d83968f5837e933a0646ce05f47ddc39db1c45a135027e597bb92f4d4"
+    },
+    "wake": {
+      "previous": "0dc377506b0ba8763f8caab4afed026e5040d6cc23980f7d063d53ddba6eb79d",
+      "current": "45a39dd96a04270393276af0c10939cdd92c18a2a3612a908838935376f55649"
+    },
+    "arbor": {
+      "previous": "1e723eb2a7b0e8b1b1247277f0b2f39d7c5b084f1e29645564d9056c77e5749a",
+      "current": "d59e60d58e4f6171f71ca82cdeef1c1ab558b78af562e6604989e3d1244bf784"
+    },
+    "berth": {
+      "previous": "d9944da5986e84e7a4b17b6188ac020ab60badb9ff1ff896ec391f4846326c4f",
+      "current": "0de00221e4bbb44831bb18df45a8869c9b9d363a76c0125aa92d01cb2afdd57b"
+    }
+  },
+  "shoulder": {
+    "report": "a70e9301b8cd241e36e8a034da701664865056c613c63fe0d2bdea549d8b4d7d",
+    "min_inward_m": 0.004153123782983518,
+    "contacts": 0
+  },
+  "method": "Every parsed report is unchanged after removing the checked project identity. The original camera and rowing records that time the sound mix were separately checked against the score manifest."
+}

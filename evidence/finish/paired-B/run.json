@@ -1,0 +1,148 @@
+{
+  "args": [
+    "build/S55/S55.blend",
+    "build/reel-B",
+    "--include",
+    "build/S55",
+    "--frames",
+    "82:87,1:81,88:168"
+  ],
+  "settings": {
+    "B-gallery": {
+      "sky": {
+        "key": "Squall",
+        "sky": [
+          0.328,
+          0.427,
+          0.631
+        ],
+        "elevation": 25,
+        "azimuth": -112.0,
+        "direct": [
+          0.723,
+          0.807,
+          1
+        ],
+        "power": 1.541,
+        "size": 14.87,
+        "EV": 0.101,
+        "veil": [
+          0.498,
+          0.587,
+          0.712
+        ],
+        "depth": 0.00478,
+        "lantern": 2.073,
+        "windows": 0.734,
+        "gate": 0.525,
+        "high": [
+          0.096,
+          0.197,
+          0.325
+        ],
+        "horizon": [
+          0.629,
+          0.707,
+          0.81
+        ],
+        "roll": 201.0
+      },
+      "cut": 157,
+      "clear": false,
+      "flakes": 1.89,
+      "land": 1,
+      "grey": false,
+      "test": 12,
+      "film": 168,
+      "fps": 24,
+      "blur": 0.41
+    }
+  },
+  "input_sha256": "f09f21760fc8be9577a5c0a3771092c2b7b58fb808f1352b7f8c3b83c8b47dc4",
+  "scene": "S55 · 雪落京华",
+  "blender": "4.5.17 LTS",
+  "build": "2f5ec98689b8",
+  "camera": "B-gallery",
+  "range": [
+    1,
+    168
+  ],
+  "fps": 24.0,
+  "size": [
+    1280,
+    720
+  ],
+  "samples": 12,
+  "bounces": 3,
+  "seed": 731,
+  "exposure": 0.10100000351667404,
+  "selection": {
+    "source": "build/reel-B",
+    "frames": [
+      82,
+      83,
+      84,
+      85,
+      86,
+      87
+    ]
+  },
+  "finishing": {
+    "version": "T04",
+    "proof": null,
+    "still": false,
+    "parameters": {
+      "curves": [
+        [
+          2,
+          12,
+          28,
+          54,
+          92,
+          144,
+          201,
+          237,
+          253
+        ],
+        [
+          6,
+          17,
+          37,
+          66,
+          108,
+          160,
+          211,
+          239,
+          254
+        ],
+        [
+          9,
+          22,
+          43,
+          76,
+          119,
+          172,
+          218,
+          240,
+          254
+        ]
+      ],
+      "centre": [
+        0.43,
+        0.5
+      ],
+      "corners": 0.19,
+      "saturation": 0.94,
+      "warm": [
+        1.06,
+        1.048,
+        0.975
+      ]
+    },
+    "pipeline_sha256": "710449c1042d6e053972009af5d29f8ea55adc22dcf922ba78c8a5ae1831780e",
+    "input_log": "337f9a85727966d47ea16cfc6029d8718052fc2d5d73e40d54096b391428a3f1",
+    "opencv": "4.11.0",
+    "numpy": "1.26.4",
+    "temporal": null
+  }
+}

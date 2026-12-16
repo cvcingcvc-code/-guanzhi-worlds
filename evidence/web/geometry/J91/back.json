@@ -1,0 +1,107 @@
+{
+  "project": "J91",
+  "asset": "f7b49df9e12acb767ca01d6304d04a0322b8209720da54222328cf173625fbfa",
+  "frame": 84,
+  "camera": "J-stern",
+  "eye": [
+    3.305999994277954,
+    -14.430000305175781,
+    1.774999976158142
+  ],
+  "rotation": [
+    1.5852619409561157,
+    1.0677575268402961e-08,
+    0.19279995560646057
+  ],
+  "focal_mm": 24.855998992919922,
+  "input_image": "66d66c2ba33f877260e7f9572fd1e8226b6c08ca899710966a15cdd1a9c46c24",
+  "scale": 0.8,
+  "omitted": [
+    "boat",
+    "willow",
+    "lantern",
+    "wares",
+    "arcade",
+    "bridge"
+  ],
+  "source": "evidence/web/light/J91quay",
+  "version": "R02",
+  "grade": {
+    "mix": 0.4,
+    "gate": 20.0,
+    "limit": 8.0,
+    "protection": 0.71,
+    "curves": [
+      [
+        2,
+        11,
+        32,
+        60,
+        101,
+        158,
+        209,
+        243,
+        255
+      ],
+      [
+        4,
+        16,
+        39,
+        71,
+        114,
+        166,
+        211,
+        241,
+        254
+      ],
+      [
+        7,
+        20,
+        43,
+        77,
+        121,
+        168,
+        208,
+        235,
+        249
+      ]
+    ],
+    "centre": [
+      0.451,
+      0.476
+    ],
+    "corners": 0.181,
+    "saturation": 0.885,
+    "warm": [
+      1.045,
+      1.006,
+      0.978
+    ]
+  },
+  "pillow": "13.0.0",
+  "libwebp": "1.6.0",
+  "files": {
+    "back": {
+      "size": [
+        1088,
+        612
+      ],
+      "q": 90,
+      "bytes": 81782,
+      "sha256": "73ec2e613b1c93fef4adbf2b9d248b496920af376734a7997d4e666feaa1e977",
+      "mean_absolute_error": 1.612,
+      "p99": 10
+    },
+    "back-light": {
+      "size": [
+        688,
+        387
+      ],
+      "q": 82,
+      "bytes": 28294,
+      "sha256": "36e4bb50793cb3c8fa955e4466441275b419900d6b116243fc0373a788b8ddc4",
+      "mean_absolute_error": 2.3032,
+      "p99": 13
+    }
+  }
+}

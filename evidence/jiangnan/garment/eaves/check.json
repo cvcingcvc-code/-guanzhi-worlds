@@ -1,0 +1,83 @@
+{
+  "M05": {
+    "versions": [
+      "J132H",
+      "J139P"
+    ],
+    "profile": "R02",
+    "region": [
+      {
+        "box": [
+          10,
+          0,
+          394,
+          188
+        ],
+        "mean_abs_rgb": 7.616633421985815,
+        "max_channel": 192
+      },
+      {
+        "box": [
+          122,
+          305,
+          506,
+          493
+        ],
+        "mean_abs_rgb": 1.9427129506501182,
+        "max_channel": 121
+      },
+      {
+        "box": [
+          134,
+          457,
+          518,
+          645
+        ],
+        "mean_abs_rgb": 4.005208333333333,
+        "max_channel": 146
+      }
+    ],
+    "params": {
+      "camera": "J-porcelain",
+      "lens": 35.119998931884766,
+      "eye": [
+        4.88100004196167,
+        32.481998443603516,
+        6.1020002365112305
+      ],
+      "rotation": [
+        1.448045015335083,
+        4.691564114978064e-08,
+        3.033845901489258
+      ],
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "samples": 36,
+      "bounces": 4,
+      "seed": 3527,
+      "frame": 84,
+      "exposure": 0.5609999895095825,
+      "size": [
+        1920,
+        1080
+      ],
+      "engine": "CYCLES",
+      "view": "AgX",
+      "look": "AgX - Medium High Contrast",
+      "denoise": "OPENIMAGEDENOISE",
+      "mist": [
+        0.0,
+        2030.0,
+        "LINEAR"
+      ]
+    },
+    "files": [
+      "29409423aee4a15f7d6b733a5a3e996c8db35c900d6018ee178faf1cbb21b3fa",
+      "5ffec924b055ee99577b823c0945f9167e8304c20e6476cd7714e7b5c069ecba"
+    ],
+    "output": "7bfb64b7a440d57301e9ab237791e96aef9e76d9c39f0a9ec9b9bd54fbcdf603",
+    "note": "Identical sensor coordinates, no resizing. RGB differences indicate change only."
+  }
+}

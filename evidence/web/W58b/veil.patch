@@ -1,0 +1,36 @@
+diff --git a/web/src/shading.ts b/web/src/shading.ts
+index a71b778..4e59282 100644
+--- a/web/src/shading.ts
++++ b/web/src/shading.ts
+@@ -28 +28 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
+-      defines:bake?{HAS_PLATE:1,HAS_FILL:back?1:0,QUICK:light&&kind!==1?1:0}:{},vertexColors:true,side:T.DoubleSide,uniforms:{...uniforms,...override,uKind:{value:kind}},
++      defines:bake?{HAS_PLATE:1,HAS_FILL:back?1:0,IS_BANK:river&&back&&kind===0&&bake.detail?.name==='bridge'?1:0,QUICK:light&&kind!==1?1:0}:{},vertexColors:true,side:T.DoubleSide,uniforms:{...uniforms,...override,uKind:{value:kind}},
+@@ -149,0 +150,7 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
++        // The background in this canal has a measured blue veil. A dark foreground
++        // silhouette in its texel cannot be the radiant colour of a fogged wall.
++        #if IS_BANK == 1
++        bool underVeil(vec3 linearRGB){
++          return uvz.w>33.&&dot(linearRGB,vec3(.213,.715,.072))<.259*fog(uvz.w);
++        }
++        #endif
+@@ -171 +178,3 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
+-          if(inside&&gap<.017*farZ&&!blocked){
++          bool primary=inside&&gap<.017*farZ&&!blocked;
++          bool spill=false;
++          if(primary){
+@@ -173 +182,5 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
+-          }else{
++            #if IS_BANK == 1
++            spill=underVeil(lit);
++            #endif
++          }
++          if(!primary||spill){
+@@ -187,2 +200,2 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
+-              if(inside&&(local||gap>=.017*farZ)&&onSurface(coord,farZ,closest))lit=closest;
+-              else if(inside&&gap<.017*farZ)lit=textureLod(uPlate,coord.xy,uLevel).rgb;
++              if(inside&&(local||gap>=.017*farZ||spill)&&onSurface(coord,farZ,closest))lit=closest;
++              else if(!spill&&inside&&gap<.017*farZ)lit=textureLod(uPlate,coord.xy,uLevel).rgb;
+@@ -250,0 +264,3 @@ export function lightModel(root:T.Object3D,camera:T.PerspectiveCamera,river:bool
++          #if IS_BANK == 1
++          if(underVeil(art))mask=0.;
++          #endif

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191e1e">
+  <meta name="description" content="观止·山河。两处原创三维空间，一座雪后的皇城，一条雨中的江南水巷。浏览画面、影片和制作手记，或在浏览器里亲自移动机位。">
+  <title>观止·山河 | 雪落京华与烟雨江南</title>
+  <link rel="icon" type="image/svg+xml" href="./mark.svg">
+  <link rel="preload" as="image" href="./assets/snow/axis.webp" fetchpriority="high">
+  <link rel="preload" as="font" href="./plates/title.woff" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="./viewer.css">
+  <link rel="stylesheet" href="./folio.css">
+</head>
+<body>
+  <svg width="0" height="0" class="symbols" aria-hidden="true">
+    <defs>
+      <symbol id="i-arrow" viewBox="0 0 28 20"><path d="M1 10h25m-8-8 8 8-8 8"/></symbol>
+      <symbol id="i-out" viewBox="0 0 20 20"><path d="M4 16 16 4M4 4h12v12"/></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 2 9.3 5.4v9.2L12 22l-9.3-5.4V7.4L12 2Zm0 20V11.8m-9-4.4 9 4.4 9-4.4"/></symbol>
+      <symbol id="i-close" viewBox="0 0 20 20"><path d="M3 3l14 14M3 17 17 3"/></symbol>
+      <symbol id="i-play" viewBox="0 0 22 22"><path fill="currentColor" stroke="none" d="M6 3.5v15L19 11z"/></symbol>
+      <symbol id="i-split" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></symbol>
+    </defs>
+  </svg>
+  <a class="skip" href="#gallery">跳至静帧画廊</a>
+  <header class="mast">
+    <a class="identity" href="#start" aria-label="观止·山河 首页"><img src="./mark.svg" alt="" width="36" height="39"><span>观止<span class="dot">·</span>山河</span></a>
+    <nav id="links" aria-label="作品导航">
+      <a href="#gallery">画廊</a><a href="#film">短片</a><a href="#making">制作手记</a><a href="#workshop">技术与接入</a>
+      <a href="https://github.com/cvcingcvc-code/-guanzhi-worlds/tree/codex/snow-courtyard" target="_blank" rel="noopener">GitHub <svg aria-hidden="true"><use href="#i-out"/></svg></a>
+    </nav>
+    <button class="menu" type="button" aria-label="导航菜单" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
+  </header>
+  <main>
+    <section class="hero" id="start" aria-label="双景选卷">
+      <img class="cover" id="land" src="./assets/snow/axis.webp" width="1600" height="900" fetchpriority="high" alt="晨雾未散，雁群从承霁殿前掠过">
+      <div class="hero-base">
+        <div class="invitation">
+          <div aria-live="polite" aria-atomic="true">
+            <p class="prologue"><span id="volume">卷一</span><i></i><span id="latin" lang="en">SNOWFALL IN THE CAPITAL</span></p>
+            <h1 id="scene-name">雪落京华</h1>
+            <p id="scene-line">晨光越过重檐，朱门外落了一夜雪。</p>
+          </div>
+          <div class="actions">
+            <button type="button" class="enter" data-open="current"><svg aria-hidden="true"><use href="#i-box"/></svg>进入三维</button>
+            <button type="button" class="watch" data-film="reel"><span><svg aria-hidden="true"><use href="#i-play"/></svg></span>观看短片</button>
+          </div>
+        </div>
+        <button class="next" type="button" id="other" aria-label="切到烟雨江南">
+          <img src="./assets/river/stern.webp" alt="" width="148" height="84" decoding="async">
+          <span><small>换一景</small><strong>烟雨江南</strong></span>
+          <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+        </button>
+      </div>
+    </section>
+    <section class="folio" id="gallery" aria-labelledby="plates-title">
+      <div class="wrap">
+        <div class="folio-heading">
+          <div><p class="part">壹<span></span>静帧画廊</p><h2 id="plates-title">从宫阙到水巷</h2></div>
+          <div class="tabs" id="filters" role="group" aria-label="按场景筛选"><button aria-pressed="true" data-group="all">全部</button><button aria-pressed="false" data-group="snow">雪落京华</button><button aria-pressed="false" data-group="river">烟雨江南</button></div>
+        </div>
+        <div class="pictures" id="pictures"></div>
+        <noscript><img class="wide" alt="听雨桥与乌篷船" src="./assets/river/stern.webp"><p>启用 JavaScript 可移动机位、浏览十一幅画面和对比灰模。</p></noscript>
+      </div>
+    </section>
+    <section class="cinema" id="film" aria-labelledby="film-title">
+      <div class="wrap">
+        <div class="folio-heading"><div><p class="part">贰<span></span>镜头放映</p><h2 id="film-title">一场雪，一阵雨</h2></div><p class="sub" id="film-info"></p></div>
+        <button class="poster-play" id="screen" type="button" data-film="reel" aria-label="播放展示短片">
+          <img src="./plates/walking.webp" alt="青衣人撑伞走过覆雪的御桥" loading="lazy" width="1600" height="900">
+          <span><svg aria-hidden="true"><use href="#i-play"/></svg></span>
+        </button>
+        <div class="chapters" id="chapters" aria-label="镜头列表"></div>
+      </div>
+    </section>
+    <section class="making" id="making" aria-labelledby="study-title">
+      <div class="wrap">
+        <div class="folio-heading">
+          <div><p class="part">叁<span></span>制作手记</p><h2 id="study-title">先看灰模，再看光</h2></div>
+          <div class="tabs" id="models" role="group" aria-label="切换灰模"><button aria-pressed="true" data-study="axis">皇城</button><button aria-pressed="false" data-study="stern">水巷</button></div>
+        </div>
+        <div class="experiment">
+          <div class="compare">
+            <img id="art" alt="中轴精修画面" loading="lazy" src="./assets/snow/axis.webp" width="1600" height="900">
+            <img id="clay" alt="同机位早期灰模" loading="lazy" src="./plates/court-old.webp" width="1280" height="720">
+            <div class="guide"><span><svg aria-hidden="true"><use href="#i-split"/></svg></span></div>
+            <span class="side left" id="early">最初体块</span><span class="side right">完成画面</span>
+            <input type="range" id="divider" min="0" max="100" value="46" aria-label="左侧灰模覆盖比例">
+          </div>
+          <div class="observations">
+            <p class="lens" id="lens">76.38 mm</p>
+            <h3 id="study-name">一条中轴，三层石台</h3>
+            <p id="study-note">把光和颜色暂时拿走，先看宫门、三桥与石阶能不能把视线引到正殿。拖过檐口，可以看到筒瓦的起伏和暗处的一层层斗栱。</p>
+            <div class="choices" role="group" aria-label="对比阶段"><button data-step="old" aria-pressed="true">早期体块</button><button data-step="model" aria-pressed="false">精修灰模</button></div>
+            <div class="view-actions">
+              <button type="button" class="action-link" data-open="axis" id="trial" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-box"/></svg>进入三维</button>
+              <button type="button" class="action-link" id="process" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-play"/></svg>双景拆解 · 24 秒</button>
+            </div>
+          </div>
+        </div>
+        <div class="exploded">
+          <article>
+            <button type="button" class="object" data-study-image="joinery" aria-label="放大承霁殿明间拆解图"><img alt="正殿前檐一间，从石础往上到筒瓦" src="./plates/joinery.webp" width="806" height="1168" loading="lazy"></button>
+            <div><h3>一间殿</h3><p>从一对柱础开始，试装六扇隔扇。斗栱逐层挑出，板瓦汇水，筒瓦压住瓦缝。</p><a class="action-link" data-assembly="bay" href="./parts/?study=bay&amp;from=folio">转动明间 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><button class="action-link" data-study-image="snow-surface">看釉、漆与积雪 <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+          </article>
+          <article>
+            <button type="button" class="object" data-study-image="skiff" aria-label="放大乌篷船拆解图"><img alt="乌篷船的篾席、篷架、舱骨、船板和长橹" src="./plates/skiff.webp" width="924" height="998" loading="lazy"></button>
+            <div><h3>一叶舟</h3><p>在水面下接好船板，再落下舱骨与脚板。灯笼系在船头，弯弓撑起三段篷。</p><a class="action-link" data-assembly="boat" href="./parts/?study=boat&amp;from=folio">拆看篷船 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><button class="action-link" data-study-image="river-surface">看湿木与油篷 <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="tools" id="workshop" aria-labelledby="web-title">
+      <div class="wrap inside">
+        <div><p class="part">肆<span></span>技术与接入</p><h2 id="web-title">把画面带进网页</h2></div>
+        <div><p>六个机位分别从 Blender 工程导出两档模型。拖动时，浏览器重新绘制几何体，按遮挡关系选取光影。视点可在镜头附近移动。</p>
+          <p class="numbers" id="weights"></p>
+          <div class="manuals"><a href="./example.html">接入示例 <svg aria-hidden="true"><use href="#i-out"/></svg></a>
+          <a href="https://github.com/cvcingcvc-code/-guanzhi-worlds/blob/codex/snow-courtyard/docs/realtime.md" target="_blank" rel="noopener">性能与取舍 <svg aria-hidden="true"><use href="#i-out"/></svg></a>
+          <a href="https://github.com/cvcingcvc-code/-guanzhi-worlds/blob/codex/snow-courtyard/PROJECT_STATE.md" target="_blank" rel="noopener">工程与记录 <svg aria-hidden="true"><use href="#i-out"/></svg></a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><a class="identity" href="#start"><img src="./mark.svg" width="27" height="29" alt="">观止·山河</a><a href="./THIRD_PARTY.md">素材与许可</a><a href="#start">回到卷首 ↑</a></div></footer>
+  <dialog class="reader" aria-labelledby="page-title">
+    <div class="read-head"><h2 id="page-title"></h2><button id="exit" class="close" aria-label="关闭" autofocus><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div id="content"></div>
+    <div class="read-foot"><p id="context" aria-live="polite"></p>
+      <div id="turn"><button id="previous" aria-label="上一幅"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button><span id="counter"></span><button id="following" aria-label="下一幅"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+      <button id="see" class="enter" type="button"><svg aria-hidden="true"><use href="#i-box"/></svg>进入三维</button>
+    </div>
+  </dialog>
+  <script type="module" src="./folio.js"></script>
+</body>
+</html>

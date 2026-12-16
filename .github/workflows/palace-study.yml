@@ -1,0 +1,27 @@
+name: Palace study
+on:
+  push:
+    branches: ['codex/snow-courtyard']
+    paths: ['.github/workflows/palace-study.yml', 'remote/take.txt']
+permissions:
+  contents: write
+concurrency:
+  group: guanzhi-free-study
+  cancel-in-progress: false
+jobs:
+  render:
+    if: github.repository == 'cvcingcvc-code/-guanzhi-worlds' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify hosted machine and restore
+        run: bash remote/setup.sh
+      - name: Run Blender checks
+        run: bash remote/run.sh
+      - name: Preserve and read back evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash remote/save.sh

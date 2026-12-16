@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-15T19:25:57.355Z",
+  "browser": "156.0.8078.79",
+  "shot": "stern",
+  "platform": "webgl",
+  "quality": "light",
+  "width": 704,
+  "bundle": "8ba8372242ba313db943f30686f18fd126bf545587ef9aea7aa1e39fc1ae8ab7",
+  "glb": "da3d3936e0fe7b114bbb131d070d74e68bf21e38d3a9f5da3dcb9951d640da26",
+  "routes": {
+    "stern-front-light.webp": {
+      "path": "build/airmaps/J91/front-light.webp",
+      "old": "3ae0807172ab152a18bb013ec100b36492b506baedb9e8c0ccebf646345ff313",
+      "candidate": "1438139b35972079bbab8b8f476dfe8c78495f27df30c268fb6c3ef338ac501b",
+      "size": [
+        81422,
+        82640
+      ]
+    },
+    "stern-back-light.webp": {
+      "path": "build/airmaps/J91/back-light.webp",
+      "old": "e368d85835bda867489e3e50d97524ac76c2b3b9c4cf5de7d62cc4ddb21fd60b",
+      "candidate": "1113007083ee729703edfb81ef441ea7e633fc081a6b0687690f3b6e55f029c3",
+      "size": [
+        29504,
+        29398
+      ]
+    },
+    "stern-sky.webp": {
+      "path": "build/airmaps/J91/sky.webp",
+      "old": "4143cf2a1fd7b730b53e72e619277428b07b7fccd4042d35ac6a8e1a201d8f39",
+      "candidate": "4143cf2a1fd7b730b53e72e619277428b07b7fccd4042d35ac6a8e1a201d8f39",
+      "size": [
+        4874,
+        4874
+      ]
+    }
+  },
+  "passes": {
+    "old": {
+      "mid": {
+        "file": "old-mid.png",
+        "sha256": "dd653ba9f5c90788ce99013de49efe123bdf516f308b49a4e41257afb70d9d22",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "weather": 0.36,
+          "level": "light",
+          "engine": "webgl",
+          "triangles": 71248,
+          "width": 704,
+          "height": 396
+        }
+      },
+      "left": {
+        "file": "old-left.png",
+        "sha256": "963d8a5ef57bcf109ca4b3c972b7d32a6ac1183293e9b151ce14108ef6acc15a",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": -1,
+            "y": 0.62,
+            "z": 0.45
+          },
+          "weather": 0.36,
+          "level": "light",
+          "engine": "webgl",
+          "triangles": 71248,
+          "width": 704,
+          "height": 396
+        }
+      },
+      "right": {
+        "file": "old-right.png",
+        "sha256": "e5c9d26f316a4718b417d8de391929fed5baab0d9233393f037e3ee0cae22fc0",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": 1,
+            "y": -0.81,
+            "z": -0.86
+          },
+          "weather": 0.36,
+          "level": "light",
+          "engine": "webgl",
+          "triangles": 71248,
+          "width": 704,
+          "height": 396
+        }
+      }
+    },
+    "candidate": {
+      "mid": {
+        "file": "candidate-mid.png",
+        "sha256": "077f866cf59908b492c643179162949912fbef05405b181daef406d658f69dcf",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "weather": 0.36,
+          "level": "light",
+          "engine": "webgl",
+          "triangles": 71248,
+          "width": 704,
+          "height": 396
+        }
+      },
+      "left": {
+        "file": "candidate-left.png",
+        "sha256": "8ac372e1d4fe61458ec477a601f8cbcd3059d61dc4b94567470647a955939093",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": -1,
+            "y": 0.62,
+            "z": 0.45
+          },
+          "weather": 0.36,
+          "level": "light",
+          "engine": "webgl",
+          "triangles": 71248,
+          "width": 704,
+          "height": 396
+        }
+      },
+      "right": {
+        "file": "candidate-right.png",
+        "sha256": "74336c83052d4142b3f4aa2fc8d5904f095034d1148fde33f7644ae2a54c6b7f",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": 1,
+            "y": -0.81,
+            "z": -0.86
+          },
+          "weather": 0.36,
+          "level": "light",
+          "engine": "webgl",
+          "triangles": 71248,
+          "width": 704,
+          "height": 396
+        }
+      }
+    }
+  }
+}

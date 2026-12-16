@@ -1,0 +1,36 @@
+{
+  "region": [
+    568,
+    240,
+    108,
+    152
+  ],
+  "comparisons": [
+    {
+      "side": "left",
+      "screen_rgb_mae": 0.10047922405876951,
+      "crop_rgb_mae": 1.6526559454191032,
+      "crop_pixels": 16416,
+      "rgb_max_difference_gte_20": 516
+    },
+    {
+      "side": "mid",
+      "screen_rgb_mae": 0.001563934802571166,
+      "crop_rgb_mae": 0.026559454191033137,
+      "crop_pixels": 16416,
+      "rgb_max_difference_gte_20": 8
+    },
+    {
+      "side": "right",
+      "screen_rgb_mae": 0.0,
+      "crop_rgb_mae": 0.0,
+      "crop_pixels": 16416,
+      "rgb_max_difference_gte_20": 0
+    }
+  ],
+  "columns": "left mid right",
+  "rows": "previous candidate, current candidate",
+  "screen": "RGB8 display bytes",
+  "sha256": "27ebff9759102bee5afb92ab424f100ade03e4d33ed683f9e24b68a6a86e0760",
+  "reference": "481ed3911aaa1461638a1fa4c1f46c3140c8d54967610cfe526479c9e2eb3580"
+}

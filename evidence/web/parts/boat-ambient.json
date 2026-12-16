@@ -1,0 +1,159 @@
+{
+ "sha256": "715227e1ec8acc3f07ac590400bc3bea9144d574f65a16a2668db5131703c336",
+ "input": "96cc483055015c7f06f4d08ba185b848711b94764999dc37b314447124e1f104",
+ "radius_m": 0.18,
+ "offset_m": 0.0008,
+ "samples_sphere": 96,
+ "version": "4.5.17 LTS",
+ "groups": [
+  {
+   "name": "01 船壳与铆钉",
+   "unique": 49624,
+   "triangles": 27588,
+   "parts": {
+    "00-00.bin.ao": "56425941377daa44591e59d6ce761799723fd4f1f7ac28db2b1247060fa0630c",
+    "00-01.bin.ao": "f30a5554345d84c929ebe096536804083793e78f802816020284ede6647957ba",
+    "00-02.bin.ao": "777f7a64cbf5139de1f7dd8d23b2120436d68e4833db40042c4410be9773bcac",
+    "00-03.bin.ao": "c9149eadd2319dfcab068dd1f72f56b3a2b2ae58196eced22f4598ecd9f06165",
+    "00-04.bin.ao": "ddde32e4c38e6328a707e09058bbc5dac244bc96b2b748322e50dfc4f27637fb",
+    "00-05.bin.ao": "560a6f7fbdc59baec207a631953a541d17428a9b692796d68c1fc85364361cbb"
+   },
+   "percentiles": [
+    24.0,
+    70.0,
+    188.0,
+    255.0,
+    255.0
+   ]
+  },
+  {
+   "name": "02 舱骨与舷边",
+   "unique": 36936,
+   "triangles": 34864,
+   "parts": {
+    "01-00.bin.ao": "d7c0b84d5a2d173af57e2a64112f8ba943967f84add782825a75db1470c1f0ee",
+    "01-01.bin.ao": "b8c47053a52f81120daca66648f27bd986af6bc668ce47f204bca12d947544bd",
+    "01-02.bin.ao": "ccc188897615700cfae58b00622ff6bf9cb3774a2c976866fcf6b16c0916a025",
+    "01-03.bin.ao": "bb038860e234fba1df6a93c378c58d16fe28b784ad61962551db777e1d073eb7",
+    "01-04.bin.ao": "b293290323712ad6ec1caa64152062ce61867be49f2eb9c7608a5945df0aac43"
+   },
+   "percentiles": [
+    24.0,
+    26.0,
+    196.0,
+    255.0,
+    255.0
+   ]
+  },
+  {
+   "name": "03 脚板与横凳",
+   "unique": 14558,
+   "triangles": 13468,
+   "parts": {
+    "02-00.bin.ao": "c3535d51bc61e979315cb78017f3f1549d814ab70e9f8be041bcb0586dd6be73",
+    "02-01.bin.ao": "0b92e50a40b5afa38119b1db68b874f1a90d624bb243d5095a9b0617fd9fea02",
+    "02-02.bin.ao": "1c484364e40c7959ed3b61405ed706db9db32d4cdf554f21c2acdd7b2b6e1931",
+    "02-03.bin.ao": "5cba3c438ad86f21470b060c32d1d2aede06eb911e0cafd7bec90494ede4c22e",
+    "02-04.bin.ao": "bd39c8a30563b1639a3a759499baf795c9eb64863c50b6f3d542dad128c62f68",
+    "02-05.bin.ao": "9def324c72242ca9db573bc82c7eff8b9425a5825b28d3855454e591ade4ee5c",
+    "02-06.bin.ao": "00087126e49675aa635b57e6ef37817fd622fcad95f3ab5ab264cdb49c9d15e8",
+    "02-07.bin.ao": "c3c555b2b072791cddcffde5029a859d4bfe940119c497c489def1722a765cd8",
+    "02-08.bin.ao": "7a3aba635fbff1ffa864cea2486586c4fb834834f9e9d9cff3610954d3652fde"
+   },
+   "percentiles": [
+    24.0,
+    32.0,
+    144.0,
+    255.0,
+    255.0
+   ]
+  },
+  {
+   "name": "04 缆桩与提灯",
+   "unique": 9261,
+   "triangles": 11734,
+   "parts": {
+    "03-00.bin.ao": "27b94cc040e198483874269c3ecff939ad09ad7c3d166f36bb71af0f01694cd5",
+    "03-01.bin.ao": "05c8085568055592fce2316a77a2a45dd7de5d8646aec558fe03fe6b6b9c7e65",
+    "03-02.bin.ao": "5580adca201572ac75044c2d56b6ff44d00ea99b49b6a1464bba92fac130f0cd",
+    "03-03.bin.ao": "72792074b5caa73898791cd198e430213e1c188463634045e3503c64842714b2",
+    "03-04.bin.ao": "153bccca4f11ae7d145c5764023d96fe0466bd9bf445b535ee8cd4453ec5d1fe",
+    "03-05.bin.ao": "5ce6e7f4cb6d95f88de5d88396921ab193f3941fe89948599f72c96dd2960328",
+    "03-06.bin.ao": "7d54a979fd3cb939c2a72fbf8306145ab36282decf59f58b6adc8a61797a585a",
+    "03-07.bin.ao": "ddc9f04332fce917ff004e68af76ddf9e987e729b76a5150ee6dbe108bba65da",
+    "03-08.bin.ao": "015f4cb5f0abbfaf97c5f53462da716ac02ef603c6c09a3794a1809746d3095c",
+    "03-09.bin.ao": "671c4be801fac78d8c085f24615b9a67ecd564429f263d58f407903cce7c00ce",
+    "03-10.bin.ao": "e2c23ae4a184a1eb6debec6853a6dbb56778e54bd4188333d76ea55ca3d4a63f",
+    "03-11.bin.ao": "e85cb76ecc1309dd0c54d9289830080158414208e74057e8f8161555dfe52c3b"
+   },
+   "percentiles": [
+    24.0,
+    26.0,
+    224.0,
+    255.0,
+    255.0
+   ]
+  },
+  {
+   "name": "05 弯弓与系帘",
+   "unique": 37996,
+   "triangles": 67484,
+   "parts": {
+    "04-00.bin.ao": "96ffb053903b4fd05a27a7cb0f5328f06d0500d52371e6e136d862d08999dd01",
+    "04-01.bin.ao": "aec7d7b2bebc233ce299bfbb184780deb8e26b7f3615d39b97d6f848f8daf3e3",
+    "04-02.bin.ao": "47466a9d42c081d345fa3748cf3e2e603ba02e72bd18d70245ff3dbac7e511cf",
+    "04-03.bin.ao": "304b4dbdb9ecab905750d56facb7695c0b661445b83240f3968f1a0baf418c7d",
+    "04-04.bin.ao": "5692d66c7440aa9e305c9a06c92ca3d32202bf6fb1e4fb3391c33069d85ae966",
+    "04-05.bin.ao": "921694d5681cb309c56664f930bdb7b867733a4f435bf7160cb3caf39a109c91",
+    "04-06.bin.ao": "aa0dd20be7f58a3c28b08f07a5ca188c008ea1ff9f901d7e03a19fc6f2fefca4",
+    "04-07.bin.ao": "f26c8e6371185d5b42e101e1829ccc5abecdb699562ad0c17d5a3395937545cb"
+   },
+   "percentiles": [
+    24.0,
+    58.0,
+    208.0,
+    255.0,
+    255.0
+   ]
+  },
+  {
+   "name": "06 黑油篾席与里衬",
+   "unique": 10048,
+   "triangles": 17856,
+   "parts": {
+    "05-00.bin.ao": "7768c7fbee802574bbcebfe9944cedbcd78580abe51cdbba0968bfeeb2d779ae",
+    "05-01.bin.ao": "d299176b6da687ca531b2db9c24eb853f80c22331f62c75bf8bcfa5d5c252e40",
+    "05-02.bin.ao": "36f44082a13541de7d0cf668e5a567191132d9aab61414ac3a705056977cf32e",
+    "05-03.bin.ao": "ddc80bd18bc3eb64f997f25c3802ceda10b13998d427f8abd8fc22aa9261aa36",
+    "05-04.bin.ao": "27b9dde99cb617955d642a8154af2e18a77a45994f274084f921206501594dd8"
+   },
+   "percentiles": [
+    72.0,
+    250.0,
+    255.0,
+    255.0,
+    255.0
+   ]
+  },
+  {
+   "name": "07 长橹与舵枕",
+   "unique": 2108,
+   "triangles": 1936,
+   "parts": {
+    "06-00.bin.ao": "3295965dd5e4edb026e63d97c6e8beebb57e1e26696ba905d66742cd7badd126",
+    "06-01.bin.ao": "839d22b2deea9f0cfc26ff179a1fe190b5e6ba2330271f1e63a43c18737ec2bb",
+    "06-02.bin.ao": "7421f386f23e8e2fed7cf2b3d05e5962fc5b49646ffac06c4c8af1a0f4b650d0",
+    "06-03.bin.ao": "d7e913fadbecaec62d87734ba5caf1b1e147458447f579c62c6f2ca779e44f15",
+    "06-04.bin.ao": "48f35c879717530df017ad76853e877261c48663a5bbe5a75aac414c20f920ab",
+    "06-05.bin.ao": "cf367c932d6b68d6139df6e71c6652d63259f1f1b73176b6bbbc2eea3956f20f"
+   },
+   "percentiles": [
+    26.0,
+    66.0,
+    191.0,
+    255.0,
+    255.0
+   ]
+  }
+ ]
+}

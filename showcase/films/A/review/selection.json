@@ -1,0 +1,206 @@
+{
+  "movie_sha256": "897153b0afdac48fd8befbad1edd6fa5d7cc11652b9c5b7f51ed8c4cd1a79a8f",
+  "frames": [
+    {
+      "source": 1,
+      "time_s": 0.0,
+      "flags": []
+    },
+    {
+      "source": 25,
+      "time_s": 1.0,
+      "flags": []
+    },
+    {
+      "source": 37,
+      "time_s": 1.5,
+      "flags": []
+    },
+    {
+      "source": 50,
+      "time_s": 2.04167,
+      "flags": [
+        "brightness"
+      ]
+    },
+    {
+      "source": 62,
+      "time_s": 2.54167,
+      "flags": [
+        "local_motion"
+      ]
+    },
+    {
+      "source": 82,
+      "time_s": 3.375,
+      "flags": []
+    },
+    {
+      "source": 103,
+      "time_s": 4.25,
+      "flags": [
+        "delta"
+      ]
+    },
+    {
+      "source": 110,
+      "time_s": 4.54167,
+      "flags": [
+        "whole_motion"
+      ]
+    },
+    {
+      "source": 124,
+      "time_s": 5.125,
+      "flags": []
+    },
+    {
+      "source": 139,
+      "time_s": 5.75,
+      "flags": []
+    },
+    {
+      "source": 153,
+      "time_s": 6.33333,
+      "flags": []
+    },
+    {
+      "source": 168,
+      "time_s": 6.95833,
+      "flags": []
+    }
+  ],
+  "decoder": "ffmpeg, scale in_color_matrix=bt709 in_range=tv to full BGR 8-bit",
+  "local_peak": {
+    "movie_sha256": "897153b0afdac48fd8befbad1edd6fa5d7cc11652b9c5b7f51ed8c4cd1a79a8f",
+    "subject": "hotspot",
+    "index": null,
+    "columns": 4,
+    "cv2": "4.11.0",
+    "decoder": "ffmpeg, scale in_color_matrix=bt709 in_range=tv to full BGR 8-bit",
+    "cells": [
+      {
+        "frame": 58,
+        "xy": [
+          0.777734375,
+          0.717283950617284
+        ],
+        "crop_px": [
+          908,
+          453,
+          176,
+          126
+        ]
+      },
+      {
+        "frame": 59,
+        "xy": [
+          0.777734375,
+          0.717283950617284
+        ],
+        "crop_px": [
+          908,
+          453,
+          176,
+          126
+        ]
+      },
+      {
+        "frame": 60,
+        "xy": [
+          0.777734375,
+          0.717283950617284
+        ],
+        "crop_px": [
+          908,
+          453,
+          176,
+          126
+        ]
+      },
+      {
+        "frame": 61,
+        "xy": [
+          0.777734375,
+          0.717283950617284
+        ],
+        "crop_px": [
+          908,
+          453,
+          176,
+          126
+        ]
+      },
+      {
+        "frame": 62,
+        "xy": [
+          0.777734375,
+          0.717283950617284
+        ],
+        "crop_px": [
+          908,
+          453,
+          176,
+          126
+        ]
+      },
+      {
+        "frame": 63,
+        "xy": [
+          0.777734375,
+          0.717283950617284
+        ],
+        "crop_px": [
+          908,
+          453,
+          176,
+          126
+        ]
+      },
+      {
+        "frame": 64,
+        "xy": [
+          0.777734375,
+          0.717283950617284
+        ],
+        "crop_px": [
+          908,
+          453,
+          176,
+          126
+        ]
+      },
+      {
+        "frame": 65,
+        "xy": [
+          0.777734375,
+          0.717283950617284
+        ],
+        "crop_px": [
+          908,
+          453,
+          176,
+          126
+        ]
+      }
+    ]
+  },
+  "brightest_signed_tile_on_largest_shift": {
+    "frame": 50,
+    "source_xy": [
+      13,
+      7
+    ],
+    "signed_delta": -1.017187476158142,
+    "grid": [
+      16,
+      9
+    ]
+  },
+  "peak_indices_one_based": {
+    "local_motion": 62,
+    "whole_motion": 110,
+    "brightness": 50,
+    "delta": 103
+  }
+}

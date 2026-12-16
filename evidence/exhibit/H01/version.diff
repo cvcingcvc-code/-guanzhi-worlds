@@ -1,0 +1,67 @@
+--- scripts/panels.py
++++ scripts/panels.py
+@@ -2 +2 @@
+-import argparse,json
++import argparse
+@@ -5 +5 @@
+-from folio_layout import Book, SERIF, SANS, INK, TEAL, CINNABAR, LINE, DIM
++from folio_layout import Book, SERIF, SANS, INK, TEAL, CINNABAR, PAPER, LINE, DIM, DARK, BRASS
+@@ -16 +16 @@
+-         intro=['雁阵越过宫门，晴光顺着中轴落在殿前。','沿御道走近，重檐下的彩画与金线渐渐清晰。'],
++         intro=['雁阵越过宫门，晴光顺着中轴落在殿前。','沿御道走近，能看见重檐下的青绿和彩金。'],
+@@ -18 +18 @@
+-         subtitle='从城门到正殿，三座拱桥把雪地分成远近两重。',
++         subtitle='从城门到正殿，三座拱桥把雪地分成远近两重。',lens='76.38 mm',
+@@ -20 +20 @@
+-         views=[('snow/C/C-lantern.png','檐下灯','朱漆与炉铜'),('snow/E/C.png','御桥霏雪','湿石与灯影')],
++         views=[('snow/C/C-lantern.png','檐下灯','朱漆与炉铜'),('snow/E/C.png','御桥霏雪','灯影与薄冰')],
+@@ -24 +24 @@
+-         intro=['船灯从桥洞里探出来，橹尖把灯影拨开。','沿着河埠抬头，楼上晾着一方蓝印花布。'],
++         intro=['船灯先露出拱洞，橹尖又把灯影拨开。','沿着河埠抬头，楼上晾着一方蓝印花布。'],
+@@ -26,3 +26,3 @@
+-         subtitle='靠近水面看，桥拱框住远处的铺面，船尾连着近岸。',
+-         lines=['船身长约 6.12 米。杉板围拢成船壳，','舱骨支撑船板，篷弓托住涂过油的篾席。'],
+-         views=[('river/J83print/J-after.png','隔水问茶','紫砂与杯釉'),('river/J139Pprint/J-porcelain.png','水巷回望','花窗与粉墙')],
++         subtitle='靠近水面看，桥拱框住远处的铺面，船尾连着近岸。',lens='',
++         lines=['船身长约 6.12 米。外层杉板围着舱骨，篷弓','托住涂油的篾席。船头只留一盏灯和一筐橘子。'],
++         views=[('river/J83print/J-after.png','隔水问茶','杯口与茶烟'),('river/J139Pprint/J-porcelain.png','水巷回望','河埠与粉墙')],
+@@ -43 +42,0 @@
+-        accent=CINNABAR if n==1 else '236760'
+@@ -47 +46 @@
+-        self.block(M,155,W,2,accent)
++        self.block(M,155,W,2,CINNABAR)
+@@ -49 +48 @@
+-        self.lines(item['intro'],971,208,930,37,60,INK,SERIF)
++        self.lines(item['intro'],1050,213,850,35,57,DIM,SERIF)
+@@ -52,5 +51,2 @@
+-        self.text(item['headline'],M,1441,338,42,accent,SERIF,True)
+-        row,=[r for r in map(json.loads,hero.with_name('frames.jsonl').read_text().splitlines()) if r['image']==hero.name]
+-        self.block(338,1455,2,36,LINE)
+-        self.text(item['subtitle'],400,1447,1176,34,TEAL)
+-        self.text(f"{row['lens']:.2f} mm",1585,1453,RIGHT-1585,29,TEAL,align='right')
++        self.text(item['headline'],M,1441,338,42,CINNABAR,SERIF,True)
++        self.text(item['subtitle'],400,1450,1430,32,DIM)
+@@ -59,6 +54,0 @@
+-        labels=([('筒瓦',1714,248),('板瓦',1873,273),('斗栱',2071,283),('隔扇',2306,216),('石础',2497,260)],
+-                [('篾篷',1830,338),('篷弓',1930,337),('舱骨',2163,251),('船壳',2301,267)])[n-1]
+-        for word,y,end in labels:
+-            self.text(word,M,y-23,81,29,TEAL,bold=True)
+-            self.block(M+75,y,end-M-75,2,'BD8C69' if n==1 else '739A90')
+-            self.block(end-4,y-3,8,8,accent)
+@@ -66 +56 @@
+-        self.lines(item['lines'],840,1700,1064,38,59,INK)
++        self.lines(item['lines'],840,1700,1064,36,57,DIM)
+@@ -69,7 +59,6 @@
+-            center=((.35,.94),(.12,.23))[n-1][j]
+-            self.photo(PIX/path,x,1906,522,429,anchor=(center,.5),name=title,raw=True)
+-            self.text(title,x,2372,500,40,accent,SERIF,True)
+-            self.text(material,x,2440,500,34,TEAL)
+-        self.block(M,2619,W,2,accent)
+-        self.text('离线影像    /    Blender Cycles',M,2667,833,27,TEAL,bold=True)
+-        self.text('实时交互    /    Three.js',923,2667,RIGHT-923,27,TEAL,bold=True,align='right')
++            self.photo(PIX/path,x,1932,522,429,name=title,raw=True)
++            self.text(title,x,2398,500,40,CINNABAR,SERIF,True)
++            self.text(material,x,2472,500,31,TEAL)
++        self.block(M,2619,W,2,CINNABAR)
++        self.text('建筑    /    构件    /    材质',M,2667,833,27,TEAL,bold=True)
++        self.text('Blender    ·    Cycles    /    Three.js',923,2667,RIGHT-923,27,DIM,align='right')

@@ -1,0 +1,506 @@
+{
+  "name": "switch",
+  "metrics": {
+    "openState": {
+      "ok": true,
+      "elapsed": 6541.29999999702,
+      "phase": "ready",
+      "shot": "gallery",
+      "scene": "snow",
+      "quality": "light",
+      "level": "light",
+      "auto": true,
+      "paused": true,
+      "weather": 0.86,
+      "engine": "cpu",
+      "time": 0,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "milestones": {
+        "fetch": 2477.8000000044703,
+        "parseMesh": 2598.5,
+        "decodeMaps": 2829.2000000029802,
+        "prepareDepth": 5366.80000000447,
+        "setup": 5367.80000000447
+      },
+      "frames": 1,
+      "visible": true,
+      "width": 704,
+      "height": 396,
+      "bytes": 592872,
+      "calls": 12,
+      "triangles": 88028,
+      "raster": {
+        "reused": false,
+        "calls": 12,
+        "triangles": 88028,
+        "rasterBytes": 13697024,
+        "weatherPixels": 781,
+        "primary": 245446,
+        "neighbours": 3883,
+        "back": 9269,
+        "unlit": 18
+      },
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0,
+      "errors": []
+    },
+    "phases": {
+      "allowed": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "steps": [
+        [
+          "loading",
+          "snow",
+          "axis",
+          0
+        ],
+        [
+          "loading",
+          "snow",
+          "lantern",
+          0
+        ],
+        [
+          "loading",
+          "river",
+          "tea",
+          0
+        ],
+        [
+          "ready",
+          "river",
+          "tea",
+          298928
+        ],
+        [
+          "loading",
+          "river",
+          "tea",
+          0
+        ],
+        [
+          "ready",
+          "river",
+          "tea",
+          633904
+        ],
+        [
+          "ready",
+          "river",
+          "tea",
+          633904
+        ]
+      ],
+      "before": {
+        "phase": "ready",
+        "shot": "gallery",
+        "scene": "snow",
+        "quality": "light",
+        "level": "light",
+        "auto": true,
+        "paused": true,
+        "weather": 0.86,
+        "engine": "cpu",
+        "time": 0,
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "milestones": {
+          "fetch": 2477.8000000044703,
+          "parseMesh": 2598.5,
+          "decodeMaps": 2829.2000000029802,
+          "prepareDepth": 5366.80000000447,
+          "setup": 5367.80000000447
+        },
+        "frames": 1,
+        "visible": true,
+        "width": 704,
+        "height": 396,
+        "bytes": 592872,
+        "calls": 12,
+        "triangles": 88028,
+        "raster": {
+          "reused": false,
+          "calls": 12,
+          "triangles": 88028,
+          "rasterBytes": 13697024,
+          "weatherPixels": 781,
+          "primary": 245446,
+          "neighbours": 3883,
+          "back": 9269,
+          "unlit": 18
+        },
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      },
+      "race": [
+        false,
+        false,
+        true
+      ],
+      "changed": {
+        "phase": "ready",
+        "shot": "tea",
+        "scene": "river",
+        "quality": "light",
+        "level": "light",
+        "auto": true,
+        "paused": true,
+        "weather": 0.04,
+        "engine": "cpu",
+        "time": 0,
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "milestones": {
+          "fetch": 112.79999999701977,
+          "parseMesh": 394.29999999701977,
+          "decodeMaps": 1524.8999999985099,
+          "prepareDepth": 2320.10000000149,
+          "setup": 2320.2999999970198
+        },
+        "frames": 1,
+        "visible": true,
+        "width": 704,
+        "height": 396,
+        "bytes": 298928,
+        "calls": 12,
+        "triangles": 55674,
+        "raster": {
+          "reused": false,
+          "calls": 12,
+          "triangles": 55674,
+          "rasterBytes": 12648448,
+          "weatherPixels": 45,
+          "primary": 264677,
+          "neighbours": 3320,
+          "back": 12898,
+          "unlit": 101
+        },
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      },
+      "high": {
+        "phase": "ready",
+        "shot": "tea",
+        "scene": "river",
+        "quality": "standard",
+        "level": "standard",
+        "auto": true,
+        "paused": true,
+        "weather": 0.04,
+        "engine": "cpu",
+        "time": 0,
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "milestones": {
+          "fetch": 128.60000000149012,
+          "parseMesh": 134.79999999701977,
+          "decodeMaps": 374.1000000014901,
+          "prepareDepth": 3263.2999999970198,
+          "setup": 3263.7999999970198
+        },
+        "frames": 1,
+        "visible": true,
+        "width": 704,
+        "height": 396,
+        "bytes": 633904,
+        "calls": 12,
+        "triangles": 121114,
+        "raster": {
+          "reused": false,
+          "calls": 12,
+          "triangles": 121114,
+          "rasterBytes": 26542080,
+          "weatherPixels": 49,
+          "primary": 268772,
+          "neighbours": 2395,
+          "back": 9279,
+          "unlit": 86
+        },
+        "geometries": 0,
+        "textures": 0,
+        "programs": 0
+      },
+      "secondOK": true,
+      "simultaneous": [
+        "tea",
+        "lantern",
+        2,
+        1
+      ],
+      "early": false,
+      "limited": {
+        "x": 1,
+        "y": -1,
+        "z": 1
+      },
+      "next": 0
+    },
+    "before": {
+      "phase": "ready",
+      "shot": "lantern",
+      "scene": "snow",
+      "quality": "light",
+      "level": "light",
+      "auto": false,
+      "paused": true,
+      "weather": 0.13,
+      "engine": "cpu",
+      "time": 0,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "milestones": {
+        "fetch": 62.80000000447035,
+        "parseMesh": 65.60000000149012,
+        "decodeMaps": 190.80000000447035,
+        "prepareDepth": 1327.6000000014901,
+        "setup": 1327.8000000044703
+      },
+      "frames": 1,
+      "visible": true,
+      "width": 704,
+      "height": 396,
+      "bytes": 432440,
+      "calls": 11,
+      "triangles": 62091,
+      "raster": {
+        "reused": false,
+        "calls": 11,
+        "triangles": 62091,
+        "rasterBytes": 15073280,
+        "weatherPixels": 160,
+        "primary": 260979,
+        "neighbours": 3292,
+        "back": 6188,
+        "unlit": 13
+      },
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    "final": {
+      "phase": "destroyed",
+      "shot": "lantern",
+      "scene": "snow",
+      "quality": "light",
+      "level": "light",
+      "auto": false,
+      "paused": true,
+      "weather": 0.13,
+      "engine": "cpu",
+      "time": 0,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "milestones": {},
+      "frames": 1,
+      "visible": true,
+      "width": 704,
+      "height": 396,
+      "bytes": 0,
+      "calls": 0,
+      "triangles": 0,
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    "closed": true,
+    "children": 0
+  },
+  "requests": [
+    {
+      "path": "/probe.html",
+      "size": 316,
+      "cross": false
+    },
+    {
+      "path": "/viewer.css",
+      "size": 5218,
+      "cross": false
+    },
+    {
+      "path": "/index.js",
+      "size": 718102,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/gallery-front-light.webp",
+      "size": 99920,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/gallery-light.glb",
+      "size": 457360,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/gallery-back-light.webp",
+      "size": 35592,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/gallery.webp",
+      "size": 260980,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/axis-light.glb",
+      "size": 500320,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/axis-front-light.webp",
+      "size": 132086,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/axis-back-light.webp",
+      "size": 41384,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/flock.bin",
+      "size": 57934,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/lantern-light.glb",
+      "size": 287588,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/lantern-front-light.webp",
+      "size": 85612,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/lantern-back-light.webp",
+      "size": 29152,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/lantern-detail-light.webp",
+      "size": 30088,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/tea-light.glb",
+      "size": 240924,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/tea-front-light.webp",
+      "size": 40242,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/tea-back-light.webp",
+      "size": 17762,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/tea.webp",
+      "size": 91516,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/tea.glb",
+      "size": 457204,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/tea-front.webp",
+      "size": 133670,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/tea-back.webp",
+      "size": 43030,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/lantern-detail-light.webp",
+      "size": 30088,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/lantern.webp",
+      "size": 196870,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/lantern-back-light.webp",
+      "size": 29152,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/axis-front.webp",
+      "size": 484758,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/axis-back.webp",
+      "size": 117104,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/axis.webp",
+      "size": 323630,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/axis.glb",
+      "size": 1290552,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/lantern-front.webp",
+      "size": 296426,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/lantern-back.webp",
+      "size": 78890,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/lantern-detail.webp",
+      "size": 81604,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/lantern.glb",
+      "size": 707192,
+      "cross": false
+    }
+  ],
+  "otherOrigin": []
+}

@@ -1,0 +1,50 @@
+{
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "three": "187",
+  "source": "cd182bea6f3e8f12872ebfa4f2699e6f61750fe384b5be85cfa1d4e53bcabb21",
+  "width": 1024,
+  "height": 576,
+  "shader": "layered",
+  "shots": [
+    {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "image": "mid.png",
+      "calls": 12,
+      "triangles": 263622
+    },
+    {
+      "p": [
+        -0.89,
+        0.47,
+        0.43
+      ],
+      "image": "left.png",
+      "calls": 12,
+      "triangles": 263622
+    },
+    {
+      "p": [
+        0.89,
+        -0.64,
+        -0.69
+      ],
+      "image": "right.png",
+      "calls": 12,
+      "triangles": 263622
+    }
+  ],
+  "browser": "156.0.8078.79",
+  "asset": "axis.glb",
+  "argv": [
+    "web/assets/snow/axis.glb",
+    "build/W07",
+    "layered",
+    "1024",
+    "showcase/stills/snow/Aprint/A-rise.png",
+    "build/radiance/S85B/radiance.png"
+  ]
+}

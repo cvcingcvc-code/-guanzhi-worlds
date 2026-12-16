@@ -1,0 +1,54 @@
+{
+  "project": "S82",
+  "asset": "21d4927c81fcbe09ea3812537c8870e4b79c52a33b3c35841e03ddbae088d4c6",
+  "frame": 84,
+  "camera": "C-lantern",
+  "eye": [
+    -32.595645904541016,
+    -28.305965423583984,
+    12.70932388305664
+  ],
+  "rotation": [
+    1.5239022970199585,
+    -8.781648119793317e-08,
+    -1.0865600109100342
+  ],
+  "focal_mm": 30.72800064086914,
+  "input_image": "c2b87a93248eac4b8c72ee73a95dfac275d6032d4fae14ba1b748a2dc631ebb4",
+  "scale": 0.8,
+  "omitted": [
+    "lantern",
+    "ice",
+    "censer",
+    "balustrade"
+  ],
+  "source": "evidence/web/light/S82rail",
+  "version": null,
+  "grade": null,
+  "pillow": "13.0.0",
+  "libwebp": "1.6.0",
+  "files": {
+    "back": {
+      "size": [
+        1024,
+        576
+      ],
+      "q": 90,
+      "bytes": 78890,
+      "sha256": "c2d3ea12ec5b1952819378a0b3cdf9d8f4fc5c5a347042cdd9ef69ad28cf95ca",
+      "mean_absolute_error": 1.7731,
+      "p99": 10
+    },
+    "back-light": {
+      "size": [
+        688,
+        387
+      ],
+      "q": 82,
+      "bytes": 29152,
+      "sha256": "895ea65b797ad1eaf23d34038933587b230d7254ce10f1918bea52de3ff51bbb",
+      "mean_absolute_error": 2.5955,
+      "p99": 14
+    }
+  }
+}

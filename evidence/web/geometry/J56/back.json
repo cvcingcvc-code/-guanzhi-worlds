@@ -1,0 +1,106 @@
+{
+  "project": "J56",
+  "asset": "4f671ea3838968396d2419777b9fa40f679d98f5f45efc2624763eb861354232",
+  "frame": 84,
+  "camera": "J-stern",
+  "eye": [
+    3.305999994277954,
+    -14.430000305175781,
+    1.774999976158142
+  ],
+  "rotation": [
+    1.5852619409561157,
+    1.0677575268402961e-08,
+    0.19279995560646057
+  ],
+  "focal_mm": 24.855998992919922,
+  "input_image": "35f4beceb16bba23b9b674609c96e3596762bc24cc7721d25a0d827e9cc09a1c",
+  "scale": 0.8,
+  "omitted": [
+    "boat",
+    "willow",
+    "lantern",
+    "wares",
+    "arcade"
+  ],
+  "source": "build/radiance/J56B",
+  "version": "R02",
+  "grade": {
+    "mix": 0.4,
+    "gate": 20.0,
+    "limit": 8.0,
+    "protection": 0.71,
+    "curves": [
+      [
+        2,
+        11,
+        32,
+        60,
+        101,
+        158,
+        209,
+        243,
+        255
+      ],
+      [
+        4,
+        16,
+        39,
+        71,
+        114,
+        166,
+        211,
+        241,
+        254
+      ],
+      [
+        7,
+        20,
+        43,
+        77,
+        121,
+        168,
+        208,
+        235,
+        249
+      ]
+    ],
+    "centre": [
+      0.451,
+      0.476
+    ],
+    "corners": 0.181,
+    "saturation": 0.885,
+    "warm": [
+      1.045,
+      1.006,
+      0.978
+    ]
+  },
+  "pillow": "13.0.0",
+  "libwebp": "1.6.0",
+  "files": {
+    "back": {
+      "size": [
+        1088,
+        612
+      ],
+      "q": 90,
+      "bytes": 86042,
+      "sha256": "a60e99dcc6e68384ba4fc090c18e46b3214d719cc868065ac7e298f3fe432d07",
+      "mean_absolute_error": 1.6474,
+      "p99": 10
+    },
+    "back-light": {
+      "size": [
+        688,
+        387
+      ],
+      "q": 82,
+      "bytes": 29504,
+      "sha256": "e368d85835bda867489e3e50d97524ac76c2b3b9c4cf5de7d62cc4ddb21fd60b",
+      "mean_absolute_error": 2.3694,
+      "p99": 13
+    }
+  }
+}

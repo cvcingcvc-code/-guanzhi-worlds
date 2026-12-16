@@ -1,0 +1,224 @@
+{
+  "browser": "156.0.8078.79",
+  "options": {
+    "width": 704,
+    "shot": "stern",
+    "quality": "light",
+    "test": "weather"
+  },
+  "info": {
+    "ok": true,
+    "elapsed": 16573.10000000149,
+    "phase": "ready",
+    "shot": "stern",
+    "scene": "river",
+    "quality": "light",
+    "level": "light",
+    "auto": false,
+    "paused": true,
+    "weather": 0.36,
+    "engine": "webgl",
+    "time": 0,
+    "pose": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "milestones": {
+      "fetch": 2027.3999999985099,
+      "parseMesh": 2158.60000000149,
+      "decodeMaps": 2287.89999999851,
+      "prepareDepth": 6083.89999999851,
+      "setup": 6084.5
+    },
+    "frames": 1,
+    "visible": true,
+    "width": 704,
+    "height": 396,
+    "bytes": 515106,
+    "calls": 15,
+    "triangles": 70038,
+    "geometries": 15,
+    "textures": 6,
+    "programs": 5,
+    "errors": []
+  },
+  "frames": [
+    {
+      "name": "mid",
+      "phase": "ready",
+      "shot": "stern",
+      "scene": "river",
+      "quality": "light",
+      "level": "light",
+      "auto": false,
+      "paused": true,
+      "weather": 0,
+      "engine": "webgl",
+      "time": 0,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "milestones": {
+        "fetch": 2027.3999999985099,
+        "parseMesh": 2158.60000000149,
+        "decodeMaps": 2287.89999999851,
+        "prepareDepth": 6083.89999999851,
+        "setup": 6084.5
+      },
+      "frames": 3,
+      "visible": true,
+      "width": 704,
+      "height": 396,
+      "bytes": 515106,
+      "calls": 14,
+      "triangles": 69342,
+      "geometries": 15,
+      "textures": 6,
+      "programs": 5,
+      "glError": 0,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "name": "left",
+      "phase": "ready",
+      "shot": "stern",
+      "scene": "river",
+      "quality": "light",
+      "level": "light",
+      "auto": false,
+      "paused": true,
+      "weather": 0.48,
+      "engine": "webgl",
+      "time": 0,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "milestones": {
+        "fetch": 2027.3999999985099,
+        "parseMesh": 2158.60000000149,
+        "decodeMaps": 2287.89999999851,
+        "prepareDepth": 6083.89999999851,
+        "setup": 6084.5
+      },
+      "frames": 5,
+      "visible": true,
+      "width": 704,
+      "height": 396,
+      "bytes": 515106,
+      "calls": 15,
+      "triangles": 70130,
+      "geometries": 15,
+      "textures": 6,
+      "programs": 5,
+      "glError": 0,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "name": "right",
+      "phase": "ready",
+      "shot": "stern",
+      "scene": "river",
+      "quality": "light",
+      "level": "light",
+      "auto": false,
+      "paused": true,
+      "weather": 1,
+      "engine": "webgl",
+      "time": 0,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "milestones": {
+        "fetch": 2027.3999999985099,
+        "parseMesh": 2158.60000000149,
+        "decodeMaps": 2287.89999999851,
+        "prepareDepth": 6083.89999999851,
+        "setup": 6084.5
+      },
+      "frames": 7,
+      "visible": true,
+      "width": 704,
+      "height": 396,
+      "bytes": 515106,
+      "calls": 15,
+      "triangles": 70420,
+      "geometries": 15,
+      "textures": 6,
+      "programs": 5,
+      "glError": 0,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    }
+  ],
+  "destroy": {
+    "phase": "destroyed",
+    "shot": "stern",
+    "scene": "river",
+    "quality": "light",
+    "level": "light",
+    "auto": false,
+    "paused": true,
+    "weather": 1,
+    "engine": "webgl",
+    "time": 0,
+    "pose": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "milestones": {},
+    "frames": 7,
+    "visible": true,
+    "width": 704,
+    "height": 396,
+    "bytes": 0,
+    "calls": 0,
+    "triangles": 0,
+    "geometries": 0,
+    "textures": 0,
+    "programs": 0
+  },
+  "requests": [
+    {
+      "path": "/probe.html",
+      "size": 316,
+      "cross": false
+    },
+    {
+      "path": "/viewer.css",
+      "size": 5218,
+      "cross": false
+    },
+    {
+      "path": "/index.js",
+      "size": 705563,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/stern-front-light.webp",
+      "size": 81422,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/stern-light.glb",
+      "size": 404180,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/stern-back-light.webp",
+      "size": 29504,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/stern.webp",
+      "size": 206450,
+      "cross": false
+    }
+  ]
+}

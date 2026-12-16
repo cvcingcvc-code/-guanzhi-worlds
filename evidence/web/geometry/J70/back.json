@@ -1,0 +1,110 @@
+{
+  "project": "J70",
+  "asset": "bf92da05ea61463b260f64cc7a1231d01c4c3dbd1df36566a29c74a7ce408d9f",
+  "frame": 84,
+  "camera": "J-archway",
+  "eye": [
+    -2.4201250076293945,
+    -7.131750106811523,
+    1.2359999418258667
+  ],
+  "rotation": [
+    1.619869351387024,
+    1.4923314139991817e-08,
+    -0.26978570222854614
+  ],
+  "focal_mm": 25.874399185180664,
+  "input_image": "61b0f0265c42d707bcc0ae4bd3c1ec749c3461c2a7152d467b97d5023b0cea5a",
+  "scale": 0.8,
+  "omitted": [
+    "boat",
+    "willow",
+    "lantern",
+    "wares"
+  ],
+  "source": "build/radiance/J70",
+  "version": "R04",
+  "grade": {
+    "mix": 0.409,
+    "gate": 19.0,
+    "limit": 8.0,
+    "protection": 0.675,
+    "curves": [
+      [
+        4,
+        15,
+        35,
+        64,
+        104,
+        159,
+        211,
+        243,
+        255
+      ],
+      [
+        6,
+        19,
+        43,
+        75,
+        116,
+        167,
+        211,
+        241,
+        254
+      ],
+      [
+        11,
+        25,
+        48,
+        81,
+        121,
+        165,
+        207,
+        234,
+        250
+      ]
+    ],
+    "centre": [
+      0.55,
+      0.568
+    ],
+    "corners": 0.157,
+    "saturation": 0.898,
+    "warm": [
+      1.066,
+      1.034,
+      1.007
+    ],
+    "wood": [
+      18.2,
+      10.44,
+      7.1
+    ]
+  },
+  "pillow": "13.0.0",
+  "libwebp": "1.6.0",
+  "files": {
+    "back": {
+      "size": [
+        1024,
+        576
+      ],
+      "q": 90,
+      "bytes": 75482,
+      "sha256": "677ecfe26c5732289f98320c3da942f99005d9c5709016096a18fa2a790baa88",
+      "mean_absolute_error": 1.6384,
+      "p99": 9
+    },
+    "back-light": {
+      "size": [
+        688,
+        387
+      ],
+      "q": 82,
+      "bytes": 27630,
+      "sha256": "d52f5040ace1c11dea9cb9ca81383f2946aa2aafa2a466a79b540fcf9429ab9a",
+      "mean_absolute_error": 2.301,
+      "p99": 12
+    }
+  }
+}

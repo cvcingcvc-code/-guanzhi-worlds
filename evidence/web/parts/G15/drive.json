@@ -1,0 +1,93 @@
+{
+  "browser": "156.0.8078.79",
+  "source": {
+    "main.js": "78e56f3c6cbeb17c2a92afd548b1a54e7bc5f435f981705c4ac718bfb370cbcb",
+    "studio.js": "eaaea56e10397cf8f58564897b8c62d809d9eaa4e25068445048188c9568db90",
+    "index.html": "fee5eda09e4b500a06609d86fa7ddeb067a91d88a860411a7f5d5ce5c0a39559",
+    "parts.css": "8239dd7f0017921971e5c2a8d07fa9e42fde8cb55d37d64e76f3a833adda04be",
+    "assets/studio.bin": "42b796a8df6d21cc8d260ca5f69e83ac2f6ae97eeab777903e404b02429bd5a6",
+    "assets/boat.glb": "f82527accc93fb70c39769c882706300b42504f2f4b54783d5fe16f916716acb",
+    "assets/bay.glb": "f2548e33081cb397e10957e35bd7543161ea1de580ee3bb415caff5caa5db4f1"
+  },
+  "choice": "auto",
+  "engine": "cpu",
+  "reverse": {
+    "view": {
+      "key": "bay",
+      "frame": 7,
+      "selected": null,
+      "mode": "color",
+      "moving": 0,
+      "yaw": -3.4452709083471866,
+      "pitch": 0.7102818577149039,
+      "zoom": 1.4858693175513897,
+      "panX": -0.11023450887552813,
+      "panY": 0,
+      "width": 1294,
+      "height": 950
+    },
+    "sha256": "f52bad1b37e2ffeb924a3937df3fe4e7dc84b0a0e6231b5f06f6746199ff2ad7"
+  },
+  "pause": {
+    "key": "bay",
+    "frame": 13,
+    "selected": null,
+    "mode": "color",
+    "moving": 0,
+    "yaw": -0.5920006446753119,
+    "pitch": 0.20628185771490395,
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "width": 1294,
+    "height": 950
+  },
+  "loaded": [
+    "/index.html",
+    "/parts.css",
+    "/mark.svg",
+    "/main.js",
+    "/studio.js",
+    "/title.woff",
+    "/assets/studio.bin",
+    "/mark.svg",
+    "/assets/bay.glb",
+    "/assets/boat.glb",
+    "/mark.svg"
+  ],
+  "ribs": {
+    "view": {
+      "key": "boat",
+      "frame": 7,
+      "selected": 1,
+      "mode": "color",
+      "moving": 0,
+      "yaw": 2.03444387909367,
+      "pitch": 0.34753975358768496,
+      "zoom": 1.25,
+      "panX": 0,
+      "panY": 0,
+      "width": 1294,
+      "height": 950
+    },
+    "sha256": "316b477c066959dda9ba2077ed03e473935e0c3e596c2c7ec28a9aa09c3276de"
+  },
+  "grey": {
+    "view": {
+      "key": "boat",
+      "frame": 7,
+      "selected": null,
+      "mode": "clay",
+      "moving": 0,
+      "yaw": 1.5707963267948966,
+      "pitch": 0,
+      "zoom": 1,
+      "panX": 0,
+      "panY": 0,
+      "width": 1294,
+      "height": 950
+    },
+    "sha256": "d4b215972615d84324a08aeb4c5928fc8abf432745ede021b7cf12c44afa744f"
+  },
+  "errors": []
+}

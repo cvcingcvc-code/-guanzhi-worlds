@@ -1,0 +1,78 @@
+{
+  "args": [
+    "build/J71",
+    "J-after",
+    "--id",
+    "J71",
+    "--revision",
+    "71",
+    "--width",
+    "640",
+    "--samples",
+    "6",
+    "--bounces",
+    "3",
+    "--sky",
+    "brook",
+    "--base",
+    "J50",
+    "--station",
+    "-8.28",
+    "--save",
+    "--frames",
+    "84"
+  ],
+  "scene": "J71 · 烟雨江南",
+  "blender": "4.5.17 LTS",
+  "build": "2f5ec98689b8",
+  "settings": {
+    "revision": 71,
+    "fps": 24,
+    "grey": false,
+    "sky": "brook",
+    "weather": {
+      "key": "Brook",
+      "sky": [
+        0.213,
+        0.319,
+        0.377
+      ],
+      "elevation": 27.63,
+      "azimuth": -30.87,
+      "direct": [
+        1.0,
+        0.709,
+        0.428
+      ],
+      "power": 2.784,
+      "size": 13.07,
+      "EV": 0.561,
+      "high": [
+        0.088,
+        0.179,
+        0.273
+      ],
+      "horizon": [
+        0.954,
+        0.88,
+        0.753
+      ],
+      "depth": 0.01854,
+      "roll": 49.66,
+      "veil": [
+        0.356,
+        0.569,
+        0.636
+      ]
+    },
+    "cut": 5.86,
+    "station": -8.28,
+    "base": "J50",
+    "source_sha256": "05d3482a9082cf1262d93150121b6dcd562a1d2632fc97075f57f1a25a5f6810"
+  },
+  "sha256": "6a1d8c85f058529ecc73134c9df863133628d9f85bcef8c072b926f9e2588d2e",
+  "bytes": 57435233,
+  "reopened": true,
+  "external_files": 0,
+  "build_seconds": 21.862
+}

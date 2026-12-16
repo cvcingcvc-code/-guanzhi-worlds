@@ -1,0 +1,329 @@
+{
+  "name": "input",
+  "metrics": {
+    "mounted": {
+      "ok": true,
+      "elapsed": 2510.10000000149,
+      "phase": "ready",
+      "shot": "tea",
+      "scene": "river",
+      "quality": "auto",
+      "level": "light",
+      "auto": false,
+      "paused": true,
+      "weather": 1,
+      "engine": "cpu",
+      "time": 0,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "milestones": {
+        "fetch": 447.6000000014901,
+        "parseMesh": 474.5,
+        "decodeMaps": 538.2999999970198,
+        "prepareDepth": 850.8999999985099,
+        "setup": 851.5
+      },
+      "frames": 1,
+      "visible": true,
+      "width": 704,
+      "height": 396,
+      "bytes": 298928,
+      "calls": 12,
+      "triangles": 55674,
+      "raster": {
+        "reused": false,
+        "calls": 12,
+        "triangles": 55674,
+        "rasterBytes": 14876672,
+        "weatherPixels": 3384,
+        "primary": 264547,
+        "neighbours": 3643,
+        "back": 13028,
+        "unlit": 107
+      },
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0,
+      "errors": []
+    },
+    "drag": {
+      "phase": "ready",
+      "shot": "tea",
+      "scene": "river",
+      "quality": "auto",
+      "level": "light",
+      "auto": false,
+      "paused": true,
+      "weather": 1,
+      "engine": "cpu",
+      "time": 0,
+      "pose": {
+        "x": 1,
+        "y": 0.7006578947368421,
+        "z": 0
+      },
+      "milestones": {
+        "fetch": 447.6000000014901,
+        "parseMesh": 474.5,
+        "decodeMaps": 538.2999999970198,
+        "prepareDepth": 850.8999999985099,
+        "setup": 851.5
+      },
+      "frames": 8,
+      "visible": true,
+      "width": 704,
+      "height": 396,
+      "bytes": 298928,
+      "calls": 12,
+      "triangles": 55674,
+      "raster": {
+        "reused": false,
+        "calls": 12,
+        "triangles": 55674,
+        "rasterBytes": 14876672,
+        "weatherPixels": 3342,
+        "primary": 255690,
+        "neighbours": 7850,
+        "back": 18143,
+        "unlit": 673
+      },
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    "dry": {
+      "phase": "ready",
+      "shot": "tea",
+      "scene": "river",
+      "quality": "auto",
+      "level": "light",
+      "auto": false,
+      "paused": true,
+      "weather": 0,
+      "engine": "cpu",
+      "time": 0,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "milestones": {
+        "fetch": 447.6000000014901,
+        "parseMesh": 474.5,
+        "decodeMaps": 538.2999999970198,
+        "prepareDepth": 850.8999999985099,
+        "setup": 851.5
+      },
+      "frames": 10,
+      "visible": true,
+      "width": 704,
+      "height": 396,
+      "bytes": 298928,
+      "calls": 3,
+      "triangles": 19798,
+      "raster": {
+        "reused": true,
+        "calls": 3,
+        "triangles": 19798,
+        "rasterBytes": 14876672,
+        "weatherPixels": 0,
+        "primary": 264674,
+        "neighbours": 3282,
+        "back": 12895,
+        "unlit": 106
+      },
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    "moved": {
+      "phase": "ready",
+      "shot": "tea",
+      "scene": "river",
+      "quality": "auto",
+      "level": "light",
+      "auto": true,
+      "paused": true,
+      "weather": 0,
+      "engine": "cpu",
+      "time": 2.399834,
+      "pose": {
+        "x": 0.14234288641634688,
+        "y": 0.07907713545391856,
+        "z": 0.22063369150801135
+      },
+      "milestones": {
+        "fetch": 447.6000000014901,
+        "parseMesh": 474.5,
+        "decodeMaps": 538.2999999970198,
+        "prepareDepth": 850.8999999985099,
+        "setup": 851.5
+      },
+      "frames": 22,
+      "visible": true,
+      "width": 704,
+      "height": 396,
+      "bytes": 298928,
+      "calls": 11,
+      "triangles": 55674,
+      "raster": {
+        "reused": false,
+        "calls": 11,
+        "triangles": 55674,
+        "rasterBytes": 14876672,
+        "weatherPixels": 0,
+        "primary": 262683,
+        "neighbours": 4693,
+        "back": 14466,
+        "unlit": 123
+      },
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    "fs": true,
+    "sizes": [
+      [
+        680,
+        680,
+        680
+      ],
+      [
+        390,
+        390,
+        390
+      ],
+      [
+        352,
+        352,
+        352
+      ],
+      [
+        320,
+        320,
+        320
+      ],
+      [
+        288,
+        288,
+        288
+      ]
+    ],
+    "before": {
+      "phase": "ready",
+      "shot": "tea",
+      "scene": "river",
+      "quality": "auto",
+      "level": "light",
+      "auto": true,
+      "paused": true,
+      "weather": 0,
+      "engine": "cpu",
+      "time": 2.399834,
+      "pose": {
+        "x": 0.14234288641634688,
+        "y": 0.07907713545391856,
+        "z": 0.22063369150801135
+      },
+      "milestones": {
+        "fetch": 447.6000000014901,
+        "parseMesh": 474.5,
+        "decodeMaps": 538.2999999970198,
+        "prepareDepth": 850.8999999985099,
+        "setup": 851.5
+      },
+      "frames": 24,
+      "visible": true,
+      "width": 704,
+      "height": 396,
+      "bytes": 298928,
+      "calls": 11,
+      "triangles": 55674,
+      "raster": {
+        "reused": false,
+        "calls": 11,
+        "triangles": 55674,
+        "rasterBytes": 14876672,
+        "weatherPixels": 0,
+        "primary": 262683,
+        "neighbours": 4693,
+        "back": 14466,
+        "unlit": 123
+      },
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    "final": {
+      "phase": "destroyed",
+      "shot": "tea",
+      "scene": "river",
+      "quality": "auto",
+      "level": "light",
+      "auto": true,
+      "paused": true,
+      "weather": 0,
+      "engine": "cpu",
+      "time": 2.399834,
+      "pose": {
+        "x": 0.14234288641634688,
+        "y": 0.07907713545391856,
+        "z": 0.22063369150801135
+      },
+      "milestones": {},
+      "frames": 24,
+      "visible": true,
+      "width": 704,
+      "height": 396,
+      "bytes": 0,
+      "calls": 0,
+      "triangles": 0,
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    "closed": true,
+    "children": 0
+  },
+  "requests": [
+    {
+      "path": "/probe.html",
+      "size": 316,
+      "cross": false
+    },
+    {
+      "path": "/viewer.css",
+      "size": 5218,
+      "cross": false
+    },
+    {
+      "path": "/index.js",
+      "size": 719437,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/tea-light.glb",
+      "size": 240924,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/tea-front-light.webp",
+      "size": 40242,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/tea-back-light.webp",
+      "size": 17762,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/tea.webp",
+      "size": 91516,
+      "cross": false
+    }
+  ],
+  "otherOrigin": []
+}

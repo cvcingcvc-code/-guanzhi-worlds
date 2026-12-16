@@ -1,0 +1,325 @@
+{
+  "date": "2026-12-15T22:10:50.993Z",
+  "browser": "156.0.8078.79",
+  "shot": "stern",
+  "platform": "cpu",
+  "quality": "standard",
+  "width": 1216,
+  "bundle": "6709d621e231424aa1e64244f3525a21beb9c622f51c75747f870e4cb1a65049",
+  "glb": "d8da8533a5ad2ac53da1cd66f753127526ee97427debcdccc23959f72d5809e5",
+  "routes": {
+    "stern.glb": {
+      "path": "build/W72geo/J133/fine.glb",
+      "old": "d8da8533a5ad2ac53da1cd66f753127526ee97427debcdccc23959f72d5809e5",
+      "candidate": "7947668d68629a4a552ba9379196da91dbee6814025c61346afbefd65edfe027",
+      "size": [
+        1094788,
+        1102804
+      ],
+      "originalMesh": {
+        "project": "J91",
+        "source": "f7b49df9e12acb767ca01d6304d04a0322b8209720da54222328cf173625fbfa",
+        "camera": {
+          "name": "J-stern",
+          "matrix": [
+            [
+              0.981471598148346,
+              0.0027716371696442366,
+              0.1915876716375351,
+              3.305999994277954
+            ],
+            [
+              -1.0677575268402961e-8,
+              0.9998953938484192,
+              -0.014465109445154667,
+              1.774999976158142
+            ],
+            [
+              -0.19160771369934082,
+              0.01419709250330925,
+              0.981368899345398,
+              14.430000305175781
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "mm": 31.06999969482422,
+          "sensor": 36,
+          "focus": 11.024794578552246,
+          "clip": [
+            0.08299999684095383,
+            350
+          ],
+          "frame": 84
+        },
+        "quality": "fine",
+        "range": [
+          0.89,
+          0.415,
+          1.064
+        ],
+        "triangles": 215249
+      },
+      "candidateMesh": {
+        "project": "J133",
+        "source": "87074880788141006ea490db385c4500be915386111a0be20d36c850a8315d49",
+        "camera": {
+          "name": "J-stern",
+          "matrix": [
+            [
+              0.981471598148346,
+              0.0027716371696442366,
+              0.1915876716375351,
+              3.305999994277954
+            ],
+            [
+              -1.0677575268402961e-8,
+              0.9998953938484192,
+              -0.014465109445154667,
+              1.774999976158142
+            ],
+            [
+              -0.19160771369934082,
+              0.01419709250330925,
+              0.981368899345398,
+              14.430000305175781
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "mm": 31.06999969482422,
+          "sensor": 36,
+          "focus": 11.024794578552246,
+          "clip": [
+            0.08299999684095383,
+            350
+          ],
+          "frame": 84
+        },
+        "quality": "fine",
+        "range": [
+          0.89,
+          0.415,
+          1.064
+        ],
+        "triangles": 217209
+      }
+    },
+    "stern-front.webp": {
+      "path": "build/edgemaps/J133/front.webp",
+      "old": "fe78313daf02b38a1c1170e7a757eae230a30dc30e1165341a9e5f97f3eb69f0",
+      "candidate": "947e38d4e4f1df45e7608220abc3ad5822a81f198859a3fefb00ef1e3959e247",
+      "size": [
+        287446,
+        287430
+      ]
+    },
+    "stern-back.webp": {
+      "path": "build/edgemaps/J133/back.webp",
+      "old": "73ec2e613b1c93fef4adbf2b9d248b496920af376734a7997d4e666feaa1e977",
+      "candidate": "b4ccae51a9e6e0d7df54f2f98407737b0da04080a40001dfaef60f2b0938d684",
+      "size": [
+        81782,
+        80876
+      ]
+    },
+    "stern-detail.webp": {
+      "path": "build/edgemaps/J133/detail/back.webp",
+      "old": "079cab8b56d4f6867c34f23b6b2039d8279e310273be42e354c3a9a7273220f0",
+      "candidate": "cc1eb4e541bd62f1bde36735630c51bfc9938b91a4184d486c9efeec5c456869",
+      "size": [
+        86772,
+        86850
+      ]
+    }
+  },
+  "variant": "032c8cb10aa35ff42d036d88edf3f9352c64e2e87f8aab4171afd6df825e4c95",
+  "passes": {
+    "old": {
+      "mid": {
+        "file": "old-mid.png",
+        "sha256": "f5919f676ee6309c3859cb034afdf812e0e8c324083728a72d8196c138658d93",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "weather": 0.36,
+          "level": "standard",
+          "engine": "cpu",
+          "width": 1216,
+          "height": 684
+        },
+        "raster": {
+          "reused": true,
+          "calls": 4,
+          "triangles": 85016,
+          "rasterBytes": 47185920,
+          "weatherPixels": 2980,
+          "primary": 704894,
+          "neighbours": 21329,
+          "back": 37974,
+          "unlit": 368
+        },
+        "drawnTriangles": 85016
+      },
+      "left": {
+        "file": "old-left.png",
+        "sha256": "522a4714d4f4326c1aa1ee9866e136eaa6d7c7bac0f99dcd8e5bf20acdcc6d87",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": -1,
+            "y": 0.62,
+            "z": 0.45
+          },
+          "weather": 0.36,
+          "level": "standard",
+          "engine": "cpu",
+          "width": 1216,
+          "height": 684
+        },
+        "raster": {
+          "reused": true,
+          "calls": 4,
+          "triangles": 85016,
+          "rasterBytes": 47185920,
+          "weatherPixels": 3063,
+          "primary": 631364,
+          "neighbours": 61678,
+          "back": 73479,
+          "unlit": 15149
+        },
+        "drawnTriangles": 85016
+      },
+      "right": {
+        "file": "old-right.png",
+        "sha256": "2fe74287adecb656acca59128f38561be815695f5a34824d84d79a3d02ee555b",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": 1,
+            "y": -0.81,
+            "z": -0.86
+          },
+          "weather": 0.36,
+          "level": "standard",
+          "engine": "cpu",
+          "width": 1216,
+          "height": 684
+        },
+        "raster": {
+          "reused": true,
+          "calls": 4,
+          "triangles": 85016,
+          "rasterBytes": 47185920,
+          "weatherPixels": 2369,
+          "primary": 646536,
+          "neighbours": 48605,
+          "back": 57183,
+          "unlit": 9607
+        },
+        "drawnTriangles": 85016
+      }
+    },
+    "candidate": {
+      "mid": {
+        "file": "candidate-mid.png",
+        "sha256": "b1b0fae43d5673fd96f781ae5b4da1d78ab97c51c181318caac09bd210df7b25",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "weather": 0.36,
+          "level": "standard",
+          "engine": "cpu",
+          "width": 1216,
+          "height": 684
+        },
+        "raster": {
+          "reused": true,
+          "calls": 4,
+          "triangles": 85026,
+          "rasterBytes": 47251456,
+          "weatherPixels": 2980,
+          "primary": 704813,
+          "neighbours": 21295,
+          "back": 38023,
+          "unlit": 386
+        },
+        "drawnTriangles": 85026
+      },
+      "left": {
+        "file": "candidate-left.png",
+        "sha256": "7014f93bf58a9cd4ec415f3fd26162e43c60df93b3093a89f1504d74d679d980",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": -1,
+            "y": 0.62,
+            "z": 0.45
+          },
+          "weather": 0.36,
+          "level": "standard",
+          "engine": "cpu",
+          "width": 1216,
+          "height": 684
+        },
+        "raster": {
+          "reused": true,
+          "calls": 4,
+          "triangles": 85026,
+          "rasterBytes": 47251456,
+          "weatherPixels": 3063,
+          "primary": 631254,
+          "neighbours": 60830,
+          "back": 75236,
+          "unlit": 14370
+        },
+        "drawnTriangles": 85026
+      },
+      "right": {
+        "file": "candidate-right.png",
+        "sha256": "bce0c2d39a815e2685941b76811f955203f969e9500c4420ea2d6485bd48c7be",
+        "settings": {
+          "time": 0,
+          "pose": {
+            "x": 1,
+            "y": -0.81,
+            "z": -0.86
+          },
+          "weather": 0.36,
+          "level": "standard",
+          "engine": "cpu",
+          "width": 1216,
+          "height": 684
+        },
+        "raster": {
+          "reused": true,
+          "calls": 4,
+          "triangles": 85026,
+          "rasterBytes": 47251456,
+          "weatherPixels": 2369,
+          "primary": 646537,
+          "neighbours": 48420,
+          "back": 62020,
+          "unlit": 4929
+        },
+        "drawnTriangles": 85026
+      }
+    }
+  }
+}

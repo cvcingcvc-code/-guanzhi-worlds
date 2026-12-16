@@ -1,0 +1,93 @@
+{
+  "model": "90583a0669fd013154451fefdbdf3ffb9e0738d35784ba694bfc1c1c84dd0eff",
+  "original_model": "33b75307082979033af2ca5e82b215bede8c6fb58f00571e83c9d91f352dde1f",
+  "profile": "R02",
+  "matched": {
+    "image": "J-weir.png",
+    "camera": "J-weir",
+    "eye": [
+      5.4670000076293945,
+      21.832000732421875,
+      1.590999960899353
+    ],
+    "rotation": [
+      1.6046226024627686,
+      -1.0882114054311387e-07,
+      2.5681233406066895
+    ],
+    "lens": 30.56100082397461,
+    "shift": [
+      0.0,
+      0.0
+    ],
+    "frame": 84,
+    "size": [
+      3840,
+      2160
+    ],
+    "exposure": 0.5609999895095825,
+    "view": "AgX",
+    "look": "AgX - Medium High Contrast",
+    "mist": [
+      0.0,
+      2030.0,
+      "LINEAR"
+    ],
+    "samples": 36,
+    "seed": 3527,
+    "bounces": 4,
+    "denoise": "OPENIMAGEDENOISE",
+    "engine": "CYCLES",
+    "device": "CPU",
+    "threads": 4
+  },
+  "reference2160": "4a4c29ea87b2f43946d8aa0d6763879a2267b6f997232e73d03c436926426758",
+  "still2160": "2cb0b689dadd7969f7cabebaf1ca6c73c9248ab91b6300213023c02dc9921718",
+  "columns": [
+    "J132P",
+    "J149P"
+  ],
+  "rows_xywh": [
+    [
+      "听雨桥",
+      880,
+      596,
+      536,
+      284
+    ],
+    [
+      "舟子",
+      2124,
+      932,
+      536,
+      352
+    ],
+    [
+      "两手与舷侧",
+      2100,
+      1191,
+      536,
+      326
+    ],
+    [
+      "橹尖",
+      2660,
+      1720,
+      536,
+      308
+    ]
+  ],
+  "rendering": [
+    {
+      "raw": "8a8c33ff208b3cfb9cdd5b3822a771b8f80dc1eb32482e44e0e1520383721e7f",
+      "seconds": 8360.131,
+      "rss": 5545.97
+    },
+    {
+      "raw": "f951d480099bf13c3806acff6357392e284bff19c38ac740477997707e6a37e1",
+      "seconds": 1166.441,
+      "rss": 5718.82
+    }
+  ],
+  "sheet": "55d823a964201b510bdd9ef5be3f88740818e256488539d4cfca74a2744fe419"
+}

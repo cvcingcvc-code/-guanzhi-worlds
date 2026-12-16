@@ -1,0 +1,83 @@
+{
+  "scene": "J56 · 烟雨江南",
+  "input_sha256": "4f671ea3838968396d2419777b9fa40f679d98f5f45efc2624763eb861354232",
+  "blender": "4.5.17 LTS",
+  "build": "2f5ec98689b8",
+  "camera": "J-stern",
+  "materials": 128,
+  "seed": 3527,
+  "samples": 12,
+  "frames": [
+    155
+  ],
+  "width": 1280,
+  "rect": [
+    320,
+    0,
+    448,
+    192
+  ],
+  "argv": [
+    "checkpoints/J56.blend",
+    "build/K02",
+    "--frames",
+    "155",
+    "--crop",
+    "320",
+    "0",
+    "448",
+    "192",
+    "--width",
+    "1280",
+    "--samples",
+    "12",
+    "--premix"
+  ],
+  "dof": true,
+  "settings": {
+    "revision": 56,
+    "fps": 24,
+    "grey": false,
+    "sky": "brook",
+    "weather": {
+      "key": "Brook",
+      "sky": [
+        0.213,
+        0.319,
+        0.377
+      ],
+      "elevation": 27.63,
+      "azimuth": -30.87,
+      "direct": [
+        1.0,
+        0.709,
+        0.428
+      ],
+      "power": 2.784,
+      "size": 13.07,
+      "EV": 0.561,
+      "high": [
+        0.088,
+        0.179,
+        0.273
+      ],
+      "horizon": [
+        0.954,
+        0.88,
+        0.753
+      ],
+      "depth": 0.01854,
+      "roll": 49.66,
+      "veil": [
+        0.356,
+        0.569,
+        0.636
+      ]
+    },
+    "cut": 5.86,
+    "station": 0,
+    "base": "J50",
+    "source_sha256": "05d3482a9082cf1262d93150121b6dcd562a1d2632fc97075f57f1a25a5f6810",
+    "dolly": "J-stern"
+  }
+}
