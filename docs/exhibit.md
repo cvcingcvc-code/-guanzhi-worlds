@@ -27,3 +27,20 @@ python3 scripts/panel_proof.py build/paper-review
 ```
 
 展板沿用[答辩导出环境](defense.md)。页面采用浅纸底，四周留白，不含印厂专用出血和裁切标。图中说明是模型的设计尺寸。拆解图分层距离不代表实际安装间隙，不用于施工。
+
+## 一橹近岸 · 原大检查
+
+[原始 3840 × 2160](../showcase/exhibit/J132P/J-weir.png)从 [J132P](snapshots/J132P.json) 恢复，沿用第 84 帧、30.561 mm、36 采样、4 次反弹、关闭快门模糊，原生渲染。用原片相同的 [R02](../showcase/exhibit/J132Pprint/receipt.json) 输出[印片](../showcase/exhibit/J132Pprint/J-weir.png)。[四处局部](../evidence/exhibit/J132P/detail.json)左边是原 1080p 仅为并排放大，右边为此次 2160p 不缩放的取样。
+
+![桥名、蓝布、舟子和橹尖](../evidence/exhibit/J132P/detail.png)
+
+从水面看到桥后，暗的船帮和背光墙面沿河道右岸连成一片。蓝印花布多了弯折的细白边，斗笠经纬、蓑草尾端和橹尖碎光都比放大旧片清楚。桥名旁边两道石线的转角偏直，舟子眼睑和眉形都像短划，胡须与衣领在阴影里粘成一块。先保留这版原件并另做局部检查。色差记录包含采样、降噪和缩放差异。
+
+~~~bash
+scripts/cloud.sh scripts/plates.py checkpoints/J132P.blend build/weir --mode beauty --frame 84 --width 3840 --samples 36 --bounces 4 --no-blur
+scripts/cloud.sh scripts/finish.py build/weir build/weir-print R02 --still
+scripts/cloud.sh scripts/verify_print.py build/weir build/weir-print build/weir-print/receipt.json
+scripts/cloud.sh scripts/exhibit_detail.py J132P build/weir-review
+~~~
+
+最后一行复核仓库中已存的两个尺寸，前三行是独立重渲。
