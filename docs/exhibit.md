@@ -44,3 +44,18 @@ scripts/cloud.sh scripts/exhibit_detail.py J132P build/weir-review
 ~~~
 
 最后一行复核仓库中已存的两个尺寸，前三行是独立重渲。
+
+## 万重宫阙 · 原大检查
+
+复开 [S85](snapshots/S85.json)，沿用 40 采样、4 次反弹、同一相机、同一光照的第 84 帧。独立出 [3840 × 2160 原片](../showcase/exhibit/S85/A-rise.png) 与 [T05 印片](../showcase/exhibit/S85print/A-rise.png)。[记录](../evidence/exhibit/S85/detail.json)核实源工程、成像设置和两套印片，各取四处局部。左为原 1080p 等比例放大，右为 2160p 原大取样。
+
+![雁翼、正殿、御阶与宫门](../evidence/exhibit/S85/detail.png)
+
+雁行头颈和暗色翼端保留，远处的瓦垄穿过薄雪。正檐看得见金边、门扇格心与灯穗，阶中云纹浮雕的背光面能连起来读。暗门仍压在画面下沿，能分辨券石和门内侧金点。最远的山墙、树杈和翼尖细节仍由薄雾或有限像素收去，保留这些层次，不作全局锐化。
+
+~~~bash
+scripts/cloud.sh scripts/plates.py checkpoints/S85.blend build/axis4k --mode beauty --frame 84 --width 3840 --samples 40 --bounces 4 --no-blur
+scripts/cloud.sh scripts/finish.py build/axis4k build/axis4k-print T05 --still
+scripts/cloud.sh scripts/verify_print.py build/axis4k build/axis4k-print build/axis4k-print/receipt.json
+scripts/cloud.sh scripts/exhibit_detail.py S85 build/axis4k-review
+~~~
