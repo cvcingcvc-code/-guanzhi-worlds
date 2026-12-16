@@ -35,17 +35,44 @@ def inspect(name,root):
         actions[part]=dict(name=action.action.name,slot=action.action_slot.identifier,poses=list(keys.key_blocks.keys()))
     if (actions['蓑衣内胎']!=actions['蓑脚'] or actions['膝褶']!=actions['短褐']):
         raise ValueError('Different timing functions')
+    extra={}
+    if name=='J149P':
+        settings=json.loads(sc['settings'])
+        if (settings['source_sha256']!=catalog()['J132P'][0]['sha256'] or sc.camera.name!='J-weir'
+            or not sc.objects['摇橹 · 原把手'].hide_render or sc.objects['摇橹 · 把手'].hide_render
+            or sc.objects['摇橹 · 把手'].parent!=sc.objects['摇橹 · 支点']):
+            raise ValueError('Unexpected landing version or grip parent')
+        detail=settings['detail']
+        names=['舟子 · 箬笠',*detail['head']['parts'],detail['wicker']]
+        objects=[sc.objects[k] for k in names]
+        for ob in objects:
+            keys=ob.data.shape_keys
+            ac=keys.animation_data
+            if ob.hide_render or ob.parent!=light.parent:raise ValueError(ob.name)
+            actions[ob.name]=dict(name=ac.action.name,slot=ac.action_slot.identifier,poses=list(keys.key_blocks.keys()))
+            if actions[ob.name]!=actions[names[0]]:raise ValueError('Changed driver '+ob.name)
+        for fix in ['舟子 · 头巾与布靴','听雨桥 · 合拢石题额']:
+            if not any(m.type=='MASK' and m.show_render and m.invert_vertex_group for m in sc.objects[fix].modifiers):
+                raise ValueError('Disabled mask '+fix)
+        samples=[]
+        for f in range(1,169):
+            sc.frame_set(f)
+            weights=[tuple(k.value for k in ob.data.shape_keys.key_blocks[1:]) for ob in objects]
+            if len(set(weights))!=1:raise ValueError('Out of phase at '+str(f))
+            samples.append(weights[0])
+        if any(max(seq)<.9 for seq in zip(*samples)):raise ValueError('Incomplete excursion')
+        extra=dict(parts=names,actuation=samples,grip=detail['palm'],crown=detail['bridge'])
     save(root/'scull.json',contact)
     save(root/'lamp.json',dict(input_sha256=record['sha256'],**trace))
     return dict(project=name,sha256=record['sha256'],camera=sc.camera.name,actions=actions,
                 evidence={key:sha(root/(key+'.json')) for key in ['mantle','lamp','scull']},
                 lamp_contacts=trace['contact_count'],lamp_slab_frames=trace['inside_slab'],
-                frames=row['frames'],min_inward_m=row['min_inward_m'],passed=True)
+                **extra,frames=row['frames'],min_inward_m=row['min_inward_m'],passed=True)
 
 
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('name',choices=['J132H','J132P'])
+    cli.add_argument('name',choices=['J132H','J132P','J149P'])
     cli.add_argument('out',type=Path)
     args=cli.parse_args()
     data=inspect(args.name,args.out)

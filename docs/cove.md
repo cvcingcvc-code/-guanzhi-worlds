@@ -587,3 +587,16 @@ scripts/cloud.sh scripts/landing_print.py build/proof144 evidence/exhibit/landin
 scripts/cloud.sh scripts/river.py build/print149 J-weir --base J132P --revision 149 --id J149P --station -16.573 --frames 84 --width 896 --samples 10 --bounces 4 --save
 scripts/cloud.sh scripts/landing_print.py build/grip-proof evidence/exhibit/landing/U148-hand evidence/exhibit/landing/U149-hand
 ~~~
+
+### J149P · 从仓库独立恢复
+
+[工程记录](snapshots/J149P.json) · [小幅全景](../evidence/exhibit/landing/J149P/J-weir.png) · [完整开合](../evidence/exhibit/landing/qa/landing.json) · [接触](../evidence/exhibit/landing/qa/scull.json) · [衣袖](../evidence/exhibit/landing/qa/mantle.json) · [灯面](../evidence/exhibit/landing/qa/lamp.json)
+
+从独立对象库取回新件和基底，解出 177,293,550 字节。再从工作区恢复，逐字节对上本次保存工程的解压内容。168 帧内，面部、短须和竹篾的形态键与原笠各时点权重相等。手随支点移动，记录两只手与两侧袖口最近采样间距的最大值为 3.602 毫米以内，橹柄净距大于 101 毫米。两臂上段无样本穿过蓑衣内胎，最小内侧间距约 4.15 毫米。船尾补光的发光面扫过石券时未碰到桥。检查限于选定的表面和时点，不证明指腹或每根草纤维存在物理接触。工程中的旧头、胡须、手掌和卷线均可找回。
+
+~~~bash
+python3 scripts/restore.py J149P
+mkdir -p build/print-motion
+scripts/cloud.sh scripts/mantle_qa.py checkpoints/J149P.blend build/print-motion/mantle.json --check
+scripts/cloud.sh scripts/landing_qa.py J149P build/print-motion
+~~~
