@@ -96,3 +96,16 @@ scripts/cloud.sh scripts/cut_project.py build/fresh-editor build/fresh-timeline
 scripts/cloud.sh scripts/cut_project.py build/fresh-editor build/second-read --check
 cmp build/fresh-timeline/edit.json build/second-read/edit.json
 ~~~
+
+### 原样恢复剪辑文件
+
+用同一份脚本分别新建两次工程，保存后的工程摘要分别以 `29787974`、`e53de209` 开头。两份回执除了工程摘要，11 个片段、33 帧解码、RGB 摘要、时间点、声音和时间格都一致。为能找到第一次保存的原件，将工程和四张题字与转场图单独保存为[剪辑归档](../showcase/films/edit/guanzhi-edit.zip)，883,395 字节。[清单](../showcase/films/edit/archive.json)列出原件和保存方式。影片与声音复用仓库内七个文件。
+
+在新目录从这个小包与七份媒体恢复，时间线原件、媒体与标题共 12 个文件的摘要都对上。重新用 Blender 回读，完整回执和时间格与首次保存时逐字节相同。作品包已自带这些文件，只有单独取出剪辑时才需要下面的命令。
+
+~~~bash
+python3 scripts/edit_archive.py build/editor
+scripts/cloud.sh scripts/cut_project.py build/editor build/editor-check --check
+cmp showcase/films/edit/edit.json build/editor-check/edit.json
+cmp showcase/films/edit/timeline.jpg build/editor-check/timeline.jpg
+~~~
