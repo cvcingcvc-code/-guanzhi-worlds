@@ -71,7 +71,7 @@ def apply(sc,opts,shots,base,signature):
     old=settings['revision']
     if old<30 or old>opts.revision or settings['grey'] or sc.name.split(' ')[0]!=base:
         raise ValueError((sc.name,base,old))
-    if 140<=opts.revision<=144 or (base=='J132P' and opts.revision==132):
+    if 140<=opts.revision<=149 or (base=='J132P' and opts.revision==132):
         if (base!='J132P' or sc.camera.name!='J-weir' or opts.shots!=[sc.camera.name]
                 or settings['station']!=opts.station or opts.sky not in (None,settings['sky'])):
             raise ValueError('Expected the saved landing camera and station')

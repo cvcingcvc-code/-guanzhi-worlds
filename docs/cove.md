@@ -561,3 +561,29 @@ scripts/cloud.sh scripts/air_prints.py build/arc-check --series eaves
 scripts/cloud.sh scripts/river.py build/check144 J-weir --base J132P --revision 144 --id J144P --station -16.573 --frames 84 --width 3840 --samples 16 --bounces 4 --crop 2176 944 416 336
 scripts/cloud.sh scripts/landing_print.py build/proof144 evidence/exhibit/landing/U140base build/check144
 ~~~
+
+## 听雨桥与握橹 · J145–J149
+
+保持 J132P 的相机、站位、曝光、构图、雨雾和底材。莲纹自行画出，以几何起伏生成石面高光和阴影，桥字仍用原题额。保留原网格，改作可关闭的遮罩或在渲染中隐藏。对比都用第 84 帧、同一裁切坐标、同一种子和 R02。查看图时按 1:1 像素看小样。放大检查另渲三倍线性画幅的局部。
+
+![左旧题额与右莲纹](../evidence/exhibit/landing/U145pick/print.png)
+
+- J145。桥额的双圈像缠在表面的线，接点多棱，形制重复上方漏圈。先将题额八组旧卷线从倒角前遮掉，以嵌进石面的莲瓣和卷草替代。桥名读得清，花瓣有明暗两面。外侧卷草切口突兀，花底悬空，题额外框和花纹缺少联系。
+- J146。先解决浮雕与石座的关系，卷端收圆，下侧回叶托住花底，两道浅线沿石座内缘转弯。[原大对照](../evidence/exhibit/landing/U146pick/print.png)里，花丛在石上收成独立的小格，边沿仍略齐。保留右侧的处理。
+
+![左旧笠，右为竹篾与固定箍线](../evidence/exhibit/landing/U147pick/print.png)
+
+- J147。蓑衣的密度远高于笠面，空格内像整片塑料，帽沿如一根光管。优先在原 72 段笠面上穿入横纵细篾，再于骨条处扎紧。材质过渡好转，近看四圈一束的箍线过于均匀，笠缘显厚，湿意弱。
+- J148。先拆齐整的浅色封边。保留大骨条节距，给绕线不同圈数、倾角与紧度，少量深色旧篾和几颗垂在下沿的水珠交错。[局部](../evidence/exhibit/landing/U148pick/print.png)里轮廓轻了。水珠在该尺寸只留小点。它们是静态细节，随帽子运动。
+- J149。原手指齐长，指根直接截断，拇指藏进橹里。[三倍线性画幅局部](../evidence/exhibit/landing/U149hand/print.png)看得最清楚。用橹轴的法平面定义握姿，按持握处半径绕入四指，指间改变长度、粗细和关节处转角，再从掌侧引出下托的拇指。[原大](../evidence/exhibit/landing/U149pick/print.png)能看见手由上向下合拢和下方的拇指。放大后仍有少量关节高光，指甲与皮肤纹路简化。
+
+### 第十一次南岸复盘
+
+![原手与按橹轴制作的手](../evidence/exhibit/landing/U149hand/print.png)
+
+采用 J146 的桥刻、J148 的笠面与 J149 的握姿。三种细节都要在印刷画面中回看。舟子承担引导视线的作用，靠暖木和冷布之间的颜色过渡，保留脸在帽檐下的阴影。单列展板工程 J149P。影片、网页所用的六条轨道和十二份原工程保留。形体沿用了已有关节设置，需要再次检查整段握姿、脚底和衣袖。
+
+~~~bash
+scripts/cloud.sh scripts/river.py build/print149 J-weir --base J132P --revision 149 --id J149P --station -16.573 --frames 84 --width 896 --samples 10 --bounces 4 --save
+scripts/cloud.sh scripts/landing_print.py build/grip-proof evidence/exhibit/landing/U148-hand evidence/exhibit/landing/U149-hand
+~~~

@@ -50,6 +50,9 @@ def mask_parts(ob,drop):
 def apply(sc,rev):
     record={}
     if rev>=140:record['head']=sculpt(sc,rev)
+    if rev>=145:record["bridge"]=lotus(sc,rev)
+    if rev>=147:record["wicker"]=wicker(sc,rev)
+    if rev>=149:record["palm"]=palms(sc,rev)
     return record
 
 
@@ -318,3 +321,196 @@ def whiskers(tint,hair,tone,rev):
                   point(front(.81*y,-156)-4,s*y*.81,rng.uniform(-178,-158))]
             whiskers.tube(path,[.0009,.0027,.002,.00019],color(),6)
     return [accompany(whiskers,'鬓角与颏须'),accompany(accent,'髭须与唇形')]
+
+
+def lotus(sc,rev):
+    from .moon import SPAN
+    original=sc.objects['听雨桥 · 合拢石题额']
+    removed=mask_parts(original,lambda vs:len(vs)==114)
+    if removed!=912:raise ValueError(('Crown course changed',removed))
+    with bpy.context.temp_override(object=original,active_object=original):
+        bpy.ops.object.modifier_move_to_index(modifier=original.modifiers[-1].name,index=0)
+    if original.modifiers[0].type!='MASK':raise ValueError('Mask must precede bevel')
+    g=original.users_collection[0]
+    stone,border,dark,dry=[bpy.data.materials['桥石 · '+label] for label in ('鱼肚','浅黛','潮青','霜白')]
+    mesh=Mesh()
+    for s in (-1,1):
+        out=Y*s
+        for j in (-1,1):
+            # Local x runs from the title to the end, z upwards. The old spiral
+            # lay entirely proud of the plane. Bed the leaves in the stone.
+            p=V((.916*j,SPAN+(1.445-.04+.116)*s,3.738))
+            def at(x,z,r):return p+X*(j*x*.001)+Z*(z*.001)+out*(r*.001)
+            def leaf(x,z,end,h,bend,width,high,mat):
+                length=sqrt(end**2+h**2)
+                u,w=end/length,h/length
+                rows=[]
+                for i in range(21):
+                    t=i/20
+                    v=sin(pi*t)**.8
+                    row=[]
+                    for k in range(13):
+                        q=k/6-1
+                        a=bend*sin(pi*t)+q*width*v*(.74+.56*t)
+                        depth=-1+(high+1)*v*(1-.95*abs(q)**1.4)
+                        row.append(at(x+t*end-a*w,z+t*h+a*u,depth))
+                    rows.append(row)
+                mesh.strip(rows[::s*j],mat,False,True)
+            for k in (-1,1):
+                leaf(0,-42,k*96,86,k*12,25,14,stone)
+                leaf(0,-44,k*122,38,-k*12,20,12,stone)
+                leaf(0,-50,k*123,2,-k*5,13,8,dry)
+            leaf(0,-40,0,125,0,30,19,dry)
+            for k in (-1,1):
+                leaf(0,-54,k*62,74,0,16,18,dry)
+                q=[at(k*(142+(.39+.61*i/48)*65*cos(i*TAU/48)),
+                       -10+(26+.64*i)*sin(i*TAU/48),3) for i in range(49)]
+                mesh.tube(q,[.004+.005*i/48 for i in range(49)],stone,8)
+                leaf(k*223,-7,-k*88,68,-k*18,14,9,stone)
+                if rev>=146:
+                    # Roll the tendril ends into stone buds and bring a second
+                    # return under each outer petal to tie the relief to its seat.
+                    mesh.ball(q[0],(.011,.007,.009),stone,16,10)
+                    mesh.ball(q[-1],(.009,.009,.009),stone,16,10)
+                    leaf(k*152,-48,-k*133,-20,-k*11,8,8,stone)
+                    leaf(k*125,69,-k*63,-24,-k*13,10,11,stone)
+            if rev>=146:
+                # Double quirk with a shallow horizontal hollow. Keep it below
+                # the bead on the title, without clipping the original bevel.
+                for rx,rz,d,r,mat in [(229,117,1,5,dark),(222,108,2,4,stone)]:
+                    ring=[]
+                    for a,b,o in [(1,1,0),(-1,1,pi/2),(-1,-1,pi),(1,-1,pi*1.5)]:
+                        for i in range(9):
+                            t=o+i*pi/16
+                            ring.append(at((rx-37)*a+37*cos(t),(rz-37)*b+37*sin(t),d))
+                    mesh.tube(ring+[ring[0]],r*.001,mat,8)
+            mesh.ball(at(0,-54,3),(.024,.013,.017),border,18,10)
+    ob=mesh.finish('听雨桥 · 合拢石莲纹',g)
+    return dict(masked=removed,object=ob.name)
+
+
+def wicker(sc,rev):
+    rng=Random(43248)
+    mats=[bpy.data.materials[m] for m in ('箍篾 · 老竹','箍篾 · 淡竹','竹篾','箬笠 · 箬叶')]
+    def pt(a,t):
+        r=.003+.372*t
+        z=.191-.185*t**.894+.008*sin(3*a+1.1)*t*t+.009*t*sin(a*2)
+        return CAP+V((r*cos(a),r*sin(a),z+.286*r*cos(a)-.053*r*sin(a)))
+    # Same 72 seating points as the original rim. Interpolate on each chord.
+    def seat(a,t):
+        k=a*72/TAU
+        i=int(k)
+        return pt(TAU*i/72,t).lerp(pt(TAU*(i+1)/72,t),k-i)
+    mesh=Mesh()
+    # Narrow splints cross the outer basket ribs and then disappear under the rim.
+    for i in range(144):
+        a=i*TAU/144
+        if i%4:
+            t0=.32 if i%2 else .17
+            ts=[t0+(1-t0)*k/42 for k in range(43)]
+            path=[seat(a,t)+Z*(.0009+.00069*sin((t*22-4)*pi/3+i*pi)) for t in ts]
+            mesh.tube(path,rng.uniform(.00075,.00145),rng.choices(mats,[2,1,4,2])[0],5)
+    for j in range(8,43):
+        t=(j+.3)/44
+        row=[]
+        for i in range(289):
+            a=i*TAU/288
+            h=.00132+.00127*cos(i*pi*.5+j*pi)+.00021*sin(5*a+j)
+            row.append(seat(a,t)+Z*h)
+        mesh.tube(row,rng.uniform(.00071,.00112),rng.choices(mats,[3,1,2,3])[0],5)
+    # Compact lashing around each junction of the 36 bamboo ribs with the band.
+    # Slightly darker wet lashings use the original foreground AOV setup.
+    if rev>=148:
+        wet=mats[0].copy()
+        wet.name='箬笠 · 湿竹'
+        bs=wet.node_tree.nodes.get('Principled BSDF')
+        bs.inputs['Base Color'].default_value=(.061,.025,.009,1)
+        bs.inputs['Roughness'].default_value=.247
+        sheen=mats[2].copy()
+        sheen.name='箬笠 · 雨珠'
+        bs=sheen.node_tree.nodes.get('Principled BSDF')
+        bs.inputs['Base Color'].default_value=(.068,.045,.024,1)
+        bs.inputs['Coat Weight'].default_value=.76
+        bs.inputs['Coat Roughness'].default_value=.104
+        bs.inputs['Roughness'].default_value=.122
+    for i in range(36):
+        a=i*TAU/36
+        x=(seat(a+.006,1)-seat(a-.006,1)).normalized()
+        y=x.cross(Z).normalized()
+        z=y.cross(x)
+        if rev>=148:
+            count=rng.choices([2,3,4,5],[2,10,4,1])[0]
+            dye=rng.choices([mats[0],mats[2],wet],[6,4,3])[0]
+            slope=rng.uniform(-.004,.004)
+            width=rng.uniform(.00142,.00195)
+            for j in range(count):
+                c=seat(a,1)+x*(2*width*(j-.5*count)+rng.uniform(-.00064,.00064))
+                points=[c+(x*slope+z*.0116)*cos(k*TAU/16)+y*.0121*sin(k*TAU/16) for k in range(17)]
+                mesh.tube(points,width,dye,7)
+            if rng.random()<.64:
+                u=rng.random()
+                p=seat(a+u*TAU/36,1)
+                r=rng.uniform(.0014,.0044)
+                mesh.ball(p-Z*(.0084+r),(r,r,r*1.39),sheen,12,8)
+            continue
+        for j in range(4):
+            c=seat(a,1)+x*(.0048*(j-1.5))
+            points=[c+(x*.0019+z*.012)*cos(k*TAU/16)+y*.0124*sin(k*TAU/16) for k in range(17)]
+            mesh.tube(points,.00222,mats[2 if j!=1 else 0],7)
+    return accompany(mesh,'纳篾与扎线')
+
+
+def palms(sc,rev):
+    """Shape the grip in the plane normal to the oar, lengths below in millimetres."""
+    from .ferryman import PIN,GRIPS,staff
+    source=sc.objects['摇橹 · 把手']
+    pin=source.parent
+    skin=bpy.data.materials['舟子 · 肤色']
+    flesh=skin.copy()
+    flesh.name='舟子 · 手背'
+    shader=flesh.node_tree.nodes.get('Principled BSDF')
+    shader.inputs['Base Color'].default_value=(.243,.095,.049,1)
+    shader.inputs['Roughness'].default_value=.553
+    hand=Mesh()
+    u=(staff(1)-PIN).normalized()
+    v=X.cross(u).normalized()
+    w=u.cross(v)
+    def curve(row):
+        # Round each bend, retaining separate PIP and DIP joints.
+        for _ in range(2):
+            row=[row[0]]+[(a.lerp(b,t),r*(1-t)+h*t) for (a,r),(b,h) in
+                           zip(row,row[1:]) for t in (.284,.716)]+[row[-1]]
+        path,widths=zip(*row)
+        hand.tube(path,widths,flesh,12)
+        hand.ball(path[-1],widths[-1],flesh,14,9)
+    for sign,t in zip((-1,1),GRIPS):
+        centre=staff(t)-PIN
+        def local(x,y,z):
+            return centre+(x*w-sign*y*u+z*v)*.001
+        # Rounded metacarpal section expands towards the wrist.
+        rows=[]
+        for x,dy,z,ry,rz in [(19,-1,6,23,21),(31,-1,4,39,35),(40,0,4,43,42),
+                (49,0,3,42,41),(58,2,1,39,38),(72,4,1,34,32),(83,6,1,32,30)]:
+            rows.append([local(x,dy+ry*cos(i*TAU/38),z+rz*sin(i*TAU/38)) for i in range(38)])
+        hand.strip(rows[::-sign],flesh,True,True)
+        radius=(.036-(t-.411)/.529*.005)*1000
+        for j,(y,r,end) in enumerate([(-31,8.2,167),(-12,9.9,196),(9,10.6,209),(30,10,199)]):
+            row=[(local(53,y*.85,30),r*.72*.001),(local(39,y*.948,35),r*.001),
+                 (local(23,y,40-j*.732),r*.001)]
+            for a,dy,rise,f in [(84,0,.5,.96),(102,0,.2,.93),(113,.27,1.5,1.046),
+                  (120,.4,.6,.98),(142,.9,.8,.88),(157,1,1.6,.97),(171,1.41,.3,.84),(end,1.8,.2,.79)]:
+                if a>end:continue
+                d=radius+r*f-1.03+rise
+                angle=(a+.75*sin(j))*pi/180
+                row.append((local(d*cos(angle),y+dy,d*sin(angle)),.001*r*f))
+            curve(row)
+            hand.ball(local(30,y*.99,39-j*.87),r*.00103,flesh,15,9)
+        curve([(local(x,y,h),r*.001) for x,y,h,r in [
+            (63,18,-5,20),(48,34,-19,19),(27,44,-34,15),(3,49,-45,13),
+            (-17,48,-41,12),(-31,43,-34,10)]])
+    source.name='摇橹 · 原把手'
+    source.hide_render=True
+    source.hide_set(True)
+    ob=hand.finish('摇橹 · 把手',source.users_collection[0],center=False)
+    ob.parent=pin
+    return dict(source=source.name,object=ob.name,pivot=pin.name)
