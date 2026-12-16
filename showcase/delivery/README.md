@@ -2,6 +2,58 @@
 
 本页记录云端二进制包的校验和重建方式。大型副本留在工作区的 `build/delivery/`，仓库长期保存工程来源、脚本、清单与校验值。小型[三维组件包](../web/)可直接随仓库取得。全程使用已授权的 Codex Cloud 或已有远程制作机。
 
+## 作品包 · 展示与答辩
+
+先取 `guanzhi-portfolio.zip`。含合辑、制作拆解、六个独立镜头、十一张高清图、双景网站、答辩放映、两套演示文稿与两张 A2 展板。另含剪辑、立体声母带、明间内外、乌篷船、展板用 J149P 和两套网页组件。拍摄用工程另见下节。仅展示作品无需取回原图序列。
+
+|云端文件|字节|包内文件数|用途|
+|---|---:|---:|---|
+|[guanzhi-portfolio.zip](portfolio.json)|408,198,067|194|展览、求职、答辩与重新剪辑|
+|[guanzhi-scenes.zip](scenes.json)|888,502,619|16|恢复十二份 Blender 拍摄工程|
+|[guanzhi-snow.zip](snow.json)|691,719,784|523|京华三镜原始 PNG 与印片参数|
+|[guanzhi-river.zip](river.json)|587,265,820|525|江南三镜原始 PNG 与印片参数|
+
+表中链接为对应的校验清单。作品包展开为 522,682,513 字节。先看[放映方法](#云端放映)。[四包回执](../../evidence/delivery/release/archives.txt)记录逐项读取后的结果，共 1,258 项，含各包内部校验表。二进制原图包保存在本次云工作区。其他检出可用工程和逐帧参数重渲，无法仅凭已压缩影片还原原始 PNG。
+
+```text
+740821a4580aca2ea927bbb403ce494532f2b5433db51540bf871006e1cd184b  guanzhi-portfolio.zip
+```
+
+### 按需重建与复核
+
+从功能分支完整检出，在授权云端运行。先按[环境说明](../../docs/handoff.md#从新环境取回放映和剪辑)准备 Node.js 22 或更新版、npm、Git、zstd、FFprobe、系统 Python 3.12、Pillow 和 PyMuPDF。需能读取存档分支。用空闲的新路径，保留原件。
+
+```bash
+python3 scripts/check_show.py
+scripts/reissue.sh build/portfolio-copy
+cmp showcase/delivery/portfolio.json build/portfolio-copy/readback/receipt.json
+(cd build/portfolio-copy/readback/guanzhi-portfolio && sha256sum --check --quiet SHA256SUMS)
+```
+
+也可将第二步分为同一路径下的 `--prepare` 和 `--pack`。本轮在独立目录按这两个阶段重建，使用受版本控制的输入、锁文件和独立 Git 对象库。归档内外的 SHA-256、文件清单及 ZIP 本身均与原包逐字节相同。单独校验现有四包时，运行 `python3 scripts/delivery_check.py --complete build/delivery/guanzhi-*.zip`。一份可单独校验，去掉 `--complete` 并指定文件。
+
+### 解压后复演
+
+- [复核摘要](../../evidence/delivery/release/verification.json)保留独立重建和移位剪辑的对照。换到解压目录后，Blender 四轨工程的 33 个取样画面、48 kHz 双声道、时间线图与原检查一致。[从两份原图包完整复剪](../../docs/edit.md#从两份原图包复剪成片)另逐帧核过 1,008 张调色 PNG。45 秒 MP4、逐帧对照和缩略图均与交付版相同。
+- [放映页](../../evidence/delivery/release/screen-check.json)在 Chromium 156 的八种窗口运行，桌面核对 34 次页面解码和十个片源，另外七个触屏模拟窗口各核对两页和合辑。无外部请求或页面错误。与[打包前](../../evidence/screen/release/screen-check.json)相比，七张视频控件截图的哈希有变化，定点播放时间与片源一致。412 × 605 的提纲截图差异仅在按钮矩形内，左上 (60, 552)，右下 (110, 596)。[打包前](../../evidence/delivery/release/notes-before.png) · [解压后](../../evidence/delivery/release/notes-after.png) · [合辑定位画面](../../evidence/delivery/release/desk-movie.png)
+- [小屏翻页](../../evidence/delivery/release/notes.json)用模拟触摸从第 13 页的[影片提示](../../evidence/delivery/release/low-cue.png)读到第 14 页的[三维提示](../../evidence/delivery/release/thin-demo.png)，再返回。测试 412 × 605、568 × 320、320 × 700，提纲需要时能独立滚动，翻页后回到开头。独立重建包与原包的六张提示截图和检查记录完全相同。
+- [展页](../../evidence/delivery/release/site.json)四种窗口各播放七个片源，拆解片的[24 次章节定位](../../evidence/delivery/release/chapters.json)均匹配 FFmpeg 解码的对应章节。[三维现场](../../evidence/delivery/release/desk-viewer.png)与[明间、船体的独立入口](../../evidence/delivery/release/routes.json)均已从解压目录查验。用的是云端浏览器，手机性能仍须实机复核。
+
+以下命令依赖仓库的网页测试依赖与云端 Chromium。服务仅绑定环回地址。每次复核换用新的输出目录。
+
+```bash
+root=build/portfolio-copy/readback/guanzhi-portfolio
+out=build/review-copy
+node web/tests/screen.mjs "$root" "$out/screen"
+node web/tests/notes.mjs "$root" "$out/notes"
+node web/tests/site.mjs "$out/site" --directory="$root/exhibition"
+node web/tests/process.mjs "$out/chapters" "$root/exhibition"
+node web/tests/parts-links.mjs "$root/exhibition" "$out/routes"
+scripts/cloud.sh scripts/cut_project.py "$root" "$out/editor" --check
+cmp "$out/editor/edit.json" showcase/films/edit/edit.json
+cmp "$out/editor/timeline.jpg" showcase/films/edit/timeline.jpg
+```
+
 ## 十二个可编辑场景
 
 `guanzhi-scenes.zip` 含十二份自带材质、灯光和相机的 Blender 文件、一份中文导览、工程和相机清单以及 SHA256SUMS。见[文件名与镜头对应表](../editable/)。归档 888,502,619 字节，展开共 2,398,886,035 字节。[本次压缩包与逐文件摘要](scenes.json)可供对照。工程内不自动执行外部文件。
