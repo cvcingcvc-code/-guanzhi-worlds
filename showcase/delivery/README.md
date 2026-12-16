@@ -32,3 +32,7 @@ cmp showcase/editable/poses.json build/extracted/verified.json
 [制包工具](../../scripts/sequences.py)要求对应三条片和源帧均已完成。为避免把占位片混入成品，生成前同时检查 168 个不同输入帧、工程签名、相机、调色程序版本以及已归档的原片与调色记录。解压后逐文件回读，再用解压的每镜第 84 帧和必要的相邻帧重新计算，核对调色 PNG 和参数。内附的脚本依赖项目云端的 Python 环境。
 
 以[首条完整东廊](../films/J56/)先验过上述流程。试包 177 个文件，208,984,038 字节，解压后 SHA256SUMS 中的 176 项均匹配。重制[第 84 帧的摘要](early-sequence.json)与旧版 R02 原输出一致。此处仅为制包测试，不将 J56 编入最终合辑。
+
+## 云端放映
+
+同一个作品包集成[中文答辩与求职放映](../../docs/screen.md)和[展页](../../docs/exhibition.md)。在授权云端解压后，进入 `guanzhi-portfolio/`，运行 `python3 serve.py`，在同一环境用浏览器访问输出的 `/screen/` 或 `/exhibition/` 地址。服务只绑定环回地址，保留原目录结构以供影片、模型和提纲互相引用。用完按 Ctrl+C。完整答辩 18 页，五分钟选页 11 页，求职作品集 14 页。不使用服务也可分别打开随附的 PDF、PPTX 与 MP4。
