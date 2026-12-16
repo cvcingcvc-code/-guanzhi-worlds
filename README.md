@@ -28,7 +28,7 @@
 - **京华**　先在一个开间里做板瓦、筒瓦、斗栱和隔扇。再沿中轴组织宫墙、重檐、御阶与群殿。[从 S05 到成片](docs/production.md)　·　[运镜与飞雪检查](docs/motion.md)　·　[近看檐下彩作](showcase/stills/snow/P2/C-plaque.png)
 - **江南**　沿弯河安排茶席、石桥和埠头。水纹从船身和入水的橹叶处展开。[造景与行船](docs/jiangnan.md)　·　[逆光与树梢](docs/air.md)　·　[过桥亮斑的改动](docs/motion-river.md#桨声过拱--七段合成七秒)　·　[舟子与桥刻](docs/cove.md#听雨桥与握橹--j145j149)
 - **制作证据**　[灰模对照](showcase/breakdown/)　·　[结构装配](docs/structure.md)　·　[同形材质试件](docs/materials.md)　·　[剪辑与复剪](docs/edit.md)　·　[声音制作](docs/music.md)　·　[素材与工具来源](docs/assets.md)
-- **毕业与求职**　[18 页中文答辩 PDF](showcase/defense/defense.pdf)　·　[可编辑答辩](showcase/defense/defense.pptx)　·　[14 页作品集 PPTX](showcase/portfolio/portfolio.pptx)　·　[展板](docs/exhibit.md)　·　[个人贡献与问答](docs/interview.md)
+- **毕业与求职**　[18 页中文答辩 PDF](showcase/defense/defense.pdf)　·　[可编辑答辩](showcase/defense/defense.pptx)　·　[14 页作品集 PPTX](showcase/portfolio/portfolio.pptx)　·　[A2 展板 PDF](showcase/panels/panels.pdf)　·　[原生 4K 与印前检查](docs/exhibit.md#一橹近岸--最终制版)　·　[个人贡献与问答](docs/interview.md)
 
 ## 三维与放映
 

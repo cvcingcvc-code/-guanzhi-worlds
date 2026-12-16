@@ -59,3 +59,28 @@ scripts/cloud.sh scripts/finish.py build/axis4k build/axis4k-print T05 --still
 scripts/cloud.sh scripts/verify_print.py build/axis4k build/axis4k-print build/axis4k-print/receipt.json
 scripts/cloud.sh scripts/exhibit_detail.py S85 build/axis4k-review
 ~~~
+
+## 一橹近岸 · 最终制版
+
+[两张 A2 展板 PDF](../showcase/panels/panels.pdf) · [可编辑 PPTX](../showcase/panels/panels.pptx) · [版面](../showcase/panels/panels-verify.json) · [印前核对](../showcase/panels/preflight.json)
+
+![双景展板正式版](../showcase/panels/panels-overview.jpg)
+
+京华保留 S85。江南先按[舟子五轮](cove.md#展板上的舟子--j140j144)、[题额和握姿五轮](cove.md#听雨桥与握橹--j145j149)完成 J149P，再从独立恢复的工程出整幅。[3840 × 2160 原片](../showcase/exhibit/J149P/J-weir.png) · [R02 采用图](../showcase/exhibit/J149Pprint/J-weir.png) · [等比例取样回执](../evidence/exhibit/J149P/detail.json)。30.561 毫米，J-weir 的第 84 帧，36 样、4 次反弹、种子 3527，关闭快门模糊。墙钟 1,166.441 秒，峰值 RSS 5,718.82 MiB。并发条件与旧片不同，不作提速依据。
+
+![两侧都是 UHD 原生像素，左 J132P，右 J149P](../evidence/exhibit/J149P/detail.png)
+
+第一排，题额两侧的线圈换成石面莲纹，体积小于中央的桥名。第二排，竹篾的细纹能与下方的蓑草相接，帽内可见眼眶、唇线和须束。第三排，靠袖口一侧的指根连上掌面，拇指托着木柄。末排回看橹尖，入水处和灯影延续原有接触。缩回整张 A2，三处新细节都没有压过船灯和桥拱。选 J149P。保留近看手指和皮肤略平、远处柳叶细密的限制。原先 1080p 静帧、影片与网站维持原版本，展板专用工程在作品包的 `process/studies/J149P.blend` 中。
+
+两页最终纸幅为 420 × 594 毫米，43 个原生文本框，8 个图源。确认 11 个嵌入字体子集。两张主图均约 252.08 ppi，六张不透明图像与源图逐像素相同，两项透明构件的透明度相同，纸色合成后最大差 1 级。检查范围为文件，未做印厂打样、CMYK 转换、出血或裁切标。需要更换作者和学校信息时从可编辑文件另存。
+
+~~~bash
+python3 scripts/restore.py J149P
+scripts/cloud.sh scripts/plates.py checkpoints/J149P.blend build/print-river --mode beauty --frame 84 --width 3840 --samples 36 --bounces 4 --no-blur
+scripts/cloud.sh scripts/finish.py build/print-river build/print-river-color R02 --still
+scripts/cloud.sh scripts/verify_print.py build/print-river build/print-river-color build/print-river-color/receipt.json
+scripts/cloud.sh scripts/compare_landing.py build/landing-comparison
+scripts/export_book.sh panels build/full-panel
+~~~
+
+最后两行以仓库里已核实的两套原生 4K 文件为输入。复核新出的对照稿时，用 `--root` 指定含有 J132P、J132Pprint、J149P、J149Pprint 四个目录和对应回执的路径。

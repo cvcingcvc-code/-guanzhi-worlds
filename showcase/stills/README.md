@@ -1,6 +1,6 @@
 # 主画面与辅助静帧
 
-[双景原生 3840 × 2160 展板主图](../../docs/exhibit.md) · [万重宫阙](../exhibit/S85print/A-rise.png) · [一橹近岸](../exhibit/J132Pprint/J-weir.png)
+[双景原生 3840 × 2160 展板主图](../../docs/exhibit.md) · [万重宫阙](../exhibit/S85print/A-rise.png) · [一橹近岸 J149P](../exhibit/J149Pprint/J-weir.png) · [两版原大对照](../../evidence/exhibit/J149P/detail.png)
 
 原图目录保存相机直接写出的 PNG、执行参数 run.json 与帧凭据 frames.jsonl。尺寸、帧号、位置、焦距、色彩管理、采样、反弹、耗时与 SHA-256 可查。图中的光影、天气和运动都来自实际场景。静帧与运镜输出分开。带 print 后缀的目录为静帧调色，保留输入签名与处理参数，不会覆盖相机原图。
 

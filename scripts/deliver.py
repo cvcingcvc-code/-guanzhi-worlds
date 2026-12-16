@@ -183,7 +183,7 @@ def exhibition_prints(folder,study=False):
             for ext,name in [('pdf','pdf'),('pptx','deck')])):
         raise ValueError('Print preflight does not refer to this edition')
     layout=json.loads((folder/'panels-layout.json').read_bytes())
-    for record,project in zip(proof['sheets'],['S85','J132P'],strict=True):
+    for record,project in zip(proof['sheets'],['S85','J132P' if study else 'J149P'],strict=True):
         plate=record['artwork'][0]
         path=plate['path']
         file=ROOT/path
@@ -197,7 +197,19 @@ def exhibition_prints(folder,study=False):
             raise ValueError('Incorrect print source '+project)
         if not study:
             review=json.loads((ROOT/'evidence/exhibit'/project/'detail.json').read_bytes())
-            if review['still2160']!=row['sha256']:raise ValueError('Not the approved enlargement')
+            if review['still2160']!=row['sha256']:raise ValueError('Different enlargement')
+            if project=='J149P':
+                before=ROOT/'showcase/exhibit/J132Pprint/J-weir.png'
+                crop=ROOT/'evidence/exhibit/J149P/detail.png'
+                original=json.loads((ROOT/'docs/snapshots/J132P.json').read_bytes())
+                improved=json.loads((ROOT/'docs/snapshots/J149P.json').read_bytes())
+                if (review['reference2160']!=digest(before)['sha256'] or
+                    review['sheet']!=digest(crop)['sha256'] or
+                    [review['original_model'],review['model']]!=[original['sha256'],improved['sha256']]):
+                    raise ValueError('Different native-size comparison')
+                files['process/landing/J132P.png']=before
+                for suffix in ('.json','.png'):
+                    files['process/landing/detail'+suffix]=crop.with_suffix(suffix)
         files['panels/'+project+'.png']=file
     files['panels/preflight.json']=folder/'preflight.json'
     return files
@@ -216,7 +228,7 @@ def process_files():
               if r['image']==file.name]
         if digest(file)['sha256']!=row['sha256']:raise ValueError(file)
         files['process/'+item]=file
-    for code in ['Mingjian','MingjianInner','Skiff']:
+    for code in ['Mingjian','MingjianInner','Skiff','J149P']:
         rec=json.loads((ROOT/'docs/snapshots'/(code+'.json')).read_bytes())
         orig=ROOT/'checkpoints'/(code+'.blend')
         if not rec['independent_fetch'] or any(rec[k]!=v for k,v in digest(orig).items()):
@@ -333,7 +345,8 @@ def portfolio_files(edit=ROOT/'build/edit-bundle',projection=ROOT/'build/project
             '项目发起人选定双景方向、用途、审美与验证要求并确认皇城方案。Codex 按这些要求在云端完成建模、渲染、技术实现与后续迭代。分工说明按实际记录编写。','',
             '## 双景展板','',
             '[两张 A2 展板](panels/panels.pdf) · [可编辑版式](panels/panels.pptx) · [讲解提纲](panels/panels-notes.md) · [文件检查](panels/preflight.json)','',
-            '单独重渲的 3840 × 2160 主图为[万重宫阙](panels/S85.png)和[一橹近岸](panels/J132P.png)。展板为 420 × 594 毫米竖版。文件保留 RGB 和页面留白，打印前请结合纸张和印厂要求打样。','',
+            '单独重渲的 3840 × 2160 主图为[万重宫阙](panels/S85.png)和[一橹近岸](panels/J149P.png)。展板为 420 × 594 毫米竖版。文件保留 RGB 和页面留白，打印前请结合纸张和印厂要求打样。','',
+            '水边的展板图沿用第 84 帧，另修莲纹、眼眉与鬓须、笠面和手。可在[原大局部对照](process/landing/detail.png)中左右看两版，另有[旧版原图](process/landing/J132P.png)和[新版的 Blender 工程](process/studies/J149P.blend)。原有高清图和影片保留各自拍摄时的造型。','',
             '## 制作拆解','',
             '[单间](exhibition/films/joinery.mp4) · [乌篷船](exhibition/films/skiff.mp4) · [京华材质](process/swatch-snow/Enamel.png) · [江南材质](process/swatch-river/Enamel.png) · [立体声母带](process/wind.flac)','',
             'process 目录中另有早期灰模、精修灰模、单间装配和两件分解原图。交互站的制作手记可以拖动查看同机位对比。点击双景拆解可以在六个章节之间跳转，暂停查看原始构件。','',

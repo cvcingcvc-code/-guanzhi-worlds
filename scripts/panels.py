@@ -22,7 +22,7 @@ CONTENT=[
          sources=['docs/structure.md','docs/production.md','docs/motion.md']),
     dict(name='烟雨江南',headline='一橹近岸',part='乌篷船',figure='skiff/skiff-48.png',
          intro=['船灯从桥洞里探出来，橹尖把灯影拨开。','沿着河埠抬头，楼上晾着一方蓝印花布。'],
-         hero='river/J132Pprint/J-weir.png',plate='J132Pprint/J-weir.png',
+         hero='river/J132Pprint/J-weir.png',plate='J149Pprint/J-weir.png',
          subtitle='靠近水面看，桥拱框住远处的铺面，船尾连着近岸。',
          lines=['船身长约 6.12 米。杉板围拢成船壳，','舱骨支撑船板，篷弓托住涂过油的篾席。'],
          views=[('river/J83print/J-after.png','隔水问茶','紫砂与杯釉'),('river/J139Pprint/J-porcelain.png','水巷回望','花窗与粉墙')],
