@@ -75,6 +75,7 @@ scripts/cloud.sh scripts/reassemble.py J56 --to build/recovered-J56
 |听雨桥蓑衣 J134|1–26|[49669012319](../evidence/motion/transfers/J134/49669012319/remote.json)|
 |听雨桥蓑衣 J134|27–44|[49676988205](../evidence/motion/transfers/J134/49676988205/remote.json)|
 |听雨桥蓑衣 J134|101–134|[Codex Cloud](../evidence/motion/transfers/J134/cloud-0101-0134/cloud.json)|
+|听雨桥蓑衣 J134|45–68|[49684389561](../evidence/motion/transfers/J134/49684389561/remote.json)|
 
 ### 退回 J70 运镜 · 右侧券石随船亮起
 
