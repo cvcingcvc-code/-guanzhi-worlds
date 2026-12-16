@@ -36,3 +36,16 @@ cmp showcase/editable/poses.json build/extracted/verified.json
 ## 云端放映
 
 同一个作品包集成[中文答辩与求职放映](../../docs/screen.md)和[展页](../../docs/exhibition.md)。在授权云端解压后，进入 `guanzhi-portfolio/`，运行 `python3 serve.py`，在同一环境用浏览器访问输出的 `/screen/` 或 `/exhibition/` 地址。服务只绑定环回地址，保留原目录结构以供影片、模型和提纲互相引用。用完按 Ctrl+C。完整答辩 18 页，五分钟选页 11 页，求职作品集 14 页。不使用服务也可分别打开随附的 PDF、PPTX 与 MP4。
+
+## 雪落京华 · 504 张原图
+
+云端文件 `guanzhi-snow.zip` 共 691,719,784 字节，含 [逐文件校验表](snow.json)对应的 523 项。解压后核对 SHA256SUMS 的 522 项，再从三个镜头各自的原始序列[重做第 84 帧](snow-proof.json)，与成片时留存的调色 PNG 和参数一致。以下复验命令需要保留原始输入，解压目录使用新名称。
+
+~~~text
+c75167c67fc13bf908a624e233aaa4e09959c46eae70f46d3d2ad60932fcf078  guanzhi-snow.zip
+~~~
+
+~~~bash
+scripts/cloud.sh scripts/sequences.py snow build/delivery build/verify-snow build/reel-{A,B,C3} --check
+(cd build/verify-snow/guanzhi-snow && sha256sum --check --quiet SHA256SUMS)
+~~~

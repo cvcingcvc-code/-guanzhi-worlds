@@ -367,3 +367,33 @@ scripts/cloud.sh scripts/peak_strips.py build/new-A build/test-A
 scripts/cloud.sh scripts/review_track.py build/new-A snow-a.mp4 build/test-A/wing.png wing 93 104 --columns 4 --size 136 94 --track evidence/v3/S85/restored-flock.json --index 4
 scripts/cloud.sh scripts/wing_depth.py checkpoints/S85.blend build/reel-A build/test-A/depth.json
 ~~~
+
+### 檐下灯 · S82
+
+[七秒成片](../showcase/films/C/snow-c.mp4) · [直出](../showcase/films/C/source/snow-c-raw.mp4) · [印片配对](../showcase/films/C/receipt.json) · [逐帧相机](../showcase/films/C/check.json) · [十二格](../showcase/films/C/review/time.jpg)
+
+[从 S68 换成 S82](#连续六帧核查台缘)后，按完整轨道重拍。相机沿廊前移 4.037 米，速度为每秒 0.095 至 0.850 米，中位 0.563 米。相机中心与焦点回放一致，最大朝向偏差约 0.0000141 度。曝光固定 0.162。[近裁面](../evidence/v3/S82/restored-trajectory.json) 0.1 米，第 31 帧抽样视线最先遇到 13.69 米外的额枋与雀替。起幅能看见左侧灯穗与铜炉之间的湿石地，落幅左柱的底座退出画面，远处的白栏和重檐仍能分开。
+
+三个问题依次是廊尽头的亮缝会不会突然跳动、宫灯金边会不会随调色变成白环、右侧阶沿与雪层会不会再出现旧版的黑线。先检查亮缝。第 84 帧，沿图像纵坐标 247 取样，横坐标 1068 命中约 55.14 米处的朱柱，1070 见天，1072 命中约 61.25 米处的另一根朱柱。沿窄缝向下看， (1069,338) 能望到 147.7 米外的别殿下檐。柱后有真实透空。
+
+![沿柱间空隙取样，依次为 1、28、56、84、112、140、168 帧。上排原图，下排 T02，最近邻两倍](../evidence/motion/reviews/S82-pillars/pillars.png)
+
+[用工程中的收分柱网格回投](../scripts/pillar_gap.py)。在同一行找到两柱相对的边沿，再取中心左右各四列，上下各一行，找三行亮度均值最大的列。首幅开口约 4.88 像素，至第 84 帧为 3.40，最终 2.65。两版各 [168 个位置](../evidence/motion/reviews/S82-pillars/pillars.json)的局部亮峰均在开口里。直出最大相邻差为 3.00/255，T02 为 3.33/255。保留透空，细小亮边仍有像素变化。几何投影未模拟运动模糊、景深与遮挡。亮度取自编码前 RGB 按 Pillow L 的换算，和下文的解码数据分开。
+
+![第 91–96 帧灯穗和金边，原图与 T02](../evidence/motion/reviews/S82-pillars/lamp.png)
+
+[四处峰值](../evidence/motion/reviews/C/peaks.json)有三处指向第一盏灯。第 75 帧，灯座和穗子相对窗格向左移。第 93 帧，全画面和局部的光流补偿偏差同时最大，灯座的两条细金边正变亮。重看[六张相邻原像素](../evidence/motion/reviews/S82-pillars/lamp.json)，仍有反光变化，镂纹和中间的暗线没有一同消失。第 121 帧最大平均亮度差约 0.259/255，主要在右上角檐口和天色的交界。
+
+![翼角与宫灯，逐对对照](../evidence/motion/reviews/C/peaks.png)
+
+![第 121–126 帧踏步，原图与 T02](../evidence/motion/reviews/S82-pillars/steps.png)
+
+[踏步逐帧](../evidence/motion/reviews/S82-pillars/steps.json)能区分上口留雪和靠栏的深色石面。阶沿与踏面一起平移，旧版那块黑斑没有在这组画面里重现。两份 168 帧影片均未发现完全相同的相邻帧。[六处材质](../showcase/films/C/surfaces/patches.png)的跟踪偏差 95 分位有下降，铜炉 2.01 → 1.39，铺地 1.97 → 1.12，窗棂 0.73 → 0.53。全片最大分块残差 6.75 → 6.35，但相邻画面平均亮度最大差由 0.206 增至 0.259。保留 T02。限制主要在灯座和檐角细节处，低采样下的高光还有细碎变化。
+
+~~~bash
+scripts/print-take.sh build/reel-C3 build/new-C build/print-C evidence/v3/S82/restored-trajectory.json evidence/motion/surfaces/anchors/C.json T02 snow-c
+scripts/cloud.sh scripts/peak_strips.py build/new-C build/test-C
+scripts/cloud.sh scripts/pillar_gap.py checkpoints/S82.blend build/reel-C3 build/print-C build/test-pillars
+scripts/cloud.sh scripts/take_pair.py build/reel-C3 build/print-C build/test-C/lamp.png 91 96 373 76 539 301
+scripts/cloud.sh scripts/take_pair.py build/reel-C3 build/print-C build/test-C/steps.png 121 126 1096 442 1272 590
+~~~
