@@ -14,6 +14,10 @@
 |烟雨江南|[隔水问茶](J90/river-tea.mp4) · 从壶身刻柳转焦到桥洞船灯|[十二格](J90/review/time.jpg) · [六处材质](J90/surfaces/patches.png)|[J90](J90/source/river-tea-raw.mp4) · [R02](J90/receipt.json)|
 |江南早版|[东廊听雨](J56/river-stern.mp4) · 沿廊退开，船灯的倒影穿过桥洞|[十二格](J56/review/time.jpg) · [八处材质](J56/surfaces/patches.png)|[J56](J56/source/river-stern-raw.mp4) · [R02](J56/receipt.json)|
 
+## 从灰模到成片
+
+[制作拆解 · 24 秒](making/process.mp4)　[六章时间格](making/sequence.jpg)　[同机位对照与复剪](../../docs/making.md)。0、4、8 秒分别进入皇城、明间与釉色，12、16、20 秒进入水巷、乌篷与茶席。原片无声，答辩时可逐章说明。
+
 ## 结构短片
 
 |对象|拆解片|复核|

@@ -37,4 +37,24 @@ scripts/cloud.sh scripts/making.py build/compare69 --step 0 2 --sample 69
 scripts/cloud.sh scripts/making_cut.py build/process-study --work build --study
 ```
 
-试剪需要保留的 `build/Mingjian-move`、`build/Skiff-move`、`build/reel-C3` 与 `build/reel-J90R`。待灯廊印片完成使用两套调色帧复剪，保留这次试验。
+试剪需要保留的 `build/Mingjian-move`、`build/Skiff-move`、`build/reel-C3` 与 `build/reel-J90R`。保留未调色试验，成片改用通过相机和印片核验的两套图。
+
+## 两套调色原图与第二次剪辑
+
+[24 秒拆解片](../showcase/films/making/process.mp4)　[用图和轨道](../showcase/films/making/plan.json)　[解码检查](../showcase/films/making/check.json)　[逐帧比较](../showcase/films/making/comparison.json)
+
+![每章五个时点，按播放顺序](../showcase/films/making/sequence.jpg)
+
+保留原时长和色板，换入灯廊 T02 和茶席 R02 的 PNG，装配保留带透明度的两组图。顺着分解图看，屋面两层在浅底上能分开，斗口内的细金线已经不易读，仍需静帧说明。乌篷从艇身提起后，篾篷与船底弧度可以比较。材质章尾部，灯廊留着铜炉上的光带，茶席能看见桥下的暖光从壶后移出。六章全部从关键帧开始，576 帧的时间戳按 24 fps 对齐。对送编码前后的 160 × 90 缩图逐一比较，最大帧平均绝对差为 0.477/255。
+
+另走了一次[仓库内已有影片的重建路径](../evidence/motion/making/rebuild/plan.json)。这里用拆装片和两条无声镜头，跳过未入库的动画 PNG 目录。输入方式之外的剪辑、字体、工具、构件时点和章节顺序相同。两次编码都会引入损失。对[两次解码检查](../evidence/motion/making/rebuild/check.json)的 1280 × 720 RGB 画面逐帧求每通道平均绝对差，整体 0.316/255，最大 0.759/255，出现在从零起算的第 287 帧。[每帧明细与位置](../evidence/motion/making/rebuild/review.json)。
+
+![每章一对，左侧由 PNG 制成，右侧由已交付影片复剪](../evidence/motion/making/rebuild/matched.png)
+
+近看灯罩金边和竹篾交叉处，右图的细线稍软。保留从原帧制作的版本。若只剩仓库，可按下方命令复剪做对照，不能宣称恢复了编码前的每个像素。第一条命令仅用仓库内的素材。
+
+~~~bash
+scripts/cloud.sh scripts/making_cut.py build/process-recovery
+scripts/cloud.sh scripts/rebuild_movie.py making showcase/films/making build/process-recovery build/process-comparison
+scripts/cloud.sh scripts/making_cut.py build/process-original --work build
+~~~
