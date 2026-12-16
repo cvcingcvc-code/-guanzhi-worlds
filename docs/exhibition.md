@@ -158,3 +158,16 @@ node web/tests/site.mjs build/exhibition-review --study
 ~~~bash
 node web/tests/parts-links.mjs web/study build/assembly-links
 ~~~
+
+## 正式展页 · 十一幅与合辑
+
+[桌面实拍](../evidence/web/folio/release/desk-film.png) · [窄屏模拟](../evidence/web/folio/release/pocket-film.png) · [四种尺寸回读](../evidence/web/folio/release/check.json) · [进入拆解片](../evidence/web/folio/release/chapters.json) · [进出三维拆件](../evidence/web/folio/release/routes.json)
+
+在同一版 W80 上重新打包，完整展页包括十一张精修图、七条片源（合辑和六个独立镜头）、三个制作研究（原位组装两条和 24 秒流程一条）。桌面、触屏模拟、小竖屏与矮横屏逐一打开七条影片。进入拆解，验证六个章节跳转，四种尺寸共 24 次。桌面从明间、模拟手机从木船打开独立查看器，各只请求自己需要的 GLB。求职册使用这一版的两张三维回读。实际帧率见[另外执行的计时](realtime.md#正式双景六镜的连续读回)。
+
+~~~bash
+npm --prefix web run site
+node web/tests/site.mjs build/folio-run
+node web/tests/process.mjs build/chapters-run web/exhibition
+node web/tests/parts-links.mjs web/exhibition build/folio-run
+~~~

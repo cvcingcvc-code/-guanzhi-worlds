@@ -1,0 +1,312 @@
+{
+  "width": 1440,
+  "height": 900,
+  "touch": false,
+  "font": true,
+  "page": {
+    "w": 1440,
+    "content": 1440,
+    "height": 7083,
+    "scroll": 7083
+  },
+  "entry": [
+    {
+      "path": "/",
+      "size": 11001,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/axis.webp",
+      "size": 323630,
+      "cross": false
+    },
+    {
+      "path": "/viewer.css",
+      "size": 5218,
+      "cross": false
+    },
+    {
+      "path": "/folio.js",
+      "size": 18605,
+      "cross": false
+    },
+    {
+      "path": "/folio.css",
+      "size": 22883,
+      "cross": false
+    },
+    {
+      "path": "/plates/title.woff",
+      "size": 124936,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/stern.webp",
+      "size": 212634,
+      "cross": false
+    },
+    {
+      "path": "/mark.svg",
+      "size": 319,
+      "cross": false
+    },
+    {
+      "path": "/catalogue.js",
+      "size": 4485,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/gallery.webp",
+      "size": 260980,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/arch.webp",
+      "size": 203944,
+      "cross": false
+    },
+    {
+      "path": "/assets/snow/lantern.webp",
+      "size": 196870,
+      "cross": false
+    },
+    {
+      "path": "/assets/river/tea.webp",
+      "size": 91516,
+      "cross": false
+    },
+    {
+      "path": "/mark.svg",
+      "size": 319,
+      "cross": false
+    }
+  ],
+  "plate": {
+    "w": 1352,
+    "content": 1352,
+    "height": 833,
+    "scroll": 833
+  },
+  "river": [
+    {
+      "id": "bend",
+      "metrics": {
+        "file": "./plates/bend.webp",
+        "size": [
+          1600,
+          900
+        ],
+        "box": [
+          1312,
+          690
+        ],
+        "fit": "contain",
+        "visible": [
+          1226.6666666666667,
+          690
+        ]
+      },
+      "w": 1352,
+      "content": 1352,
+      "height": 830,
+      "scroll": 830
+    },
+    {
+      "id": "landing",
+      "metrics": {
+        "file": "./plates/landing.webp",
+        "size": [
+          1600,
+          900
+        ],
+        "box": [
+          1312,
+          690
+        ],
+        "fit": "contain",
+        "visible": [
+          1226.6666666666667,
+          690
+        ]
+      },
+      "w": 1352,
+      "content": 1352,
+      "height": 830,
+      "scroll": 830
+    }
+  ],
+  "split": 65,
+  "process": {
+    "label": "0:16乌篷构件",
+    "player": {
+      "w": 1352,
+      "content": 1352,
+      "height": 822,
+      "scroll": 822
+    },
+    "sha256": "7aedbad122981b6026094d1fd4814611fa15860ccd02f534b1bd636c48481fa2"
+  },
+  "studies": [
+    {
+      "id": "joinery",
+      "reading": [
+        706,
+        1024,
+        2
+      ],
+      "position": {
+        "distance": 0,
+        "close": 69.515625
+      }
+    },
+    {
+      "id": "skiff",
+      "reading": [
+        800,
+        864,
+        2
+      ],
+      "position": {
+        "distance": 0,
+        "close": 69.515625
+      }
+    }
+  ],
+  "clips": [
+    {
+      "key": "reel",
+      "facts": [
+        1280,
+        720,
+        45,
+        0,
+        false,
+        "45 秒 · 1280 × 720 · 24 帧／秒 · 立体声"
+      ]
+    },
+    {
+      "key": "axis",
+      "facts": [
+        1280,
+        720,
+        7,
+        0,
+        true,
+        "7 秒 · 1280 × 720 · 24 帧／秒 · 无声"
+      ]
+    },
+    {
+      "key": "gallery",
+      "facts": [
+        1280,
+        720,
+        7,
+        0,
+        true,
+        "7 秒 · 1280 × 720 · 24 帧／秒 · 无声"
+      ]
+    },
+    {
+      "key": "lantern",
+      "facts": [
+        1280,
+        720,
+        7,
+        0,
+        true,
+        "7 秒 · 1280 × 720 · 24 帧／秒 · 无声"
+      ]
+    },
+    {
+      "key": "tea",
+      "facts": [
+        1280,
+        720,
+        7,
+        0,
+        true,
+        "7 秒 · 1280 × 720 · 24 帧／秒 · 无声"
+      ]
+    },
+    {
+      "key": "arch",
+      "facts": [
+        1280,
+        720,
+        7,
+        0,
+        true,
+        "7 秒 · 1280 × 720 · 24 帧／秒 · 无声"
+      ]
+    },
+    {
+      "key": "stern",
+      "facts": [
+        1280,
+        720,
+        7,
+        0,
+        true,
+        "7 秒 · 1280 × 720 · 24 帧／秒 · 无声"
+      ]
+    }
+  ],
+  "viewer": {
+    "w": 1103,
+    "content": 1103,
+    "height": 845,
+    "scroll": 845
+  },
+  "paths": [
+    "/",
+    "/assets/snow/axis.webp",
+    "/viewer.css",
+    "/folio.js",
+    "/folio.css",
+    "/plates/title.woff",
+    "/assets/river/stern.webp",
+    "/mark.svg",
+    "/catalogue.js",
+    "/assets/snow/gallery.webp",
+    "/assets/river/arch.webp",
+    "/assets/snow/lantern.webp",
+    "/assets/river/tea.webp",
+    "/mark.svg",
+    "/plates/crown.webp",
+    "/plates/bend.webp",
+    "/plates/sign.webp",
+    "/plates/landing.webp",
+    "/plates/court-old.webp",
+    "/plates/walking.webp",
+    "/plates/joinery.webp",
+    "/plates/skiff.webp",
+    "/plates/canal-old.webp",
+    "/plates/canal-model.webp",
+    "/films/process.mp4",
+    "/films/joinery.mp4",
+    "/plates/snow-surface.webp",
+    "/films/skiff.mp4",
+    "/plates/river-surface.webp",
+    "/films/reel.mp4",
+    "/mark.svg",
+    "/films/axis.mp4",
+    "/films/gallery.mp4",
+    "/films/lantern.mp4",
+    "/films/tea.mp4",
+    "/films/arch.mp4",
+    "/films/stern.mp4",
+    "/index.js",
+    "/assets/river/stern-front-light.webp",
+    "/assets/river/stern-light.glb",
+    "/assets/river/stern-back-light.webp",
+    "/assets/river/stern-detail-light.webp",
+    "/assets/river/stern-sky.webp",
+    "/assets/snow/axis-back-light.webp",
+    "/assets/snow/flock.bin",
+    "/assets/snow/axis-front-light.webp",
+    "/assets/snow/axis-light.glb",
+    "/assets/snow/gallery-front-light.webp",
+    "/assets/snow/gallery-back-light.webp",
+    "/assets/snow/gallery-light.glb"
+  ]
+}

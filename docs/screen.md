@@ -64,3 +64,19 @@ node web/tests/screen.mjs build/screen-proof build/screen-check
 [放映副本](../evidence/screen/L10/screen.json)与[实际浏览器记录](../evidence/screen/L10/screen-check.json)来自同一组文件。用包内服务核对两段视频字节范围和一次越界请求。Chrome 156 在桌面逐页解码，比对 32 张 RGB 和备注，在两条路线再各抽看一页。六个试用片源均可定位中点，片尾试剪播完回到原页。进入三维之前未请求 GLB，实演中检查键盘、拖动、切机位、关闭后的画布移除，另从短版切到雪景。七种触控视窗各验证两页、一个片源和一个江南入口。8 窗均无三维页溢出、外部请求或页面错误。保留前后截屏摘要用于复核，不据此推断实际手机帧率。
 
 把这 38 个放映文件与包内的同一份 W80 展示资源、影片和 PDF 交叉验证，共增加 26,472,982 字节。错用求职 PDF 替代答辩稿，或把茶席放到合辑位置时，制包校验均拒绝。尚须用全片验证正式版。
+
+## 正式放映 · 十个片源
+
+[正式放映清单](../evidence/screen/release/screen.json) · [八窗回执](../evidence/screen/release/screen-check.json) · [逐页边界](../evidence/screen/release/measure.json) · [窄横屏](../evidence/screen/release/thin-launch.png) · [手机比例的三维查看](../evidence/screen/release/pocket-viewer.png)
+
+|答辩第 13 页和提纲|从原页播放 45 秒成片|
+|---|---|
+|![讲稿](../evidence/screen/release/desk-notes.png)|![章名](../evidence/screen/release/desk-movie.png)|
+
+从 18 页正式答辩和 14 页正式作品集各生成一次放映页。每页 1920 × 1080，短版用选页复用相同素材。37 个放映文件共 27,912,850 字节，另附环回服务。桌面核 34 个画面并试十条影片的定位，核完合辑终点后返回原页。另测七种触控窗口的双页、合辑和实演。八种版面各检查 32 页，确认题名和按钮不相碰。两次自选视频区间读回正常，越界请求返回 416。只在云端受管浏览器上实测。
+
+~~~bash
+python3 scripts/projector.py build/projection
+node web/tests/screen.mjs build/projection build/screen-log
+node web/tests/adjacent.mjs build/projection build/page-margins
+~~~

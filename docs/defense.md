@@ -49,3 +49,11 @@ scripts/export_book.sh defense build/check-defense --study
 - [第 16 页](../evidence/defense/D06/review-16.jpg)换入 W80 的[逐字节重建](../evidence/web/rebuild/W80/check.json)。纸面清楚分开离线输出和浏览器组件。
 
 [18 页回读](../evidence/defense/D06/defense-verify.json)确认 239 个文本框、29 份图源、1,935 个非空讲述字符。图注与新脚注未越界。最终短片和空闲时实测仍待合入。
+
+## 正式答辩 · 18 页
+
+[下载 PDF](../showcase/defense/defense.pdf) · [可编辑 PPTX](../showcase/defense/defense.pptx) · [逐页讲述提纲](../showcase/defense/defense-notes.md) · [排版与媒体回读](../showcase/defense/defense-verify.json) · [现场放映](screen.md#正式放映--十个片源)
+
+![中文答辩全页](../showcase/defense/defense-overview.jpg)
+
+沿用 D06 校正过的对比和讲述路线，第 13 页对应原图合辑，第 15 页改用 [W80 交付版复测](realtime.md#正式双景六镜的连续读回)。239 个可编辑文本框，29 个源图，1,925 个非空讲述字符。每页文字、原生备注与来源、边界、配图摘要、转换后的文字和标点均已回查。上方校样的等待事项在这版完成。作者、学校和实际贡献需由答辩者按事实填写。

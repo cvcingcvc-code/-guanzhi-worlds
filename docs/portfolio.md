@@ -33,3 +33,11 @@ python3 scripts/folio_verify.py build/print-book portfolio
 ```
 
 [抽帧程序](../scripts/book_frames.py)同时核对影片、印片回执、逐帧摘要与原件。开发时在首条七秒东廊 J56 上完整跑通，首末两帧共 2,487,777 字节。[作品集源码](../scripts/portfolio.py)的每张图片都有来源清单，校验时需保留仓库相对路径。
+
+## 正式作品集 · 14 页
+
+[PDF](../showcase/portfolio/portfolio.pdf) · [可编辑演示文稿](../showcase/portfolio/portfolio.pptx) · [逐页说明](../showcase/portfolio/portfolio-notes.md) · [版式复核](../showcase/portfolio/portfolio-verify.json) · [分工与面试问答](interview.md)
+
+![作品集全页](../showcase/portfolio/portfolio-overview.jpg)
+
+沿用第五版的镜头大小，换入交付画面、实际转焦和同版展页的桌面及触屏模拟截屏。14 页，96 个可编辑文本框，21 份原图，996 个非空讲述字符。PDF 逐页回读，PPTX 可改文字和备注。第 7 页为 J139P 的高处，第 9 页为 J132P 的水边，A2 另开大幅制版。第 13 页可以切入[交互放映](screen.md#正式放映--十个片源)。请按真实制作经历说明构思、反馈、自主工具执行和人工修改。
