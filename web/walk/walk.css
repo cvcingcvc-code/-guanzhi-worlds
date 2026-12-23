@@ -97,12 +97,13 @@ kbd{font:500 12px/1.3 system-ui;letter-spacing:.1em;display:inline-block;padding
 
 /* Travel book, interludes and map */
 #sheet{width:min(560px,calc(100vw - 38px));max-width:none;max-height:min(91dvh,calc(100dvh - max(28px,env(safe-area-inset-top)) - max(26px,env(safe-area-inset-bottom))));padding:0;border:0;outline:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a58d62 transparent;border-radius:15px;color:var(--ink);background:radial-gradient(ellipse at 0 4%,#fff6de 0%,transparent 49%),linear-gradient(114deg,#f9f3e7,#f0e6d1);box-shadow:0 22px 86px #05191785,0 0 0 1px #eed4a3a3;user-select:text;container-type:inline-size}
-#sheet[open]{animation:appear .28s var(--ease)}
-#sheet::backdrop{background:#061b1c94;backdrop-filter:blur(5px)}
+#sheet[open]{animation:appear .19s var(--ease)}
+#sheet::backdrop{background:#061b1c99;backdrop-filter:blur(3px)}
 #sheet.sheet-atlas{width:min(855px,calc(100vw - 38px))}
 #sheet.sheet-worlds{width:min(750px,calc(100vw - 38px))}
 #sheet.sheet-reset{width:min(412px,calc(100vw - 38px))}
-@keyframes appear{from{transform:translateY(16px);opacity:0}}
+/* The first composited frame must be readable even if the next one is late. */
+@keyframes appear{from{transform:translateY(5px);opacity:.96}}
 .close.circle{position:sticky;float:right;top:14px;margin:14px 14px -60px -60px;z-index:4;width:41px;height:41px;color:#fff9de;background:#162d2bd9;backdrop-filter:blur(8px)}
 .close svg{width:21px}
 #sheet :focus-visible{outline-color:#a94d24;outline-offset:1px}
@@ -1347,3 +1348,25 @@ details a svg{width:15px}
 #passage:active{transform:translateX(-50%) scale(.96)}
 #passage span{font-size:13px;color:#ead1a1;padding-left:10px;border-left:1px solid #ebd9aa50;letter-spacing:.03em}
 @media(max-height:480px){#passage{left:auto;right:max(19px,env(safe-area-inset-right));transform:none;bottom:max(11px,env(safe-area-inset-bottom))}#passage:active{transform:scale(.96)}}
+
+/* Avoid sampling moving WebGL pixels for every small piece of glass. The
+   dialog itself remains solid paper and the outline retains its contrast. */
+@media (pointer:coarse),(max-width:920px),(prefers-reduced-motion:reduce){
+  #game :is(.circle,#book,#act,#route,#board,#perform,#lead),#flat:before{backdrop-filter:none}
+  #sheet::backdrop{background:#051a1bc2;backdrop-filter:none}
+}
+
+@media(min-width:877px) and (min-height:541px) and (pointer:fine){
+  #tips{position:relative;isolation:isolate;margin-bottom:9px;font-size:14px;color:#fff3d7}
+  #tips:before{content:"";position:absolute;inset:-9px -17px;z-index:-1;border-radius:6px;background:linear-gradient(102deg,#102421dc,#0d2320b8);box-shadow:0 2px 14px #0a201a24}
+  #tips.quiet{opacity:0}
+  #tips .keys{gap:clamp(6px,.74vw,12px)}
+  #tips kbd{background:#d5c5991a}
+}
+@media(min-width:877px) and (max-width:1040px) and (pointer:fine){
+  #tips .keys{gap:6px;font-size:12px}
+  #tips kbd{font-size:11px;padding-inline:4px}
+}
+@media(max-width:876px),(pointer:coarse){
+  #tips{background:#102321cf}
+}
