@@ -14,7 +14,7 @@ import {traveller} from './wanderer'
 import {gangway} from './jetty'
 import {transit,edge} from './landing'
 import {stern} from './scull'
-import {followBoat,docks,type Pier,type Skiff} from './boat'
+import {followBoat,seatView,docks,type Pier,type Skiff} from './boat'
 import {riverStage} from './river'
 import {palaceStage} from './palace'
 import {type Land,type Point,walkable,blend} from './places'
@@ -70,8 +70,8 @@ function halo(){
 function fromBoat(camera:PerspectiveCamera,v:Skiff,time:number,kit:Kit){
   const bob=.024*Math.sin(time*1.57)
   if(v.eyes){
-    const seat=v.way>0?-2.36:1.68
-    camera.position.set(v.x-Math.sin(v.course)*seat,1.423+bob,v.z+Math.cos(v.course)*seat)
+    const eye=seatView(v,bob)
+    camera.position.set(eye.x,eye.y,eye.z)
     camera.rotation.set(-v.pitch,-v.yaw,.007*Math.sin(time*1.38),'YXZ')
     return
   }

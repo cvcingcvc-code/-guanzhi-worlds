@@ -24,7 +24,11 @@ const destination=(m:Mooring)=>m==='bell'?bellZ+4.45:docks[m].z
  */
 export class Skiff implements Point{
   x:number;z:number
-  yaw:number;pitch=.213;eyes=false
+  yaw:number;pitch=.213
+  private watching?:1|-1
+  get eyes(){return !!this.watching}
+  set eyes(on:boolean){this.watching=on?this.watching||this.way:undefined}
+  get end(){return this.watching||this.way}
   speed=0;course=0;way:1|-1;phase=0;power=0
   passage?:Passage
   auto?:Mooring
@@ -56,7 +60,7 @@ export class Skiff implements Point{
     this.face(destination(to)<this.z?1:-1);this.auto=to
     this.stoppedAtBell=false
   }
-  update(dt:number,lateral:number,forward:number,quick=false){
+  update(dt:number,lateral:number,forward:number,quick=false,reduced=false){
     if(forward||lateral)this.auto=undefined
     if(forward>0&&this.landed&&this.goal===this.landed)this.face(this.way>0?-1:1)
     const speed=this.auto?3.5*this.way:clamp(forward,-1,1)*this.way*(quick?4.41:3.04)
@@ -88,9 +92,24 @@ export class Skiff implements Point{
     this.power=blend(this.power,Math.min(1,Math.abs(this.speed)*.37+Math.abs(lateral)*.42),4.36,dt)
     this.phase+=dt*(1.25+this.power*1.67)*(this.speed<0?-1:1)
     if(!this.looking){
-      this.yaw=wrap(this.yaw+wrap(this.forward-this.yaw)*(1-Math.exp(-4.04*dt)))
-      this.pitch=blend(this.pitch,this.eyes?.095:.213,4.51,dt)
+      const goal=this.eyes?.095:.213
+      this.yaw=reduced?this.forward:wrap(this.yaw+wrap(this.forward-this.yaw)*(1-Math.exp(-4.04*dt)))
+      this.pitch=reduced?goal:blend(this.pitch,goal,4.51,dt)
     }
+  }
+}
+
+/** Stand at the end where we entered first person. Changing direction
+ * reverses the stroke, not the passenger's location. Rise gently to see
+ * across the canopy when looking inboard. The roll stays on the horizon. */
+export function seatView(v:Skiff,bob:number){
+  const q=v.course,seat=v.end>0?-2.36:1.68
+  const look=smooth((.733-v.end*Math.cos(v.yaw-q))/1.202)
+  const lean=-look*(v.end>0?.522:.536)
+  return {
+    x:v.x+Math.cos(q)*lean-Math.sin(q)*seat,
+    z:v.z+Math.sin(q)*lean+Math.cos(q)*seat,
+    y:1.423+bob+.753*look
   }
 }
 

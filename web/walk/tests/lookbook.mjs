@@ -95,9 +95,33 @@ try{
           await start(target)
           await wait('#game[data-near='+(target==='river'?'boat':'law')+']')
         }
-        else if(target==='night'||target==='bridge'){
+        else if(target==='night'||target==='bridge'||target==='astern'){
           await start('river','boat');await tap('#board');await wait('.sailing[data-boat=boat]')
           if(target==='bridge'){await tap('#act');await wait('.sailing[data-boat=bridge]')}
+          if(target==='astern'){
+            if(touch)await tap('#footer [data-do=eyes]')
+            else await page.keyboard.press('v')
+            await wait('#footer [data-do=eyes][aria-pressed=true]')
+            const {width,height}=page.viewportSize(),y=height*.52,x=width*.816
+            const half=Math.PI/2/Math.max(.0034,Math.min(.0079,3.6/width))
+            if(touch){
+              const session=await page.context().newCDPSession(page)
+              for(let i=0;i<2;i++){
+                for(const [type,points] of [['touchStart',[{x,y}]],['touchMove',[{x:x-half,y}]],['touchEnd',[]]]){
+                  await session.send('Input.dispatchTouchEvent',{type,touchPoints:points})
+                }
+              }
+            }else for(let i=0;i<2;i++){
+              await page.mouse.move(x,y);await page.mouse.down()
+              await page.mouse.move(x-half,y);await page.mouse.up()
+            }
+            await tap('#head [data-do=atlas]')
+            await wait('#sheet .map-boat')
+            const yaw=await page.locator('#sheet .walker').evaluate(el=>el.style.transform)
+            assert(Math.abs(Number(yaw.match(/rotate\(([-.\d]+)rad/)[1]))>3,yaw)
+            await tap('#sheet .close')
+            await wait('.sailing[data-boat=boat]')
+          }
         }else await start(['law','letter','drum','catkin','terrace'].includes(target)?'snow':'river',target)
         for(let i=0;i<+(process.env.ZOOM||0);i++)await page.keyboard.press('=')
         if(process.env.QUIET){await page.keyboard.press('i');await wait('#restore')}

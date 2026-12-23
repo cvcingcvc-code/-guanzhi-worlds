@@ -49,6 +49,17 @@ try{
       ['shoot',57,{x:.116,z:5.62,yaw:1.571,pitch:.64}],['lean',89,{x:1.596,z:.032,yaw:-1.571,pitch:.213}],
       ['hull',60,{x:-2.268,z:5.63,yaw:1.571,pitch:.213}],['low',50,{x:-2.268,z:4.82,yaw:1.833,pitch:-.043}],
       ['bend',48,{x:-2.147,z:6.84,yaw:1.177,pitch:.64}],['endtree',217,{x:2.83,z:-16.23,yaw:-.524,pitch:.64}]
+    ]:process.env.SEATS?[
+      ['forward',48,{eyes:true,yaw:0,pitch:.095}],
+      ['toward',0,{eyes:true,yaw:3.12,pitch:-.105,zoom:1.74}],
+      ['turn',0,{eyes:true,yaw:Math.PI,pitch:.095}],
+      ['side',0,{eyes:true,yaw:-2.19,pitch:.095}],
+      ['arch-inside',119,{eyes:true,yaw:Math.PI,pitch:.095}],
+      ['reverse',180,{way:-1,eyes:true,yaw:Math.PI,pitch:.095}],
+      ['oarsman',210,{way:-1,eyes:true,yaw:.12,pitch:.095}],
+      ['arch-back',119,{way:-1,eyes:true,yaw:0,pitch:.095}],
+      ['stern',108,{way:-1,eyes:true,yaw:-.33,pitch:.023}],
+      ['cabin',51,{eyes:true,yaw:Math.PI,pitch:.531}]
     ]:process.env.SKYLINE?[
       ['approach',190,{yaw:-.03,pitch:.04,eyes:true,zoom:1.75}],
       ['tower',214,{yaw:-.39,pitch:-.294,eyes:true}],['far',221,{yaw:-.19,pitch:-.184}],

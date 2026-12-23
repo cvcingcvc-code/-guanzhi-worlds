@@ -376,7 +376,7 @@ function boardAction(){
 function sailStep(delta:number,lateral:number,forward:number,sprint:boolean){
   if(!trip)return
   if(lateral||forward){afterDock=undefined;hideTips()}
-  trip.update(delta,lateral,forward,sprint)
+  trip.update(delta,lateral,forward,sprint,reduced.matches)
   if(trip.bell&&!heardBell){heardBell=true;if(!wantsBell())audio.chime('bell')}
   if(!trip.bell)heardBell=false
   if(trip.landed!==lastPier){
@@ -797,7 +797,7 @@ async function act(name:string){
       if(sheet.open)closeSheet()
       if(trip){
         trip.eyes=!trip.eyes;trip.looking=false;trip.yaw=trip.forward;trip.pitch=trip.eyes?.095:.213
-        message(trip.eyes?'船头视角':'跟随视角');needsDraw=true;break
+        message(trip.eyes?'船上第一人称 · 拖动环看':'跟随视角');needsDraw=true;break
       }
       walker.toggleEyes()
       eyes.setAttribute('aria-label',walker.eyes?'切换跟随视角':'切换第一人称')

@@ -37,7 +37,7 @@ export function waterHUD(v:Skiff,progress:Progress,nodes:HTMLButtonElement[],vie
   if(bar.hidden){
     game.classList.add('sailing');bar.hidden=false;board.hidden=false
     stick.setAttribute('aria-label','摇杆前后划行，左右掌舵')
-    tip.innerHTML='<div class="keys"><kbd>W S</kbd> 前后划行 <span></span> <kbd>A D</kbd> 左右掌舵 <span></span> 拖动环看 <span></span> <kbd>V</kbd> 船头</div><div class="thumb">推摇杆行舟 · 拖动环看 · 点启航自动划</div>'
+    tip.innerHTML='<div class="keys"><kbd>W S</kbd> 前后划行 <span></span> <kbd>A D</kbd> 左右掌舵 <span></span> 拖动环看 <span></span> <kbd>V</kbd> 第一人称</div><div class="thumb">推摇杆行舟 · 拖动环看 · 点启航自动划</div>'
   }
   const state=v.passage?(v.passage.aboard?'boarding':'landing'):v.landed||v.auto&&'auto'||v.bell&&'bridge'||'afloat'
   if(game.dataset.boat!==state)game.dataset.boat=state
@@ -50,7 +50,7 @@ export function waterHUD(v:Skiff,progress:Progress,nodes:HTMLButtonElement[],vie
   }
   if(eye.getAttribute('aria-pressed')!==String(v.eyes)||!eye.getAttribute('aria-label')?.includes('船')){
     eye.setAttribute('aria-pressed',String(v.eyes))
-    eye.setAttribute('aria-label',v.eyes?'船尾跟随视角':'切换船头视角')
+    eye.setAttribute('aria-label',v.eyes?'切回船上跟随视角':'切换船上第一人称')
   }
   if(act.dataset.label!==actionName){
     act.innerHTML=icon(actionName==='听钟'?'star':actionName==='上岸'?'home':actionName==='停舟'?'close':'boat')+
