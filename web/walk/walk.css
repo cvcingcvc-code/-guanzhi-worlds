@@ -656,7 +656,9 @@ details a svg{width:15px}
   .world-select b{font-size:15px;letter-spacing:.03em}
 }
 #game[data-camera] :is(#head,#footer,#beacons,#compass,#route,#voyage,.shade){visibility:hidden}
-#game[data-camera] #stage{pointer-events:none}
+/* A transient zoom preview can be larger than the viewport. Keep its
+   overflow on the stage so focus cannot scroll the game and its UI. */
+#game[data-camera] #stage{pointer-events:none;overflow:hidden;overflow:clip}
 #finder{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;outline:none;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding:var(--top) var(--pad) var(--bottom);color:#fff4d9}
 #finder:active{cursor:grabbing}
 .lens-top,.shutter-row,.zoom,.camera-tools{display:flex;align-items:center;justify-content:center}

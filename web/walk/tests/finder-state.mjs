@@ -20,7 +20,10 @@ const start=()=>{
     photograph:(f,save)=>{
       if(!save){views.push({...f});return}
       return new Promise((resolve,reject)=>jobs.push({f,resolve,reject}))
-    },figureVisible:()=>true,busy:()=>false,calm:()=>true,lensScale:v=>scale=v
+    },figureVisible:()=>true,busy:()=>false,calm:()=>true,lensScale:v=>{
+      scale=v
+      document.getElementById('vista').style.scale=v>1?String(v):''
+    }
   },'雪落京华',{
     take:frame=>receipts.push(frame),
     exit:()=>instance.dispose(),
@@ -36,7 +39,7 @@ window.controls={
   state:()=>({views,scale,shot:jobs.at(-1)?.f})
 }`
 const result=await build({stdin:{contents:source,resolveDir:fileURLToPath(new URL('../src/',import.meta.url))},bundle:true,write:false,format:'esm'})
-const files=new Map([['/driver.js',result.outputFiles[0].contents],['/delay.html','<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><link rel=icon href="data:,"><link rel=stylesheet href="./walk.css"><body><div id="game" data-camera="active"><div id="finder" tabindex="-1"></div></div><script type=module src="./driver.js"></script>']])
+const files=new Map([['/driver.js',result.outputFiles[0].contents],['/delay.html','<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><link rel=icon href="data:,"><link rel=stylesheet href="./walk.css"><body><div id="game" data-camera="active"><div id="stage"><canvas id="vista"></canvas></div><div id="finder" tabindex="-1"></div></div><script type=module src="./driver.js"></script>']])
 const server=await local({directory:process.env.BUILD||fileURLToPath(new URL('../../walk-dist',import.meta.url)),files})
 const browser=await launch()
 try{
@@ -60,10 +63,15 @@ try{
     const count=views.length
     for(let i=0;i<3;i++)document.querySelector('[data-lens=plus]').click()
     document.querySelector('[data-lens=minus]').click()
-    return {count,now:window.controls.state()}
+    const game=document.getElementById('game')
+    const zoomed=document.getElementById('vista').getBoundingClientRect()
+    return {count,now:window.controls.state(),size:[zoomed.width,zoomed.height],
+      overflow:[game.scrollWidth-game.clientWidth,game.scrollHeight-game.clientHeight]}
   })
   assert.equal(immediate.now.views.length,immediate.count)
   assert(Math.abs(immediate.now.scale-1.4)<.001)
+  assert(immediate.size[0]>540&&immediate.size[1]>1170)
+  assert.deepEqual(immediate.overflow,[0,0],'the scaled preview must not move the game or its controls')
   await page.waitForFunction(n=>window.controls.state().views.length>n,immediate.count)
   const settled=await page.evaluate(()=>window.controls.state())
   assert.equal(settled.scale,1)
