@@ -5,6 +5,7 @@ import {gateway,bearing} from './eaves'
 import {flags,steps} from './masonry'
 import {bronze} from './bronze'
 import {terraceSide} from './balustrade'
+import {gardenStone} from './garden-stone'
 import {bracket,plumMoon} from './joinery'
 import {tree,distantPines} from './trees'
 
@@ -152,10 +153,7 @@ export function palaceStage(k:Kit){
       if(o.kind==='vessel')teaTable(k,'drum')
       // Keep the original collision slot used by the walk and camera.
       if(o.kind==='lion')bronze(k,Math.sign(o.x))
-      if(o.kind==='rock'){
-        k.ball(0,.51,0,.747,.677,.581,0x505b5e,stone,7,4)
-        k.ball(0,.952,0,.633,.323,.46,frost,snow,6,4)
-      }
+      if(o.kind==='rock')gardenStone(k,Math.sign(o.x))
     })
     if(o.kind!=='pillar')k.finish()
   }

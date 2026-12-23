@@ -26,6 +26,9 @@ const built=await build({stdin:{contents:source,resolveDir:fileURLToPath(new URL
 const files=new Map([['/rig.js',built.outputFiles[0].contents],['/rig.html','<!doctype html><html lang=zh><meta name="viewport" content="width=device-width,initial-scale=1"><link rel=icon href="data:,"><style>body{margin:0}canvas{display:block;width:100vw;height:100dvh}</style><canvas id="vista"></canvas><script type=module src="./rig.js"></script></html>']])
 const server=await local({directory:fileURLToPath(new URL('../../walk-dist',import.meta.url)),files}),browser=await launch()
 const poses=scene==='snow'?{
+  frost:[-11.84,13.695,-1.565,.481,true,1.23],ledge:[-13.49,12.215,-2.954,.568,true,1.16],
+  glint:[-11.95,15.321,-.846,.357,true,1.285],garden:[11.511,12.447,2.088,.272,true,1.35],
+  sprig:[-10.246,9.622,-1.811,-.058,true,1.39],shadows:[-10.767,11.72,-1.124,.182,false],
   mount:[-5.359,-4.57,0,.188,true,1.49],ear:[-5.125,-4.888,-.228,.29,true,1.88],
   cup:[-3.424,-5.961,-1.443,.34,true,1.49],eastern:[5.361,-3.924,.011,.246,true,1.41],
   pines:[-12.023,-13.65,-2.14,-.195,true,1.85], flanks:[-1.28,11.85,1.45,-.36,true,2.17],
