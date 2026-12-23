@@ -9,7 +9,7 @@ import type {Pier,Skiff} from './boat'
 export function invitation(id:string){
   const note=notes[id]
   return `<button class="observation" data-object="${id}">
-    ${icon(id)}<span>近看${note.object}<small>${note.theme}</small></span>${icon('down')}
+    ${icon(id)}<span>近看${note.object}<small>${id==='catkin'?'移步看梅 · 一窗两景':note.theme}</small></span>${icon('down')}
   </button>`
 }
 
@@ -32,6 +32,7 @@ export function openObject(sheet:HTMLDialogElement,pin:Landmark,pier:Pier,view?:
       </div>
       <p class="cue" aria-live="polite"></p>
       ${id==='letter'?`<button class="read-scroll" data-unroll>${icon('letter')} 展读缇萦上书 ${icon('down')}</button>`:''}
+      ${id==='catkin'?`<button class="read-scroll" data-plum>${icon(view?'camera':'journal')} ${view?'移步看梅 · 亲手取景':'纸上读画 · 移步看梅'} ${icon('down')}</button>`:''}
     </section>
     <section class="object-reading">
       <p class="object-meta">${s.period} · ${s.genre}　<span>虚构场景</span></p>
@@ -60,32 +61,51 @@ export function openObject(sheet:HTMLDialogElement,pin:Landmark,pier:Pier,view?:
   const cache=new Map<number,HTMLCanvasElement>()
   let current=-1
   const requests=new Map<number,Promise<HTMLCanvasElement>>()
-  let letter:ReturnType<typeof readPetition>|undefined
-  const read=body.querySelector<HTMLButtonElement>('[data-unroll]')
-  read?.addEventListener('click',()=>{
-    if(letter)return
+  let extra:ReturnType<typeof readPetition>|undefined
+  const read=body.querySelector<HTMLButtonElement>('[data-unroll],[data-plum]')
+  read?.addEventListener('click',async()=>{
+    if(extra||read.disabled)return
     const last=sheet.scrollTop
-    body.hidden=true
-    sheet.setAttribute('aria-labelledby','letter-title')
-    letter=readPetition(sheet,()=>{
-      letter=undefined
+    const returnToObject=()=>{
+      extra=undefined
       body.hidden=false
       sheet.setAttribute('aria-labelledby','object-title')
       sheet.scrollTop=last
       read.focus({preventScroll:true})
-    },signal)
+    }
+    if(id==='letter'){
+      body.hidden=true
+      sheet.setAttribute('aria-labelledby','letter-title')
+      extra=readPetition(sheet,returnToObject,signal)
+      return
+    }
+    read.disabled=true
+    const original=read.innerHTML
+    read.textContent='正打开月窗…'
+    try{
+      const {studyPlum}=await import('./plum-study')
+      if(signal.aborted)return
+      read.innerHTML=original
+      body.hidden=true
+      sheet.setAttribute('aria-labelledby','plum-title')
+      extra=studyPlum(sheet,view,returnToObject,signal)
+    }catch{
+      if(signal.aborted)return
+      returnToObject()
+      read.textContent='暂时无法打开 · 重新试试'
+    }finally{read.disabled=false}
   },{signal})
   function dispose(){
     controller.abort()
-    letter?.article.remove()
-    letter=undefined
+    extra?.article.remove()
+    extra=undefined
     body.remove()
     old.hidden=false
     sheet.setAttribute('aria-labelledby','heading')
     cache.clear()
   }
   function back(){
-    if(letter){letter.fold();return}
+    if(extra){extra.fold();return}
     dispose()
     sheet.scrollTop=scroll
     old.querySelector<HTMLElement>('[data-object]')?.focus({preventScroll:true})

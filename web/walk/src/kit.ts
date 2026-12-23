@@ -125,6 +125,7 @@ export class Kit {
   group=new Group()
   glows:Glow[]=[]
   signs:Sign[]=[]
+  blossoms:V[]=[]
   constructor(private material:Material,public seed=12){}
   random=()=>((this.seed=Math.imul(1664525,this.seed)+1013904223|0)>>>0)/4294967296
   world(x:number,y:number,z:number):V {

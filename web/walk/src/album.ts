@@ -7,10 +7,11 @@ import type {Exposure} from './postcard'
 
 // Separate thumbnails from originals. Opening the album never loads every full-size JPEG.
 const database='guanzhi.walk.photos.v1',limit=12
-type Entry={id:number;land:Land;place:string;caption:string;thumb:string;kind?:typeof routeId;paper?:boolean}
+type Entry={id:number;land:Land;place:string;caption:string;thumb:string;kind?:typeof routeId|'plum-pair';paper?:boolean}
 const jpeg=(value:unknown):value is string=>typeof value==='string'&&value.startsWith('data:image/jpeg;base64,')
 function valid(e:Entry){
   if(!e||!Number.isSafeInteger(e.id)||e.id<=0||!jpeg(e.thumb)||!(e.land==='snow'||e.land==='river'))return false
+  if(e.kind==='plum-pair')return e.land==='snow'&&e.place==='照雪梅'&&e.caption===''&&e.paper===undefined
   if(e.kind===routeId)return e.place===''&&isLine(e.caption)&&typeof e.paper==='boolean'
   return e.kind===undefined&&(e.place===''||e.place==='雪夜行舟'||landmarks[e.land].some(p=>p.name===e.place))&&
     (e.caption===''||e.caption==='plain'||e.land==='snow'&&isLine(e.caption)||findPin(e.caption)?.land===e.land)
@@ -55,6 +56,10 @@ export async function storeRoute(picture:HTMLImageElement,land:Land,verse:string
   if(!jpeg(picture.src)||!isLine(verse))throw Error('Invalid journey')
   return saveImage(picture,{land,place:'',kind:routeId,caption:verse,paper})
 }
+export async function storePair(picture:HTMLImageElement){
+  if(!jpeg(picture.src))throw Error('Invalid diptych')
+  return saveImage(picture,{land:'snow',place:'照雪梅',kind:'plum-pair',caption:''})
+}
 async function saveImage(picture:HTMLImageElement,info:Omit<Entry,'id'|'thumb'>){
   const data=picture.src
   await picture.decode()
@@ -90,7 +95,7 @@ function readPhoto(id:number){
     image.onsuccess=()=>finish(valid(entry.result)&&jpeg(image.result)?{entry:entry.result,src:image.result}:undefined)
   })
 }
-const title=(row:Entry)=>row.kind===routeId?'三站纪念笺':row.place||lands[row.land].label
+const title=(row:Entry)=>row.kind==='plum-pair'?'一窗两景':row.kind===routeId?'三站纪念笺':row.place||lands[row.land].label
 function guidance(root:HTMLElement,text:string){
   const message=document.createElement('p')
   message.className='album-empty';message.textContent=text;root.replaceChildren(message)
@@ -130,7 +135,7 @@ export async function showPrint(root:HTMLElement,id:number){
       <div class="photo-paper"><img alt=""></div>
       <div class="proof-tools">
         <h2 id="heading">${title(entry)}</h2>
-        <p id="verse">${entry.kind===routeId?(entry.paper?'纸本配图':'三维留影')+' · '+lands[entry.land].label+'<br>':''}${s?s.quote+'　'+s.book:lands[entry.land].label+' · 游境留影'}</p>
+        <p id="verse">${entry.kind===routeId?(entry.paper?'纸本配图':'三维留影')+' · '+lands[entry.land].label+'<br>':''}${entry.kind==='plum-pair'?'照雪梅 · 两次三维取景<br>借《林泉高致集》的看山方法观察梅枝。':s?s.quote+'　'+s.book:lands[entry.land].label+' · 游境留影'}</p>
         <div class="proof-actions"><button class="secondary" data-do="album">全部留影</button>
           <a class="primary" id="keep">${icon('picture')}另存图片</a></div>
         <button class="plain remove" data-remove="${id}">移除这张</button>

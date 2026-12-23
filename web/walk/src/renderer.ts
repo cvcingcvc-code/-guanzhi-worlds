@@ -491,9 +491,10 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
     }
     // A curator can aim two independent lenses at a real prop. Reading a tale
     // never teleports the actor, mutates the camera or captures the interface.
-    async function detailView(frame:Observation){
+    async function detailView(frame:Observation,format?:'plum'|'motion'){
       if(signal.aborted||context?.isContextLost())throw Error('The stage has changed')
-      const width=quality==='smooth'?640:896,height=width*9/16
+      const width=format==='motion'?400:quality==='smooth'?640:896
+      const height=width*(format?3/4:9/16)
       const eye=new PerspectiveCamera(frame.fov,width/height,.034,115)
       eye.position.set(...frame.from);eye.lookAt(...frame.aim);eye.updateMatrixWorld()
       const hero=char.root.visible,path=guide.strip.visible,air=flakes.visible
@@ -548,7 +549,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       return pace.ready(ms)&&elapsed>(low?124:50)
     }
     return {setQuality,setHour,dolly,draw,busy,resume,ambientDue,project,detailView,ground,
-      intent:()=>pace.intent(performance.now()),calm:()=>pace.calm,dispose:()=>{release();dispose()},resize,photograph,figureVisible:()=>char.root.visible,settling:()=>settling}
+      intent:()=>pace.intent(performance.now()),calm:()=>pace.calm,blossoms:kit.blossoms,dispose:()=>{release();dispose()},resize,photograph,figureVisible:()=>char.root.visible,settling:()=>settling}
   }catch(err){dispose();throw err}
 }
 export type View=Awaited<ReturnType<typeof createView>>

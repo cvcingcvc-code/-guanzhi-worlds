@@ -8,6 +8,7 @@ import {willowStem,type Stem} from './willow-form'
 function blooming(k:Kit,base:V){
   const rand=seeded(232),bark=0x4b3033
   function flower(origin:V,s:number){
+    k.blossoms.push(k.world(...origin))
     const yaw=rand()*2.35-1.17,pitch=rand()*1.56-.81
     const spin=rand()*TAU,a=Math.cos(yaw),b=Math.sin(yaw),c=Math.cos(pitch),d=Math.sin(pitch)
     const point=(u:number,v:number,w:number):V=>[

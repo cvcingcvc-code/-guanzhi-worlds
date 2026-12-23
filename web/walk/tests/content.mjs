@@ -8,7 +8,7 @@ const result=await build({
   format:'esm',bundle:true,write:false
 })
 const src='data:text/javascript;base64,'+Buffer.from(result.outputFiles[0].contents).toString('base64')
-const {allPins,stories,walkable,landmarks,studyQuotes,notes,passages,scrollText}=await import(src)
+const {allPins,stories,walkable,landmarks,studyQuotes,notes,passages,scrollText,mountainReading}=await import(src)
 assert.equal(passages.length,3)
 assert.equal(scrollText,passages.map(p=>p.text).join('').replace(/[，。]/g,''))
 assert.deepEqual(Object.keys(notes).sort(),allPins.map(p=>p.id).sort())
@@ -28,6 +28,21 @@ const normalized=t=>t.replace(/<pb:[^>]+>/g,'').normalize('NFKC').replace(/[^\p{
   .replace(/齊/g,'齐').replace(/稱/g,'称').replace(/當/g,'当').replace(/傷/g,'伤').replace(/屬/g,'属')
   .replace(/願/g,'愿').replace(/沒/g,'没').replace(/贖/g,'赎')
 let lines=0
+assert(!stories.catkin.links.includes(mountainReading.passage))
+for(const [key,link] of [['passage',mountainReading.passage],['authors',mountainReading.authors]]){
+  const match=link.match(/^https:\/\/github\.com\/kanripo\/KR3h0018\/blob\/([a-f0-9]{40})\/KR3h0018_000\.txt#L(\d+)-L(\d+)$/)
+  assert(match)
+  if(!path)continue
+  const {execFileSync}=await import('node:child_process')
+  const text=execFileSync('git',['-C',join(path,'KR3h0018'),'show',match[1]+':KR3h0018_000.txt'],{encoding:'utf8'})
+  const part=text.split('\n').slice(+match[2]-1,+match[3])
+  assert.equal(part.length,+match[3]-+match[2]+1)
+  const raw=normalized(part.join(''))
+  if(key==='passage')assert(raw.replace(/[逺遠]/g,'远').replace(/數/g,'数').replace(/異/g,'异').replace(/謂/g,'谓')
+    .includes(normalized(mountainReading.quote)),'quoted words in Shan Shui Xun')
+  else assert(raw.includes('郭思')&&raw.includes('思父熙')&&raw.includes('皆熙之詞而思为之注'))
+  console.log('OK supplementary reading',key,part.length,'lines')
+}
 for(const s of allPins){
   const tale=stories[s.id],note=notes[s.id]
   for(const key of ['object','people','where','event','theme','reading','question'])assert(note[key]?.trim())

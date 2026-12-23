@@ -1,11 +1,20 @@
 // Short excerpts transcribed into simplified characters, with editorial punctuation.
 // References pin the edition and the lines. The fictional stages are never event locations.
 const editions={
+  KR3h0018:'919404b2171d8803704c6ef8055c5f143cebee05',
   KR3l0002:'c6c870dd30b16e97405e0fb9d3b42c47f48c52d6',
   KR3i0019:'8470ac7df9293d72d4a0b05a9def6f4ca403be4d',
   KR4h0140:'e67bcf49442d25db4e25b2087ce1e37a74545308',
   KR2a0023:'250b9592f59c5f803e853616630294bd8d4e7b5b',
   KR2a0001:'1c19dc6fa970b1c530fced9e8e3697d19163c26c'
+}
+// A separate art-historical reading. Never attach the Song text to
+// the Eastern Jin family gathering or attribute our staging to either.
+export const mountainReading={
+  book:'《林泉高致集·山水训》',by:'北宋 · 郭熙述，郭思编',
+  quote:'山近看如此，远数里看又如此，远十数里看又如此，每远每异，所谓山形步步移也。',
+  passage:text('KR3h0018','000',166,172),
+  authors:text('KR3h0018','000',10,29)
 }
 function text(id:keyof typeof editions,volume:string,from:number,to:number){
   return `https://github.com/kanripo/${id}/blob/${editions[id]}/${id}_${volume}.txt#L${from}-L${to}`
