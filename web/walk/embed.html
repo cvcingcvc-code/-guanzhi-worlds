@@ -46,13 +46,13 @@
           </div>
         </div>
         <div class="privacy">
-          <label><input type="checkbox" id="report" checked>仅向本页显示本次进度</label>
-          <p>不传题句、留影和过往行记。这里演示同源网页接入，未连接问境服务。</p>
+          <label><input type="checkbox" id="report" autocomplete="off" aria-describedby="notice">向本页显示本次进度</label>
+          <p id="notice">开启后本页可见到访、集印与任务进度。关闭即清除本页计数。题句、照片和旧行记不回传。示例未接入问境服务。</p>
         </div>
       </aside>
     </div>
     <footer>
-      <div class="receipt"><span id="status" role="status">游境载入中</span></div>
+      <div class="receipt"><span id="status" role="status">本页进度显示已关闭</span></div>
       <span class="boundary">虚构借景　·　原典见各篇出处</span>
       <nav aria-label="外页导览">
         <button id="quick-route">三站跟游</button>

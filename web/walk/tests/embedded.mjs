@@ -10,6 +10,10 @@ const files=new Map([['/controller.html',`<!doctype html><html lang="zh"><meta n
 <style>body{margin:0}main{height:100dvh}</style><main></main><script type="module">
 import {mountWalk} from './embed.js'
 window.events=[]
+window.wire=[]
+window.addEventListener('message',e=>{
+  if(e.data?.ns==='guanzhi.walk.v1')window.wire.push(e.data)
+})
 const trip=window.trip=mountWalk(document.querySelector('main'),{url:'./index.html?mode=map',scene:'river',onEvent:e=>events.push(e)})
 trip.walk('tea')
 trip.walk('catkin')
@@ -37,6 +41,14 @@ try{
   await page.setViewportSize({width:360,height:740})
   await page.goto(site.origin+'/controller.html')
   const game=frame.locator('#game')
+  // Starting paused in a different world must work with progress off.
+  await frame.locator('#game[data-view=map][data-scene=snow][inert]').waitFor({timeout:12000})
+  await page.waitForFunction(()=>window.wire?.some(e=>e.type==='available'))
+  assert.deepEqual(await page.evaluate(()=>window.events),[])
+  for(const event of await page.evaluate(()=>window.wire)){
+    assert.deepEqual(event,{ns:'guanzhi.walk.v1',type:'available'})
+  }
+  assert.equal(await page.evaluate(()=>window.trip.setReporting(true)),true)
   await page.waitForFunction(()=>window.events?.some(e=>e.type==='ready'))
   await shot('ready')
   await frame.locator('#game[data-view=map][data-scene=snow][inert]').waitFor({timeout:12000})

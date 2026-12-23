@@ -39,9 +39,24 @@ try{
       })
       if(failures.length)issues.push([size,tag,...failures])
     }
+    await page.addInitScript(()=>{
+      if(window!==top)return
+      window.receipts=[]
+      window.addEventListener('message',e=>{
+        if(e.data?.ns==='guanzhi.walk.v1')window.receipts.push(e.data)
+      })
+    })
+    const silent=async()=>{
+      await page.waitForFunction(()=>window.receipts.length>0)
+      assert.equal(await page.locator('#report').isChecked(),false)
+      assert.match(await page.innerText('#status'),/已关闭/)
+      for(const receipt of await page.evaluate(()=>window.receipts)){
+        assert.deepEqual(receipt,{ns:'guanzhi.walk.v1',type:'available'})
+      }
+    }
     await page.goto(server.origin+'/embed.html'+(mode==='map'?'?mode=map':''))
     await wait('#game[data-view="'+mode+'"]')
-    await page.locator('#status').filter({hasText:'烟雨江南'}).waitFor()
+    await silent()
     await shot('host')
     await click('#pause')
     await wait('#game.paused[inert]')
@@ -54,6 +69,9 @@ try{
     await click('#continue')
     await wait('#game:not(.paused)')
     await open()
+    await page.locator('#report').check()
+    await page.locator('#status').filter({hasText:'烟雨江南'}).waitFor()
+    assert.match(await page.innerText('#status'),/已集 0 印/)
     assert.equal(await page.locator('#topic option').count(),5)
     assert.equal(await page.locator('#story option').count(),10)
     await page.selectOption('#topic','listening')
@@ -62,7 +80,9 @@ try{
     await wait('#sheet:not([inert]) [data-story=bell]')
     await shot('pair')
     await open()
+    await page.evaluate(()=>{window.receipts=[]})
     await page.locator('#report').uncheck()
+    await silent()
     await page.selectOption('#story','letter')
     await click('#open-story')
     await wait('#game[data-scene=snow][data-near=letter]')
@@ -71,6 +91,7 @@ try{
     await frame.locator('[data-choice="0"]').click()
     await shot('letter')
     assert.match(await page.innerText('#status'),/已关闭/)
+    await silent()
     await open()
     await page.locator('#report').check()
     await page.locator('#status').filter({hasText:/雪落京华.*已集 0 印/}).waitFor()
@@ -109,6 +130,12 @@ try{
       await open()
       await click('#back')
       await wait('#sheet:not([inert])')
+    }
+    if(size===sizes[0]){
+      assert(await page.locator('#report').isChecked())
+      await page.reload()
+      await wait('#game[data-view="'+mode+'"]')
+      await silent()
     }
     assert.deepEqual(errors,[])
     console.log(mode,size,'embedded, pause, paired theme, story, report off/on, three stops',issues.length)

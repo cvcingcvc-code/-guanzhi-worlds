@@ -7,10 +7,12 @@ const el=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById
 const status=el('status'),pause=el('pause'),dialog=el<HTMLDialogElement>('chooser')
 const topic=el<HTMLSelectElement>('topic'),story=el<HTMLSelectElement>('story'),report=el<HTMLInputElement>('report')
 const mobile=matchMedia('(max-width:1039px),(max-height:680px)')
-let paused=false
+let paused=false,approved=false
+// Consent belongs to this document only, including after form restoration.
+report.checked=false
 const game=mountWalk(el('host'),{
   url:new URLSearchParams(location.search).get('mode')==='map'?'./index.html?mode=map':'./index.html',
-  report:report.checked,
+  report:false,
   onEvent:event=>{
     const label=event.scene==='river'?'烟雨江南':'雪落京华'
     const outcome=event.type==='practice'?(event.id==='tea'?'已辨二沸':event.id==='catkin'?'已题新雪':'已记缶声'):
@@ -20,7 +22,8 @@ const game=mountWalk(el('host'),{
   }
 })
 report.onchange=()=>{
-  status.textContent=report.checked?'重新记录本次进度':'本页进度显示已关闭'
+  approved=report.checked
+  status.textContent=report.checked?'从现在开始记录进度':'本页进度显示已关闭'
   game.setReporting(report.checked)
 }
 function syncPlayback(){
@@ -63,4 +66,16 @@ el('open-story').onclick=()=>enter(()=>game.story(story.value))
 for(const id of ['snow-bell','quick-route'])el(id).onclick=()=>enter(()=>game.route())
 for(const land of ['river','snow'] as const)el(land).onclick=()=>enter(()=>game.open(land))
 for(const id of ['tea','catkin'])el(id).onclick=()=>enter(()=>game.walk(id))
-window.addEventListener('pagehide',e=>{if(!e.persisted)game.destroy()})
+function clearConsent(){
+  approved=report.checked=false
+  game.setReporting(false)
+  status.textContent='本页进度显示已关闭'
+}
+window.addEventListener('pagehide',e=>{
+  if(e.persisted)clearConsent()
+  else game.destroy()
+})
+window.addEventListener('pageshow',e=>{
+  if(e.persisted)clearConsent()
+  else report.checked=approved
+})

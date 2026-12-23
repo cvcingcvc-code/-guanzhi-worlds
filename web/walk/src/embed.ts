@@ -4,6 +4,8 @@ import type {Land} from './places'
 type Settings={
   url?:string; scene?:Land; stop?:string; story?:string; theme?:string; route?:string
   onEvent?:(event:Event)=>void
+  /** Enable only after the player consents. An event listener alone
+   * never enables reporting. May instead be enabled with setReporting. */
   report?:boolean
 }
 /** Mount an independent player. Only a same-origin parent that has explicitly
@@ -25,7 +27,7 @@ export function mountWalk(host:HTMLElement,settings:Settings={}){
   frame.allowFullscreen=true;frame.referrerPolicy='no-referrer'
   frame.style.cssText='display:block;width:100%;height:100%;border:0'
   const same=url.origin===location.origin&&location.origin!=='null'
-  let ready=false,destroyed=false,report=!!settings.onEvent&&settings.report!==false
+  let ready=false,destroyed=false,report=!!settings.onEvent&&settings.report===true
   let goal:Command|undefined,playback:Command|undefined
   const attach=()=>{
     if(same&&!destroyed)frame.contentWindow?.postMessage({ns,type:'attach',events:report},url.origin)
