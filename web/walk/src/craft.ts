@@ -1,5 +1,6 @@
 import {Kit,type V,stone,wood,snow,copper,roof,wet,tint,shadePaper,glaze,inkPaper,robe} from './kit'
 import {TAU} from './places'
+import {scrollText} from './petition'
 
 export const timber=0x59362b,dark=0x392824,brass=0xc29655,ink=0x263439,red=0x922f20,marble=0xb5afa3
 export const frost=0xe9f2fa,tile=0x40484a,jade=0x296059
@@ -158,9 +159,24 @@ export function teaTable(k:Kit,object:'scroll'|'teapot'|'drum'){
     }
   }else if(object==='scroll'){
     k.slab(0,y+.01,0,1.06,.62,0xf2d7a3,inkPaper)
-    for(const a of [-.54,.54])k.bar([a,y+.082,-.36],[a,y+.082,.36],.085,0xe4c786,stone,10)
-    for(let i=0;i<10;i++)for(let j=0;j<6;j++)k.slab(i*.083-.39,y+.012,j*.069-.18,.037+k.random()*.02,.041,ink)
-    k.bar([.58,y+.032,.31],[.79,y+.028,-.25],.029,timber)
+    for(const a of [-.54,.54]){
+      k.bar([a,y+.083,-.353],[a,y+.083,.353],.034,0x714127,wood,16)
+      k.bar([a,y+.084,-.312],[a,y+.084,.312],.082,0xe4c786,inkPaper,20)
+      for(const s of [-1,1]){
+        k.bar([a,y+.084,s*.31],[a,y+.084,s*.318],.082,0xc99558,wood,20)
+        k.bar([a,y+.084,s*.316],[a,y+.084,s*.319],.07,0xffda97,inkPaper,20)
+        k.ball(a,y+.084,s*.352,.042,.042,.028,brass,copper,14,6)
+      }
+    }
+    k.sign(0,y+.013,0,.943,.604,scrollText,true,true)
+    // Inkstone, lacquered brush shaft, hair, damp tip and end wrap.
+    k.box(-.725,y+.02,-.131,.152,.04,.279,ink,stone)
+    k.pole(-.725,y+.04,-.148,.003,.055,0x101b18,wet,20)
+    k.bar([.69,y+.021,.219],[.787,y+.022,-.296],.019,0xffca6e,wood,10,.019)
+    k.bar([.77,y+.022,-.213],[.787,y+.022,-.298],.02,dark,wood,10)
+    k.bar([.688,y+.02,.228],[.698,y+.02,.182],.021,0x462821,wood,10)
+    k.bar([.687,y+.02,.226],[.671,y+.018,.305],.017,0xffefc5,robe,10,.012)
+    k.bar([.671,y+.018,.305],[.66,y+.008,.345],.012,ink,robe,10,.001)
   }else{
     // Silhouette, ears and lozenges echo the inspectable clay vessel.
     const clay=0xa95634

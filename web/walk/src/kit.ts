@@ -11,7 +11,7 @@ export const mix=(a:V,b:V,f:number):V=>a.map((x,i)=>x+(b[i]-x)*f) as V
 export function seeded(seed:number){
   return ()=>((seed=Math.imul(1664525,seed)+1013904223|0)>>>0)/4294967296
 }
-export type Sign={position:V;angle:number;width:number;height:number;words:string;paper:boolean}
+export type Sign={position:V;angle:number;width:number;height:number;words:string;paper:boolean;onDesk?:boolean}
 export type Glow={position:V;scale:number;color:number}
 export class Kit {
   private pos:number[]=[]
@@ -108,8 +108,8 @@ export class Kit {
   glow(x:number,y:number,z:number,scale:number,color=0xff8738){
     this.glows.push({position:this.world(x,y,z),scale,color})
   }
-  sign(x:number,y:number,z:number,width:number,height:number,words:string,paper=false){
-    this.signs.push({position:this.world(x,y,z),angle:Math.atan2(this.sa,this.ca),width,height,words,paper})
+  sign(x:number,y:number,z:number,width:number,height:number,words:string,paper=false,onDesk=false){
+    this.signs.push({position:this.world(x,y,z),angle:Math.atan2(this.sa,this.ca),width,height,words,paper,onDesk})
   }
   private vertex(p:V,c:number,k:number){
     const [x,y,z]=p

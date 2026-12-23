@@ -25,22 +25,33 @@ export type Frame={
 function decal(spec:Sign){
   const {width:w,height:h,angle,position,words,paper}=spec
   const canvas=document.createElement('canvas')
-  const a=canvas.width=Math.max(128,Math.round(276*w)),b=canvas.height=Math.max(128,Math.round(276*h))
+  const a=canvas.width=spec.onDesk?768:Math.max(128,Math.round(276*w)),b=canvas.height=spec.onDesk?492:Math.max(128,Math.round(276*h))
   const ctx=canvas.getContext('2d')!
-  ctx.fillStyle=paper?'#e4c689':'#302921';ctx.fillRect(0,0,a,b)
-  ctx.fillStyle=ctx.strokeStyle=paper?'#71351e':'#f5cd84';ctx.lineWidth=3
-  ctx.strokeRect(6,6,a-12,b-12);ctx.lineWidth=1.2;ctx.strokeRect(12,12,a-24,b-24)
-  const tall=b>a,len=words.length
-  ctx.font=`bold ${Math.round(Math.min((tall?a:b)*.71,(tall?b:a)*.77/len))}px "Noto Serif CJK SC","Songti SC",serif`
-  ctx.textAlign='center';ctx.textBaseline='middle'
-  ;[...words].forEach((l,i)=>{
-    const t=.1+.8*(i+.5)/len
-    ctx.fillText(l,tall?a*.5:a*t,tall?b*t:b*.5)
-  })
+  if(spec.onDesk){
+    const shade=ctx.createLinearGradient(0,0,a,0)
+    for(const [i,c] of ['#847864','#c1b49d','#cbbea5','#c4b69d','#756655'].entries())shade.addColorStop([0,.082,.5,.918,1][i],c)
+    ctx.fillStyle=shade;ctx.fillRect(0,0,a,b)
+    const columns=Math.ceil(words.length/8)
+    ctx.strokeStyle='#a88051';ctx.lineWidth=1.85;ctx.strokeRect(60,32,a-120,b-64)
+    ctx.fillStyle='#382d22';ctx.font='600 41px "Noto Serif CJK SC","Songti SC",serif'
+    ctx.textAlign='center';ctx.textBaseline='middle'
+    Array.from(words).forEach((letter,i)=>ctx.fillText(letter,a-74-(Math.floor(i/8)+.5)*(a-148)/columns,69+i%8*50))
+  }else{
+    ctx.fillStyle=paper?'#e4c689':'#302921';ctx.fillRect(0,0,a,b)
+    ctx.fillStyle=ctx.strokeStyle=paper?'#71351e':'#f5cd84';ctx.lineWidth=3
+    ctx.strokeRect(6,6,a-12,b-12);ctx.lineWidth=1.2;ctx.strokeRect(12,12,a-24,b-24)
+    const tall=b>a,len=words.length
+    ctx.font=`bold ${Math.round(Math.min((tall?a:b)*.71,(tall?b:a)*.77/len))}px "Noto Serif CJK SC","Songti SC",serif`
+    ctx.textAlign='center';ctx.textBaseline='middle'
+    ;[...words].forEach((l,i)=>{
+      const t=.1+.8*(i+.5)/len
+      ctx.fillText(l,tall?a*.5:a*t,tall?b*t:b*.5)
+    })
+  }
   const map=new CanvasTexture(canvas)
   map.colorSpace=SRGBColorSpace
   const label=new Mesh(new PlaneGeometry(w,h),new MeshBasicMaterial({map}))
-  label.position.set(...position);label.rotation.y=angle
+  label.position.set(...position);label.rotation.set(spec.onDesk?-Math.PI/2:0,angle,0,'YXZ')
   return label
 }
 function halo(){

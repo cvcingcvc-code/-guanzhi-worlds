@@ -4,11 +4,14 @@ import {fileURLToPath} from 'node:url'
 import {build} from 'esbuild'
 import {join} from 'node:path'
 const result=await build({
-  stdin:{contents:"export * from './places';export * from './stories';export * from './practice'",resolveDir:fileURLToPath(new URL('../src/',import.meta.url))},
+  stdin:{contents:"export * from './places';export * from './stories';export * from './practice';export * from './petition';export * from './culture'",resolveDir:fileURLToPath(new URL('../src/',import.meta.url))},
   format:'esm',bundle:true,write:false
 })
 const src='data:text/javascript;base64,'+Buffer.from(result.outputFiles[0].contents).toString('base64')
-const {allPins,stories,walkable,landmarks,studyQuotes}=await import(src)
+const {allPins,stories,walkable,landmarks,studyQuotes,notes,passages,scrollText}=await import(src)
+assert.equal(passages.length,3)
+assert.equal(scrollText,passages.map(p=>p.text).join('').replace(/[，。]/g,''))
+assert.deepEqual(Object.keys(notes).sort(),allPins.map(p=>p.id).sort())
 assert.equal(allPins.length,10)
 assert.equal(landmarks.river.length,5);assert.equal(landmarks.snow.length,5)
 assert.equal(new Set(allPins.map(s=>s.token)).size,10)
@@ -22,9 +25,17 @@ const normalized=t=>t.replace(/<pb:[^>]+>/g,'').normalize('NFKC').replace(/[^\p{
   .replace(/顧/g,'顾').replace(/趙/g,'赵').replace(/書/g,'书').replace(/擊/g,'击').replace(/缻/g,'缶')
   .replace(/產/g,'产').replace(/宮/g,'宫').replace(/恥/g,'耻').replace(/臺/g,'台').replace(/雖/g,'虽')
   .replace(/復/g,'复').replace(/過/g,'过').replace(/無/g,'无').replace(/鹽/g,'盐').replace(/擬/g,'拟').replace(/栁/g,'柳').replace(/風/g,'风').replace(/騰/g,'腾').replace(/華/g,'华')
+  .replace(/齊/g,'齐').replace(/稱/g,'称').replace(/當/g,'当').replace(/傷/g,'伤').replace(/屬/g,'属')
+  .replace(/願/g,'愿').replace(/沒/g,'没').replace(/贖/g,'赎')
 let lines=0
 for(const s of allPins){
-  const tale=stories[s.id]
+  const tale=stories[s.id],note=notes[s.id]
+  for(const key of ['object','people','where','event','theme','reading','question'])assert(note[key]?.trim())
+  assert.equal(note.frames.length,2)
+  for(const f of note.frames){
+    assert(f.name&&f.cue)
+    assert([...f.from,...f.aim,f.fov].every(Number.isFinite))
+  }
   assert(walkable(s.land,s.pos.x,s.pos.z))
   assert(tale.book&&tale.genre&&tale.note&&tale.observe&&tale.turn&&tale.lead&&tale.period)
   assert(tale.links.length>=1)
@@ -45,6 +56,10 @@ for(const s of allPins){
       assert.equal(block.length,+b-+a+1)
       primary+=block.join('');lines+=block.length
     }
+  }
+  if(path&&s.id==='letter'){
+    assert(normalized(primary).includes(normalized(scrollText)),'in-world text must be continuous in the pinned Shiji')
+    console.log('OK petition',passages.length,'passages',scrollText.length,'characters')
   }
   if(path)for(const phrase of [...tale.quote.split('……'),...studyQuotes[s.id]||[]])assert(normalized(primary).includes(normalized(phrase)),s.id+' '+phrase)
 }

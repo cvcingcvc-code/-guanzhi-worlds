@@ -1,4 +1,5 @@
 import {notes,observation} from './culture'
+import {readPetition} from './petition'
 import {stories} from './stories'
 import {icon} from './icons'
 import type {Landmark} from './places'
@@ -30,6 +31,7 @@ export function openObject(sheet:HTMLDialogElement,pin:Landmark,pier:Pier,view?:
         ${n.frames.map((f,i)=>`<button data-angle="${i}">${icon(i?'eye':id)}${f.name}</button>`).join('')}
       </div>
       <p class="cue" aria-live="polite"></p>
+      ${id==='letter'?`<button class="read-scroll" data-unroll>${icon('letter')} 展读缇萦上书 ${icon('down')}</button>`:''}
     </section>
     <section class="object-reading">
       <p class="object-meta">${s.period} · ${s.genre}　<span>虚构场景</span></p>
@@ -58,14 +60,32 @@ export function openObject(sheet:HTMLDialogElement,pin:Landmark,pier:Pier,view?:
   const cache=new Map<number,HTMLCanvasElement>()
   let current=-1
   const requests=new Map<number,Promise<HTMLCanvasElement>>()
+  let letter:ReturnType<typeof readPetition>|undefined
+  const read=body.querySelector<HTMLButtonElement>('[data-unroll]')
+  read?.addEventListener('click',()=>{
+    if(letter)return
+    const last=sheet.scrollTop
+    body.hidden=true
+    sheet.setAttribute('aria-labelledby','letter-title')
+    letter=readPetition(sheet,()=>{
+      letter=undefined
+      body.hidden=false
+      sheet.setAttribute('aria-labelledby','object-title')
+      sheet.scrollTop=last
+      read.focus({preventScroll:true})
+    },signal)
+  },{signal})
   function dispose(){
     controller.abort()
+    letter?.article.remove()
+    letter=undefined
     body.remove()
     old.hidden=false
     sheet.setAttribute('aria-labelledby','heading')
     cache.clear()
   }
   function back(){
+    if(letter){letter.fold();return}
     dispose()
     sheet.scrollTop=scroll
     old.querySelector<HTMLElement>('[data-object]')?.focus({preventScroll:true})

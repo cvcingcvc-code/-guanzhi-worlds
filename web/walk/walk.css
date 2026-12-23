@@ -495,7 +495,7 @@ details a svg{width:15px}
 
 /* Give the source and the invitation room alongside the vertical illustration. */
 @media(min-width:910px) and (min-height:551px){
-  #sheet.sheet-story:has(.study-entry){width:min(928px,calc(100vw - 50px))}
+  #sheet.sheet-story:has(.tale:not([hidden]) .study-entry){width:min(928px,calc(100vw - 50px))}
   .tale:has(.study-entry){display:grid;grid-template-columns:34% 66%;align-items:stretch}
   .tale:has(.study-entry) .story-art{height:auto;padding:25px 21px;background-position:16% 50%}
   .tale:has([data-study=tea]) .story-art:after{background:linear-gradient(0deg,#081817eb 0%,#10232435 39%,#10232411 85%)}
@@ -534,7 +534,7 @@ details a svg{width:15px}
   #manipulate{padding-bottom:21px}
 }
 @media(min-width:610px) and (max-height:550px){
-  #sheet.sheet-story:has(.study-entry){width:min(936px,calc(100vw - 22px));height:94dvh}
+  #sheet.sheet-story:has(.tale:not([hidden]) .study-entry){width:min(936px,calc(100vw - 22px));height:94dvh}
   .tale:has(.study-entry){display:grid;grid-template-columns:38% 62%;position:relative;height:100%;grid-template-rows:100%}
   .tale:has(.study-entry) .story-art{height:100%;padding:12px 16px 109px;background-position:11% 50%}
   .tale:has([data-study=drum]) .story-art{background-position:62% 50%}
@@ -981,4 +981,54 @@ details a svg{width:15px}
   .object-reading{padding-top:3px}
   .object-page .cue{font-size:14px;padding-block:7px}
   .object-switch button{min-height:44px}
+}
+
+.object-page .read-scroll{margin:0 var(--edge) 16px;min-height:45px;border:1px solid #9a794b78;border-radius:8px;color:#1a4337;width:calc(100% - 2 * var(--edge));font:600 17px var(--serif);gap:10px}
+.read-scroll svg:last-child,.petition [data-advance] svg{transform:rotate(-90deg);width:17px}
+.petition{--edge:clamp(18px,5cqw,31px);color:var(--ink)}
+.petition header{padding:7px 67px 7px var(--edge);display:flex;align-items:center;justify-content:space-between;gap:7px;color:#754926;font-size:14px;letter-spacing:.07em}
+.petition [data-fold]{min-height:45px;font-weight:500;color:#285349;gap:4px}
+.petition [data-fold] svg{width:16px;transform:rotate(90deg)}
+.petition .leaf{text-align:center;padding:3px var(--edge) 0}
+#sheet #letter-title{font-size:26px;letter-spacing:.17em;margin:0 0 5px}
+.petition .leaf>p{font-size:13px;color:#745f46}
+.petition .roll{position:relative;display:grid;place-items:center;margin:16px 2px 9px;height:clamp(204px,29svh,256px);background:repeating-linear-gradient(90deg,transparent 0 9px,#7d552505 9px 10px),linear-gradient(90deg,#99743d59,#edd5a1 8%,#fae9c0 44%,#efd8a9 92%,#99743d59);box-shadow:0 5px 11px #63370c1f}
+.petition .roll:before,.petition .roll:after{content:"";position:absolute;inset:-6px auto -6px -6px;width:14px;background:linear-gradient(90deg,#623d2166,#977449 8%,#e9c988 32%,#edd5a3 46%,#c39d5d 78%,#7d4e28);box-shadow:2px 2px 5px #60390340;border-block:5px solid #684029;border-radius:3px}
+.petition .roll:after{right:-6px;left:auto;transform:rotate(180deg)}
+.petition .leaf-words{writing-mode:vertical-rl;text-align:start;letter-spacing:.075em;font:600 clamp(19px,5.6cqw,24px)/1.89 var(--serif);height:calc(100% - 28px);color:#372619;line-break:strict;text-wrap:balance}
+.petition .leaf-words.long{font-size:clamp(18px,5.15cqw,22px)}
+.petition nav{display:flex;justify-content:center;gap:8px}
+.petition nav button{min-height:47px;flex:1;color:#715b3f;font-size:16px;gap:6px;border-bottom:2px solid transparent}
+.petition nav button[aria-pressed=true]{border-color:#963d2a;color:#8d331d;font-weight:600}
+.petition nav small{font:400 14px var(--serif)}
+.petition .gloss{padding:15px var(--edge) 24px}
+#sheet .petition h3{margin:0 0 8px;font-size:19px;color:#633d27}
+.petition .gloss p{font:500 16px/1.67 var(--serif)}
+.petition .gloss .ask{color:#214a40;border-left:2px solid #ae8250;padding-left:12px;margin-top:12px}
+.petition .gloss .letter-meta{font:400 13px/1.63 system-ui;color:#715f45;margin:17px 0 8px}
+.petition .gloss a{display:inline-flex;align-items:center;min-height:44px}
+.petition .primary{margin-top:18px;width:100%}
+@media(max-height:520px) and (min-width:675px){
+  #sheet:has(.petition){width:min(860px,94vw)}
+  .petition{--edge:14px;display:grid;grid-template-columns:1fr 1fr;align-items:start}
+  .petition header{grid-column:1/-1;padding-block:4px}
+  .petition .roll{height:172px;margin-block:10px 4px}
+  #sheet #letter-title{font-size:19px;margin:0}
+  .petition .leaf-words,.petition .leaf-words.long{font-size:17px;line-height:1.72;letter-spacing:0}
+  .petition .gloss{padding-top:0}
+  .petition .gloss p{font-size:15px;line-height:1.55}
+}
+
+@media(min-width:910px) and (min-height:521px){
+  #sheet.sheet-story:has(.object-page),#sheet.sheet-story:has(.petition){width:min(954px,calc(100vw - 62px))}
+  .object-page,.petition{--edge:24px;display:grid;grid-template-columns:50% 50%;align-items:start}
+  .object-page header,.petition header{grid-column:1/-1;height:64px}
+  .object-page section:first-of-type{margin-left:var(--edge);border:none;position:sticky;top:16px}
+  .object-image{border-radius:7px}
+  .object-switch{margin-inline:0}
+  .object-page .cue{padding-inline:0}
+  .object-page .read-scroll{width:100%;margin-inline:0}
+  .object-reading,.petition .gloss{padding-top:0}
+  #sheet #object-title{font-size:26px}
+  .petition .leaf{padding-bottom:24px}
 }
