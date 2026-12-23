@@ -1,5 +1,6 @@
 import {Group,Material,Vector3,Mesh} from 'three'
 import {Kit,robe,copper,wood,stone,complexion,tint,type V} from './kit'
+import {jacket,muffler} from './mantle'
 import {visage} from './countenance'
 import {lantern,brass,timber,dark} from './craft'
 import {type Walker} from './navigation'
@@ -56,23 +57,9 @@ export function traveller(material:Material){
     fabric.computeVertexNormals()
   }
   part(body,[0,0,0],k=>{
-    k.lathe(0,0,0,[[.921,.199],[1.052,.17],[1.346,.257],[1.434,.224],[1.493,.117]],verdigris,robe,20,.695)
-    k.lathe(0,0,0,[[.974,.193],[1.05,.188]],dark,wood,18,.781)
-    for(const y of [.983,1.043])k.lathe(0,0,0,[[y,.194],[y+.011,.194]],brass,copper,18,.79)
-    k.box(.048,1.016,-.151,.111,.056,.032,brass,copper)
-    // Folded cross-collar lies over the curved chest, away from the torso surface.
-    for(const side of [-1,1]){
-      const fold=(t:number,edge:number):V=>{
-        const x=side*(.139-(side<0?.286:.139)*t)+edge*.036
-        const z=-Math.sqrt(Math.max(.009,.244**2-x*x))*(.69+.033*Math.sin(t*3))
-        return [x,1.415-(side<0?.35:.17)*t+edge*.024*side,z-.012+(side<0?-.011:0)]
-      }
-      for(let i=1;i<=7;i++)for(const [a,b,c] of [[-1,-.71,deep],[-.71,-.51,brass],[-.51,1,cloth]]){
-        k.quad(fold((i-1)/7,a),fold(i/7,a),fold(i/7,b),fold((i-1)/7,b),c,robe)
-      }
-    }
+    jacket(k,verdigris,deep,cloth)
     visage(k,skin)
-    k.lathe(0,0,0,[[1.355,.221],[1.42,.21],[1.481,.139]],scarlet,robe,17,.93)
+    muffler(k)
     k.bar([-.15,1.369,.159],[.149,1.058,.154],.026,brass,wood)
     k.box(.03,1.211,.211,.347,.264,.116,0x9b6238,wood)
     k.box(.03,1.272,.271,.367,.16,.045,timber,wood)
@@ -146,7 +133,7 @@ export function traveller(material:Material){
       return Math.max(0,-shin.position.z-.099)
     }
     const arm=part(body,[s*.209,1.368,0],k=>{
-      k.lathe(0,0,0,[[-.502,.121],[-.491,.153],[-.186,.114],[0,.122],[.076,.056]],verdigris,robe,12,1.072)
+      k.lathe(0,0,0,[[-.502,.121],[-.491,.153],[-.186,.114],[-.047,.119],[.009,.109],[.032,.085],[.046,.042],[.048,0]],verdigris,robe,12,1.072)
       k.lathe(0,0,0,[[-.506,.121],[-.487,.154],[-.433,.148]],deep,robe,12,1.072)
       k.lathe(0,0,0,[[-.432,.148],[-.418,.147]],brass,robe,12,1.09)
       k.lathe(0,0,0,[[-.51,.113],[-.503,.154]],0x563c2d,robe,12)
@@ -163,7 +150,7 @@ export function traveller(material:Material){
   })
   const sail=rigScull(),down=new Vector3(0,-1,0),axis=new Vector3(0,1,0),limb=new Vector3()
   const upperSleeve=part(body,[-.209,1.368,0],k=>{
-    k.lathe(0,0,0,[[-upper-.046,.091],[-upper+.015,.114],[-.056,.124],[.04,.109],[.089,.05]],verdigris,robe,14)
+    k.lathe(0,0,0,[[-upper-.046,.091],[-upper+.015,.114],[-.056,.12],[.01,.109],[.034,.08],[.046,.041],[.049,0]],verdigris,robe,14)
     k.ball(0,-upper,0,.104,.103,.099,verdigris,robe,11,6)
   })
   const fold=part(body,[0,0,0],k=>{
