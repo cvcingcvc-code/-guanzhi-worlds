@@ -1,22 +1,66 @@
 import {mountWalk} from './embed'
-const status=document.querySelector('#status')!,pause=document.querySelector('#pause')!
+import {allPins} from './places'
+import {stories} from './stories'
+import {themes,getTheme} from './themes'
+
+const el=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T
+const status=el('status'),pause=el('pause'),dialog=el<HTMLDialogElement>('chooser')
+const topic=el<HTMLSelectElement>('topic'),story=el<HTMLSelectElement>('story'),report=el<HTMLInputElement>('report')
+const mobile=matchMedia('(max-width:1039px),(max-height:680px)')
 let paused=false
-const game=mountWalk(document.querySelector('#host')!,{onEvent:event=>{
-  const label=event.scene==='river'?'烟雨江南':'雪落京华'
-  status.textContent=label+' · '+(event.mode==='3d'?'三维游境':'游览图')+' · 已集 '+event.count+' 印'+
-    (event.type==='practice'?' · '+(event.id==='tea'?'已辨二沸':event.id==='catkin'?'已题新雪':'已记缶声'):'')
-}})
-function toggle(on:boolean){
-  paused=on
-  pause.textContent=paused?'继续':'暂停'
-  if(paused)game.pause()
+const game=mountWalk(el('host'),{
+  url:new URLSearchParams(location.search).get('mode')==='map'?'./index.html?mode=map':'./index.html',
+  report:report.checked,
+  onEvent:event=>{
+    const label=event.scene==='river'?'烟雨江南':'雪落京华'
+    const outcome=event.type==='practice'?(event.id==='tea'?'已辨二沸':event.id==='catkin'?'已题新雪':'已记缶声'):
+      event.type==='theme-complete'?'已读两篇':event.type==='route-complete'?'三站已走完':''
+    status.textContent=label+' · '+(event.mode==='3d'?'三维游境':'游览图')+' · 已集 '+event.count+' 印'+
+      (outcome?' · '+outcome:'')
+  }
+})
+report.onchange=()=>{
+  status.textContent=report.checked?'重新记录本次进度':'本页进度显示已关闭'
+  game.setReporting(report.checked)
+}
+function syncPlayback(){
+  if(paused||dialog.open)game.pause()
   else game.resume()
+  pause.textContent=paused?'继续':'暂停'
+  pause.setAttribute('aria-pressed',String(paused))
+  el('veil').hidden=!paused
 }
-for(const land of ['river','snow'] as const){
-  document.querySelector('#'+land)!.addEventListener('click',()=>{toggle(false);game.open(land)})
+function enter(run:()=>boolean){
+  if(dialog.open)dialog.close()
+  paused=false
+  syncPlayback()
+  if(run())game.frame.focus({preventScroll:true})
 }
-for(const id of ['tea','catkin']){
-  document.querySelector('#'+id)!.addEventListener('click',()=>{toggle(false);game.walk(id)})
+function arrange(){
+  if(dialog.open)dialog.close()
+  const container=mobile.matches?dialog:el('side')
+  container.append(el('guide'))
 }
-pause.addEventListener('click',()=>toggle(!paused))
+arrange()
+mobile.addEventListener('change',arrange)
+el('choose').onclick=()=>{
+  dialog.showModal()
+  dialog.scrollTop=0
+  syncPlayback()
+}
+el('back').onclick=()=>dialog.close()
+dialog.onclose=syncPlayback
+pause.onclick=()=>{paused=!paused;syncPlayback()}
+el('continue').onclick=()=>{paused=false;syncPlayback();game.frame.focus({preventScroll:true})}
+
+for(const t of themes)topic.add(new Option(t.title,t.id))
+for(const p of allPins)story.add(new Option(stories[p.id].title+' · '+p.name,p.id))
+const describe=()=>{el('question').textContent=getTheme(topic.value)?.cue||''}
+topic.onchange=describe
+describe()
+el('open-theme').onclick=()=>enter(()=>game.theme(topic.value))
+el('open-story').onclick=()=>enter(()=>game.story(story.value))
+for(const id of ['snow-bell','quick-route'])el(id).onclick=()=>enter(()=>game.route())
+for(const land of ['river','snow'] as const)el(land).onclick=()=>enter(()=>game.open(land))
+for(const id of ['tea','catkin'])el(id).onclick=()=>enter(()=>game.walk(id))
 window.addEventListener('pagehide',e=>{if(!e.persisted)game.destroy()})

@@ -612,9 +612,13 @@ details a svg{width:15px}
   #lead:active{transform:scale(.97)}
   #game[data-view=map] #lead{display:none}
 }
-@media(max-height:450px) and (min-width:810px){
-  #game[data-view=map] #lead:not([hidden]){display:inline-flex;position:absolute;max-width:calc((100vw - 100dvh)/2 - 18px)}
+@media(max-height:540px) and (min-width:428px){
+  #game[data-view=map] #lead:not([hidden]){display:inline-flex;position:absolute;max-width:clamp(86px,calc((100vw - 100dvh)/2 + 9px),196px);white-space:normal;line-height:1.35;text-wrap:balance}
   #game[data-view=map] #lead svg:last-child{display:none}
+}
+@media(max-height:540px) and (max-width:809px){
+  #game[data-view=map] #lead{border-radius:13px;padding:6px;letter-spacing:0}
+  #game[data-view=map] #lead svg{display:none}
 }
 @media(max-width:359px) and (min-height:541px){#lead{bottom:153px}}
 #game:has(#toast:not([hidden])) #lead{visibility:hidden}
@@ -1128,7 +1132,7 @@ details a svg{width:15px}
   .route-page header{padding:34px 20px;display:flex;flex-direction:column;justify-content:end;background-image:linear-gradient(0deg,#122a27f0,transparent 92%),url(./art/arch.webp)}
   #sheet .route-page h2{font-size:clamp(23px,3.05cqw,29px);letter-spacing:.03em}
   .route-body{padding:34px 33px 23px}
-  .route-note{padding-right:27px}
+  .route-note{padding-right:39px}
 }
 @media(min-width:675px) and (max-height:540px){
   .route-page{grid-template-columns:31% 69%}
@@ -1315,4 +1319,25 @@ details a svg{width:15px}
   .theme-page nav button{padding-block:8px;gap:6px;min-height:53px}
   .theme-page nav button b{font-size:17px;min-width:76px}
   .theme-page nav button span{font-size:13px}
+}
+
+/* A phone held sideways leaves a narrow game viewport inside the sample.
+   Keep the route action within reach without covering any of the three stops. */
+@media(min-width:555px) and (max-width:740px) and (max-height:470px){
+  #sheet.sheet-journey{width:calc(100vw - 20px)}
+  .route-page{display:grid;grid-template-columns:29% 71%}
+  .route-page header{position:sticky;top:0;align-self:start;display:flex;flex-direction:column;justify-content:end;height:calc(100dvh - 56px);padding:12px 9px;background-image:linear-gradient(0deg,#122a27f0,transparent 92%),url(./art/arch.webp)}
+  .route-page header p{font-size:12px;letter-spacing:0;margin-bottom:9px}
+  #sheet .route-page h2{font-size:clamp(16px,2.7cqw,20px);letter-spacing:0}
+  .route-body{padding:10px 14px}
+  .route-note{font-size:14px;line-height:1.45;padding-right:52px}
+  .route-stops{margin:8px 0}
+  .route-stops li{padding-bottom:6px;gap:9px;grid-template-columns:36px 1fr}
+  .route-stops .seal{width:33px;height:33px;font-size:18px}
+  .route-stops li:not(:last-child):after{inset:36px auto 4px 17px}
+  #sheet .route-stops h3{font-size:16px;margin:0;line-height:1.42}
+  .route-stops p{font-size:14px;line-height:1.4}
+  .route-page .route-actions{position:static;padding:0;margin-top:8px}
+  .route-actions button{min-height:44px}
+  .route-page .caption,.guide-support{font-size:12px;margin-top:6px}
 }

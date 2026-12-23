@@ -1,41 +1,68 @@
-<!doctype html><html lang="zh-CN"><head>
-<meta charset="utf-8"><title>游境嵌入示例 · 观止</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="./seal.svg" type="image/svg+xml">
-<style>
-*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;background:#ede8d6;color:#193932}
-article{max-width:1300px;margin:auto;padding:24px}header,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-block:12px}
-h1{margin:0 auto 0 0;font:700 clamp(20px,3vw,28px) "Songti SC",serif}
-#host{height:76vh;height:76dvh;min-height:360px;background:#253932;border-radius:8px;overflow:hidden}
-button,a{font:inherit;color:inherit}button{padding:8px 14px;border-radius:6px;border:1px solid #8a947e;background:transparent;cursor:pointer}
-button:hover{background:#c9c5ae}footer{justify-content:space-between;font-size:14px}
-@media(max-width:740px){
-  article{padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom))}
-  h1{width:100%}header{gap:6px;padding:6px 0 10px}
-  button{font-size:14px;min-height:42px;padding:6px 7px;flex:auto}
-  #host{height:calc(100dvh - 174px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
-  footer{gap:4px;font-size:13px;padding:8px 0}
-}
-@media(max-width:345px){
-  header{gap:4px}button{font-size:13px;padding-inline:5px}
-}
-@media(max-height:550px) and (orientation:landscape){
-  article{display:grid;grid-template-columns:clamp(100px,15vw,142px) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:4px 6px;height:100vh;height:100dvh;padding:0 max(4px,env(safe-area-inset-right)) 0 max(4px,env(safe-area-inset-left))}
-  #host{grid-area:1/2/3/3;height:100%;min-height:0}
-  h1{font-size:15px;text-align:center;margin:0 0 3px}
-  h1 span{display:none}
-  header,footer{display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:5px;padding:4px 0}
-  header{justify-content:center}
-  button{flex:none;min-height:39px;font-size:14px;padding:5px}
-  footer{gap:2px;text-align:center;font-size:12px;line-height:1.45}
-}
-@media(max-height:349px) and (orientation:landscape){
-  header{gap:3px}h1{display:none}footer{font-size:11px}
-}
-</style></head><body>
-<article>
-<header><h1>山河行记<span> · 嵌入示例</span></h1>
-<button id="river">烟雨江南</button><button id="snow">雪落京华</button><button id="tea">去茶寮</button><button id="catkin">去咏雪</button><button id="pause">暂停</button></header>
-<div id="host"></div>
-<footer><span role="status" id="status">游境载入中</span><a href="./">独立游玩</a></footer>
-</article><script type="module" src="./example.js"></script></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>问境与山河行记 · 网页接入示例</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="./seal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./host.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand"><img alt="" src="./seal.svg" width="37" height="37"><h1>问境 <i>×</i> 山河行记</h1></div>
+      <span class="flag">接入示例</span>
+      <button id="pause" aria-pressed="false">暂停</button>
+      <a href="./" target="_blank" rel="noopener noreferrer">独立游玩 <span aria-hidden="true">↗</span></a>
+    </header>
+    <section id="stage" aria-label="游境">
+      <div id="host"></div>
+      <div id="veil" hidden>
+        <div><p>游境已暂停</p>
+        <button id="continue">继续游玩</button></div>
+      </div>
+    </section>
+    <div id="side">
+      <aside id="guide">
+        <button id="snow-bell" class="cover">
+          <span>跨境跟游　·　三站</span>
+          <strong>一场雪，一声钟，<br>一句自己的诗</strong>
+          <small>展开旅程　→</small>
+        </button>
+        <div class="field">
+          <label for="topic">从一个问题出发</label>
+          <p id="question"></p>
+          <div class="pair"><select id="topic" aria-describedby="question"></select><button id="open-theme">看主题</button></div>
+        </div>
+        <div class="field">
+          <label for="story">点一篇，到场展读</label>
+          <div class="pair"><select id="story"></select><button id="open-story">去阅读</button></div>
+        </div>
+        <div class="field">
+          <h2>自由漫游</h2>
+          <div class="commands">
+            <button id="river">烟雨江南</button><button id="snow">雪落京华</button>
+            <button id="tea">去茶寮</button><button id="catkin">去咏雪</button>
+          </div>
+        </div>
+        <div class="privacy">
+          <label><input type="checkbox" id="report" checked>仅向本页显示本次进度</label>
+          <p>不传题句、留影和过往行记。这里演示同源网页接入，未连接问境服务。</p>
+        </div>
+      </aside>
+    </div>
+    <footer>
+      <div class="receipt"><span id="status" role="status">游境载入中</span></div>
+      <span class="boundary">虚构借景　·　原典见各篇出处</span>
+      <nav aria-label="外页导览">
+        <button id="quick-route">三站跟游</button>
+        <button id="choose" aria-haspopup="dialog">主题与选篇</button>
+      </nav>
+    </footer>
+  </main>
+  <dialog id="chooser" aria-labelledby="title">
+    <div class="bar"><h2 id="title">从问境进入游境</h2><button id="back">收起</button></div>
+  </dialog>
+  <script type="module" src="./example.js"></script>
+</body>
+</html>

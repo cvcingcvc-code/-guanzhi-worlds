@@ -5,9 +5,9 @@ import {routeTitle,stops,type SnowBell} from './route'
 import {line,isInk} from './verse'
 
 const descriptions=[
-  '从王子猷雪夜访友读起。若兴致已尽，还要叩门吗？在渡口亲自登舟。',
-  '把船停在桥边。听一次钟，或静看声波，替张继的诗补上一个字。',
-  '转入雪落京华。试试谢家咏雪的两种比喻，再为眼前的雪题一句。'
+  '王子猷到门前为何不叩门？读罢访戴，在渡口登舟。',
+  '停舟桥边。听钟或静看声波，替张继的诗补一个字。',
+  '转入京华，试试谢家咏雪的两种比喻，给眼前的雪题一句。'
 ]
 const guidance={
   boat:'在乌篷渡，读雪夜访戴',
