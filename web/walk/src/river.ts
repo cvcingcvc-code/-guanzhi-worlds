@@ -174,9 +174,10 @@ function bankside(k:Kit,side:number){
     const tea=side===-1&&i===0
     const z=3.38+i*5.97
     k.at(side*9.971,bank,z,-side*Math.PI*.5,()=>house(k,5.938,tea?3.41:3.14+.23*k.random(),tea||k.random()>.34,i+(side===1?5:0),tea))
-    if(i%2===0)k.finish()
+    // Walking eyes are often less than two metres from a facade. Do
+    // not give the detail level of its tea room to the adjacent shop.
+    k.finish()
   }
-  k.finish()
 }
 export function riverStage(k:Kit){
   // Keep the space below the water clear for the reflected camera.
@@ -235,6 +236,7 @@ export function riverStage(k:Kit){
         for(let i=-1;i<=1;i++)k.box(i*1.925,h-1.436,4.04,1.321,1.85,.08,0x454238,wood)
       })
       distantPines(k,x+.88,0,side*(32.8+9*k.random()),4+k.random()*9,false)
+      if(j%3===2)k.finish()
     }
     k.at(side*7.36,4.3,side*41.8,.1,()=>{
       for(let i=0;i<5;i++){

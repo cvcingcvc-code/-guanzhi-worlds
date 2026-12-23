@@ -26,6 +26,7 @@ const built=await build({stdin:{contents:source,resolveDir:fileURLToPath(new URL
 const files=new Map([['/rig.js',built.outputFiles[0].contents],['/rig.html','<!doctype html><html lang=zh><meta name="viewport" content="width=device-width,initial-scale=1"><link rel=icon href="data:,"><style>body{margin:0}canvas{display:block;width:100vw;height:100dvh}</style><canvas id="vista"></canvas><script type=module src="./rig.js"></script></html>']])
 const server=await local({directory:fileURLToPath(new URL('../../walk-dist',import.meta.url)),files}),browser=await launch()
 const poses=scene==='snow'?{
+  pines:[-12.023,-13.65,-2.14,-.195,true,1.85], flanks:[-1.28,11.85,1.45,-.36,true,2.17],
   axis:[-1.28,11.85,.041,.22,false],ramp:[.6,-4.92,-.05,.01],bronze:[-4.5,-4.31,-.409,.317,true,1.17],
   rail:[2.57,-9.524,.587,.312],step:[-.95,-8.48,.03,.428],panel:[-.05,-15.3,-.011,.068],
   architrave:[-1.07,-16.07,.322,-.729],cornice:[-3.27,-13.51,.015,-.713,true,1.49], lintel:[5.71,-15.73,.293,-.538],
@@ -39,6 +40,7 @@ const poses=scene==='snow'?{
   side:[11.11,-8.37,.067,.23],lower:[-11.53,-12.54,-3.09,.481],
   path:[1.38,9.52,-.05,.535],pillar:[-13.89,.542,-1.56,-.327]
 }:{
+  horizon:[-6.045,-20.365,.012,-.263,true,1.63], farbank:[6.051,19.871,-3.107,-.244,true,1.26],
   foot:[-5.96,-2.57,.934,.009],approach:[-4.21,-4.626,1.57,-.176],eastbank:[6.45,-.34,-1.083,.09],
   riverbend:[6.092,-.527,-1.29,-.015],shade:[5.65,.41,-.192,-.115],opposite:[-6.02,4.21,2.196,-.055],
   root:[6.19,-1.02,-1.76,.863],fork:[6.23,-.59,-1.362,-.558],near:[5.643,-1.571,-2.921,-.004],water:[-6.65,-12.55,.763,-.181],

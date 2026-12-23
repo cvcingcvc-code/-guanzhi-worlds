@@ -15,8 +15,6 @@ function column(k:Kit,x:number,z:number,h:number,r:number){
   bearing(k,x,z,h,r)
 }
 function wing(k:Kit,w:number,h:number,segments:number,lit:boolean,main=false,plum=false){
-  k.box(0,h*.5,-2,w,h,2.85,red,wood)
-  k.box(0,h-.064,-.5,w,.342,.19,jade,wood)
   const step=w/segments
   for(let i=0;i<segments;i++){
     const x=(i+.5)*step-w/2
@@ -39,13 +37,7 @@ function wing(k:Kit,w:number,h:number,segments:number,lit:boolean,main=false,plu
     k.box(x,h+.09,.354,step*.63,.31,.064,0x165552)
     k.ball(x,h+.115,.405,.113,.121,.051,brass,copper,6,3)
     if(i%2===0||main)lantern(k,x+(plum&&i===0?-2.18:0),h-.723,.89,main?.332:.258,true)
-  }
-  column(k,w/2,.036,h,main?.37:.24)
-  k.detail(1,()=>bracket(k,w/2,h+.173,.232,true,main?1.09:.87))
-  k.detail(2,()=>{
-    for(let i=0;i<segments;i++){
-      if(plum&&i===0)continue
-      const x=(i+.5)*step-w/2
+    if(!plum||i!==0)k.detail(2,()=>{
       for(const a of [-1,1]){
         const grip=x+a*.071*step
         k.box(grip,1.092,-.174,.182,.221,.058,0x9c6635,copper)
@@ -56,8 +48,16 @@ function wing(k:Kit,w:number,h:number,segments:number,lit:boolean,main=false,plu
           k.bar(hand(m),hand(m+1),.013,0xb59751,copper,5)
         }
       }
-    }
-  })
+    })
+    // The south hall spans the whole view. Stop the far doors, hinges
+    // and brackets from inheriting the detail of the nearest bay.
+    if(segments>3&&(i===1||i===4))k.finish()
+  }
+  column(k,w/2,.036,h,main?.37:.24)
+  k.detail(1,()=>bracket(k,w/2,h+.173,.232,true,main?1.09:.87))
+  k.finish()
+  k.box(0,h*.5,-2,w,h,2.85,red,wood)
+  k.box(0,h-.064,-.5,w,.342,.19,jade,wood)
   k.box(0,h+.285,0,w+.69,.51,1.43,0x194448,wood)
   for(const a of [0,.44,.53])k.box(0,h+a,.735,w+.83,.065,.064,brass,copper)
   k.at(0,0,-1.671,0,()=>tiles(k,h+.58,w+3.1,7.15,main?2.83:1.765,true,1))
@@ -105,7 +105,10 @@ export function palaceStage(k:Kit){
     }
     k.at(a*10.4,top,-18.545,0,()=>wing(k,14.42,5.6,3,true,true))
     k.finish()
-    for(let i=0;i<14;i++)distantPines(k,a*(21+k.random()*8),0,-24+i*4.19,6+k.random()*8.6,true)
+    for(let i=0;i<14;i++){
+      distantPines(k,a*(21+k.random()*8),0,-24+i*4.19,6+k.random()*8.6,true)
+      if(i%5===4)k.finish()
+    }
     k.finish()
   }
   k.at(0,top,-19.48,0,()=>{
@@ -114,21 +117,23 @@ export function palaceStage(k:Kit){
     k.box(0,5.39,1.56,3.12,1.05,.17,brass,copper)
     k.sign(0,5.39,1.656,3.033,.975,'承霁殿')
     for(const s of [-1,1])lantern(k,s*1.56,4.57,1.07,.379,true)
+    k.finish()
     k.box(0,7.88,-1.87,31.96,1.451,5.36,0x5c261a,wood)
     k.box(0,7.84,-.232,32.3,.48,5.41,jade,wood)
     k.box(0,7.76,2.501,32.4,.13,.3,brass,copper)
     k.at(0,0,-2.66,0,()=>{
       tiles(k,8.21,34.91,11.271,3.58,true,1)
+      k.finish()
       k.box(0,11.21,0,25.4,2.21,5.1,red,wood)
       k.box(0,11.78,2.41,25.93,.73,1.31,jade,wood)
       for(let i=-6;i<=6;i++){
         const x=i*1.86
         k.box(x,11.055,2.593,1.58,.982,.185,0x4f1c19,wood)
         k.box(x,11.07,2.694,1.43,.731,.04,0x58392b,wood)
-        for(let j=-3;j<=3;j++)k.box(x+.19*j,11.073,2.733,.058,.736,.045,0xa55b31,wood)
+        for(let j=-3;j<=3;j++)k.relief(x+.19*j,11.073,2.733,.058,.736,.045,0xa55b31,wood)
         for(const d of [-1,1]){
-          k.box(x,11.076+.245*d,2.756,1.468,.044,.037,brass,copper)
-          k.box(x,11.8+.281*d,3.086,1.91,.048,.049,brass,copper)
+          k.relief(x,11.076+.245*d,2.756,1.468,.044,.037,brass,copper)
+          k.relief(x,11.8+.281*d,3.086,1.91,.048,.049,brass,copper)
         }
         k.box(x+.929,11.34,2.74,.21,1.683,.45,0xa2311c,wood)
         k.box(x,11.783,3.085,1.29,.407,.096,0x17343e,wood)
@@ -159,7 +164,7 @@ export function palaceStage(k:Kit){
         k.ball(0,.952,0,.633,.323,.46,frost,snow,6,4)
       }
     })
-    if(o.kind==='plum'||o.kind==='vessel'||o.kind==='table')k.finish()
+    if(o.kind!=='pillar')k.finish()
   }
   k.finish()
 }

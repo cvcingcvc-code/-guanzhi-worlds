@@ -105,10 +105,10 @@ export function lattice(k:Kit,x:number,y:number,z:number,w:number,h:number,lit:b
   for(let i=1;i<n;i++){
     const bx=x+(i/n-.5)*w
     if(i%2)k.detail(1,()=>k.box(bx,y,z+.082,.028,h,.034,c,wood))
-    else k.box(bx,y,z+.082,i*2===n?.062:.034,h,.034,c,wood)
+    else k.relief(bx,y,z+.082,i*2===n?.062:.034,h,.034,c,wood)
   }
   for(const jig of simple?[-.32,.32]:[-.356,-.265,0,.265,.356]){
-    const band=()=>k.box(x,y+jig*h,z+.085,w,.033,.04,c,wood)
+    const band=()=>k.relief(x,y+jig*h,z+.085,w,.033,.04,c,wood)
     if(Math.abs(jig)===.265)k.detail(1,band)
     else band()
   }

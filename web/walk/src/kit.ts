@@ -169,12 +169,23 @@ export class Kit {
     this.quad([l,y,f],[r,y,f],[r,y,b],[l,y,b],c,k)
   }
   box(x:number,y:number,z:number,w:number,h:number,d:number,c:number,k=0,top=c){
+    this.casework(x,y,z,w,h,d,c,k,top,false)
+  }
+  /** Only use on relief backed by a solid wall or sash. Keep the face,
+   * add the full depth in local views and for the baked shadow pass. */
+  relief(x:number,y:number,z:number,w:number,h:number,d:number,c:number,k=wood){
+    this.casework(x,y,z,w,h,d,c,k,c,true)
+  }
+  private casework(x:number,y:number,z:number,w:number,h:number,d:number,c:number,k:number,top:number,shallow:boolean){
     const l=x-w/2,r=x+w/2,u=y+h/2,b=y-h/2,f=z+d/2,t=z-d/2
     const a:V=[l,b,f],e:V=[l,u,f],g:V=[r,u,f],q:V=[r,b,f]
     const aa:V=[l,b,t],ee:V=[l,u,t],gg:V=[r,u,t],qq:V=[r,b,t]
-    this.quad(a,q,g,e,c,k,top);this.quad(q,qq,gg,g,c,k,top)
-    this.quad(qq,aa,ee,gg,c,k,top);this.quad(aa,a,e,ee,c,k,top)
-    this.quad(e,g,gg,ee,top,k);this.quad(aa,qq,q,a,c,k)
+    this.quad(a,q,g,e,c,k,top)
+    const old=this.tier
+    if(shallow&&old===0)this.tier=1
+    this.quad(q,qq,gg,g,c,k,top);this.quad(qq,aa,ee,gg,c,k,top)
+    this.quad(aa,a,e,ee,c,k,top);this.quad(e,g,gg,ee,top,k);this.quad(aa,qq,q,a,c,k)
+    this.tier=old
   }
   /** Rotational profile in [height,radius], in ascending order. */
   lathe(x:number,y:number,z:number,profile:number[][],c:number,k=0,n=10,squash=1){
