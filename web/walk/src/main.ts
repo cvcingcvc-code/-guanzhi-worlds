@@ -114,9 +114,10 @@ function shotFailed(){
   game.focus({preventScroll:true})
   message('当前画面无法保存，请稍后再试。')
 }
-async function edition(frame?:HTMLCanvasElement){
-  const verse=journey.verse
-  if(journey.phase!=='finished'||!verse)return
+let printLine:string|undefined
+async function edition(frame?:HTMLCanvasElement,verse=journey.verse){
+  if(!verse||!journey.lines.includes(verse))return
+  printLine=verse
   const stage=view,land=walker.land,paper=flat
   display('photo','<section id="edition"><div class="pad"><h2 id="heading">三站纪念笺</h2><p role="status">正在取景落印…</p></div></section>')
   const root=get('edition')
@@ -134,7 +135,7 @@ async function edition(frame?:HTMLCanvasElement){
     root.innerHTML='<div class="pad"><h2 id="heading">三站纪念笺</h2><p role="status">取景暂时不可用，题句和三站印章仍留在本次行记里。</p><div class="story-bottom"><button class="secondary" data-do="journey">三站行记</button><button class="primary" data-do="edition">重新制作</button></div></div>'
   }
 }
-function takePhoto(forRoute=false){
+function takePhoto(forRoute?:string){
   if(!view||!enabled()||flat)return
   input.reset();persist();toast.hidden=true;game.dataset.camera='active'
   const name=trip?(trip.bell?'听雨桥':'雪夜行舟'):nearby?.name||''
@@ -143,7 +144,7 @@ function takePhoto(forRoute=false){
     exit(){leaveFinder();if(forRoute)panel('journey');else game.focus({preventScroll:true})},
     fail:shotFailed,
     take(image){
-      if(forRoute){leaveFinder();void edition(image);return}
+      if(forRoute){leaveFinder();void edition(image,forRoute);return}
       placed.clear();exposure=expose(image,walker.land,name,nearby?.id,progress)
       display('photo',proof(exposure))
       develop(sheet,exposure)
@@ -616,9 +617,13 @@ async function act(name:string){
       zoom(0);break
     case 'close':closeSheet();break
     case 'camera':takePhoto();break
-    case 'edition':await edition();break
+    case 'edition':{
+      const archive=sheet.querySelector<HTMLSelectElement>('#archive')
+      await edition(undefined,archive?journey.lines[archive.selectedIndex]:knownDialog==='photo'?printLine:journey.verse)
+      break
+    }
     case 'reframe':
-      if(journey.phase==='finished'&&!flat&&view){closeSheet();takePhoto(true)}
+      if(printLine&&journey.lines.includes(printLine)&&!flat&&view){closeSheet();takePhoto(printLine)}
       break
     case 'collect':await collectPhoto();break
     case 'retake':if(camera&&knownDialog==='photo')closeSheet(true);break
@@ -691,7 +696,7 @@ async function act(name:string){
       await enter(walker.land,loading?pendingPin:walker.target,paperOnly);break
     case 'home':await enter(walker.land,undefined,flat,true);persist();break
     case 'confirm':
-      if(knownDialog==='reset'){progress.clear();journey.clear();await enter('river',undefined,flat,true);message('已回到江南渡口')}
+      if(knownDialog==='reset'){progress.clear();journey.clear();printLine=undefined;await enter('river',undefined,flat,true);message('已回到江南渡口')}
       break
     default:panel(name)
   }

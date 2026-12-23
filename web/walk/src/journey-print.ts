@@ -1,7 +1,7 @@
 import {icon} from './icons'
 import {findPin,lands,type Land} from './places'
 import {stories} from './stories'
-import {line,authorship} from './verse'
+import {line,creditFor} from './verse'
 import {stops,routeTitle} from './route'
 import {storeRoute} from './album'
 
@@ -30,7 +30,7 @@ function imprint(c:CanvasRenderingContext2D,x:number,y:number,id:string,i:number
   c.fillText(s.period+' · '+s.title,x,y+172,277)
 }
 
-function print(scene:HTMLCanvasElement|HTMLImageElement,verse:string,credit:string){
+function print(scene:HTMLCanvasElement|HTMLImageElement,verse:string,credit:string,authorship:string){
   const canvas=document.createElement('canvas')
   canvas.width=1080;canvas.height=1536
   const c=canvas.getContext('2d',{alpha:false})!
@@ -56,9 +56,10 @@ function print(scene:HTMLCanvasElement|HTMLImageElement,verse:string,credit:stri
   c.fillText('观止',973,120)
   if(tall){
     c.font='600 72px '+font;c.fillStyle=pine
-    Array.from(verse).forEach((v,i)=>c.fillText(v,904,310+104*i))
+    const words=Array.from(verse),step=words.length===5?124:104
+    words.forEach((v,i)=>c.fillText(v,904,622+step*(i-(words.length-1)/2)))
     c.font='400 30px '+font;c.fillStyle=tea
-    Array.from('玩家选配当代拟句').forEach((v,i)=>c.fillText(v,793,577+48*i))
+    Array.from(authorship.replace(' · ','')).forEach((v,i)=>c.fillText(v,793,577+48*i))
     c.fillStyle=vermilion;c.fillRect(788,510,10,10)
   }else{
     c.fillStyle=pine;c.font='600 68px '+font
@@ -93,7 +94,8 @@ export async function press(root:HTMLElement,opts:Options){
   if(!root.isConnected)return
   if(!scene?.width||!scene.height)throw Error('No picture')
   const credit=lands[land].label+(paper?'　·　纸本配图':'　·　三维取景')
-  const src=print(scene,line(verse),credit)
+  const authorship=creditFor(verse)
+  const src=print(scene,line(verse),credit,authorship)
   if(!src.startsWith('data:image/jpeg;base64,'))throw Error('No print')
   const picture=new Image()
   picture.alt=routeTitle+'。乌篷渡、听雨桥、照雪梅。'+credit+'。'+authorship+'，'+line(verse)

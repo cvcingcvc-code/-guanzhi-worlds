@@ -1,6 +1,6 @@
 import {Breeze} from './breeze'
 import {windpaper} from './windpaper'
-import {beginnings,endings,line,isLine,authorship} from './verse'
+import {beginnings,endings,line,isLine,isInk,isPair,authorship,creditFor} from './verse'
 import {studyQuotes} from './practice'
 import {icon} from './icons'
 
@@ -11,7 +11,7 @@ export const pavilion=`<div class="studio poetry" data-object="catkin" data-mode
     <p id="wind-tip">正在推开月窗…</p>
   </div>
   <div class="bench">
-    <div class="practice-head"><h2 id="heading">檐下咏雪</h2><button class="again" data-wind="reset">${icon('replay')}重来</button></div>
+    <div class="practice-head"><h2 id="heading">檐下咏雪</h2><button data-wind="hand" aria-pressed="false" hidden>自己写</button><button class="again" data-wind="reset">${icon('replay')}重来</button></div>
     <div class="experiment">
       <p id="wind-title">纷纷白雪，像什么？</p>
       <p class="observe-words" role="status">撒一把盐，再扬起柳絮。看一看，同一阵风会把它们带到哪里。</p>
@@ -23,6 +23,11 @@ export const pavilion=`<div class="studio poetry" data-object="catkin" data-mode
       <p class="explain">窗景与动势为今人想象，原文见故事出处。</p>
     </div>
     <div class="compose" hidden>
+      <div class="manuscript" hidden>
+        <label for="my-verse">题一句雪　<span>五言或七言</span></label>
+        <input id="my-verse" type="text" maxlength="32" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="写五个或七个汉字" aria-describedby="ink-note">
+        <p id="ink-note" role="status">不用标点。落笔后只保存在本机。</p>
+      </div>
       <p class="line" aria-live="polite"></p>
       <div class="words">${[beginnings,endings].map((row,i)=>`<div role="group" aria-label="${i?'动作':'意象'}">${row.map((s,j)=>`<button data-piece="${i}${j}" aria-pressed="false">${s}</button>`).join('')}</div>`).join('')}</div>
       <button class="primary" data-wind="save" disabled>落笔入行记</button>
@@ -50,6 +55,8 @@ export function playSnow(parent:HTMLElement,flat:boolean,hooks:Hooks){
   const panel=parent.querySelector<HTMLElement>('.poetry')!
   const get=<T extends HTMLElement=HTMLElement>(sel:string)=>panel.querySelector<T>(sel)!
   const action=(key:string)=>get<HTMLButtonElement>(`[data-wind="${key}"]`)
+  const ink=get<HTMLInputElement>('#my-verse'),hintInk=get('#ink-note')
+  let writing=false,composing=false
   const scene=get('#weather'),hint=get('#wind-tip'),status=get('.observe-words')
   let canvas=get<HTMLCanvasElement>('canvas')
   const model=new Breeze(),reduced=matchMedia('(prefers-reduced-motion: reduce)')
@@ -78,12 +85,36 @@ export function playSnow(parent:HTMLElement,flat:boolean,hooks:Hooks){
   function page(name:'observe'|'compose'|'finished'){
     panel.dataset.verse=name
     get('.experiment').hidden=name!=='observe'
-    get('.compose').hidden=name!=='compose'
+    get('.compose').hidden=action('hand').hidden=name!=='compose'
+    if(name!=='compose'){ink.blur();delete panel.dataset.entry;panel.removeAttribute('data-keyboard')}
     get('.finished').hidden=name!=='finished'
     draw()
   }
+  const phrase=()=>writing?'ink:'+ink.value.trim():'line'+parts.join('')
+  function entry(hand:boolean,focus:boolean){
+    writing=hand
+    panel.dataset.entry=hand?'hand':'pair'
+    if(!hand)panel.removeAttribute('data-keyboard')
+    action('hand').textContent=hand?'选词':'自己写'
+    action('hand').setAttribute('aria-pressed',String(hand))
+    get('.compose .words').hidden=get('.compose .line').hidden=hand
+    get('.manuscript').hidden=!hand
+    get('.compose .explain').textContent=hand?'玩家自题 · 当代拟句，请勿填写个人信息。':'每行选一处。'+authorship+'，不属古籍原文。'
+    select()
+    if(focus)(hand?ink:get('[data-piece]')).focus({preventScroll:true})
+  }
   function select(){
-    const key='line'+parts.join('')
+    const key=phrase()
+    if(writing){
+      const length=Array.from(ink.value.trim()).length
+      const ok=isInk(key)
+      ink.setAttribute('aria-invalid',String(length>0&&!ok&&!composing))
+      action('save').disabled=!ok||composing
+      hintInk.textContent=(length&&!composing?`已写 ${length} 字。`:'')+
+        (composing?'选好字再落笔。':ok?'可落笔入行记，仅保存在本机。':
+          length?'请用五个或七个汉字，不加标点。':'不用标点。落笔后只保存在本机。')
+      return
+    }
     get('.compose .line').textContent=(beginnings[+parts[0]]&&parts[0]!==''?beginnings[+parts[0]]:'□□□□')+
       (endings[+parts[1]]&&parts[1]!==''?endings[+parts[1]]:'□□□')
     for(const b of panel.querySelectorAll<HTMLElement>('[data-piece]')){
@@ -92,6 +123,28 @@ export function playSnow(parent:HTMLElement,flat:boolean,hooks:Hooks){
     }
     action('save').disabled=!isLine(key)
   }
+  ink.addEventListener('compositionstart',()=>{composing=true;select()},{signal})
+  ink.addEventListener('compositionend',()=>{composing=false;select()},{signal})
+  ink.addEventListener('input',select,{signal})
+  ink.addEventListener('keydown',e=>{
+    if(e.key==='Enter'&&!e.isComposing&&!composing){e.preventDefault();ink.blur();action('save').focus({preventScroll:true})}
+  },{signal})
+  // A software keyboard can shrink just the visual viewport. Keep the editor
+  // above it and restore the full moon window as soon as editing ends.
+  function keyboard(){
+    if(signal.aborted)return
+    const viewport=window.visualViewport
+    const editing=writing&&panel.dataset.verse==='compose'&&viewport&&innerHeight-viewport.height>85
+    panel.toggleAttribute('data-keyboard',!!editing)
+    if(editing){
+      parent.style.setProperty('--ink-height',Math.max(155,viewport.height-25)+'px')
+      parent.style.setProperty('--ink-top',viewport.offsetTop+10+'px')
+    }
+  }
+  window.visualViewport?.addEventListener('resize',keyboard,{signal})
+  window.visualViewport?.addEventListener('scroll',keyboard,{signal})
+  ink.addEventListener('focus',keyboard,{signal})
+  ink.addEventListener('blur',keyboard,{signal})
   function play(kind:'salt'|'tuft',direction=1){
     current=kind;model.scatter(kind,direction)
     if(reduced.matches)model.advance(kind==='salt'?.34:.52)
@@ -107,7 +160,7 @@ export function playSnow(parent:HTMLElement,flat:boolean,hooks:Hooks){
     draw()
   }
   function reset(){
-    parts=['',''];seen.clear();current=undefined;model.clear()
+    parts=['',''];ink.value='';writing=composing=false;seen.clear();current=undefined;model.clear()
     get('#wind-title').textContent='纷纷白雪，像什么？'
     status.textContent='撒一把盐，再扬起柳絮。看一看，同一阵风会把它们带到哪里。'
     for(const kind of ['salt','tuft'])action(kind).setAttribute('aria-pressed','false')
@@ -156,16 +209,20 @@ export function playSnow(parent:HTMLElement,flat:boolean,hooks:Hooks){
     if(key==='salt'||key==='tuft'){play(key);return}
     if(key==='reset'){reset();return}
     if((key==='write'&&panel.dataset.verse==='observe'||key==='change'&&panel.dataset.verse==='finished')&&seen.size===2){
-      if(key==='write'&&isLine(hooks.verse))parts=hooks.verse!.slice(-2).split('')
-      page('compose');select()
-      get('[data-piece]').focus({preventScroll:true})
+      if(key==='write'){
+        if(isPair(hooks.verse))parts=hooks.verse.slice(-2).split('')
+        if(isInk(hooks.verse)){ink.value=line(hooks.verse);writing=true}
+      }
+      page('compose');entry(writing,true)
     }
-    const text='line'+parts.join('')
-    if(key==='save'&&seen.size===2&&isLine(text)){
+    if(key==='hand'&&panel.dataset.verse==='compose')entry(!writing,true)
+    const text=phrase()
+    if(key==='save'&&panel.dataset.verse==='compose'&&!composing&&seen.size===2&&isLine(text)){
       hooks.verse=text
       const saved=hooks.record(text)
       page('finished')
       get('.finished .line').textContent=line(text)
+      get('.finished .explain').textContent=creditFor(text)+'　·　照雪梅'
       get('.credited').textContent=saved?'题句已收入行记':'题句仅在本页有效'
       action('picture').hidden=!hooks.picture&&!hooks.journey
       if(hooks.journey)action('picture').innerHTML=icon('journal')+'看三站行记'
@@ -224,6 +281,6 @@ export function playSnow(parent:HTMLElement,flat:boolean,hooks:Hooks){
   }).catch(paper)
   return {
     pause(flag:boolean){pause=flag;drag=undefined;armed=undefined;if(!flag)draw()},
-    dispose(){controller.abort();cancelAnimationFrame(raf);observer.disconnect();view?.dispose();view=undefined}
+    dispose(){controller.abort();parent.style.removeProperty('--ink-height');parent.style.removeProperty('--ink-top');cancelAnimationFrame(raf);observer.disconnect();view?.dispose();view=undefined}
   }
 }

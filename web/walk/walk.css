@@ -1194,3 +1194,41 @@ details a svg{width:15px}
   .route-page[data-step=finished] .route-stops small{display:block;margin:0;font-size:12px}
   .route-page[data-step=finished] .own-line{padding:5px 0}
 }
+
+/* Let the traveller choose a pair of words or write a short line. */
+.poetry .practice-head [data-wind=hand]{color:#1f5646;font:600 15px var(--serif);border-bottom:1px solid #cdb386;margin-left:auto;min-height:43px;padding:0 7px;min-width:58px}
+.poetry .practice-head [data-wind=hand][aria-pressed=true]{color:#8a381f}
+.manuscript{display:grid;gap:10px;padding:7px 0 3px}
+.manuscript label{font:600 17px/1.5 var(--serif);color:#204138}
+.manuscript label span{font:400 14px/1.45 system-ui;color:#785636}
+.manuscript input{padding:11px 12px;width:100%;min-width:0;background:#fffaeee6;border:1px solid #bb986a;border-radius:6px;font:500 21px/1.4 var(--serif);letter-spacing:.1em;color:#20392f;user-select:text}
+.manuscript input:focus{outline:2px solid #326657;outline-offset:2px}
+.manuscript input[aria-invalid=true]{border-color:#92301b}
+.manuscript input::placeholder{font-size:17px;color:#76664f}
+#ink-note{font-size:14px;color:#775538;line-height:1.6}
+#sheet.sheet-practice:has(.poetry[data-keyboard]){position:fixed;top:var(--ink-top);margin-block:0;max-height:var(--ink-height);width:min(512px,calc(100vw - 22px))}
+.poetry[data-keyboard]{display:block;height:auto}
+.poetry[data-keyboard] .tray{display:none}
+#sheet.sheet-practice .poetry[data-keyboard] .bench{display:block;padding:8px 18px 14px}
+.poetry[data-keyboard] .practice-head{padding-right:42px}
+.poetry[data-keyboard] .practice-head h2{font-size:18px}
+.poetry[data-keyboard] .practice-head .again,.poetry[data-keyboard] .studio-nav,.poetry[data-keyboard] .compose .explain{display:none}
+@media(max-height:430px){
+  .manuscript{gap:5px;padding:2px 0}
+  .manuscript input{padding-block:7px}
+  .manuscript label{font-size:15px}
+  #ink-note{font-size:13px}
+}
+@media(max-width:370px){
+  #sheet .poetry[data-verse=compose] .practice-head h2{font-size:20px}
+  .poetry .practice-head [data-wind=hand]{font-size:14px;min-width:52px}
+}
+
+.own-line.anthology{margin-block:12px 0;padding-block:8px 10px;gap:8px}
+.anthology label{font-size:13px;letter-spacing:.06em;color:#815339}
+.anthology>div{display:flex;gap:6px;min-width:0;width:min(327px,100%);margin-inline:auto}
+.anthology select{min-height:44px;border:1px solid #bba379;border-radius:7px;padding:5px 8px;background:#fffaec;min-width:0;width:100%;color:#193e36;font:600 17px var(--serif);letter-spacing:.04em;text-align:center}
+.anthology .secondary{flex:none;min-height:44px;padding:6px 10px}
+@media(max-width:390px){
+  .anthology select{font-size:16px;letter-spacing:0;padding-inline:4px}
+}

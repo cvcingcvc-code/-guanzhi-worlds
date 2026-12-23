@@ -1,5 +1,5 @@
 import {type Land,lands,landmarks,findPin} from './places'
-import {isLine,line,authorship} from './verse'
+import {isLine,line,creditFor} from './verse'
 import {icon} from './icons'
 import {routeId} from './route'
 import {stories} from './stories'
@@ -125,7 +125,7 @@ export async function showPrint(root:HTMLElement,id:number){
     const data=await readPhoto(id)
     if(!root.isConnected)return
     if(!data)throw Error('Missing photo')
-    const {entry,src}=data,s=isLine(entry.caption)?{quote:line(entry.caption),book:authorship}:findPin(entry.caption)?stories[entry.caption]:undefined
+    const {entry,src}=data,s=isLine(entry.caption)?{quote:line(entry.caption),book:creditFor(entry.caption)}:findPin(entry.caption)?stories[entry.caption]:undefined
     root.innerHTML=`<div class="proof${entry.kind===routeId?' bound-proof':''}">
       <div class="photo-paper"><img alt=""></div>
       <div class="proof-tools">

@@ -1,11 +1,11 @@
 import {lands,findPin,type Land} from './places'
 import type {Progress} from './progress'
 import {stories} from './stories'
-import {isLine,line,authorship} from './verse'
+import {isLine,line,creditFor,isInk} from './verse'
 import {icon} from './icons'
 
 export type Exposure={image:HTMLCanvasElement;land:Land;place:string;quotes:string[]}
-const inscription=(id:string)=>isLine(id)?{title:'我的咏雪',quote:line(id),book:authorship}:stories[id]
+const inscription=(id:string)=>isLine(id)?{title:'我的咏雪',quote:line(id),book:creditFor(id)}:stories[id]
 export function expose(image:HTMLCanvasElement,land:Land,place:string,pin:string|undefined,p:Progress):Exposure{
   const quotes=p.data.found.filter(id=>findPin(id)?.land===land).reverse()
   if(pin&&quotes.includes(pin)){
@@ -20,7 +20,7 @@ export function proof({quotes}:Exposure){
     <div class="photo-paper"><img id="picture" alt="游境留影"></div>
     <div class="proof-tools"><h2 id="heading">一帧山河</h2>
       <label for="caption">题签</label>
-      <select id="caption">${quotes.map(id=>`<option value="${id}">${inscription(id).title} · ${isLine(id)?'自选':findPin(id)!.token+'印'}</option>`).join('')}
+      <select id="caption">${quotes.map(id=>`<option value="${id}">${inscription(id).title} · ${isLine(id)?isInk(id)?'自题':'自选':findPin(id)!.token+'印'}</option>`).join('')}
         <option value="">只题游境</option><option value="plain">保留原图</option>
       </select>
       <p id="verse" aria-live="polite"></p>

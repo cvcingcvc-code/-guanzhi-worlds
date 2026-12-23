@@ -2,7 +2,7 @@ import {icon} from './icons'
 import {findPin} from './places'
 import {stories} from './stories'
 import {routeTitle,stops,type SnowBell} from './route'
-import {line} from './verse'
+import {line,isInk} from './verse'
 
 const descriptions=[
   '从王子猷雪夜访友读起。若兴致已尽，还要叩门吗？在渡口亲自登舟。',
@@ -21,6 +21,17 @@ const guidance={
 export function routeLink(book:SnowBell){
   const text=book.phase==='finished'?'三站行记':book.phase?'继续三站':'三站跟游'
   return `<button class="route-link" data-do="journey" aria-label="${text} · ${routeTitle}">${icon('route')}${text}</button>`
+}
+
+function anthology(book:SnowBell){
+  if(!book.lines.length)return ''
+  const completed=book.phase==='finished'
+  if(completed&&book.lines.length===1&&book.verse)return `<div class="own-line"><small>照雪梅　·　我的当代拟句</small><strong>${line(book.verse)}</strong></div>`
+  return `<div class="own-line anthology">
+    <label for="archive">${completed?'选择入笺的题句':'往期三站题句'} · 共 ${book.lines.length} 句</label>
+    <div><select id="archive">${book.lines.map((v,i)=>`<option value="${i}"${v===book.verse?' selected':''}>${line(v)} · ${isInk(v)?'自题':'选配'}</option>`).join('')}</select>
+    ${completed?'':'<button data-do="edition" class="secondary">制笺</button>'}</div>
+  </div>`
 }
 
 export function routeSheet(book:SnowBell,flat:boolean){
@@ -48,7 +59,7 @@ export function routeSheet(book:SnowBell,flat:boolean){
           </li>`
         }).join('')}
       </ol>
-      ${complete&&book.verse?`<div class="own-line"><small>照雪梅　·　我的当代拟句</small><strong>${line(book.verse)}</strong></div>`:''}
+      ${complete?anthology(book):''}
       ${flat?'<p class="guide-support">本次为游览图与文字体验，未进行三维取景。</p>':''}
       ${!book.local?'<p class="guide-support" role="status">暂时无法保存，离开本页会失去本次跟游进度。</p>':''}
       <div class="route-actions">
@@ -57,6 +68,7 @@ export function routeSheet(book:SnowBell,flat:boolean){
         `<button class="secondary" data-do="${book.active?'roam':'close'}">${book.active?'暂停跟游':'自由漫游'}</button>
         <button class="primary" data-do="follow">${action} ${icon('route')}</button>`}
       </div>
+      ${complete?'':anthology(book)}
       <p class="caption">${complete?'再次启程将保留印章和题句。点右上角可回到游境。':'随时可停下自由走，从行记继续跟游。进度只存在本机。'}</p>
     </div>
   </article>`
