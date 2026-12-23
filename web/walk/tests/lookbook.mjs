@@ -102,6 +102,7 @@ try{
         for(let i=0;i<+(process.env.ZOOM||0);i++)await page.keyboard.press('=')
         if(process.env.QUIET){await page.keyboard.press('i');await wait('#restore')}
         if(process.env.PANEL)for(const selector of process.env.PANEL.split('|'))await tap(selector)
+        if(process.env.PANEL?.includes('[data-object')&&process.env.MODE!=='map')await wait('.object-image:not([aria-busy]) canvas')
         await frame(target)
       }
     }

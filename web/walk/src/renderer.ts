@@ -1,7 +1,7 @@
 import {
   AdditiveBlending,CanvasTexture,Group,
   Material,Mesh,MeshBasicMaterial,PerspectiveCamera,PlaneGeometry,Points,Raycaster,
-  Scene,Sprite,SpriteMaterial,SRGBColorSpace,Texture,Vector2,Vector3,WebGLRenderer
+  Scene,Sprite,SpriteMaterial,SRGBColorSpace,Texture,Vector2,Vector3,WebGLRenderer,WebGLRenderTarget
 } from 'three'
 import {weather} from './weather'
 import {Kit,type Sign,studyModel} from './kit'
@@ -13,6 +13,7 @@ import {followBoat,docks,type Pier,type Skiff} from './boat'
 import {riverStage} from './river'
 import {palaceStage} from './palace'
 import {type Land,type Point,walkable,blend} from './places'
+import type {Observation} from './culture'
 import type {Hour} from './hour'
 import {cameraClear,unobstructed,groundTarget} from './sight'
 import {type Walker} from './navigation'
@@ -349,6 +350,47 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,signal:Abort
         guide.strip.visible=path;flakes.visible=rain;lastMirror=-1
       }
     }
+    // A curator can aim two independent lenses at a real prop. Reading a tale
+    // never teleports the actor, mutates the camera or captures the interface.
+    async function detailView(frame:Observation){
+      if(signal.aborted||context?.isContextLost())throw Error('The stage has changed')
+      const width=quality==='smooth'?640:896,height=width*9/16
+      const eye=new PerspectiveCamera(frame.fov,width/height,.034,115)
+      eye.position.set(...frame.from);eye.lookAt(...frame.aim);eye.updateMatrixWorld()
+      const hero=char.root.visible,path=guide.strip.visible,air=flakes.visible
+      const u=sun.uniforms,person=u.hero.value.clone(),size=flakes.material.uniforms.scale.value
+      const target=new WebGLRenderTarget(width,height)
+      const pixels=new Uint8Array(width*height*4)
+      let done:Promise<unknown>
+      try{
+        char.root.visible=guide.strip.visible=flakes.visible=false
+        u.hero.value.set(300,0,300)
+        river?.draw(renderer,stage,eye,reflected)
+        kit.focus(eye,1.48)
+        flakes.visible=air;flakes.material.uniforms.scale.value=height/680
+        renderer.setRenderTarget(target)
+        renderer.render(stage,eye)
+        done=renderer.readRenderTargetPixelsAsync(target,0,0,width,height,pixels).finally(()=>target.dispose())
+      }catch(error){
+        target.dispose()
+        throw error
+      }finally{
+        renderer.setRenderTarget(null)
+        char.root.visible=hero;guide.strip.visible=path;flakes.visible=air
+        u.hero.value.copy(person);flakes.material.uniforms.scale.value=size
+        lastMirror=-1
+      }
+      await done
+      if(signal.aborted||context?.isContextLost())throw Error('No object available')
+      const canvas=document.createElement('canvas')
+      canvas.width=width;canvas.height=height
+      const ctx=canvas.getContext('2d',{alpha:false})
+      if(!ctx)throw Error('Canvas unavailable')
+      const image=ctx.createImageData(width,height)
+      for(let y=0;y<height;y++)image.data.set(pixels.subarray(y*width*4,(y+1)*width*4),(height-1-y)*width*4)
+      ctx.putImageData(image,0,0)
+      return canvas
+    }
     function project(p:Point,altitude:number){
       vector.set(p.x,altitude,p.z).project(camera)
       if(vector.z>1||vector.z< -1||!unobstructed(land,camera.position,p,altitude))return null
@@ -358,7 +400,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,signal:Abort
       ray.setFromCamera(new Vector2(x/width*2-1,1-y/height*2),camera)
       return groundTarget(land,ray.ray.origin,ray.ray.direction,walkable)
     }
-    return {setQuality,setHour,dolly,draw,project,ground,dispose,resize,photograph,figureVisible:()=>char.root.visible,settling:()=>settling,animating:()=>!reduced.matches||settling,
+    return {setQuality,setHour,dolly,draw,project,detailView,ground,dispose,resize,photograph,figureVisible:()=>char.root.visible,settling:()=>settling,animating:()=>!reduced.matches||settling,
       idleInterval:()=>low&&!settling&&!reduced.matches?86:50}
   }catch(err){dispose();throw err}
 }

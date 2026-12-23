@@ -1,4 +1,4 @@
-import {Kit,type V,stone,wood,snow,copper,roof,wet,tint,shadePaper,glaze,inkPaper} from './kit'
+import {Kit,type V,stone,wood,snow,copper,roof,wet,tint,shadePaper,glaze,inkPaper,robe} from './kit'
 import {TAU} from './places'
 
 export const timber=0x59362b,dark=0x392824,brass=0xc29655,ink=0x263439,red=0x922f20,marble=0xb5afa3
@@ -188,10 +188,23 @@ export function teaTable(k:Kit,object:'scroll'|'teapot'|'drum'){
   }
 }
 export function basket(k:Kit){
-  k.lathe(0,0,0,[[0,.33],[.5,.46],[.51,.41],[.04,.29]],0xb07a40,wood,18)
-  for(let i=0;i<12;i++)k.pole(0,i*.041,0,.016,.345+i*.011,0x70452b,wood,14)
-  for(let i=0;i<13;i++)k.ball(Math.sin(i*2.4)*.29,.42+k.random()*.16,Math.cos(i*2.4)*.29,.12,.09,.1,0xe38b3d,stone,6,3)
-  k.ball(0,.48,0,.33,.17,.35,0xe3cda7)
-  const p=(i:number):V=>[.45*Math.cos(i*Math.PI/14),.48+.49*Math.sin(i*Math.PI/14),0]
-  for(let i=0;i<14;i++)k.bar(p(i),p(i+1),.024,brass)
+  k.lathe(0,0,0,[[0,.33],[.5,.46],[.51,.41],[.04,.29]],0xb27b39,wood,24)
+  k.lathe(0,0,0,[[.47,.448],[.477,.47],[.502,.47],[.52,.439],[.505,.404]],0xffce7e,wood,32)
+  // Weave long bamboo splints under and over the same set of stakes.
+  k.detail(2,()=>{
+    for(let i=0;i<24;i++){
+      const point=(a:number,y:number,r:number):V=>[Math.sin(a*TAU/24)*r,y,Math.cos(a*TAU/24)*r]
+      k.bar(point(i,0,.332),point(i,.499,.461),.012,0xe6b764,wood,4)
+      for(let row=0;row<11;row++){
+        const y=.018+.0415*row
+        const strand=(a:number,h:number)=>point(a,h,.341+.26*h+((row+a)%2?.013:-.008))
+        k.quad(strand(i,y),strand(i+1,y),strand(i+1,y+.032),strand(i,y+.032),[0xffce80,0xe9b765,0xf3c375][(i+row)%3],wood)
+      }
+    }
+  })
+  // A pale cloth over the food, gathered into little folds at the rim.
+  for(let i=0;i<13;i++)k.ball(Math.sin(i*TAU/13)*.289,.449+k.random()*.093,Math.cos(i*TAU/13)*.289,.112,.098,.103,0xd1b482,robe,6,3)
+  k.ball(0,.47,0,.35,.163,.35,0xffe9b9,robe,15,7)
+  const p=(i:number):V=>[.45*Math.cos(i*Math.PI/20),.48+.49*Math.sin(i*Math.PI/20),0]
+  for(let i=0;i<20;i++)k.bar(p(i),p(i+1),.028,i>6&&i<13?0xc08a44:0xfed587,wood,7)
 }

@@ -17,6 +17,7 @@ import {finder} from './finder'
 import {expose,proof,develop,type Exposure} from './postcard'
 import {controls} from './input'
 import {connect,type Command} from './bridge'
+import {openObject} from './folio'
 import {getHour,knownHour,saveHour,type Hour} from './hour'
 import {knownQuality,preference,remember,type Quality} from './quality'
 import type {View} from './renderer'
@@ -30,6 +31,7 @@ let resumePin:Landmark|undefined
 const perform=get<HTMLButtonElement>('perform')
 const placed=new Set<string>()
 let camera:ReturnType<typeof finder>|undefined,exposure:Exposure|undefined
+let folio:ReturnType<typeof openObject>|undefined
 let studio:ReturnType<typeof practise>|undefined
 const eyes=document.querySelector<HTMLButtonElement>('[data-do="eyes"]')!
 const params=new URLSearchParams(location.search)
@@ -93,6 +95,7 @@ function persist(){
   if(!loading)progress.checkpoint(walker.land,walker.pose())
 }
 function disposeStudio(){
+  folio?.dispose();folio=undefined
   studio?.dispose();studio=undefined
 }
 function leaveFinder(){
@@ -315,7 +318,7 @@ function markPins(){
   pinNodes.forEach((el,i)=>{
     const pin=landmarks[walker.land][i],done=progress.has(pin.id)
     el.classList.toggle('done',done)
-    el.innerHTML=`<span class="flag">${pin.name}<small>${done?'再读':'读故事'}</small></span><span class="target">${icon(done?'check':'star')}</span><span class="stalk"></span>`
+    el.innerHTML=`<span class="flag">${pin.name}<small>${done?'再读':'读故事'}</small></span><span class="target">${icon(pin.id)}</span><span class="stalk"></span>`
   })
   if(flat){
     flatStage.innerHTML=`<div class="flat-content"><p>${lands[walker.land].sub} · 轻量游览图</p>${atlas(walker.land,progress,true,trip)}<small>点图上道路行走，点印记前往故事地点</small></div>`
@@ -621,6 +624,10 @@ game.addEventListener('click',event=>{
   const d=btn.dataset
   if(d.do){void act(d.do);return}
   if(loading)return
+  if(d.object&&knownDialog==='story'&&active?.id===d.object&&!folio?.active()){
+    folio=openObject(sheet,active,progress.data.pier,walker.land===active.land?view:undefined,trip)
+    return
+  }
   if(knownHour(d.light)&&knownDialog==='options'&&!trip){
     hour=d.light;view?.setHour(hour);needsDraw=true
     for(const b of sheet.querySelectorAll<HTMLElement>('[data-light]'))
@@ -665,7 +672,12 @@ sheet.addEventListener('change',e=>{
     try{develop(sheet,exposure);collectState(placed.has(e.target.value))}catch{shotFailed()}
   }
 })
-sheet.addEventListener('cancel',e=>{e.preventDefault();if(!paused)closeSheet()})
+sheet.addEventListener('cancel',e=>{
+  e.preventDefault()
+  if(paused)return
+  if(folio?.active())folio.back()
+  else closeSheet()
+})
 sheet.addEventListener('click',e=>{
   if(paused||e.target!==sheet)return
   const r=sheet.getBoundingClientRect()

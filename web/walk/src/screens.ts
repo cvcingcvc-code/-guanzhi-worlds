@@ -1,3 +1,4 @@
+import {invitation} from './folio'
 import {type Hour,hours} from './hour'
 import {type Quality,qualityLabels} from './quality'
 import {type Land,type Landmark,lands,landmarks,nearPin} from './places'
@@ -97,7 +98,7 @@ export function story(pin:Landmark,p:Progress,choice?:number,review=false,fresh=
   return `<div class="tale">
     <div class="story-art" style="background-image:url(./art/${s.art}.webp)">
       <div><span class="tag">${s.period}　·　${s.genre}</span>${heading(s.title)}</div>
-      <span class="art-place">${lands[pin.land].label} · ${pin.name}</span>
+      <span class="art-place">${pin.name} · 虚构借景</span>
     </div>
     <div class="story-text">
       ${!answer||review?`<p class="prose">${afloat&&s.onWater?s.onWater:s.lead}</p>`:''}
@@ -116,7 +117,7 @@ export function story(pin:Landmark,p:Progress,choice?:number,review=false,fresh=
           <p>${s.note}</p><p>古籍据 Kanripo 电子本，字形转简，标点为编者所加。讲述与提问为今人改写。</p>
           <div>${s.links.map((l,i)=>`<a target="_blank" rel="noopener noreferrer" href="${l}">查古籍原文${s.links.length>1?' '+(i+1):''}</a>`).join('')}</div>
         </details>
-        <div class="observation">${icon('eye')}<p>${s.observe}</p></div>
+        ${invitation(pin.id)}
         <p class="stamp-line">${fresh?'已收入行记':'已集此印'} · ${lands[pin.land].label}　${count}/5 印${complete?'　纪念笺已解锁':''}</p>
         ${!review&&pier&&!sailing?`<button class="boarding" data-do="board">
           ${icon('boat')}<span><b>${pin.id===p.data.pier?'登舟看雪':'唤舟看雪'}</b><small>亲自掌橹，划过听雨桥</small></span>

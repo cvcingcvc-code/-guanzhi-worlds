@@ -30,6 +30,10 @@ export function illumination(land:Land){
       if(item.kind==='vessel'||item.kind==='table'){
         patch(item.x,item.z,1.06,1.42,0,.77)
         for(const a of [-1,1])for(const b of [-1,1])patch(item.x+.32*a,item.z+.68*b,.18,.185,0,.55)
+      }else if(item.kind==='basket'){
+        // Only the small foot touches the ground. A tree-sized patch blackens
+        // the contents when viewed above the handle.
+        patch(item.x,item.z,.65,.65,0,.68)
       }else{
         patch(item.x,item.z,r*2.8+.29,r*2.8+.29,0,.53)
         patch(item.x,item.z,r*1.49+.18,r*1.49+.18,0,.92)
