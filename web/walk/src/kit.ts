@@ -59,10 +59,44 @@ export class Kit {
   }
   private limbs:{a:V;axis:V;len2:number;r:number}[]=[]
   limb(a:V,b:V,r:number,c:number,n:number,r2:number){
+    this.trackLimb(a,b,r)
+    this.bar(a,b,r,c,wood,n,r2)
+  }
+  trackLimb(a:V,b:V,r:number){
     const start=this.world(...a),end=this.world(...b)
     const axis=end.map((v,i)=>v-start[i]) as V
     this.limbs.push({a:start,axis,len2:axis.reduce((t,v)=>t+v*v,0),r})
-    this.bar(a,b,r,c,wood,n,r2)
+  }
+  // A slow orbit can pass nearly parallel to a long limb. Bound the full
+  // curve by overlapping stations, so an end cap entering the view cannot
+  // abruptly replace a more distant closest point. Created only on water.
+  private towpath?:number[]
+  waterReach(o:{x:number;y:number;z:number},dx:number,dy:number,dz:number,length:number){
+    if(!this.towpath){
+      const stations:number[]=[]
+      for(const {a,axis,len2,r} of this.limbs){
+        const n=Math.ceil(Math.sqrt(len2)/.291)
+        for(let j=0;j<=n;j++){
+          const f=j/n
+          stations.push(a[0]+axis[0]*f,a[1]+axis[1]*f,a[2]+axis[2]*f,r)
+        }
+      }
+      this.towpath=stations
+    }
+    const s=this.towpath
+    let reach=length
+    for(let i=0;i<s.length;i+=4){
+      const x=s[i]-o.x,y=s[i+1]-o.y,z=s[i+2]-o.z
+      const at=x*dx+y*dy+z*dz
+      if(at<=0||at>=reach+.88)continue
+      const r=s[i+3],d2=x*x+y*y+z*z-at*at
+      if(d2>(r+2.192)**2)continue
+      const e=clamp((Math.sqrt(Math.max(0,d2))-r-.592)/1.6,0,1)
+      const near=Math.min(at/1.382,1)
+      const weight=near*near*(3-2*near)*(1-e*e*(3-2*e))
+      reach=Math.min(reach,length-weight*(length-Math.max(.31,at-.88)))
+    }
+    return reach
   }
   // The point on each large branch closest to the boom in 3D. Ease the camera
   // in before contact, including branches at an angle to the trunk.

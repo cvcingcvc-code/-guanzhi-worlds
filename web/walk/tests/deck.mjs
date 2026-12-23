@@ -43,7 +43,13 @@ try{
   for(const [name,n,p] of process.env.GANGWAY?['boat','canal'].flatMap(port=>
     [false,true].flatMap(leave=>(leave?[.22,.73]:[0,.26,.48,.71,.81,.95,1]).map(part=>
       [port+'-'+(leave?'out-':'in-')+Math.round(part*100),0,{port,leave,part}])))
-    :process.env.WAVES?[
+    :process.env.LIMBS?[
+      ['portal',91,{x:-.283,z:.009,yaw:1.571,pitch:.213}],['shoulder',133,{x:.35,z:-5.6,yaw:-1.702,pitch:.64}],
+      ['inside',58,{x:.162,z:6.308,yaw:1.44,pitch:.213}],['cross',71,{x:.44,z:4.323,yaw:1.833,pitch:.213}],
+      ['shoot',57,{x:.116,z:5.62,yaw:1.571,pitch:.64}],['lean',89,{x:1.596,z:.032,yaw:-1.571,pitch:.213}],
+      ['hull',60,{x:-2.268,z:5.63,yaw:1.571,pitch:.213}],['low',50,{x:-2.268,z:4.82,yaw:1.833,pitch:-.043}],
+      ['bend',48,{x:-2.147,z:6.84,yaw:1.177,pitch:.64}],['endtree',217,{x:2.83,z:-16.23,yaw:-.524,pitch:.64}]
+    ]:process.env.WAVES?[
       ['still',60,{yaw:.49,pitch:.365,power:0,phase:0}],['drive',60,{yaw:.49,pitch:.365,power:.93,phase:0}],
       ['dip',60,{yaw:.49,pitch:.365,power:.93,phase:1.34}],['dock',0,{yaw:1.2,pitch:.421,power:0}],
       ['rear',50,{yaw:3.1415,pitch:.088,power:0}],['away',25,{yaw:2.5,pitch:.24,power:0}],

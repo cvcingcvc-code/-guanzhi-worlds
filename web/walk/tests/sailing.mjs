@@ -1,3 +1,4 @@
+import {trees,inspectEye,inspectHull,verifyCanopy} from './canopy.mjs'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {fileURLToPath} from 'node:url'
@@ -31,9 +32,19 @@ function optics(v){
     v.yaw=q*Math.PI/24;v.pitch=tilt
     const cam=followBoat(v,w,.024)
     assert(Number.isFinite(cam.ex+cam.ey+cam.ez))
+    const adjusted=followBoat(v,w,.024,trees)
+    inspectEye(adjusted,v)
+    if(process.env.SWELL)for(const offset of [-.024,0])inspectEye(followBoat(v,w,offset,trees),v)
     rays++
     for(let i=0;i<=36;i++){
       const t=i/36
+      const pz=adjusted.ez+t*(adjusted.z-adjusted.ez)
+      if(Math.abs(pz+4.5)<=1.68){
+        const px=Math.abs(adjusted.ex+t*(adjusted.x-adjusted.ex))+.067,py=adjusted.ey+t*(adjusted.y-adjusted.ey)
+        const gap=-.21+2.91*Math.sqrt(Math.max(0,1-(px/4.86)**2))-py
+        if(gap<headroom){headroom=gap;least={adjusted,px,py,pz}}
+        if(Math.abs(pz+4.5)<=1.555&&gap<minimum){minimum=gap;probe={x:px,y:py,z:pz+4.5}}
+      }
       const z=cam.ez+t*(cam.z-cam.ez)
       if(Math.abs(z+4.5)>1.68)continue
       const x=Math.abs(cam.ex+t*(cam.x-cam.ex))+.067,y=cam.ey+t*(cam.y-cam.ey)
@@ -51,6 +62,7 @@ function check(v){
   for(const [x,y,z] of points){
     const px=Math.abs(v.x+c*x-s*z)+.022
     const pz=v.z+s*x+c*z
+    inspectHull(v.x+c*x-s*z,y-.617+.049,pz)
     bank=Math.min(bank,4.943-px)
     if(Math.abs(pz+4.5)<1.66){
       const height=-.21+2.91*Math.sqrt(Math.max(0,1-(px/4.86)**2))
@@ -90,3 +102,4 @@ assert(headroom>.07,'Camera can intersect the arch '+JSON.stringify(least))
 assert(bank>.08&&arch>.035,'Vessel clearance too small')
 const {samplePassage}=await import('./arch.mjs')
 samplePassage(cameras,hulls)
+verifyCanopy()

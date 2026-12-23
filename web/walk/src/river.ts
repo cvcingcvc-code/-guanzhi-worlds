@@ -198,7 +198,7 @@ export function riverStage(k:Kit){
   k.finish()
   for(const o of props.river){
     k.at(o.x,bank,o.z,o.x>0?-Math.PI/2:Math.PI/2,()=>{
-      if(o.kind==='tree')tree(k,false,.89+k.random()*.33)
+      if(o.kind==='tree')tree(k,false,.89+k.random()*.33,false,o.z)
       if(o.kind==='lamp')standingLamp(k,0,0,0,false)
       if(o.kind==='basket')basket(k)
       if(o.kind==='bamboo')screenBamboo(k)

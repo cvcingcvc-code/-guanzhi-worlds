@@ -1,3 +1,4 @@
+import {willowStem,type Stem} from './willow-form'
 import {bank,bridgeHeight,bridges,floor,terraceWalls,parapets,firstPost,lastPost,props,type Land,type Point} from './places'
 
 /** Metres. The occlusion envelope follows the architecture in river.ts and palace.ts.
@@ -37,7 +38,7 @@ function mass(land:Land,x:number,y:number,z:number,margin:number){
   return x>0||x< -14.08+margin||z<.56+margin||z>6.19-margin||y>3.68-margin
 }
 
-type Obstacle={x:number;z:number;top:number;r:number;bottom?:number}
+type Obstacle={x:number;z:number;top:number;r:number;bottom?:number;stem?:Stem[]}
 const furniture:Record<Land,Obstacle[]>={snow:[],river:[]}
 const sizes={
   bamboo:[1.56,.31],lamp:[2.38,.39],tree:[3.71,.247],plum:[3.27,.218],pillar:[4.68,.275],
@@ -46,6 +47,11 @@ const sizes={
 }
 for(const land of ['river','snow'] as const){
   for(const obj of props[land]){
+    if(obj.kind==='tree'){
+      const stem=willowStem(obj.z)
+      furniture.river.push({x:obj.x,z:obj.z,top:bank+stem[stem.length-1].at[1],bottom:bank-.06,r:1.38,stem})
+      continue
+    }
     const [h,r]=sizes[obj.kind]
     furniture[land].push({x:obj.x,z:obj.z,top:floor(land,obj.x,obj.z)+h,r:Math.min(obj.r,r)})
   }
@@ -55,10 +61,21 @@ for(const a of [-1,1]){
 }
 function interiors(land:Land,x:number,y:number,z:number,m:number,endpoint?:Point){
   for(const o of furniture[land]){
-    if(y>=o.top+m||Math.abs(x-o.x)>o.r+m||Math.abs(z-o.z)>o.r+m)continue
+    if(y>=o.top+m||o.bottom!==undefined&&y<o.bottom-m)continue
+    let dx=x-o.x,dz=z-o.z,r=o.r
+    if(Math.abs(dx)>r+m||Math.abs(dz)>r+m)continue
     if(endpoint&&Math.abs(endpoint.x-o.x)<.1&&Math.abs(endpoint.z-o.z)<.1)continue
-    if(o.bottom!==undefined&&y<o.bottom-m)continue
-    if((x-o.x)**2+(z-o.z)**2<(o.r+m)**2)return true
+    if(o.stem){
+      const h=y-bank,sign=Math.sign(o.x)
+      let j=1
+      while(j<o.stem.length-1&&h>o.stem[j].at[1])j++
+      const a=o.stem[j-1],b=o.stem[j]
+      const f=Math.max(0,Math.min(1,(h-a.at[1])/(b.at[1]-a.at[1])))
+      dx+=sign*(a.at[2]+f*(b.at[2]-a.at[2]))
+      dz-=sign*(a.at[0]+f*(b.at[0]-a.at[0]))
+      r=(a.r+f*(b.r-a.r))*1.05
+    }
+    if(dx*dx+dz*dz<(r+m)**2)return true
   }
   return false
 }

@@ -66,7 +66,7 @@ function halo(){
   ctx.fillStyle=g;ctx.fillRect(0,0,96,96)
   return new CanvasTexture(c)
 }
-function fromBoat(camera:PerspectiveCamera,v:Skiff,time:number){
+function fromBoat(camera:PerspectiveCamera,v:Skiff,time:number,kit:Kit){
   const bob=.024*Math.sin(time*1.57)
   if(v.eyes){
     const seat=v.way>0?-2.36:1.68
@@ -74,7 +74,7 @@ function fromBoat(camera:PerspectiveCamera,v:Skiff,time:number){
     camera.rotation.set(-v.pitch,-v.yaw,.007*Math.sin(time*1.38),'YXZ')
     return
   }
-  const {ex,ey,ez,x,y,z}=followBoat(v,camera.aspect,bob)
+  const {ex,ey,ez,x,y,z}=followBoat(v,camera.aspect,bob,kit)
   camera.position.set(ex,ey,ez)
   camera.lookAt(x,y,z)
 }
@@ -337,7 +337,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       }else if(v){
         if(char.root.parent!==boat)boat.add(char.root)
         char.scull(time,u.stroke.value,v.power)
-        fromBoat(camera,v,time)
+        fromBoat(camera,v,time,kit)
         char.root.getWorldPosition(u.hero.value)
         char.root.localToWorld(port.set(-.132,0,-.19))
         char.root.localToWorld(starboard.set(.132,0,.1))
