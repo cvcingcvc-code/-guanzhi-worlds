@@ -1,6 +1,7 @@
 import {Kit,type V,stone,wood,snow,copper,roof,wet,tint,shadePaper,glaze,inkPaper,robe} from './kit'
 import {TAU} from './places'
 import {scrollText} from './petition'
+import {pedestal,lightbox} from './lamps'
 
 export const timber=0x59362b,dark=0x392824,brass=0xc29655,ink=0x263439,red=0x922f20,marble=0xb5afa3
 export const frost=0xe9f2fa,tile=0x40484a,jade=0x296059
@@ -34,32 +35,8 @@ const robeInk=5
 export function standingLamp(k:Kit,x:number,y:number,z:number,royal:boolean){
   k.at(x,y,z,0,()=>{
     const r=royal?.38:.27
-    k.box(0,.1,0,r*2,.2,r*2,royal?marble:0x625d53)
-    k.lathe(0,.2,0,[[0,r*.86],[.1,r*.77],[.2,r*.52],[.25,r*.46],[.94,.1],[1,.16],[1.08,.14],[1.11,r]],royal?0x857562:dark,royal?copper:wood,8)
-    k.box(0,1.37,0,1.9*r,.15,1.9*r,dark)
-    k.box(0,1.43+r,0,1.5*r,2*r,1.5*r,0xff9b3e,shadePaper,0xffda7c)
-    k.detail(1,()=>{for(const a of [-1,1]){
-      for(const i of [.17,.293,.82,1.68,1.81]){
-        const b=1.43+r*i
-        k.box(0,b,a*r*.767,1.53*r,i===.82?.009:.019,.018,0x8d4923,wood)
-        k.box(a*r*.767,b,0,.018,i===.82?.009:.019,1.53*r,0x8d4923,wood)
-      }
-      for(const i of [-.446,.446]){
-        k.box(r*i,1.43+r,a*r*.771,.019,r*2,.015,0x945020,wood)
-        k.box(a*r*.771,1.43+r,r*i,.015,r*2,.019,0x945020,wood)
-      }
-    }})
-    for(const a of [-1,1])for(const b of [-1,1])k.box(a*r*.73,1.43+r,b*r*.73,.055,r*2,.055,timber,wood)
-    const cap=1.43+2*r
-    k.box(0,cap,0,2.28*r,.105,2.28*r,ink,wood)
-    k.box(0,cap-.06,0,2.14*r,.036,2.14*r,brass,copper)
-    for(const a of [-1,1])for(const b of [-1,1]){
-      k.bar([0,cap+.17,0],[a*r*1.22,cap+.061,b*r*1.22],.038,ink,copper)
-      k.detail(1,()=>k.ball(a*r*1.22,cap+.112,b*r*1.22,.047,.08,.047,brass,copper,6,3))
-    }
-    k.lathe(0,cap,0,[[.04,r*1.62],[.14,r*.86],[.29,.065],[.36,0]],royal?frost:tile,royal?snow:roof,4)
-    k.ball(0,cap+.29,0,.071,.1,.071,brass,copper)
-    k.glow(0,1.45+r,0,r*6.8)
+    pedestal(k,r,royal)
+    lightbox(k,r,royal)
   })
 }
 export function tiles(k:Kit,base:number,w:number,d:number,h:number,imperial=false,detail=1){

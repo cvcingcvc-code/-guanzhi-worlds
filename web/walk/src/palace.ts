@@ -163,9 +163,16 @@ export function palaceStage(k:Kit){
   k.finish()
   k.at(0,court,20.72,Math.PI,()=>wing(k,36,5.19,7,true,true))
   k.finish()
+  // Group pairs by their distance down the avenue. A single large
+  // bounding box would keep even the rear lights at reading distance.
+  const lamps=props.snow.filter(o=>o.kind==='lamp')
+  for(const z of new Set(lamps.map(o=>o.z))){
+    for(const o of lamps)if(o.z===z)k.at(o.x,stoneHeight(z),z,0,()=>standingLamp(k,0,0,0,true))
+    k.finish()
+  }
   for(const o of props.snow){
+    if(o.kind==='lamp')continue
     k.at(o.x,stoneHeight(o.z),o.z,-Math.sign(o.x)*Math.PI*.5,()=>{
-      if(o.kind==='lamp')standingLamp(k,0,0,0,true)
       if(o.kind==='plum')tree(k,true,1.03,o.x===findPin('catkin')!.marker.x)
       if(o.kind==='table')teaTable(k,'scroll')
       if(o.kind==='vessel')teaTable(k,'drum')
