@@ -4,7 +4,7 @@ import {Walker,walkingMetres} from './navigation'
 import {Skiff,otherPier,pierNames,quay,type Pier} from './boat'
 import {updateBoard,resetVoyage,toggleVoyage,waterHUD,pierFor} from './voyage'
 import {icon} from './icons'
-import {Progress} from './progress'
+import {Progress,journalKey} from './progress'
 import {isStudy,studyNames,type Study} from './practice'
 import {playSnow,pavilion} from './poetry'
 import {practise,workshop} from './studio'
@@ -22,7 +22,7 @@ import {getHour,knownHour,saveHour,type Hour} from './hour'
 import {knownQuality,preference,remember,type Quality} from './quality'
 import type {View} from './renderer'
 import {loadModel} from './assets'
-import {SnowBell,routeId} from './route'
+import {SnowBell,routeId,journeyKey} from './route'
 import {routeSheet,resonance,storyStep} from './route-ui'
 
 const get=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T
@@ -43,6 +43,7 @@ let quality:Quality=preference(params.get('quality'))
 let turningUntil=0,renderingMotion=false
 const progress=new Progress(),audio=new CourtyardSound()
 const journey=new SnowBell(progress)
+let journalEpoch=progress.data.epoch
 let requestedRoute=params.get('route')===routeId
 const selected=params.get('scene')
 const stop=requestedRoute?undefined:findPin(params.get('stop')||'')
@@ -96,8 +97,8 @@ function hideTips(){
 }
 function details(){return {scene:walker.land,count:progress.total(walker.land),mode:flat?'map' as const:'3d' as const}}
 function enabled(){return !camera&&!loading&&!sheet.open&&!paused&&visible&&!document.hidden}
-function persist(){
-  if(!loading)progress.checkpoint(walker.land,walker.pose())
+function persist(passive=false){
+  if(!loading)progress.checkpoint(walker.land,walker.pose(),passive)
 }
 function disposeStudio(){
   folio?.dispose();folio=undefined
@@ -203,7 +204,7 @@ function panel(name:string){
   switch(name){
     case 'atlas':display(name,screen.itinerary(walker,progress,trip));break
     case 'worlds':display(name,screen.worlds(walker,progress,journey));break
-    case 'journey':display(name,routeSheet(journey,flat));break
+    case 'journey':journey.sync();display(name,routeSheet(journey,flat));break
     case 'album':
       if(camera)leaveFinder()
       display('album',album);void listPrints(get('prints'),flat);break
@@ -257,7 +258,7 @@ function openStudy(id:Study){
     const first=progress.completeStudy(id,verse)
     if(writing&&verse)journey.finish(verse,true)
     if(first)notify({type:'practice',...details(),scene:site.land,id,count:progress.total(site.land)})
-    return progress.local
+    return progress.local&&(!writing||journey.local)
   }
   if(id==='catkin'){
     display('practice',pavilion)
@@ -279,7 +280,7 @@ function atPier(pier:Pier){
   walker.cancel();walker.x=pos.x;walker.z=pos.z
   walker.yaw=walker.face=pier==='boat'?.457:-2.78
   walker.pitch=.167;walker.eyes=false
-  progress.data.pier=pier;persist()
+  progress.setPier(pier);persist()
 }
 function disembark(){
   if(!trip?.landed)return
@@ -501,7 +502,7 @@ async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
   leaveFinder();disposeStudio();input.reset();sheet.close();active=undefined;knownDialog='';game.dataset.dialog=''
   build?.abort()
   if(land!=='river'||home){trip=undefined;afterDock=undefined;lastPier=undefined}
-  if(home&&land==='river')progress.data.pier='boat'
+  if(home&&land==='river')progress.setPier('boat')
   const controller=build=new AbortController()
   const {signal}=controller
   loading=true;game.dataset.scene=land;game.dataset.view='loading'
@@ -551,6 +552,7 @@ async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
   loading=false;splash.hidden=true;lastTime=lastDraw=performance.now();needsDraw=false
   game.focus({preventScroll:true})
   if(warning)message(warning,5000)
+  else if(progress.damaged||journey.damaged)message('本机旧记录无法读取，已保留原件。本次进度可能无法保存。',5200)
   else if(!progress.local)message('浏览器未允许保存，行记仅在本次游玩有效。',4800)
   notify({type:'ready',...details()})
   if(waitFor){const cmd=waitFor;waitFor=undefined;command(cmd)}
@@ -696,7 +698,7 @@ async function act(name:string){
       await enter(walker.land,loading?pendingPin:walker.target,paperOnly);break
     case 'home':await enter(walker.land,undefined,flat,true);persist();break
     case 'confirm':
-      if(knownDialog==='reset'){progress.clear();journey.clear();printLine=undefined;await enter('river',undefined,flat,true);message('已回到江南渡口')}
+      if(knownDialog==='reset'){progress.clear();journey.clear();printLine=undefined;journalEpoch=progress.data.epoch;await enter('river',undefined,flat,true);message('已回到江南渡口')}
       break
     default:panel(name)
   }
@@ -787,12 +789,31 @@ sheet.addEventListener('click',e=>{
 document.addEventListener('fullscreenchange',()=>{if(knownDialog==='options')panel('options');needsDraw=true})
 window.addEventListener('resize',()=>{needsDraw=true})
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',()=>{needsDraw=true})
-window.addEventListener('pagehide',()=>{persist();input.reset()})
+window.addEventListener('pagehide',()=>{persist(true);input.reset()})
+function otherTab(){
+  const change=progress.sync(),guideChanged=journey.sync()
+  const reset=change==='reset'||journalEpoch!==progress.data.epoch
+  journalEpoch=progress.data.epoch
+  if(loading||!reset&&!guideChanged&&(!change||change==='location'))return
+  if(reset){
+    printLine=undefined
+    if(sheet.open&&knownDialog!=='album'&&!(knownDialog==='photo'&&sheet.querySelector('#album-entry')))closeSheet()
+    message('另一页已清空行记，留影仍在本机相册中。',3700)
+  }else if(knownDialog==='journey'&&guideChanged||knownDialog==='journal'&&change==='collection'){
+    // Refresh only a summary. Do not interrupt a reading, a draft or a camera.
+    const tab=sheet.querySelector<HTMLElement>('[data-journal][aria-pressed=true]')?.dataset.journal
+    if(tab==='river'||tab==='snow')display('journal',screen.journal(tab,progress,journey))
+    else panel(knownDialog)
+  }
+  markPins();updateHUD();needsDraw=true
+}
+window.addEventListener('storage',e=>{if(e.key===null||e.key===journalKey||e.key===journeyKey)otherTab()})
+window.addEventListener('pageshow',e=>{if(e.persisted)otherTab()})
 document.addEventListener('visibilitychange',()=>setPaused(paused))
 if(window.parent!==window&&typeof IntersectionObserver!=='undefined'){
   const watch=new IntersectionObserver(rows=>{
     visible=rows[0].isIntersecting
-    if(!visible){input.reset();persist()}
+    if(!visible){input.reset();persist(true)}
     setPaused(paused)
   })
   watch.observe(game)

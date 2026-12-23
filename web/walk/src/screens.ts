@@ -89,7 +89,7 @@ export function journal(land:Land,p:Progress,book:SnowBell){
       <p>${got===5?(both?'十印齐聚 · 两境已遍游':'此境五印已齐'):'再集 '+(5-got)+' 印，解锁此境纪念笺'}</p>
       ${got===5?`<button class="primary" data-card="${land}">${icon('picture')} 生成纪念笺</button>`:''}
     </div>
-    <p class="caption">${p.local?'行记保存在当前浏览器。更换设备或清理浏览数据会失去进度。':'当前浏览器禁止存储。关闭此页将失去本次进度。'}</p>
+    <p class="caption">${p.damaged||book.damaged?'本机旧记录无法读取，已保留原件。本次进度可能无法保存。':p.local?'行记保存在当前浏览器。更换设备或清理浏览数据会失去进度。':'当前浏览器禁止存储。关闭此页将失去本次进度。'}</p>
   </div>`
 }
 export function story(pin:Landmark,p:Progress,choice?:number,review=false,fresh=false,sailing=false){

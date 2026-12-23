@@ -27,6 +27,7 @@
     "test:site": "node tests/site.mjs",
     "build:walk": "tsc --noEmit -p walk/tsconfig.json && node walk/tools/build.mjs",
     "test:walk": "node walk/tests/content.mjs && node walk/tests/navigation.mjs && node walk/tests/sailing.mjs && node walk/tests/game.mjs && node walk/tests/crossing.mjs && node walk/tests/practice.mjs && node walk/tests/wayfinding.mjs && node walk/tests/photos.mjs && node walk/tests/wind.mjs && node walk/tests/poetry.mjs && node walk/tests/activities.mjs && node walk/tests/saves.mjs && node walk/tests/embedded.mjs",
+    "tabs:walk": "node walk/tests/record-lifetime.mjs && node walk/tests/tabs.mjs",
     "ink:walk": "node walk/tests/own-verse.mjs",
     "keepsake:walk": "node walk/tests/keepsake.mjs",
     "route:walk": "node walk/tests/route-state.mjs && node walk/tests/snow-bell.mjs",

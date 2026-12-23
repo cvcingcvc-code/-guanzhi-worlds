@@ -4,55 +4,120 @@ import {type Pier} from './boat'
 import {isLine} from './verse'
 import {isStudy,type Study} from './practice'
 
-type Save={land:Land; pier:Pier; found:string[]; studied:Study[]; verse?:string; saved:Partial<Record<Land,Pose>>}
-const KEY='guanzhi.walk.v1'
+type Save={land:Land; pier:Pier; found:string[]; studied:Study[]; verse?:string; saved:Partial<Record<Land,Pose>>; epoch?:string}
+export const journalKey='guanzhi.walk.v1'
 const blank=():Save=>({land:'river',pier:'boat',found:[],studied:[],saved:{}})
+
+function unpack(raw:string|null):Save{
+  const data=blank()
+  if(raw===null)return data
+  const info=JSON.parse(raw)
+  if(!info||typeof info!=='object'||Array.isArray(info))throw Error('Unrecognised journal')
+  if(info.land==='snow')data.land='snow'
+  if(info.pier==='canal')data.pier='canal'
+  if(typeof info.epoch==='string'&&/^[a-z0-9-]{1,64}$/.test(info.epoch))data.epoch=info.epoch
+  if(Array.isArray(info.found)){
+    const ids:string[]=info.found.filter((v:unknown)=>typeof v==='string'&&findPin(v))
+    data.found=Array.from(new Set(ids))
+  }
+  if(Array.isArray(info.studied)){
+    data.studied=data.found.filter(isStudy).filter(id=>info.studied.includes(id)&&(id!=='catkin'||isLine(info.verse)))
+    if(data.studied.includes('catkin'))data.verse=info.verse
+  }
+  for(const key of ['river','snow'] as const){
+    const p=info?.saved?.[key]
+    if(!p||![p.x,p.z,p.yaw,p.face,p.pitch].every(Number.isFinite))continue
+    const {x,z,yaw,face,pitch}=p
+    data.saved[key]={x,z,yaw,face,pitch,eyes:p.eyes===true,framed:p.framed===true}
+  }
+  return data
+}
+
+/** A tab only owns its own movement. Older pages may add new discoveries to
+ * this edition, never remove another page's stamps or undo an explicit reset. */
 export class Progress {
   data:Save=blank()
   local=true
+  damaged=false
+  private previous:string|null=null
+  private lastPose=''
+  private otherPage=false
   constructor(){
     try{
-      const info=JSON.parse(localStorage.getItem(KEY)||'null')
-      if(info&&typeof info==='object'){
-        if(info.land==='snow')this.data.land='snow'
-        if(info.pier==='canal')this.data.pier='canal'
-        if(Array.isArray(info.found)){
-          const ids:string[]=info.found.filter((v:unknown)=>typeof v==='string'&&findPin(v))
-          this.data.found=Array.from(new Set(ids))
-        }
-        if(Array.isArray(info.studied)){
-          this.data.studied=this.data.found.filter(isStudy).filter(id=>info.studied.includes(id)&&(id!=='catkin'||isLine(info.verse)))
-          if(this.data.studied.includes('catkin'))this.data.verse=info.verse
-        }
-        for(const key of ['river','snow'] as const){
-          const p=info?.saved?.[key]
-          if(p&&typeof p==='object')this.data.saved[key]=p
-        }
-      }
-      this.save()
+      this.previous=localStorage.getItem(journalKey)??null
+      try{this.data=unpack(this.previous)}
+      catch{this.local=false;this.damaged=true;return}
+      this.commit()
     }catch{this.local=false}
   }
-  save(){
-    try{localStorage.setItem(KEY,JSON.stringify(this.data))}catch{this.local=false}
+  private commit(){
+    if(this.damaged)return
+    try{
+      const raw=JSON.stringify(this.data)
+      if(raw===this.previous)return
+      localStorage.setItem(journalKey,raw)
+      this.previous=raw;this.local=true
+    }catch{this.local=false}
   }
-  checkpoint(land:Land,pose:Pose){
-    this.data.land=land;this.data.saved[land]=pose;this.save()
+  sync(){
+    let raw
+    try{raw=localStorage.getItem(journalKey)??null}
+    catch{this.local=false;return}
+    if(raw===this.previous)return
+    let disk:Save
+    try{disk=unpack(raw)}
+    catch{this.local=false;this.damaged=true;return}
+    const mine=this.data
+    const reset=raw===null||mine.epoch!==disk.epoch
+    this.previous=raw;this.damaged=false;this.local=true
+    this.data=disk
+    this.otherPage=true
+    if(reset){this.lastPose='';return 'reset'}
+    // The most recently saved line and position win. A checkpoint in the
+    // other world still belongs to its original traveller.
+    const found=Array.from(new Set([...disk.found,...mine.found]))
+    const studied=Array.from(new Set([...disk.studied,...mine.studied]))
+    const added=found.length!==disk.found.length||studied.length!==disk.studied.length
+    disk.found=found;disk.studied=studied
+    disk.verse??=mine.verse
+    for(const land of ['river','snow'] as const)disk.saved[land]??=mine.saved[land]
+    if(added)this.commit()
+    if(mine.pier!==disk.pier||mine.verse!==disk.verse||mine.found.length!==found.length||
+      mine.studied.length!==studied.length)return 'collection'
+    return 'location'
+  }
+  save(){if(this.sync()!=='reset')this.commit()}
+  checkpoint(land:Land,pose:Pose,passive=false){
+    if(this.sync()==='reset'||passive&&this.otherPage)return
+    const sample=land+JSON.stringify(pose)
+    if(this.lastPose===sample)return
+    this.otherPage=false
+    this.lastPose=sample
+    this.data.land=land;this.data.saved[land]=pose;this.commit()
+  }
+  setPier(pier:Pier){
+    if(this.sync()==='reset'||this.data.pier===pier)return
+    this.data.pier=pier;this.commit()
   }
   has(id:string){return this.data.found.includes(id)}
   award(id:string){
-    if(!findPin(id)||this.has(id))return false
-    this.data.found.push(id);this.save();return true
+    if(this.sync()==='reset'||!findPin(id)||this.has(id))return false
+    this.data.found.push(id);this.commit();return true
   }
   completeStudy(id:Study,verse?:string){
-    if(!this.has(id)||id==='catkin'&&!isLine(verse))return false
+    if(this.sync()==='reset'||!this.has(id)||id==='catkin'&&!isLine(verse))return false
     if(id==='catkin')this.data.verse=verse
-    if(this.data.studied.includes(id)){if(id==='catkin')this.save();return false}
-    this.data.studied.push(id);this.save();return true
+    if(this.data.studied.includes(id)){if(id==='catkin')this.commit();return false}
+    this.data.studied.push(id);this.commit();return true
   }
   next(land:Land,from?:string){
     const list=landmarks[land],start=list.findIndex(pin=>pin.id===from)+1
     return [...list.slice(start),...list.slice(0,start)].find(pin=>!this.has(pin.id))
   }
   total(land:Land){return landmarks[land].filter(p=>this.has(p.id)).length}
-  clear(){this.data=blank();this.save()}
+  clear(){
+    this.damaged=false;this.lastPose='';this.otherPage=false
+    this.data={...blank(),epoch:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)}
+    this.commit()
+  }
 }

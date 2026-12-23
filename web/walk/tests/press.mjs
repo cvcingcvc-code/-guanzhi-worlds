@@ -47,6 +47,8 @@ export async function verifyEdition(page,{mode,tap,out,shot,blocked=false}){
       })
       const tx=db.transaction(['index','images'],'readwrite')
       const canvas=document.createElement('canvas')
+      canvas.width=192;canvas.height=272
+      canvas.getContext('2d').drawImage(document.querySelector('#edition img'),0,0,192,272)
       const thumb=canvas.toDataURL('image/jpeg')
       for(let i=1;i<=12;i++){
         tx.objectStore('index').add({id:i,thumb,place:'',land:'snow',caption:'plain'})
@@ -75,6 +77,13 @@ export async function verifyEdition(page,{mode,tap,out,shot,blocked=false}){
   if(process.env.FILL){
     assert.equal(await page.locator('[data-photo]').count(),12)
     assert.doesNotMatch(await page.innerText('#prints'),/三站纪念笺/)
+    await tap('.prints [data-photo="1"]')
+    await page.waitForSelector('#album-entry #keep')
+    assert.equal(await page.innerText('#album-entry #heading'),'雪落京华')
+    await tap('#album-entry [data-do=album]')
+    await page.waitForSelector('.prints')
+    await tap('#sheet [data-do=close].primary')
+    assert(!await page.isVisible('#sheet'))
     return
   }
   assert.equal(await page.locator('[data-photo]').count(),1)

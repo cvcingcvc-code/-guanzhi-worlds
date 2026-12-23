@@ -1232,3 +1232,22 @@ details a svg{width:15px}
 @media(max-width:390px){
   .anthology select{font-size:16px;letter-spacing:0;padding-inline:4px}
 }
+
+/* Wide phones use a low shelf, so the first saved print and both ways
+   back are in reach even with browser chrome showing. */
+@media(min-width:610px) and (max-height:550px){
+  .sheet-album .pad{padding:12px 24px 13px}
+  .sheet-album .eyebrow{display:none}
+  #sheet.sheet-album h2{font-size:22px;margin:0 0 9px}
+  .sheet-album .prints{grid-template-columns:repeat(4,1fr);gap:11px}
+  .sheet-album .prints button{gap:4px;padding:5px 5px 6px;font-size:14px}
+  .sheet-album .prints img{height:min(29dvh,132px);aspect-ratio:auto;object-fit:contain;background:#e9dcc7}
+  .sheet-album #prints{max-height:calc(91dvh - 174px);overflow-y:auto;overscroll-behavior:contain;padding:3px}
+  .sheet-album .caption,.sheet-album .foot-actions{margin-top:10px}
+  .sheet-album .caption{font-size:13px}
+  .route-body{padding-block:10px}
+  .route-body .caption{font-size:12px;margin-top:6px}
+  .route-stops li{padding-bottom:8px}
+  .guide-support{font-size:12px;margin-top:6px}
+  .route-stops{margin:8px 0}
+}
