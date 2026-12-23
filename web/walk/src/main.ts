@@ -114,15 +114,36 @@ function shotFailed(){
   game.focus({preventScroll:true})
   message('当前画面无法保存，请稍后再试。')
 }
-function takePhoto(){
+async function edition(frame?:HTMLCanvasElement){
+  const verse=journey.verse
+  if(journey.phase!=='finished'||!verse)return
+  const stage=view,land=walker.land,paper=flat
+  display('photo','<section id="edition"><div class="pad"><h2 id="heading">三站纪念笺</h2><p role="status">正在取景落印…</p></div></section>')
+  const root=get('edition')
+  try{
+    const [{press}]=await Promise.all([import('./journey-print'),new Promise<void>(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done())))])
+    if(!root.isConnected||stage!==view||!sheet.open)return
+    await press(root,{land,verse,paper,frame:()=>{
+      if(frame)return frame
+      if(!stage)return
+      const width=game.clientWidth,height=game.clientHeight
+      return stage.photograph({x:0,y:0,width,height,figure:stage.figureVisible(),zoom:1,pitch:0,yaw:0},true)
+    }})
+  }catch{
+    if(!root.isConnected)return
+    root.innerHTML='<div class="pad"><h2 id="heading">三站纪念笺</h2><p role="status">取景暂时不可用，题句和三站印章仍留在本次行记里。</p><div class="story-bottom"><button class="secondary" data-do="journey">三站行记</button><button class="primary" data-do="edition">重新制作</button></div></div>'
+  }
+}
+function takePhoto(forRoute=false){
   if(!view||!enabled()||flat)return
   input.reset();persist();toast.hidden=true;game.dataset.camera='active'
   const name=trip?(trip.bell?'听雨桥':'雪夜行舟'):nearby?.name||''
-  camera=finder(get('finder'),view,name||lands[walker.land].label,{
+  camera=finder(get('finder'),view,forRoute?'三站纪念笺':name||lands[walker.land].label,{
     available:()=>!sheet.open&&!loading&&visible&&!paused&&!document.hidden,
-    exit(){leaveFinder();game.focus({preventScroll:true})},
+    exit(){leaveFinder();if(forRoute)panel('journey');else game.focus({preventScroll:true})},
     fail:shotFailed,
     take(image){
+      if(forRoute){leaveFinder();void edition(image);return}
       placed.clear();exposure=expose(image,walker.land,name,nearby?.id,progress)
       display('photo',proof(exposure))
       develop(sheet,exposure)
@@ -595,6 +616,10 @@ async function act(name:string){
       zoom(0);break
     case 'close':closeSheet();break
     case 'camera':takePhoto();break
+    case 'edition':await edition();break
+    case 'reframe':
+      if(journey.phase==='finished'&&!flat&&view){closeSheet();takePhoto(true)}
+      break
     case 'collect':await collectPhoto();break
     case 'retake':if(camera&&knownDialog==='photo')closeSheet(true);break
     case 'board':boardAction();break

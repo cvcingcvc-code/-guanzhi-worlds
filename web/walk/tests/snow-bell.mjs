@@ -138,6 +138,10 @@ try{
     assert.equal(data.found.length,returning?10:3)
     await shot('12-reopened')
   }else assert.match(await page.innerText('.route-page'),/无法保存/)
+  if(process.env.PRINT){
+    const {verifyEdition}=await import('./press.mjs')
+    await verifyEdition(page,{mode,tap,out,shot})
+  }
   assert.deepEqual(errors,[])
   assert.deepEqual(layouts.filter(row=>row.overlaps.length),[])
   console.log('OK',width,mode,{returning,blocked},'three stops, bridge, poetry, route log')

@@ -590,7 +590,7 @@ details a svg{width:15px}
 .beacon.near[data-edge=down] .target{transform:rotate(-90deg)}
 #route:active{transform:translateX(-50%) scale(.97)}
 @media(min-width:641px) and (max-height:895px) and (min-height:551px){
-  .tale:not(:has(.study-entry)) .story-art{height:clamp(138px,calc(100dvh - 658px),214px);padding-block:17px}
+  .tale:not(:has(.boarding)) .story-art{height:clamp(138px,calc(100dvh - 658px),214px);padding-block:17px}
   .tale:not(:has(.study-entry)) .story-text{padding-block:19px}
   .tale:not(:has(.study-entry)) blockquote{margin-block:10px 7px;padding-block:10px}
   .tale:not(:has(.study-entry)) .observation{margin-block:8px 11px}
@@ -1141,4 +1141,56 @@ details a svg{width:15px}
   .route-stops li{padding-bottom:11px}
   .route-stops p{font-size:14px}
   .route-actions{position:sticky;bottom:0;background:linear-gradient(0deg,#f4ecd9 89%,transparent);padding:8px 0}
+}
+
+/* A route can be replayed or folded into a local keepsake. */
+#edition .travel-proof{grid-template-columns:1.4fr minmax(323px,1fr)}
+.travel-proof .proof-tools{padding-block:41px 37px}
+.travel-proof .edition{font:500 14px/1.6 var(--serif);letter-spacing:.12em;color:#855631;margin-bottom:10px}
+#sheet .travel-proof h2{width:auto}
+.travel-proof #verse{font:600 22px/1.56 var(--serif);color:#204137;letter-spacing:.075em;margin-block:0 26px}
+.travel-proof #verse small{display:block;font:400 13px/1.5 system-ui;letter-spacing:.04em;color:#815c36;margin-top:6px}
+.travel-proof .proof-actions{margin-top:10px}
+.travel-proof .proof-actions>*{min-height:45px;padding-inline:7px;letter-spacing:.02em}
+.travel-proof .photo-note{min-height:23px;line-height:1.62}
+@media(max-width:823px) and (min-height:551px){
+  #edition .travel-proof{grid-template-columns:1fr}
+  .travel-proof .proof-tools{padding:14px 18px 16px}
+  .travel-proof .edition{font-size:13px;letter-spacing:.03em;float:right;margin:3px 0 0}
+  .travel-proof #verse{font-size:16px;margin:6px 0 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap;letter-spacing:.005em}
+  .travel-proof #verse small{margin:0;font-size:12px;letter-spacing:0}
+  .travel-proof .photo-note{margin:8px 0 0}
+  .travel-proof .photo-paper img{max-height:max(174px,calc(93dvh - 274px))}
+  .travel-proof .proof-actions{margin-top:8px}
+  .travel-proof .proof-actions>*{font-size:15px}
+}
+@media(max-height:550px){
+  .travel-proof .proof-tools{padding:18px}
+  #sheet .travel-proof h2{margin:0;font-size:20px}
+  .travel-proof .edition{font-size:13px;letter-spacing:.03em;margin:0 0 5px}
+  .travel-proof #verse{margin:6px 0 10px;font-size:17px}
+  .travel-proof #verse small{font-size:12px;margin:0}
+  .travel-proof .proof-actions{margin-top:7px}
+  .travel-proof .proof-actions>*{min-height:44px}
+  .travel-proof .photo-note{margin-top:9px}
+  .route-page .route-actions{position:static}
+}
+
+@media(max-width:823px) and (min-height:551px){
+  :is(.travel-proof,.bound-proof) .photo-paper{padding:16px 58px 16px 18px;position:relative}
+  :is(.travel-proof,.bound-proof) .photo-paper:after{content:"长按图片保存";position:absolute;writing-mode:vertical-rl;right:25px;top:50%;transform:translateY(-35%);font:500 13px var(--serif);letter-spacing:.21em;color:#f3dfb7}
+  #sheet .bound-proof h2{width:auto}
+}
+@media(max-height:450px) and (min-width:720px){
+  .route-body{padding-block:11px}
+  .route-page .caption{margin-top:7px}
+  .route-actions{margin-top:10px}
+  .route-page[data-step=finished] .route-stops{display:flex;justify-content:space-between;margin:12px 0 9px}
+  .route-page[data-step=finished] .route-stops li{display:block;text-align:center;width:32%;padding:0}
+  .route-page[data-step=finished] .route-stops li:after{content:none}
+  .route-page[data-step=finished] .route-stops .seal{margin:0 auto 4px;width:34px;height:34px}
+  .route-page[data-step=finished] .route-stops p{display:none}
+  #sheet .route-page[data-step=finished] .route-stops h3{font-size:16px;margin:0}
+  .route-page[data-step=finished] .route-stops small{display:block;margin:0;font-size:12px}
+  .route-page[data-step=finished] .own-line{padding:5px 0}
 }

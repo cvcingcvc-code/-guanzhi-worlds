@@ -26,7 +26,7 @@ export function routeLink(book:SnowBell){
 export function routeSheet(book:SnowBell,flat:boolean){
   const complete=book.phase==='finished'
   const intro=!book.phase
-  const action=intro?'启程 · 去乌篷渡':complete?'再走一遍':guidance[book.phase!]
+  const action=intro?'启程 · 去乌篷渡':guidance[book.phase!]
   const status=book.paused?'暂歇':complete?'三站已收齐':intro?'跨境主题旅程':'正在跟游'
   return `<article class="route-page" data-step="${book.phase||'intro'}">
     <header>
@@ -52,10 +52,12 @@ export function routeSheet(book:SnowBell,flat:boolean){
       ${flat?'<p class="guide-support">本次为游览图与文字体验，未进行三维取景。</p>':''}
       ${!book.local?'<p class="guide-support" role="status">暂时无法保存，离开本页会失去本次跟游进度。</p>':''}
       <div class="route-actions">
-        <button class="secondary" data-do="${book.active?'roam':'close'}">${book.active?'暂停跟游':complete?'回到游境':'自由漫游'}</button>
-        <button class="primary" data-do="follow">${action} ${icon(complete?'replay':'route')}</button>
+        ${complete?`<button class="secondary" data-do="follow">${icon('replay')} 再走一遍</button>
+        <button class="primary" data-do="edition">${icon('picture')} 制作纪念笺</button>`:
+        `<button class="secondary" data-do="${book.active?'roam':'close'}">${book.active?'暂停跟游':'自由漫游'}</button>
+        <button class="primary" data-do="follow">${action} ${icon('route')}</button>`}
       </div>
-      <p class="caption">${complete?'再次启程会保留已收集的印章和题句。':'随时可停下自由走，从行记继续跟游。进度只存在本机。'}</p>
+      <p class="caption">${complete?'再次启程将保留印章和题句。点右上角可回到游境。':'随时可停下自由走，从行记继续跟游。进度只存在本机。'}</p>
     </div>
   </article>`
 }

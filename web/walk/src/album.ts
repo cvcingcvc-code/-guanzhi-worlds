@@ -1,16 +1,18 @@
 import {type Land,lands,landmarks,findPin} from './places'
 import {isLine,line,authorship} from './verse'
 import {icon} from './icons'
+import {routeId} from './route'
 import {stories} from './stories'
 import type {Exposure} from './postcard'
 
 // Separate thumbnails from originals. Opening the album never loads every full-size JPEG.
 const database='guanzhi.walk.photos.v1',limit=12
-type Entry={id:number;land:Land;place:string;caption:string;thumb:string}
+type Entry={id:number;land:Land;place:string;caption:string;thumb:string;kind?:typeof routeId;paper?:boolean}
 const jpeg=(value:unknown):value is string=>typeof value==='string'&&value.startsWith('data:image/jpeg;base64,')
 function valid(e:Entry){
-  return e&&Number.isSafeInteger(e.id)&&e.id>0&&jpeg(e.thumb)&&(e.land==='snow'||e.land==='river')&&
-    (e.place===''||e.place==='雪夜行舟'||landmarks[e.land].some(p=>p.name===e.place))&&
+  if(!e||!Number.isSafeInteger(e.id)||e.id<=0||!jpeg(e.thumb)||!(e.land==='snow'||e.land==='river'))return false
+  if(e.kind===routeId)return e.place===''&&isLine(e.caption)&&typeof e.paper==='boolean'
+  return e.kind===undefined&&(e.place===''||e.place==='雪夜行舟'||landmarks[e.land].some(p=>p.name===e.place))&&
     (e.caption===''||e.caption==='plain'||e.land==='snow'&&isLine(e.caption)||findPin(e.caption)?.land===e.land)
 }
 function open(){
@@ -47,19 +49,26 @@ async function transaction<T>(write:boolean,fn:(list:IDBObjectStore,images:IDBOb
 }
 export async function storePrint(picture:HTMLImageElement,exposure:Exposure,caption:string){
   if(!jpeg(picture.src)||caption!==''&&caption!=='plain'&&!exposure.quotes.includes(caption))throw Error('Invalid print')
-  await picture.decode()
+  return saveImage(picture,{land:exposure.land,place:exposure.place,caption})
+}
+export async function storeRoute(picture:HTMLImageElement,land:Land,verse:string,paper:boolean){
+  if(!jpeg(picture.src)||!isLine(verse))throw Error('Invalid journey')
+  return saveImage(picture,{land,place:'',kind:routeId,caption:verse,paper})
+}
+async function saveImage(picture:HTMLImageElement,info:Omit<Entry,'id'|'thumb'>){
   const data=picture.src
+  await picture.decode()
+  if(picture.src!==data)throw Error('Image changed')
   const small=document.createElement('canvas')
   small.width=264;small.height=Math.round(264*picture.naturalHeight/picture.naturalWidth)
   small.getContext('2d',{alpha:false})!.drawImage(picture,0,0,small.width,small.height)
   const thumb=small.toDataURL('image/jpeg',.86)
-  const {land,place}=exposure
   return transaction<boolean>(true,(list,images,finish)=>{
     // Counting and inserting in one transaction prevents races between tabs.
     const count=list.count()
     count.onsuccess=()=>{
       if(count.result>=limit){finish(false);return}
-      const add=list.add({land,place,thumb,caption})
+      const add=list.add({...info,thumb})
       add.onsuccess=()=>{images.add(data,add.result);finish(true)}
     }
   })
@@ -81,7 +90,7 @@ function readPhoto(id:number){
     image.onsuccess=()=>finish(valid(entry.result)&&jpeg(image.result)?{entry:entry.result,src:image.result}:undefined)
   })
 }
-const title=(row:Entry)=>row.place||lands[row.land].label
+const title=(row:Entry)=>row.kind===routeId?'三站纪念笺':row.place||lands[row.land].label
 function guidance(root:HTMLElement,text:string){
   const message=document.createElement('p')
   message.className='album-empty';message.textContent=text;root.replaceChildren(message)
@@ -117,11 +126,11 @@ export async function showPrint(root:HTMLElement,id:number){
     if(!root.isConnected)return
     if(!data)throw Error('Missing photo')
     const {entry,src}=data,s=isLine(entry.caption)?{quote:line(entry.caption),book:authorship}:findPin(entry.caption)?stories[entry.caption]:undefined
-    root.innerHTML=`<div class="proof">
+    root.innerHTML=`<div class="proof${entry.kind===routeId?' bound-proof':''}">
       <div class="photo-paper"><img alt=""></div>
       <div class="proof-tools">
         <h2 id="heading">${title(entry)}</h2>
-        <p id="verse">${s?s.quote+'　'+s.book:lands[entry.land].label+' · 游境留影'}</p>
+        <p id="verse">${entry.kind===routeId?(entry.paper?'纸本配图':'三维留影')+' · '+lands[entry.land].label+'<br>':''}${s?s.quote+'　'+s.book:lands[entry.land].label+' · 游境留影'}</p>
         <div class="proof-actions"><button class="secondary" data-do="album">全部留影</button>
           <a class="primary" id="keep">${icon('picture')}另存图片</a></div>
         <button class="plain remove" data-remove="${id}">移除这张</button>
