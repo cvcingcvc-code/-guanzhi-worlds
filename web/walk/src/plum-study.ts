@@ -93,7 +93,7 @@ function operate(view:View,main:HTMLElement,article:HTMLElement,submit:(a:HTMLCa
   const ready=()=>current&&current.step===step&&!current.preview&&!failed
   function guide(){
     const inside=flowersInWindow(step,view.blossoms)
-    const framed=first?inside===0:inside>1
+    const framed=first?inside===0:inside>0
     const description=inside?'梅枝映在窗前':'窗心留白'
     range.value=String(step)
     range.setAttribute('aria-valuetext',`第${step+1}个位置，共${lastView+1}处，${description}`)

@@ -12,6 +12,8 @@ console.log('Moon track',k.blossoms.length,counts.join('/'))
 assert(k.blossoms.length>25)
 assert(counts.filter(n=>n>=2).length>=3)
 assert(counts.filter(n=>n===0).length>=3)
+// The rim view is meaningful in its own right and should be photographable.
+assert(counts.some((n,i)=>n===1&&counts[i+1]===0))
 for(let i=0;i<=lastView*20;i++){
   const f=plumView(i/20),[x,y,z]=f.from
   assert(walkable('snow',x,z)&&cameraClear('snow',x,y,z))

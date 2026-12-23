@@ -79,6 +79,23 @@ try{
     assert(await page.isDisabled(shutter))
     await shot('start')
     await tap(reverse);await frame(11)
+    if(process.env.EDGE){
+      const input=page.locator('.plum-shift input')
+      await input.focus()
+      for(let i=11;i>7;i--)await page.keyboard.press('ArrowLeft')
+      await frame(7)
+      assert(await page.isEnabled(shutter),'even a single flower can be framed')
+      await tap(shutter)
+      await frame(7)
+      assert(await page.isDisabled(shutter))
+      await tap(forward);await frame(8)
+      assert(await page.isEnabled(shutter),'an empty centre can follow the single flower')
+      await tap('[data-undo-plum]')
+      await frame(7)
+      for(let i=7;i<11;i++)await page.keyboard.press('ArrowRight')
+      await frame(11)
+      console.log('OK single blossom, clear window, retake after key repeat')
+    }
     const drag=async(dir=1)=>{
       const r=await page.locator('.plum-lens').boundingBox()
       const x=r.x+r.width*(dir>0?.16:.84),y=r.y+r.height/2,to=x+dir*r.width*.605
