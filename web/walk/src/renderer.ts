@@ -5,12 +5,17 @@ import {
 } from 'three'
 import {Kit,type Sign,seeded,studyModel} from './kit'
 import {lighting,stream} from './light'
+import {trail} from './trail'
 import {traveller} from './wanderer'
 import {followBoat,docks,type Pier,type Skiff} from './boat'
 import {riverStage} from './river'
 import {palaceStage} from './palace'
 import {type Land,type Point,floor,walkable,props,bridges,blend} from './places'
 import {type Walker} from './navigation'
+export type Frame={
+  yaw:number; pitch:number; zoom:number; figure:boolean
+  x:number;y:number;width:number;height:number
+}
 
 function decal(spec:Sign){
   const {width:w,height:h,angle,position,words,paper}=spec
@@ -149,13 +154,14 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,signal:Abort
     }
     stage.add(glows)
     const char=traveller(sun.surface),flakes=weather(true)
-    stage.add(char.root,flakes)
+    const guide=trail(land)
+    stage.add(char.root,flakes,guide.strip)
     const ray=new Raycaster(),vector=new Vector3(),tgt=new Vector3()
-    let frameBlend=0,settling=true
+    let frameBlend=0,trailBlend=0,settling=true
     let width=0,height=0,arm=6,pitch=0,yaw=0,time=0,currentPixel=1,ratio=1
     let yaw0=10,pitch0=10,lastMirror=-1,frame=0,lastX=0,lastZ=0
     const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-    let slow=0, fast=0,low=false,late=0,wasMoving=false,restored=false
+    let slow=0,fast=0,low=false,late=0,wasMoving=false,restored=false,idle=0
     function resolution(full=false){
       const px=Math.min(devicePixelRatio||1,1.7,Math.sqrt((small?1100000:2180000)/(width*height)))
       currentPixel=Math.max(.42,px*(full?1:ratio))
@@ -184,8 +190,11 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,signal:Abort
           low=ratio<.74;fast=slow=0
         }
       }
+      // Movement may temporarily lower resolution on slower devices. Never leave a
+      // settled composition at the walking resolution just because snow is falling.
+      idle=moving?0:idle+dt
       if(moving&&restored){restored=false;resolution()}
-      if(reduced.matches&&!moving&&!restored&&ratio<1){
+      if(!moving&&!restored&&ratio<1&&(reduced.matches||idle>=.64)){
         restored=true;resolution(true);lastMirror=-1
       }
       wasMoving=moving
@@ -208,16 +217,24 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,signal:Abort
       }else{
         if(char.root.parent!==stage)stage.add(char.root)
         yaw=w.yaw;pitch=w.pitch
-        const follow=camera.aspect<.83?5.12:5.71
+        const portrait=camera.aspect<.83
+        const guiding=w.turning&&w.route.length&&!w.eyes?1:0
+        trailBlend=dt?blend(trailBlend,guiding,5.5,Math.min(.19,dt)):guiding
+        // Look past the traveller's right shoulder during guided travel. The centre of
+        // the lane remains visible, including on portrait screens. Dragging takes over.
+        yaw-=(portrait?.226:.254)*trailBlend
+        pitch+=.15*trailBlend
+        const follow=portrait?5.12:5.71
         const pose=w.framed&&!w.eyes?1:0
         frameBlend=dt>0?blend(frameBlend,pose,7,Math.min(.19,dt)):pose
         const tea=w.arrived?.id==='tea'
-        const framingDistance=tea?3.34:3.94
+        const bell=w.arrived?.id==='bell'
+        const framingDistance=tea?3.34:bell?3.56:3.94
         const reach=follow+(framingDistance-follow)*frameBlend
         const fwdX=Math.sin(yaw),fwdZ=-Math.cos(yaw)
         const dx=-fwdX*Math.cos(pitch),dy=Math.sin(pitch),dz=-fwdZ*Math.cos(pitch)
-        const shoulder=(camera.aspect<.83?tea?.39:.49:tea?.55:.65)*frameBlend
-        tgt.set(w.x+shoulder*Math.cos(yaw),w.y+(winter?1.611:1.488)-.12*frameBlend,w.z+shoulder*Math.sin(yaw))
+        const shoulder=(portrait?tea?.39:.49:tea?.55:.65)*frameBlend+(portrait?.52:.65)*trailBlend
+        tgt.set(w.x+shoulder*Math.cos(yaw),w.y+(winter?1.611:1.488)+(bell?.13:-.12)*frameBlend,w.z+shoulder*Math.sin(yaw))
         let clear=reach
         for(let t=.15;t<=reach;t+=.12){
           const x=tgt.x+dx*t,z=tgt.z+dz*t,y=tgt.y+dy*t
@@ -227,7 +244,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,signal:Abort
           }
         }
         arm=dt?Math.min(clear,blend(arm,clear,8,dt)):clear
-        settling=Math.abs(arm-clear)>.01||Math.abs(frameBlend-pose)>.01
+        settling=Math.abs(arm-clear)>.01||Math.abs(frameBlend-pose)>.01||Math.abs(trailBlend-guiding)>.01
         const eyes=w.eyes||arm<1.95
         camera.position.copy(tgt)
         if(eyes){
@@ -241,6 +258,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,signal:Abort
       camera.updateMatrixWorld()
       u.clock.value=time
       flakes.material.uniforms.clock.value=time
+      guide.strip.visible=false
       if(river){
         const focal=v||w
         const moved=Math.abs(yaw-yaw0)+Math.abs(pitch-pitch0)+.12*(Math.abs(focal.x-lastX)+Math.abs(focal.z-lastZ))
@@ -249,7 +267,55 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,signal:Abort
           yaw0=yaw;pitch0=pitch;lastMirror=time;lastX=focal.x;lastZ=focal.z
         }
       }
+      if(!v)guide.follow(w,w.route,time)
       renderer.render(stage,camera)
+    }
+    const lens=new PerspectiveCamera()
+    // Use a separate camera. The actor, the skiff and the player's own view do not
+    // change during composition. Copy pixels in the render call (no permanent buffer).
+    function photograph(f:Frame,expose=false){
+      if(!context||context.isContextLost())throw Error('Context lost')
+      if(width!==canvas.clientWidth||height!==canvas.clientHeight)resize()
+      const visible=char.root.visible,hero=sun.uniforms.hero.value.clone()
+      const path=guide.strip.visible,rain=flakes.visible
+      const oldRatio=currentPixel
+      try{
+        lens.copy(camera)
+        lens.rotation.reorder('YXZ')
+        lens.rotation.y-=f.yaw
+        lens.rotation.x=Math.min(1.365,Math.max(-1.365,lens.rotation.x-f.pitch))
+        lens.zoom=f.zoom*Math.min(1,1.24*f.height/height)
+        lens.updateProjectionMatrix();lens.updateMatrixWorld()
+        guide.strip.visible=false
+        if(!f.figure){char.root.visible=false;sun.uniforms.hero.value.set(100,0,100)}
+        if(expose){
+          const scale=Math.min(3,Math.sqrt(2480000/(width*height)),4096/Math.max(width,height),
+            Math.max(currentPixel,1480/Math.max(f.width,f.height)))
+          renderer.setPixelRatio(scale)
+          flakes.material.uniforms.scale.value=height*scale/680
+        }
+        if(river){
+          flakes.visible=false
+          river.draw(renderer,stage,lens)
+          flakes.visible=rain
+        }
+        renderer.render(stage,lens)
+        if(!expose)return
+        const image=document.createElement('canvas'),rx=canvas.width/width,ry=canvas.height/height
+        image.width=Math.round(f.width*rx);image.height=Math.round(f.height*ry)
+        const ctx=image.getContext('2d',{alpha:false})
+        if(!ctx||!image.width||!image.height||context.isContextLost())throw Error('No frame')
+        ctx.drawImage(canvas,f.x*rx,f.y*ry,f.width*rx,f.height*ry,0,0,image.width,image.height)
+        return image
+      }finally{
+        if(expose){
+          renderer.setPixelRatio(oldRatio)
+          flakes.material.uniforms.scale.value=height*oldRatio/680
+          renderer.render(stage,lens)
+        }
+        char.root.visible=visible;sun.uniforms.hero.value.copy(hero)
+        guide.strip.visible=path;flakes.visible=rain;lastMirror=-1
+      }
     }
     function project(p:Point,altitude:number){
       vector.set(p.x,altitude,p.z).project(camera)
@@ -265,7 +331,8 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,signal:Abort
         if(h<floor(land,a,b)&&walkable(land,a,b))return {x:a,z:b}
       }
     }
-    return {draw,project,ground,dispose,resize,animating:()=>!reduced.matches||settling}
+    return {draw,project,ground,dispose,resize,photograph,figureVisible:()=>char.root.visible,settling:()=>settling,animating:()=>!reduced.matches||settling,
+      idleInterval:()=>low&&!settling&&!reduced.matches?86:50}
   }catch(err){dispose();throw err}
 }
 export type View=Awaited<ReturnType<typeof createView>>

@@ -21,7 +21,7 @@ const normalized=t=>t.replace(/<pb:[^>]+>/g,'').normalize('NFKC').replace(/[^\p{
   .replace(/孫/g,'孙').replace(/進/g,'进').replace(/豈/g,'岂').replace(/報/g,'报').replace(/與/g,'与')
   .replace(/顧/g,'顾').replace(/趙/g,'赵').replace(/書/g,'书').replace(/擊/g,'击').replace(/缻/g,'缶')
   .replace(/產/g,'产').replace(/宮/g,'宫').replace(/恥/g,'耻').replace(/臺/g,'台').replace(/雖/g,'虽')
-  .replace(/復/g,'复').replace(/過/g,'过').replace(/無/g,'无').replace(/栁/g,'柳').replace(/風/g,'风').replace(/騰/g,'腾').replace(/華/g,'华')
+  .replace(/復/g,'复').replace(/過/g,'过').replace(/無/g,'无').replace(/鹽/g,'盐').replace(/擬/g,'拟').replace(/栁/g,'柳').replace(/風/g,'风').replace(/騰/g,'腾').replace(/華/g,'华')
 let lines=0
 for(const s of allPins){
   const tale=stories[s.id]
@@ -48,6 +48,7 @@ for(const s of allPins){
   }
   if(path)for(const phrase of [...tale.quote.split('……'),...studyQuotes[s.id]||[]])assert(normalized(primary).includes(normalized(phrase)),s.id+' '+phrase)
 }
-assert.deepEqual(Object.keys(studyQuotes).sort(),['drum','tea'])
+assert.deepEqual(Object.keys(studyQuotes).sort(),['catkin','drum','tea'])
+assert.equal(studyQuotes.catkin.length,2)
 console.log('OK study excerpts',Object.values(studyQuotes).flat().length,'stories',allPins.length,'references',Object.values(stories).reduce((n,t)=>n+t.links.length,0),
   path?'verified excerpts against '+lines+' lines of the pinned sources':'metadata only (set KANRIPO to check excerpts)')

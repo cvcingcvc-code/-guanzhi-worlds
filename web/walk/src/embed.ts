@@ -14,23 +14,39 @@ export function mountWalk(host:HTMLElement,settings:{
   frame.allowFullscreen=true;frame.referrerPolicy='no-referrer'
   frame.style.cssText='display:block;width:100%;height:100%;border:0'
   const ns='guanzhi.walk.v1'
+  let ready=false,destroyed=false
+  let destination:Command|undefined,playback:Command|undefined
+  const send=(item:Command)=>{
+    if(destroyed||url.origin!==location.origin)return
+    // postMessage to the empty initial document is lost. Only the latest intent of each kind matters.
+    if(!ready){
+      if(item.type==='walk'||item.type==='open')destination=item
+      else playback=item
+      return
+    }
+    frame.contentWindow?.postMessage({ns,...item},url.origin)
+  }
   const receive=(e:MessageEvent)=>{
     const msg=e.data
-    if(url.origin===location.origin&&e.origin===url.origin&&e.source===frame.contentWindow&&
-      msg&&msg.ns===ns&&['ready','visit','stamp','complete','practice'].includes(msg.type))settings.onEvent?.(msg)
+    if(destroyed||url.origin!==location.origin||e.origin!==url.origin||e.source!==frame.contentWindow||
+      !msg||msg.ns!==ns||!['ready','visit','stamp','complete','practice'].includes(msg.type))return
+    if(!ready&&msg.type==='ready'){
+      ready=true
+      if(playback)send(playback)
+      if(destination)send(destination)
+      playback=destination=undefined
+    }
+    settings.onEvent?.(msg)
   }
   window.addEventListener('message',receive)
   frame.src=url.href
   host.append(frame)
-  const send=(item:Command)=>{
-    if(url.origin===location.origin)frame.contentWindow?.postMessage({ns,...item},url.origin)
-  }
   return {
     frame,
     open:(scene:Land)=>send({type:'open',scene}),
     walk:(id:string)=>send({type:'walk',id}),
     pause:()=>send({type:'pause'}),
     resume:()=>send({type:'resume'}),
-    destroy(){window.removeEventListener('message',receive);frame.remove()}
+    destroy(){destroyed=true;window.removeEventListener('message',receive);frame.remove()}
   }
 }

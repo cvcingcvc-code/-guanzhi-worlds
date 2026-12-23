@@ -4,7 +4,7 @@ let paused=false
 const game=mountWalk(document.querySelector('#host')!,{onEvent:event=>{
   const label=event.scene==='river'?'烟雨江南':'雪落京华'
   status.textContent=label+' · '+(event.mode==='3d'?'三维游境':'游览图')+' · 已集 '+event.count+' 印'+
-    (event.type==='practice'?' · '+(event.id==='tea'?'已辨二沸':'已记缶声'):'')
+    (event.type==='practice'?' · '+(event.id==='tea'?'已辨二沸':event.id==='catkin'?'已题新雪':'已记缶声'):'')
 }})
 function toggle(on:boolean){
   paused=on
@@ -15,6 +15,8 @@ function toggle(on:boolean){
 for(const land of ['river','snow'] as const){
   document.querySelector('#'+land)!.addEventListener('click',()=>{toggle(false);game.open(land)})
 }
-document.querySelector('#tea')!.addEventListener('click',()=>{toggle(false);game.walk('tea')})
+for(const id of ['tea','catkin']){
+  document.querySelector('#'+id)!.addEventListener('click',()=>{toggle(false);game.walk(id)})
+}
 pause.addEventListener('click',()=>toggle(!paused))
 window.addEventListener('pagehide',e=>{if(!e.persisted)game.destroy()})

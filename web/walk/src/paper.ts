@@ -1,8 +1,8 @@
-import type {Study,Brew} from './practice'
+import type {ObjectStudy,Brew} from './practice'
 
 // The same observation clues remain legible without WebGL, even when the context
 // is lost halfway through an exercise. No separate asset request is necessary.
-export function paperView(id:Study,level:number,brew:Brew){
+export function paperView(id:ObjectStudy,level:number,brew:Brew){
   const tea=id==='tea',n=level===1?7:level===2?50:63
   const beads=Array.from({length:n},(_,i)=>{
     const a=i*(level===2?Math.PI*2/n:2.399)

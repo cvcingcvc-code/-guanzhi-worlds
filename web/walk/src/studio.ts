@@ -1,8 +1,8 @@
 import {icon} from './icons'
-import {studyNames,studyQuotes,type Study,type ModelViewer,type Brew} from './practice'
+import {studyNames,studyQuotes,type ObjectStudy,type ModelViewer,type Brew} from './practice'
 import {paperView} from './paper'
 
-export function workshop(id:Study){
+export function workshop(id:ObjectStudy){
   const tea=id==='tea'
   const tool=(key:string,text:string,main=false)=>`<button class="${main?'primary':'secondary'}" data-tool="${key}">${text}</button>`
   return `<div class="studio" data-object="${id}" data-mode="loading">
@@ -38,7 +38,7 @@ export function workshop(id:Study){
 
 const boiling=['','水中央，几颗小泡初起','器壁边，小泡连成一圈','满锅水翻滚起浪']
 type Callbacks={strike:(delay:number)=>Promise<void>;record:()=>boolean}
-export function practise(parent:HTMLElement,id:Study,flat:boolean,cb:Callbacks){
+export function practise(parent:HTMLElement,id:ObjectStudy,flat:boolean,cb:Callbacks){
   const ctrl=new AbortController(),{signal}=ctrl
   const board=parent.querySelector<HTMLElement>('.studio')!
   const get=(selector:string)=>board.querySelector<HTMLElement>(selector)!

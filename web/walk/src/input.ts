@@ -5,7 +5,7 @@ type Actions={
   action:(name:string)=>void; manual:()=>void; step:()=>void
 }
 const shortcuts:Record<string,string>={
-  KeyB:'board',KeyV:'eyes',KeyE:'interact',Space:'interact',KeyM:'atlas',KeyJ:'journal',
+  KeyP:'camera',KeyB:'board',KeyV:'eyes',KeyE:'interact',Space:'interact',KeyM:'atlas',KeyJ:'journal',
   KeyH:'options',Escape:'cancel',KeyF:'fullscreen'
 }
 const moves=['KeyW','KeyA','KeyS','KeyD','ArrowLeft','ArrowRight','ArrowUp','ArrowDown']

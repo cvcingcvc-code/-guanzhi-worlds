@@ -6,7 +6,7 @@ import {
   RepeatWrapping, Scene, ShaderMaterial, SphereGeometry, SRGBColorSpace, Texture,
   TorusGeometry, TubeGeometry, Vector2, Vector3, WebGLRenderer
 } from 'three'
-import type {Study, ModelViewer} from './practice'
+import type {ObjectStudy, ModelViewer} from './practice'
 import {clamp, TAU} from './places'
 import {seeded} from './kit'
 
@@ -336,7 +336,7 @@ function release(scene:Scene){
 }
 
 /** A separate, short-lived close-up. The walking camera and its state never move. */
-export function specimen(canvas:HTMLCanvasElement,id:Study,signal:AbortSignal,fail:()=>void):ModelViewer{
+export function specimen(canvas:HTMLCanvasElement,id:ObjectStudy,signal:AbortSignal,fail:()=>void):ModelViewer{
   const ctx=canvas.getContext('webgl2',{antialias:true,alpha:true,powerPreference:'low-power'})
   if(!ctx)throw Error('WebGL unavailable')
   const renderer=new WebGLRenderer({canvas,context:ctx,alpha:true,antialias:true})

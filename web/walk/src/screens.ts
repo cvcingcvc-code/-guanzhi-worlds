@@ -1,7 +1,8 @@
-import {type Land,type Landmark,lands,landmarks,distance} from './places'
-import {type Walker} from './navigation'
+import {type Land,type Landmark,lands,landmarks,nearPin} from './places'
+import {type Walker,path,walkingMetres} from './navigation'
 import {Progress} from './progress'
 import {stories} from './stories'
+import {line} from './verse'
 import {icon} from './icons'
 import {isStudy,studied,studyNames} from './practice'
 import {atlas} from './atlas'
@@ -13,19 +14,32 @@ const secondary=(label:string,id:string,symbol:string)=>`<button class="secondar
 const prefix=(label:string)=>`<p class="eyebrow"><span></span>${label}</p>`
 const heading=(title:string)=>`<h2 id="heading">${title}</h2>`
 export const close=`<button class="close circle" data-do="close" aria-label="关闭">${icon('close')}</button>`
+const activities={
+  river:[['boat','雪夜行舟'],['tea','茶寮煮水']],
+  snow:[['drum','东廊击缶'],['catkin','檐下咏雪']]
+} as const
 export function worlds(w:Walker,p:Progress){
   return `<div class="pad">
     ${prefix('观止 · 山河行记')}${heading('择一境，入山河')}
     <div class="places">${(['river','snow'] as const).map(l=>`
-      <button class="destination" data-land="${l}" aria-label="进入${lands[l].label}">
+      <div class="land-card"><button class="destination" data-land="${l}" aria-label="进入${lands[l].label}">
         <img src="./art/${cover(l)}.webp" alt="">
         <span class="flag-top">${w.land===l?'当前所在':p.total(l)>0?'续游':'前往'} </span>
         <span class="land-info"><em>${lands[l].sub} · ${p.total(l)}/5 印</em>
         <strong>${lands[l].label}</strong><small>${describe(l)}</small></span>
-      </button>`).join('')}</div>
-    <p class="caption">两境均为虚构空间。沿途借景读古书，故事地点以出处为准。</p>
+      </button>
+      <div class="activities">${activities[l].map(([id,label])=>`<button data-go="${id}" aria-label="领路去${label}">
+        ${icon(id)}${label}${icon('route')}</button>`).join('')}</div>
+      </div>`).join('')}</div>
+    <p class="caption">点图入境，点玩法自动领路。到达后点金标读故事。两境均为虚构空间。</p>
     <div class="foot-actions">${secondary('看看玩法','options','help')}${secondary('返回游境','close','eye')}</div>
   </div>`
+}
+function journeyLabel(w:Walker,pin:Landmark,v?:Skiff){
+  if(v)return pin.id==='bell'?v.bell?'船旁':'划船':'上岸'
+  if(nearPin(w.land,w)===pin)return '附近'
+  const plan=path(w.land,w,pin.pos)
+  return plan.length?walkingMetres(w,plan)+' m':'暂不可达'
 }
 export function itinerary(w:Walker,p:Progress,trip?:Skiff){
   const land=w.land
@@ -36,11 +50,11 @@ export function itinerary(w:Walker,p:Progress,trip?:Skiff){
         <div class="map-legend"><span>你的位置</span><span>未阅</span><span>已集印</span></div>
       </div>
       <div class="stop-list">
-        <p class="caption">${trip?'选岸上地点将先靠岸，再步行。':'选一处自动步行，随时可接手。'}</p>
+        <p class="caption">${trip?'选岸上地点将先靠岸，再步行。':'距离按步行路线估算，点选可领路。'}</p>
         ${landmarks[land].map((s,i)=>`<button data-go="${s.id}" class="map-row ${p.has(s.id)?'collected':''}">
           <span class="number">${i+1}</span>
           <span><b>${s.name}</b><small>${s.hint}</small></span>
-          <small>${distance(trip||w,s.pos)<=s.reach?'附近':Math.round(distance(trip||w,s.pos))+' m'}</small>
+          <small>${journeyLabel(w,s,trip)}</small>
         </button>`).join('')}
       </div>
     </div>
@@ -50,12 +64,14 @@ export function itinerary(w:Walker,p:Progress,trip?:Skiff){
 export function journal(land:Land,p:Progress){
   const got=p.total(land),both=p.data.found.length===10
   return `<div class="pad">
-    ${prefix('山河行记 · 共集 '+p.data.found.length+' 印')}${heading('我的行记')}
+    ${prefix('山河行记 · 共集 '+p.data.found.length+' 印')}<div class="journal-title">${heading('我的行记')}
+      <button class="album-link" data-do="album">${icon('picture')}我的留影${icon('down')}</button>
+    </div>
     <div class="tabs">${(['river','snow'] as const).map(l=>`<button data-journal="${l}" aria-pressed="${l===land}">${lands[l].label} <small>${p.total(l)}/5</small></button>`).join('')}</div>
     <div class="collection">
       ${landmarks[land].map(s=>{
         const yes=p.has(s.id)
-        const detail=isStudy(s.id)&&p.data.studied.includes(s.id)?studied[s.id]:stories[s.id].period+' · '+stories[s.id].genre
+        const detail=s.id==='catkin'&&p.data.verse?'题句 · '+line(p.data.verse):isStudy(s.id)&&p.data.studied.includes(s.id)?studied[s.id]:stories[s.id].period+' · '+stories[s.id].genre
         return `<button class="journal-row" ${yes?'data-review':'data-go'}="${s.id}">
           <span class="seal ${yes?'stamped':''}">${yes?s.token:'未'}</span>
           <span><b>${yes?stories[s.id].title:s.name}</b><small>${yes?s.name+' · '+detail:s.hint}</small></span>
@@ -104,14 +120,14 @@ export function story(pin:Landmark,p:Progress,choice?:number,review=false,fresh=
           ${icon('boat')}<span><b>${pin.id===p.data.pier?'登舟看雪':'唤舟看雪'}</b><small>亲自掌橹，划过听雨桥</small></span>
         </button>`:''}
         ${isStudy(pin.id)?`<button class="boarding study-entry" data-study="${pin.id}">
-          ${icon(pin.id)}<span><b>${studyNames[pin.id]}</b><small>${p.data.studied.includes(pin.id)?studied[pin.id]+' · 再试一次':pin.id==='tea'?'看水泡，亲手舀出一瓢':'轻击陶缶，替赵国御史落笔'}</small></span>
+          ${icon(pin.id)}<span><b>${studyNames[pin.id]}</b><small>${p.data.studied.includes(pin.id)?studied[pin.id]+' · 再试一次':pin.id==='tea'?'看水泡，亲手舀出一瓢':pin.id==='catkin'?'撒盐、拂絮，为初雪题一句':'轻击陶缶，替赵国御史落笔'}</small></span>
         </button>`:''}
         <div class="story-bottom">
         ${review?`<button data-journal="${pin.land}" class="secondary">行记</button>
           <button class="primary" data-go="${pin.id}">回到${pin.name} ${icon('route')}</button>`:
           `<button class="secondary" data-do="close">${afloat?'在此停舟':'继续漫游'}</button>${complete?
             `<button class="primary" data-card="${pin.land}">看纪念笺 ${icon('picture')}</button>`:
-            `<button class="primary" data-do="next">${afloat?'继续行舟':'去下一处'} </button>`}`}
+            `<button class="primary" data-do="next">${afloat?'继续行舟':'去'+(p.next(pin.land,pin.id)?.name||'下一处')} </button>`}`}
         </div>
       `}
     </div>
@@ -124,10 +140,11 @@ export function options(w:Walker,p:Progress,flat:boolean,sound:boolean,fullscree
       <p>${icon('route')}<span><b>走一走</b>${flat?'点图上道路行走，选印记自动前往。':'左手摇杆行走，右手拖动环看。点击地面也能走过去。'}选游览图里的地标可以自动寻路。</span></p>
       <p>${icon('star')}<span><b>读旧事</b>走近金标，点它或按探索。选一个答案，看看古书怎么记。不论选哪一项，都能获得印章。</span></p>
       <p>${icon('boat')}<span><b>登舟看雪</b>在乌篷渡或水驿碑旁登舟。前推行舟，后拉倒划，左右调整航线。试试在听雨桥下停舟听钟。离开本境会回到岸上。</span></p>
-      <p>${icon('tea')}<span><b>动手试试</b>读完临水茶寮、东廊陶缶的故事，可以试火候、击缶记事。两项都能从行记里再玩。</span></p>
+      <p>${icon('tea')}<span><b>动手试试</b>在临水茶寮试火候，到东廊击缶记事，去照雪梅拂风题句。读完故事即可体验，行记里还能重玩。</span></p>
+      ${flat?'':`<p>${icon('camera')}<span><b>取景留影</b>点相机即可暂停取景。拖动画面，双指变焦。拍下后，可选本境已集印故事的原句题在画上。</span></p>`}
       <p>${icon('journal')}<span><b>集五印</b>本境的五篇读完，就能在行记里生成纪念笺。点左上角的景名可去另一境。</span></p>
     </div>
-    <p class="keymap">键盘　WASD / 方向键行走，Shift 快走，Q 和 R 转向，E 探索，B 舟船操作，M 游览图，J 行记，V 切换视角，Esc 关闭或停止寻路。</p>
+    <p class="keymap">键盘　WASD / 方向键行走，Shift 快走，Q 和 R 转向，E 探索，B 舟船操作，M 游览图，J 行记，V 切换视角，P 留影，Esc 关闭或停止寻路。</p>
     <div class="toggles">
       ${secondary(sound?'关闭声音':'开启声音','sound',sound?'audio':'mute')}
       ${flat?'':secondary(sailing?'切换船上视角':w.eyes?'跟随视角':'第一人称','eyes','eye')}
@@ -144,4 +161,4 @@ export function options(w:Walker,p:Progress,flat:boolean,sound:boolean,fullscree
     </div>
   </div>`
 }
-export const reset=`<div class="pad">${heading('清空两境行记？')}<p class="confirm">此浏览器中两处游境的印章、体验记录和所在位置都会清除。此操作无法撤销。</p><div class="story-bottom">${secondary('保留行记','options','journal')}<button class="primary warn" data-do="confirm">确认清空</button></div></div>`
+export const reset=`<div class="pad">${heading('清空两境行记？')}<p class="confirm">此浏览器中两处游境的印章、体验记录和所在位置都会清除，留影单独保存在本机相册中。此操作无法撤销。</p><div class="story-bottom">${secondary('保留行记','options','journal')}<button class="primary warn" data-do="confirm">确认清空</button></div></div>`

@@ -1,6 +1,7 @@
 import {Skiff,docks,otherPier,pierNames,type Pier} from './boat'
-import {findPin,type Landmark,clamp} from './places'
+import {findPin,type Landmark} from './places'
 import {type Progress} from './progress'
+import {placeBeacon} from './beacons'
 import {icon} from './icons'
 import {type View} from './renderer'
 
@@ -71,15 +72,11 @@ export function waterHUD(v:Skiff,progress:Progress,nodes:HTMLButtonElement[],vie
     const hidden=el.dataset.pin!=='bell'||!near
     if(el.hidden!==hidden)el.hidden=hidden
     if(el.hidden||!view)continue
-    const pos=view.project(bell.marker,5.24)
-    el.classList.add('near')
-    el.setAttribute('aria-label','读故事 · 听雨桥')
-    el.title='听雨桥 · 读故事'
-    const w=game.clientWidth,h=game.clientHeight
-    const x=clamp(pos?.x??w*.5,85,w-85)
-    const low=get('head').offsetTop+get('head').offsetHeight+el.offsetHeight+12
-    const y=clamp(pos?.y??h*.31,low,h*.41)
-    el.style.transform=`translate3d(${Math.round(x)}px,${Math.round(y)}px,0) translate(-50%,-100%)`
+    const header=get('head'),w=game.clientWidth,h=game.clientHeight
+    const margin=Math.max(9,header.offsetLeft-6)
+    const top=header.offsetTop+header.offsetHeight+12
+    const bounds={left:margin,right:w-margin,top,bottom:Math.max(top+95,h*.54)}
+    placeBeacon(el,bell,v,view.project(bell.marker,5.24),true,bounds,[],h*.41)
   }
   return near?bell:undefined
 }

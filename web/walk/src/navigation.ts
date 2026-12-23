@@ -1,5 +1,5 @@
 import {
-  type Land, type Point, type Landmark, clamp, distance, walkable, blend, heading, wrap, lands, floor
+  type Land, type Point, type Landmark, clamp, distance, walkable, blend, heading, wrap, lands, floor, nearPin
 } from './places'
 
 /** Foot travel only. A navigation edge is accepted by the same collision function as the player. */
@@ -74,7 +74,11 @@ export function path(land:Land,from:Point,goal:Point):Point[]{
   }
   return []
 }
-export type Pose=Point&{yaw:number; pitch:number; face:number; eyes:boolean}
+export function walkingMetres(start:Point,route:Point[]){
+  return Math.ceil(route.reduce((n,v,i)=>n+distance(v,i?route[i-1]:start),0))
+}
+
+export type Pose=Point&{yaw:number; pitch:number; face:number; eyes:boolean; framed?:boolean}
 export class Walker implements Pose {
   x:number;z:number;yaw:number;pitch=.22;face:number;eyes=false
   steps=0
@@ -93,9 +97,13 @@ export class Walker implements Pose {
       this.x=saved.x;this.z=saved.z;this.yaw=wrap(saved.yaw);this.face=wrap(saved.face)
       this.eyes=!!saved.eyes
       this.pitch=clamp(saved.pitch,-.8,1.04)
+      const pin=saved.framed===true&&!this.eyes?nearPin(land,this):undefined
+      if(pin&&distance(pin.pos,this)<.02){
+        this.framed=true;this.arrived=pin;this.turning=true
+      }
     }
   }
-  pose():Pose { const {x,z,face,pitch,yaw,eyes}=this;return {x,z,face,pitch,yaw,eyes} }
+  pose():Pose { const {x,z,face,pitch,yaw,eyes}=this;return {x,z,face,pitch,yaw,eyes,framed:this.framed} }
   get y(){return floor(this.land,this.x,this.z)}
   get destination(){return this.route.at(-1)}
   cancel(){
@@ -158,7 +166,7 @@ export class Walker implements Pose {
       // A wider angle at the tea table runs behind its entrance lantern.
       const offset=item==='tea'?.436:item==='boat'||item==='terrace'?.34:.597
       const focus=direction-(framing?offset:0)
-      const lookDown=item==='rice'||item==='letter'||item==='tea'?.395:item==='drum'?.306:.141
+      const lookDown=item==='rice'||item==='letter'||item==='tea'?.395:item==='drum'?.306:item==='bell'?.275:.141
       const pitch=this.eyes?this.arrived?lookDown*.63:.049:this.arrived?lookDown:.206
       this.yaw=wrap(this.yaw+wrap(focus-this.yaw)*(1-Math.exp(-dt*5.6)))
       this.pitch=blend(this.pitch,pitch,5,dt)

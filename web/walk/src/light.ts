@@ -163,6 +163,7 @@ void main(){
   color+=vec3(.029,.05,.061)*max(0.,1.-dot(color,vec3(.68)));
   float spec=pow(max(0.,dot(reflect(-sun,n),view)),38.);
   color+=glint*(spec*directLight*vec3(1.,.775,.46)+pow(1.-facing,4.)*vec3(.69,.787,.85));
+  if(mat==11.)color=mix(color,c*vec3(.94,.82,.79),.61)+vec3(.078,.033,.034)*(1.-facing);
   if(mat==2.)color=c*(.92+.13*facing+.041*sin(clock*4.+wp.z))+.095*vec3(1.,.71,.18);
   float fog=air(dist)*(1.-.117*night);
   vec3 mist=haze+vec3(.095,.063,.025)*smoothstep(1.,13.,wp.y);

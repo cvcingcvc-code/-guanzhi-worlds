@@ -1,7 +1,7 @@
 import {BufferGeometry,Float32BufferAttribute,Uint8BufferAttribute,Mesh,Group,Material,Vector3} from 'three'
 import {TAU,clamp} from './places'
 export type V=[number,number,number]
-export const stone=0,wood=1,fire=2,snow=3,leaf=4,robe=5,plaster=6,roof=7,copper=8,wet=9
+export const stone=0,wood=1,fire=2,snow=3,leaf=4,robe=5,plaster=6,roof=7,copper=8,wet=9,petal=11
 export const tint=(c:number,v:number)=>{
   const k=(n:number)=>clamp(Math.round(n*v),0,255)
   return (k((c>>16)&255)<<16)+(k((c>>8)&255)<<8)+k(c&255)

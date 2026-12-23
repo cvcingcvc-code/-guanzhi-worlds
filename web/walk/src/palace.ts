@@ -1,5 +1,5 @@
 import {Kit, type V, stone,wood,copper,snow,wet,tint} from './kit'
-import {props,court,stoneHeight} from './places'
+import {props,court,stoneHeight,findPin} from './places'
 import {brass,red,jade,frost,marble,tiles,lattice,standingLamp,teaTable,lantern} from './craft'
 import {tree,distantPines} from './trees'
 
@@ -138,7 +138,7 @@ export function palaceStage(k:Kit){
   for(const o of props.snow){
     k.at(o.x,stoneHeight(o.z),o.z,-Math.sign(o.x)*Math.PI*.5,()=>{
       if(o.kind==='lamp')standingLamp(k,0,0,0,true)
-      if(o.kind==='plum')tree(k,true,1.03)
+      if(o.kind==='plum')tree(k,true,1.03,o.x===findPin('catkin')!.marker.x)
       if(o.kind==='table')teaTable(k,'scroll')
       if(o.kind==='vessel')teaTable(k,'drum')
       if(o.kind==='lion')bronze(k)

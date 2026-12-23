@@ -1,8 +1,55 @@
-import {Kit, type V, wood, leaf, snow, tint, mix} from './kit'
+import {Kit, type V, wood, leaf, snow, tint, mix,seeded,petal} from './kit'
 import {TAU} from './places'
 import {frost} from './craft'
 
-export function tree(k:Kit,plum=false,scale=1){
+/** Low, forward-facing sprigs on the plum at the poetry stop. Each blossom
+ * folds five cup-shaped petals around the stamens. Do not disturb the world's seed. */
+function blooming(k:Kit,base:V){
+  const rand=seeded(232),bark=0x4b3033
+  function flower(origin:V,s:number){
+    const yaw=rand()*2.35-1.17,pitch=rand()*1.56-.81
+    const spin=rand()*TAU,a=Math.cos(yaw),b=Math.sin(yaw),c=Math.cos(pitch),d=Math.sin(pitch)
+    const point=(u:number,v:number,w:number):V=>[
+      origin[0]+s*(u*a+v*b*d+w*b*c),origin[1]+s*(v*c-w*d),origin[2]+s*(-u*b+v*a*d+w*a*c)]
+    const hue=rand(),color=hue>.69?0xffb7b3:hue>.25?0xff6c80:0xed304c
+    for(let j=0;j<5;j++){
+      const angle=spin+TAU*j/5,e=Math.sin(angle),f=Math.cos(angle)
+      const p=(x:number,y:number,z:number)=>point(f*x-e*y,f*y+e*x,z)
+      const tip=p(0,1.05,.23)
+      k.quad(p(-.17,.08,0),p(.16,.08,.07),p(.38,.71,.26),p(-.39,.69,.23),tint(color,.74),petal,color)
+      k.tri(p(-.39,.69,.23),p(.38,.71,.26),tip,tint(color,1.11),petal)
+    }
+    k.ball(...point(0,0,.26),.17*s,.17*s,.17*s,0xffcb5b,petal,5,2)
+  }
+  function twig(points:V[],thickness:number){
+    for(let i=1;i<points.length;i++){
+      const a=points[i-1],b=points[i],t=thickness*(1-(i-1)/points.length)
+      k.bar(a,b,t,bark,wood,7,t*.64)
+      if(Math.abs(b[1]-a[1])<.34)k.bar([a[0],a[1]+t*.81,a[2]],[b[0],b[1]+t*.61,b[2]],t*.59,frost,snow,5,t*.24)
+      for(let j=0;j<4;j++){
+        const [x,y,z]=mix(a,b,.19+j*.237)
+        const side=j%2?.16:-.14
+        const q:V=[x+side*rand(),y+side*(.25+rand()),z+.09+rand()*.2]
+        k.bar([x,y,z],q,.013,bark,wood,5,.005)
+        flower(q,.067+rand()*.058)
+        const v=mix([x,y,z],q,.55)
+        if(rand()>.53)flower(v,.036+rand()*.052)
+        else k.ball(...v,.036,.045,.031,0xcd2843,leaf,7,4)
+      }
+    }
+  }
+  twig([base,[-.32,1.94,.34],[-.74,1.93,.31],[-1.21,2.19,.23],[-1.68,2.09,.38]],.063)
+  twig([[-.74,1.93,.31],[-.92,2.42,.27],[-.78,2.78,.39]],.031)
+  twig([[.266,2.24,.16],[.68,2.11,.12],[1.09,2.24,.31],[1.25,2.56,.33]],.055)
+  for(let i=0;i<36;i++){
+    const angle=i*2.399,dist=.42+rand()*.86
+    const x=dist*Math.cos(angle),z=dist*Math.sin(angle)
+    if(i%4===0)k.ball(.64*x,.014,.64*z,.38,.092,.26,0xe1eef4,snow,7,3)
+    k.slab(x,.033+rand()*.019,z,.037,.06,i%2?0xcd3652:0xfb9a9a,leaf)
+  }
+}
+
+export function tree(k:Kit,plum=false,scale=1,bloom=false){
   const bark=plum?0x4a3430:0x4b4235,r=k.random
   const lean=plum?.44:.71
   const end:V=[lean,scale*2.93,.07]
@@ -13,6 +60,7 @@ export function tree(k:Kit,plum=false,scale=1){
     const a=i*TAU/5
     k.bar([0,.69,0],[Math.cos(a)*.44,-.038,Math.sin(a)*.44],.175,0x473529,wood,6,.087)
   }
+  if(bloom)blooming(k,crook)
   for(let i=0;i<8;i++){
     const a=i*2.4,length=scale*(1.26+1.73*r())
     const base=i%2?end:mix(crook,end,r())

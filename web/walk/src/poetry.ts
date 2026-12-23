@@ -1,0 +1,192 @@
+import {Breeze} from './breeze'
+import {windpaper} from './windpaper'
+import {beginnings,endings,line,isLine,authorship} from './verse'
+import {studyQuotes} from './practice'
+import {icon} from './icons'
+
+export const pavilion=`<div class="studio poetry" data-object="catkin" data-mode="loading" data-verse="observe">
+  <div class="tray">
+    <div class="provenance">照雪梅　·　《世说新语·言语》</div>
+    <button id="weather" type="button" aria-label="横划起风，轻点体验" aria-describedby="wind-tip"><canvas aria-hidden="true"></canvas></button>
+    <p id="wind-tip">正在推开月窗…</p>
+  </div>
+  <div class="bench">
+    <div class="practice-head"><h2 id="heading">檐下咏雪</h2><button class="again" data-wind="reset">${icon('replay')}重来</button></div>
+    <div class="experiment">
+      <p id="wind-title">纷纷白雪，像什么？</p>
+      <p class="observe-words" role="status">撒一把盐，再扬起柳絮。看一看，同一阵风会把它们带到哪里。</p>
+      <div class="samples">
+        <button class="secondary" data-wind="salt" aria-pressed="false">${icon('catkin')}撒一把盐</button>
+        <button class="secondary" data-wind="tuft" aria-pressed="false">${icon('wind')}扬起柳絮</button>
+      </div>
+      <button class="primary" data-wind="write" disabled>试过两种比喻，再题一句</button>
+      <p class="explain">窗景与动势为今人想象，原文见故事出处。</p>
+    </div>
+    <div class="compose" hidden>
+      <p class="line" aria-live="polite"></p>
+      <div class="words">${[beginnings,endings].map((row,i)=>`<div role="group" aria-label="${i?'动作':'意象'}">${row.map((s,j)=>`<button data-piece="${i}${j}" aria-pressed="false">${s}</button>`).join('')}</div>`).join('')}</div>
+      <button class="primary" data-wind="save" disabled>落笔入行记</button>
+      <p class="explain">每行选一处。${authorship}，不属古籍原文。</p>
+    </div>
+    <div class="finished" hidden>
+      <p class="credited"></p>
+      <p class="line"></p>
+      <p class="explain">${authorship}　·　照雪梅</p>
+      <div class="samples">
+        <button class="secondary" data-wind="change">换一句</button>
+        <button class="primary" data-wind="picture">${icon('camera')}配景留影</button>
+      </div>
+    </div>
+    <div class="studio-nav">
+      <button class="plain" data-review="catkin">${icon('journal')}回看故事</button>
+      <button class="secondary" data-do="close">回到游境</button>
+    </div>
+  </div>
+</div>`
+
+type Hooks={record:(key:string)=>boolean;picture?:()=>void;verse?:string}
+export function playSnow(parent:HTMLElement,flat:boolean,hooks:Hooks){
+  const controller=new AbortController(),{signal}=controller
+  const panel=parent.querySelector<HTMLElement>('.poetry')!
+  const get=<T extends HTMLElement=HTMLElement>(sel:string)=>panel.querySelector<T>(sel)!
+  const action=(key:string)=>get<HTMLButtonElement>(`[data-wind="${key}"]`)
+  const scene=get('#weather'),hint=get('#wind-tip'),status=get('.observe-words')
+  let canvas=get<HTMLCanvasElement>('canvas')
+  const model=new Breeze(),reduced=matchMedia('(prefers-reduced-motion: reduce)')
+  const seen=new Set<'salt'|'tuft'>()
+  let view:ReturnType<typeof windpaper>|undefined
+  let pause=false,last=0,raf=0,current:'salt'|'tuft'|undefined
+  let parts=['',''],moved=false,drag:number|undefined,origin=0,ax=0,ay=0
+  function tick(t:number){
+    raf=0
+    if(!view||pause||signal.aborted)return
+    const delta=last?(t-last)*.001:0
+    if(!last||delta>.034){
+      if(!reduced.matches)model.advance(Math.min(delta,.1))
+      last=t;view.paint(model)
+    }
+    if(!reduced.matches)raf=requestAnimationFrame(tick)
+  }
+  function draw(){
+    last=0
+    if(!pause&&view&&!raf)raf=requestAnimationFrame(tick)
+  }
+  function label(){
+    hint.textContent=(panel.dataset.mode==='paper'?'轻量窗景 · ':'')+
+      (matchMedia('(pointer:coarse)').matches?'左右划动起风 · 轻点再试':'拖动或按左右键起风 · 轻点再试')
+  }
+  function page(name:'observe'|'compose'|'finished'){
+    panel.dataset.verse=name
+    get('.experiment').hidden=name!=='observe'
+    get('.compose').hidden=name!=='compose'
+    get('.finished').hidden=name!=='finished'
+    draw()
+  }
+  function select(){
+    const key='line'+parts.join('')
+    get('.compose .line').textContent=(beginnings[+parts[0]]&&parts[0]!==''?beginnings[+parts[0]]:'□□□□')+
+      (endings[+parts[1]]&&parts[1]!==''?endings[+parts[1]]:'□□□')
+    for(const b of panel.querySelectorAll<HTMLElement>('[data-piece]')){
+      const [i,j]=b.dataset.piece!
+      b.setAttribute('aria-pressed',String(parts[+i]===j))
+    }
+    action('save').disabled=!isLine(key)
+  }
+  function play(kind:'salt'|'tuft',direction=1){
+    current=kind;model.scatter(kind,direction)
+    if(reduced.matches)model.advance(kind==='salt'?.34:.52)
+    if(panel.dataset.verse==='observe'){
+      seen.add(kind)
+      action(kind).setAttribute('aria-pressed','true')
+      const salt=kind==='salt'
+      get('#wind-title').textContent='“'+studyQuotes.catkin[salt?0:1]+'”'
+      status.textContent=salt?'谢朗把白雪比作盐。细小的白粒一闪，很快落回地面。':'谢家侄女想到柳絮。一阵风过去，轻絮还在半空打转。'
+      action('write').disabled=seen.size<2
+      action('write').textContent=seen.size===2?'轮到我，题一句雪':salt?'再试一试柳絮':'再试一试撒盐'
+    }
+    draw()
+  }
+  function reset(){
+    parts=['',''];seen.clear();current=undefined;model.clear()
+    get('#wind-title').textContent='纷纷白雪，像什么？'
+    status.textContent='撒一把盐，再扬起柳絮。看一看，同一阵风会把它们带到哪里。'
+    for(const kind of ['salt','tuft'])action(kind).setAttribute('aria-pressed','false')
+    action('write').disabled=true
+    action('write').textContent='试过两种比喻，再题一句'
+    page('observe')
+  }
+  function respond(key:string){
+    if(pause)return
+    if(key==='salt'||key==='tuft'){play(key);return}
+    if(key==='reset'){reset();return}
+    if((key==='write'||key==='change')&&seen.size===2){
+      if(key==='write'&&isLine(hooks.verse))parts=hooks.verse!.slice(-2).split('')
+      page('compose');select()
+      get('[data-piece]').focus({preventScroll:true})
+    }
+    const text='line'+parts.join('')
+    if(key==='save'&&seen.size===2&&isLine(text)){
+      hooks.verse=text
+      const saved=hooks.record(text)
+      page('finished')
+      get('.finished .line').textContent=line(text)
+      get('.credited').textContent=saved?'题句已收入行记':'题句仅在本页有效'
+      action('picture').hidden=!hooks.picture
+      play('tuft')
+    }
+    if(key==='picture'&&panel.dataset.verse==='finished')hooks.picture?.()
+  }
+  panel.addEventListener('click',e=>{
+    if(pause||!(e.target instanceof Element))return
+    const d=e.target.closest('button')?.dataset
+    if(d?.wind)respond(d.wind)
+    if(d?.piece){parts[Number(d.piece[0])]=d.piece[1];select()}
+  },{signal})
+  function gust(x:number,y:number){
+    if(!current||!model.grains.some(g=>g.kind!=='snow'&&g.age<g.life))play(current||'tuft',Math.sign(x)||1)
+    model.blow(x,y)
+    if(reduced.matches)model.advance(.18)
+    draw()
+  }
+  scene.addEventListener('pointerdown',e=>{
+    if(pause||drag!==undefined||e.button!==0)return
+    drag=e.pointerId;origin=ax=e.clientX;ay=e.clientY;moved=false
+    scene.setPointerCapture(drag)
+  },{signal})
+  scene.addEventListener('pointermove',e=>{
+    if(pause||drag!==e.pointerId||Math.abs(e.clientX-origin)<6&&!moved)return
+    moved=true;gust((e.clientX-ax)*.26,(ay-e.clientY)*.085)
+    ax=e.clientX;ay=e.clientY
+  },{signal})
+  const release=(e:PointerEvent)=>{if(drag===e.pointerId)drag=undefined}
+  scene.addEventListener('pointerup',release,{signal})
+  scene.addEventListener('pointercancel',release,{signal})
+  scene.addEventListener('lostpointercapture',release,{signal})
+  scene.addEventListener('click',e=>{if(!pause&&(!moved||!e.detail))play(current||'salt')},{signal})
+  scene.addEventListener('keydown',e=>{
+    if(pause||!['ArrowLeft','ArrowRight'].includes(e.key))return
+    e.preventDefault()
+    gust(e.key==='ArrowLeft'?-3.7:3.7,.4)
+  },{signal})
+  const observer=new ResizeObserver(draw)
+  observer.observe(scene)
+  reduced.addEventListener('change',draw,{signal})
+  function paper(){
+    if(signal.aborted||panel.dataset.mode==='paper')return
+    panel.dataset.mode='paper'
+    view?.dispose()
+    const replacement=canvas.cloneNode(false) as HTMLCanvasElement
+    canvas.replaceWith(replacement);canvas=replacement
+    view=windpaper(canvas);label();draw()
+  }
+  if(flat)paper()
+  else void import('./windstage').then(({windstage})=>{
+    if(signal.aborted)return
+    canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();paper()},{once:true,signal})
+    view=windstage(canvas);panel.dataset.mode='3d';label();draw()
+  }).catch(paper)
+  return {
+    pause(flag:boolean){pause=flag;drag=undefined;if(!flag)draw()},
+    dispose(){controller.abort();cancelAnimationFrame(raf);observer.disconnect();view?.dispose();view=undefined}
+  }
+}

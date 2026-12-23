@@ -28,6 +28,11 @@ for(const k in lands){
       }
       assert(distance(w,pin.pos)<.001,JSON.stringify([k,p,pin.id,w.x,w.z]))
       assert.equal(nearPin(k,w)?.id,pin.id)
+      const again=new Walker(k,w.pose())
+      assert(again.framed&&again.arrived===pin,'restore the composition at '+pin.id)
+      again.turn(.1,0)
+      const manual=new Walker(k,again.pose())
+      assert(!manual.framed&&!manual.arrived)
       count++
     }
   }

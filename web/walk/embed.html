@@ -9,11 +9,33 @@ h1{margin:0 auto 0 0;font:700 clamp(20px,3vw,28px) "Songti SC",serif}
 #host{height:76vh;height:76dvh;min-height:360px;background:#253932;border-radius:8px;overflow:hidden}
 button,a{font:inherit;color:inherit}button{padding:8px 14px;border-radius:6px;border:1px solid #8a947e;background:transparent;cursor:pointer}
 button:hover{background:#c9c5ae}footer{justify-content:space-between;font-size:14px}
-@media(max-width:650px){article{padding:8px}h1{width:100%}header{gap:8px}button{font-size:14px}}
+@media(max-width:740px){
+  article{padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom))}
+  h1{width:100%}header{gap:6px;padding:6px 0 10px}
+  button{font-size:14px;min-height:42px;padding:6px 7px;flex:auto}
+  #host{height:calc(100dvh - 174px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+  footer{gap:4px;font-size:13px;padding:8px 0}
+}
+@media(max-width:345px){
+  header{gap:4px}button{font-size:13px;padding-inline:5px}
+}
+@media(max-height:550px) and (orientation:landscape){
+  article{display:grid;grid-template-columns:clamp(100px,15vw,142px) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:4px 6px;height:100vh;height:100dvh;padding:0 max(4px,env(safe-area-inset-right)) 0 max(4px,env(safe-area-inset-left))}
+  #host{grid-area:1/2/3/3;height:100%;min-height:0}
+  h1{font-size:15px;text-align:center;margin:0 0 3px}
+  h1 span{display:none}
+  header,footer{display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:5px;padding:4px 0}
+  header{justify-content:center}
+  button{flex:none;min-height:39px;font-size:14px;padding:5px}
+  footer{gap:2px;text-align:center;font-size:12px;line-height:1.45}
+}
+@media(max-height:349px) and (orientation:landscape){
+  header{gap:3px}h1{display:none}footer{font-size:11px}
+}
 </style></head><body>
 <article>
-<header><h1>山河行记 · 嵌入示例</h1>
-<button id="river">烟雨江南</button><button id="snow">雪落京华</button><button id="tea">去茶寮</button><button id="pause">暂停</button></header>
+<header><h1>山河行记<span> · 嵌入示例</span></h1>
+<button id="river">烟雨江南</button><button id="snow">雪落京华</button><button id="tea">去茶寮</button><button id="catkin">去咏雪</button><button id="pause">暂停</button></header>
 <div id="host"></div>
 <footer><span role="status" id="status">游境载入中</span><a href="./">独立游玩</a></footer>
 </article><script type="module" src="./example.js"></script></body></html>

@@ -25,6 +25,7 @@
     </button>
     <nav aria-label="行旅工具">
       <button class="circle" data-do="sound" aria-label="开启声音" title="开启声音" aria-pressed="false"><i data-icon="mute"></i></button>
+      <button class="circle" id="camera" data-do="camera" aria-label="取景留影" title="取景留影 P" hidden><i data-icon="camera"></i><span>留影</span></button>
       <button class="circle" data-do="atlas" aria-label="游览图" title="游览图 M"><i data-icon="map"></i></button>
       <button id="book" data-do="journal" title="行记 J" aria-label="我的行记"><i data-icon="journal"></i><span id="counter">0/5</span></button>
       <button class="circle" data-do="options" aria-label="玩法与设置" title="玩法与设置"><i data-icon="adjust"></i></button>
@@ -34,6 +35,7 @@
   <button id="route" data-do="cancel" title="停止寻路" hidden></button>
   <div id="voyage" hidden><span>雪夜行舟</span><span id="leg"></span></div>
   <div id="footer">
+    <button id="lead" hidden></button>
     <div id="tips">
       <div class="keys"><kbd>W A S D</kbd> 行走 <span></span> 拖动环看 <span></span> 点击地面前往 <span></span> <kbd>V</kbd> 视角</div>
       <div class="thumb">左手行走 · 右手环看 · 点金标读故事</div>
@@ -46,6 +48,7 @@
       <button id="act" data-do="interact" aria-label="探索"><i data-icon="star"></i><span>探索</span></button>
     </div>
   </div>
+  <section id="finder" aria-label="留影取景框" tabindex="-1" hidden></section>
   <div id="toast" role="status" aria-live="polite" hidden></div>
   <div id="splash" role="status">
     <div class="splash-text"><img src="./seal.svg" alt="" width="45" height="45"><h1>山河行记</h1>
