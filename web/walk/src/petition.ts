@@ -33,7 +33,7 @@ export function readPetition(host:HTMLElement,back:()=>void,signal:AbortSignal){
     <span>西汉 · 《史记》载文</span></header>
     <div class="leaf">
       <h2 id="letter-title">缇萦上书</h2>
-      <p>《史记·孝文本纪》节选　·　自右向左读</p>
+      <p>《史记·孝文本纪》节选 <span>· 自右向左读</span></p>
       <div class="roll" aria-live="polite"><div class="leaf-words"></div></div>
       <nav aria-label="分三段展读">${passages.map(({label},i)=>`<button data-strip="${i}"><small>${'一二三'[i]}</small> ${label}</button>`).join('')}</nav>
     </div>

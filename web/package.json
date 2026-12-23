@@ -42,6 +42,7 @@
     "pacing:walk": "node walk/tests/pacing.mjs",
     "readiness:walk": "node walk/tests/readiness.mjs",
     "willows:walk": "node walk/tests/willows.mjs && node walk/tests/orbit.mjs",
+    "folio-layout:walk": "node walk/tests/folio-layout.mjs && node walk/tests/type-size.mjs",
     "soffit:walk": "node walk/tests/soffit.mjs",
     "stone:walk": "node walk/tests/stone.mjs",
     "courtyard:walk": "node walk/tests/courtyard.mjs",
