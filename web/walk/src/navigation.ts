@@ -2,6 +2,8 @@ import {
   type Land, type Point, type Landmark, clamp, distance, walkable, blend, heading, wrap, lands, floor, nearPin
 } from './places'
 
+import {strideScale} from './gait'
+
 /** Foot travel only. A navigation edge is accepted by the same collision function as the player. */
 const spacing=.42
 const half=55, size=half*2+1
@@ -82,7 +84,9 @@ export type Pose=Point&{yaw:number; pitch:number; face:number; eyes:boolean; fra
 export class Walker implements Pose {
   x:number;z:number;yaw:number;pitch=.22;face:number;eyes=false
   steps=0
+  paces=0
   speed=0
+  private drive=0
   route:Point[]=[]
   target?:Landmark
   turning=false
@@ -130,8 +134,13 @@ export class Walker implements Pose {
     const dt=clamp(delta,0,.15)
     const manual=Math.hypot(lateral,forward)
     if(manual>0)this.cancel()
-    const rate=sprint?4.85:3.15
-    let walk=dt*(manual?Math.min(manual,1)*rate:this.route.length?4.65:0)
+    const rate=sprint?4.85:3.15,scale=strideScale(this)
+    const approach=this.route.length===1?Math.min(1,.18+distance(this,this.route[0])*1.4):1
+    const desired=manual?Math.min(manual,1)*rate:this.route.length?4.65*approach:0
+    // Accelerate into a stride. Releasing a stick/key or aborting a route has
+    // no residual displacement, even on a slope or across a frame boundary.
+    this.drive=desired?Math.min(desired,blend(this.drive,desired,18,dt)):0
+    let walk=dt*this.drive*scale
     let covered=0,direction=this.face
     while(walk>.00001){
       const next=this.route[0]
@@ -157,6 +166,7 @@ export class Walker implements Pose {
     }else this.blocked=0
     this.speed=blend(this.speed,dt>0?covered/dt:0,14,dt)
     this.steps+=covered
+    this.paces+=covered/scale
     if(this.arrived&&this.turning)direction=heading(this,this.arrived.marker)
     if(covered||this.turning)this.face=wrap(this.face+wrap(direction-this.face)*(1-Math.exp(-dt*13)))
     if(this.turning){

@@ -901,3 +901,16 @@ details a svg{width:15px}
 @media(max-height:550px) and (orientation:landscape){
   #sheet:modal{max-height:min(94dvh,calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)))}
 }
+
+/* 静赏。保留真实移动和景深控制，轻触右上还原。 */
+#restore{position:absolute;top:var(--top);right:max(var(--pad),env(safe-area-inset-right));width:46px;height:46px;opacity:.76;background:#122b2aaa}
+#restore:focus-visible,#restore:hover{opacity:1}
+#lens-scale{position:absolute;pointer-events:none;left:50%;bottom:calc(var(--bottom) + 118px);transform:translateX(-50%);padding:6px 16px;border-radius:30px;background:#132726db;border:1px solid #f6dfb047;color:var(--gold);font:500 15px/1.5 system-ui;font-variant-numeric:tabular-nums}
+.look-actions{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+.look-actions button.secondary{flex:1 1 125px;font-size:14px;min-height:46px}
+.unframed :is(#head,#beacons,#compass,#route,#tips,#voyage,.quick,#lead,.shade,#toast){visibility:hidden!important;pointer-events:none!important}
+.unframed #stick:not(.held){opacity:0}
+#game[data-camera] :is(#restore,#lens-scale){display:none}
+@media (max-height:480px){#lens-scale{bottom:var(--bottom)}}
+@media (max-width:360px){.look-actions{gap:6px}.look-actions button.secondary{font-size:13px;padding:8px}}
+@media (prefers-reduced-motion:no-preference){#restore{animation:quiet-fade .2s ease-out}@keyframes quiet-fade{from{opacity:0}}}

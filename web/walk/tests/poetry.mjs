@@ -17,6 +17,12 @@ try{
   const errors=diagnostics(page),press=s=>mobile?page.tap(s):page.click(s)
   const wait=s=>page.waitForSelector(s)
   const wind=k=>press('[data-wind='+k+']')
+  await page.addInitScript(()=>{
+    window.trace=[]
+    for(const ev of ['pointerdown','pointerup','click','pointercancel','touchcancel','contextmenu'])document.addEventListener(ev,e=>{
+      window.trace.push([ev,Math.round(e.timeStamp),e.target.closest('button')?.dataset.wind||e.target.id])
+    },true)
+  })
   const shot=async id=>{
     for(const size of sizes){
       const [width,height]=size.split('x').map(Number)
@@ -78,6 +84,13 @@ try{
     await shot('paper')
   }
   await wind('write')
+  await page.waitForSelector('.poetry[data-verse=compose]',{timeout:3000}).catch(()=>{})
+  const state=await page.getAttribute('.poetry','data-verse')
+  if(state!=='compose'){
+    console.log('Swipe events',await page.evaluate(()=>window.trace.slice(-12)))
+    await page.screenshot({path:out+'/miss.jpg'})
+  }
+  assert.equal(state,'compose')
   assert(await page.isDisabled('[data-wind=save]'))
   await press('[data-piece="01"]')
   assert(await page.isDisabled('[data-wind=save]'))

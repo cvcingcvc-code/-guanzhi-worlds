@@ -37,8 +37,8 @@
   <div id="footer">
     <button id="lead" hidden></button>
     <div id="tips">
-      <div class="keys"><kbd>W A S D</kbd> 行走 <span></span> 拖动环看 <span></span> 点击地面前往 <span></span> <kbd>V</kbd> 视角</div>
-      <div class="thumb">左手行走 · 右手环看 · 点金标读故事</div>
+      <div class="keys"><kbd>W A S D</kbd> 行走 <span></span> 拖动环看 <span></span> 点击地面前往 <span></span> 滚轮远近 <span></span> <kbd>V</kbd> 视角 <span></span> <kbd>I</kbd> 静赏</div>
+      <div class="thumb">左手行走 · 右手环看 · 双指缩放</div>
     </div>
     <div id="stick" aria-label="拖动摇杆行走"><div class="stick-face"><i></i><i></i><i></i><i></i><div id="nub"></div></div></div>
     <div class="quick">
@@ -48,6 +48,8 @@
       <button id="act" data-do="interact" aria-label="探索"><i data-icon="star"></i><span>探索</span></button>
     </div>
   </div>
+  <button id="restore" data-do="quiet" class="circle" title="显示界面 I" aria-label="退出静赏，显示界面" hidden><i data-icon="reveal"></i></button>
+  <output id="lens-scale" hidden aria-live="off"></output>
   <section id="finder" aria-label="留影取景框" tabindex="-1" hidden></section>
   <div id="toast" role="status" aria-live="polite" hidden></div>
   <div id="splash" role="status">

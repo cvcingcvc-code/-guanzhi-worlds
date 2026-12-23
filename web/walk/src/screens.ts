@@ -136,15 +136,16 @@ export function story(pin:Landmark,p:Progress,choice?:number,review=false,fresh=
 export function options(w:Walker,p:Progress,flat:boolean,sound:boolean,fullscreen:boolean,canFull:boolean,sailing=false){
   return `<div class="pad">
     ${prefix('观止 · 山河行记')}${heading('玩法与设置')}
+    ${flat?'':`<div class="look-actions">${secondary('静赏 · 隐藏界面','quiet','landscape')}${secondary('恢复镜头距离','zoom-reset','replay')}</div>`}
     <div class="manual">
-      <p>${icon('route')}<span><b>走一走</b>${flat?'点图上道路行走，选印记自动前往。':'左手摇杆行走，右手拖动环看。点击地面也能走过去。'}选游览图里的地标可以自动寻路。</span></p>
+      <p>${icon('route')}<span><b>走一走</b>${flat?'点图上道路行走，选印记自动前往。':'拖摇杆行走，拖空白处环看。双指或滚轮调整远近，点地面前往。'}选游览图里的地标可以自动寻路。</span></p>
       <p>${icon('star')}<span><b>读旧事</b>走近金标，点它或按探索。选一个答案，看看古书怎么记。不论选哪一项，都能获得印章。</span></p>
       <p>${icon('boat')}<span><b>登舟看雪</b>在乌篷渡或水驿碑旁登舟。前推行舟，后拉倒划，左右调整航线。试试在听雨桥下停舟听钟。离开本境会回到岸上。</span></p>
       <p>${icon('tea')}<span><b>动手试试</b>在临水茶寮试火候，到东廊击缶记事，去照雪梅拂风题句。读完故事即可体验，行记里还能重玩。</span></p>
       ${flat?'':`<p>${icon('camera')}<span><b>取景留影</b>点相机即可暂停取景。拖动画面，双指变焦。拍下后，可选本境已集印故事的原句题在画上。</span></p>`}
       <p>${icon('journal')}<span><b>集五印</b>本境的五篇读完，就能在行记里生成纪念笺。点左上角的景名可去另一境。</span></p>
     </div>
-    <p class="keymap">键盘　WASD / 方向键行走，Shift 快走，Q 和 R 转向，E 探索，B 舟船操作，M 游览图，J 行记，V 切换视角，P 留影，Esc 关闭或停止寻路。</p>
+    <p class="keymap">键盘　WASD / 方向键行走，Shift 快走，Q 和 R 转向，E 探索，B 舟船操作，M 游览图，J 行记，V 切换视角，P 留影，I 静赏，0 恢复距离，Esc 返回。</p>
     <div class="toggles">
       ${secondary(sound?'关闭声音':'开启声音','sound',sound?'audio':'mute')}
       ${flat?'':secondary(sailing?'切换船上视角':w.eyes?'跟随视角':'第一人称','eyes','eye')}

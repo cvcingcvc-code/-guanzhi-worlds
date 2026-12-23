@@ -1,0 +1,108 @@
+// Real captures. No edits to app state or hidden camera controls.
+import assert from 'node:assert/strict'
+import {fileURLToPath} from 'node:url'
+import {mkdir,writeFile} from 'node:fs/promises'
+import {resolve} from 'node:path'
+import {launch,local,diagnostics} from '../../tests/serve.mjs'
+const out=resolve(process.env.OUT||'.artifacts/walk/lookbook')
+const stage=process.env.POSE||'full'
+const sizes=(process.env.SIZES||'1920x1080 1440x900 1280x800 768x1024 430x932 393x852 390x844 375x812 360x740 844x390')
+  .split(' ').map(v=>v.split('x').map(Number))
+const server=await local({directory:process.env.BUILD||fileURLToPath(new URL('../../walk-dist',import.meta.url))})
+const browser=await launch()
+const results=[],failures=[]
+await mkdir(out,{recursive:true})
+try{
+  for(const touch of [false,true]){
+    const group=sizes.filter(([w])=>(w<=900)===touch)
+    if(!group.length)continue
+    const [w,h]=group[0],width=touch?390:w,height=touch?844:h
+    const page=await browser.newPage({viewport:{width,height},hasTouch:touch,isMobile:touch,deviceScaleFactor:Number(process.env.DPR||1),reducedMotion:'reduce'})
+    const errors=diagnostics(page)
+    const wait=s=>page.waitForSelector(s)
+    const tap=s=>touch?page.tap(s):page.click(s)
+    const start=async (scene,stop='')=>{
+      await page.goto(server.origin+'/?scene='+scene+(stop?'&stop='+stop:'')+(process.env.MODE==='map'?'&mode=map':''))
+      await wait('#game[data-scene='+scene+'][data-view="'+(process.env.MODE==='map'?'map':'3d')+'"]')
+      if(stop){
+        await wait('#game[data-near='+stop+']')
+        await page.waitForSelector('#route',{state:'hidden'})
+        await page.waitForTimeout(970)
+      }
+    }
+    async function frame(tag){
+      const beg=Date.now()
+      for(const [width,height] of group){
+        await page.setViewportSize({width,height})
+        await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))))
+        const name=tag+'-'+width+'x'+height
+        await page.screenshot({path:out+'/'+name+'.jpg',quality:93})
+        const metrics=await page.evaluate(()=>{
+          const sheet=document.querySelector('dialog[open]'),root=sheet||document.documentElement
+          const buttons=sheet?sheet.querySelectorAll('button:not(:disabled),a#keep,summary'):document.querySelectorAll('button:not(:disabled),a#keep')
+          const hidden=[],clipped=[],missed=[]
+          const sr=sheet?.getBoundingClientRect()
+          for(const b of buttons){
+            const r=b.getBoundingClientRect(),key=b.dataset.pin||b.id||b.title||b.textContent.trim().slice(0,14)||b.getAttribute('aria-label')
+            if(!r.width||!r.height||getComputedStyle(b).visibility==='hidden')continue
+            if(r.x<-.7||r.right>innerWidth+.7)clipped.push(key)
+            if(r.top<-.7||r.bottom>innerHeight+.7||sr&&(r.bottom>sr.bottom+1||r.top<sr.top-1))hidden.push(key)
+            else if(!b.contains(document.elementFromPoint(r.left+r.width*.5,r.top+r.height*.5)))missed.push(key)
+          }
+          return {sheet:!!sheet,x:root.scrollWidth-root.clientWidth,y:root.scrollHeight-root.clientHeight,hidden,clipped,missed}
+        })
+        results.push({name,...metrics})
+        if(metrics.x>1||metrics.clipped.length||!metrics.sheet&&(metrics.missed.length||metrics.hidden.length))
+          failures.push({name,...metrics})
+      }
+      console.log('Captured',tag,group.length,'sizes',Math.round((Date.now()-beg)/1000)+'s')
+      await page.setViewportSize({width,height})
+    }
+    if(stage==='full'){
+      await start('river');await frame('river')
+      await tap('.world-select');await frame('menu');await tap('#sheet .close')
+      await tap('#act');await frame('story')
+      await tap('[data-choice="0"]');await frame('tale')
+      await tap('#sheet .close');await tap('#book');await frame('journal')
+      await tap('#sheet .close');await tap('#head [data-do=atlas]');await frame('map')
+      await tap('#sheet .close');await tap('#board')
+      await wait('.sailing[data-boat=boat]');await frame('night')
+      await tap('#act');await wait('.sailing[data-boat=bridge]')
+      await frame('bridge')
+      await tap('#camera');await wait('#finder');await frame('finder')
+      await start('snow');await frame('snow')
+      await start('snow','catkin');await frame('plum')
+      await tap('#act');await tap('[data-choice="2"]');await tap('[data-study=catkin]')
+      await wait('.poetry[data-mode="3d"]')
+      await tap('[data-wind=tuft]');await frame('poem')
+      await start('river','tea');await frame('room')
+      await start('snow','terrace');await frame('building')
+      if(!process.env.LEGACY){
+        await page.keyboard.press('=');await page.keyboard.press('=')
+        await page.keyboard.press('i');await wait('#restore');await frame('figure')
+      }
+      await page.goto(server.origin+'/embed.html')
+      await page.frameLocator('iframe').locator('#game[data-view="3d"]').waitFor({timeout:90000})
+      await frame('embed')
+    }else{
+      for(const target of stage.split(',')){
+        if(target==='river'||target==='snow')await start(target)
+        else if(target==='night'||target==='bridge'){
+          await start('river','boat');await tap('#board');await wait('.sailing[data-boat=boat]')
+          if(target==='bridge'){await tap('#act');await wait('.sailing[data-boat=bridge]')}
+        }else await start(['law','letter','drum','catkin','terrace'].includes(target)?'snow':'river',target)
+        for(let i=0;i<+(process.env.ZOOM||0);i++)await page.keyboard.press('=')
+        if(process.env.QUIET){await page.keyboard.press('i');await wait('#restore')}
+        if(process.env.PANEL)for(const selector of process.env.PANEL.split('|'))await tap(selector)
+        await frame(target)
+      }
+    }
+    assert.deepEqual(errors,[])
+    await page.close()
+  }
+  assert.deepEqual(failures,[])
+  console.log('OK lookbook',results.length)
+}finally{
+  await writeFile(out+'/report.json',JSON.stringify({results,failures},null,2)+'\n')
+  await browser.close();server.close()
+}

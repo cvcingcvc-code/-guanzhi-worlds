@@ -1,6 +1,8 @@
 # 观止·山河 · V3.0 接续点
 
-**2026-12-23 · 互动试玩第四次交付准备**　[游戏分支](https://github.com/cvcingcvc-code/-guanzhi-worlds/pull/2)已完成[行记第四、五轮的交互改进](docs/walk-review.md)。左上角切景可选雪夜行舟、茶寮煮水、东廊击缶或檐下咏雪。新增最多十二张的浏览器本机相册、切境领路、咏雪配景及宿主早期指令处理。可从 `?stop=catkin` 直接领路至照雪梅。维护入口见[操作与接入](docs/walk.md)及[演示讲稿](docs/walk-demo.md)。原展厅和问境站独立，用户尚未验收本轮。
+**2026-12-23 · 行记长期优化**　[33–34 漫游和人物](docs/walk-iterations.md)已检查缩放、静赏、步态和衣摆，下一项为建筑和渲染。仍在游戏分支，个人试玩站为上次交付，严禁混淆试制和已更新状态。
+
+**2026-12-23 · 互动试玩第四次交付**　[游戏分支](https://github.com/cvcingcvc-code/-guanzhi-worlds/pull/2)已完成[行记第四、五轮的交互改进](docs/walk-review.md)。左上角切景可选雪夜行舟、茶寮煮水、东廊击缶或檐下咏雪。新增最多十二张的浏览器本机相册、切境领路、咏雪配景及宿主早期指令处理。可从 `?stop=catkin` 直接领路至照雪梅。维护入口见[操作与接入](docs/walk.md)及[演示讲稿](docs/walk-demo.md)。[实现提交](https://github.com/cvcingcvc-code/-guanzhi-worlds/commit/803a99da0a830639a584e25f386af9199a100f56)已更新到原所有者专用试玩站。原展厅和问境站独立，未合并主线。已核对托管版本与访问范围，未在实体手机上验收。
 
 **2026-12-23 · 新分支 `codex/wenjing-story-walk`**　[山河行记](docs/walk.md)是独立的双景漫游游戏，[草稿 PR #2](https://github.com/cvcingcvc-code/-guanzhi-worlds/pull/2)。已有两境步行、十篇古籍故事、集印与网页嵌入示例。雪夜可操舟听钟。第三轮在临水茶寮增加观沸、舀水、下茶和止沸，在东廊增加转缶、击缶和替御史记事，两项可选体验均可回看。已在 Chromium 触屏模拟中走完十处，保留[实图和测量记录](docs/walk-review.md)、[三分钟演示](docs/walk-demo.md)。本轮为开发自验，未合并主线，未获用户验收。原作品入口和工程不变。
 

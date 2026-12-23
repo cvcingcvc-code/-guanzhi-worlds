@@ -25,6 +25,18 @@ try{
     if(mobile)await btn.tap()
     else await btn.click()
   }
+  const cards=new Map()
+  const readCard=async()=>{
+    await page.waitForSelector('#print img')
+    const img=await page.locator('#print img').evaluate(async el=>{
+      await el.decode()
+      return {w:el.naturalWidth,h:el.naturalHeight,src:el.src}
+    })
+    assert.equal(img.w,1000)
+    assert.equal(img.h,1280)
+    assert(img.src.startsWith('data:image/png;base64,'))
+    return img.src
+  }
   const first=scenes[0]
   await page.goto(server.origin+'/?scene='+first+(map?'&mode=map':''))
   await ready(first)
@@ -55,8 +67,7 @@ try{
       if(i<4)await tap('#sheet [data-do=next]')
       else{
         await tap('#sheet [data-card]')
-        await page.waitForSelector('#print img')
-        assert.equal(await page.locator('#print img').evaluate(i=>i.naturalWidth),1000)
+        cards.set(land,await readCard())
         await screenshot(land+'-card')
         await tap('#sheet .close')
       }
@@ -71,6 +82,17 @@ try{
   await page.reload();await ready(first);assert.equal(await page.textContent('#counter'),'5/5')
   await tap('#book')
   assert.match(await page.textContent('#sheet .eyebrow'),new RegExp('共集 '+scenes.length*5+' 印'))
+  // Reload destroys canvases. The five stamps in each scene must reproduce the same picture.
+  for(const land of scenes){
+    await tap('#sheet [data-journal="'+land+'"]')
+    assert.equal(await page.locator('#sheet [data-review]').count(),5)
+    await screenshot(land+'-completed')
+    await tap('#sheet [data-card="'+land+'"]')
+    assert(await readCard()===cards.get(land),land+' stamp order or contents changed on reload')
+    await screenshot(land+'-reopened')
+    await tap('#sheet [data-journal="'+land+'"]')
+    log(land,'reopened identical 1000 × 1280 PNG')
+  }
   assert.deepEqual(errors,[])
   log('OK',map?'map':'3d',width,height,'saved, full journeys, book, cards',scenes)
 }finally{await browser.close();server.close()}

@@ -158,6 +158,13 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,signal:Abort
     stage.add(char.root,flakes,guide.strip)
     const ray=new Raycaster(),vector=new Vector3(),tgt=new Vector3()
     let frameBlend=0,trailBlend=0,settling=true
+    let lensScale=1,targetScale=1
+    function dolly(factor:number){
+      targetScale=factor===0?1:Math.max(.74,Math.min(2.3,targetScale*factor))
+      canvas.dataset.zoom=targetScale.toFixed(3)
+      settling=true
+      return targetScale
+    }
     let width=0,height=0,arm=6,pitch=0,yaw=0,time=0,currentPixel=1,ratio=1
     let yaw0=10,pitch0=10,lastMirror=-1,frame=0,lastX=0,lastZ=0
     const reduced=matchMedia('(prefers-reduced-motion: reduce)')
@@ -198,6 +205,15 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,signal:Abort
         restored=true;resolution(true);lastMirror=-1
       }
       wasMoving=moving
+      const scale0=lensScale
+      lensScale=reduced.matches||!dt?targetScale:blend(lensScale,targetScale,15,dt)
+      if(Math.abs(lensScale-targetScale)<.001)lensScale=targetScale
+      const push=v||w.eyes?1:Math.pow(lensScale,.63)
+      const optics=lensScale/push
+      if(camera.zoom!==optics){
+        camera.zoom=optics;camera.updateProjectionMatrix()
+        lastMirror=-1
+      }
       const pos=v||docks[pier]
       const aft=!!v,night=+aft,u=sun.uniforms
       if(u.night.value!==night)lastMirror=-1
@@ -230,7 +246,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,signal:Abort
         const tea=w.arrived?.id==='tea'
         const bell=w.arrived?.id==='bell'
         const framingDistance=tea?3.34:bell?3.56:3.94
-        const reach=follow+(framingDistance-follow)*frameBlend
+        const reach=(follow+(framingDistance-follow)*frameBlend)/push
         const fwdX=Math.sin(yaw),fwdZ=-Math.cos(yaw)
         const dx=-fwdX*Math.cos(pitch),dy=Math.sin(pitch),dz=-fwdZ*Math.cos(pitch)
         const shoulder=(portrait?tea?.39:.49:tea?.55:.65)*frameBlend+(portrait?.52:.65)*trailBlend
@@ -255,6 +271,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,signal:Abort
         char.animate(w,time,eyes)
         u.hero.value.set(w.x,w.y,w.z)
       }
+      settling=settling||scale0!==lensScale||targetScale!==lensScale
       camera.updateMatrixWorld()
       u.clock.value=time
       flakes.material.uniforms.clock.value=time
@@ -284,7 +301,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,signal:Abort
         lens.rotation.reorder('YXZ')
         lens.rotation.y-=f.yaw
         lens.rotation.x=Math.min(1.365,Math.max(-1.365,lens.rotation.x-f.pitch))
-        lens.zoom=f.zoom*Math.min(1,1.24*f.height/height)
+        lens.zoom=camera.zoom*f.zoom*Math.min(1,1.24*f.height/height)
         lens.updateProjectionMatrix();lens.updateMatrixWorld()
         guide.strip.visible=false
         if(!f.figure){char.root.visible=false;sun.uniforms.hero.value.set(100,0,100)}
@@ -331,7 +348,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,signal:Abort
         if(h<floor(land,a,b)&&walkable(land,a,b))return {x:a,z:b}
       }
     }
-    return {draw,project,ground,dispose,resize,photograph,figureVisible:()=>char.root.visible,settling:()=>settling,animating:()=>!reduced.matches||settling,
+    return {dolly,draw,project,ground,dispose,resize,photograph,figureVisible:()=>char.root.visible,settling:()=>settling,animating:()=>!reduced.matches||settling,
       idleInterval:()=>low&&!settling&&!reduced.matches?86:50}
   }catch(err){dispose();throw err}
 }

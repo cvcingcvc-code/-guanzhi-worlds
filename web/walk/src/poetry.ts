@@ -115,11 +115,47 @@ export function playSnow(parent:HTMLElement,flat:boolean,hooks:Hooks){
     action('write').textContent='试过两种比喻，再题一句'
     page('observe')
   }
+  // A fling on the canvas can suppress the browser's next synthesized click.
+  // Handle this button on touch release. Cancel compatibility clicks: after
+  // the layout changes their target can be Save, especially on a replay.
+  const write=action('write')
+  let armed:{x:number;y:number;t:number;id:number}|undefined
+  let consume=false
+  panel.addEventListener('pointerdown',e=>{
+    consume=false
+    if(!e.isPrimary)armed=undefined
+  },{capture:true,signal})
+  write.addEventListener('touchend',e=>{
+    if(consume&&e.cancelable)e.preventDefault()
+  },{passive:false,signal})
+  panel.addEventListener('click',e=>{
+    if(consume&&e.detail>0){
+      e.preventDefault();e.stopImmediatePropagation()
+      consume=false
+    }
+  },{capture:true,signal})
+  write.addEventListener('pointerdown',e=>{
+    armed=e.pointerType==='touch'&&e.isPrimary&&!write.disabled?
+      {x:e.clientX,y:e.clientY,t:e.timeStamp,id:e.pointerId}:undefined
+  },{signal})
+  write.addEventListener('pointermove',e=>{
+    if(armed&&Math.hypot(e.clientX-armed.x,e.clientY-armed.y)>8)armed=undefined
+  },{signal})
+  write.addEventListener('pointercancel',()=>{armed=undefined},{signal})
+  write.addEventListener('pointerup',e=>{
+    const start=armed;armed=undefined
+    if(!start||e.pointerId!==start.id||e.timeStamp-start.t>560||
+      Math.hypot(e.clientX-start.x,e.clientY-start.y)>8||
+      !write.contains(document.elementFromPoint(e.clientX,e.clientY)))return
+    if(!pause&&!write.disabled&&panel.dataset.verse==='observe'){
+      consume=true;respond('write')
+    }
+  },{signal})
   function respond(key:string){
     if(pause)return
     if(key==='salt'||key==='tuft'){play(key);return}
     if(key==='reset'){reset();return}
-    if((key==='write'||key==='change')&&seen.size===2){
+    if((key==='write'&&panel.dataset.verse==='observe'||key==='change'&&panel.dataset.verse==='finished')&&seen.size===2){
       if(key==='write'&&isLine(hooks.verse))parts=hooks.verse!.slice(-2).split('')
       page('compose');select()
       get('[data-piece]').focus({preventScroll:true})
@@ -186,7 +222,7 @@ export function playSnow(parent:HTMLElement,flat:boolean,hooks:Hooks){
     view=windstage(canvas);panel.dataset.mode='3d';label();draw()
   }).catch(paper)
   return {
-    pause(flag:boolean){pause=flag;drag=undefined;if(!flag)draw()},
+    pause(flag:boolean){pause=flag;drag=undefined;armed=undefined;if(!flag)draw()},
     dispose(){controller.abort();cancelAnimationFrame(raf);observer.disconnect();view?.dispose();view=undefined}
   }
 }

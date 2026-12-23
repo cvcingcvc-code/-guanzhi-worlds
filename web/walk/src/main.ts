@@ -38,7 +38,28 @@ const initial=stop?.land||(selected==='river'||selected==='snow'?selected:progre
 let walker=new Walker(initial)
 let trip:Skiff|undefined,afterDock:Landmark|undefined,lastPier:Pier|undefined
 let heardBell=false
-let view:View|undefined,build:AbortController|undefined
+let view:View|undefined,build:AbortController|undefined,pendingPin:Landmark|undefined
+const restore=get<HTMLButtonElement>('restore'),lensScale=get('lens-scale')
+let lensTimer=0
+function quiet(on:boolean){
+  restore.hidden=!on
+  game.classList.toggle('unframed',on)
+  toast.hidden=lensScale.hidden=true
+  game.focus({preventScroll:true})
+  needsDraw=true
+}
+function zoom(factor:number){
+  if(flat||!view)return false
+  const scale=view.dolly(factor)
+  needsDraw=true
+  clearTimeout(lensTimer)
+  if(restore.hidden){
+    lensScale.textContent=scale.toFixed(1)+' ×'
+    lensScale.hidden=false
+    lensTimer=window.setTimeout(()=>{lensScale.hidden=true},780)
+  }
+  return true
+}
 let flat=params.get('mode')==='map',paperOnly=flat,loading=true,paused=false,visible=true
 let toastTimer=0,lastTime=0,lastDraw=0,lastSave=0,skipTimer=0,hintTimer=0
 let nearby:Landmark|undefined,active:Landmark|undefined,lastArrival:Landmark|undefined
@@ -383,6 +404,9 @@ function updateHUD(){
 
 async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
   if(!loading&&!home)persist()
+  if(!restore.hidden)quiet(false)
+  lensScale.hidden=true
+  pendingPin=pin
   leaveFinder();disposeStudio();input.reset();sheet.close();active=undefined;knownDialog='';game.dataset.dialog=''
   build?.abort()
   if(land!=='river'||home){trip=undefined;afterDock=undefined;lastPier=undefined}
@@ -431,6 +455,7 @@ async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
   if(!flat)flatStage.replaceChildren()
   initHUD()
   if(pin&&pin.land===land)guide(pin)
+  pendingPin=undefined
   updateHUD()
   loading=false;splash.hidden=true;lastTime=lastDraw=performance.now();needsDraw=false
   game.focus({preventScroll:true})
@@ -474,7 +499,19 @@ function interact(){
 }
 async function act(name:string){
   if(loading&&name!=='flat')return
+  if(!restore.hidden&&!['eyes','zoom-reset','quiet'].includes(name)){
+    quiet(false)
+    if(name==='cancel')return
+  }
   switch(name){
+    case 'quiet':
+      if(flat)break
+      if(sheet.open)closeSheet()
+      quiet(restore.hidden)
+      break
+    case 'zoom-reset':
+      if(sheet.open)closeSheet()
+      zoom(0);break
     case 'close':closeSheet();break
     case 'camera':takePhoto();break
     case 'collect':await collectPhoto();break
@@ -543,7 +580,7 @@ async function act(name:string){
     case 'flat':
     case 'three':
       paperOnly=name==='flat'
-      await enter(walker.land,undefined,paperOnly);break
+      await enter(walker.land,loading?pendingPin:walker.target,paperOnly);break
     case 'home':await enter(walker.land,undefined,flat,true);persist();break
     case 'confirm':
       if(knownDialog==='reset'){progress.clear();await enter('river',undefined,flat,true);message('已回到江南渡口')}
@@ -552,7 +589,7 @@ async function act(name:string){
   }
 }
 const input=controls(game,{
-  allowed:enabled,
+  allowed:enabled,zoom,
   step(){if(enabled())step(performance.now())},
   turn(dx,dy){if(!flat){(trip||walker).turn(dx,dy);needsDraw=true;hideTips()}},
   manual(){if(walker.target)resumePin=walker.target;walker.cancel();hideTips();needsDraw=true},
@@ -660,7 +697,7 @@ function loop(){
     const frameTime=lastDraw?Math.min((ms-lastDraw)*.001,.34):0
     lastDraw=ms
     const reframing=view?.settling()
-    view?.draw(walker,frameTime,false,trip,progress.data.pier,moving)
+    view?.draw(walker,frameTime,false,trip,progress.data.pier,moving||!lensScale.hidden)
     if(moving||settled||needsDraw||reframing)updateHUD()
     needsDraw=false
     if(settled||ms-lastSave>1800&&(moving||Math.abs((progress.data.saved[walker.land]?.yaw??-10)-walker.yaw)>.01)){
