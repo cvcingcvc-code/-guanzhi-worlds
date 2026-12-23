@@ -1,14 +1,15 @@
 import {
-  AdditiveBlending,BufferGeometry,CanvasTexture,ClampToEdgeWrapping,DoubleSide,Float32BufferAttribute,Group,
-  LinearFilter,Material,Mesh,MeshBasicMaterial,PerspectiveCamera,PlaneGeometry,Points,Raycaster,
+  AdditiveBlending,BufferGeometry,CanvasTexture,Float32BufferAttribute,Group,
+  Material,Mesh,MeshBasicMaterial,PerspectiveCamera,PlaneGeometry,Points,Raycaster,
   Scene,ShaderMaterial,Sprite,SpriteMaterial,SRGBColorSpace,Texture,Vector2,Vector3,WebGLRenderer
 } from 'three'
-import {Kit,type V,type Sign,seeded,studyModel} from './kit'
+import {Kit,type Sign,seeded,studyModel} from './kit'
 import {lighting,stream} from './light'
 import {traveller} from './wanderer'
+import {followBoat,docks,type Pier,type Skiff} from './boat'
 import {riverStage} from './river'
 import {palaceStage} from './palace'
-import {type Land,type Point,type Landmark,clamp,floor,walkable,props,bridges,distance,blend} from './places'
+import {type Land,type Point,floor,walkable,props,bridges,blend} from './places'
 import {type Walker} from './navigation'
 
 function decal(spec:Sign){
@@ -38,6 +39,18 @@ function halo(){
   for(const [pos,a] of [[0,.93],[.15,.48],[.36,.185],[.65,.047],[1,0]])g.addColorStop(pos,`rgba(255,255,255,${a})`)
   ctx.fillStyle=g;ctx.fillRect(0,0,96,96)
   return new CanvasTexture(c)
+}
+function fromBoat(camera:PerspectiveCamera,v:Skiff,time:number){
+  const bob=.024*Math.sin(time*1.57)
+  if(v.eyes){
+    const seat=v.way>0?-2.36:1.68
+    camera.position.set(v.x-Math.sin(v.course)*seat,1.423+bob,v.z+Math.cos(v.course)*seat)
+    camera.rotation.set(-v.pitch,-v.yaw,.007*Math.sin(time*1.38),'YXZ')
+    return
+  }
+  const {ex,ey,ez,x,y,z}=followBoat(v,camera.aspect,bob)
+  camera.position.set(ex,ey,ez)
+  camera.lookAt(x,y,z)
 }
 function weather(winter:boolean){
   const g=new BufferGeometry(),r=seeded(53)
@@ -93,6 +106,10 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,signal:Abort
   const context=canvas.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance'})
   if(!context)throw Error('WebGL 2 unavailable')
   const renderer=new WebGLRenderer({canvas,context,alpha:false})
+  renderer.debug.onShaderError=(gl,program,vs,fs)=>{
+    console.error('Unable to render this stage',gl.getProgramInfoLog(program),gl.getShaderInfoLog(vs),gl.getShaderInfoLog(fs))
+    throw Error('Shader compilation failed')
+  }
   const stage=new Scene(),camera=new PerspectiveCamera(53,1,.065,158)
   const sun=lighting(land,small)
   const kit=new Kit(sun.surface)
@@ -110,35 +127,38 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,signal:Abort
       kit.group.add(model)
     }else{
       riverStage(kit)
-      model.position.set(-3.38,-.631,11.62)
-      kit.glow(-4.224,1.12,8.96,2.36)
     }
     kit.finish()
     stage.add(kit.group)
     sun.bake(renderer,stage)
-    if(river)stage.add(river.mesh,model)
+    const boat=new Group()
+    if(river){model.position.set(0,0,0);boat.add(model);stage.add(river.mesh,boat)}
     stage.add(sun.vault)
     for(const sign of kit.signs)stage.add(decal(sign))
     const glows=new Group(),map=halo()
-    const lamps:Vector3[]=[]
+    sun.light(kit.glows)
+    if(river){
+      const cabin=new Sprite(new SpriteMaterial({map,blending:AdditiveBlending,color:0xff9a43,opacity:.83,transparent:true,depthWrite:false}))
+      cabin.position.set(-.844,1.74,-2.666);cabin.scale.setScalar(2.34);boat.add(cabin)
+    }
     for(const light of kit.glows){
       const spot=new Sprite(new SpriteMaterial({map,blending:AdditiveBlending,color:light.color,opacity:.66,
         transparent:true,depthWrite:false,sizeAttenuation:true}))
       spot.position.set(...light.position);spot.scale.setScalar(light.scale)
-      glows.add(spot);lamps.push(spot.position)
+      glows.add(spot)
     }
     stage.add(glows)
-    const char=traveller(sun.surface),flakes=weather(winter)
+    const char=traveller(sun.surface),flakes=weather(true)
     stage.add(char.root,flakes)
     const ray=new Raycaster(),vector=new Vector3(),tgt=new Vector3()
     let frameBlend=0,settling=true
     let width=0,height=0,arm=6,pitch=0,yaw=0,time=0,currentPixel=1,ratio=1
     let yaw0=10,pitch0=10,lastMirror=-1,frame=0,lastX=0,lastZ=0
-    let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
-    let slow=0, fast=0,low=false,late=0
-    function resolution(){
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+    let slow=0, fast=0,low=false,late=0,wasMoving=false,restored=false
+    function resolution(full=false){
       const px=Math.min(devicePixelRatio||1,1.7,Math.sqrt((small?1100000:2180000)/(width*height)))
-      currentPixel=Math.max(.42,px*ratio)
+      currentPixel=Math.max(.42,px*(full?1:ratio))
       renderer.setPixelRatio(currentPixel);renderer.setSize(width,height,false)
       flakes.material.uniforms.scale.value=height*currentPixel/680
     }
@@ -146,13 +166,15 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,signal:Abort
       width=Math.max(1,canvas.clientWidth);height=Math.max(1,canvas.clientHeight)
       camera.aspect=width/height;camera.fov=width/height<.78?67:59
       camera.updateProjectionMatrix();resolution()
-      lastMirror=-1
+      lastMirror=-1;restored=false
     }
     resize()
-    const draw=(w:Walker,dt:number,still=false)=>{
+    const draw=(w:Walker,dt:number,still=false,v?:Skiff,pier:Pier='boat',moving=false)=>{
       if(width!==canvas.clientWidth||height!==canvas.clientHeight)resize()
-      if(!still&&!reduced)time+=Math.min(dt,.1)
-      if(!still&&dt>0){
+      if(!still&&!reduced.matches)time+=Math.min(dt,.1)
+      if(!still&&moving&&wasMoving&&dt>0){
+        // Idle animation is intentionally capped at 20 Hz. Only sample continuous
+        // input when adapting quality so that the cap, menus and pauses are not GPU stalls.
         if(dt>.046)slow++;else if(dt<.022)fast++
         late=dt>.115?late+1:0
         if(late===3&&ratio>.62){ratio=.62;low=true;resolution()}
@@ -162,45 +184,69 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,signal:Abort
           low=ratio<.74;fast=slow=0
         }
       }
-      yaw=w.yaw;pitch=w.pitch
-      const follow=camera.aspect<.83?5.12:5.71
-      const pose=w.framed&&!w.eyes?1:0
-      frameBlend=dt>0?blend(frameBlend,pose,7,Math.min(.19,dt)):pose
-      const reach=follow+(3.94-follow)*frameBlend
-      const fwdX=Math.sin(yaw),fwdZ=-Math.cos(yaw)
-      const dx=-fwdX*Math.cos(pitch),dy=Math.sin(pitch),dz=-fwdZ*Math.cos(pitch)
-      const shoulder=(camera.aspect<.83?.49:.65)*frameBlend
-      tgt.set(w.x+shoulder*Math.cos(yaw),w.y+(winter?1.611:1.488)-.12*frameBlend,w.z+shoulder*Math.sin(yaw))
-      let clear=reach
-      for(let t=.15;t<=reach;t+=.12){
-        const x=tgt.x+dx*t,z=tgt.z+dz*t,y=tgt.y+dy*t
-        if(!inside(land,x,y,z)||props[land].some(o=>o.kind!=='table'&&o.kind!=='basket'&&
-          y<floor(land,o.x,o.z)+(o.kind==='lamp'?2.49:3.62)&&Math.hypot(o.x-x,o.z-z)<Math.min(o.r+.1,.48))){
-          clear=Math.max(.01,t-.21);break
-        }
+      if(moving&&restored){restored=false;resolution()}
+      if(reduced.matches&&!moving&&!restored&&ratio<1){
+        restored=true;resolution(true);lastMirror=-1
       }
-      arm=dt?Math.min(clear,blend(arm,clear,8,dt)):clear
-      settling=Math.abs(arm-clear)>.01||Math.abs(frameBlend-pose)>.01
-      const eyes=w.eyes||arm<1.95
-      camera.position.copy(tgt)
-      if(eyes){
-        camera.position.y=w.y+1.596
-        pitch=w.eyes?pitch:pitch*.42
-      }else camera.position.addScaledVector(vector.set(dx,dy,dz),arm)
-      camera.rotation.set(-pitch,-yaw,0,'YXZ')
+      wasMoving=moving
+      const pos=v||docks[pier]
+      const aft=!!v,night=+aft,u=sun.uniforms
+      if(u.night.value!==night)lastMirror=-1
+      u.night.value=night;u.rowing.value=v?.power||0
+      u.ferry.value.set(pos.x,pos.z,v?.course||0)
+      u.stroke.value=v?Math.sin(v.phase)*v.power*.19:0
+      boat.position.set(pos.x,-.617+.024*Math.sin(time*1.57),pos.z)
+      boat.rotation.set(0,-(v?.course||0),.012*Math.sin(time*1.38),'YXZ')
+      flakes.geometry.setDrawRange(0,winter||aft?2270:205)
+      flakes.material.uniforms.snow.value=+(winter||aft)
+      if(v){
+        if(char.root.parent!==boat)boat.add(char.root)
+        char.scull(time,u.stroke.value,v.power)
+        fromBoat(camera,v,time)
+        u.hero.value.set(v.x,.46,v.z+1.12)
+        yaw=v.yaw;pitch=v.pitch;settling=false
+      }else{
+        if(char.root.parent!==stage)stage.add(char.root)
+        yaw=w.yaw;pitch=w.pitch
+        const follow=camera.aspect<.83?5.12:5.71
+        const pose=w.framed&&!w.eyes?1:0
+        frameBlend=dt>0?blend(frameBlend,pose,7,Math.min(.19,dt)):pose
+        const tea=w.arrived?.id==='tea'
+        const framingDistance=tea?3.34:3.94
+        const reach=follow+(framingDistance-follow)*frameBlend
+        const fwdX=Math.sin(yaw),fwdZ=-Math.cos(yaw)
+        const dx=-fwdX*Math.cos(pitch),dy=Math.sin(pitch),dz=-fwdZ*Math.cos(pitch)
+        const shoulder=(camera.aspect<.83?tea?.39:.49:tea?.55:.65)*frameBlend
+        tgt.set(w.x+shoulder*Math.cos(yaw),w.y+(winter?1.611:1.488)-.12*frameBlend,w.z+shoulder*Math.sin(yaw))
+        let clear=reach
+        for(let t=.15;t<=reach;t+=.12){
+          const x=tgt.x+dx*t,z=tgt.z+dz*t,y=tgt.y+dy*t
+          if(!inside(land,x,y,z)||props[land].some(o=>o.kind!=='table'&&o.kind!=='basket'&&
+            y<floor(land,o.x,o.z)+(o.kind==='lamp'?2.49:3.62)&&Math.hypot(o.x-x,o.z-z)<Math.min(o.r+.1,.48))){
+            clear=Math.max(.01,t-.21);break
+          }
+        }
+        arm=dt?Math.min(clear,blend(arm,clear,8,dt)):clear
+        settling=Math.abs(arm-clear)>.01||Math.abs(frameBlend-pose)>.01
+        const eyes=w.eyes||arm<1.95
+        camera.position.copy(tgt)
+        if(eyes){
+          camera.position.y=w.y+1.596
+          pitch=w.eyes?pitch:pitch*.42
+        }else camera.position.addScaledVector(vector.set(dx,dy,dz),arm)
+        camera.rotation.set(-pitch,-yaw,0,'YXZ')
+        char.animate(w,time,eyes)
+        u.hero.value.set(w.x,w.y,w.z)
+      }
       camera.updateMatrixWorld()
-      char.animate(w,time,eyes)
-      sun.uniforms.clock.value=time;sun.uniforms.hero.value.set(w.x,w.y,w.z)
+      u.clock.value=time
       flakes.material.uniforms.clock.value=time
-      lamps.sort((a,b)=>a.distanceToSquared(camera.position)-b.distanceToSquared(camera.position))
-      sun.uniforms.lights.value.forEach((p,i)=>p.copy(lamps[i]))
       if(river){
-        model.position.y=-.617+.024*Math.sin(time*1.57)
-        model.rotation.z=.012*Math.sin(time*1.38)
-        const moved=Math.abs(yaw-yaw0)+Math.abs(pitch-pitch0)+.12*(Math.abs(w.x-lastX)+Math.abs(w.z-lastZ))
+        const focal=v||w
+        const moved=Math.abs(yaw-yaw0)+Math.abs(pitch-pitch0)+.12*(Math.abs(focal.x-lastX)+Math.abs(focal.z-lastZ))
         if(lastMirror<0||moved>(low?.108:.043)||time-lastMirror>(low?.51:.16)){
           flakes.visible=false;river.draw(renderer,stage,camera);flakes.visible=true
-          yaw0=yaw;pitch0=pitch;lastMirror=time;lastX=w.x;lastZ=w.z
+          yaw0=yaw;pitch0=pitch;lastMirror=time;lastX=focal.x;lastZ=focal.z
         }
       }
       renderer.render(stage,camera)
@@ -219,7 +265,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,signal:Abort
         if(h<floor(land,a,b)&&walkable(land,a,b))return {x:a,z:b}
       }
     }
-    return {draw,project,ground,dispose,resize,animating:()=>!reduced||settling}
+    return {draw,project,ground,dispose,resize,animating:()=>!reduced.matches||settling}
   }catch(err){dispose();throw err}
 }
 export type View=Awaited<ReturnType<typeof createView>>

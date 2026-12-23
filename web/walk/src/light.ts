@@ -1,9 +1,10 @@
 import {
   DataTexture,DoubleSide,LinearFilter,LinearMipmapLinearFilter,Matrix4,Mesh,MeshDepthMaterial,OrthographicCamera,
   PlaneGeometry,RepeatWrapping,RGBAFormat,Scene,ShaderMaterial,SphereGeometry,Vector3,DepthTexture,WebGLRenderTarget,
-  type WebGLRenderer, type Camera,PerspectiveCamera,NoBlending,BackSide,Group
+  type WebGLRenderer,PerspectiveCamera,NoBlending,BackSide
 } from 'three'
 import {seeded} from './kit'
+import {illumination} from './field'
 import {type Land} from './places'
 
 /** Tiling, deterministic multi-scale noise. Shader colours are authored in display space. */
@@ -40,6 +41,9 @@ uniform float clock;
 uniform float winter;
 uniform vec3 sun;
 uniform vec3 haze;
+uniform float night;
+uniform vec3 ferry;
+uniform float rowing;
 varying vec3 wp;
 float air(float d){
   return min(.98,1.-exp(-pow(max(d-3.,0.)*(.023-.006*winter),1.63)));
@@ -53,11 +57,18 @@ attribute vec4 ink;
 varying vec3 wp,norm,c;
 varying float surface;
 uniform float clock;
+uniform float stroke;
 void main(){
   c=ink.rgb;
   surface=ink.a*255.;
   norm=normalize(mat3(modelMatrix)*normal);
-  vec4 p=modelMatrix*vec4(position,1.);
+  vec3 localPosition=position;
+  if(abs(surface-10.)<.5){
+    vec2 hinge=vec2(-.15,1.76);
+    mat2 wheel=mat2(cos(stroke),sin(stroke),-sin(stroke),cos(stroke));
+    localPosition.xz=hinge+wheel*(localPosition.xz-hinge);
+  }
+  vec4 p=modelMatrix*vec4(localPosition,1.);
   if(abs(surface-4.)<.5)p.x+=.037*sin(clock*1.7+p.z+p.x+p.y);
   wp=p.xyz;
   gl_Position=projectionMatrix*viewMatrix*p;
@@ -69,8 +80,7 @@ uniform sampler2D shade;
 uniform mat4 sunlight;
 uniform float texel;
 uniform vec3 hero;
-uniform vec3 lights[8];
-uniform float night;
+uniform sampler2D field;
 uniform float shadowOn;
 float shadeAt(vec3 p,vec3 n){
   vec3 q=(sunlight*vec4(p+n*.021,1.)).xyz*.5+.5;
@@ -99,7 +109,7 @@ void main(){
   vec3 color=c;
   float grainy=(g.r-.5)*.19+(g.g-.5)*.19+(small.b-.5)*.21;
   float glint=.025;
-  if(mat==1.){
+  if(mat==1.||mat==10.){
     float streak=texture2D(grain,uv*vec2(3.7,.157)+.021*small.g).g;
     grainy+=(streak-.5)*.33;
     glint=.062;
@@ -121,28 +131,42 @@ void main(){
     float damp=smoothstep(.41,.66,g.r+.1*(g.g-.5));
     color*=1.-.243*damp;glint=.12+.224*damp;
   }
-  vec3 sky=mix(vec3(.436,.558,.641),vec3(.413,.536,.708),winter);
+  vec3 sky=mix(vec3(.372,.483,.568),vec3(.409,.512,.683),winter);
   vec3 ambient=sky*(.714+.46*up)+vec3(.066,.038,.026)*(1.-up);
   vec3 day=vec3(.703,.542,.331)*(.34+.66*diffuse)*directLight;
   if(mat==3.)day=vec3(.29,.253,.188)*directLight;
-  float pool=0.;
-  for(int i=0;i<8;i++){
-    vec3 l=lights[i]-wp;
-    float d2=dot(l,l);
-    pool+=max(0.,1.-d2*.077)*(.22+.78*max(0.,dot(n,normalize(l))))/(.8+d2);
-  }
+  vec4 local=texture2D(field,(wp.xz+.12*n.xz)/64.+.5);
+  float foot=mix(.68,.25+1.68*clamp((-wp.z-8.)/4.8,0.,1.),winter);
+  float alt=max(0.,wp.y-foot);
+  float pool=mix(mix(local.g,local.b,smoothstep(0.,1.78,alt)),local.a,smoothstep(1.78,4.23,alt));
+  pool*=1.-smoothstep(4.6,7.4,alt);
+  float occlusion=1.-local.r*.596*(1.-smoothstep(.12,1.38,alt));
   vec3 hand=hero+vec3(.04,.84,-.16)-wp;
   float self=1.-smoothstep(.15,1.65,length(hand));
   float under=exp(-dot((wp.xz-hero.xz)*vec2(2.48,2.12),(wp.xz-hero.xz)*vec2(2.48,2.12)));
-  float contact=(1.-.68*under*step(wp.y,hero.y+.13));
-  vec3 lamplight=vec3(1.,.435,.123)*(pool*.84+self*.29);
+  vec2 shadowDir=normalize(sun.xz);
+  vec2 rel=wp.xz-hero.xz;
+  float along=-dot(rel,shadowDir),across=abs(dot(rel,vec2(shadowDir.y,-shadowDir.x)));
+  float silhouette=(1.-smoothstep(.11,.32+along*.071,across))*smoothstep(-.19,.12,along)*(1.-smoothstep(1.65,2.31,along));
+  float contact=(1.-(.63*under+.37*silhouette*directLight)*step(wp.y,hero.y+.13))*occlusion;
+  vec2 point=wp.xz-ferry.xy;
+  point=mat2(cos(ferry.z),-sin(ferry.z),sin(ferry.z),cos(ferry.z))*point;
+  vec3 relLamp=vec3(point.x+.844,wp.y-1.125,point.y+2.655);
+  float boatLight=(1.-winter)*max(0.,1.-length(relLamp)*.455);
+  vec3 lamplight=vec3(1.,.435,.123)*(pool*.74+self*.19+boatLight*boatLight*1.42);
+  ambient*=mix(vec3(1.),vec3(.501,.649,.942),night);
+  day*=mix(vec3(1.),vec3(.206,.337,.683),night);
+  lamplight*=1.+night*.38;
   if(mat==5.)ambient+=vec3(.034,.042,.044);
   color*=max(vec3(.06),ambient+day+lamplight)*contact*(1.+grainy);
+  color=mix(color,color*(1.06+.33*(color-.5)),.52);
+  color+=vec3(.029,.05,.061)*max(0.,1.-dot(color,vec3(.68)));
   float spec=pow(max(0.,dot(reflect(-sun,n),view)),38.);
   color+=glint*(spec*directLight*vec3(1.,.775,.46)+pow(1.-facing,4.)*vec3(.69,.787,.85));
-  if(mat==2.)color=c*(1.06+.052*sin(clock*4.+wp.z))+.13*vec3(1.,.71,.18);
-  float fog=air(dist);
+  if(mat==2.)color=c*(.92+.13*facing+.041*sin(clock*4.+wp.z))+.095*vec3(1.,.71,.18);
+  float fog=air(dist)*(1.-.117*night);
   vec3 mist=haze+vec3(.095,.063,.025)*smoothstep(1.,13.,wp.y);
+  mist=mix(mist,vec3(.137,.246,.342)+vec3(.012,.036,.093)*smoothstep(2.,12.,wp.y),night);
   color=mix(color,mist,fog);
   color+=.014*(hash(gl_FragCoord.xy)-.5);
   gl_FragColor=vec4(color,1.);
@@ -168,6 +192,11 @@ void main(){
   sky=mix(sky,vec3(.996,.906,.785),.57*smoothstep(.49,.889,cloud));
   sky+=vec3(1.,.7,.38)*pow(s,19.)*.38+vec3(.93,.83,.73)*smoothstep(.99895,.9991,s);
   sky=mix(haze,sky,smoothstep(-.092,.139,v.y));
+  vec3 nightSky=mix(vec3(.18,.295,.377),vec3(.035,.094,.188),smoothstep(.08,.65,h));
+  nightSky+=vec3(.12,.161,.189)*(cloud-.45);
+  float moon=max(0.,dot(v,normalize(vec3(-.044,.319,-1.))));
+  nightSky+=vec3(.49,.58,.661)*pow(moon,53.)+vec3(.87,.857,.777)*smoothstep(.99878,.99887,moon);
+  sky=mix(sky,nightSky,night);
   gl_FragColor=vec4(sky+.016*(hash(gl_FragCoord.xy)-.5),1.);
 }`
 export function lighting(land:Land,small:boolean){
@@ -178,12 +207,14 @@ export function lighting(land:Land,small:boolean){
   const ortho=new OrthographicCamera(-32,32,32,-32,.1,123)
   ortho.position.copy(sun).multiplyScalar(57)
   ortho.lookAt(0,0,0);ortho.updateMatrixWorld()
+  const field=illumination(land)
   const uniforms={
+    night:{value:0},ferry:{value:new Vector3(-3.38,11.62,0)},rowing:{value:0},stroke:{value:0},
     grain:{value:grain},clock:{value:0},winter:{value:+winter},
     sun:{value:sun},haze:{value:winter?new Vector3(.67,.763,.842):new Vector3(.586,.699,.711)},
     shade:{value:target.depthTexture},texel:{value:1/target.width},shadowOn:{value:1},
     sunlight:{value:new Matrix4().multiplyMatrices(ortho.projectionMatrix,ortho.matrixWorldInverse)},
-    hero:{value:new Vector3()},lights:{value:Array.from({length:8},()=>new Vector3(100,0,100))}
+    hero:{value:new Vector3()},field:{value:field.map}
   }
   const surface=new ShaderMaterial({vertexShader:bodyVertex,fragmentShader:bodyFrag,uniforms,side:DoubleSide})
   function bake(renderer:WebGLRenderer,stage:Scene){
@@ -196,8 +227,8 @@ export function lighting(land:Land,small:boolean){
     vertexShader:skyVertex,fragmentShader:skyFrag,uniforms,side:BackSide,depthWrite:false
   }))
   vault.frustumCulled=false;vault.renderOrder=8
-  function dispose(){target.dispose();grain.dispose()}
-  return {surface,bake,uniforms,vault,dispose}
+  function dispose(){target.dispose();grain.dispose();field.map.dispose()}
+  return {surface,bake,uniforms,vault,dispose,light:field.build}
 }
 
 const waterVertex=`
@@ -226,11 +257,18 @@ void main(){
   vec3 c=mix(canal,ref*vec3(.8,.92,.926),fres);
   float foam=pow(max(0.,1.-abs(abs(wp.x)-4.95)),7.);
   c+=vec3(.092,.124,.105)*foam;
-  vec3 L=vec3(-4.302,.82,9.024)-wp;
+  mat2 rot=mat2(cos(ferry.z),sin(ferry.z),-sin(ferry.z),cos(ferry.z));
+  vec2 lamp=ferry.xy+rot*vec2(-.844,-2.655);
+  vec3 L=vec3(lamp.x,1.12,lamp.y)-wp;
   float shine=pow(max(0.,dot(normalize(vec3(ripple.x*5.,1.,ripple.y*6.)),normalize(normalize(L)+v))),19.);
   c+=vec3(1.,.57,.193)*shine*2.2/(1.+length(L)*.29);
   c+=vec3(.34,.143,.027)*pow(max(0.,ref.r-ref.b),1.24);
-  gl_FragColor=vec4(mix(c,haze,air(d)*.62),1.);
+  vec2 hull=transpose(rot)*(wp.xz-ferry.xy);
+  float edge=abs(hull.x)-(.83+smoothstep(.12,6.5,abs(hull.y))*1.6);
+  float froth=exp(-4.64*abs(edge+ripple.x*4.))*(1.-smoothstep(2.,7.9,abs(hull.y)))*rowing;
+  c+=vec3(.221,.341,.369)*froth;
+  c+=vec3(.239,.335,.357)*night*pow(max(0.,1.-abs(wp.x+st.y*.046+ripple.x*25.)*.326),4.)*smoothstep(2.,14.,d);
+  gl_FragColor=vec4(mix(c,mix(haze,vec3(.117,.197,.253),night),air(d)*.62),1.);
 }`
 export function stream(uniforms:ReturnType<typeof lighting>['uniforms'],small:boolean){
   const rt=new WebGLRenderTarget(small?384:704,small?384:416)

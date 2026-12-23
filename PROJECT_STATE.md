@@ -1,6 +1,6 @@
 # 观止·山河 · V3.0 接续点
 
-**2026-12-23 · 新分支 `codex/wenjing-story-walk`**　[山河行记](docs/walk.md)为另行开发的双景漫游游戏。已在 Chromium 触屏模拟中走完十处，保留[构图对照](evidence/walk/)。本轮为开发自验，未合并主线，未获用户验收。原作品入口和工程不变。
+**2026-12-23 · 新分支 `codex/wenjing-story-walk`**　[山河行记](docs/walk.md)是独立的双景漫游游戏，[草稿 PR #2](https://github.com/cvcingcvc-code/-guanzhi-worlds/pull/2)。已有两境步行、十篇古籍故事、集印与网页嵌入示例。新增可实际操作的雪夜行舟、听钟和击缶。已在 Chromium 触屏模拟中走完十处，保留[实图和测量记录](docs/walk-review.md)、[三分钟演示](docs/walk-demo.md)。本轮为开发自验，未合并主线，未获用户验收。原作品入口和工程不变。
 
 2026-12-16 · P3 至 P9 的两景成片、工程、网页与毕业材料已完成云端自验。用户确认了 S05 的皇城方向，成片尚未由用户验收。[PR #1](https://github.com/cvcingcvc-code/-guanzhi-worlds/pull/1) · [长期规则](AGENTS.md) · [历次修改与反馈](docs/roadmap.md) · [上一版详细进度](https://github.com/cvcingcvc-code/-guanzhi-worlds/blob/8c420bb26b48f57a3239590881685a6cb272eeae/PROJECT_STATE.md)
 

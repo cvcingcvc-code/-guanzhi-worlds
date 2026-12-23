@@ -15,6 +15,7 @@ try{
   const scenes=(process.env.SCENE||'river snow').split(' ')
   const page=await browser.newPage({viewport:{width,height},isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'})
   const errors=diagnostics(page)
+  page.setDefaultTimeout(60000)
   const start=Date.now()
   const log=(...a)=>console.log(Math.round((Date.now()-start)/100)/10,...a)
   const screenshot=async id=>{if(!process.env.NOSHOTS)await page.screenshot({path:out+'/'+id+'.jpg',quality:92})}

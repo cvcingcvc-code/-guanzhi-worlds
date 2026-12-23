@@ -4,6 +4,7 @@ import {Progress} from './progress'
 import {stories} from './stories'
 import {icon} from './icons'
 import {atlas} from './atlas'
+import {type Skiff} from './boat'
 
 const cover=(land:Land)=>land==='river'?'stern':'axis'
 const describe=(land:Land)=>land==='river'?'乌篷穿水巷，听雨过石桥。':'沿御道踏雪，至红墙寻梅。'
@@ -25,20 +26,20 @@ export function worlds(w:Walker,p:Progress){
     <div class="foot-actions">${secondary('看看玩法','options','help')}${secondary('返回游境','close','eye')}</div>
   </div>`
 }
-export function itinerary(w:Walker,p:Progress){
+export function itinerary(w:Walker,p:Progress,trip?:Skiff){
   const land=w.land
   return `<div class="pad">
     ${prefix(lands[land].label+' · '+lands[land].sub)}${heading('游览图')}
     <div class="itinerary">
-      <div class="mapbox">${atlas(land,p)}
+      <div class="mapbox">${atlas(land,p,false,trip)}
         <div class="map-legend"><span>你的位置</span><span>未阅</span><span>已集印</span></div>
       </div>
       <div class="stop-list">
-        <p class="caption">选一处自动步行，随时可接手。</p>
+        <p class="caption">${trip?'选岸上地点将先靠岸，再步行。':'选一处自动步行，随时可接手。'}</p>
         ${landmarks[land].map((s,i)=>`<button data-go="${s.id}" class="map-row ${p.has(s.id)?'collected':''}">
           <span class="number">${i+1}</span>
           <span><b>${s.name}</b><small>${s.hint}</small></span>
-          <small>${distance(w,s.pos)<=s.reach?'附近':Math.round(distance(w,s.pos))+' m'}</small>
+          <small>${distance(trip||w,s.pos)<=s.reach?'附近':Math.round(distance(trip||w,s.pos))+' m'}</small>
         </button>`).join('')}
       </div>
     </div>
@@ -67,16 +68,20 @@ export function journal(land:Land,p:Progress){
     <p class="caption">${p.local?'行记保存在当前浏览器。更换设备或清理浏览数据会失去进度。':'当前浏览器禁止存储。关闭此页将失去本次进度。'}</p>
   </div>`
 }
-export function story(pin:Landmark,p:Progress,choice?:number,review=false,fresh=false){
+export function story(pin:Landmark,p:Progress,choice?:number,review=false,fresh=false,sailing=false){
   const s=stories[pin.id],answer=review||choice!==undefined
   const count=p.total(pin.land),complete=count===5
+  const afloat=sailing&&pin.id==='bell'
+  const pier=pin.id==='boat'||pin.id==='canal'
+  const sound=pin.id==='bell'?'听一声钟':pin.id==='drum'?'击一次缶':''
   return `<div class="tale">
     <div class="story-art" style="background-image:url(./art/${s.art}.webp)">
       <div><span class="tag">${s.period}　·　${s.genre}</span>${heading(s.title)}</div>
       <span class="art-place">${lands[pin.land].label} · ${pin.name}</span>
     </div>
     <div class="story-text">
-      ${!answer||review?`<p class="prose">${s.lead}</p>`:''}
+      ${!answer||review?`<p class="prose">${afloat&&s.onWater?s.onWater:s.lead}</p>`:''}
+      ${sound?`<button class="listen" data-do="listen">${icon('audio')}<span>${sound}</span><small aria-live="polite">模拟音效</small></button>`:''}
       ${!answer?`<h3>${s.ask}</h3>
         <div class="choices">${s.answers.map((v,i)=>`<button data-choice="${i}"><i>${i?'乙':'甲'}</i><span>${v}</span></button>`).join('')}</div>
         <button class="plain" data-choice="2">直接读原文与结局 </button>
@@ -93,29 +98,33 @@ export function story(pin:Landmark,p:Progress,choice?:number,review=false,fresh=
         </details>
         <div class="observation">${icon('eye')}<p>${s.observe}</p></div>
         <p class="stamp-line">${fresh?'已收入行记':'已集此印'} · ${lands[pin.land].label}　${count}/5 印${complete?'　纪念笺已解锁':''}</p>
+        ${!review&&pier&&!sailing?`<button class="boarding" data-do="board">
+          ${icon('boat')}<span><b>${pin.id===p.data.pier?'登舟看雪':'唤舟看雪'}</b><small>亲自掌橹，划过听雨桥</small></span>
+        </button>`:''}
         <div class="story-bottom">
         ${review?`<button data-journal="${pin.land}" class="secondary">行记</button>
           <button class="primary" data-go="${pin.id}">回到${pin.name} ${icon('route')}</button>`:
-          `<button class="secondary" data-do="close">继续漫游</button>${complete?
+          `<button class="secondary" data-do="close">${afloat?'在此停舟':'继续漫游'}</button>${complete?
             `<button class="primary" data-card="${pin.land}">看纪念笺 ${icon('picture')}</button>`:
-            `<button class="primary" data-do="next">去下一处 </button>`}`}
+            `<button class="primary" data-do="next">${afloat?'继续行舟':'去下一处'} </button>`}`}
         </div>
       `}
     </div>
   </div>`
 }
-export function options(w:Walker,p:Progress,flat:boolean,sound:boolean,fullscreen:boolean,canFull:boolean){
+export function options(w:Walker,p:Progress,flat:boolean,sound:boolean,fullscreen:boolean,canFull:boolean,sailing=false){
   return `<div class="pad">
     ${prefix('观止 · 山河行记')}${heading('玩法与设置')}
     <div class="manual">
       <p>${icon('route')}<span><b>走一走</b>${flat?'点图上道路行走，选印记自动前往。':'左手摇杆行走，右手拖动环看。点击地面也能走过去。'}选游览图里的地标可以自动寻路。</span></p>
       <p>${icon('star')}<span><b>读旧事</b>走近金标，点它或按探索。选一个答案，看看古书怎么记。不论选哪一项，都能获得印章。</span></p>
+      <p>${icon('boat')}<span><b>登舟看雪</b>在乌篷渡或水驿碑旁登舟。前推行舟，后拉倒划，左右调整航线。试试在听雨桥下停舟听钟。离开本境会回到岸上。</span></p>
       <p>${icon('journal')}<span><b>集五印</b>本境的五篇读完，就能在行记里生成纪念笺。点左上角的景名可去另一境。</span></p>
     </div>
-    <p class="keymap">键盘　WASD / 方向键行走，Shift 快走，Q 和 R 转向，E 探索，M 游览图，J 行记，V 切换视角，Esc 关闭或停止寻路。</p>
+    <p class="keymap">键盘　WASD / 方向键行走，Shift 快走，Q 和 R 转向，E 探索，B 舟船操作，M 游览图，J 行记，V 切换视角，Esc 关闭或停止寻路。</p>
     <div class="toggles">
       ${secondary(sound?'关闭声音':'开启声音','sound',sound?'audio':'mute')}
-      ${flat?'':secondary(w.eyes?'跟随视角':'第一人称','eyes','eye')}
+      ${flat?'':secondary(sailing?'切换船上视角':w.eyes?'跟随视角':'第一人称','eyes','eye')}
       ${secondary(flat?'重试三维游境':'轻量游览图',flat?'three':'flat','map')}
       ${canFull?secondary(fullscreen?'退出全屏':'进入全屏','fullscreen','full'):''}
       ${secondary('回到出发点','home','home')}

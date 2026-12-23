@@ -155,8 +155,10 @@ export class Walker implements Pose {
       // When a landmark comes into view, offset it from the traveller's silhouette.
       const item=this.arrived?.id
       const framing=this.framed&&!this.eyes
-      const focus=direction-(framing?(item==='boat'||item==='terrace'?.34:.597):0)
-      const lookDown=item==='rice'||item==='letter'?.395:item==='tea'||item==='drum'?.306:.141
+      // A wider angle at the tea table runs behind its entrance lantern.
+      const offset=item==='tea'?.436:item==='boat'||item==='terrace'?.34:.597
+      const focus=direction-(framing?offset:0)
+      const lookDown=item==='rice'||item==='letter'||item==='tea'?.395:item==='drum'?.306:.141
       const pitch=this.eyes?this.arrived?lookDown*.63:.049:this.arrived?lookDown:.206
       this.yaw=wrap(this.yaw+wrap(focus-this.yaw)*(1-Math.exp(-dt*5.6)))
       this.pitch=blend(this.pitch,pitch,5,dt)

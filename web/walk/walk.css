@@ -48,7 +48,7 @@ nav{display:flex;align-items:center;gap:12px}
 .beacon.near .target{background:radial-gradient(#b76d26,#643b16);width:41px;height:41px;color:white;border:1.5px solid #fff0bf;animation:call 2.88s infinite ease-out}
 .beacon.near .target svg{width:25px;height:25px;fill:#fff1b2}
 .beacon.done .target{background:#203d34e6;color:#feefc3;border-color:#e2cb95}
-.beacon.done svg{fill:none}
+.beacon.done .target svg{fill:none}
 .beacon .flag{display:none}
 .beacon.near .flag{display:flex;align-items:center;gap:8px;padding:7px 13px 9px;margin-bottom:9px;white-space:nowrap;border-radius:6px;border:1px solid #f9d9a2bd;background:linear-gradient(110deg,#1a2b26f0,#172726eb);font:700 17px/1.4 var(--serif);letter-spacing:.075em}
 .flag small{color:#ffe1a1;font:500 13px/1.15 sans-serif;padding-left:10px;border-left:1px solid #edc48d66;letter-spacing:.06em}
@@ -302,6 +302,21 @@ details a svg{width:15px}
   .journal-row .seal{width:33px;height:35px}
   .primary,.secondary{padding-inline:9px}
 }
+/* Keep the first story's two choices visible together on short phones. */
+@media(min-height:541px) and (max-height:785px) and (max-width:430px){
+  .sheet-atlas .pad{padding:16px 18px}
+  .sheet-atlas .map-row{min-height:49px;padding-block:5px}
+  .sheet-atlas .map-legend{margin-top:7px}
+  #sheet.sheet-atlas .pad h2{margin-block:4px 9px}
+  .story-art{height:123px;padding-block:14px}
+  .art-place{top:11px}
+  .story-text{padding:16px 18px}
+  .stamp-line{padding-top:11px}
+  .observation{margin:9px 0 12px}
+  blockquote{margin:9px 0 6px;padding-block:10px}
+  .story-bottom{margin-top:12px}
+  .verdict{margin-bottom:4px}
+}
 @media(max-width:342px){
   .world-select img,#head nav #book i,.world-select small{display:none}
   #book{min-width:43px}
@@ -333,6 +348,59 @@ details a svg{width:15px}
 .mapbox .walker.here{width:34px;height:34px}
 .walker.here:before,.mapbox .walker.here:before{left:calc(50% - 7px);top:-11px}
 .world-select small{font-size:12px;letter-spacing:.04em}
-@media(max-width:410px){.world-select small{letter-spacing:0}.world-select i{display:none}}
-@media(max-width:361px){.world-select small{display:none}}
+@media(max-width:410px){.world-select small{letter-spacing:0;font-size:11px}.world-select span{white-space:nowrap}}
+@media(max-width:375px){.world-select small{display:none}}
 @media(max-width:640px){.sheet-atlas .foot-actions{margin-top:13px}.mapbox .atlas{width:clamp(198px,calc(100dvh - 590px),285px);max-width:100%}}
+
+/* Snow-night crossing. Keep rowing and landing available under one thumb. */
+.boarding{width:100%;justify-content:flex-start;gap:17px;text-align:left;color:#fff6dd;margin-top:14px;padding:12px 17px;border-radius:9px;background:linear-gradient(95deg,#0e2a34 10%,#173745db 46%,#17242a42),url(./art/stern.webp) center 64%/cover;box-shadow:inset 0 0 0 1px #f7d78562}
+@media(min-height:541px) and (max-height:785px) and (max-width:430px){
+  .boarding{margin-top:10px;padding:9px 15px}
+}
+.boarding svg{width:32px;height:32px;color:#ffd382}
+.boarding b,.boarding small{display:block}
+.boarding b{font:600 17px var(--serif);letter-spacing:.09em}
+.boarding small{font-size:13px;color:#fff1cf}
+#board{height:46px;border-radius:25px;gap:7px;padding:0 15px;font-size:15px;letter-spacing:.04em;background:#122724d9;color:#ffe1a4;box-shadow:0 2px 12px #1d1d1740;border:1px solid #efd3a480;backdrop-filter:blur(9px)}
+#board svg{width:21px;height:21px}
+#voyage{position:absolute;top:calc(var(--top) + 66px);left:max(var(--pad),env(safe-area-inset-left));padding:6px 13px;pointer-events:none;border-radius:5px;display:flex;align-items:center;gap:12px;font:600 15px/1.6 var(--serif);background:#122232b8;border-left:2px solid #ffe0a5;color:var(--gold)}
+#leg{color:#fff4d6;font:400 14px system-ui}
+.sailing #compass{visibility:hidden}
+.sailing #route{top:var(--top)}
+@media(min-width:877px) and (pointer:fine){.sailing #act{min-width:148px}}
+#game.sailing[data-boat=bridge] #voyage{visibility:hidden}
+@media(max-width:876px),(pointer:coarse){
+  #board{padding:0;border-radius:50%;gap:0;flex-direction:column;width:53px;height:53px;font-size:13px}
+  .quick{gap:9px}
+  #voyage{top:calc(var(--top) + 54px);font-size:14px;background:#0a2530c9}
+  #leg{font-size:13px}
+  .sailing #route{top:calc(var(--top) + 56px);font-size:14px;height:43px}
+  .sailing #route:not([hidden])+#voyage{visibility:hidden}
+  #game.sailing[data-view=map] #route{top:auto;bottom:calc(var(--bottom) + 133px)}
+  #game.sailing[data-view=map] .flat-content small,#game.sailing[data-view=map] .flat-content p{visibility:hidden}
+}
+@media(max-width:390px){#board{width:50px;height:50px}.quick{gap:8px}}
+@media(max-width:359px){#board{position:absolute;right:4px;bottom:85px}}
+@media(max-height:540px){
+  #voyage{top:calc(var(--top) + 53px)}
+  .sailing #route{top:calc(var(--top) + 54px);height:38px}
+  #game.sailing[data-view=map] #route{top:auto;bottom:5px}
+}
+@media(max-height:540px) and (min-width:720px){.sailing #route{top:var(--top)}}
+@media(max-width:359px) and (min-height:541px){
+  .quick:has(#board:not([hidden])){gap:6px}
+  #tips{bottom:153px}
+  #toast{bottom:calc(var(--bottom) + 159px)}
+}
+@media(max-width:389px) and (max-height:540px){:root{--pad:9px}}
+#toast:not([hidden]){z-index:2}
+#game:has(#toast:not([hidden])) #tips{visibility:hidden}
+
+
+.listen{margin:12px 0 4px;gap:10px;min-height:44px;background:#eadcb8a3;color:#215046;font-size:15px;padding:7px 14px;border-radius:22px}
+.listen svg{width:20px}
+.listen small{padding-left:10px;border-left:1px solid #8a7a5459;color:#715e3d;font-size:13px}
+.listen.struck{opacity:1}
+.listen.struck svg{animation:ring .73s var(--ease) 3 alternate}
+@keyframes ring{from{transform:scale(1);opacity:1}to{transform:scale(1.18);opacity:.59}}
+@media(prefers-reduced-motion:reduce){.listen.struck svg{animation:none}}

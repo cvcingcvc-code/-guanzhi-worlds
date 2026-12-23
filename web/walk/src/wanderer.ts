@@ -1,4 +1,4 @@
-import {Group,Material} from 'three'
+import {Group,Material,Vector3} from 'three'
 import {Kit,robe,copper,wood,stone,tint,type V} from './kit'
 import {lantern,brass,timber,dark} from './craft'
 import {type Walker} from './navigation'
@@ -99,8 +99,33 @@ export function traveller(material:Material){
     k.bar([0,.016,-.272],[0,-.163,-.272],.008,dark)
     lantern(k,0,-.269,-.272,.095)
   })
-  return {root,animate(w:Walker,t:number,hidden:boolean){
+  const vertical=new Vector3(0,-1,0),grip=new Vector3()
+  function scull(t:number,stroke:number,power:number){
+    // Stay on the afterdeck. Attach the port hand to the moving handle about its pin.
+    root.visible=true;root.position.set(.218,1.104,1.132);root.rotation.y=.244
+    const lean=Math.sin(stroke)*.099
+    body.position.set(lean,.004*Math.sin(t*2),0)
+    body.rotation.set(-.046-power*.022,-.026*power,0)
+    hat.rotation.x=-.142
+    skirt.rotation.x=-.045
+    scarf.rotation.x=-.24-.33*power;scarf.rotation.z=-.184+.151*Math.sin(2.7*t)
+    for(const {leg,s} of limbs){
+      leg.rotation.x=s*.14
+      leg.position.y=.862
+    }
+    const arm=limbs[0].arm
+    const u=-.09,v=-.923
+    grip.set(-.15+Math.cos(stroke)*u-Math.sin(stroke)*v,2.187,1.76+Math.sin(stroke)*u+Math.cos(stroke)*v)
+    grip.sub(root.position).applyAxisAngle(new Vector3(0,1,0),-root.rotation.y)
+      .sub(body.position).applyQuaternion(body.quaternion.clone().invert()).sub(arm.position)
+    arm.scale.y=clamp(grip.length()/.533,.86,1.21)
+    arm.quaternion.setFromUnitVectors(vertical,grip.normalize())
+    limbs[1].arm.rotation.x=.276-.05*power
+    carry.rotation.x=-.176;carry.rotation.z=-.234
+  }
+  return {root,scull,animate(w:Walker,t:number,hidden:boolean){
     root.visible=!hidden
+    body.position.x=0;limbs[0].arm.scale.y=1;limbs[0].arm.rotation.set(0,0,-.257)
     root.position.set(w.x,w.y,w.z)
     root.rotation.y=-w.face
     if(hidden)return

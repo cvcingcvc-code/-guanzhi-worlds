@@ -1,4 +1,4 @@
-import {Kit,type V,stone,wood,fire,snow,leaf,copper,roof,tint,mix} from './kit'
+import {Kit,type V,stone,wood,fire,snow,copper,roof,wet,tint} from './kit'
 import {TAU} from './places'
 
 export const timber=0x59362b,dark=0x392824,brass=0xc29655,ink=0x263439,red=0x922f20,marble=0xb5afa3
@@ -28,10 +28,26 @@ export function standingLamp(k:Kit,x:number,y:number,z:number,royal:boolean){
     k.box(0,.1,0,r*2,.2,r*2,royal?marble:0x625d53)
     k.lathe(0,.2,0,[[0,r*.86],[.1,r*.77],[.2,r*.52],[.25,r*.46],[.94,.1],[1,.16],[1.08,.14],[1.11,r]],royal?0x857562:dark,royal?copper:wood,8)
     k.box(0,1.37,0,1.9*r,.15,1.9*r,dark)
-    k.box(0,1.43+r,0,1.5*r,2*r,1.5*r,0xffbf79,fire)
+    k.box(0,1.43+r,0,1.5*r,2*r,1.5*r,0xff9b3e,fire,0xffda7c)
+    for(const a of [-1,1]){
+      for(const i of [.17,.293,.82,1.68,1.81]){
+        const b=1.43+r*i
+        k.box(0,b,a*r*.767,1.53*r,i===.82?.009:.019,.018,0x8d4923,wood)
+        k.box(a*r*.767,b,0,.018,i===.82?.009:.019,1.53*r,0x8d4923,wood)
+      }
+      for(const i of [-.446,.446]){
+        k.box(r*i,1.43+r,a*r*.771,.019,r*2,.015,0x945020,wood)
+        k.box(a*r*.771,1.43+r,r*i,.015,r*2,.019,0x945020,wood)
+      }
+    }
     for(const a of [-1,1])for(const b of [-1,1])k.box(a*r*.73,1.43+r,b*r*.73,.055,r*2,.055,timber,wood)
     const cap=1.43+2*r
     k.box(0,cap,0,2.28*r,.105,2.28*r,ink,wood)
+    k.box(0,cap-.06,0,2.14*r,.036,2.14*r,brass,copper)
+    for(const a of [-1,1])for(const b of [-1,1]){
+      k.bar([0,cap+.17,0],[a*r*1.22,cap+.061,b*r*1.22],.038,ink,copper)
+      k.ball(a*r*1.22,cap+.112,b*r*1.22,.047,.08,.047,brass,copper,6,3)
+    }
     k.lathe(0,cap,0,[[.04,r*1.62],[.14,r*.86],[.29,.065],[.36,0]],royal?frost:tile,royal?snow:roof,4)
     k.ball(0,cap+.29,0,.071,.1,.071,brass,copper)
     k.glow(0,1.45+r,0,r*6.8)
@@ -104,15 +120,26 @@ export function teaTable(k:Kit,object:'scroll'|'teapot'|'drum'){
   for(const x of [-.68,.68])for(const z of [-.32,.32])k.box(x,.36,z,.09,.72,.09,timber,wood)
   for(const s of [-1,1])k.box(0,.57,s*.3,1.45,.095,.1,dark,wood)
   if(object==='teapot'){
-    const c=0xa14a26
-    k.lathe(.08,y,0,[[0,.15],[.06,.24],[.21,.28],[.31,.21],[.34,.16],[.36,.18],[.41,.04],[.47,.045],[.48,0]],c,stone,18)
-    k.bar([-.12,y+.13,0],[-.38,y+.22,0],.092,c,stone,8,.061)
-    k.bar([-.38,y+.22,0],[-.47,y+.36,0],.063,c,stone,8,.051)
-    for(let i=0;i<12;i++){
-      const p=(a:number):V=>[.08+.287*Math.cos(a),y+.32+.4*Math.sin(a),0]
-      k.bar(p(i*Math.PI/12),p((i+1)*Math.PI/12),.026,brass,wood)
+    const c=0x913c21
+    // Leave a clear view of the spout from the traveller's left shoulder.
+    k.at(.254,y,0,0,()=>{
+      k.lathe(0,0,0,[[0,.15],[.035,.214],[.084,.249],[.193,.277],[.258,.252],[.312,.21],[.34,.16],[.36,.18],[.405,.054],[.41,0]],c,stone,24)
+      k.pole(0,.356,0,.012,.178,0xbd7135,copper,24)
+      k.ball(0,.438,0,.047,.042,.047,0x743420,stone,12,6)
+      k.bar([-.2,.13,0],[-.46,.22,0],.092,c,stone,10,.061)
+      k.bar([-.46,.22,0],[-.55,.36,0],.063,c,stone,10,.051)
+      k.bar([-.55,.36,0],[-.558,.372,0],.052,0xbe7138,copper,10,.061)
+      for(let i=0;i<14;i++){
+        const p=(a:number):V=>[.277*Math.cos(a),.238+.48*Math.sin(a),0]
+        k.bar(p(i*Math.PI/14),p((i+1)*Math.PI/14),.023,brass,wood)
+      }
+      for(const s of [-1,1])k.ball(.256*s,.253,0,.064,.055,.06,c,stone,10,4)
+    })
+    for(const x of [-.607,-.077,.556]){
+      k.lathe(x,y,.31,[[0,.059],[.04,.07],[.13,.103],[.13,.089],[.098,0]],0xe0cca7,stone,16)
+      k.lathe(x,y,.31,[[.115,.099],[.122,.103]],brass,copper,16)
+      k.pole(x,y+.117,.31,.003,.086,0x875022,wet,16)
     }
-    for(let i=0;i<3;i++)k.lathe(-.52+.48*i,y,.26,[[0,.059],[.04,.07],[.13,.103],[.13,.089],[.098,0]],0xe0cca7,stone,10)
   }else if(object==='scroll'){
     k.slab(0,y+.01,0,1.06,.62,0xf2d7a3)
     for(const a of [-.54,.54])k.bar([a,y+.082,-.36],[a,y+.082,.36],.085,0xe4c786,stone,10)

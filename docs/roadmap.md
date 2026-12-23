@@ -6,6 +6,8 @@
 
 ## 变更与反馈记录
 
+- 2026-12-23 · [行记第二轮](walk-review.md)复用乌篷船完成夜航。步行与行舟共用地标、出处、两境印章和当前浏览器进度。留存对照图，增加手控、碰撞、过桥和中断恢复测试。[PR #2](https://github.com/cvcingcvc-code/-guanzhi-worlds/pull/2) 只维护草稿。
+
 - 2026-12-23 · 在独立分支开发[《山河行记》](walk.md)。优先完成自由步行、停步读史、两境十印与网页嵌入，自验记录和后续问题按实图更新。保留 W80 六镜及构件展示。
 
 - 2026-12-16 · [PR #1](https://github.com/cvcingcvc-code/-guanzhi-worlds/pull/1) 按项目发起人要求将双景作品与源码集中到 `main`。新增[看图讲解](../showcase/README.md)和[源码导读](../scenes/README.md)，保留原路径、制作分支与独立的工程归档。

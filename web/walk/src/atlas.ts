@@ -1,6 +1,7 @@
 import {bridges,type Land,type Point,landmarks,props,lands,TAU} from './places'
 import type {Progress} from './progress'
 import type {Walker} from './navigation'
+import {docks,type Skiff} from './boat'
 
 const px=(x:number)=>+(x*10+250).toFixed(2)
 const pz=(z:number)=>+(z*10+250).toFixed(2)
@@ -31,7 +32,7 @@ function woodcut(land:Land){
       body+=rect(0,z,10.8,3.12,'#dfcb9f','#77583e')
       body+=row(16,i=>rect(-4.9+i*.65,z,.041,2.78,'#ad9975'))
     }
-    body+=`<g transform="translate(215 361)"><path d="M0 -40Q-18 -10 -5 42H5Q17 -9 0 -40Z" fill="#a76a36" stroke="#69472a"/><rect x="-6" y="-23" width="12" height="41" rx="3" fill="#364744"/></g>`
+    body+=`<g class="map-boat" transform="translate(215 361)"><path d="M0 -40Q-18 -10 -5 42H5Q17 -9 0 -40Z" fill="#a76a36" stroke="#69472a"/><rect x="-6" y="-23" width="12" height="41" rx="3" fill="#364744"/></g>`
   }else{
     body+=rect(0,.4,33.8,37.65,'#dedeca','#4d5549')
     body+=rect(0,5.26,4.2,26.1,'#eae7d3','#c1aa7f')
@@ -55,10 +56,11 @@ function woodcut(land:Land){
   return body
 }
 const cuts={river:woodcut('river'),snow:woodcut('snow')}
-export function atlas(land:Land,progress:Progress,play=false){
+export function atlas(land:Land,progress:Progress,play=false,trip?:Skiff){
+  const dock=trip||docks[progress.data.pier]
   return `<div class="atlas ${play?'play-atlas':''}" data-atlas="${land}" role="group" aria-label="${lands[land].label}游览图，点选地标前往">
     <svg viewBox="0 0 500 500" aria-hidden="true">
-      ${cuts[land]}
+      ${cuts[land].replace('translate(215 361)','translate('+px(dock.x)+' '+pz(dock.z)+')')}
       <rect x="6" y="6" width="488" height="488" stroke="#f8e4af" fill="none" stroke-width="2"/>
       <path d="M36 24L46 66L36 58L26 66Z" fill="#6d2b1f"/><text x="29" y="85" font-size="16" fill="#432a19">北</text>
       <polyline class="trail" stroke-width="3.7" stroke="#af3826" stroke-dasharray="7 5" fill="none"/>
@@ -67,12 +69,14 @@ export function atlas(land:Land,progress:Progress,play=false){
     <span class="walker" aria-label="你的位置"></span>
   </div>`
 }
-export function mapPosition(el:HTMLElement,w:Walker){
+export function mapPosition(el:HTMLElement,w:Walker,trip?:Skiff){
+  const pos=trip||w
+  if(trip)el.querySelector('.map-boat')?.setAttribute('transform',`translate(${px(pos.x)} ${pz(pos.z)}) rotate(${trip.course*180/Math.PI})`)
   const mark=el.querySelector<HTMLElement>('.walker')!
-  mark.classList.toggle('here',landmarks[w.land].some(pin=>Math.hypot(pin.pos.x-w.x,pin.pos.z-w.z)<3.53))
-  mark.style.left=px(w.x)/5+'%';mark.style.top=pz(w.z)/5+'%'
-  mark.style.transform=`translate(-50%,-50%) rotate(${w.yaw}rad)`
-  el.querySelector('.trail')!.setAttribute('points',[w,...w.route].map(p=>px(p.x)+','+pz(p.z)).join(' '))
+  mark.classList.toggle('here',landmarks[w.land].some(pin=>Math.hypot(pin.pos.x-pos.x,pin.pos.z-pos.z)<3.53))
+  mark.style.left=px(pos.x)/5+'%';mark.style.top=pz(pos.z)/5+'%'
+  mark.style.transform=`translate(-50%,-50%) rotate(${pos.yaw}rad)`
+  el.querySelector('.trail')!.setAttribute('points',[pos,...w.route].map(p=>px(p.x)+','+pz(p.z)).join(' '))
 }
 export function mapPoint(el:HTMLElement,x:number,y:number):Point{
   const r=el.getBoundingClientRect()

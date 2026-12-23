@@ -11,7 +11,7 @@ function text(id:keyof typeof editions,volume:string,from:number,to:number){
   return `https://github.com/kanripo/${id}/blob/${editions[id]}/${id}_${volume}.txt#L${from}-L${to}`
 }
 export type Tale={
-  title:string; period:string; genre:string; art:string; lead:string; ask:string;
+  title:string; period:string; genre:string; art:string; lead:string; onWater?:string; ask:string;
   answers:[string,string]; key:0|1; turn:string; quote:string; book:string;
   links:string[]; note:string; observe:string
 }
@@ -40,9 +40,10 @@ export const stories:Record<string,Tale>={
   },
   bell:{
     title:'钟声过水',period:'唐',genre:'诗歌意境',art:'arch',
-    lead:'站在桥心，低头能看见一只船。试着把目光移到更远处。张继在《枫桥夜泊》中写月落、乌啼和满天霜，诗的最后，远处有一种声音抵达了船边。',
-    ask:'是哪一种声音落在最后一句？',
-    answers:['客船上人的摇橹声','城外寒山寺的钟声'],key:1,
+    lead:'倚着桥栏，沿着水面找一找最远的灯火。张继在《枫桥夜泊》中写月落、乌啼和满天霜。到诗的最后，远处的钟声与眼前的客船，只隔着一个字。',
+    onWater:'停下手里的橹。河面静下来，听，远处传来一声钟响。张继在《枫桥夜泊》中写月落、乌啼、霜满天，到诗的最后，钟声与客船只隔着一个字。',
+    ask:'“夜半钟声□客船”，诗人用了哪个字？',
+    answers:['过，声音掠过船头','到，声音抵达船边'],key:1,
     turn:'诗人把视线引向姑苏城外，又让夜半的钟声把人带回客船。一个“到”字，连起了寺与船，也让读者站到了听钟人的位置上。',
     quote:'姑苏城外寒山寺，夜半钟声到客船。',
     book:'张继《枫桥夜泊》·《全唐诗》卷二四二',links:[text('KR4h0140','242',90,92)],

@@ -1,0 +1,75 @@
+import assert from 'node:assert/strict'
+import {readFile} from 'node:fs/promises'
+import {fileURLToPath} from 'node:url'
+import {build} from 'esbuild'
+const out=await build({entryPoints:[fileURLToPath(new URL('../src/boat.ts',import.meta.url))],bundle:true,format:'esm',write:false})
+const {Skiff,docks,otherPier,followBoat}=await import('data:text/javascript;base64,'+Buffer.from(out.outputFiles[0].contents).toString('base64'))
+const boat=await readFile(new URL('../../walk-dist/art/boat.bin',import.meta.url))
+const points=[]
+for(let i=0;i<boat.readUInt32LE();i++){
+  const pos=[0,1,2].map(n=>boat.readInt16LE(8+i*10+2*n)/2000)
+  points.push(pos)
+  if(boat[8+i*10+9]===10)for(const angle of [-.196,.196]){
+    const [x,y,z]=pos
+    points.push([-.15+(x+.15)*Math.cos(angle)-(z-1.76)*Math.sin(angle),y,1.76+(x+.15)*Math.sin(angle)+(z-1.76)*Math.cos(angle)])
+  }
+}
+// Envelope of the standing rower, including the hat and extended sleeve.
+for(const x of [-.3,.82])for(const z of [.59,1.64])points.push([x,3.031,z])
+let bank=Infinity,arch=Infinity,ticks=0,locations=0,rays=0,headroom=Infinity
+let least
+function optics(v){
+  const {yaw,pitch}=v
+  for(const w of [.45,1.77])for(let q=0;q<48;q++)for(const tilt of [-.043,.213,.64]){
+    v.yaw=q*Math.PI/24;v.pitch=tilt
+    const cam=followBoat(v,w,.024)
+    assert(Number.isFinite(cam.ex+cam.ey+cam.ez))
+    rays++
+    for(let i=0;i<=36;i++){
+      const t=i/36
+      const z=cam.ez+t*(cam.z-cam.ez)
+      if(Math.abs(z+4.5)>1.68)continue
+      const x=Math.abs(cam.ex+t*(cam.x-cam.ex))+.067,y=cam.ey+t*(cam.y-cam.ey)
+      const margin=-.21+2.91*Math.sqrt(Math.max(0,1-(x/4.86)**2))-y
+      if(margin<headroom){headroom=margin;least={cam,x,y,z}}
+    }
+  }
+  v.yaw=yaw;v.pitch=pitch
+}
+function check(v){
+  const c=Math.cos(v.course),s=Math.sin(v.course)
+  for(const [x,y,z] of points){
+    const px=Math.abs(v.x+c*x-s*z)+.022
+    const pz=v.z+s*x+c*z
+    bank=Math.min(bank,4.943-px)
+    if(Math.abs(pz+4.5)<1.66){
+      const height=-.21+2.91*Math.sqrt(Math.max(0,1-(px/4.86)**2))
+      arch=Math.min(arch,height-y+.617-.049)
+    }
+  }
+  optics(v);locations++
+}
+for(const start of ['boat','canal']){
+  for(const steer of [-1,1,0]){
+    const v=new Skiff(start)
+    for(let i=0;i<560;i++){
+      v.update(1/40,steer,1,true)
+      if(i%3===0)check(v)
+      ticks++
+      if(v.landed===otherPier(start))break
+    }
+    assert.equal(v.landed,otherPier(start));assert.equal(v.x,docks[v.landed].x)
+    v.reverse()
+    v.sail('bell')
+    for(let i=0;i<430;i++)v.update(.042,0,0)
+    assert(v.bell&&v.stoppedAtBell&&!v.auto)
+    v.sail(start);v.update(.05,0,0);v.update(.05,1,0)
+    assert(!v.auto)
+    v.sail(start)
+    for(let i=0;i<700;i++)v.update(.02,0,0)
+    assert.equal(v.landed,start)
+  }
+}
+console.log('Sculling', {ticks,locations,vertices:points.length,bank,arch,rays,headroom})
+assert(headroom>.07,'Camera can intersect the arch '+JSON.stringify(least))
+assert(bank>.08&&arch>.035,'Vessel clearance too small')

@@ -1,0 +1,50 @@
+import {fileURLToPath} from 'node:url'
+import {launch,local,diagnostics} from '../../tests/serve.mjs'
+import {mkdir} from 'node:fs/promises'
+import {resolve} from 'node:path'
+import {build} from 'esbuild'
+import assert from 'node:assert/strict'
+const out=resolve(process.env.OUT||'.artifacts/walk/deck')
+await mkdir(out,{recursive:true})
+const source=`import {createView} from './renderer'
+import {Skiff} from './boat'
+import {Walker} from './navigation'
+const v=new Skiff('boat'),w=new Walker('river')
+const stage=await createView(document.querySelector('canvas'),'river',new AbortController().signal)
+window.shot=(steps,opts)=>{
+ const s=new Skiff('boat')
+ s.sail('canal')
+ for(let i=0;i<steps;i++)s.update(.04,0,0)
+ Object.assign(s,opts)
+ stage.draw(w,.042,false,s)
+ return {x:s.x,z:s.z}
+}
+window.ready=true`
+const js=await build({stdin:{contents:source,resolveDir:fileURLToPath(new URL('../src/',import.meta.url))},bundle:true,format:'esm',write:false})
+const files=new Map([
+  ['/probe.html','<!doctype html><html lang=zh><link rel=icon href="data:,"><style>body{margin:0}canvas{display:block;width:100vw;height:100vh}</style><canvas></canvas><script type=module src="./deck.js"></script></html>'],
+  ['/deck.js',js.outputFiles[0].contents]
+])
+const server=await local({directory:fileURLToPath(new URL('../../walk-dist',import.meta.url)),files})
+const browser=await launch()
+try{
+  const page=await browser.newPage({viewport:{width:950,height:560}}),errors=diagnostics(page)
+  page.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,680))})
+  await page.goto(server.origin+'/probe.html')
+  await page.waitForFunction(()=>window.ready)
+  for(const [name,n,p] of process.env.ANGLES?[
+    ['reverse-bow',140,{way:-1,eyes:true,yaw:Math.PI,pitch:.095}],['stern',123,{eyes:true,yaw:Math.PI,pitch:.095}],
+    ['across',123,{yaw:Math.PI/2,pitch:.4}],['trees',47,{yaw:Math.PI/2,pitch:.05}],
+    ['quay',0,{yaw:1.13,pitch:.39}],['side-arch',143,{yaw:1.32,pitch:.21}],
+    ['stern2',81,{yaw:-2.77,pitch:.61}],['far',197,{yaw:-1.7,pitch:.093}]
+  ]:[
+    ['pier',0,{}],['river',59,{}],['prow',65,{eyes:true,pitch:.096}],['bridge',86,{}],
+    ['arch',122,{}],['through',157,{}],['end',249,{}],['return',172,{way:-1,yaw:Math.PI}],
+    ['side',66,{yaw:.8,pitch:.291}]
+  ]){
+    const xy=await page.evaluate(([steps,opts])=>window.shot(steps,opts),[n,p])
+    await page.screenshot({path:out+'/'+name+'.jpg',quality:93})
+    console.log(name,Math.round(xy.x*10)/10,Math.round(xy.z*10)/10)
+  }
+  assert.deepEqual(errors,[])
+}finally{server.close();await browser.close()}

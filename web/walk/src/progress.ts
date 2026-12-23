@@ -1,9 +1,10 @@
 import {type Land,landmarks,findPin} from './places'
 import {type Pose} from './navigation'
+import {type Pier} from './boat'
 
-type Save={land:Land; found:string[]; saved:Partial<Record<Land,Pose>>}
+type Save={land:Land; pier:Pier; found:string[]; saved:Partial<Record<Land,Pose>>}
 const KEY='guanzhi.walk.v1'
-const blank=():Save=>({land:'river',found:[],saved:{}})
+const blank=():Save=>({land:'river',pier:'boat',found:[],saved:{}})
 export class Progress {
   data:Save=blank()
   local=true
@@ -12,6 +13,7 @@ export class Progress {
       const info=JSON.parse(localStorage.getItem(KEY)||'null')
       if(info&&typeof info==='object'){
         if(info.land==='snow')this.data.land='snow'
+        if(info.pier==='canal')this.data.pier='canal'
         if(Array.isArray(info.found)){
           const ids:string[]=info.found.filter((v:unknown)=>typeof v==='string'&&findPin(v))
           this.data.found=Array.from(new Set(ids))

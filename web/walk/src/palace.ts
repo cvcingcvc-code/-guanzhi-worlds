@@ -1,6 +1,6 @@
-import {Kit, type V, stone,wood,copper,snow,wet,plaster,tint,roof} from './kit'
-import {props,court,stoneHeight,onRamp} from './places'
-import {brass,red,ink,jade,dark,frost,marble,tiles,lattice,standingLamp,teaTable,lantern} from './craft'
+import {Kit, type V, stone,wood,copper,snow,wet,tint} from './kit'
+import {props,court,stoneHeight} from './places'
+import {brass,red,jade,frost,marble,tiles,lattice,standingLamp,teaTable,lantern} from './craft'
 import {tree,distantPines} from './trees'
 
 function baluster(k:Kit,x:number,y:number,z:number){
@@ -116,6 +116,19 @@ export function palaceStage(k:Kit){
       tiles(k,8.21,34.91,11.271,3.58,true,1)
       k.box(0,11.21,0,25.4,2.21,5.1,red,wood)
       k.box(0,11.78,2.41,25.93,.73,1.31,jade,wood)
+      for(let i=-6;i<=6;i++){
+        const x=i*1.86
+        k.box(x,11.055,2.593,1.58,.982,.185,0x4f1c19,wood)
+        k.box(x,11.07,2.694,1.43,.731,.04,0x58392b,wood)
+        for(let j=-3;j<=3;j++)k.box(x+.19*j,11.073,2.733,.058,.736,.045,0xa55b31,wood)
+        for(const d of [-1,1]){
+          k.box(x,11.076+.245*d,2.756,1.468,.044,.037,brass,copper)
+          k.box(x,11.8+.281*d,3.086,1.91,.048,.049,brass,copper)
+        }
+        k.box(x+.929,11.34,2.74,.21,1.683,.45,0xa2311c,wood)
+        k.box(x,11.783,3.085,1.29,.407,.096,0x17343e,wood)
+        k.ball(x,11.791,3.126,.174,.163,.101,brass,copper,8,4)
+      }
       tiles(k,12.13,30.87,9.66,3.11,true,1)
     })
   })

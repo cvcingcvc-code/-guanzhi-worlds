@@ -107,7 +107,12 @@ function house(k:Kit,width:number,height:number,up:boolean,idx:number,tea=false)
       lattice(k,sign*width*.24,height+1.493,.05,width*.32,1.5,idx%4===0,false,true)
       k.box(sign*(width*.5-.062),height+1.29,.062,.124,2.46,.183,dark,wood)
     }
-    k.box(0,height-.1,.68,width+.26,.151,1.47,ink,roof)
+    k.box(0,height-.1,.68,width+.26,.151,1.47,0x563b2b,wood)
+    // Rafters visible from a walking eye level beneath the projecting upper floor.
+    for(let i=-9;i<=9;i++){
+      k.box(i*width/19,height-.201,.804,.074,.085,1.18,0x845335,wood)
+    }
+    for(const z of [.397,1.213])k.box(0,height-.273,z,width+.18,.087,.084,0x64422e,wood)
     for(let i=0;i<23;i++)k.bar([width*(i/22-.5),height+.15,.14],[width*(i/22-.5),height-.03,1.45],.047,0x474c48,roof,4)
   }
   k.at(0,0,-2.1,0,()=>tiles(k,eave,width+.46,7.15,1.45,false,1))
@@ -169,8 +174,12 @@ export function riverStage(k:Kit){
     })
     if(o.kind==='tree')k.finish()
   }
-  for(const [x,z] of [[-4.87,8.33],[-4.91,13.17],[4.91,7.65],[4.79,9.29]])k.pole(x,-.15,z,1.3,.085,timber)
-  k.bar([-4.85,1.05,8.32],[-3.39,.77,7.47],.019,brass,wood,5)
+  for(const [x,z] of [[-4.87,8.33],[-4.91,13.17],[4.91,7.65],[4.79,9.29],[4.822,-14.021],[4.823,-18.22]])k.pole(x,-.15,z,1.3,.085,timber)
+  for(const a of [-1,1]){
+    const z=a<0?8.33:-17.99
+    k.bar([a*4.87,1.05,z],[a*5.1,.84,z-.7],.017,brass,wood,5)
+    k.box(a*5.04,.425,z+1.58,.93,.31,2.83,0x716252,wet)
+  }
   k.finish()
   for(const side of [-1,1]){
     for(let j=0;j<9;j++){

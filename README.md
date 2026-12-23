@@ -2,7 +2,7 @@
 
 AI 辅助的国风三维场景设计与交互展示。用六个镜头，走过《雪落京华》和《烟雨江南》。
 
-**新分支试玩 · [山河行记](docs/walk.md)**　戴斗笠的旅人可以自己行走。沿着乌篷、石桥、宫灯与书案读古书。这里有[源码](web/walk/)和[浏览器实图](evidence/walk/)。
+**新分支试玩 · [山河行记](docs/walk.md)**　戴斗笠的旅人可以步行、掌橹和停舟。沿着乌篷、石桥、宫灯与书案读古书。这里有[源码](web/walk/)和[浏览器实图](evidence/walk/)。
 
 **[45 秒双景成片](showcase/films/reel/guanzhi.mp4)　·　[24 秒制作拆解](showcase/films/making/process.mp4)　·　[建模源码导读](scenes/README.md)　·　[作品集 PDF](showcase/portfolio/portfolio.pdf)**
 

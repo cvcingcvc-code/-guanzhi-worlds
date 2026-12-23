@@ -1,10 +1,11 @@
-import {type Land,type Landmark,type Point,lands,landmarks,findPin,nearPin,wrap,floor,distance,clamp,TAU} from './places'
+import {type Land,type Landmark,lands,landmarks,findPin,nearPin,wrap,floor,distance,clamp,TAU} from './places'
 import {Walker} from './navigation'
+import {Skiff,otherPier,pierNames,quay,type Pier} from './boat'
+import {updateBoard,resetVoyage,toggleVoyage,waterHUD,pierFor} from './voyage'
 import {icon} from './icons'
 import {Progress} from './progress'
 import {CourtyardSound} from './sound'
 import {atlas,mapPosition,mapPoint} from './atlas'
-import {stories} from './stories'
 import * as screen from './screens'
 import {paintCard,souvenir} from './card'
 import {controls} from './input'
@@ -22,13 +23,17 @@ const selected=params.get('scene')
 const stop=findPin(params.get('stop')||'')
 const initial=stop?.land||(selected==='river'||selected==='snow'?selected:progress.data.land)
 let walker=new Walker(initial)
+let trip:Skiff|undefined,afterDock:Landmark|undefined,lastPier:Pier|undefined
+let heardBell=false
 let view:View|undefined,build:AbortController|undefined
 let flat=params.get('mode')==='map',paperOnly=flat,loading=true,paused=false,visible=true
 let toastTimer=0,lastTime=0,lastDraw=0,lastSave=0,skipTimer=0,hintTimer=0
 let nearby:Landmark|undefined,active:Landmark|undefined,lastArrival:Landmark|undefined
 let lastLabel='',lastGuide='',lastProximity='',needsDraw=false,waitFor:Command|undefined
 let pinNodes:HTMLButtonElement[]=[]
+let wasMoving=false
 let knownDialog='',previousFocus:HTMLElement|null=null
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const mobile=matchMedia('(pointer: coarse), (max-width: 780px)')
 const directions=['北','东北','东','东南','南','西南','西','西北'].map((d,i)=>{
   const item=document.createElement('span')
@@ -56,7 +61,7 @@ function closeSheet(){
   active=undefined
   if(previousFocus?.isConnected&&!previousFocus.hidden)previousFocus.focus({preventScroll:true})
   else game.focus({preventScroll:true})
-  lastTime=0;needsDraw=true
+  lastTime=lastDraw=0;needsDraw=true
 }
 function display(type:string,html:string){
   input.reset()
@@ -68,33 +73,35 @@ function display(type:string,html:string){
   if(!sheet.open)sheet.showModal()
   sheet.scrollTop=0
   sheet.querySelector<HTMLElement>('.close')?.focus({preventScroll:true})
-  if(type==='atlas')mapPosition(sheet,walker)
+  if(type==='atlas')mapPosition(sheet,walker,trip)
   persist()
 }
 function panel(name:string){
   switch(name){
-    case 'atlas':display(name,screen.itinerary(walker,progress));break
+    case 'atlas':display(name,screen.itinerary(walker,progress,trip));break
     case 'worlds':display(name,screen.worlds(walker,progress));break
     case 'journal':display(name,screen.journal(walker.land,progress));break
     case 'options':display(name,screen.options(walker,progress,flat,audio.active,
-      !!document.fullscreenElement,document.fullscreenEnabled));break
+      !!document.fullscreenElement,document.fullscreenEnabled,!!trip));break
     case 'reset':display(name,screen.reset);break
   }
 }
 function openTale(pin:Landmark,review=false){
-  if(!review&&(nearPin(walker.land,walker)?.id!==pin.id||!!walker.route.length)){
+  if(trip&&!review&&pin.id==='bell'&&trip.bell){
+    trip.stop();afterDock=undefined
+  }else if(!review&&(nearPin(walker.land,walker)?.id!==pin.id||!!walker.route.length)){
     walkTo(pin);return
   }
   if(review&&!progress.has(pin.id))return
   walker.cancel();active=pin
-  display('story',screen.story(pin,progress,undefined,review))
+  display('story',screen.story(pin,progress,undefined,review,false,!!trip))
   audio.chime(pin.id==='bell'?'bell':pin.id==='drum'?'drum':'open')
   if(!review)notify({type:'visit',...details(),id:pin.id})
 }
 function reveal(value:number){
   if(!active||knownDialog!=='story'||!sheet.querySelector('[data-choice]'))return
   const fresh=progress.award(active.id)
-  display('story',screen.story(active,progress,value,false,fresh))
+  display('story',screen.story(active,progress,value,false,fresh,!!trip))
   markPins()
   if(fresh){
     audio.chime('stamp')
@@ -106,6 +113,53 @@ function card(land:Land){
   if(progress.total(land)!==5)return
   display('print',souvenir(land));void paintCard(land,progress,get('print'))
 }
+function atPier(pier:Pier){
+  const pos=quay(pier)
+  walker.cancel();walker.x=pos.x;walker.z=pos.z
+  walker.yaw=walker.face=pier==='boat'?.457:-2.78
+  walker.pitch=.167;walker.eyes=false
+  progress.data.pier=pier;persist()
+}
+function disembark(){
+  if(!trip?.landed)return
+  const pier=trip.landed
+  atPier(pier)
+  trip=undefined;lastPier=undefined
+  initHUD();updateHUD()
+  audio.chime('arrive')
+  if(afterDock){const target=afterDock;afterDock=undefined;guide(target)}
+  else message('已在'+pierNames[pier]+'上岸')
+}
+function boardAction(){
+  if(trip){
+    afterDock=undefined
+    if(trip.landed===trip.start){disembark();return}
+    if(trip.landed)trip.sail(otherPier(trip.landed))
+    else{trip.reverse();message('已调头 · 前推摇杆或点自动划')}
+    needsDraw=true;return
+  }
+  const pier=nearPin(walker.land,walker)?.id
+  if(pier!=='boat'&&pier!=='canal')return
+  closeSheet();input.reset()
+  atPier(pier);trip=new Skiff(pier)
+  lastPier=pier;heardBell=false
+  initHUD();updateHUD();audio.chime('open')
+  game.focus({preventScroll:true})
+}
+function sailStep(delta:number,lateral:number,forward:number,sprint:boolean){
+  if(!trip)return
+  if(lateral||forward){afterDock=undefined;hideTips()}
+  trip.update(delta,lateral,forward,sprint)
+  if(trip.bell&&!heardBell){heardBell=true;audio.chime('bell')}
+  if(!trip.bell)heardBell=false
+  if(trip.landed!==lastPier){
+    lastPier=trip.landed
+    if(lastPier){
+      if(afterDock){disembark();return}
+      audio.chime('arrive');message(pierNames[lastPier]+'已到，点上岸继续步行')
+    }
+  }
+}
 function guide(pin:Landmark){
   if(!walker.go(pin.pos,pin)){message('这条路暂时不通，请换个位置再试');return}
   lastArrival=undefined
@@ -114,6 +168,13 @@ function guide(pin:Landmark){
 function walkTo(pin:Landmark){
   closeSheet()
   if(pin.land!==walker.land){void enter(pin.land,pin);return}
+  if(trip){
+    afterDock=pin.id==='bell'?undefined:pin
+    const dest=pin.id==='bell'?'bell':pierFor(pin)
+    if(dest===trip.landed)disembark()
+    else{trip.sail(dest);hideTips();needsDraw=true}
+    return
+  }
   guide(pin)
 }
 function nextPin(){
@@ -131,12 +192,13 @@ function markPins(){
     el.innerHTML=`<span class="flag">${pin.name}<small>${done?'再读':'读故事'}</small></span><span class="target">${icon(done?'check':'star')}</span><span class="stalk"></span>`
   })
   if(flat){
-    flatStage.innerHTML=`<div class="flat-content"><p>${lands[walker.land].sub} · 轻量游览图</p>${atlas(walker.land,progress,true)}<small>点图上道路行走，点印记前往故事地点</small></div>`
-    mapPosition(flatStage,walker)
+    flatStage.innerHTML=`<div class="flat-content"><p>${lands[walker.land].sub} · 轻量游览图</p>${atlas(walker.land,progress,true,trip)}<small>点图上道路行走，点印记前往故事地点</small></div>`
+    mapPosition(flatStage,walker,trip)
   }
   lastLabel=lastProximity=lastGuide='';needsDraw=true
 }
 function initHUD(){
+  if(!trip)resetVoyage()
   place.textContent=lands[walker.land].label
   game.dataset.view=flat?'map':'3d'
   eyes.hidden=flat
@@ -156,10 +218,16 @@ function initHUD(){
 }
 function updateHUD(){
   const w=walker
+  if(trip){
+    nearby=waterHUD(trip,progress,pinNodes,view)
+    if(flat)mapPosition(flatStage,w,trip)
+    return
+  }
   if(w.arrived&&w.arrived!==lastArrival){
     lastArrival=w.arrived;audio.chime('arrive');persist()
   }
   nearby=w.route.length?undefined:nearPin(w.land,w)
+  updateBoard(nearby,progress.data.pier)
   const label=w.route.length?'停步':nearby?progress.has(nearby.id)?'重读':'读故事':nextPin()?'寻故事':'看行记'
   if(label!==lastLabel||lastProximity!==(nearby?.id||'')){
     action.classList.toggle('live',!!nearby)
@@ -186,15 +254,17 @@ function updateHUD(){
     if(!node.hidden)node.style.left=(.5+offset)*100+'%'
   }
   const wid=game.clientWidth,h=game.clientHeight
-  const low=h<500?69:mobile.matches?96:108
-  const high=h-(h<500?60:mobile.matches?142:94)
+  const head=get('head')
+  const headerBottom=head.offsetTop+head.offsetHeight+10
+  const low=next?route.offsetTop+route.offsetHeight+10:headerBottom
+  const high=h-(h<500?63:mobile.matches?146:94)
   const used:{x:number;y:number}[]=[]
   const order=landmarks[w.land].map((s,i)=>({s,i,d:distance(s.pos,w)})).sort((a,b)=>a.d-b.d)
   for(const {s,i,d} of order){
     const btn=pinNodes[i],close=s.id===nearby?.id
     const alt=s.id==='boat'?2.39:floor(w.land,s.pos.x,s.pos.z)+s.height
     const point=view.project(s.marker,alt)
-    const hidden=!point||d>(mobile.matches?12.4:18.7)||point.x<17||point.x>wid-17||point.y<low||point.y>high||
+    const hidden=!point||d>(mobile.matches?12.4:18.7)||point.x<17||point.x>wid-17||point.y<low+52||point.y>high||
       (w.target&&w.target.id!==s.id)||(!close&&used.some(p=>Math.abs(p.x-point.x)<119&&Math.abs(p.y-point.y)<103))
     if(hidden&&!close){btn.hidden=true;continue}
     let x=point?.x??wid/2,y=point?.y??h*.41
@@ -203,10 +273,10 @@ function updateHUD(){
         const bearing=Math.atan2(s.marker.x-w.x,w.z-s.marker.z)
         x=wrap(bearing-w.yaw)<0?0:wid;y=h*.46
       }
-      const side=mobile.matches?83:99
+      const side=mobile.matches?88:99
       x=clamp(x,side,wid-side)
-      y=clamp(y,low+(h<=500?37:81),high)
       if(Math.abs(x-wid/2)<wid*.088)y=Math.min(y,h*.395)
+      y=clamp(y,headerBottom+(h<=540?89:mobile.matches?114:124),high)
     }
     btn.hidden=false;btn.classList.toggle('near',close)
     const desc=close?'读故事':'前往'
@@ -224,6 +294,8 @@ async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
   if(!loading&&!home)persist()
   input.reset();sheet.close();active=undefined;knownDialog='';game.dataset.dialog=''
   build?.abort()
+  if(land!=='river'||home){trip=undefined;afterDock=undefined;lastPier=undefined}
+  if(home&&land==='river')progress.data.pier='boat'
   const controller=build=new AbortController()
   const {signal}=controller
   loading=true;game.dataset.scene=land;game.dataset.view='loading'
@@ -255,7 +327,7 @@ async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
           void enter(land,undefined,true).then(()=>message('三维画面中断，已转为游览图。设置中可重试。',4600))
         }
       },{signal})
-      view.draw(walker,0,true)
+      view.draw(walker,0,true,trip,progress.data.pier)
     }catch{
       if(signal.aborted)return
       view?.dispose();view=undefined;flat=true
@@ -280,7 +352,7 @@ function setPaused(state:boolean){
   paused=state;game.classList.toggle('paused',paused)
   game.inert=state
   if(state){input.reset();persist()}
-  lastTime=0
+  lastTime=lastDraw=0
   void audio.pause(paused||!visible||document.hidden).catch(()=>{})
 }
 function command(cmd:Command){
@@ -294,6 +366,12 @@ function command(cmd:Command){
 }
 const notify=connect(command)
 function interact(){
+  if(trip){
+    if(trip.landed&&trip.landed!==trip.start){disembark();return}
+    if(!trip.auto&&trip.bell&&!progress.has('bell')){openTale(findPin('bell')!);return}
+    afterDock=undefined;toggleVoyage(trip,progress);hideTips();needsDraw=true
+    return
+  }
   if(walker.route.length){walker.cancel();needsDraw=true;return}
   const pin=nearPin(walker.land,walker)
   if(pin)openTale(pin)
@@ -304,14 +382,37 @@ async function act(name:string){
   if(loading&&name!=='flat')return
   switch(name){
     case 'close':closeSheet();break
+    case 'board':boardAction();break
     case 'interact':interact();break
     case 'next':{
+      if(trip){closeSheet();trip.sail(trip.goal);hideTips();break}
       const pin=nextPin()
       if(pin)walkTo(pin)
       else panel('journal')
       break
     }
-    case 'cancel':walker.cancel();needsDraw=true;break
+    case 'cancel':trip?.stop();afterDock=undefined;walker.cancel();needsDraw=true;break
+    case 'listen':{
+      const btn=sheet.querySelector<HTMLButtonElement>('[data-do=listen]')
+      const id=active?.id
+      if(!btn||btn.disabled||!(id==='drum'||id==='bell'))return
+      const status=btn.querySelector('small')!
+      try{
+        btn.disabled=true
+        await audio.listen(id)
+        status.textContent=id==='bell'?'钟声渐远…':'一声缶响'
+        btn.classList.add('struck')
+        window.setTimeout(()=>{
+          btn.disabled=false
+          btn.classList.remove('struck')
+          status.textContent='再听一次'
+        },id==='bell'?2650:680)
+      }catch{
+        status.textContent='声音不可用'
+        btn.disabled=false
+      }
+      break
+    }
     case 'sound':{
       try{
         await audio.set(!audio.active)
@@ -326,6 +427,10 @@ async function act(name:string){
     case 'eyes':
       if(flat)break
       if(sheet.open)closeSheet()
+      if(trip){
+        trip.eyes=!trip.eyes;trip.looking=false;trip.yaw=trip.forward;trip.pitch=trip.eyes?.095:.213
+        message(trip.eyes?'船头视角':'跟随视角');needsDraw=true;break
+      }
       walker.turn(0,0);walker.eyes=!walker.eyes;walker.pitch=walker.eyes?.022:.163
       eyes.setAttribute('aria-label',walker.eyes?'切换跟随视角':'切换第一人称')
       eyes.setAttribute('aria-pressed',String(walker.eyes))
@@ -352,9 +457,14 @@ async function act(name:string){
 const input=controls(game,{
   allowed:enabled,
   step(){if(enabled())step(performance.now())},
-  turn(dx,dy){if(!flat){walker.turn(dx,dy);needsDraw=true;hideTips()}},
+  turn(dx,dy){if(!flat){(trip||walker).turn(dx,dy);needsDraw=true;hideTips()}},
   manual(){walker.cancel();hideTips();needsDraw=true},
   tap(x,y){
+    if(trip){
+      if(trip.auto)void act('cancel')
+      else message(mobile.matches?'前推摇杆划船，后拉倒划':'按 W 前划，S 倒划，A 和 D 调整航线')
+      return
+    }
     const target=flat?mapPoint(flatStage.querySelector<HTMLElement>('.atlas')!,x,y):view?.ground(x,y)
     if(target&&walker.go(target)){hideTips();needsDraw=true}
     else message('请点石板路、桥面或游览图上的地标',1700)
@@ -375,7 +485,8 @@ game.addEventListener('click',event=>{
   const item=findPin(d.pin||d.go||d.review||'')
   if(!item)return
   if(d.review)openTale(item,true)
-  else if((d.pin||!sheet.open&&flat)&&nearPin(walker.land,walker)?.id===item.id){
+  else if(trip?.bell&&item.id==='bell')openTale(item)
+  else if(!trip&&(d.pin||!sheet.open&&flat)&&nearPin(walker.land,walker)?.id===item.id){
     walker.cancel();openTale(item)
   }else walkTo(item)
 })
@@ -402,6 +513,13 @@ function step(ms:number){
   const dt=lastTime?Math.min(.38,Math.max(0,(ms-lastTime)/1000)):0
   lastTime=ms
   const {lateral,forward,sprint}=input.read(dt)
+  if(trip){
+    const animating=!!trip.auto||!!lateral||!!forward||Math.abs(trip.speed)>.001||trip.power>.01||
+      !trip.looking&&Math.abs(wrap(trip.forward-trip.yaw))>.002
+    for(let left=dt;left>0;left-=.042)sailStep(Math.min(.042,left),lateral,forward,sprint)
+    if(animating)needsDraw=true
+    return animating
+  }
   let x=lateral,z=forward
   if(flat){
     x=lateral*Math.cos(walker.yaw)-forward*Math.sin(walker.yaw)
@@ -421,14 +539,16 @@ function loop(){
   requestAnimationFrame(loop)
   if(!enabled()){lastTime=0;return}
   const ms=performance.now(),moving=step(ms)
-  audio.update(walker.steps)
-  if(moving||needsDraw||!lastDraw||view?.animating()&&ms-lastDraw>50){
+  audio.update(walker.steps,trip)
+  const settled=wasMoving&&!moving
+  wasMoving=moving
+  if(moving||settled||needsDraw||!lastDraw||view?.animating()&&ms-lastDraw>50){
     const frameTime=lastDraw?Math.min((ms-lastDraw)*.001,.34):0
     lastDraw=ms
-    view?.draw(walker,frameTime)
-    if(moving||needsDraw||view?.animating()&&matchMedia('(prefers-reduced-motion: reduce)').matches)updateHUD()
+    view?.draw(walker,frameTime,false,trip,progress.data.pier,moving)
+    if(moving||settled||needsDraw||view?.animating()&&reduced.matches)updateHUD()
     needsDraw=false
-    if(ms-lastSave>1800&&(moving||Math.abs((progress.data.saved[walker.land]?.yaw??-10)-walker.yaw)>.01)){
+    if(settled||ms-lastSave>1800&&(moving||Math.abs((progress.data.saved[walker.land]?.yaw??-10)-walker.yaw)>.01)){
       persist();lastSave=ms
     }
   }

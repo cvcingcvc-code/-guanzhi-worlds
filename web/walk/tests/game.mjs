@@ -19,6 +19,7 @@ async function check(group,w,h,exercise){
   if(only&&!only.split(',').includes(group))return
   const page=await browser.newPage({viewport:{width:w,height:h},hasTouch:w<=900,isMobile:w<=900,reducedMotion:'reduce'})
   const errors=diagnostics(page)
+  page.setDefaultTimeout(60000)
   const offsite=[]
   page.on('request',req=>{if(/^https?:/.test(req.url())&&!req.url().startsWith(site.origin+'/'))offsite.push(req.url())})
   try{

@@ -33,16 +33,16 @@ export function tree(k:Kit,plum=false,scale=1){
         }
       }else{
         for(let g=0;g<3;g++){
-          const source=mix(from,to,r()),length=.65+r()*2.6
-          const color=tint(r()>.5?0x718341:0x395e46,.73+r()*.45)
+          const source=mix(from,to,r()),length=.82+r()*2.9
+          const color=tint(r()>.5?0x758344:0x3f624c,.73+r()*.45)
           let prev=source
-          for(let i=1;i<=7;i++){
-            const u=i/7,sg=i%2>0?1:-1
+          for(let i=1;i<=9;i++){
+            const u=i/9,sg=i%2>0?1:-1
             const p:V=[source[0]+Math.sin(u*2+g)*u*.19,source[1]-u*length,source[2]+u*.25]
             k.quad(prev,[prev[0]+.015,prev[1],prev[2]+.015],[p[0]+.015,p[1],p[2]+.015],p,0x534d2d,leaf)
             for(const d of [-1,1]){
               const v=mix(prev,p,d<0?.28:.72)
-              k.tri(v,[v[0]+.066*sg*d,v[1]-.05,v[2]+.047*d],[v[0]+.118*sg*d,v[1]-.26,v[2]+.092*d],tint(color,.8+r()*.45),leaf)
+              k.tri(v,[v[0]+.047*sg*d,v[1]-.096,v[2]+.029*d],[v[0]+.051*sg*d,v[1]-.236,v[2]+.075*d],tint(color,.8+r()*.42),leaf)
             }
             prev=p
           }
@@ -51,17 +51,23 @@ export function tree(k:Kit,plum=false,scale=1){
           const p=mix(from,to,r())
           const x=p[0]+r()*.9-.45,z=p[2]+r()*.9-.45,y=p[1]+r()*.5-.25
           const c=tint(r()>.3?0x536841:0x8d9440,.65+r()*.64)
-          k.tri([x,y,z],[x+r()*.24-.12,y+.11,z+.195],[x+.13,y-.225,z+.21],c,leaf)
+          const dir=TAU*r(),ax=Math.cos(dir),az=Math.sin(dir)
+          k.quad([x,y+.104,z],[x+ax*.034+az*.045,y,z+az*.034-ax*.045],
+            [x+ax*.117,y-.15,z+az*.117],[x+ax*.033-az*.046,y,z+az*.033+ax*.046],c,leaf)
         }
       }
     }
   }
 }
 export function distantPines(k:Kit,x:number,y:number,z:number,s:number,white:boolean){
-  k.pole(x,y,z,s*.79,s*.029,0x2b3026,wood,5)
-  for(let i=0;i<4;i++){
-    const l=s*(.28-.04*i),d=y+s*(.17+.186*i)
-    k.lathe(x,d,z,[[0,0],[.08*s,l],[.34*s,0]],0x30483e,leaf,7)
-    if(white)k.lathe(x,d+s*.11,z,[[0,l*.89],[.25*s,0]],frost,snow,7)
+  const height=s*(white?.74:.82)
+  k.pole(x,y,z,height*.81,s*.016,0x2b3026,wood,5)
+  for(let i=0;i<8;i++){
+    const a=i*2.4,length=s*.17*(1-i*.088),b=y+height*(.3+.074*i)
+    const xx=x+length*Math.cos(a),zz=z+length*Math.sin(a)
+    k.bar([x,b,z],[xx,b+length*.26,zz],s*.014,0x363931,wood,4,.02)
+    const r=s*(.137-i*.006)
+    k.ball(xx,b+length*.41,zz,r*1.32,r*.79,r,0x384d43,leaf,6,3)
+    if(white)k.ball(xx,b+length*.41+r*.32,zz,r*1.14,r*.52,r*.94,0xe6edf0,snow,6,3)
   }
 }

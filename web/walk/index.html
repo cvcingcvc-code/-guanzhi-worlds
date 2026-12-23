@@ -32,6 +32,7 @@
   </header>
   <div id="compass" aria-hidden="true"><div class="northline"></div><div id="bearings"></div><b></b></div>
   <button id="route" data-do="cancel" title="停止寻路" hidden></button>
+  <div id="voyage" hidden><span>雪夜行舟</span><span id="leg"></span></div>
   <div id="footer">
     <div id="tips">
       <div class="keys"><kbd>W A S D</kbd> 行走 <span></span> 拖动环看 <span></span> 点击地面前往 <span></span> <kbd>V</kbd> 视角</div>
@@ -39,6 +40,7 @@
     </div>
     <div id="stick" aria-label="拖动摇杆行走"><div class="stick-face"><i></i><i></i><i></i><i></i><div id="nub"></div></div></div>
     <div class="quick">
+      <button id="board" data-do="board" hidden><i data-icon="boat"></i><span>登舟</span></button>
       <button class="circle" data-do="eyes" aria-label="切换第一人称" title="切换视角 V"><i data-icon="eye"></i></button>
       <button id="act" data-do="interact" aria-label="探索"><i data-icon="star"></i><span>探索</span></button>
     </div>
