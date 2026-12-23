@@ -4,24 +4,24 @@ import {fileURLToPath} from 'node:url'
 import {build} from 'esbuild'
 import {join} from 'node:path'
 const result=await build({
-  stdin:{contents:"export * from './places';export * from './stories'",resolveDir:fileURLToPath(new URL('../src/',import.meta.url))},
+  stdin:{contents:"export * from './places';export * from './stories';export * from './practice'",resolveDir:fileURLToPath(new URL('../src/',import.meta.url))},
   format:'esm',bundle:true,write:false
 })
 const src='data:text/javascript;base64,'+Buffer.from(result.outputFiles[0].contents).toString('base64')
-const {allPins,stories,walkable,landmarks}=await import(src)
+const {allPins,stories,walkable,landmarks,studyQuotes}=await import(src)
 assert.equal(allPins.length,10)
 assert.equal(landmarks.river.length,5);assert.equal(landmarks.snow.length,5)
 assert.equal(new Set(allPins.map(s=>s.token)).size,10)
 assert.deepEqual(new Set(allPins.map(s=>s.id)),new Set(Object.keys(stories)))
 const path=process.env.KANRIPO
-const normalized=t=>t.normalize('NFKC').replace(/[^\p{Script=Han}]/gu,'')
+const normalized=t=>t.replace(/<pb:[^>]+>/g,'').normalize('NFKC').replace(/[^\p{Script=Han}]/gu,'')
   .replace(/[乗]/g,'乘').replace(/興/g,'兴').replace(/盡/g,'尽').replace(/見/g,'见')
   .replace(/魚/g,'鱼').replace(/聲/g,'声').replace(/為/g,'为').replace(/緣/g,'缘').replace(/邉/g,'边').replace(/湧/g,'涌')
   .replace(/連/g,'连').replace(/蘇/g,'苏').replace(/鐘/g,'钟').replace(/開/g,'开').replace(/濟/g,'济').replace(/於/g,'于')
   .replace(/孫/g,'孙').replace(/進/g,'进').replace(/豈/g,'岂').replace(/報/g,'报').replace(/與/g,'与')
   .replace(/顧/g,'顾').replace(/趙/g,'赵').replace(/書/g,'书').replace(/擊/g,'击').replace(/缻/g,'缶')
   .replace(/產/g,'产').replace(/宮/g,'宫').replace(/恥/g,'耻').replace(/臺/g,'台').replace(/雖/g,'虽')
-  .replace(/復/g,'复').replace(/過/g,'过').replace(/無/g,'无').replace(/栁/g,'柳').replace(/風/g,'风')
+  .replace(/復/g,'复').replace(/過/g,'过').replace(/無/g,'无').replace(/栁/g,'柳').replace(/風/g,'风').replace(/騰/g,'腾').replace(/華/g,'华')
 let lines=0
 for(const s of allPins){
   const tale=stories[s.id]
@@ -46,7 +46,8 @@ for(const s of allPins){
       primary+=block.join('');lines+=block.length
     }
   }
-  if(path)for(const phrase of tale.quote.split('……'))assert(normalized(primary).includes(normalized(phrase)),s.id+' '+phrase)
+  if(path)for(const phrase of [...tale.quote.split('……'),...studyQuotes[s.id]||[]])assert(normalized(primary).includes(normalized(phrase)),s.id+' '+phrase)
 }
-console.log('OK stories',allPins.length,'references',Object.values(stories).reduce((n,t)=>n+t.links.length,0),
+assert.deepEqual(Object.keys(studyQuotes).sort(),['drum','tea'])
+console.log('OK study excerpts',Object.values(studyQuotes).flat().length,'stories',allPins.length,'references',Object.values(stories).reduce((n,t)=>n+t.links.length,0),
   path?'verified excerpts against '+lines+' lines of the pinned sources':'metadata only (set KANRIPO to check excerpts)')

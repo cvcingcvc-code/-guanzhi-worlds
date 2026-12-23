@@ -146,9 +146,29 @@ export function teaTable(k:Kit,object:'scroll'|'teapot'|'drum'){
     for(let i=0;i<10;i++)for(let j=0;j<6;j++)k.slab(i*.083-.39,y+.012,j*.069-.18,.037+k.random()*.02,.041,ink)
     k.bar([.58,y+.032,.31],[.79,y+.028,-.25],.029,timber)
   }else{
-    k.lathe(0,y,0,[[0,.18],[.05,.2],[.26,.34],[.48,.37],[.6,.29],[.65,.21],[.75,.22],[.77,.25],[.77,.19],[.67,.17],[.52,0]],0x885139,stone,18)
-    for(const z of [.24,.32,.47])k.pole(0,y+z,0,.027,z===.24?.34:.37,dark,stone,16)
-    k.bar([.46,y+.04,.23],[.74,y+.04,-.27],.036,brass)
+    // Silhouette, ears and lozenges echo the inspectable clay vessel.
+    const clay=0xa95634
+    k.lathe(0,y,0,[[0,.17],[.04,.19],[.16,.28],[.3,.343],[.43,.361],[.54,.339],[.64,.279],
+      [.704,.176],[.742,.166],[.759,.186],[.793,.18],[.793,.145],[.74,.141],[.65,.21],[.5,0]],clay,stone,28)
+    k.lathe(0,y,0,[[.763,.181],[.783,.189],[.797,.17],[.797,.152]],0xd4955d,stone,28)
+    k.lathe(0,y,0,[[.418,.364],[.496,.357]],0x53281c,stone,28)
+    for(const [a,r] of [[.35,.358],[.373,.36],[.413,.365],[.493,.358],[.742,.17]]){
+      k.lathe(0,y,0,[[a,r],[a+.012,r-.001]],a<.4?0x61291c:0xd99c55,stone,28)
+    }
+    for(let i=0;i<18;i++){
+      const p=(a:number,h:number):V=>[.365*Math.sin(a),y+h,.365*Math.cos(a)]
+      const a=TAU*i/18
+      for(const offset of [-.149,.149])for(const v of [.431,.487]){
+        k.bar(p(a,v),p(a+offset,.458),.0045,0xe3a66c,stone,4)
+      }
+    }
+    for(const sign of [-1,1]){
+      const p=(theta:number):V=>[sign*(.226+.126*Math.cos(theta)),y+.615+.103*Math.sin(theta),0]
+      for(let i=0;i<11;i++)k.bar(p(-.774+i*.242),p(-.774+(i+1)*.242),.022,clay,stone,7)
+    }
+    k.pole(0,y+.58,0,.017,.224,0x2e1d19,stone,24)
+    k.bar([.464,y+.026,.23],[.748,y+.049,-.22],.027,0xb5743d,wood,9,.02)
+    k.ball(.748,y+.05,-.22,.051,.051,.051,0x5d2920,wood,12,6)
   }
 }
 export function basket(k:Kit){

@@ -1,10 +1,11 @@
 import {type Land,landmarks,findPin} from './places'
 import {type Pose} from './navigation'
 import {type Pier} from './boat'
+import {isStudy,type Study} from './practice'
 
-type Save={land:Land; pier:Pier; found:string[]; saved:Partial<Record<Land,Pose>>}
+type Save={land:Land; pier:Pier; found:string[]; studied:Study[]; saved:Partial<Record<Land,Pose>>}
 const KEY='guanzhi.walk.v1'
-const blank=():Save=>({land:'river',pier:'boat',found:[],saved:{}})
+const blank=():Save=>({land:'river',pier:'boat',found:[],studied:[],saved:{}})
 export class Progress {
   data:Save=blank()
   local=true
@@ -17,6 +18,9 @@ export class Progress {
         if(Array.isArray(info.found)){
           const ids:string[]=info.found.filter((v:unknown)=>typeof v==='string'&&findPin(v))
           this.data.found=Array.from(new Set(ids))
+        }
+        if(Array.isArray(info.studied)){
+          this.data.studied=this.data.found.filter(isStudy).filter(id=>info.studied.includes(id))
         }
         for(const key of ['river','snow'] as const){
           const p=info?.saved?.[key]
@@ -36,6 +40,10 @@ export class Progress {
   award(id:string){
     if(!findPin(id)||this.has(id))return false
     this.data.found.push(id);this.save();return true
+  }
+  completeStudy(id:Study){
+    if(!this.has(id)||this.data.studied.includes(id))return false
+    this.data.studied.push(id);this.save();return true
   }
   total(land:Land){return landmarks[land].filter(p=>this.has(p.id)).length}
   clear(){this.data=blank();this.save()}

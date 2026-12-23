@@ -3,6 +3,7 @@ import {type Walker} from './navigation'
 import {Progress} from './progress'
 import {stories} from './stories'
 import {icon} from './icons'
+import {isStudy,studied,studyNames} from './practice'
 import {atlas} from './atlas'
 import {type Skiff} from './boat'
 
@@ -54,9 +55,10 @@ export function journal(land:Land,p:Progress){
     <div class="collection">
       ${landmarks[land].map(s=>{
         const yes=p.has(s.id)
+        const detail=isStudy(s.id)&&p.data.studied.includes(s.id)?studied[s.id]:stories[s.id].period+' · '+stories[s.id].genre
         return `<button class="journal-row" ${yes?'data-review':'data-go'}="${s.id}">
           <span class="seal ${yes?'stamped':''}">${yes?s.token:'未'}</span>
-          <span><b>${yes?stories[s.id].title:s.name}</b><small>${yes?s.name+' · '+stories[s.id].period+' · '+stories[s.id].genre:s.hint}</small></span>
+          <span><b>${yes?stories[s.id].title:s.name}</b><small>${yes?s.name+' · '+detail:s.hint}</small></span>
           <span>${yes?'重读':'前往'} </span>
         </button>`
       }).join('')}
@@ -73,7 +75,7 @@ export function story(pin:Landmark,p:Progress,choice?:number,review=false,fresh=
   const count=p.total(pin.land),complete=count===5
   const afloat=sailing&&pin.id==='bell'
   const pier=pin.id==='boat'||pin.id==='canal'
-  const sound=pin.id==='bell'?'听一声钟':pin.id==='drum'?'击一次缶':''
+  const sound=pin.id==='bell'?'听一声钟':pin.id==='drum'&&!answer?'击一次缶':''
   return `<div class="tale">
     <div class="story-art" style="background-image:url(./art/${s.art}.webp)">
       <div><span class="tag">${s.period}　·　${s.genre}</span>${heading(s.title)}</div>
@@ -101,6 +103,9 @@ export function story(pin:Landmark,p:Progress,choice?:number,review=false,fresh=
         ${!review&&pier&&!sailing?`<button class="boarding" data-do="board">
           ${icon('boat')}<span><b>${pin.id===p.data.pier?'登舟看雪':'唤舟看雪'}</b><small>亲自掌橹，划过听雨桥</small></span>
         </button>`:''}
+        ${isStudy(pin.id)?`<button class="boarding study-entry" data-study="${pin.id}">
+          ${icon(pin.id)}<span><b>${studyNames[pin.id]}</b><small>${p.data.studied.includes(pin.id)?studied[pin.id]+' · 再试一次':pin.id==='tea'?'看水泡，亲手舀出一瓢':'轻击陶缶，替赵国御史落笔'}</small></span>
+        </button>`:''}
         <div class="story-bottom">
         ${review?`<button data-journal="${pin.land}" class="secondary">行记</button>
           <button class="primary" data-go="${pin.id}">回到${pin.name} ${icon('route')}</button>`:
@@ -119,6 +124,7 @@ export function options(w:Walker,p:Progress,flat:boolean,sound:boolean,fullscree
       <p>${icon('route')}<span><b>走一走</b>${flat?'点图上道路行走，选印记自动前往。':'左手摇杆行走，右手拖动环看。点击地面也能走过去。'}选游览图里的地标可以自动寻路。</span></p>
       <p>${icon('star')}<span><b>读旧事</b>走近金标，点它或按探索。选一个答案，看看古书怎么记。不论选哪一项，都能获得印章。</span></p>
       <p>${icon('boat')}<span><b>登舟看雪</b>在乌篷渡或水驿碑旁登舟。前推行舟，后拉倒划，左右调整航线。试试在听雨桥下停舟听钟。离开本境会回到岸上。</span></p>
+      <p>${icon('tea')}<span><b>动手试试</b>读完临水茶寮、东廊陶缶的故事，可以试火候、击缶记事。两项都能从行记里再玩。</span></p>
       <p>${icon('journal')}<span><b>集五印</b>本境的五篇读完，就能在行记里生成纪念笺。点左上角的景名可去另一境。</span></p>
     </div>
     <p class="keymap">键盘　WASD / 方向键行走，Shift 快走，Q 和 R 转向，E 探索，B 舟船操作，M 游览图，J 行记，V 切换视角，Esc 关闭或停止寻路。</p>
@@ -138,4 +144,4 @@ export function options(w:Walker,p:Progress,flat:boolean,sound:boolean,fullscree
     </div>
   </div>`
 }
-export const reset=`<div class="pad">${heading('清空两境行记？')}<p class="confirm">此浏览器中两处游境的印章和所在位置都会清除。此操作无法撤销。</p><div class="story-bottom">${secondary('保留行记','options','journal')}<button class="primary warn" data-do="confirm">确认清空</button></div></div>`
+export const reset=`<div class="pad">${heading('清空两境行记？')}<p class="confirm">此浏览器中两处游境的印章、体验记录和所在位置都会清除。此操作无法撤销。</p><div class="story-bottom">${secondary('保留行记','options','journal')}<button class="primary warn" data-do="confirm">确认清空</button></div></div>`

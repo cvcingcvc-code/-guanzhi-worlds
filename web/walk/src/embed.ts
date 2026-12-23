@@ -17,7 +17,7 @@ export function mountWalk(host:HTMLElement,settings:{
   const receive=(e:MessageEvent)=>{
     const msg=e.data
     if(url.origin===location.origin&&e.origin===url.origin&&e.source===frame.contentWindow&&
-      msg&&msg.ns===ns&&['ready','visit','stamp','complete'].includes(msg.type))settings.onEvent?.(msg)
+      msg&&msg.ns===ns&&['ready','visit','stamp','complete','practice'].includes(msg.type))settings.onEvent?.(msg)
   }
   window.addEventListener('message',receive)
   frame.src=url.href

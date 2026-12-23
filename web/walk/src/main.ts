@@ -4,6 +4,8 @@ import {Skiff,otherPier,pierNames,quay,type Pier} from './boat'
 import {updateBoard,resetVoyage,toggleVoyage,waterHUD,pierFor} from './voyage'
 import {icon} from './icons'
 import {Progress} from './progress'
+import {isStudy,studyNames,type Study} from './practice'
+import {practise,workshop} from './studio'
 import {CourtyardSound} from './sound'
 import {atlas,mapPosition,mapPoint} from './atlas'
 import * as screen from './screens'
@@ -16,6 +18,8 @@ const get=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementByI
 const game=get('game'), sheet=get<HTMLDialogElement>('sheet'), splash=get('splash')
 const flatStage=get('flat'),beacons=get('beacons'),action=get('act'),route=get('route')
 const toast=get('toast'),place=get('place'),counter=get('counter'),audioBtn=document.querySelector<HTMLButtonElement>('[data-do="sound"]')!
+const perform=get<HTMLButtonElement>('perform')
+let studio:ReturnType<typeof practise>|undefined
 const eyes=document.querySelector<HTMLButtonElement>('[data-do="eyes"]')!
 const params=new URLSearchParams(location.search)
 const progress=new Progress(),audio=new CourtyardSound()
@@ -54,7 +58,11 @@ function enabled(){return !loading&&!sheet.open&&!paused&&visible&&!document.hid
 function persist(){
   if(!loading)progress.checkpoint(walker.land,walker.pose())
 }
+function disposeStudio(){
+  studio?.dispose();studio=undefined
+}
 function closeSheet(){
+  disposeStudio()
   if(sheet.open)sheet.close()
   game.dataset.dialog=''
   knownDialog=''
@@ -64,6 +72,7 @@ function closeSheet(){
   lastTime=lastDraw=0;needsDraw=true
 }
 function display(type:string,html:string){
+  disposeStudio()
   input.reset()
   toast.hidden=true
   if(!sheet.open)previousFocus=document.activeElement as HTMLElement
@@ -108,6 +117,20 @@ function reveal(value:number){
     notify({type:'stamp',...details(),id:active.id})
     if(progress.total(active.land)===5)notify({type:'complete',...details()})
   }
+}
+function openStudy(id:Study){
+  if(!progress.has(id))return
+  const site=findPin(id)!
+  if(sheet.open?knownDialog!=='story'||active?.id!==id:!!trip||nearby?.id!==id)return
+  display('practice',workshop(id))
+  studio=practise(sheet,id,flat,{
+    strike:delay=>audio.listen('drum',delay),
+    record(){
+      const first=progress.completeStudy(id)
+      if(first)notify({type:'practice',...details(),scene:site.land,id,count:progress.total(site.land)})
+      return progress.local
+    }
+  })
 }
 function card(land:Land){
   if(progress.total(land)!==5)return
@@ -198,6 +221,7 @@ function markPins(){
   lastLabel=lastProximity=lastGuide='';needsDraw=true
 }
 function initHUD(){
+  perform.hidden=true
   if(!trip)resetVoyage()
   place.textContent=lands[walker.land].label
   game.dataset.view=flat?'map':'3d'
@@ -228,6 +252,15 @@ function updateHUD(){
   }
   nearby=w.route.length?undefined:nearPin(w.land,w)
   updateBoard(nearby,progress.data.pier)
+  const task=nearby?.id
+  if(isStudy(task)&&progress.has(task)){
+    if(perform.dataset.study!==task){
+      perform.dataset.study=task
+      perform.title=studyNames[task];perform.setAttribute('aria-label',studyNames[task])
+      perform.innerHTML=icon(task)+'<span>'+(task==='tea'?'煮水':'击缶')+'</span>'
+    }
+    perform.hidden=false
+  }else if(!perform.hidden)perform.hidden=true
   const label=w.route.length?'停步':nearby?progress.has(nearby.id)?'重读':'读故事':nextPin()?'寻故事':'看行记'
   if(label!==lastLabel||lastProximity!==(nearby?.id||'')){
     action.classList.toggle('live',!!nearby)
@@ -292,7 +325,7 @@ function updateHUD(){
 
 async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
   if(!loading&&!home)persist()
-  input.reset();sheet.close();active=undefined;knownDialog='';game.dataset.dialog=''
+  disposeStudio();input.reset();sheet.close();active=undefined;knownDialog='';game.dataset.dialog=''
   build?.abort()
   if(land!=='river'||home){trip=undefined;afterDock=undefined;lastPier=undefined}
   if(home&&land==='river')progress.data.pier='boat'
@@ -350,7 +383,8 @@ async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
 }
 function setPaused(state:boolean){
   paused=state;game.classList.toggle('paused',paused)
-  game.inert=state
+  game.inert=sheet.inert=state
+  studio?.pause(paused||!visible||document.hidden)
   if(state){input.reset();persist()}
   lastTime=lastDraw=0
   void audio.pause(paused||!visible||document.hidden).catch(()=>{})
@@ -478,6 +512,7 @@ game.addEventListener('click',event=>{
   const d=btn.dataset
   if(d.do){void act(d.do);return}
   if(loading)return
+  if(isStudy(d.study)){openStudy(d.study);return}
   if(d.land){if(d.land===walker.land)closeSheet();else void enter(d.land as Land);return}
   if(d.card){card(d.card as Land);return}
   if(d.journal){display('journal',screen.journal(d.journal as Land,progress));return}
@@ -490,9 +525,9 @@ game.addEventListener('click',event=>{
     walker.cancel();openTale(item)
   }else walkTo(item)
 })
-sheet.addEventListener('cancel',e=>{e.preventDefault();closeSheet()})
+sheet.addEventListener('cancel',e=>{e.preventDefault();if(!paused)closeSheet()})
 sheet.addEventListener('click',e=>{
-  if(e.target!==sheet)return
+  if(paused||e.target!==sheet)return
   const r=sheet.getBoundingClientRect()
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeSheet()
 })

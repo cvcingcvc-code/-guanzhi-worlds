@@ -3,7 +3,7 @@ const ns='guanzhi.walk.v1'
 type Command={type:'open';scene:Land}|{type:'walk';id:string}|{type:'pause'|'resume'}
 type Event={
   scene:Land; mode:'3d'|'map'; count:number; id?:string
-  type:'ready'|'visit'|'stamp'|'complete'
+  type:'ready'|'visit'|'stamp'|'complete'|'practice'
 }
 /** Only a same-origin parent may control movement or observe completion. */
 export function connect(accept:(value:Command)=>void){

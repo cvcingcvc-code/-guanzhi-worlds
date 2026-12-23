@@ -1,6 +1,6 @@
 # 观止 · 山河行记
 
-从乌篷渡登舟，在雪夜里划过听雨桥。或是自己走进红墙和长廊，看看一件旧物能牵出什么故事。玩家可以走自己的路，也可以打开游览图，请旅人沿路走到其中一处。读完一境五篇，行记会按实际的发现顺序排印一张纪念笺。
+从乌篷渡登舟，在雪夜里划过听雨桥。或是自己走进红墙和长廊，看看一件旧物能牵出什么故事。玩家可以走自己的路，也可以打开游览图，请旅人沿路走到其中一处。在临水茶寮可以辨水、下茶，去东廊可以击缶、替御史记事。读完一境五篇，行记会按实际的发现顺序排印一张纪念笺。
 
 本页记录独立开发分支 `codex/wenjing-story-walk`。游戏与原有展厅分别构建，保留原来的影片、六镜头、展板和独立构件。开发自验与观众体验分开记录。
 
@@ -19,7 +19,7 @@ npm --prefix web run preview:walk
 - 手机上左手拖摇杆，右手拖空白处环看。也可以轻点可通行的地面。右下角眼睛换视角，点金标或“读故事”进入，关掉后回到原处。
 - 电脑上 WASD 或方向键行走，Shift 快走，拖动环看，Q 和 R 转向，V 切换人称，E 探索或停步。M 游览图，J 行记，H 玩法，Esc 关闭或停止寻路。
 - 左上景名切换两境。右上可开关声音、打开地图和行记、调整玩法。环境声和提示音由浏览器现场合成，默认静音。轻量游览图保留寻路、故事与集印，可在设置里切回三维。
-- 进度写入本浏览器的 `guanzhi.walk.v1`，只含所在境、陆上位置与视角、停船码头和已读标识。禁止本地存储时可在本页继续玩。仅在确认清空后重置。没有付费、登录、定位、麦克风、后台上传或跨设备同步逻辑。
+- 进度写入本浏览器的 `guanzhi.walk.v1`，只含所在境、陆上位置与视角、停船码头、已读标识和已完成的器物体验标识。禁止本地存储时可在本页继续玩。仅在确认清空后重置。没有付费、登录、定位、麦克风、后台上传或跨设备同步逻辑。
 
 ## 一分钟试玩
 
@@ -32,6 +32,17 @@ npm --prefix web run preview:walk
 5. 点左上角“烟雨江南”切到“雪落京华”。游览图选“东廊陶缶”，点金标读渑池会盟，试着击缶，看看两方御史各自记下了什么。钟与缶均由程序模拟音色，只点试听不会开启背景音乐。
 
 手动划行也可以在桥边停下，已经听过的故事仍能再读。两条水路叙事分别出自东晋轶事和唐诗。灯、桥、雪夜与舟行是今人的联想，不能据此判定诗中天气、河道或地名。
+
+## 亲手试一试
+
+在游览图点选一处，走到金标旁读故事，选答案或直接读原文。在故事结尾点体验入口。练习可随时离开，重来只会重置眼前的操作。完成后，可从行记重读进入，也可回到原处点右下角“煮水”或“击缶”。两项体验都不额外增加印数。
+
+| 所在地 | 玩家操作 | 观察与讨论 |
+|---|---|---|
+| 临水茶寮 `?stop=tea` | 点“试一试火候”。用收火、添火切换三档，等气泡沿边连成串，点器物或“舀一瓢水”。再下茶，倒回这一瓢水止沸。 | 看锅心、器壁和翻起的水浪，比较“一沸”“二沸”“三沸”。找到二沸就记入行记。继续读陆羽所说的“育其华”，留意止沸后的汤面。 |
+| 东廊陶缶 `?stop=drum` | 点“击缶记事”。拖动看缶耳与纹带，点缶听模拟音色。按先后填上击缶人和听者。两人颠倒，可重新选。 | 把赵方“秦王为赵王击缶”与秦方“令赵王鼓瑟”并读。只读其中一行，对这场相会的理解会有什么不同？ |
+
+近景以单指或鼠标拖动旋转。键盘聚焦器物后可以用方向键调整角度，按空格或回车操作。轻量模式改用插画，仍可辨沸或落笔。开启系统“减少动态效果”时使用静态变化。声音不可用时保留文字提示。加载近景失败可继续在示意图上操作。三档为可往返的观察示意，省略调盐与搅动等步骤。造型、动作、汤色和声音均属创作表现，不能用作考古复原或实际操作指南。
 
 ## 嵌入网页
 
@@ -53,13 +64,14 @@ const trip = mountWalk(document.querySelector('#stage'), {
   onEvent(event) {
     if (event.type === 'ready') console.log(event.scene, event.mode)
     if (event.type === 'stamp') console.log(event.id, event.count)
+    if (event.type === 'practice') console.log(event.id) // 'tea' 或 'drum'
   }
 })
 // 就绪后按需调用 trip.walk('tea')、trip.open('snow')、trip.pause()、trip.resume()
 // 卸载整个游境时调用 trip.destroy()
 ```
 
-[通信层](../web/walk/src/bridge.ts)同时校验来源域和父窗口。事件包括 `ready`、`visit`、`stamp`、`complete`，只在同源返回当境、模式、印数和对应地点代号。跨域独立 iframe 无控制权限，实际嵌入还受宿主与资源方的 CSP、框架策略、授权和浏览器存储策略约束。
+[通信层](../web/walk/src/bridge.ts)同时校验来源域和父窗口。事件包括 `ready`、`visit`、`stamp`、`complete` 和 `practice`，只在同源返回当境、模式、印数和对应地点代号。`practice` 在首次辨出二沸或填对两王顺序时发送。宿主可据此展示课程进度，游戏不传回答、用户身份和坐标。跨域独立 iframe 无控制权限，实际嵌入还受宿主与资源方的 CSP、框架策略、授权和浏览器存储策略约束。
 
 ## 两境十处
 
@@ -82,6 +94,7 @@ const trip = mountWalk(document.querySelector('#stage'), {
 
 - [步行面与标记](../web/walk/src/places.ts)由[行走、避障和自动寻路](../web/walk/src/navigation.ts)共用。连续位移分成不超过 6 厘米的步长，自动路线用 A* 找路并用相同碰撞规则拉直。
 - [行舟](../web/walk/src/boat.ts)处理前进、倒划、横移、停靠和镜头避让。[船上交互](../web/walk/src/voyage.ts)共用地标与印章。橹沿模型中的支点摆动，掌橹手随把手位置调整。读诗和听钟都可以从陆地或水上进入。
+- [近景](../web/walk/src/specimen.ts)按需加载。两个器物用旋转体、管线、程序纹理与自编着色器制作。练习时暂停主场景，离开时释放近景资源，原走位与镜头保留。[交互](../web/walk/src/studio.ts)与[轻量插图](../web/walk/src/paper.ts)共用题意和存档。[五段短引](../web/walk/src/practice.ts)跟随各自故事的锁定版本核对。
 - [两件完整模型的构建](../web/walk/tools/models.mjs)保留原 GLB 的变换和顶点色，在构建时按材质减面。原件为本仓库 `web/parts/assets/boat.glb`、`bay.glb`。游戏实时用约 3.33 万三角面的船、2.59 万三角面的明间，构建产物共 839,282 字节。河岸、茶寮、石桥、院落、阶梯、旅人和道具用 [Three.js 场景源码](../web/walk/src/renderer.ts)搭建。水面用镜像相机和扰动采样。未将原限位相机解除限制。
 - 书页和纪念笺用仓库已有的六幅 `web/assets/{river,snow}/*.webp`。代码构建复用锁定的 Three.js 与 meshoptimizer，[随附许可](../web/THIRD_PARTY.md)进入静态目录。游戏音乐、音效、图标和 UI 在本次制作。未调用外部付费服务。未更改原作许可，商业使用或再次分发仍需核对权属。
-- 在已核实的 Codex Cloud 上用 Chromium 软件 WebGL 2 测试。`npm --prefix web run test:walk` 运行路径、交互与嵌入回归。`npm --prefix web run journey:walk` 从游戏界面逐站走完，设置 `PLAY=map` 测轻量版，`MOBILE=0` 测桌面。`npm --prefix web run inspect:walk` 拍页面存到 `web/.artifacts/walk`。`npm --prefix web run framing:walk` 在同一路线上复拍抵达茶寮和取景稳定两个时刻。单测夜航用 `npm --prefix web run crossing:walk`。`npm --prefix web run helm:walk` 通过真实摇杆和键盘划行，从游览图读回坐标，检查调头、横移、转向、打断、切换和击缶。参数 `PLAY=map` 可单测轻量游览图。`npm --prefix web run runtime:walk` 使用启用动态效果的模拟触屏，检查模型损坏、显卡上下文中断与重试。测试使用仓库已有的 `web/tests/serve.mjs` 和 Playwright，浏览器路径可用 `CHROMIUM` 指定。实际结果见[迭代记录](walk-review.md)。
+- 在已核实的 Codex Cloud 上用 Chromium 软件 WebGL 2 测试。`npm --prefix web run test:walk` 运行路径、交互与嵌入回归。`npm --prefix web run journey:walk` 从游戏界面逐站走完，设置 `PLAY=map` 测轻量版，`MOBILE=0` 测桌面。`npm --prefix web run inspect:walk` 拍页面存到 `web/.artifacts/walk`。`npm --prefix web run framing:walk` 在同一路线上复拍抵达茶寮和取景稳定两个时刻。单测夜航用 `npm --prefix web run crossing:walk`。`npm --prefix web run helm:walk` 通过真实摇杆和键盘划行，从游览图读回坐标，检查调头、横移、转向、打断、切换和击缶。参数 `PLAY=map` 可单测轻量游览图。`npm --prefix web run runtime:walk` 使用启用动态效果的模拟触屏，检查模型损坏、显卡上下文中断与重试。新加的 `practice:walk` 单独测试两件器物和存档，`MOTION=1 DPR=1.5` 可开启动画，`PLAY=map` 使用轻量版。`objects:walk` 以固定角度和动作时刻复拍器物，`benches:walk` 在运行中横竖屏切换。测试使用仓库已有的 `web/tests/serve.mjs` 和 Playwright，浏览器路径可用 `CHROMIUM` 指定。实际结果见[迭代记录](walk-review.md)。

@@ -66,11 +66,11 @@ export class CourtyardSound {
     o.connect(v);v.connect(this.mix);o.start(s);o.stop(s+length+.04)
     o.onended=()=>{o.disconnect();v.disconnect()}
   }
-  private strike(what:Timbre){
+  private strike(what:Timbre,wait=0){
     if(what==='drum'){
       // One stroke, with inharmonic partials and a short clay-like attack.
-      this.note(173,.59,.44);this.note(281,.33,.26);this.note(562,.14,.175)
-      this.note(972,.063,.081);this.note(1612,.05,.06)
+      this.note(173,.59,.44,wait);this.note(281,.33,.26,wait);this.note(562,.14,.175,wait)
+      this.note(972,.063,.081,wait);this.note(1612,.05,.06,wait)
       return
     }
     this.lastBell=this.ctx!.currentTime
@@ -80,13 +80,14 @@ export class CourtyardSound {
     }
   }
   // A deliberate one-shot from a story never opts the player into background audio.
-  async listen(what:Timbre){
+  async listen(what:Timbre,delay=0){
+    const impact=performance.now()+delay*1000
     await this.unlock()
-    this.strike(what)
+    this.strike(what,Math.max(0,(impact-performance.now())*.001))
     clearTimeout(this.silentTimer)
     if(!this.active)this.silentTimer=window.setTimeout(()=>{
       if(!this.active)void this.pause(true).catch(()=>{})
-    },what==='bell'?6250:980)
+    },what==='bell'?6250:980+delay*1000)
   }
   chime(what:'open'|'stamp'|Timbre|'arrive'){
     if(!this.active||!this.ctx)return
