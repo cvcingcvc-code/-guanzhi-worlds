@@ -76,6 +76,7 @@ void main(){
   float tether=floor(paint/16.);
   surface=paint-16.*tether;
   if(paint>=248.)tether=0.;
+  if(paint==255.)surface=16.;
   norm=normalize(mat3(modelMatrix)*normal);
   vec3 localPosition=position;
   if(abs(surface-10.)<.5){
@@ -201,7 +202,13 @@ void main(){
   float grainy=(g.r-.5)*.19+(g.g-.5)*.19+(small.b-.5)*.21;
   float wetness=0.;
   float glint=.025;
-  if(mat==0.){
+  if(mat==16.){
+    // Warm bounce under the brim. Keep highlights soft and remove
+    // the coarse world-space stone grain from small moving features.
+    grainy*=.056;
+    diffuse=.14+.76*diffuse;
+    glint=.012;
+  }else if(mat==0.){
     grainy+=(g.b-.5)*.166+(small.g-.5)*.175;
     float fine=smoothstep(.636,.854,.41*small.g+.59*g.g);
     color*=1.-.119*fine;
@@ -284,6 +291,11 @@ void main(){
   day*=mix(vec3(1.),vec3(.232,.329,.502),night);
   lamplight*=1.+night*.38;
   if(mat==5.)ambient+=vec3(.034,.042,.044);
+  if(mat==16.){
+    ambient+=vec3(.078,.054,.041);
+    lamplight*=.72;
+    day*=.75;
+  }
   color*=max(vec3(.06),ambient+cold+day+lamplight)*contact*(1.+grainy);
   color+=cold*.19;
   color=mix(color,color*(1.06+.33*(color-.5)),.52);

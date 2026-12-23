@@ -1,5 +1,6 @@
 import {Group,Material,Vector3,Mesh} from 'three'
-import {Kit,robe,copper,wood,stone,tint,type V} from './kit'
+import {Kit,robe,copper,wood,stone,complexion,tint,type V} from './kit'
+import {visage} from './countenance'
 import {lantern,brass,timber,dark} from './craft'
 import {type Walker} from './navigation'
 import {TAU,clamp} from './places'
@@ -10,7 +11,7 @@ import {bend,stride,type Foot} from './gait'
 export function traveller(material:Material){
   const root=new Group(),body=new Group()
   root.add(body)
-  const verdigris=0x1e5d61,deep=0x133039,boots=0x231d1c,cloth=0xead6aa,skin=0xcf8755,scarlet=0xa62b18
+  const verdigris=0x1e5d61,deep=0x133039,boots=0x231d1c,cloth=0xead6aa,skin=0xd9a27a,scarlet=0xa62b18
   const part=(parent:Group,p:V,shape:(k:Kit)=>void)=>{
     const k=new Kit(material)
     shape(k);k.finish()
@@ -70,18 +71,7 @@ export function traveller(material:Material){
         k.quad(fold((i-1)/7,a),fold(i/7,a),fold(i/7,b),fold((i-1)/7,b),c,robe)
       }
     }
-    k.pole(0,1.433,0,.126,.081,skin,stone,12)
-    k.ball(0,1.594,-.013,.132,.174,.135,skin,stone,16,10)
-    k.ball(0,1.663,.026,.15,.161,.143,boots,robe,16,8)
-    k.ball(0,1.557,.124,.085,.151,.065,boots,robe,10,5)
-    for(const a of [-1,1]){
-      k.ball(a*.051,1.601,-.139,.021,.006,.006,boots,stone,8,4)
-      k.bar([a*.019,1.619,-.146],[a*.078,1.627,-.132],.006,0x44302b,robe,5,.003)
-      k.ball(a*.128,1.583,-.007,.017,.036,.021,skin,stone,7,5)
-      k.bar([a*.137,1.728,-.095],[0,1.431,-.114],.007,timber)
-    }
-    k.ball(0,1.576,-.145,.012,.017,.011,0xc58358,stone,8,4)
-    k.bar([-.021,1.535,-.143],[.021,1.535,-.143],.0034,0x743927,robe,6)
+    visage(k,skin)
     k.lathe(0,0,0,[[1.355,.221],[1.42,.21],[1.481,.139]],scarlet,robe,17,.93)
     k.bar([-.15,1.369,.159],[.149,1.058,.154],.026,brass,wood)
     k.box(.03,1.211,.211,.347,.264,.116,0x9b6238,wood)
@@ -160,9 +150,9 @@ export function traveller(material:Material){
       k.lathe(0,0,0,[[-.506,.121],[-.487,.154],[-.433,.148]],deep,robe,12,1.072)
       k.lathe(0,0,0,[[-.432,.148],[-.418,.147]],brass,robe,12,1.09)
       k.lathe(0,0,0,[[-.51,.113],[-.503,.154]],0x563c2d,robe,12)
-      k.ball(0,-.531,0,.052,.066,.051,skin,stone,9,5)
-      k.ball(-s*.034,-.541,-.027,.027,.032,.027,0xd99059,stone,8,4)
-      for(let i=0;i<4;i++)k.ball(s*.021,-.567,(i-1.5)*.022,.029,.019,.012,skin,stone,6,4)
+      k.ball(0,-.531,0,.052,.066,.051,skin,complexion,9,5)
+      k.ball(-s*.034,-.541,-.027,.027,.032,.027,0xd8a077,complexion,8,4)
+      for(let i=0;i<4;i++)k.ball(s*.021,-.567,(i-1.5)*.022,.029,.019,.012,skin,complexion,6,4)
     })
     arm.rotation.z=s*.257
     return {arm,place,s}
@@ -181,17 +171,17 @@ export function traveller(material:Material){
     k.lathe(0,0,0,[[-.207,.113],[-.201,.133],[-.158,.13]],deep,robe,14)
     k.lathe(0,0,0,[[-.158,.131],[-.146,.129]],brass,robe,14)
     k.lathe(0,0,0,[[-.211,.056],[-.205,.113]],0x503928,robe,14)
-    k.pole(0,-.248,0,.051,.046,skin,stone,10)
+    k.pole(0,-.248,0,.051,.046,skin,complexion,10)
   })
   const grasp=part(body,[0,0,0],k=>{
-    k.ball(-.038,0,0,.036,.055,.049,skin,stone,10,7)
+    k.ball(-.038,0,0,.036,.055,.049,skin,complexion,10,7)
     for(let j=0;j<4;j++){
       const y=-.034+j*.022
-      k.bar([-.044,y,.017],[-.013,y,.043],.013,skin,stone,7)
-      k.bar([-.013,y,.043],[.024,y,.029],.013,skin,stone,7)
-      k.ball(.026,y,.023,.013,.011,.014,skin,stone,8,4)
+      k.bar([-.044,y,.017],[-.013,y,.043],.013,skin,complexion,7)
+      k.bar([-.013,y,.043],[.024,y,.029],.013,skin,complexion,7)
+      k.ball(.026,y,.023,.013,.011,.014,skin,complexion,8,4)
     }
-    k.bar([-.031,-.028,-.021],[.012,-.01,-.044],.018,0xd88d5c,stone,8,.014)
+    k.bar([-.031,-.028,-.021],[.012,-.01,-.044],.018,0xd69e78,complexion,8,.014)
   })
   function rowing(on:boolean){
     limbs[0].arm.visible=!on

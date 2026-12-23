@@ -4,6 +4,8 @@ import type {ModelSource} from './assets'
 export type V=[number,number,number]
 export const stone=0,wood=1,fire=2,snow=3,leaf=4,robe=5,plaster=6,roof=7,copper=8,wet=9,petal=11
 export const shadePaper=12,glaze=13,inkPaper=14,willow=15
+// Values >=248 are reserved for vertex-shader treatments, never sway.
+export const complexion=255
 export const tint=(c:number,v:number)=>{
   const k=(n:number)=>clamp(Math.round(n*v),0,255)
   return (k((c>>16)&255)<<16)+(k((c>>8)&255)<<8)+k(c&255)
@@ -154,6 +156,18 @@ export class Kit {
     // its distance below the beam, with no additional vertex buffer.
     const sway=this.suspension===undefined?0:clamp(Math.round((this.suspension-y)*9),0,15)
     this.ink.push(c>>16,(c>>8)&255,c&255,k+16*sway)
+  }
+  // Adjacent rings share vertices, including across the seam. A small
+  // continuous surface can keep smooth normals in the existing batch.
+  rings(count:number,levels:number,kind:number,point:(level:number,i:number)=>[V,number]){
+    const base=this.pos.length/3
+    for(let j=0;j<levels;j++)for(let i=0;i<count;i++){
+      const [v,c]=point(j,i)
+      this.vertex(v,c,kind)
+      if(!j)continue
+      const row=base+(j-1)*count,a=row+i,b=row+(i+1)%count
+      this.idx.push(a,a+count,b+count,a,b+count,b)
+    }
   }
   tri(a:V,b:V,c:V,col:number,k=0){
     const i=this.pos.length/3

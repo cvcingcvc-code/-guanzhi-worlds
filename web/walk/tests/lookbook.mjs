@@ -59,7 +59,54 @@ try{
       console.log('Captured',tag,group.length,'sizes',Math.round((Date.now()-beg)/1000)+'s')
       await page.setViewportSize({width,height})
     }
-    if(stage==='full'){
+    if(stage==='portrait'){
+      await start('snow')
+      await wait('#game[data-near=law]')
+      await page.keyboard.press('i');await wait('#restore')
+      const session=await page.context().newCDPSession(page)
+      const event=(type,points)=>session.send('Input.dispatchTouchEvent',{type,touchPoints:points})
+      const y=height*.45,x=width*.813,r=Math.max(.0034,Math.min(.0079,3.6/width))
+      if(touch){
+        const pair=d=>[{x:width*.5-d,y,id:0},{x:width*.5+d,y,id:1}]
+        await event('touchStart',pair(44))
+        await event('touchMove',pair(78))
+        await event('touchMove',pair(116))
+        await event('touchEnd',[])
+      }else{
+        await page.mouse.move(x,y)
+        for(let i=0;i<5;i++)await page.mouse.wheel(0,-400)
+      }
+      await wait('#vista[data-zoom="2.300"]')
+      for(let i=0;i<2;i++){
+        const a=x-Math.PI*.5/r,b=y+.082/(1.5*r)
+        if(touch){
+          await event('touchStart',[{x,y}])
+          await event('touchMove',[{x:a,y:b}])
+          await event('touchEnd',[])
+        }else{
+          await page.mouse.move(x,y);await page.mouse.down()
+          await page.mouse.move(a,b);await page.mouse.up()
+        }
+      }
+      await frame('turn')
+      await tap('#restore')
+      if(touch)await tap('#camera')
+      else await page.keyboard.press('p')
+      await wait('#game[data-camera=active] #finder')
+      assert.equal(await page.getAttribute('[data-lens=figure]','aria-pressed'),'true')
+      for(let i=0;i<5;i++)await tap('[data-lens=plus]')
+      await frame('portrait')
+      await tap('[data-lens=snap]')
+      await wait('#picture')
+      const img=await page.locator('#picture').evaluate(async img=>{await img.decode();return img.src})
+      assert.equal(img,await page.getAttribute('#keep','href'))
+      await writeFile(out+'/photo-'+width+'.jpg',Buffer.from(img.split(',')[1],'base64'))
+      await tap('#sheet .close')
+      await wait('#game[data-near=law] #camera')
+      const pose=await page.evaluate(()=>JSON.parse(localStorage.getItem('guanzhi.walk.v1')).saved.snow)
+      assert(Math.abs(pose.yaw)>3&&Math.abs(pose.face)<.1,'only the camera should turn')
+      await session.detach()
+    }else if(stage==='full'){
       await start('river');await frame('river')
       await tap('.world-select');await frame('menu');await tap('#sheet .close')
       await tap('#act');await frame('story')
