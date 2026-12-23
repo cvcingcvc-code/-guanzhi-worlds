@@ -6,6 +6,7 @@ import {teaRoom,bracket} from './joinery'
 import {screenBamboo,shallows} from './garden'
 import {tree} from './trees'
 import {skyline} from './harbour'
+import {middle,stretch,paving} from './flagstones'
 
 export function bridge(k:Kit,major:boolean){
   const rock=0x968a76,cap=0xb5a58a
@@ -154,16 +155,10 @@ function house(k:Kit,width:number,height:number,up:boolean,idx:number,tea=false)
   k.at(0,0,-2.1,0,()=>tiles(k,eave,width+.46,7.15,1.45,false,1))
 }
 function bankside(k:Kit,side:number){
-  const paved=0x878478
   for(let j=0;j<12;j++){
-    const z=j*5.39-27.24
-    k.box(side*7.76,bank-.71,z,5.5,1.26,5.4,0x4c504a)
-    for(let i=0;i<5;i++){
-      for(let t=0;t<6;t++){
-        const q=z+(t-2.5)*.9
-        k.slab(side*(5.646+i*1.067),bank,q,1.05,.889,tint(paved,k.random()*.21+.86),wet)
-      }
-    }
+    const z=middle(j)
+    k.box(side*7.76,bank-.71,z,5.5,1.26,stretch,0x4c504a)
+    paving(k,side,j)
     for(let i=0;i<5;i++){
       const v=z+(i-2)*1.079
       k.box(side*5.18,bank-.096,v,.38,.237,1.062,tint(0xa59c85,.8+k.random()*.21))
