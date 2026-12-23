@@ -10,6 +10,9 @@ export const bridges = [-4.5, 19]
 export const bank = 0.68
 export const court = 0.25
 export const ramp = 1.68
+export const terraceWalls=[[4.557,9.16],[13.629,17.269]] as const
+export const parapets=[4.39,9.33,13.46] as const
+export const firstPost=-8.15,lastPost=-12.64
 export const TAU = Math.PI * 2
 export const clamp = (n:number,a:number,b:number) => Math.max(a,Math.min(n,b))
 export const distance = (a:Point,b:Point) => Math.hypot(a.x-b.x,a.z-b.z)

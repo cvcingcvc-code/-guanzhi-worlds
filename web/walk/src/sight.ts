@@ -1,4 +1,4 @@
-import {bank,bridgeHeight,bridges,floor,onRamp,props,type Land,type Point} from './places'
+import {bank,bridgeHeight,bridges,floor,terraceWalls,parapets,firstPost,lastPost,props,type Land,type Point} from './places'
 
 /** Metres. The occlusion envelope follows the architecture in river.ts and palace.ts.
  * Ray tests are independent of draw distance, trim LOD and the water reflection.
@@ -9,9 +9,19 @@ function mass(land:Land,x:number,y:number,z:number,margin:number){
   const ax=Math.abs(x)
   if(land==='snow'){
     if(ax>16.23-margin||z< -18.1+margin||z>20.27-margin)return true
-    // On either side of the three stairways the podium is a full-height stone wall.
-    if(z< -7.94&&z> -12.79&&!onRamp(x)&&y<2.03+margin)return true
-    return y<floor(land,x,z)+margin
+    const ground=floor(land,x,z)
+    if(z< -7.9+margin&&z> -12.84-margin){
+      for(const [l,r] of terraceWalls){
+        if(ax<l-.035-margin||ax>r+.035+margin)continue
+        if(y<2.03+margin||Math.abs(z+8.185)<.14+margin&&y<3.14+margin)return true
+      }
+      if(z< -8+margin&&z> -12.79-margin){
+        const u=(z-firstPost)*4/(lastPost-firstPost)
+        const crown=Math.abs(u-Math.round(u))<.142+margin
+        for(const x0 of parapets)if(Math.abs(ax-x0)<.185+margin&&y<ground+(crown?1.17:.766)+margin)return true
+      }
+    }
+    return y<ground+margin
   }
   if(ax<5.42){
     for(const [a,b] of arches){

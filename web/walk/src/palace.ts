@@ -2,28 +2,10 @@ import {Kit, type V, stone,wood,copper,snow,wet,tint} from './kit'
 import {props,court,stoneHeight,findPin} from './places'
 import {brass,red,jade,frost,marble,tiles,lattice,standingLamp,teaTable,lantern} from './craft'
 import {flags,steps} from './masonry'
+import {terraceSide} from './balustrade'
 import {bracket,plumMoon} from './joinery'
 import {tree,distantPines} from './trees'
 
-function baluster(k:Kit,x:number,y:number,z:number){
-  k.box(x,y+.428,z,.196,.926,.196,marble)
-  k.box(x,y+.781,z,.234,.097,.234,0xdecdb4)
-  k.detail(1,()=>{
-    k.ball(x,y+.979,z,.133,.189,.133,0xd5cbb5,stone,8,5)
-    k.ball(x,y+1.064,z,.143,.096,.143,frost,snow,7,4)
-  })
-}
-function rail(k:Kit,from:V,to:V,count:number){
-  const p=(t:number,y:number):V=>[from[0]+(to[0]-from[0])*t,from[1]+(to[1]-from[1])*t+y,from[2]+(to[2]-from[2])*t]
-  for(const h of [.12,.63,.722])k.bar(p(0,h),p(1,h),h<.7?.081:.071,h<.7?marble:frost,h<.7?stone:snow)
-  for(let i=0;i<=count;i++){
-    baluster(k,...p(i/count,0))
-    if(i!==count)for(const a of [.23,.47,.71]){
-      const spindle=()=>k.pole(...p((i+a)/count,.1),.52,.045,marble,stone,6)
-      if(a===.47)spindle();else k.detail(1,spindle)
-    }
-  }
-}
 function column(k:Kit,x:number,z:number,h:number,r:number){
   k.box(x,.129,z,r*2.83,.25,r*2.83,marble)
   k.pole(x,.21,z,.195,r*1.31,0xd7ccb3,stone,12)
@@ -97,15 +79,8 @@ function courtStone(k:Kit){
   const top=stoneHeight(-14)
   k.box(0,top/2-.03,-16.88,35,top,8.21,0x827e76,stone)
   for(let j=0;j<7;j++)for(let i=-9;i<=9;i++)k.slab(i*1.79,top,-13.26-j,1.767,.982,tint(0xb8b3aa,.91+.143*k.random()),wet)
-  for(const side of [-1,1]){
-    for(const [x,w] of [[7,5.6],[15.264,4.074]]){
-      k.box(side*x,1.07,-10.37,w,1.69,4.857,0x9d9686,stone)
-      k.box(side*x,1.93,-10.37,w+.07,.19,4.931,marble)
-      k.slab(side*x,2.032,-10.37,w+.08,4.928,frost,snow)
-      rail(k,[side*(x-w*.5),2.02,-8.22],[side*(x+w*.5),2.02,-8.22],4)
-    }
-    for(const x of [4.221,9.567,13.31])rail(k,[side*x,court,-7.85],[side*x,top,-12.79],4)
-  }
+  k.finish()
+  for(const side of [-1,1])terraceSide(k,side)
   for(const a of [-11.4,0,11.4])steps(k,a)
   k.finish()
 }
