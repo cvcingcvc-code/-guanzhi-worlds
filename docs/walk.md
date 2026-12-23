@@ -1,6 +1,6 @@
 # 观止 · 山河行记
 
-从乌篷渡登舟，在雪夜里划过听雨桥。或是自己走进红墙和长廊，看看一件旧物能牵出什么故事。玩家可以走自己的路，也可以打开游览图，请旅人沿路走到其中一处。在临水茶寮可以辨水、下茶，去东廊可以击缶、替御史记事。在照雪梅拂风咏雪，把自己选配的诗句题在刚拍下的游境里。读完一境五篇，行记会按实际的发现顺序排印一张纪念笺。
+从乌篷渡登舟，在雪夜里划过听雨桥。或是自己走进红墙和长廊，看看一件旧物能牵出什么故事。玩家可以走自己的路，也可以打开游览图，请旅人沿路走到其中一处。在临水茶寮可以辨水、下茶，去东廊可以击缶、替御史记事。在照雪梅拂风咏雪，给刚拍下的游境选配一句诗，或自己写五个、七个汉字。读完一境五篇，行记会按实际的发现顺序排印一张纪念笺。
 
 本页记录独立开发分支 `codex/wenjing-story-walk`。游戏与原有展厅分别构建，保留原来的影片、六镜头、展板和独立构件。开发自验与观众体验分开记录。
 
@@ -29,7 +29,15 @@ npm --prefix web run preview:walk
 - 手机上左手拖摇杆，右手拖空白处环看。双指开合调整远近，电脑可用滚轮、加减键或 0 复位。在“玩法与设置”点“静赏”隐藏界面，右上角退出。电脑也可用 I 和 Esc。也可以轻点可通行的地面。右下角眼睛换视角，点金标或“读故事”进入，关掉后回到原处。
 - 电脑上 WASD 或方向键行走，Shift 快走，拖动环看，Q 和 R 转向，V 切换人称，E 探索或停步。M 游览图，J 行记，P 取景，H 玩法，Esc 关闭或停止寻路。
 - 点左上角景名，点图切换游境，点“雪夜行舟”“茶寮煮水”“东廊击缶”或“檐下咏雪”领路。地面箭头沿可走的路径指向下一段。推摇杆或按方向键即可接管，点“继续去”恢复。到达后自己决定何时点标读故事。右上可开关声音、打开地图和行记、调整玩法。环境声和提示音由浏览器现场合成，默认静音。轻量游览图保留寻路、故事与集印，可在设置里切回三维。
-- 进度写入本浏览器的 `guanzhi.walk.v1`，只含所在境、陆上位置与视角、停船码头、已读篇目、已完成的体验和所选题句编号。禁止本地存储时可在本页继续玩。仅在确认清空后重置。没有付费、登录、定位、麦克风、后台上传或跨设备同步逻辑。
+- 进度写入本浏览器的 `guanzhi.walk.v1`，含所在境、陆上位置与视角、停船码头、已读篇目、已完成的体验、当前题句和清空代号。三站进度与旧题句在 `guanzhi.walk.snow-bell.v1`，相册在本机 IndexedDB 的 `guanzhi.walk.photos.v1`。自题原文和图片可能被共用浏览器的其他人看到，请勿填入私人信息。清空进度和删除相片分别确认。禁止本地存储时可在本页继续玩。游戏没有付费、登录、定位、麦克风、后台上传或跨设备同步逻辑。
+
+## 一场雪，一声钟，一句自己的诗
+
+从乌篷渡点「跟游三站」或从行记进入。读一则东晋轶事，亲自踏板上船，在听雨桥为唐诗停舟，再去另一座虚构的庭院体验谢家咏雪。三站按主题串联，原书中的人物并未共同走过这条路线。
+
+1. 先读访戴、回应问题，再登舟。走向岸边时可停下或自行接管。过板可跳过，系统偏好减少动态效果时直接切换。即使已经集过十枚印，本次跟游仍会逐站提示。
+2. 到桥边听钟或静看声波，补诗中一字。点继续到京华，试盐和柳絮，选配题句或写五、七个汉字，不加标点。自己的文字标注为当代拟句。
+3. 打开三站行记，选题句、取景或重取景、制作纪念笺。可在此浏览器的相册保存或另存图片。图览模式会注明使用配图。跟游可以暂停、重游或换句重印，不会覆盖旧相片。
 
 ## 一分钟试玩
 
@@ -70,29 +78,48 @@ npm --prefix web run preview:walk
   allowfullscreen style="display:block;width:100%;height:84dvh;min-height:360px;border:0"></iframe>
 ```
 
-初始参数 `scene=river`、`scene=snow` 选择景，`stop=tea` 指向指定地标并自动步行，`mode=map` 使用轻量游览图。不带参数时在上次所在处继续。本次没有修改任何现有宿主站的路由或发布配置。
+### 外页如何选入口
 
-需要宿主控制的同源示例见 [embed.html](../web/walk/embed.html) 和 [example.ts](../web/walk/src/example.ts)。
+随构建提供[接入示例](../web/walk/embed.html)与[宿主代码](../web/walk/src/example.ts)。在 `/embed.html` 可现场演示从提问、选篇到打开游戏，手机点「主题与选篇」。示例只使用本地内容，未连接问境服务。优先级从上到下，同一次进入只指定一个主要目标。
+
+| 链接参数 | 体验 |
+|---|---|
+| `?route=snow-bell` | 查看三站旅程，再由玩家启程或续游 |
+| `?theme=attention` | 以一个问题对读两篇，允许中途自由走 |
+| `?story=letter` | 前往西廊，到场展读《缇萦的上书》一次 |
+| `?stop=tea` | 前往茶寮，玩家自行打开故事 |
+| `?scene=snow`、`?scene=river` | 选择雪落京华或烟雨江南 |
+| 不带参数 | 本浏览器上一次的进度 |
+
+可另加 `mode=map` 进入轻量游览图。地点与故事共用下表的十个代号。主题有 `choice` 去与留、`listening` 听见远方、`attention` 看见细微、`care` 如何回应、`common` 共同生活。家族传承、天一阁、拙政园等尚未建成，无法直接进入，示例不会把未建地点换成别的故事。把用户的完整问题留在问境，游戏只接收约定代号。
+
+### 同源网页控制
 
 ```js
 import { mountWalk } from './walk/embed.js'
 const trip = mountWalk(document.querySelector('#stage'), {
   scene: 'river',
+  report: false,
   onEvent(event) {
-    if (event.type === 'ready') console.log(event.scene, event.mode)
-    if (event.type === 'stamp') console.log(event.id, event.count)
-    if (event.type === 'practice') console.log(event.id) // 'tea'、'drum' 或 'catkin'
+    if (event.type === 'route-complete') showCompletedRoute(event.id)
   }
 })
-// 也可在构造时设置 stop 或使用下面的即时命令
-trip.walk('catkin')
-// 按需调用 trip.open('snow')、trip.pause()、trip.resume()
-// 卸载整个游境时调用 trip.destroy()
+// 绑定到宿主的相应控件，每次操作传一个目标
+chooseRoute.onclick = () => trip.route('snow-bell')
+choosePair.onclick = () => trip.theme('listening')
+visitStory.onclick = () => trip.story('letter')
+visitPlace.onclick = () => trip.walk('tea')
+enterSnow.onclick = () => trip.open('snow')
+stopPlay.onclick = () => trip.pause()
+continuePlay.onclick = () => trip.resume()
+consent.onchange = () => trip.setReporting(consent.checked)
+// 宿主卸载时调用 trip.destroy()
 ```
 
-宿主在游戏加载时就能指定路线、暂停或继续。同一类命令只保留最近一次，等首个 `ready` 到达再发送。首个 `ready` 代表初始场景可用，切到目标场景还会再发一次。`walk` 指定地点，仍由玩家点标读故事。示例页可以从外部直接点“去茶寮”或“去咏雪”。
-
-[通信层](../web/walk/src/bridge.ts)同时校验来源域和父窗口。事件包括 `ready`、`visit`、`stamp`、`complete` 和 `practice`，只在同源返回当境、模式、印数和对应地点代号。`practice` 在首次辨出二沸、填对两王顺序或落笔咏雪时发送。宿主可据此展示课程进度，游戏不传回答、题句、照片、用户身份和坐标。跨域独立 iframe 无控制权限，实际嵌入还受宿主与资源方的 CSP、框架策略、授权和浏览器存储策略约束。
+- 启动选项同样接受 `route`、`theme`、`story`、`stop`。未收录的参数链接进入可用目录，初始化传入无效目标会抛出异常，运行时无效命令返回 `false`。命令返回 `true` 只表示已发送或已排队。加载时保留最新目标以及独立的暂停、继续意图。
+- [通信层](../web/walk/src/bridge.ts)校验来源和父窗口，消息命名空间沿用 `guanzhi.walk.v1`。宿主未注册 `onEvent` 时只做可用性握手。注册接收函数相当于启用本次状态显示，需显式延迟授权时请像上例一样用 `report: false`。取消授权清除本次计数，重新订阅从零开始。内置示例只在本页显示，页面提供开关。
+- `ready` 表示景已可用，切境会再次发送。`visit`、`stamp`、`practice` 对应到访、集印及辨水、记缶、咏雪。`complete` 为当次在一境集满五印，`theme-complete` 为完成对读，`route-complete` 为首次完成这一趟三站。回传字段限命名空间、事件类型、场景、模式、当次本境印数及适用的代号。不会回传用户的答案、历史存档、题句原文、照片、身份和坐标。此机制用于展陈提示，不能当作身份或学分认证。
+- 异源 iframe 无控制权限，实际嵌入受宿主与资源方的 CSP、框架策略、授权和浏览器存储策略约束。来源相同的脚本仍共享浏览器安全边界，请只与可信网页同源托管。
 
 ## 两境十处
 

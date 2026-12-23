@@ -198,7 +198,7 @@ details a svg{width:15px}
 .seal{flex-shrink:0;font:600 23px/1.1 var(--serif);color:#8a7c60;display:grid;place-items:center;width:45px;height:45px;border:1px dashed #af9b74;border-radius:7px;transform:rotate(-4deg)}
 .seal.stamped{box-shadow:inset 0 0 0 2px var(--paper),inset 0 0 0 4px #a03b2c;border:1px solid #a03829;color:#9b2f21;background:#d29b7718}
 .seal.imprint{animation:stamp .55s var(--ease)}
-@keyframes stamp{0%{opacity:0;transform:rotate(-18deg) scale(1.9)}75%{transform:rotate(-3deg) scale(.91)}100%{transform:rotate(-4deg)}}
+@keyframes stamp{0%{opacity:0;transform:translateY(-5px) rotate(-10deg) scale(1.22)}61%{opacity:1;transform:rotate(-3deg) scale(.94)}100%{transform:rotate(-4deg)}}
 .tabs{display:flex;gap:7px;border-bottom:1px solid #89765354}
 .tabs button{padding:9px 15px 12px;flex:1;color:#665f4d;border-bottom:3px solid transparent;letter-spacing:.04em}
 .tabs button[aria-pressed=true]{font-weight:600;color:#214138;border-bottom-color:#214138}
@@ -1341,3 +1341,9 @@ details a svg{width:15px}
   .route-actions button{min-height:44px}
   .route-page .caption,.guide-support{font-size:12px;margin-top:6px}
 }
+
+#game[data-passage] :is(#head,#beacons,#compass,#route,#tips,#voyage,.quick,#lead,#stick,#toast,#lens-scale){visibility:hidden!important;pointer-events:none!important}
+#passage{position:absolute;display:flex;align-items:center;justify-content:center;left:50%;transform:translateX(-50%);bottom:max(30px,env(safe-area-inset-bottom));height:46px;gap:10px;min-width:165px;border:1px solid #e8d4a78c;background:#112a28e6;box-shadow:0 3px 15px #1321174f;color:#ffe9c1;padding:0 17px;border-radius:30px;font:600 15px var(--serif);letter-spacing:.09em}
+#passage:active{transform:translateX(-50%) scale(.96)}
+#passage span{font-size:13px;color:#ead1a1;padding-left:10px;border-left:1px solid #ebd9aa50;letter-spacing:.03em}
+@media(max-height:480px){#passage{left:auto;right:max(19px,env(safe-area-inset-right));transform:none;bottom:max(11px,env(safe-area-inset-bottom))}#passage:active{transform:scale(.96)}}

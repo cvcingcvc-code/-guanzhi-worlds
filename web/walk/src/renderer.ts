@@ -9,6 +9,9 @@ import {lighting,stream} from './light'
 import {pixelLimit,type Quality} from './quality'
 import {trail} from './trail'
 import {traveller} from './wanderer'
+import {gangway} from './jetty'
+import {transit,edge} from './landing'
+import {stern} from './scull'
 import {followBoat,docks,type Pier,type Skiff} from './boat'
 import {riverStage} from './river'
 import {palaceStage} from './palace'
@@ -130,6 +133,8 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       canvas.dataset.light=next
     }
     const boat=new Group()
+    const gangways=river?{boat:gangway(sun.surface,'boat'),canal:gangway(sun.surface,'canal')}:undefined
+    if(gangways)stage.add(gangways.boat,gangways.canal)
     if(river){model.position.set(0,0,0);boat.add(model);stage.add(river.mesh,boat)}
     stage.add(sun.vault)
     for(const sign of kit.signs)stage.add(decal(sign))
@@ -248,7 +253,8 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       lensScale=reduced.matches||!dt?targetScale:blend(lensScale,targetScale,15,dt)
       if(Math.abs(lensScale-targetScale)<.001)lensScale=targetScale
       const push=v||w.eyes?1:Math.pow(lensScale,.63)
-      const optics=lensScale/push
+      const passage=v?.passage
+      const optics=passage?1:lensScale/push
       if(camera.zoom!==optics){
         camera.zoom=optics;camera.updateProjectionMatrix()
         lastMirror=-1
@@ -256,24 +262,50 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       const pos=v||docks[pier]
       const aft=!!v,light:Hour=v?'night':hour,u=sun.uniforms
       if(painted!==light){lastMirror=-1;relight(light)}
+      if(gangways){
+        gangways.boat.visible=passage?.port==='boat'
+        gangways.canal.visible=passage?.port==='canal'
+      }
+      // Bake once on boarding. Interpolate sky and lamplight while crossing
+      // instead of re-rendering the static shadow map every animation frame.
+      const dark=passage?passage.night:Number(aft)
+      u.night.value=hour==='night'?1:dark
+      u.morning.value=hour==='dawn'?1-dark:0
+      u.evening.value=hour==='dusk'?1-dark:0
       u.pressure.value.set(0,0,0,0)
       u.rowing.value=v?.power||0
       u.ferry.value.set(pos.x,pos.z,v?.course||0)
-      u.stroke.value=v?Math.sin(v.phase)*v.power*.19:0
+      u.stroke.value=passage?passage.stroke:v?Math.sin(v.phase)*v.power*.19:0
       boat.position.set(pos.x,-.617+.024*Math.sin(time*1.57),pos.z)
       boat.rotation.set(0,-(v?.course||0),.012*Math.sin(time*1.38),'YXZ')
       const shower=!winter&&!aft&&(hour==='scene'||hour==='dawn')
       const density=low&&wasMoving?.42:1
       const weather=flakes.material.uniforms
-      const count=winter||aft?2270:shower?1126:hour==='night'?137:0
+      const count=winter?2270:aft?2270*dark:shower?1126:hour==='night'?137:0
       flakes.geometry.setDrawRange(0,Math.round(count*density))
       weather.snow.value=+(winter||aft)
       weather.court.value=+winter
-      u.snowfall.value=+aft
+      u.snowfall.value=dark
       u.shower.value=weather.shower.value=+(shower&&!reduced.matches)
       if(shower&&reduced.matches)flakes.geometry.setDrawRange(0,0)
       u.way.value=v&&v.speed<0?-1:1
-      if(v){
+      if(passage&&v){
+        if(char.root.parent!==stage)stage.add(char.root)
+        const point=boat.localToWorld(vector.set(...stern))
+        const pose=transit(passage,point.y,point.x-v.x,point.z-v.z)
+        char.animate(w,time,false,pose)
+        const {left,right}=pose.gait,c=Math.cos(pose.face),s=Math.sin(pose.face)
+        u.shoes.value.set(pose.x+c*left.x-s*(left.z-.046),pose.z+s*left.x+c*(left.z-.046),
+          pose.x+c*right.x-s*(right.z-.046),pose.z+s*right.x+c*(right.z-.046))
+        u.pressure.value.set(Math.max(0,1-left.lift*8),Math.max(0,1-right.lift*8),pose.y+left.y,pose.y+right.y)
+        u.hero.value.set(pose.x,pose.y,pose.z)
+        const side=edge(passage.port),n=passage.night
+        const narrow=camera.aspect<.78
+        const target=side*4.41+(narrow?.72:.44)*(pose.x-side*4.41)
+        camera.position.set(target-side*(narrow?1.54:1.11),2.07+.25*n,v.z+(narrow?5.1:4.61))
+        camera.lookAt(target,1.59,v.z+1.17)
+        yaw=-camera.rotation.y;pitch=-camera.rotation.x;settling=false
+      }else if(v){
         if(char.root.parent!==boat)boat.add(char.root)
         char.scull(time,u.stroke.value,v.power)
         fromBoat(camera,v,time)

@@ -1,4 +1,5 @@
 import {type Point,props,clamp,blend,wrap} from './places'
+import type {Passage} from './landing'
 
 export type Pier='boat'|'canal'
 export type Mooring=Pier|'bell'
@@ -24,6 +25,7 @@ export class Skiff implements Point{
   x:number;z:number
   yaw:number;pitch=.213;eyes=false
   speed=0;course=0;way:1|-1;phase=0;power=0
+  passage?:Passage
   auto?:Mooring
   landed?:Pier
   stoppedAtBell=false

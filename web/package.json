@@ -51,6 +51,7 @@
     "metrics:walk": "node walk/tests/metrics.mjs",
     "lookbook:walk": "node walk/tests/lookbook.mjs",
     "explore:walk": "node walk/tests/explore.mjs",
+    "landing:walk": "node walk/tests/boarding.mjs && node walk/tests/landing.mjs",
     "deck:walk": "node walk/tests/deck.mjs",
     "scull:walk": "node walk/tests/scull.mjs",
     "gait:walk": "node walk/tests/gait.mjs",

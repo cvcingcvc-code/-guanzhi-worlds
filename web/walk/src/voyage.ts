@@ -39,7 +39,7 @@ export function waterHUD(v:Skiff,progress:Progress,nodes:HTMLButtonElement[],vie
     stick.setAttribute('aria-label','摇杆前后划行，左右掌舵')
     tip.innerHTML='<div class="keys"><kbd>W S</kbd> 前后划行 <span></span> <kbd>A D</kbd> 左右掌舵 <span></span> 拖动环看 <span></span> <kbd>V</kbd> 船头</div><div class="thumb">推摇杆行舟 · 拖动环看 · 点启航自动划</div>'
   }
-  const state=v.landed||v.auto&&'auto'||v.bell&&'bridge'||'afloat'
+  const state=v.passage?(v.passage.aboard?'boarding':'landing'):v.landed||v.auto&&'auto'||v.bell&&'bridge'||'afloat'
   if(game.dataset.boat!==state)game.dataset.boat=state
   const finish=v.landed&&v.landed!==v.start
   const actionName=finish?'上岸':v.auto?'停舟':v.bell&&(guided||!progress.has('bell'))?'听钟':guided?'去听钟':v.landed?'启航':'自动划'

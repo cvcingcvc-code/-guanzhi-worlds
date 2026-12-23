@@ -9,13 +9,18 @@ await mkdir(out,{recursive:true})
 const source=`import {createView} from './renderer'
 import {loadModel} from './assets'
 import {Skiff} from './boat'
+import {Passage,headway} from './landing'
 import {Walker} from './navigation'
 const v=new Skiff('boat'),w=new Walker('river')
 const signal=new AbortController().signal
 const stage=await createView(document.querySelector('canvas'),'river',await loadModel('river',signal),signal)
 window.shot=(steps,opts)=>{
- const s=new Skiff('boat')
- s.sail('canal')
+ const s=new Skiff(opts.port||'boat')
+ if(!opts.port)s.sail('canal')
+ if(opts.port){
+   s.passage=new Passage(opts.port,!opts.leave,opts.leave?-.244:opts.port==='boat'?1.2:-1.83)
+   s.passage.advance(headway*opts.part)
+ }
  for(let i=0;i<steps;i++)s.update(.04,0,0)
  Object.assign(s,opts)
  stage.dolly(0);if(opts.zoom)stage.dolly(opts.zoom)
@@ -35,7 +40,10 @@ try{
   page.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,680))})
   await page.goto(server.origin+'/probe.html')
   await page.waitForFunction(()=>window.ready)
-  for(const [name,n,p] of process.env.SCULL?[
+  for(const [name,n,p] of process.env.GANGWAY?['boat','canal'].flatMap(port=>
+    [false,true].flatMap(leave=>(leave?[.22,.73]:[0,.26,.48,.71,.81,.95,1]).map(part=>
+      [port+'-'+(leave?'out-':'in-')+Math.round(part*100),0,{port,leave,part}])))
+    :process.env.SCULL?[
     ['bridge',86,{}],['river',55,{}],['helm',53,{yaw:.41,pitch:.24,zoom:1.48}],
     ...[0,1,2,3,4].map(i=>['stroke'+i,71,{yaw:1.51,pitch:.068,phase:i*Math.PI/2,power:1,zoom:2.25}]),
     ['hand',64,{yaw:2.21,pitch:.026,zoom:2.25}],['landing',241,{yaw:2.84,pitch:.217}]

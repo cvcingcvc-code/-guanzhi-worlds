@@ -3,6 +3,7 @@ import {Kit,robe,copper,wood,stone,tint,type V} from './kit'
 import {lantern,brass,timber,dark} from './craft'
 import {type Walker} from './navigation'
 import {TAU,clamp} from './places'
+import type {transit} from './landing'
 import {rigScull,stern,quarter,upper,lower} from './scull'
 import {bend,stride,type Foot} from './gait'
 /** The traveller looks down local -Z. All joint origins are in metres. */
@@ -218,15 +219,16 @@ export function traveller(material:Material){
   function lamp(point:Vector3){
     return carry.localToWorld(point.set(0,-.269,-.272))
   }
-  return {root,scull,lamp,animate(w:Walker,t:number,hidden:boolean){
+  return {root,scull,lamp,animate(w:Walker,t:number,hidden:boolean,pass?:ReturnType<typeof transit>){
     root.visible=!hidden
     rowing(false)
     skirt.rotation.z=0
     body.position.x=0;limbs[0].arm.scale.y=1;limbs[0].arm.rotation.set(0,0,-.257)
-    root.position.set(w.x,w.y,w.z)
-    root.rotation.y=-w.face
+    const pose=pass||w
+    root.position.set(pose.x,pose.y,pose.z)
+    root.rotation.y=-pose.face
     if(hidden)return
-    const gait=stride(w),{swing,weight,intensity:walk,hips}=gait
+    const gait=pass?.gait||stride(w),{swing,weight,intensity:walk,hips}=gait
     const air=Math.sin(t*2.31)
     body.position.y=hips-.863+.005*air
     body.position.x=.009*weight

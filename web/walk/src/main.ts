@@ -1,6 +1,7 @@
 import {type Land,type Landmark,lands,landmarks,findPin,nearPin,wrap,floor,distance,TAU} from './places'
 import {placeBeacon} from './beacons'
 import {Walker,walkingMetres} from './navigation'
+import {Passage,slip,ashoreHeading} from './landing'
 import {Skiff,otherPier,pierNames,quay,type Pier} from './boat'
 import {updateBoard,resetVoyage,toggleVoyage,waterHUD,pierFor} from './voyage'
 import {icon} from './icons'
@@ -59,6 +60,9 @@ const initial=stop?.land||(selected==='river'||selected==='snow'?selected:progre
 let walker=new Walker(initial)
 let trip:Skiff|undefined,afterDock:Landmark|undefined,lastPier:Pier|undefined
 let heardBell=false
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const crossingButton=get<HTMLButtonElement>('passage')
+let approaching:{pier:Pier;route:Walker['route']}|undefined
 let view:View|undefined,build:AbortController|undefined,pendingPin:Landmark|undefined
 const restore=get<HTMLButtonElement>('restore'),lensScale=get('lens-scale')
 let lensTimer=0
@@ -70,7 +74,7 @@ function quiet(on:boolean){
   needsDraw=true
 }
 function zoom(factor:number){
-  if(flat||!view)return false
+  if(flat||!view||trip?.passage)return false
   const scale=view.dolly(factor)
   needsDraw=true
   clearTimeout(lensTimer)
@@ -291,22 +295,56 @@ function card(land:Land){
   if(progress.total(land)!==5)return
   display('print',souvenir(land));void paintCard(land,progress,get('print'))
 }
-function atPier(pier:Pier){
-  const pos=quay(pier)
-  walker.cancel();walker.x=pos.x;walker.z=pos.z
-  walker.yaw=walker.face=pier==='boat'?.457:-2.78
+function atPier(pier:Pier,onFoot=false){
+  const pos=onFoot?slip(pier):quay(pier)
+  walker.cancel();walker.x=pos.x;walker.z=pos.z;walker.speed=0
+  walker.yaw=walker.face=onFoot?ashoreHeading(pier):pier==='boat'?.457:-2.78
   walker.pitch=.167;walker.eyes=false
   progress.setPier(pier);persist()
 }
-function disembark(){
-  if(!trip?.landed)return
-  const pier=trip.landed
-  atPier(pier)
+function ashore(pier:Pier,crossed=false){
+  atPier(pier,crossed)
   trip=undefined;lastPier=undefined
   initHUD();updateHUD()
   audio.chime('arrive')
   if(afterDock){const target=afterDock;afterDock=undefined;guide(target)}
   else message('已在'+pierNames[pier]+'上岸')
+}
+function setPassage(pass?:Passage){
+  if(trip)trip.passage=pass
+  crossingButton.hidden=!pass
+  if(pass){
+    game.dataset.passage=pass.aboard?'boarding':'landing'
+    crossingButton.innerHTML=(pass.aboard?'踏板登舟':'靠岸下船')+'<span>跳过 →</span>'
+    view?.dolly(0);lensScale.hidden=toast.hidden=true
+    lastTime=0
+  }else delete game.dataset.passage
+  needsDraw=true
+}
+function settlePassage(){
+  const cross=trip?.passage
+  if(!cross)return
+  setPassage()
+  if(cross.aboard){
+    journey.board(cross.port)
+    initHUD();updateHUD()
+  }else ashore(cross.port,true)
+  game.focus({preventScroll:true})
+}
+function disembark(){
+  if(!trip?.landed)return
+  if(flat||reduced.matches){ashore(trip.landed);return}
+  trip.stop()
+  setPassage(new Passage(trip.landed,false,-.244))
+}
+function takeBoat(pier:Pier,animated:boolean){
+  const face=walker.face
+  atPier(pier,animated);trip=new Skiff(pier)
+  lastPier=pier;heardBell=false
+  if(animated)setPassage(new Passage(pier,true,face))
+  else journey.board(pier)
+  initHUD();updateHUD();audio.chime('open')
+  game.focus({preventScroll:true})
 }
 function boardAction(){
   if(trip){
@@ -319,10 +357,14 @@ function boardAction(){
   const pier=nearPin(walker.land,walker)?.id
   if(pier!=='boat'&&pier!=='canal')return
   closeSheet();input.reset()
-  atPier(pier);trip=new Skiff(pier)
-  journey.board(pier)
-  lastPier=pier;heardBell=false
-  initHUD();updateHUD();audio.chime('open')
+  if(flat||reduced.matches){takeBoat(pier,false);return}
+  const end=slip(pier)
+  if(distance(walker,end)<.035){takeBoat(pier,true);return}
+  if(!walker.go(end)){message('靠近渡口的跳板再试一次');return}
+  approaching={pier,route:walker.route}
+  walker.turning=true
+  resumePin=lastArrival=undefined
+  needsDraw=true;hideTips();updateHUD()
   game.focus({preventScroll:true})
 }
 function sailStep(delta:number,lateral:number,forward:number,sprint:boolean){
@@ -489,7 +531,7 @@ function updateHUD(){
   route.hidden=!next
   if(next){
     const rem=Math.max(1,walkingMetres(w,w.route))
-    const title=w.target?.name||'正在前往'
+    const title=approaching?.route===w.route?'走向跳板':w.target?.name||'正在前往'
     if(lastGuide!==title+rem){
       route.innerHTML=icon('route')+title+` <strong>${rem} m</strong> `+icon('close')
       lastGuide=title+rem
@@ -525,6 +567,8 @@ async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
   if(!loading&&!home)persist()
   if(!restore.hidden)quiet(false)
   lensScale.hidden=true
+  approaching=undefined
+  if(trip?.passage)settlePassage()
   pendingPin=pin
   leaveFinder();disposeStudio();input.reset();sheet.close();active=undefined;knownDialog='';game.dataset.dialog=''
   build?.abort()
@@ -601,6 +645,7 @@ function setPaused(state:boolean){
 }
 function command(cmd:Command){
   if(cmd.type==='pause'||cmd.type==='resume'){setPaused(cmd.type==='pause');return}
+  if(trip?.passage)settlePassage()
   requestedPanel=''
   taleOnArrival=pair=undefined
   if(loading){waitFor=cmd;return}
@@ -635,6 +680,11 @@ function interact(){
 }
 async function act(name:string){
   if(loading&&name!=='flat')return
+  if(trip?.passage){
+    settlePassage()
+    if(['settle','board','interact','cancel','follow'].includes(name))return
+  }
+  if(name==='settle')return
   if(!loading&&name!=='eyes'&&name!=='zoom-reset'&&name!=='sound'){
     if(taleOnArrival)pair=undefined
     taleOnArrival=undefined
@@ -751,9 +801,10 @@ async function act(name:string){
 const input=controls(game,{
   allowed:enabled,zoom,
   step(){if(enabled())step(performance.now())},
-  turn(dx,dy){if(!flat){turningUntil=performance.now()+157;(trip||walker).turn(dx,dy);needsDraw=true;hideTips()}},
-  manual(){taleOnArrival=pair=undefined;if(walker.target)resumePin=walker.target;walker.cancel();hideTips();needsDraw=true},
+  turn(dx,dy){if(!flat&&!trip?.passage){turningUntil=performance.now()+157;(trip||walker).turn(dx,dy);needsDraw=true;hideTips()}},
+  manual(){if(trip?.passage)settlePassage();taleOnArrival=pair=undefined;if(walker.target)resumePin=walker.target;walker.cancel();hideTips();needsDraw=true},
   tap(x,y){
+    if(trip?.passage)return
     taleOnArrival=pair=undefined
     if(trip){
       if(trip.auto)void act('cancel')
@@ -853,7 +904,7 @@ sheet.addEventListener('click',e=>{
 })
 document.addEventListener('fullscreenchange',()=>{if(knownDialog==='options')panel('options');needsDraw=true})
 window.addEventListener('resize',()=>{needsDraw=true})
-matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',()=>{needsDraw=true})
+reduced.addEventListener('change',()=>{if(reduced.matches)settlePassage();needsDraw=true})
 window.addEventListener('pagehide',()=>{persist(true);input.reset()})
 function otherTab(){
   const change=progress.sync(),guideChanged=journey.sync()
@@ -888,6 +939,10 @@ function step(ms:number){
   const dt=lastTime?Math.min(.38,Math.max(0,(ms-lastTime)/1000)):0
   lastTime=ms
   const {lateral,forward,sprint}=input.read(dt)
+  if(trip?.passage){
+    if(trip.passage.advance(dt)||reduced.matches||lateral||forward)settlePassage()
+    return true
+  }
   if(trip){
     const animating=!!trip.auto||!!lateral||!!forward||Math.abs(trip.speed)>.001||trip.power>.01||
       !trip.looking&&Math.abs(wrap(trip.forward-trip.yaw))>.002
@@ -906,6 +961,11 @@ function step(ms:number){
     const delta=Math.min(elapsed,.069)
     walker.update(delta,x,z,sprint)
     elapsed-=delta
+  }
+  if(approaching&&(approaching.route!==walker.route||!walker.route.length)){
+    const a=approaching
+    approaching=undefined
+    if(a.route===walker.route&&distance(walker,slip(a.pier))<.04)takeBoat(a.pier,!reduced.matches&&!flat)
   }
   if(moving)needsDraw=true
   return moving
