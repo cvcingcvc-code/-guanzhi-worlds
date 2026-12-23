@@ -4,7 +4,8 @@ import {timber,dark,brass,ink,tiles,lattice,standingLamp,lantern,teaTable,basket
 import {props,bridges,bridgeHeight,bank} from './places'
 import {teaRoom,bracket} from './joinery'
 import {screenBamboo,shallows} from './garden'
-import {tree,distantPines} from './trees'
+import {tree} from './trees'
+import {skyline} from './harbour'
 
 export function bridge(k:Kit,major:boolean){
   const rock=0x968a76,cap=0xb5a58a
@@ -226,26 +227,5 @@ export function riverStage(k:Kit){
     k.box(a*5.04,.425,z+1.58,.93,.31,2.83,0x716252,wet)
   }
   k.finish()
-  for(const side of [-1,1]){
-    for(let j=0;j<9;j++){
-      const x=(j-4)*8.48+3.64
-      k.at(x,0,side*(34.6+7*k.random()),side>0?Math.PI:0,()=>{
-        const h=3.27+k.random()*4.12
-        k.box(0,h*.5,0,8.3,h,7.9,0xa59e89,plaster)
-        tiles(k,h,9,9,2.1,false,0)
-        for(let i=-1;i<=1;i++)k.box(i*1.925,h-1.436,4.04,1.321,1.85,.08,0x454238,wood)
-      })
-      distantPines(k,x+.88,0,side*(32.8+9*k.random()),4+k.random()*9,false)
-      if(j%3===2)k.finish()
-    }
-    k.at(side*7.36,4.3,side*41.8,.1,()=>{
-      for(let i=0;i<5;i++){
-        const r=5.7-i*.72
-        k.box(0,i*2.77,0,r,3.04,r,0x493f32,wood)
-        tiles(k,i*2.77+1.15,r+3.14,r+3.14,1.69,false,0)
-      }
-      k.pole(0,13.27,0,3.37,.31,brass,copper,8,.03)
-    })
-    k.finish()
-  }
+  skyline(k)
 }
