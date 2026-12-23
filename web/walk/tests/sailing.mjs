@@ -23,7 +23,9 @@ for(let i=0;i<count;i++){
 for(const x of [-.43,.82])for(const z of [.59,1.72])points.push([x,3.058,z])
 let bank=Infinity,arch=Infinity,ticks=0,locations=0,rays=0,headroom=Infinity
 let least
+const cameras=[],hulls=[]
 function optics(v){
+  let minimum=Infinity,probe
   const {yaw,pitch}=v
   for(const w of [.45,1.77])for(let q=0;q<48;q++)for(const tilt of [-.043,.213,.64]){
     v.yaw=q*Math.PI/24;v.pitch=tilt
@@ -36,12 +38,15 @@ function optics(v){
       if(Math.abs(z+4.5)>1.68)continue
       const x=Math.abs(cam.ex+t*(cam.x-cam.ex))+.067,y=cam.ey+t*(cam.y-cam.ey)
       const margin=-.21+2.91*Math.sqrt(Math.max(0,1-(x/4.86)**2))-y
+      if(Math.abs(z+4.5)<=1.555&&margin<minimum){minimum=margin;probe={x,y,z:z+4.5}}
       if(margin<headroom){headroom=margin;least={cam,x,y,z}}
     }
   }
+  if(probe)cameras.push(probe)
   v.yaw=yaw;v.pitch=pitch
 }
 function check(v){
+  let minimum=Infinity,probe
   const c=Math.cos(v.course),s=Math.sin(v.course)
   for(const [x,y,z] of points){
     const px=Math.abs(v.x+c*x-s*z)+.022
@@ -49,9 +54,14 @@ function check(v){
     bank=Math.min(bank,4.943-px)
     if(Math.abs(pz+4.5)<1.66){
       const height=-.21+2.91*Math.sqrt(Math.max(0,1-(px/4.86)**2))
+      const margin=height-y+.617-.049
+      if(Math.abs(pz+4.5)<=1.555&&margin<minimum){
+        minimum=margin;probe={x:px,y:y-.617+.049,z:pz+4.5}
+      }
       arch=Math.min(arch,height-y+.617-.049)
     }
   }
+  if(probe)hulls.push(probe)
   optics(v);locations++
 }
 for(const start of ['boat','canal']){
@@ -78,3 +88,5 @@ for(const start of ['boat','canal']){
 console.log('Sculling', {ticks,locations,vertices:points.length,bank,arch,rays,headroom})
 assert(headroom>.07,'Camera can intersect the arch '+JSON.stringify(least))
 assert(bank>.08&&arch>.035,'Vessel clearance too small')
+const {samplePassage}=await import('./arch.mjs')
+samplePassage(cameras,hulls)

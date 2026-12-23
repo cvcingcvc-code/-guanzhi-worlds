@@ -4,7 +4,7 @@ import {bank,bridgeHeight,bridges,floor,terraceWalls,parapets,firstPost,lastPost
  * Ray tests are independent of draw distance, trim LOD and the water reflection.
  * Leaves, transparent rain and thin latticework are deliberately not solid walls. */
 export type Eye=Point&{y:number}
-const arches=bridges.map(z=>[z-1.54,z+1.54])
+const arches=bridges.map(z=>[z-1.592,z+1.592])
 function mass(land:Land,x:number,y:number,z:number,margin:number){
   const ax=Math.abs(x)
   if(land==='snow'){

@@ -1,26 +1,22 @@
-import {Kit,type V,roof,stone,copper,wood,plaster,wet,tint} from './kit'
+import {archRing,bridgeHalfWidth,deckStone,pierced} from './arch'
+import {Kit,roof,stone,copper,wood,plaster,wet,tint} from './kit'
 import {timber,dark,brass,ink,tiles,lattice,standingLamp,lantern,teaTable,basket} from './craft'
 import {props,bridges,bridgeHeight,bank} from './places'
 import {teaRoom,bracket} from './joinery'
 import {screenBamboo,shallows} from './garden'
 import {tree,distantPines} from './trees'
 
-function bridge(k:Kit,major:boolean){
+export function bridge(k:Kit,major:boolean){
   const rock=0x968a76,cap=0xb5a58a
   const floor=bridgeHeight
-  const arch=(x:number)=>-.21+2.91*Math.sqrt(Math.max(0,1-(x/4.86)**2))
-  const w=1.53
+  const w=bridgeHalfWidth
+  archRing(k,major)
   for(let i=0;i<40;i++){
     const a=(i-20)*.27,b=a+.27,c=tint(rock,.87+.18*k.random())
     const h=floor(a),j=floor(b)
-    k.quad([a,h,w],[b,j,w],[b,j,-w],[a,h,-w],c,wet)
-    k.quad([a,arch(a),w],[b,arch(b),w],[b,arch(b),-w],[a,arch(a),-w],tint(c,.63),stone)
+    deckStone(k,a,b,i,c)
     for(const s of [-1,1]){
       const z=s*w
-      k.quad([a,arch(a)-.01,z],[b,arch(b)-.01,z],[b,j,z],[a,h,z],c,stone)
-      const low:V=[a,arch(a),z+s*.025],high:V=[b,arch(b),z+s*.025]
-      k.quad(low,high,[b,Math.min(arch(b)+.37,j),z+s*.025],[a,Math.min(arch(a)+.37,h),z+s*.025],tint(c,1.12),stone)
-      if(i%2===0)k.detail(2,()=>k.bar(low,[a,Math.min(arch(a)+.37,h),z+s*.025],.012,tint(c,.39),stone,4))
       k.bar([a,h,z],[b,j,z],.108,cap,stone,6)
       k.bar([a,h+.76,z],[b,j+.76,z],.077,cap,stone,6)
       k.detail(1,()=>k.bar([a,h+.61,z],[b,j+.61,z],.044,rock,stone,4))
@@ -30,10 +26,17 @@ function bridge(k:Kit,major:boolean){
     const z=s*w
     for(let i=0;i<=12;i++){
       const x=(i-6)*.9,y=floor(x)
-      k.box(x,y+.45,z,.161,.93,.178,tint(rock,.88))
-      k.detail(1,()=>k.box(x,y+.82,z,.215,.079,.213,cap))
-      k.detail(1,()=>k.ball(x,y+.984,z,.106,.146,.11,cap,stone,8,5))
-      if(i!==12){
+      k.box(x,y+.422,z,.161,.876,.178,tint(rock,.81),stone,cap)
+      k.detail(1,()=>{
+        k.box(x,y+.816,z,.215,.079,.213,cap)
+        k.lathe(x,y+.851,z,[[0,.092],[.069,.074],[.103,.105],[.169,.097],[.212,.048],[.238,0]],cap,stone,8)
+      })
+      k.detail(2,()=>{
+        k.box(x,y+.144,z,.193,.094,.218,tint(rock,.903),stone,cap)
+        k.box(x,y+.725,z,.182,.037,.195,0xcfc3aa)
+      })
+      if(major&&(i===1||i===4||i===7||i===10))pierced(k,x+.45,z)
+      else if(i!==12){
         for(let j=1;j<=3;j++){
           const spindle=()=>k.box(x+.225*j,floor(x+.225*j)+.353,z,.064,.572,.13,rock)
           if(j===2)spindle();else k.detail(1,spindle)
@@ -44,6 +47,12 @@ function bridge(k:Kit,major:boolean){
       k.at(0,0,z,s>0?0:Math.PI,()=>{
         k.box(0,3.04,.09,1.48,.44,.14,dark,wood)
         k.sign(0,3.04,.169,1.44,.42,'听雨桥')
+        k.detail(1,()=>{
+          for(const d of [-1,1]){
+            k.box(d*.755,3.04,.109,.055,.531,.142,0x948067,stone)
+            k.box(0,3.04+d*.241,.097,1.56,.042,.139,0xc4b199,stone)
+          }
+        })
       })
     }
   }
@@ -52,10 +61,26 @@ function bridge(k:Kit,major:boolean){
     k.at(.84,floor(.84),-w,0,()=>{
       k.bar([.016,.79,0],[.016,1.83,0],.042,timber)
       k.bar([-.12,1.83,0],[.36,1.83,0],.051,timber)
-      k.bar([.274,1.83,0],[.274,1.72,0],.019,brass)
-      k.lathe(.274,1.39,0,[[0,.17],[.042,.16],[.117,.114],[.248,.101],[.317,.037],[.318,0]],0xc08948,copper,14)
-      k.pole(.274,1.138,0,.29,.012,0xb73725)
-      k.ball(.274,1.143,0,.048,.067,.048,0xbc3422)
+      k.bar([.014,1.546,0],[.187,1.818,0],.022,dark,wood,5)
+      k.bar([.274,1.83,0],[.274,1.745,0],.013,brass,copper)
+      k.detail(2,()=>k.pole(.018,1.863,0,.044,.068,0x735339,copper))
+      // Keep the suspension in every LOD, including the boat reflection.
+      const loop=(a:number):[number,number,number]=>[.274+.053*Math.sin(a*Math.PI/6),1.711+.054*Math.cos(a*Math.PI/6),0]
+      for(let i=0;i<12;i++)k.bar(loop(i),loop(i+1),.011,brass,copper,5)
+      k.hanging(1.751,()=>{
+        k.lathe(.274,1.39,0,[[.256,.076],[.091,.112],[.011,.146],[0,.17],[.024,.17],[.047,.147],[.117,.114],[.232,.105],[.282,.086],[.316,.048],[.33,0]],0x8f6834,copper,18)
+        k.pole(.274,1.163,0,.392,.009,0x91361d,wood)
+        k.ball(.274,1.428,0,.044,.051,.044,0x482f21,copper)
+        k.ball(.274,1.159,0,.042,.053,.042,0xa82715,wood)
+        k.detail(2,()=>{
+          for(const [h,r] of [[.023,.174],[.079,.136],[.21,.11],[.25,.102]])k.lathe(.274,1.39+h,0,[[-.004,r-.007],[0,r],[.009,r],[.013,r-.012]],brass,copper,18)
+          for(let i=0;i<12;i++){
+            const a=Math.PI*i/6
+            k.ball(.274+.113*Math.sin(a),1.551,.113*Math.cos(a),.011,.012,.011,brass,copper,6,3)
+          }
+          for(const x of [-.018,0,.018])k.bar([.274+x*.4,1.132,0],[.265+x*1.26,1.033,.02+x*.34],.01,0xb0341f,wood,4,.014)
+        })
+      })
     })
   }
   k.finish()
