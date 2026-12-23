@@ -2,6 +2,7 @@ import {BufferGeometry,BufferAttribute,Frustum,Matrix4,type PerspectiveCamera,Fl
 import {TAU,clamp} from './places'
 export type V=[number,number,number]
 export const stone=0,wood=1,fire=2,snow=3,leaf=4,robe=5,plaster=6,roof=7,copper=8,wet=9,petal=11
+export const shadePaper=12,glaze=13,inkPaper=14,willow=15
 export const tint=(c:number,v:number)=>{
   const k=(n:number)=>clamp(Math.round(n*v),0,255)
   return (k((c>>16)&255)<<16)+(k((c>>8)&255)<<8)+k(c&255)
@@ -43,6 +44,18 @@ export class Kit {
       g.setDrawRange(0,level===2?all:level===1?mid:far)
     }
   }
+  shadows(){
+    for(const {mesh,mid} of this.batches){
+      mesh.visible=true
+      mesh.geometry.setDrawRange(0,mid)
+    }
+  }
+  private suspension?:number
+  hanging(pivot:number,body:()=>void){
+    this.suspension=pivot
+    body()
+    this.suspension=undefined
+  }
   private origin:V=[0,0,0]
   private ca=1
   private sa=0
@@ -73,7 +86,10 @@ export class Kit {
   private vertex(p:V,c:number,k:number){
     const [x,y,z]=p
     this.pos.push(this.origin[0]+this.ca*x+this.sa*z,this.origin[1]+y,this.origin[2]-this.sa*x+this.ca*z)
-    this.ink.push(c>>16,(c>>8)&255,c&255,k)
+    // The low four bits name the material. A suspended piece also carries
+    // its distance below the beam, with no additional vertex buffer.
+    const sway=this.suspension===undefined?0:clamp(Math.round((this.suspension-y)*9),0,15)
+    this.ink.push(c>>16,(c>>8)&255,c&255,k+16*sway)
   }
   tri(a:V,b:V,c:V,col:number,k=0){
     const i=this.pos.length/3

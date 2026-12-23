@@ -222,5 +222,6 @@ export function traveller(material:Material){
       arm.rotation.z=s*(.257+.059*walk+.006*air)
     }
     carry.rotation.x=-.298+.112*swing-.063*weight;carry.rotation.z=-.257-.045*walk
+    return gait
   }}
 }

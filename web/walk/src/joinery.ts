@@ -1,4 +1,4 @@
-import {Kit,wood,copper,stone,fire,leaf,type V,tint} from './kit'
+import {Kit,wood,copper,stone,snow,shadePaper,glaze,leaf,type V,tint} from './kit'
 import {TAU} from './places'
 import {dark,brass,timber,jade,ink} from './craft'
 
@@ -11,7 +11,7 @@ export function roundLight(k:Kit,x:number,y:number,z:number){
     for(let i=0;i<n;i++){
       const t=Math.sin((i+.5)*TAU/n)
       const tone=tint(0xf0c987,.934+.078*t)
-      k.tri([0,0,0],local(i),local(i+1),tone,fire)
+      k.tri([0,0,0],local(i),local(i+1),tone,shadePaper)
       k.quad(local(i,.968,.061),local(i,1.093,.061),local(i+1,1.093,.061),local(i+1,.968,.061),timber,wood)
       k.quad(local(i,1.093,-.064),local(i+1,1.093,-.064),local(i+1,1.093,.061),local(i,1.093,.061),dark,wood)
       k.detail(2,()=>{
@@ -72,7 +72,7 @@ export function teaRoom(k:Kit,h:number,width:number){
     for(let i=-2;i<3;i++){
       const x=side-a*.358,z=-2.657+i*.38,alt=i%2===0?.309:.232
       const c=i===0?0x366465:i%2===0?0xa77b45:0x82634c
-      k.lathe(x,1.783,z,[[0,.109],[.047,.119],[alt-.05,.121],[alt,.089],[alt+.025,.09]],c,stone,10)
+      k.lathe(x,1.783,z,[[0,.109],[.047,.119],[alt-.05,.121],[alt,.089],[alt+.025,.09]],c,glaze,10)
       k.detail(2,()=>{
         k.pole(x,1.782+alt,z,.059,.102,0x543529,wood)
         k.pole(x,1.85+alt,z,.022,.041,brass,copper)
@@ -93,7 +93,7 @@ export function teaRoom(k:Kit,h:number,width:number){
   k.box(0,.202,-4.245,width,.314,.247,dark,wood)
   k.box(0,.713,-4.205,2.466,.108,.424,timber,wood)
   // A small, branch-bearing vase beside the moon window.
-  k.lathe(-.881,.768,-4.111,[[0,.072],[.126,.137],[.225,.104],[.28,.048],[.377,.042],[.397,.068]],0x6b9992,stone,12)
+  k.lathe(-.881,.768,-4.111,[[0,.072],[.126,.137],[.225,.104],[.28,.048],[.377,.042],[.397,.068]],0x6b9992,glaze,12)
   k.bar([-.876,1.148,-4.11],[-.684,1.579,-4.104],.013,0x443528,wood,5,.005)
   for(let i=0;i<8;i++){
     const x=-.859+.026*i,y=1.24+i*.048,s=i%2?-1:1
@@ -127,5 +127,49 @@ export function bracket(k:Kit,x:number,height:number,z:number,royal:boolean,size
       k.bar(a,b,.088*size,royal?ink:dark,wood,6,.066*size)
       k.ball(...b,.067*size,.068*size,.021*size,inlay,copper,7,3)
     })
+  })
+}
+
+/** A lit circular opening in the west gallery, seen through the plum.
+ * Its dark concentric reveal and snow sill rhyme with the poetry view. */
+export function plumMoon(k:Kit,x:number){
+  k.at(x,2.06,-.316,0,()=>{
+    const n=56
+    const p=(i:number,r:number,z:number):V=>[Math.cos(i*TAU/n)*r,Math.sin(i*TAU/n)*r,z]
+    function band(r:number,z:number,s:number,w:number,c:number,mat:number){
+      for(let i=0;i<n;i++)k.quad(p(i,r,z),p(i,s,w),p(i+1,s,w),p(i+1,r,z),c,mat)
+    }
+    k.box(0,0,-.18,5.98,3.942,.099,0x932922,wood)
+    for(let i=0;i<n;i++){
+      const tone=tint(0xffdb97,.906+.064*Math.sin((i+.5)*TAU/n))
+      k.tri([0,0,-.116],p(i,1.298,-.116),p(i+1,1.298,-.116),tone,shadePaper)
+    }
+    band(1.292,-.12,1.292,.196,0x332f2f,wood)
+    band(1.292,.196,1.355,.229,0x98826a,stone)
+    band(1.355,.229,1.444,.208,0x383c40,stone)
+    band(1.444,.208,1.469,.229,0xd7b475,copper)
+    band(1.469,.229,1.579,-.139,0x54504b,stone)
+    for(const a of [-1,1]){
+      k.pole(a*2.715,-1.929,.081,4.03,.12,0x631a16,wood,8)
+      k.box(0,1.629*a,.071,5.46,.108,.186,0x463837,wood)
+      for(let i=0;i<5;i++){
+        const b=a*(1.72+.181*i)
+        k.box(b,0,.066,.046,3.25,.093,0x681d17,wood)
+        for(const j of [-1,1])k.box(b,1.13*j,.094,.224,.042,.123,0x5a2421,wood)
+      }
+    }
+    k.box(0,-1.774,.092,5.62,.251,.556,0x736e69,stone)
+    k.box(0,-1.619,.11,5.71,.069,.609,0xebf4fa,snow)
+    for(let i=-5;i<6;i++)k.ball(i*.49,-1.57,.166,.389,.052+.042*Math.cos(i*1.54),.23,0xe9f0f1,snow,7,3)
+    // Lattice and shadows sit behind the stone rim, not over the courtyard tree.
+    const rib=(a:number,b:number,r=.031)=>k.bar(p(a,1.306,-.076),p(b,1.306,-.076),r,0x663726,wood,6)
+    for(const s of [-1,1]){
+      rib(14*s-7,14*s+7)
+      for(let i=-3;i<=3;i++){
+        const x=.193*i
+        k.pole(x,s>0?.913:-Math.sqrt(1.298**2-x*x),-.074,Math.sqrt(1.298**2-x*x)-.913,.017,0x70432e,wood,5)
+      }
+    }
+    k.glow(0,0,.321,3.19,0xff8741)
   })
 }

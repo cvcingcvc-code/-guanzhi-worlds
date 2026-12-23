@@ -1,0 +1,81 @@
+import {bank,bridgeHeight,bridges,floor,onRamp,props,type Land,type Point} from './places'
+
+/** Metres. The occlusion envelope follows the architecture in river.ts and palace.ts.
+ * Ray tests are independent of draw distance, trim LOD and the water reflection.
+ * Leaves, transparent rain and thin latticework are deliberately not solid walls. */
+export type Eye=Point&{y:number}
+const arches=bridges.map(z=>[z-1.54,z+1.54])
+function mass(land:Land,x:number,y:number,z:number,margin:number){
+  const ax=Math.abs(x)
+  if(land==='snow'){
+    if(ax>16.23-margin||z< -18.1+margin||z>20.27-margin)return true
+    // On either side of the three stairways the podium is a full-height stone wall.
+    if(z< -7.94&&z> -12.79&&!onRamp(x)&&y<2.03+margin)return true
+    return y<floor(land,x,z)+margin
+  }
+  if(ax<5.42){
+    for(const [a,b] of arches){
+      if(z<a-margin||z>b+margin)continue
+      const arch=-.21+2.91*Math.sqrt(Math.max(0,1-(x/4.86)**2))
+      if(y>arch-margin&&y<bridgeHeight(x)+margin)return true
+    }
+    return y<-.01
+  }
+  if(y<bank+margin)return true
+  if(ax>8.52-margin&&y>3.65-margin&&y<4.29+margin)return true
+  if(ax<9.67-margin)return false
+  return x>0||x< -14.08+margin||z<.56+margin||z>6.19-margin||y>3.68-margin
+}
+
+type Obstacle={x:number;z:number;top:number;r:number;bottom?:number}
+const furniture:Record<Land,Obstacle[]>={snow:[],river:[]}
+const sizes={
+  lamp:[2.38,.39],tree:[3.71,.247],plum:[3.27,.218],pillar:[4.68,.275],
+  basket:[1.16,.4],table:[.96,.58],vessel:[1.86,.599],
+  lion:[1.95,.66],rock:[1.28,.7],stele:[2.36,.46]
+}
+for(const land of ['river','snow'] as const){
+  for(const obj of props[land]){
+    const [h,r]=sizes[obj.kind]
+    furniture[land].push({x:obj.x,z:obj.z,top:floor(land,obj.x,obj.z)+h,r:Math.min(obj.r,r)})
+  }
+}
+for(const a of [-1,1]){
+  furniture.river.push({x:-9.151,z:3.38+2.19*a,top:3.99,r:.342,bottom:2.76})
+}
+function interiors(land:Land,x:number,y:number,z:number,m:number,endpoint?:Point){
+  for(const o of furniture[land]){
+    if(y>=o.top+m||Math.abs(x-o.x)>o.r+m||Math.abs(z-o.z)>o.r+m)continue
+    if(endpoint&&Math.abs(endpoint.x-o.x)<.1&&Math.abs(endpoint.z-o.z)<.1)continue
+    if(o.bottom!==undefined&&y<o.bottom-m)continue
+    if((x-o.x)**2+(z-o.z)**2<(o.r+m)**2)return true
+  }
+  return false
+}
+export function cameraClear(land:Land,x:number,y:number,z:number){
+  if(land==='river'){
+    if(Math.abs(z)>27)return false
+    if(Math.abs(x)<5.43&&bridges.some(b=>Math.abs(z-b)<1.78)&&y<bridgeHeight(x)+.91)return false
+  }
+  return !mass(land,x,y,z,.18)&&!interiors(land,x,y,z,.12)
+}
+export function unobstructed(land:Land,o:Eye,p:Point,y:number){
+  const x=p.x-o.x,z=p.z-o.z,h=y-o.y
+  const n=Math.ceil(Math.sqrt(x*x+z*z+h*h)/.13)
+  for(let i=1;i<n;i++){
+    const f=i/n,a=o.x+x*f,b=o.z+z*f,c=o.y+h*f
+    if(mass(land,a,c,b,0)||interiors(land,a,c,b,0,p))return false
+  }
+  return true
+}
+export function groundTarget(land:Land,o:Eye,d:Eye,valid:(land:Land,x:number,z:number)=>boolean){
+  // A tap must hit a visible walkable surface. A ray ending in the water,
+  // a wall or an obstacle never goes on to seek ground behind it.
+  for(let t=.14;t<51;t+=.075){
+    const x=o.x+d.x*t,z=o.z+d.z*t,y=o.y+d.y*t
+    if(y<0)return
+    const clearance=y-floor(land,x,z)
+    if(clearance<=0&&valid(land,x,z))return clearance>-.16?{x,z}:undefined
+    if(mass(land,x,y,z,0)||interiors(land,x,y,z,0))return
+  }
+}

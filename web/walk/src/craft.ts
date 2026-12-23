@@ -1,28 +1,32 @@
-import {Kit,type V,stone,wood,fire,snow,copper,roof,wet,tint} from './kit'
+import {Kit,type V,stone,wood,snow,copper,roof,wet,tint,shadePaper,glaze,inkPaper} from './kit'
 import {TAU} from './places'
 
 export const timber=0x59362b,dark=0x392824,brass=0xc29655,ink=0x263439,red=0x922f20,marble=0xb5afa3
 export const frost=0xe9f2fa,tile=0x40484a,jade=0x296059
 export function lantern(k:Kit,x:number,y:number,z:number,r=.23,royal=false){
   const c=royal?0xff702d:0xff9b42
-  k.lathe(x,y,z,[[-1.23*r,.55*r],[-.88*r,.91*r],[-.52*r,r],[.52*r,r],[.88*r,.91*r],[1.23*r,.55*r]],c,fire,12)
-  for(const sign of [-1,1]){
-    k.pole(x,y+sign*r*1.24-r*.1,z,r*.2,r*.64,dark,wood,10)
-    k.pole(x,y+sign*r*1.21-r*.04,z,r*.08,r*.66,brass,copper,10)
-    k.detail(2,()=>{
-      for(let j=1;j<=3;j++){
-        const t=j*.26
-        // Racings are hoops. End discs inside the paper would never be visible.
-        const hoop=r*(j===3?.95:1.01)
-        k.lathe(x,y+sign*r*t,z,[[0,hoop],[r*.033,hoop]],0xb55221,fire,12)
-      }
-    })
-  }
-  for(let j=0;j<8;j++){
-    const a=j*TAU/8,px=x+Math.sin(a)*r,pz=z+Math.cos(a)*r
-    k.detail(1,()=>k.bar([px,y-r*.8,pz],[px,y+r*.8,pz],r*.023,0x933515,wood,4))
-  }
-  k.pole(x,y-2.3*r,z,.96*r,r*.14,0xbb3320,robeInk,5,r*.08)
+  const pivot=y+Math.max(.72,1.45*r)
+  k.hanging(pivot,()=>{
+    k.bar([x,pivot,z],[x,y+r*1.25,z],.016,dark,wood,5)
+    k.lathe(x,y,z,[[-1.23*r,.55*r],[-.88*r,.91*r],[-.52*r,r],[.52*r,r],[.88*r,.91*r],[1.23*r,.55*r]],c,shadePaper,12)
+    for(const sign of [-1,1]){
+      k.pole(x,y+sign*r*1.24-r*.1,z,r*.2,r*.64,dark,wood,10)
+      k.pole(x,y+sign*r*1.21-r*.04,z,r*.08,r*.66,brass,copper,10)
+      k.detail(2,()=>{
+        for(let j=1;j<=3;j++){
+          const t=j*.26
+          // Racings are hoops. End discs inside the paper would never be visible.
+          const hoop=r*(j===3?.95:1.01)
+          k.lathe(x,y+sign*r*t,z,[[0,hoop],[r*.033,hoop]],0xb55221,shadePaper,12)
+        }
+      })
+    }
+    for(let j=0;j<8;j++){
+      const a=j*TAU/8,px=x+Math.sin(a)*r,pz=z+Math.cos(a)*r
+      k.detail(1,()=>k.bar([px,y-r*.8,pz],[px,y+r*.8,pz],r*.023,0x933515,wood,4))
+    }
+    k.pole(x,y-2.3*r,z,.96*r,r*.14,0xbb3320,robeInk,5,r*.08)
+  })
   k.glow(x,y,z,r*9)
 }
 const robeInk=5
@@ -32,7 +36,7 @@ export function standingLamp(k:Kit,x:number,y:number,z:number,royal:boolean){
     k.box(0,.1,0,r*2,.2,r*2,royal?marble:0x625d53)
     k.lathe(0,.2,0,[[0,r*.86],[.1,r*.77],[.2,r*.52],[.25,r*.46],[.94,.1],[1,.16],[1.08,.14],[1.11,r]],royal?0x857562:dark,royal?copper:wood,8)
     k.box(0,1.37,0,1.9*r,.15,1.9*r,dark)
-    k.box(0,1.43+r,0,1.5*r,2*r,1.5*r,0xff9b3e,fire,0xffda7c)
+    k.box(0,1.43+r,0,1.5*r,2*r,1.5*r,0xff9b3e,shadePaper,0xffda7c)
     for(const a of [-1,1]){
       for(const i of [.17,.293,.82,1.68,1.81]){
         const b=1.43+r*i
@@ -111,7 +115,7 @@ export function lattice(k:Kit,x:number,y:number,z:number,w:number,h:number,lit:b
   const c=imperial?0x7a2e26:0x472e24
   k.box(x,y,z,w+.076,h+.08,.115,c,wood)
   k.quad([x-w/2+.061,y-h/2+.086,z+.066],[x+w/2-.061,y-h/2+.086,z+.066],
-    [x+w/2-.061,y+h/2-.086,z+.066],[x-w/2+.061,y+h/2-.086,z+.066],lit?0xffae58:0x505d5a,lit?fire:stone,lit?0xcc672c:ink)
+    [x+w/2-.061,y+h/2-.086,z+.066],[x-w/2+.061,y+h/2-.086,z+.066],lit?0xffae58:0x505d5a,lit?shadePaper:stone,lit?0xcc672c:ink)
   const n=simple?4:Math.max(4,Math.round(w/.16))
   for(let i=1;i<n;i++){
     const bx=x+(i/n-.5)*w
@@ -148,12 +152,12 @@ export function teaTable(k:Kit,object:'scroll'|'teapot'|'drum'){
       for(const s of [-1,1])k.ball(.256*s,.253,0,.064,.055,.06,c,stone,10,4)
     })
     for(const x of [-.607,-.077,.556]){
-      k.lathe(x,y,.31,[[0,.059],[.04,.07],[.13,.103],[.13,.089],[.098,0]],0xe0cca7,stone,16)
+      k.lathe(x,y,.31,[[0,.059],[.04,.07],[.13,.103],[.13,.089],[.098,0]],0xe0cca7,glaze,16)
       k.lathe(x,y,.31,[[.115,.099],[.122,.103]],brass,copper,16)
       k.pole(x,y+.117,.31,.003,.086,0x875022,wet,16)
     }
   }else if(object==='scroll'){
-    k.slab(0,y+.01,0,1.06,.62,0xf2d7a3)
+    k.slab(0,y+.01,0,1.06,.62,0xf2d7a3,inkPaper)
     for(const a of [-.54,.54])k.bar([a,y+.082,-.36],[a,y+.082,.36],.085,0xe4c786,stone,10)
     for(let i=0;i<10;i++)for(let j=0;j<6;j++)k.slab(i*.083-.39,y+.012,j*.069-.18,.037+k.random()*.02,.041,ink)
     k.bar([.58,y+.032,.31],[.79,y+.028,-.25],.029,timber)

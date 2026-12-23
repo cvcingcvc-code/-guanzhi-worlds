@@ -17,6 +17,7 @@ import {finder} from './finder'
 import {expose,proof,develop,type Exposure} from './postcard'
 import {controls} from './input'
 import {connect,type Command} from './bridge'
+import {getHour,knownHour,saveHour,type Hour} from './hour'
 import {knownQuality,preference,remember,type Quality} from './quality'
 import type {View} from './renderer'
 
@@ -32,6 +33,7 @@ let camera:ReturnType<typeof finder>|undefined,exposure:Exposure|undefined
 let studio:ReturnType<typeof practise>|undefined
 const eyes=document.querySelector<HTMLButtonElement>('[data-do="eyes"]')!
 const params=new URLSearchParams(location.search)
+let hour:Hour=getHour(params.get('light'))
 let quality:Quality=preference(params.get('quality'))
 let turningUntil=0
 const progress=new Progress(),audio=new CourtyardSound()
@@ -176,7 +178,7 @@ function panel(name:string){
       display('album',album);void listPrints(get('prints'),flat);break
     case 'journal':display(name,screen.journal(walker.land,progress));break
     case 'options':display(name,screen.options(walker,progress,flat,audio.active,
-      !!document.fullscreenElement,document.fullscreenEnabled,!!trip,quality));break
+      !!document.fullscreenElement,document.fullscreenEnabled,!!trip,quality,hour));break
     case 'reset':display(name,screen.reset);break
   }
 }
@@ -187,7 +189,9 @@ function openTale(pin:Landmark,review=false){
     walkTo(pin);return
   }
   if(review&&!progress.has(pin.id))return
-  walker.cancel();active=pin
+  // A reading pause must not discard the settled shoulder framing.
+  if(walker.route.length)walker.cancel()
+  active=pin
   display('story',screen.story(pin,progress,undefined,review,false,!!trip))
   audio.chime(pin.id==='bell'?'bell':pin.id==='drum'?'drum':'open')
   if(!review)notify({type:'visit',...details(),id:pin.id})
@@ -341,6 +345,8 @@ function initHUD(){
 }
 function updateHUD(){
   const w=walker
+  const framed=w.framed&&!w.turning&&!w.route.length&&!view?.settling()&&!trip?w.arrived?.id||'':''
+  if(game.dataset.composed!==framed)game.dataset.composed=framed
   if(trip){
     nearby=waterHUD(trip,progress,pinNodes,view)
     if(flat)mapPosition(flatStage,w,trip)
@@ -435,7 +441,7 @@ async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
       const {createView}=await import('./renderer')
       if(signal.aborted)return
       canvas.hidden=false
-      const world=await createView(canvas,land,signal,quality)
+      const world=await createView(canvas,land,signal,quality,hour)
       if(signal.aborted){world.dispose();return}
       canvas.dataset.active='true'
       view=world
@@ -568,7 +574,7 @@ async function act(name:string){
         trip.eyes=!trip.eyes;trip.looking=false;trip.yaw=trip.forward;trip.pitch=trip.eyes?.095:.213
         message(trip.eyes?'船头视角':'跟随视角');needsDraw=true;break
       }
-      walker.turn(0,0);walker.eyes=!walker.eyes;walker.pitch=walker.eyes?.022:.163
+      walker.toggleEyes()
       eyes.setAttribute('aria-label',walker.eyes?'切换跟随视角':'切换第一人称')
       eyes.setAttribute('aria-pressed',String(walker.eyes))
       message(walker.eyes?'第一人称 · 拖动环看':'跟随视角',1200)
@@ -615,6 +621,13 @@ game.addEventListener('click',event=>{
   const d=btn.dataset
   if(d.do){void act(d.do);return}
   if(loading)return
+  if(knownHour(d.light)&&knownDialog==='options'&&!trip){
+    hour=d.light;view?.setHour(hour);needsDraw=true
+    for(const b of sheet.querySelectorAll<HTMLElement>('[data-light]'))
+      b.setAttribute('aria-pressed',String(b.dataset.light===hour))
+    get('light-info').textContent=screen.lightNote(hour)+(saveHour(hour)?'':' · 仅本次生效')
+    return
+  }
   if(knownQuality(d.quality)&&knownDialog==='options'){
     quality=d.quality;view?.setQuality(quality);needsDraw=true
     for(const b of sheet.querySelectorAll<HTMLElement>('[data-quality]'))
@@ -643,7 +656,8 @@ game.addEventListener('click',event=>{
   if(d.review)openTale(item,true)
   else if(trip?.bell&&item.id==='bell')openTale(item)
   else if(!trip&&(d.pin||!sheet.open&&flat)&&nearPin(walker.land,walker)?.id===item.id){
-    walker.cancel();openTale(item)
+    if(walker.route.length)walker.cancel()
+    openTale(item)
   }else walkTo(item)
 })
 sheet.addEventListener('change',e=>{

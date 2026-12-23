@@ -11,7 +11,9 @@ import {traveller} from './wanderer'
 import {followBoat,docks,type Pier,type Skiff} from './boat'
 import {riverStage} from './river'
 import {palaceStage} from './palace'
-import {type Land,type Point,floor,walkable,props,bridges,blend} from './places'
+import {type Land,type Point,walkable,blend} from './places'
+import type {Hour} from './hour'
+import {cameraClear,unobstructed,groundTarget} from './sight'
 import {type Walker} from './navigation'
 export type Frame={
   yaw:number; pitch:number; zoom:number; figure:boolean
@@ -99,15 +101,7 @@ function free(scene:Scene){
   }
   scene.clear()
 }
-function inside(land:Land,x:number,y:number,z:number){
-  if(land==='snow')return Math.abs(x)<15.61&&z> -17.94&&z<19.61&&y>floor(land,x,z)+.32
-  if(Math.abs(z)>27)return false
-  if(x< -9.51)return x> -13.92&&z>.91&&z<5.87&&y<3.53
-  if(x>9.51||y>3.26&&Math.abs(x)>8.49&&y<4.33)return false
-  if(Math.abs(x)<5.43&&bridges.some(b=>Math.abs(z-b)<1.78)&&y<floor(land,x,z)+.89)return false
-  return y>.92
-}
-export async function createView(canvas:HTMLCanvasElement,land:Land,signal:AbortSignal,quality:Quality='auto'){
+export async function createView(canvas:HTMLCanvasElement,land:Land,signal:AbortSignal,quality:Quality='auto',hour:Hour='scene'){
   const winter=land==='snow',small=canvas.clientWidth<850||Math.min(screen.width,screen.height)<800
   const context=canvas.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance'})
   if(!context)throw Error('WebGL 2 unavailable')
@@ -135,8 +129,18 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,signal:Abort
       riverStage(kit)
     }
     kit.finish()
-    stage.add(kit.group)
-    sun.bake(renderer,stage)
+    const shadowStage=new Scene()
+    let painted:Hour|undefined
+    function relight(next:Hour){
+      if(painted===next)return
+      sun.hour(next)
+      kit.shadows()
+      shadowStage.add(kit.group)
+      try{sun.bake(renderer,shadowStage)}
+      finally{stage.add(kit.group)}
+      painted=next
+      canvas.dataset.light=next
+    }
     const boat=new Group()
     if(river){model.position.set(0,0,0);boat.add(model);stage.add(river.mesh,boat)}
     stage.add(sun.vault)
@@ -179,6 +183,9 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,signal:Abort
       ratio=low?.78:1
       lastMirror=-1;restored=false
       if(width)resolution(true)
+    }
+    function setHour(h:Hour){
+      hour=h;lastMirror=-1
     }
     setQuality(quality)
     function resolution(full=false){
@@ -229,9 +236,10 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,signal:Abort
         lastMirror=-1
       }
       const pos=v||docks[pier]
-      const aft=!!v,night=+aft,u=sun.uniforms
-      if(u.night.value!==night)lastMirror=-1
-      u.night.value=night;u.rowing.value=v?.power||0
+      const aft=!!v,light:Hour=v?'night':hour,u=sun.uniforms
+      if(painted!==light){lastMirror=-1;relight(light)}
+      u.pressure.value.set(0,0,0,0)
+      u.rowing.value=v?.power||0
       u.ferry.value.set(pos.x,pos.z,v?.course||0)
       u.stroke.value=v?Math.sin(v.phase)*v.power*.19:0
       boat.position.set(pos.x,-.617+.024*Math.sin(time*1.57),pos.z)
@@ -249,14 +257,16 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,signal:Abort
         yaw=w.yaw;pitch=w.pitch
         const portrait=camera.aspect<.83
         const guiding=w.turning&&w.route.length&&!w.eyes?1:0
-        trailBlend=dt?blend(trailBlend,guiding,5.5,Math.min(.19,dt)):guiding
+        trailBlend=dt&&!reduced.matches?blend(trailBlend,guiding,5.5,Math.min(.19,dt)):guiding
+        if(Math.abs(trailBlend-guiding)<.009)trailBlend=guiding
         // Look past the traveller's right shoulder during guided travel. The centre of
         // the lane remains visible, including on portrait screens. Dragging takes over.
         yaw-=(portrait?.226:.254)*trailBlend
         pitch+=.15*trailBlend
         const follow=portrait?5.12:5.71
         const pose=w.framed&&!w.eyes?1:0
-        frameBlend=dt>0?blend(frameBlend,pose,7,Math.min(.19,dt)):pose
+        frameBlend=dt>0&&!reduced.matches?blend(frameBlend,pose,7,Math.min(.19,dt)):pose
+        if(Math.abs(frameBlend-pose)<.009)frameBlend=pose
         const tea=w.arrived?.id==='tea'
         const bell=w.arrived?.id==='bell'
         const framingDistance=tea?3.34:bell?3.56:3.94
@@ -268,12 +278,12 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,signal:Abort
         let clear=reach
         for(let t=.15;t<=reach;t+=.12){
           const x=tgt.x+dx*t,z=tgt.z+dz*t,y=tgt.y+dy*t
-          if(!inside(land,x,y,z)||props[land].some(o=>o.kind!=='table'&&o.kind!=='basket'&&
-            y<floor(land,o.x,o.z)+(o.kind==='lamp'?2.49:3.62)&&Math.hypot(o.x-x,o.z-z)<Math.min(o.r+.1,.48))){
+          if(!cameraClear(land,x,y,z)){
             clear=Math.max(.01,t-.21);break
           }
         }
-        arm=dt?Math.min(clear,blend(arm,clear,8,dt)):clear
+        arm=dt&&!reduced.matches?Math.min(clear,blend(arm,clear,8,dt)):clear
+        if(Math.abs(arm-clear)<.009)arm=clear
         settling=Math.abs(arm-clear)>.01||Math.abs(frameBlend-pose)>.01||Math.abs(trailBlend-guiding)>.01
         const eyes=w.eyes||arm<1.95
         camera.position.copy(tgt)
@@ -282,7 +292,13 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,signal:Abort
           pitch=w.eyes?pitch:pitch*.42
         }else camera.position.addScaledVector(vector.set(dx,dy,dz),arm)
         camera.rotation.set(-pitch,-yaw,0,'YXZ')
-        char.animate(w,time,eyes)
+        const gait=char.animate(w,time,eyes)
+        if(gait){
+          const c=Math.cos(w.face),s=Math.sin(w.face),{left,right}=gait
+          u.shoes.value.set(w.x+c*left.x-s*(left.z-.046),w.z+s*left.x+c*(left.z-.046),
+            w.x+c*right.x-s*(right.z-.046),w.z+s*right.x+c*(right.z-.046))
+          u.pressure.value.set(Math.max(0,1-left.lift*8),Math.max(0,1-right.lift*8),w.y+left.y,w.y+right.y)
+        }
         u.hero.value.set(w.x,w.y,w.z)
       }
       settling=settling||scale0!==lensScale||targetScale!==lensScale
@@ -352,19 +368,14 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,signal:Abort
     }
     function project(p:Point,altitude:number){
       vector.set(p.x,altitude,p.z).project(camera)
-      if(vector.z>1||vector.z< -1)return null
+      if(vector.z>1||vector.z< -1||!unobstructed(land,camera.position,p,altitude))return null
       return {x:(vector.x+1)*width/2,y:(1-vector.y)*height/2}
     }
     function ground(x:number,y:number):Point|undefined {
       ray.setFromCamera(new Vector2(x/width*2-1,1-y/height*2),camera)
-      const {direction:d,origin:o}=ray.ray
-      for(let t=.2;t<49;t+=.079){
-        const a=o.x+d.x*t,b=o.z+d.z*t,h=o.y+d.y*t
-        if(h<-.1)return
-        if(h<floor(land,a,b)&&walkable(land,a,b))return {x:a,z:b}
-      }
+      return groundTarget(land,ray.ray.origin,ray.ray.direction,walkable)
     }
-    return {setQuality,dolly,draw,project,ground,dispose,resize,photograph,figureVisible:()=>char.root.visible,settling:()=>settling,animating:()=>!reduced.matches||settling,
+    return {setQuality,setHour,dolly,draw,project,ground,dispose,resize,photograph,figureVisible:()=>char.root.visible,settling:()=>settling,animating:()=>!reduced.matches||settling,
       idleInterval:()=>low&&!settling&&!reduced.matches?86:50}
   }catch(err){dispose();throw err}
 }

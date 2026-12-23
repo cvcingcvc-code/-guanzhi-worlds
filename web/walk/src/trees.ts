@@ -1,4 +1,4 @@
-import {Kit, type V, wood, leaf, snow, tint, mix,seeded,petal} from './kit'
+import {Kit, type V, wood, leaf, snow, tint, mix,seeded,petal,willow} from './kit'
 import {TAU} from './places'
 import {frost} from './craft'
 
@@ -87,10 +87,10 @@ export function tree(k:Kit,plum=false,scale=1,bloom=false){
           for(let i=1;i<=9;i++){
             const u=i/9,sg=i%2>0?1:-1
             const p:V=[source[0]+Math.sin(u*2+g)*u*.19,source[1]-u*length,source[2]+u*.25]
-            k.detail(1,()=>k.quad(prev,[prev[0]+.015,prev[1],prev[2]+.015],[p[0]+.015,p[1],p[2]+.015],p,0x534d2d,leaf))
+            k.detail(1,()=>k.quad(prev,[prev[0]+.015,prev[1],prev[2]+.015],[p[0]+.015,p[1],p[2]+.015],p,0x534d2d,willow))
             for(const d of [-1,1]){
               const v=mix(prev,p,d<0?.28:.72)
-              const blade=()=>k.tri(v,[v[0]+.047*sg*d,v[1]-.096,v[2]+.029*d],[v[0]+.051*sg*d,v[1]-.236,v[2]+.075*d],tint(color,.8+r()*.42),leaf)
+              const blade=()=>k.tri(v,[v[0]+.047*sg*d,v[1]-.096,v[2]+.029*d],[v[0]+.051*sg*d,v[1]-.236,v[2]+.075*d],tint(color,.8+r()*.42),willow)
               if(g===0||d===-1)blade()
               else k.detail(1,blade)
             }

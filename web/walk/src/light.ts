@@ -1,10 +1,11 @@
 import {
   DataTexture,DoubleSide,LinearFilter,LinearMipmapLinearFilter,Matrix4,Mesh,MeshDepthMaterial,OrthographicCamera,
-  PlaneGeometry,RepeatWrapping,RGBAFormat,Scene,ShaderMaterial,SphereGeometry,Vector3,DepthTexture,WebGLRenderTarget,
+  PlaneGeometry,RepeatWrapping,RGBAFormat,Scene,ShaderMaterial,SphereGeometry,Vector3,Vector4,DepthTexture,WebGLRenderTarget,
   type WebGLRenderer,PerspectiveCamera,NoBlending,BackSide
 } from 'three'
 import {seeded} from './kit'
 import {illumination} from './field'
+import {type Hour} from './hour'
 import {type Land} from './places'
 
 /** Tiling, deterministic multi-scale noise. Shader colours are authored in display space. */
@@ -47,6 +48,8 @@ uniform float winter;
 uniform vec3 sun;
 uniform vec3 haze;
 uniform float night;
+uniform float evening;
+uniform float morning;
 uniform vec3 ferry;
 uniform float rowing;
 varying vec3 wp;
@@ -65,7 +68,9 @@ uniform float clock;
 uniform float stroke;
 void main(){
   c=ink.rgb;
-  surface=ink.a*255.;
+  float paint=floor(ink.a*255.+.5);
+  float tether=floor(paint/16.);
+  surface=paint-16.*tether;
   norm=normalize(mat3(modelMatrix)*normal);
   vec3 localPosition=position;
   if(abs(surface-10.)<.5){
@@ -74,7 +79,18 @@ void main(){
     localPosition.xz=hinge+wheel*(localPosition.xz-hinge);
   }
   vec4 p=modelMatrix*vec4(localPosition,1.);
-  if(abs(surface-4.)<.5)p.x+=.037*sin(clock*1.7+p.z+p.x+p.y);
+  if(tether>.5){
+    float gust=.0062*sin(clock*1.73+.146*p.z)+.0019*sin(clock*.79+.44*p.x);
+    p.xz+=tether*vec2(gust,.0028*sin(.124*p.x+clock*1.45));
+  }
+  if(surface==4.)p.x+=.033*sin(clock*1.7+p.z+p.x+p.y);
+  if(surface==15.){
+    // Stronger near hanging tips. All leaves of a branch share the same slow gust.
+    float weight=1.-smoothstep(2.2,5.47,p.y);
+    float a=sin(clock*1.19+.32*p.z+.54*p.x+.73*p.y);
+    p.xz+=vec2(.139*a,.077*sin(.63*p.y+clock*.91+p.z))*(.18+weight);
+    surface=4.;
+  }
   wp=p.xyz;
   gl_Position=projectionMatrix*viewMatrix*p;
 }`
@@ -85,6 +101,8 @@ uniform sampler2D shade;
 uniform mat4 sunlight;
 uniform float texel;
 uniform vec3 hero;
+uniform vec4 shoes;
+uniform vec4 pressure;
 uniform sampler2D field;
 uniform float shadowOn;
 float shadeAt(vec3 p,vec3 n){
@@ -113,11 +131,14 @@ void main(){
   float up=.57+.43*n.y;
   vec3 color=c;
   float grainy=(g.r-.5)*.19+(g.g-.5)*.19+(small.b-.5)*.21;
+  float wetness=0.;
   float glint=.025;
   if(mat==1.||mat==10.){
     float streak=texture2D(grain,uv*vec2(3.7,.157)+.021*small.g).g;
-    grainy+=(streak-.5)*.33;
-    glint=.062;
+    float flake=smoothstep(.59,.74,.7*g.r+.19*g.b+.11*streak);
+    color=mix(color,color*vec3(1.316,1.17,.895),flake*.51);
+    grainy+=(streak-.5)*.387;
+    glint=.052-.022*flake;
   }else if(mat==3.){
     color=mix(color,vec3(.81,.898,.977),.23);
     grainy*=.36;
@@ -130,11 +151,25 @@ void main(){
     float age=texture2D(grain,uv*vec2(.638,.088)).r;
     grainy+=.55*(age-.5)-.16*(1.-smoothstep(.7,2.56,wp.y));
   }else if(mat==7.){
-    grainy*=.65;glint=.13;
-  }else if(mat==8.)glint=.26;
+    grainy*=.65;glint=.125;
+    color*=.91+.179*g.g;
+    if(n.y>.18)color+=vec3(.041,.061,.065)*smoothstep(.51,.77,g.r+.092*g.g);
+  }else if(mat==8.){
+    float rust=.67*smoothstep(.573,.688,g.r*.35+small.g*.44+g.g*.21);
+    color=mix(color,vec3(.188,.364,.298),rust*.62);
+    glint=.247-.112*rust;
+  }else if(mat==13.){
+    grainy*=.28;glint=.235;
+  }else if(mat==14.){
+    grainy=.15*(small.b-.5);
+    color*=vec3(1.,.981,.947);
+  }
   else if(mat==9.){
     float damp=smoothstep(.41,.66,g.r+.1*(g.g-.5));
-    color*=1.-.243*damp;glint=.12+.224*damp;
+    wetness=damp*(1.-winter*.68)*max(0.,n.y);
+    color*=1.-.25*damp;glint=.069+.183*damp;
+    // Broad irregularities interrupt specular pools between the stones.
+    grainy+=(small.g-.5)*.108+(g.b-.5)*.144;
   }
   vec3 sky=mix(vec3(.372,.483,.568),vec3(.409,.512,.683),winter);
   vec3 ambient=sky*(.714+.46*up)+vec3(.066,.038,.026)*(1.-up);
@@ -153,14 +188,24 @@ void main(){
   vec2 rel=wp.xz-hero.xz;
   float along=-dot(rel,shadowDir),across=abs(dot(rel,vec2(shadowDir.y,-shadowDir.x)));
   float silhouette=(1.-smoothstep(.11,.32+along*.071,across))*smoothstep(-.19,.12,along)*(1.-smoothstep(1.65,2.31,along));
-  float contact=(1.-(.63*under+.37*silhouette*directLight)*step(wp.y,hero.y+.13))*occlusion;
+  float contact=(1.-(.47*under+.34*silhouette*directLight)*step(wp.y,hero.y+.13))*occlusion;
+  if(abs(wp.y-hero.y)<.53&&dot(rel,rel)<.51){
+    vec2 dl=wp.xz-shoes.xy,dr=wp.xz-shoes.zw;
+    vec2 stamp=vec2(dot(dl,dl),dot(dr,dr));
+    vec2 pad=(1.-smoothstep(vec2(.002),vec2(.044),stamp))*pressure.xy;
+    pad*=step(vec2(wp.y),pressure.zw+.026);
+    contact*=1.-.57*max(pad.x,pad.y);
+  }
   vec2 point=wp.xz-ferry.xy;
   point=mat2(cos(ferry.z),-sin(ferry.z),sin(ferry.z),cos(ferry.z))*point;
   vec3 relLamp=vec3(point.x+.844,wp.y-1.125,point.y+2.655);
   float boatLight=(1.-winter)*max(0.,1.-length(relLamp)*.455);
   vec3 lamplight=vec3(1.,.435,.123)*(pool*.74+self*.19+boatLight*boatLight*1.42);
-  ambient*=mix(vec3(1.),vec3(.501,.649,.942),night);
-  day*=mix(vec3(1.),vec3(.206,.337,.683),night);
+  ambient*=vec3(1.)+vec3(-.059,.05,.068)*morning+vec3(-.056,-.126,-.13)*evening;
+  day*=vec3(1.)+vec3(-.16,.064,.29)*morning+vec3(.231,-.159,-.341)*evening;
+  lamplight*=1.-morning*.184+evening*.18;
+  ambient*=mix(vec3(1.),vec3(.606,.688,.799),night);
+  day*=mix(vec3(1.),vec3(.232,.329,.502),night);
   lamplight*=1.+night*.38;
   if(mat==5.)ambient+=vec3(.034,.042,.044);
   color*=max(vec3(.06),ambient+day+lamplight)*contact*(1.+grainy);
@@ -168,9 +213,29 @@ void main(){
   color+=vec3(.029,.05,.061)*max(0.,1.-dot(color,vec3(.68)));
   float spec=pow(max(0.,dot(reflect(-sun,n),view)),38.);
   color+=glint*(spec*directLight*vec3(1.,.775,.46)+pow(1.-facing,4.)*vec3(.69,.787,.85));
+  if(mat==9.&&wetness>.01){
+    // Reflect a softened footprint of the practical lights, offset along
+    // the viewing direction, broken up by rough stone. No extra scene pass.
+    vec2 echo=wp.xz-view.xz*min(4.7,1.46/max(view.y,.17));
+    float streak=texture2D(field,(echo+(g.gb-.5)*.38)/64.+.5).b;
+    float sheen=wetness*(.053+.231*(1.-facing))*(.57+.86*small.b);
+    color=mix(color,haze*(1.-.59*night),sheen*.44);
+    color+=vec3(1.,.532,.184)*streak*sheen*(1.+night);
+  }
+  if(mat==13.){
+    vec3 refl=reflect(-view,n);
+    color+=vec3(.33,.283,.208)*pow(max(0.,dot(refl,vec3(.13,.81,.57))),21.);
+    color+=vec3(.112,.127,.124)*smoothstep(.32,.93,refl.y);
+  }
   if(mat==11.)color=mix(color,c*vec3(.94,.82,.79),.61)+vec3(.078,.033,.034)*(1.-facing);
   if(mat==2.)color=c*(.92+.13*facing+.041*sin(clock*4.+wp.z))+.095*vec3(1.,.71,.18);
-  float fog=air(dist)*(1.-.117*night);
+  if(mat==12.){
+    float warmth=.777+.104*facing+.044*night+.028*sin(clock*2.321+.69*wp.z);
+    float fiber=.123*(small.b-.5)+.092*(g.g-.5)+.059*(g.r-.5);
+    vec3 paper=c*(warmth+fiber-.09*morning);
+    color=paper+vec3(.074,.057,.023)*facing+vec3(.021,.011,.004);
+  }
+  float fog=air(dist)*(1.-.117*night+.151*morning);
   vec3 mist=haze+vec3(.095,.063,.025)*smoothstep(1.,13.,wp.y);
   mist=mix(mist,vec3(.137,.246,.342)+vec3(.012,.036,.093)*smoothstep(2.,12.,wp.y),night);
   color=mix(color,mist,fog);
@@ -191,6 +256,8 @@ void main(){
   float h=max(0.,v.y);
   vec3 base=mix(vec3(1.,.81,.575),vec3(.972,.862,.747),winter);
   vec3 top=mix(vec3(.272,.482,.552),vec3(.294,.488,.71),winter);
+  base+=morning*vec3(-.09,.061,.213)+evening*vec3(.012,-.133,-.176);
+  top+=morning*vec3(.033,.094,.161)-evening*vec3(.015,.084,.137);
   vec3 sky=mix(base,top,smoothstep(-.043,.759,h));
   vec2 uv=v.xz/(v.y+.23)*.216;
   float cloud=texture2D(grain,uv+clock*.00082).r;
@@ -200,8 +267,13 @@ void main(){
   sky=mix(haze,sky,smoothstep(-.092,.139,v.y));
   vec3 nightSky=mix(vec3(.18,.295,.377),vec3(.035,.094,.188),smoothstep(.08,.65,h));
   nightSky+=vec3(.12,.161,.189)*(cloud-.45);
-  float moon=max(0.,dot(v,normalize(vec3(-.044,.319,-1.))));
-  nightSky+=vec3(.49,.58,.661)*pow(moon,53.)+vec3(.87,.857,.777)*smoothstep(.99878,.99887,moon);
+  float moon=max(0.,dot(v,normalize(vec3(-.044-.133*winter,.319+.064*winter,-1.))));
+  nightSky+=vec3(.49,.58,.661)*pow(moon,53.)+vec3(.87,.857,.777)*smoothstep(.99955,.99962,moon);
+  vec2 chart=v.xz*181./max(.12,v.y+.91);
+  vec2 star=fract(chart)-.5;
+  float density=hash(floor(chart));
+  nightSky+=vec3(.32,.38,.42)*(1.-smoothstep(.015,.145,length(star)))*step(.987,density)
+    *smoothstep(.19,.59,h)*(1.-smoothstep(.44,.79,cloud));
   sky=mix(sky,nightSky,night);
   gl_FragColor=vec4(sky+.016*(hash(gl_FragCoord.xy)-.5),1.);
 }`
@@ -215,14 +287,34 @@ export function lighting(land:Land,small:boolean){
   ortho.lookAt(0,0,0);ortho.updateMatrixWorld()
   const field=illumination(land)
   const uniforms={
-    night:{value:0},ferry:{value:new Vector3(-3.38,11.62,0)},rowing:{value:0},stroke:{value:0},
+    evening:{value:0},morning:{value:0},night:{value:0},ferry:{value:new Vector3(-3.38,11.62,0)},rowing:{value:0},stroke:{value:0},
     grain:{value:grain},clock:{value:0},winter:{value:+winter},
     sun:{value:sun},haze:{value:winter?new Vector3(.67,.763,.842):new Vector3(.586,.699,.711)},
     shade:{value:target.depthTexture},texel:{value:1/target.width},shadowOn:{value:1},
     sunlight:{value:new Matrix4().multiplyMatrices(ortho.projectionMatrix,ortho.matrixWorldInverse)},
-    hero:{value:new Vector3()},field:{value:field.map}
+    hero:{value:new Vector3()},shoes:{value:new Vector4()},pressure:{value:new Vector4()},field:{value:field.map}
   }
   const surface=new ShaderMaterial({vertexShader:bodyVertex,fragmentShader:bodyFrag,uniforms,side:DoubleSide})
+  function hour(value:Hour){
+    const haze=uniforms.haze.value
+    uniforms.night.value=+(value==='night')
+    uniforms.morning.value=+(value==='dawn')
+    uniforms.evening.value=+(value==='dusk')
+    if(value==='night'){
+      sun.set(winter?-.177:-.044,winter?.383:.319,-1);haze.set(.221,.332,.396)
+    }else if(value==='dawn'){
+      sun.set(.447,.51,-1);haze.set(.686,.788,.826)
+    }else if(value==='dusk'){
+      sun.set(-.271,.466,-1);haze.set(.769,.599,.512)
+    }else{
+      sun.set(winter?-.54:.64,winter?.81:.72,-.61)
+      haze.set(winter?.67:.586,winter?.763:.699,winter?.842:.711)
+    }
+    sun.normalize()
+    ortho.position.copy(sun).multiplyScalar(57)
+    ortho.lookAt(0,0,0);ortho.updateMatrixWorld()
+    uniforms.sunlight.value.multiplyMatrices(ortho.projectionMatrix,ortho.matrixWorldInverse)
+  }
   function bake(renderer:WebGLRenderer,stage:Scene){
     const depth=new MeshDepthMaterial({side:DoubleSide,blending:NoBlending})
     stage.overrideMaterial=depth
@@ -234,7 +326,7 @@ export function lighting(land:Land,small:boolean){
   }))
   vault.frustumCulled=false;vault.renderOrder=8
   function dispose(){target.dispose();grain.dispose();field.map.dispose()}
-  return {surface,bake,uniforms,vault,dispose,light:field.build}
+  return {surface,bake,hour,uniforms,vault,dispose,light:field.build}
 }
 
 const waterVertex=`

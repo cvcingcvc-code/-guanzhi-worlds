@@ -77,10 +77,13 @@ export function onRamp(x:number){
 export function surface(land:Land,x:number,z:number){
   const ax=Math.abs(x)
   if(land==='snow'){
-    return ax<=16.5 && z>=-17.38 && z<=18.65 && (z>=-7.7||z<=-13.1||onRamp(x))
+    return ax<=15.56 && z>=-17.38 && z<=18.65 && (z>=-7.7||z<=-13.1||onRamp(x))
   }
   if(Math.abs(z)>21.9)return false
-  if(x< -9.55 && x>=-13.82 && z>=.88 && z<=5.88) return true
+  if(x< -9.55 && x>=-13.61 && z>=.91 && z<=5.85){
+    // Benches and shelves project into the tea room on both sides.
+    return x> -10.62||z>=1.57&&z<=5.19
+  }
   if(ax>=5.52&&ax<=9.55)return true
   return ax<5.52 && bridges.some(b=>Math.abs(z-b)<=1.22)
 }
@@ -90,5 +93,6 @@ export function walkable(land:Land,x:number,z:number) {
 }
 export function nearPin(land:Land,p:Point){
   return landmarks[land].find(s=>distance(p,s.pos)<=s.reach&&
-    !(s.id==='bell'&&Math.abs(p.z+4.5)>1.6))
+    !(s.id==='bell'&&Math.abs(p.z+4.5)>1.6)&&
+    !(s.id==='tea'&&(p.z<.81||p.z>5.93)))
 }

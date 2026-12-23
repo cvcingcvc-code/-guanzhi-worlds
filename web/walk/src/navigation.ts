@@ -97,11 +97,17 @@ export class Walker implements Pose {
     const place=lands[land]
     this.x=place.spawn.x;this.z=place.spawn.z
     this.yaw=this.face=place.yaw;this.pitch=land==='river'?.139:.042
+    if(saved&&Number.isFinite(saved.x)&&Number.isFinite(saved.z)&&!walkable(land,saved.x,saved.z)){
+      // Old saves could be just inside a new wall or bench. Recover on the
+      // adjacent walkable tile, never jump across water to another district.
+      const near=snap(land,saved,false)
+      if(near>=0&&distance(vertex(near),saved)<1.36)saved={...saved,...vertex(near),framed:false}
+    }
     if(saved&&walkable(land,saved.x,saved.z)&&[saved.face,saved.yaw,saved.pitch].every(Number.isFinite)){
       this.x=saved.x;this.z=saved.z;this.yaw=wrap(saved.yaw);this.face=wrap(saved.face)
       this.eyes=!!saved.eyes
       this.pitch=clamp(saved.pitch,-.8,1.04)
-      const pin=saved.framed===true&&!this.eyes?nearPin(land,this):undefined
+      const pin=saved.framed===true?nearPin(land,this):undefined
       if(pin&&distance(pin.pos,this)<.02){
         this.framed=true;this.arrived=pin;this.turning=true
       }
@@ -124,6 +130,28 @@ export class Walker implements Pose {
     this.turning=false;this.framed=false
     this.yaw=wrap(this.yaw+dx)
     this.pitch=clamp(this.pitch+dy,this.eyes?-.95:-.2,1.03)
+  }
+  toggleEyes(){
+    this.eyes=!this.eyes
+    if(this.framed&&this.arrived){
+      const {focus,pitch}=this.composition(heading(this,this.arrived.marker))
+      this.yaw=wrap(focus);this.pitch=pitch
+      return
+    }
+    this.turn(0,0)
+    this.pitch=this.eyes?.022:.163
+  }
+  private composition(direction:number){
+    const item=this.arrived?.id
+    const framing=this.framed&&!this.eyes
+    // Stand clear of the tea room lantern. The observer's eye points to
+    // the object itself instead of inheriting the shoulder offset.
+    const offset=item==='tea'?.299:item==='boat'||item==='terrace'?.34:.597
+    const focus=direction-(framing?offset:0)
+    const lookDown=item==='rice'||item==='letter'||item==='tea'?.395:item==='drum'?.306:item==='bell'?.275:.141
+    const eyePitch=item==='tea'?.37:item==='letter'?.365:item==='catkin'?-.195:lookDown*.63
+    const pitch=this.eyes?this.arrived?eyePitch:.049:this.arrived?lookDown:.206
+    return {focus,pitch}
   }
   private move(x:number,z:number){
     if(walkable(this.land,this.x+x,this.z+z)){this.x+=x;this.z+=z}
@@ -171,16 +199,13 @@ export class Walker implements Pose {
     if(covered||this.turning)this.face=wrap(this.face+wrap(direction-this.face)*(1-Math.exp(-dt*13)))
     if(this.turning){
       // When a landmark comes into view, offset it from the traveller's silhouette.
-      const item=this.arrived?.id
-      const framing=this.framed&&!this.eyes
-      // A wider angle at the tea table runs behind its entrance lantern.
-      const offset=item==='tea'?.436:item==='boat'||item==='terrace'?.34:.597
-      const focus=direction-(framing?offset:0)
-      const lookDown=item==='rice'||item==='letter'||item==='tea'?.395:item==='drum'?.306:item==='bell'?.275:.141
-      const pitch=this.eyes?this.arrived?lookDown*.63:.049:this.arrived?lookDown:.206
+      const {focus,pitch}=this.composition(direction)
       this.yaw=wrap(this.yaw+wrap(focus-this.yaw)*(1-Math.exp(-dt*5.6)))
       this.pitch=blend(this.pitch,pitch,5,dt)
-      if(this.arrived&&Math.abs(wrap(focus-this.yaw))<.002&&Math.abs(pitch-this.pitch)<.002)this.turning=false
+      if(this.arrived&&Math.abs(wrap(focus-this.yaw))<.002&&Math.abs(pitch-this.pitch)<.002&&Math.abs(wrap(direction-this.face))<.003){
+        this.face=wrap(direction);this.yaw=wrap(focus);this.pitch=pitch
+        this.turning=false
+      }
     }
     return covered
   }

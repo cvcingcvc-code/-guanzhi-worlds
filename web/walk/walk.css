@@ -920,4 +920,7 @@ details a svg{width:15px}
 .quality b{font:600 16px var(--serif);margin-right:clamp(4px,4vw,36px)}
 .quality button{font-size:15px;flex:1;min-height:42px;border-radius:6px;background:#98826912}
 .quality [aria-pressed=true]{color:var(--light);background:#244d44}
-#quality-info{font-size:13px;line-height:1.65;color:#64523e;margin-top:9px}
+.quality>div+ p+div{margin-top:14px}
+.quality span{color:#745233;font-size:14px}
+.quality button{padding-inline:4px;min-height:44px}
+#quality-info,#light-info{font-size:13px;line-height:1.65;color:#64523e;margin-top:9px}

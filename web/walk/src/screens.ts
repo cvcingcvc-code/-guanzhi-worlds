@@ -1,3 +1,4 @@
+import {type Hour,hours} from './hour'
 import {type Quality,qualityLabels} from './quality'
 import {type Land,type Landmark,lands,landmarks,nearPin} from './places'
 import {type Walker,path,walkingMetres} from './navigation'
@@ -137,7 +138,10 @@ export function story(pin:Landmark,p:Progress,choice?:number,review=false,fresh=
 export function qualityNote(q:Quality){
   return q==='smooth'?'减少远景细节和移动时的绘制量。':q==='fine'?'保留近景细节与高分辨率，适合静赏。':'移动时按负载调整，停下后恢复清晰度。'
 }
-export function options(w:Walker,p:Progress,flat:boolean,sound:boolean,fullscreen:boolean,canFull:boolean,sailing=false,quality:Quality='auto'){
+export function lightNote(hour:Hour){
+  return {scene:'随游境光色，登舟时进入雪夜。',dawn:'晨光照过屋檐，远处有薄雾。',dusk:'斜阳穿过檐角，留意石面上的暖光。',night:'月色与灯火。登舟时会有落雪。'}[hour]
+}
+export function options(w:Walker,p:Progress,flat:boolean,sound:boolean,fullscreen:boolean,canFull:boolean,sailing=false,quality:Quality='auto',hour:Hour='scene'){
   return `<div class="pad">
     ${prefix('观止 · 山河行记')}${heading('玩法与设置')}
     ${flat?'':`<div class="look-actions">${secondary('静赏 · 隐藏界面','quiet','landscape')}${secondary('恢复镜头距离','zoom-reset','replay')}</div>`}
@@ -145,6 +149,9 @@ export function options(w:Walker,p:Progress,flat:boolean,sound:boolean,fullscree
       <div role="group" aria-label="画质"><b>画质</b>${(Object.keys(qualityLabels) as Quality[]).map(q=>
         `<button data-quality="${q}" aria-pressed="${quality===q}">${qualityLabels[q]}</button>`).join('')}</div>
       <p id="quality-info" aria-live="polite">${qualityNote(quality)}</p>
+      <div role="group" aria-label="时辰"><b>光景</b>${sailing?'<span>雪夜行舟 · 靠岸后可调</span>':(Object.keys(hours) as Hour[]).map(h=>
+        `<button data-light="${h}" aria-pressed="${hour===h}">${hours[h]}</button>`).join('')}</div>
+      ${sailing?'':`<p id="light-info" aria-live="polite">${lightNote(hour)}</p>`}
     </div>`}
     <div class="manual">
       <p>${icon('route')}<span><b>走一走</b>${flat?'点图上道路行走，选印记自动前往。':'拖摇杆行走，拖空白处环看。双指或滚轮调整远近，点地面前往。'}选游览图里的地标可以自动寻路。</span></p>

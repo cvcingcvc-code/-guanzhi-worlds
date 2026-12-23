@@ -1,7 +1,7 @@
 import {Kit, type V, stone,wood,copper,snow,wet,tint} from './kit'
 import {props,court,stoneHeight,findPin} from './places'
 import {brass,red,jade,frost,marble,tiles,lattice,standingLamp,teaTable,lantern} from './craft'
-import {bracket} from './joinery'
+import {bracket,plumMoon} from './joinery'
 import {tree,distantPines} from './trees'
 
 function baluster(k:Kit,x:number,y:number,z:number){
@@ -25,7 +25,7 @@ function column(k:Kit,x:number,z:number,h:number,r:number){
   for(const a of [.39,.47,h-.6,h-.48,h-.294])k.pole(x,a,z,.069,r*1.044,a===.39||a===h-.48?jade:brass,copper,12)
   for(let t=0;t<3;t++)k.box(x,h-.2+t*.195,z+.151*t,r*(2.4+t*1.72),.181,r*(2.32+t*1.62),t===1?jade:0x2a4651,wood)
 }
-function wing(k:Kit,w:number,h:number,segments:number,lit:boolean,main=false){
+function wing(k:Kit,w:number,h:number,segments:number,lit:boolean,main=false,plum=false){
   k.box(0,h*.5,-2,w,h,2.85,red,wood)
   k.box(0,h-.064,-.5,w,.342,.19,jade,wood)
   const step=w/segments
@@ -33,7 +33,8 @@ function wing(k:Kit,w:number,h:number,segments:number,lit:boolean,main=false){
     const x=(i+.5)*step-w/2
     column(k,x-step*.5,.036,h,main?.37:.24)
     k.detail(1,()=>bracket(k,x-step*.5,h+.173,.232,true,main?1.09:.87))
-    for(const side of [-1,1]){
+    if(plum&&i===0)plumMoon(k,x+.112)
+    else for(const side of [-1,1]){
       lattice(k,x+side*.225*step,h*.538,-.371,.397*step,h*.548,lit&&i%3!==0,true,!main)
       const mid=x+side*.225*step
       k.box(mid,.61,-.32,.399*step,.85,.093,0x71251d,wood)
@@ -48,12 +49,13 @@ function wing(k:Kit,w:number,h:number,segments:number,lit:boolean,main=false){
     }
     k.box(x,h+.09,.354,step*.63,.31,.064,0x165552)
     k.ball(x,h+.115,.405,.113,.121,.051,brass,copper,6,3)
-    if(i%2===0||main)lantern(k,x,h-.723,.89,main?.332:.258,true)
+    if(i%2===0||main)lantern(k,x+(plum&&i===0?-2.18:0),h-.723,.89,main?.332:.258,true)
   }
   column(k,w/2,.036,h,main?.37:.24)
   k.detail(1,()=>bracket(k,w/2,h+.173,.232,true,main?1.09:.87))
   k.detail(2,()=>{
     for(let i=0;i<segments;i++){
+      if(plum&&i===0)continue
       const x=(i+.5)*step-w/2
       for(const a of [-1,1]){
         const grip=x+a*.071*step
@@ -123,7 +125,7 @@ export function palaceStage(k:Kit){
   const top=stoneHeight(-14)
   for(const a of [-1,1]){
     for(const z of [-10.55,8.82]){
-      k.at(a*16,0.25,z,-a*Math.PI/2,()=>wing(k,19.36,4.561,3,true))
+      k.at(a*16,0.25,z,-a*Math.PI/2,()=>wing(k,19.36,4.561,3,true,false,a===-1&&z>0))
       k.finish()
     }
     k.at(a*10.4,top,-18.545,0,()=>wing(k,14.42,5.6,3,true,true))

@@ -137,12 +137,13 @@ const surface=()=>new ShaderMaterial({
   vertexShader:`attribute vec4 ink; varying vec4 color; varying vec3 p;
     void main(){
       vec4 world=modelMatrix*vec4(position,1.);
-      p=world.xyz;color=ink;
+      p=world.xyz;color=vec4(ink.rgb,mod(floor(ink.a*255.+.5),16.)/255.);
       gl_Position=projectionMatrix*viewMatrix*world;
     }`,
   fragmentShader:`varying vec4 color;varying vec3 p;
     void main(){
       float k=floor(color.w*255.+.5);
+      if(k==12.)k=2.;
       vec3 n=normalize(cross(dFdx(p),dFdy(p)));
       vec3 light=vec3(-1.41,2.26,.31)-p;
       float d=length(light),soft=1./(.38+dot(light,light));

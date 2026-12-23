@@ -22,8 +22,9 @@ try{
     const wait=s=>page.waitForSelector(s)
     const tap=s=>touch?page.tap(s):page.click(s)
     const start=async (scene,stop='')=>{
-      await page.goto(server.origin+'/?scene='+scene+(stop?'&stop='+stop:'')+(process.env.MODE==='map'?'&mode=map':''))
+      await page.goto(server.origin+'/?scene='+scene+(stop?'&stop='+stop:'')+(process.env.LIGHT?'&light='+process.env.LIGHT:'')+(process.env.MODE==='map'?'&mode=map':''))
       await wait('#game[data-scene='+scene+'][data-view="'+(process.env.MODE==='map'?'map':'3d')+'"]')
+      if(process.env.LIGHT&&process.env.MODE!=='map')await wait('#vista[data-light='+process.env.LIGHT+']')
       if(stop){
         await wait('#game[data-near='+stop+']')
         await page.waitForSelector('#route',{state:'hidden'})
