@@ -11,15 +11,16 @@ const out=resolve(process.env.OUT||'.artifacts/walk/shutter-state')
 await mkdir(out,{recursive:true})
 const source=`import {finder} from './finder'
 const el=document.getElementById('finder')
-const receipts=[],jobs=[]
+const receipts=[],jobs=[],views=[]
+let scale=1
 let failed=0,instance
 const start=()=>{
   instance?.dispose()
   instance=finder(el,{
     photograph:(f,save)=>{
-      if(!save)return
+      if(!save){views.push({...f});return}
       return new Promise((resolve,reject)=>jobs.push({f,resolve,reject}))
-    },figureVisible:()=>true
+    },figureVisible:()=>true,busy:()=>false,calm:()=>true,lensScale:v=>scale=v
   },'雪落京华',{
     take:frame=>receipts.push(frame),
     exit:()=>instance.dispose(),
@@ -31,7 +32,8 @@ start()
 window.controls={
   start,pause:paused=>instance.pause(paused),
   deliver:(i,name)=>jobs[i].resolve(name),reject:i=>jobs[i].reject(Error('lost frame')),
-  check:()=>({failed,jobs:jobs.length,receipts})
+  check:()=>({failed,jobs:jobs.length,receipts}),
+  state:()=>({views,scale,shot:jobs.at(-1)?.f})
 }`
 const result=await build({stdin:{contents:source,resolveDir:fileURLToPath(new URL('../src/',import.meta.url))},bundle:true,write:false,format:'esm'})
 const files=new Map([['/driver.js',result.outputFiles[0].contents],['/delay.html','<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><link rel=icon href="data:,"><link rel=stylesheet href="./walk.css"><body><div id="game" data-camera="active"><div id="finder" tabindex="-1"></div></div><script type=module src="./driver.js"></script>']])
@@ -52,6 +54,21 @@ try{
     await page.waitForFunction(n=>window.controls.check().jobs===n+1,initial)
   }
   const check=()=>page.evaluate(()=>window.controls.check())
+  await page.waitForFunction(()=>window.controls.state().views.length>0)
+  const immediate=await page.evaluate(()=>{
+    const {views}=window.controls.state()
+    const count=views.length
+    for(let i=0;i<3;i++)document.querySelector('[data-lens=plus]').click()
+    document.querySelector('[data-lens=minus]').click()
+    return {count,now:window.controls.state()}
+  })
+  assert.equal(immediate.now.views.length,immediate.count)
+  assert(Math.abs(immediate.now.scale-1.4)<.001)
+  await page.waitForFunction(n=>window.controls.state().views.length>n,immediate.count)
+  const settled=await page.evaluate(()=>window.controls.state())
+  assert.equal(settled.scale,1)
+  assert.equal(settled.views.length,immediate.count+1)
+  assert(Math.abs(settled.views.at(-1).zoom-1.4)<.001)
   await shoot()
   await page.keyboard.press('Space')
   await page.keyboard.press('Enter')
@@ -66,6 +83,10 @@ try{
     })
     await page.screenshot({path:out+'/pending-'+width+'.jpg',quality:91})
   }
+  const frame=await page.evaluate(()=>window.controls.state().shot)
+  assert.equal(frame.viewport.width,390)
+  assert.equal(frame.viewport.height,844)
+  assert(Math.abs(frame.zoom-1.4)<.001)
   await page.tap('[data-lens=exit]')
   assert(await page.isHidden('#finder'))
   await page.evaluate(()=>window.controls.start())
@@ -85,6 +106,7 @@ try{
   await shoot()
   await page.keyboard.press('Escape')
   await page.evaluate(()=>window.controls.reject(4))
+  assert.equal(await page.evaluate(()=>window.controls.state().scale),1)
   assert.deepEqual(await check(),{failed:1,jobs:5,receipts:['visible']})
   assert.deepEqual(errors,[])
   console.log('OK simulated late readbacks, key repeat, exit, pause, rotate, retry')

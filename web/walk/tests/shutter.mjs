@@ -19,6 +19,21 @@ try{
   await page.addInitScript(()=>{
     const store=window.trace={events:[],frames:[],shots:[],times:[]}
     const now=()=>Math.round(performance.now())
+    // Group indexed draws from the same synchronous submission.
+    // The times describe CPU submission only, never GPU completion.
+    let batch
+    store.draws=[]
+    const gl=WebGL2RenderingContext.prototype,draw=gl.drawElements
+    gl.drawElements=function(...args){
+      if(!batch){
+        batch={time:now(),count:0,triangles:0}
+        store.draws.push(batch)
+        queueMicrotask(()=>{batch.submitted=now();batch=null})
+      }
+      batch.count++
+      if(args[0]===this.TRIANGLES)batch.triangles+=args[1]/3
+      return draw.apply(this,args)
+    }
     let current
     window.addEventListener('click',e=>{
       const button=e.target.closest('[data-lens]')
@@ -62,6 +77,11 @@ try{
   for(let i=0;i<repeat;i++){
     if(i){
       await tap('[data-do=retake]');await wait('#game[data-camera=active] #finder')
+      if(process.env.RECHECK){
+        await still('retake-'+i)
+        await page.waitForTimeout(610)
+        await still('settled-'+i)
+      }
       await tap('[data-lens=figure]')
     }
     for(let j=0;j<3;j++)await tap('[data-lens=plus]')
@@ -102,6 +122,7 @@ try{
   await page.waitForFunction(p=>{const c=document.getElementById('vista');return c.width===p[0]&&c.height===p[1]},initial)
   Object.assign(stats,await page.evaluate(()=>window.trace))
   for(const e of stats.events)e.presented=stats.times.find(([start])=>Math.abs(start-e.time)<3)?.[1]??null
+  assert.equal(await page.locator('#vista').evaluate(c=>c.style.scale),'')
   assert.deepEqual(errors,[])
   console.log('OK photos, real crop, return at previous resolution',initial)
 }finally{

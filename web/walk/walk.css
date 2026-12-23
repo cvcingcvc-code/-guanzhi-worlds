@@ -669,7 +669,7 @@ details a svg{width:15px}
 .lens-top button[aria-pressed=true]{color:#ffdc8e;border-color:currentColor}
 .lens-top svg{width:21px}
 .frame-area{min-height:0;min-width:0;display:grid;place-items:center}
-.opening{position:relative;box-shadow:0 0 0 110vmax #081916d9;outline:1px solid #ffeac976;pointer-events:none}
+.opening{position:relative;box-shadow:0 0 0 110vmax #0d201e;outline:1px solid #ffeac976;pointer-events:none}
 .opening .exposing{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font:500 15px/1.7 var(--serif);padding:5px 16px;border-radius:18px;background:#0c211fe6;color:#ffefce;white-space:nowrap}
 .opening .exposing:empty{display:none}
 #finder[aria-busy=true] [data-lens=snap] i{transform:scale(.73);background:#fdf1d1}

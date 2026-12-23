@@ -37,7 +37,31 @@ try{
         await page.setViewportSize({width,height})
         await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))))
         const name=tag+'-'+width+'x'+height
-        await page.screenshot({path:out+'/'+name+'.jpg',quality:93})
+        const shot=await page.screenshot({path:out+'/'+name+'.jpg',quality:93})
+        if(tag==='portrait'){
+          // A deferred crop at the old aspect can show black bars for
+          // the first frame after tablet rotation. Detect the bars in
+          // the actual finder screenshot, inside its gold frame.
+          const empty=await page.evaluate(async data=>{
+            const img=new Image();img.src='data:image/jpeg;base64,'+data;await img.decode()
+            const r=document.querySelector('.opening').getBoundingClientRect()
+            const c=document.createElement('canvas');c.width=c.height=64
+            const ctx=c.getContext('2d')
+            const d=img.naturalWidth/innerWidth
+            ctx.drawImage(img,r.x*d,r.y*d,r.width*d,r.height*d,0,0,64,64)
+            const pixels=ctx.getImageData(0,0,64,64).data
+            const dark=(x,y)=>{const j=4*(y*64+x);return pixels[j]+pixels[j+1]+pixels[j+2]<24}
+            let most=0
+            for(const i of [2,4,6,57,59,61]){
+              let u=0,v=0
+              for(let j=3;j<61;j++){u+=dark(i,j);v+=dark(j,i)}
+              most=Math.max(most,u,v)
+            }
+            return most
+          },shot.toString('base64'))
+          console.log('finder',name,'near-black edge samples',empty,'/58')
+          assert(empty<54,'unpainted portrait aperture '+name)
+        }
         const metrics=await page.evaluate(()=>{
           const sheet=document.querySelector('dialog[open]'),root=sheet||document.documentElement
           const buttons=sheet?sheet.querySelectorAll('button:not(:disabled),a#keep,summary'):document.querySelectorAll('button:not(:disabled),a#keep')

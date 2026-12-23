@@ -45,31 +45,82 @@ export function finder(el:HTMLElement,view:View,title:string,hooks:Hooks){
       if(!busy)delete item.dataset.keepDisabled
     }
   }
-  function paint(){
-    raf=0
-    if(signal.aborted||!hooks.available()||paused||printing)return
-    try{view.photograph(f)}catch{hooks.fail()}
+  let shown='',cool=0,hold=0,watch=0
+  let lastLens:Frame|undefined,slowPreview=false
+  const taxed=()=>slowPreview||view.calm()
+  function scalePreview(){
+    const a=lastLens
+    // For a pure push-in the perspective projection simply dilates
+    // about the optical axis. Let the compositor follow the fingers
+    // between full 3D submissions. Never scale away from the scene,
+    // change the camera angle here, or use this for a saved shot.
+    const valid=a&&taxed()&&a.width===f.width&&a.height===f.height
+      &&a.yaw===f.yaw&&a.pitch===f.pitch&&a.figure===f.figure&&a.zoom<f.zoom
+    view.lensScale(valid?f.zoom/a.zoom:1)
   }
-  function schedule(){
-    if(!raf)raf=requestAnimationFrame(paint)
+  function waitForFrame(){
+    watch=0
+    if(!signal.aborted&&!paused&&!printing&&view.busy(performance.now()))watch=requestAnimationFrame(waitForFrame)
+  }
+  function paint(resized=false){
+    raf=0
+    if(signal.aborted||!hooks.available()||paused||printing||f.width<1||f.height<1)return
+    const next=[f.x,f.y,f.width,f.height,f.viewport!.width,f.viewport!.height,f.zoom,f.pitch,f.yaw,+f.figure].join('/')
+    if(next===shown){hold=cool=0;view.lensScale(1);return}
+    // During a drag only the newest view needs to follow a busy frame.
+    const now=performance.now()
+    if(!resized&&(view.busy(now)||taxed()&&now<cool)){
+      raf=requestAnimationFrame(()=>paint())
+      return
+    }
+    hold=cool=0
+    try{
+      view.lensScale(1)
+      view.photograph(f)
+      shown=next;lastLens={...f}
+      // A slow driver can block inside a draw, before a GPU fence
+      // exists. Include that submission time in the pressure signal.
+      if(performance.now()-now>82)slowPreview=true
+      // Measure this submission while we're still in the finder, so
+      // time spent waiting for a human is never read as GPU work.
+      if(!watch)watch=requestAnimationFrame(waitForFrame)
+    }catch{hooks.fail()}
+  }
+  function schedule(acknowledge=false){
+    if(acknowledge){
+      // Coalesce consecutive zoom steps only when rendering is slow.
+      // The meter and buttons still reflect every press immediately.
+      const now=performance.now()
+      hold||=now+680
+      cool=Math.min(hold,now+245)
+    }else hold=cool=0
+    if(!raf)raf=requestAnimationFrame(()=>paint())
   }
   function layout(){
     const r=area.getBoundingClientRect(),parent=el.getBoundingClientRect()
     // Keep the crop and its projection together if a rotation lands
     // between the shutter press and the next animation frame.
+    const resized=f.viewport&&(f.viewport.width!==parent.width||f.viewport.height!==parent.height)
     f.viewport={width:parent.width,height:parent.height}
     const ratio=r.width>r.height?1.5:.75
     const w=Math.min(r.width,r.height*ratio),h=w/ratio
     f.width=w;f.height=h;f.x=r.x-parent.x+(r.width-w)/2;f.y=r.y-parent.y+(r.height-h)/2
     opening.style.width=w+'px';opening.style.height=h+'px'
-    schedule()
+    scalePreview()
+    if(resized){
+      // Re-project in this ResizeObserver delivery. The old aperture
+      // cannot cover a newly rotated screen, even for one frame.
+      cancelAnimationFrame(raf)
+      paint(true)
+    }else if(!raf)schedule()
   }
-  function magnify(zoom:number){
+  function magnify(zoom:number,button=false){
     f.zoom=clamp(zoom,.8,2.6)
     value.textContent=f.zoom.toFixed(1)+'×'
     get('plus').disabled=f.zoom>=2.599
     get('minus').disabled=f.zoom<=.801
-    schedule()
+    scalePreview()
+    schedule(button||f.zoom>(lastLens?.zoom||Infinity))
   }
   function pose(x:number,y:number){
     f.yaw+=x;f.pitch=clamp(f.pitch+y,-1.42,1.42)
@@ -102,10 +153,10 @@ export function finder(el:HTMLElement,view:View,title:string,hooks:Hooks){
       case 'exit':hooks.exit();return
       case 'grid':get('grid').setAttribute('aria-pressed',String(opening.classList.toggle('lined')));return
       case 'figure':if(!view.figureVisible())return
-        f.figure=!f.figure;get('figure').setAttribute('aria-pressed',String(f.figure));schedule();return
-      case 'reset':f.yaw=f.pitch=0;magnify(1);return
-      case 'minus':magnify(f.zoom-.2);return
-      case 'plus':magnify(f.zoom+.2);return
+        f.figure=!f.figure;get('figure').setAttribute('aria-pressed',String(f.figure));schedule(true);return
+      case 'reset':f.yaw=f.pitch=0;magnify(1,true);return
+      case 'minus':magnify(f.zoom-.2,true);return
+      case 'plus':magnify(f.zoom+.2,true);return
       case 'snap':void shoot();return
     }
   }
@@ -163,14 +214,17 @@ export function finder(el:HTMLElement,view:View,title:string,hooks:Hooks){
   observer.observe(area)
   layout();el.focus({preventScroll:true})
   return {
+    // The developed picture used its own offscreen target. Reuse the
+    // composited finder if the frame is still identical after a retake.
     refresh(){layout();el.focus({preventScroll:true})},
     pause(state:boolean){
       paused=state;points.clear()
       if(paused&&printing){sitting++;setBusy(false)}
-      if(!paused)layout()
+      if(!paused){shown='';layout()}
     },
     dispose(){
-      controller.abort();observer.disconnect();cancelAnimationFrame(raf)
+      controller.abort();observer.disconnect();cancelAnimationFrame(raf);cancelAnimationFrame(watch)
+      view.lensScale(1)
       el.removeAttribute('aria-busy');el.replaceChildren();el.hidden=true
     }
   }

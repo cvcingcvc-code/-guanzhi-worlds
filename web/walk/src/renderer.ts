@@ -205,7 +205,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
     }
     const reflected=(eye:PerspectiveCamera)=>focus(eye,detail(),true,true)
     const waterView=(eye:PerspectiveCamera)=>focus(eye,detail(),true)
-    let skips=0,lastEconomy=false
+    let skips=0,lastEconomy=false,frozenMirror=''
     // The browser may accept multiple frames before presenting the first one.
     // One outstanding frame is enough under pressure. Test without ever
     // waiting on a GPU fence from the input handler.
@@ -228,6 +228,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       release();pace.resume(performance.now())
     }
     function setQuality(q:Quality){
+      frozenMirror=''
       quality=q;canvas.dataset.quality=quality
       release();pace.reset()
       slow=fast=frame=late=0
@@ -238,7 +239,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       if(width)resolution(true)
     }
     function setHour(h:Hour){
-      hour=h;lastMirror=-1
+      hour=h;lastMirror=-1;frozenMirror=''
     }
     setQuality(quality)
     function resolution(full=false){
@@ -249,6 +250,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       flakes.material.uniforms.scale.value=height*currentPixel/680
     }
     function resize(){
+      frozenMirror=''
       width=Math.max(1,canvas.clientWidth);height=Math.max(1,canvas.clientHeight)
       camera.aspect=width/height;camera.fov=width/height<.78?67:59
       camera.updateProjectionMatrix();resolution()
@@ -257,6 +259,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
     resize()
     const draw=(w:Walker,dt:number,still=false,v?:Skiff,pier:Pier='boat',moving=false)=>{
       release()
+      frozenMirror=''
       const started=still?performance.now():0
       if(width!==canvas.clientWidth||height!==canvas.clientHeight)resize()
       if(!still&&!reduced.matches)time+=Math.min(dt,.1)
@@ -448,13 +451,29 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
     async function plate(eye:PerspectiveCamera,w:number,h:number){
       const target=new WebGLRenderTarget(w,h),pixels=new Uint8Array(w*h*4)
       try{
-        let transfer:Promise<unknown>
         try{
           renderer.setRenderTarget(target)
           renderer.render(stage,eye)
-          transfer=renderer.readRenderTargetPixelsAsync(target,0,0,w,h,pixels)
         }finally{renderer.setRenderTarget(null)}
-        await transfer
+        // Some drivers block even an asynchronous pixel-pack request on
+        // large renders. Give the GPU a chance to finish without tying up
+        // the main thread. Restore the default target before yielding.
+        if(w*h>740000){
+          const done=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0)
+          if(done){
+            try{
+              gl.flush()
+              const start=performance.now()
+              while(gl.clientWaitSync(done,0,0)===gl.TIMEOUT_EXPIRED){
+                if(signal.aborted||gl.isContextLost())throw Error('The stage has changed')
+                if(performance.now()-start>11000)break
+                await new Promise<void>(resolve=>setTimeout(resolve,12))
+              }
+            }finally{gl.deleteSync(done)}
+          }
+        }
+        if(signal.aborted||gl.isContextLost())throw Error('The stage has changed')
+        await renderer.readRenderTargetPixelsAsync(target,0,0,w,h,pixels)
       }finally{target.dispose()}
       if(signal.aborted||context?.isContextLost())throw Error('The stage has changed')
       const picture=document.createElement('canvas')
@@ -489,10 +508,15 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
         guide.strip.visible=false
         if(!f.figure){char.root.visible=false;sun.uniforms.hero.value.set(100,0,100)}
         if(river){
-          // Preserve the original reflection transform and its footprint.
-          flakes.visible=false
-          river.draw(renderer,stage,lens,reflected)
-          flakes.visible=rain
+          // The finder freezes the simulation. A matching exposure
+          // can sample the very same reflected texture and matrix.
+          const projection=[vw,vh,f.yaw,f.pitch,lens.zoom,+f.figure].join('/')
+          if(frozenMirror!==projection){
+            frozenMirror=''
+            flakes.visible=false
+            if(river.draw(renderer,stage,lens,reflected))frozenMirror=projection
+            flakes.visible=rain
+          }
         }
         if(expose){
           if(f.width<1||f.height<1)throw Error('Empty viewfinder')
@@ -507,8 +531,19 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
           focus(lens,Math.max(1.15,detail()),false,true)
           return plate(lens,w,h)
         }
+        // The frame is the only visible part of the preview. Restrict
+        // both the frustum and rasterisation to it without resampling it.
+        if(f.viewport)lens.setViewOffset(vw,vh,f.x,f.y,f.width,f.height)
         focus(lens,Math.max(1.15,detail()),false,true)
-        renderer.render(stage,lens)
+        try{
+          if(f.viewport)renderer.setViewport(f.x,vh-f.y-f.height,f.width,f.height)
+          renderer.render(stage,lens)
+          if(f.viewport&&quality!=='fine'){
+            release()
+            pending=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0)
+            submitted=performance.now();ambient=false
+          }
+        }finally{if(f.viewport)renderer.setViewport(0,0,width,height)}
       }finally{
         char.root.visible=visible;guide.strip.visible=path;flakes.visible=rain
         sun.uniforms.hero.value.copy(hero);flakes.material.uniforms.scale.value=size
@@ -518,6 +553,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
     // The observation lens and a handheld photo share a readback path.
     function detailView(frame:Observation,format?:'plum'|'motion'){
       if(signal.aborted||context?.isContextLost())throw Error('The stage has changed')
+      frozenMirror=''
       const width=format==='motion'?400:quality==='smooth'?640:896
       const height=width*(format?3/4:9/16)
       const eye=new PerspectiveCamera(frame.fov,width/height,.034,115)
@@ -554,7 +590,8 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       if(reduced.matches)return false
       return pace.ready(ms)&&elapsed>(low?124:50)
     }
-    return {setQuality,setHour,dolly,draw,busy,resume,ambientDue,project,detailView,ground,
+    return {setQuality,setHour,dolly,draw,busy,resume,
+      lensScale:(factor:number)=>{canvas.style.scale=factor>1?String(factor):''},ambientDue,project,detailView,ground,
       intent:()=>pace.intent(performance.now()),calm:()=>pace.calm,blossoms:kit.blossoms,dispose:()=>{release();dispose()},resize,photograph,figureVisible:()=>char.root.visible,settling:()=>settling}
   }catch(err){dispose();throw err}
 }
