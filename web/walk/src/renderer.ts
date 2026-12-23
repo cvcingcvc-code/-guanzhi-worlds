@@ -7,7 +7,7 @@ import {weather} from './weather'
 import {graphics} from './context'
 import {Kit,type Sign,studyModel} from './kit'
 import {lighting,stream} from './light'
-import {pixelLimit,type Quality} from './quality'
+import {motionPixels,type Quality} from './quality'
 import {trail} from './trail'
 import {Pace} from './pacing'
 import {traveller} from './wanderer'
@@ -189,7 +189,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
     let width=0,height=0,arm=6,pitch=0,yaw=0,time=0,currentPixel=1,ratio=1
     let yaw0=10,pitch0=10,lastMirror=-1,frame=0,lastX=0,lastZ=0
     const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-    let slow=0,fast=0,low=false,late=0,wasMoving=false,restored=false,idle=0
+    let slow=0,fast=0,low=false,late=0,wasMoving=false,restored=false,overloaded=false,idle=0
     const detail=()=>quality==='fine'?1.34:low&&wasMoving?.39:quality==='smooth'?.71:1
     const simplified=source.indices.length-source.full
     const focus=(eye:PerspectiveCamera,range:number,mirror=false,capture=false)=>{
@@ -230,6 +230,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       quality=q;canvas.dataset.quality=quality
       release();pace.reset()
       slow=fast=frame=late=0
+      overloaded=false
       low=q==='smooth'
       ratio=low?.78:1
       lastMirror=-1;restored=false
@@ -240,8 +241,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
     }
     setQuality(quality)
     function resolution(full=false){
-      const px=pixelLimit(quality,small,width,height,devicePixelRatio)
-      currentPixel=Math.max(.42,px*(full?1:ratio))
+      currentPixel=motionPixels(quality,small,width,height,devicePixelRatio,full?1:ratio,!full&&overloaded)
       if(renderer.getPixelRatio()!==currentPixel)renderer.setPixelRatio(currentPixel)
       if(canvas.width!==Math.floor(width*currentPixel)||canvas.height!==Math.floor(height*currentPixel))
         renderer.setSize(width,height,false)
@@ -258,6 +258,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       release()
       if(width!==canvas.clientWidth||height!==canvas.clientHeight)resize()
       if(!still&&!reduced.matches)time+=Math.min(dt,.1)
+      if(!moving)late=0
       if(moving&&!wasMoving&&pace.constrained&&quality!=='fine'){
         low=true
         ratio=Math.min(ratio,quality==='smooth'?.5:.575)
@@ -267,10 +268,16 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
         // input when adapting quality so that the cap, menus and pauses are not GPU stalls.
         if(dt>.046)slow++;else if(dt<.022)fast++
         late=dt>.115?late+1:0
-        if(late===2&&ratio>.58){ratio=quality==='smooth'?.5:.575;low=true;resolution()}
+        if(late===2&&!overloaded){
+          // Require consecutive slow movement frames. Loading a new
+          // world or standing still in a heavy view cannot trigger this.
+          ratio=Math.min(ratio,quality==='smooth'?.5:.575)
+          overloaded=low=true
+          resolution()
+        }
         if(++frame%55===0){
           if(slow>22&&ratio>.54){ratio=Math.max(.53,ratio-.16);resolution()}
-          else if(fast>47&&ratio<1){ratio=Math.min(1,ratio+.07);resolution()}
+          else if(fast>47&&ratio<1){overloaded=false;ratio=Math.min(1,ratio+.07);resolution()}
           low=ratio<.74||quality==='smooth';fast=slow=0
         }
       }

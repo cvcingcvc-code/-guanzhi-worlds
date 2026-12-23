@@ -57,7 +57,10 @@ try{
       queueMicrotask(()=>run.events.push({label,ms:performance.now()-when}))
     })
     function track(t){
-      if(run.calls&&run.last)run.frames.push({ms:t-run.last,calls:run.calls,tri:run.tris})
+      if(run.calls&&run.last){
+        const canvas=document.getElementById('vista')
+        run.frames.push({ms:t-run.last,calls:run.calls,tri:run.tris,buffer:[canvas.width,canvas.height]})
+      }
       if(run.calls)run.last=t
       run.calls=run.tris=0
       requestAnimationFrame(track)
@@ -92,6 +95,10 @@ try{
       const frames=await page.evaluate(n=>window.sample.frames.slice(4,4+n),count)
       const ms=summarize(frames.map(f=>f.ms))
       const summary={land,n:frames.length,fps:rnd(1000/ms.mean),frameMs:ms,calls:summarize(frames.map(f=>f.calls)),triangles:summarize(frames.map(f=>f.tri))}
+      summary.buffers=frames.reduce((counts,item)=>{
+        const key=item.buffer.join('x')
+        counts[key]=(counts[key]||0)+1;return counts
+      },{})
       report.frames.push(summary)
       console.log('Rendering',JSON.stringify(summary))
     }finally{await page.keyboard.up('r')}
