@@ -187,6 +187,7 @@ async function collectPhoto(){
   finally{button.disabled=select.disabled=false}
 }
 function closeSheet(retake=false){
+  const reading=sheet.open&&!camera&&!retake
   pair=undefined
   if(!retake&&camera)leaveFinder()
   disposeStudio()
@@ -197,7 +198,10 @@ function closeSheet(retake=false){
   active=undefined
   if(previousFocus?.isConnected&&!previousFocus.hidden)previousFocus.focus({preventScroll:true})
   else game.focus({preventScroll:true})
-  lastTime=lastDraw=0;needsDraw=true
+  if(reading&&view&&!loading){
+    lastTime=0;lastDraw=performance.now();view.resume()
+    updateHUD()
+  }else{lastTime=lastDraw=0;needsDraw=true}
   if(retake){exposure=undefined;camera?.refresh()}
 }
 function display(type:string,html:string){
@@ -994,8 +998,9 @@ function loop(){
   const active=moving||ms<turningUntil||!lensScale.hidden
   const settled=wasMoving&&!moving||renderingMotion&&!active
   wasMoving=moving
-  if(active&&renderingMotion&&!settled&&view?.busy(ms))return
-  if(moving||settled||needsDraw||!lastDraw||view?.animating()&&ms-lastDraw>view.idleInterval()){
+  const pending=view?.busy(ms)
+  if(pending&&!settled&&(active&&renderingMotion||!active&&!needsDraw))return
+  if(moving||settled||needsDraw||!lastDraw||view?.ambientDue(ms,ms-lastDraw)){
     const frameTime=lastDraw?Math.min((ms-lastDraw)*.001,.34):0
     lastDraw=ms
     const reframing=view?.settling()

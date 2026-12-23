@@ -8,6 +8,7 @@ import {Kit,type Sign,studyModel} from './kit'
 import {lighting,stream} from './light'
 import {pixelLimit,type Quality} from './quality'
 import {trail} from './trail'
+import {Pace} from './pacing'
 import {traveller} from './wanderer'
 import {gangway} from './jetty'
 import {transit,edge} from './landing'
@@ -204,19 +205,26 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
     // One outstanding frame is enough under pressure. Test without ever
     // waiting on a GPU fence from the input handler.
     const gl=context
-    let pending:WebGLSync|null=null,submitted=0
+    const pace=new Pace()
+    let pending:WebGLSync|null=null,submitted=0,ambient=false
     function release(){
       if(pending)gl.deleteSync(pending)
       pending=null
     }
     function busy(ms:number){
       if(!pending)return false
-      if(ms-submitted<320&&gl.clientWaitSync(pending,0,0)===gl.TIMEOUT_EXPIRED)return true
+      const cost=Math.max(0,ms-submitted)
+      if(cost<2300&&gl.clientWaitSync(pending,0,0)===gl.TIMEOUT_EXPIRED)return true
       release()
+      pace.sample(cost,ms,ambient)
       return false
+    }
+    function resume(){
+      release();pace.resume(performance.now())
     }
     function setQuality(q:Quality){
       quality=q;canvas.dataset.quality=quality
+      release();pace.reset()
       slow=fast=frame=late=0
       low=q==='smooth'
       ratio=low?.78:1
@@ -246,6 +254,10 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       release()
       if(width!==canvas.clientWidth||height!==canvas.clientHeight)resize()
       if(!still&&!reduced.matches)time+=Math.min(dt,.1)
+      if(moving&&!wasMoving&&pace.constrained&&quality!=='fine'){
+        low=true
+        ratio=Math.min(ratio,quality==='smooth'?.5:.575)
+      }
       if(!still&&moving&&wasMoving&&dt>0&&quality!=='fine'){
         // Idle animation is intentionally capped at 20 Hz. Only sample continuous
         // input when adapting quality so that the cap, menus and pauses are not GPU stalls.
@@ -410,7 +422,8 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       focus(camera,detail())
       if(!v)guide.follow(w,w.route,time)
       renderer.render(stage,camera)
-      if(low&&moving&&!still){
+      if(quality!=='fine'&&(!moving||low)){
+        ambient=!moving
         pending=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0)
         submitted=performance.now()
       }
@@ -513,8 +526,15 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       ray.setFromCamera(new Vector2(x/width*2-1,1-y/height*2),camera)
       return groundTarget(land,ray.ray.origin,ray.ray.direction,walkable)
     }
-    return {setQuality,setHour,dolly,draw,busy,project,detailView,ground,dispose:()=>{release();dispose()},resize,photograph,figureVisible:()=>char.root.visible,settling:()=>settling,animating:()=>!reduced.matches||settling,
-      idleInterval:()=>low&&!settling&&!reduced.matches?124:50}
+    // Only decorative animation may wait. A zoom, a view change, steering
+    // and the resting redraw at full resolution bypass the idle delay.
+    function ambientDue(ms:number,elapsed:number){
+      if(settling)return true
+      if(!restored&&ratio<1)return elapsed>50
+      if(reduced.matches)return false
+      return pace.ready(ms)&&elapsed>(low?124:50)
+    }
+    return {setQuality,setHour,dolly,draw,busy,resume,ambientDue,project,detailView,ground,dispose:()=>{release();dispose()},resize,photograph,figureVisible:()=>char.root.visible,settling:()=>settling}
   }catch(err){dispose();throw err}
 }
 export type View=Awaited<ReturnType<typeof createView>>

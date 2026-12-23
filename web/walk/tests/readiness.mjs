@@ -13,7 +13,7 @@ const report=[]
 const flat=process.env.PLAY==='map'
 try{
   for(const size of (process.env.SIZES||'390x844 1440x900').split(' ')){
-    const [width,height]=size.split('x').map(Number),touch=width<920
+    const [width,height]=size.split('x').map(Number),touch=width<=876
     const page=await browser.newPage({viewport:{width,height},isMobile:touch,hasTouch:touch,reducedMotion:'no-preference'})
     page.setDefaultTimeout(70000)
     const errors=diagnostics(page),tap=s=>touch?page.tap(s):page.click(s)
