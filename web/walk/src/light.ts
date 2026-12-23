@@ -391,6 +391,7 @@ void main(){
 }`
 const waterFrag=shared+`
 uniform sampler2D river;
+uniform float stroke;
 uniform mat4 mirror;
 void main(){
   vec3 v=cameraPosition-wp;
@@ -410,6 +411,25 @@ void main(){
     float wave=length(r)-age*.347;
     ripple+=.169*r*exp(-abs(wave)*62.)*sin(141.*wave)*(1.-age);
   }
+  mat2 rot=mat2(cos(ferry.z),sin(ferry.z),-sin(ferry.z),cos(ferry.z));
+  vec2 hull=transpose(rot)*(st-ferry.xy);
+  float wakes=0.;
+  if(rowing>.013&&dot(hull,hull)<113.){
+    // The waterline cuts the original scull near z=3.29 in hull space.
+    // A reverse stroke moves the wash towards the bow, not the hands.
+    mat2 scull=mat2(cos(stroke),sin(stroke),-sin(stroke),cos(stroke));
+    vec2 at=hull-vec2(-.15,1.76)-scull*vec2(.155,1.53);
+    float radius=length(at*vec2(1.04,.79));
+    float blade=(1.-smoothstep(.04,1.36,radius))*sin(radius*24.-clock*7.1);
+    float wake=hull.y*way;
+    float rear=smoothstep(1.58,3.12,wake)*(1.-smoothstep(4.6,9.51,wake));
+    float edge=abs(hull.x)-(.71+smoothstep(.12,6.5,abs(hull.y))*1.46);
+    float flank=abs(hull.x)-(.43+wake*.252+ripple.x*1.59);
+    float rings=exp(-abs(flank)*2.5)*cos(flank*16.-clock*5.1)*rear;
+    float froth=exp(-5.13*abs(edge+ripple.x*3.71))*(1.-smoothstep(2.,7.9,abs(hull.y)));
+    ripple+=rowing*(vec2(.013*sign(hull.x),-.021*way)*rings+.042*at*blade);
+    wakes=rowing*(froth*.68+max(0.,rings)*.42+max(0.,blade)*.79);
+  }
   vec2 uv=clamp(pos+ripple*clamp(13./d,.32,1.),.003,.997);
   vec3 ref=texture2D(river,uv).rgb;
   // Previous-camera projection can extend beyond the source during a fast turn.
@@ -422,21 +442,26 @@ void main(){
   vec3 c=mix(canal,ref*vec3(.8,.92,.926),fres);
   float foam=pow(max(0.,1.-abs(abs(wp.x)-4.95)),7.);
   c+=vec3(.092,.124,.105)*foam;
-  mat2 rot=mat2(cos(ferry.z),sin(ferry.z),-sin(ferry.z),cos(ferry.z));
   vec2 lamp=ferry.xy+rot*vec2(-.844,-2.655);
   vec3 L=vec3(lamp.x,1.12,lamp.y)-wp;
-  float shine=pow(max(0.,dot(normalize(vec3(ripple.x*5.,1.,ripple.y*6.)),normalize(normalize(L)+v))),19.);
+  vec3 rippleNormal=normalize(vec3(ripple.x*5.,1.,ripple.y*6.));
+  float shine=pow(max(0.,dot(rippleNormal,normalize(normalize(L)+v))),19.);
   c+=vec3(1.,.57,.193)*shine*2.2/(1.+length(L)*.29);
   c+=vec3(.34,.143,.027)*pow(max(0.,ref.r-ref.b),1.24);
-  vec2 hull=transpose(rot)*(wp.xz-ferry.xy);
-  float edge=abs(hull.x)-(.83+smoothstep(.12,6.5,abs(hull.y))*1.6);
-  float froth=exp(-4.64*abs(edge+ripple.x*4.))*(1.-smoothstep(2.,7.9,abs(hull.y)))*rowing;
-  float wake=hull.y*way;
-  float rear=smoothstep(1.71,4.,wake)*(1.-smoothstep(5.,9.55,wake));
-  float flank=abs(hull.x)-(.41+wake*.265+ripple.x*1.59);
-  float rings=exp(-abs(flank)*2.7)*max(0.,cos(flank*14.-clock*4.6));
-  c+=vec3(.224,.342,.352)*(froth+rear*rowing*rings*.66);
-  c+=vec3(.239,.335,.357)*night*pow(max(0.,1.-abs(wp.x+st.y*.046+ripple.x*25.)*.326),4.)*smoothstep(2.,14.,d);
+  // Dim the thin contact line below the hull. Let the moon glitter move
+  // with both the view direction and the water, including from the bank.
+  float along=abs(hull.y+.69);
+  float wetHull=1.-smoothstep(.442,.927,abs(hull.x)+.049*along*along);
+  c*=1.-.42*wetHull;
+  if(night>.01){
+    vec3 moon=normalize(vec3(-.044,.319,-1.));
+    vec3 sight=reflect(-v,rippleNormal);
+    float align=max(0.,dot(sight,moon));
+    float glimmer=pow(align,149.);
+    float track=pow(max(0.,dot(reflect(-v,vec3(0.,1.,0.)),moon)),41.);
+    c+=night*vec3(.379,.519,.604)*(.29*track+.66*glimmer)*(1.-wetHull);
+  }
+  c+=vec3(.194,.304,.311)*wakes;
   gl_FragColor=vec4(mix(c,mix(haze,vec3(.117,.197,.253),night),air(d)*.62),1.);
 }`
 export function stream(uniforms:ReturnType<typeof lighting>['uniforms'],small:boolean){

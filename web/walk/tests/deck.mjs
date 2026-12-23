@@ -43,7 +43,13 @@ try{
   for(const [name,n,p] of process.env.GANGWAY?['boat','canal'].flatMap(port=>
     [false,true].flatMap(leave=>(leave?[.22,.73]:[0,.26,.48,.71,.81,.95,1]).map(part=>
       [port+'-'+(leave?'out-':'in-')+Math.round(part*100),0,{port,leave,part}])))
-    :process.env.SCULL?[
+    :process.env.WAVES?[
+      ['still',60,{yaw:.49,pitch:.365,power:0,phase:0}],['drive',60,{yaw:.49,pitch:.365,power:.93,phase:0}],
+      ['dip',60,{yaw:.49,pitch:.365,power:.93,phase:1.34}],['dock',0,{yaw:1.2,pitch:.421,power:0}],
+      ['rear',50,{yaw:3.1415,pitch:.088,power:0}],['away',25,{yaw:2.5,pitch:.24,power:0}],
+      ['front',55,{yaw:0,eyes:true,pitch:.21,power:0}],['turn',120,{yaw:1.3,pitch:.235,power:0}],
+      ['pier',77,{yaw:-.091,pitch:.241,power:0}],['bell',89,{yaw:0,pitch:.223,power:0}]
+    ]:process.env.SCULL?[
     ['bridge',86,{}],['river',55,{}],['helm',53,{yaw:.41,pitch:.24,zoom:1.48}],
     ...[0,1,2,3,4].map(i=>['stroke'+i,71,{yaw:1.51,pitch:.068,phase:i*Math.PI/2,power:1,zoom:2.25}]),
     ['hand',64,{yaw:2.21,pitch:.026,zoom:2.25}],['landing',241,{yaw:2.84,pitch:.217}]
