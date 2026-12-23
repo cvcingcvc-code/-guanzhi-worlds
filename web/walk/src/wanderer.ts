@@ -1,6 +1,7 @@
 import {Group,Material,Vector3,Mesh} from 'three'
-import {Kit,robe,copper,wood,stone,complexion,tint,type V} from './kit'
+import {Kit,robe,wood,stone,complexion,tint,type V} from './kit'
 import {jacket,muffler} from './mantle'
+import {knot,ribbons,satchel} from './satchel'
 import {visage} from './countenance'
 import {lantern,brass,timber,dark} from './craft'
 import {type Walker} from './navigation'
@@ -60,34 +61,15 @@ export function traveller(material:Material){
     jacket(k,verdigris,deep,cloth)
     visage(k,skin)
     muffler(k)
-    k.bar([-.15,1.369,.159],[.149,1.058,.154],.026,brass,wood)
-    k.box(.03,1.211,.211,.347,.264,.116,0x9b6238,wood)
-    k.box(.03,1.272,.271,.367,.16,.045,timber,wood)
-    k.box(.034,1.199,.307,.042,.098,.016,0x703d23,wood)
-    k.ball(.034,1.193,.32,.018,.018,.008,brass,copper)
-    for(const side of [-1,1]){
-      k.box(.036+side*.137,1.219,.304,.021,.188,.013,0x915329,wood)
-      for(const y of [1.287,1.167])k.ball(.036+side*.137,y,.312,.006,.006,.004,brass,copper,6,3)
-    }
-    // Rolled folio tied onto the satchel, with paper edges, binding and end caps.
-    const roll=(u:number):V=>[-.259+.442*u,1.199+.224*u,.193-.036*u]
-    k.bar(roll(-.026),roll(1.026),.027,0x513828,wood,9)
-    k.bar(roll(0),roll(1),.047,cloth,stone,12)
-    for(const t of [.024,.186,.772,.948]){
-      k.bar(roll(t),roll(t+.032),.051,0x643723,wood,10)
-      k.bar(roll(t+.012),roll(t+.019),.052,brass,copper,10)
-    }
+    k.bar([-.15,1.369,.139],[.149,1.058,.139],.021,0x743921,robe)
+    satchel(k)
     k.pole(.185,.848,.077,.17,.014,scarlet,robe,7)
     k.bar([.146,1.02,.17],[.184,1.09,.083],.009,0x915329,robe)
     k.ball(.182,.966,.069,.088,.098,.078,0xdb9c42,wood,10,6)
     k.ball(.182,1.055,.069,.051,.062,.053,0xc47e2f,wood,10,5)
   })
-  const scarf=part(body,[-.116,1.437,.129],k=>{
-    for(const j of [0,1]){
-      const p=(t:number,w:number):V=>[-.17*t+.053*Math.sin(t*7)+w,-(.571+.07*j)*t,.27*t+.067*Math.sin(t*6)+.124*j*t]
-      for(let i=0;i<7;i++)k.quad(p(i/7,0),p(i/7,.059),p((i+1)/7,.059),p((i+1)/7,0),i===5?brass:scarlet,robe)
-    }
-  })
+  const scarf=part(body,knot,ribbons)
+  scarf.name='scarf-tails'
   const hat=part(body,[0,1.708,0],k=>{
     k.lathe(0,0,0,[[-.042,.428],[-.021,.473],[.054,.346],[.216,.081],[.222,0]],0xcf9244,wood,36)
     k.lathe(0,0,0,[[-.044,.43],[-.016,.093]],0x583316,wood,24)
