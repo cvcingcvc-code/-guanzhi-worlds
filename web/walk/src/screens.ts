@@ -1,0 +1,132 @@
+import {type Land,type Landmark,lands,landmarks,distance} from './places'
+import {type Walker} from './navigation'
+import {Progress} from './progress'
+import {stories} from './stories'
+import {icon} from './icons'
+import {atlas} from './atlas'
+
+const cover=(land:Land)=>land==='river'?'stern':'axis'
+const describe=(land:Land)=>land==='river'?'乌篷穿水巷，听雨过石桥。':'沿御道踏雪，至红墙寻梅。'
+const secondary=(label:string,id:string,symbol:string)=>`<button class="secondary" data-do="${id}">${icon(symbol)}${label}</button>`
+const prefix=(label:string)=>`<p class="eyebrow"><span></span>${label}</p>`
+const heading=(title:string)=>`<h2 id="heading">${title}</h2>`
+export const close=`<button class="close circle" data-do="close" aria-label="关闭">${icon('close')}</button>`
+export function worlds(w:Walker,p:Progress){
+  return `<div class="pad">
+    ${prefix('观止 · 山河行记')}${heading('择一境，入山河')}
+    <div class="places">${(['river','snow'] as const).map(l=>`
+      <button class="destination" data-land="${l}" aria-label="进入${lands[l].label}">
+        <img src="./art/${cover(l)}.webp" alt="">
+        <span class="flag-top">${w.land===l?'当前所在':p.total(l)>0?'续游':'前往'} </span>
+        <span class="land-info"><em>${lands[l].sub} · ${p.total(l)}/5 印</em>
+        <strong>${lands[l].label}</strong><small>${describe(l)}</small></span>
+      </button>`).join('')}</div>
+    <p class="caption">两境均为虚构空间。沿途借景读古书，故事地点以出处为准。</p>
+    <div class="foot-actions">${secondary('看看玩法','options','help')}${secondary('返回游境','close','eye')}</div>
+  </div>`
+}
+export function itinerary(w:Walker,p:Progress){
+  const land=w.land
+  return `<div class="pad">
+    ${prefix(lands[land].label+' · '+lands[land].sub)}${heading('游览图')}
+    <div class="itinerary">
+      <div class="mapbox">${atlas(land,p)}
+        <div class="map-legend"><span>你的位置</span><span>未阅</span><span>已集印</span></div>
+      </div>
+      <div class="stop-list">
+        <p class="caption">选一处自动步行，随时可接手。</p>
+        ${landmarks[land].map((s,i)=>`<button data-go="${s.id}" class="map-row ${p.has(s.id)?'collected':''}">
+          <span class="number">${i+1}</span>
+          <span><b>${s.name}</b><small>${s.hint}</small></span>
+          <small>${distance(w,s.pos)<=s.reach?'附近':Math.round(distance(w,s.pos))+' m'}</small>
+        </button>`).join('')}
+      </div>
+    </div>
+    <div class="foot-actions">${secondary('切换游境','worlds','map')}${secondary('返回游境','close','eye')}</div>
+  </div>`
+}
+export function journal(land:Land,p:Progress){
+  const got=p.total(land),both=p.data.found.length===10
+  return `<div class="pad">
+    ${prefix('山河行记 · 共集 '+p.data.found.length+' 印')}${heading('我的行记')}
+    <div class="tabs">${(['river','snow'] as const).map(l=>`<button data-journal="${l}" aria-pressed="${l===land}">${lands[l].label} <small>${p.total(l)}/5</small></button>`).join('')}</div>
+    <div class="collection">
+      ${landmarks[land].map(s=>{
+        const yes=p.has(s.id)
+        return `<button class="journal-row" ${yes?'data-review':'data-go'}="${s.id}">
+          <span class="seal ${yes?'stamped':''}">${yes?s.token:'未'}</span>
+          <span><b>${yes?stories[s.id].title:s.name}</b><small>${yes?s.name+' · '+stories[s.id].period+' · '+stories[s.id].genre:s.hint}</small></span>
+          <span>${yes?'重读':'前往'} </span>
+        </button>`
+      }).join('')}
+    </div>
+    <div class="reward ${got===5?'available':''}">
+      <p>${got===5?(both?'十印齐聚 · 两境已遍游':'此境五印已齐'):'再集 '+(5-got)+' 印，解锁此境纪念笺'}</p>
+      ${got===5?`<button class="primary" data-card="${land}">${icon('picture')} 生成纪念笺</button>`:''}
+    </div>
+    <p class="caption">${p.local?'行记保存在当前浏览器。更换设备或清理浏览数据会失去进度。':'当前浏览器禁止存储。关闭此页将失去本次进度。'}</p>
+  </div>`
+}
+export function story(pin:Landmark,p:Progress,choice?:number,review=false,fresh=false){
+  const s=stories[pin.id],answer=review||choice!==undefined
+  const count=p.total(pin.land),complete=count===5
+  return `<div class="tale">
+    <div class="story-art" style="background-image:url(./art/${s.art}.webp)">
+      <div><span class="tag">${s.period}　·　${s.genre}</span>${heading(s.title)}</div>
+      <span class="art-place">${lands[pin.land].label} · ${pin.name}</span>
+    </div>
+    <div class="story-text">
+      ${!answer||review?`<p class="prose">${s.lead}</p>`:''}
+      ${!answer?`<h3>${s.ask}</h3>
+        <div class="choices">${s.answers.map((v,i)=>`<button data-choice="${i}"><i>${i?'乙':'甲'}</i><span>${v}</span></button>`).join('')}</div>
+        <button class="plain" data-choice="2">直接读原文与结局 </button>
+      `:`<div class="verdict"><span>${review?'重读此篇':choice===2?'书中所记':choice===s.key?'与书中所记相合':'古书记下了另一种选择'}</span>
+        <span class="seal stamped ${fresh?'imprint':''}">${pin.token}</span></div>
+        <p class="prose">${s.turn}</p>
+        <blockquote>${s.quote}
+          <cite>${s.book}</cite>
+        </blockquote>
+        <details>
+          <summary>故事与场景 · 核对出处</summary>
+          <p>${s.note}</p><p>古籍据 Kanripo 电子本，字形转简，标点为编者所加。讲述与提问为今人改写。</p>
+          <div>${s.links.map((l,i)=>`<a target="_blank" rel="noopener noreferrer" href="${l}">查古籍原文${s.links.length>1?' '+(i+1):''}</a>`).join('')}</div>
+        </details>
+        <div class="observation">${icon('eye')}<p>${s.observe}</p></div>
+        <p class="stamp-line">${fresh?'已收入行记':'已集此印'} · ${lands[pin.land].label}　${count}/5 印${complete?'　纪念笺已解锁':''}</p>
+        <div class="story-bottom">
+        ${review?`<button data-journal="${pin.land}" class="secondary">行记</button>
+          <button class="primary" data-go="${pin.id}">回到${pin.name} ${icon('route')}</button>`:
+          `<button class="secondary" data-do="close">继续漫游</button>${complete?
+            `<button class="primary" data-card="${pin.land}">看纪念笺 ${icon('picture')}</button>`:
+            `<button class="primary" data-do="next">去下一处 </button>`}`}
+        </div>
+      `}
+    </div>
+  </div>`
+}
+export function options(w:Walker,p:Progress,flat:boolean,sound:boolean,fullscreen:boolean,canFull:boolean){
+  return `<div class="pad">
+    ${prefix('观止 · 山河行记')}${heading('玩法与设置')}
+    <div class="manual">
+      <p>${icon('route')}<span><b>走一走</b>${flat?'点图上道路行走，选印记自动前往。':'左手摇杆行走，右手拖动环看。点击地面也能走过去。'}选游览图里的地标可以自动寻路。</span></p>
+      <p>${icon('star')}<span><b>读旧事</b>走近金标，点它或按探索。选一个答案，看看古书怎么记。不论选哪一项，都能获得印章。</span></p>
+      <p>${icon('journal')}<span><b>集五印</b>本境的五篇读完，就能在行记里生成纪念笺。点左上角的景名可去另一境。</span></p>
+    </div>
+    <p class="keymap">键盘　WASD / 方向键行走，Shift 快走，Q 和 R 转向，E 探索，M 游览图，J 行记，V 切换视角，Esc 关闭或停止寻路。</p>
+    <div class="toggles">
+      ${secondary(sound?'关闭声音':'开启声音','sound',sound?'audio':'mute')}
+      ${flat?'':secondary(w.eyes?'跟随视角':'第一人称','eyes','eye')}
+      ${secondary(flat?'重试三维游境':'轻量游览图',flat?'three':'flat','map')}
+      ${canFull?secondary(fullscreen?'退出全屏':'进入全屏','fullscreen','full'):''}
+      ${secondary('回到出发点','home','home')}
+      ${secondary('切换游境','worlds','map')}
+    </div>
+    <p class="caption">关卡为虚构空间，借景读史。叙述、提问和观察任务为当代创作。原典可在每篇结尾查阅。</p>
+    <div class="foot-actions">
+      <a href="./NOTICE.md" target="_blank" rel="noopener noreferrer">第三方许可</a>
+      ${p.data.found.length?`<button class="plain" data-do="reset">清空行记</button>`:''}
+      <button class="primary" data-do="close">回到游境 </button>
+    </div>
+  </div>`
+}
+export const reset=`<div class="pad">${heading('清空两境行记？')}<p class="confirm">此浏览器中两处游境的印章和所在位置都会清除。此操作无法撤销。</p><div class="story-bottom">${secondary('保留行记','options','journal')}<button class="primary warn" data-do="confirm">确认清空</button></div></div>`

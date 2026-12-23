@@ -1,0 +1,254 @@
+import {
+  DataTexture,DoubleSide,LinearFilter,LinearMipmapLinearFilter,Matrix4,Mesh,MeshDepthMaterial,OrthographicCamera,
+  PlaneGeometry,RepeatWrapping,RGBAFormat,Scene,ShaderMaterial,SphereGeometry,Vector3,DepthTexture,WebGLRenderTarget,
+  type WebGLRenderer, type Camera,PerspectiveCamera,NoBlending,BackSide,Group
+} from 'three'
+import {seeded} from './kit'
+import {type Land} from './places'
+
+/** Tiling, deterministic multi-scale noise. Shader colours are authored in display space. */
+function paper(){
+  const r=seeded(1085),size=256,b=new Uint8Array(size*size*4)
+  const octave=(side:number)=>{
+    const grid=Float32Array.from({length:side*side},r)
+    const sample=(x:number,y:number)=>grid[(x%side)+(y%side)*side]
+    const smooth=(t:number)=>t*t*(3-2*t)
+    return (x:number,y:number)=>{
+      const u=x*side/size,v=y*side/size
+      const a=u|0,c=v|0,f=smooth(u-a),g=smooth(v-c)
+      return (sample(a,c)*(1-f)+sample(a+1,c)*f)*(1-g)+(sample(a,c+1)*(1-f)+sample(a+1,c+1)*f)*g
+    }
+  }
+  const noise=[4,8,16,32,64,128,256].map(octave)
+  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+    const i=(x+y*size)*4
+    const v=noise.map(n=>n(x,y))
+    b[i]=(v[0]*.42+v[1]*.21+v[2]*.16+v[3]*.10+v[4]*.06+v[5]*.03+v[6]*.02)*255
+    b[i+1]=(v[3]*.36+v[4]*.31+v[5]*.21+v[6]*.12)*255
+    b[i+2]=(v[4]*.24+v[5]*.3+v[6]*.46)*255
+    b[i+3]=Math.round(r()*255)
+  }
+  const t=new DataTexture(b,size,size,RGBAFormat)
+  t.wrapS=t.wrapT=RepeatWrapping;t.generateMipmaps=true
+  t.magFilter=LinearFilter;t.minFilter=LinearMipmapLinearFilter;t.needsUpdate=true
+  return t
+}
+
+const shared=`
+uniform sampler2D grain;
+uniform float clock;
+uniform float winter;
+uniform vec3 sun;
+uniform vec3 haze;
+varying vec3 wp;
+float air(float d){
+  return min(.98,1.-exp(-pow(max(d-3.,0.)*(.023-.006*winter),1.63)));
+}
+float hash(vec2 p){
+  return fract(52.982*fract(.06711056*p.x+.00583715*p.y));
+}
+`
+const bodyVertex=`
+attribute vec4 ink;
+varying vec3 wp,norm,c;
+varying float surface;
+uniform float clock;
+void main(){
+  c=ink.rgb;
+  surface=ink.a*255.;
+  norm=normalize(mat3(modelMatrix)*normal);
+  vec4 p=modelMatrix*vec4(position,1.);
+  if(abs(surface-4.)<.5)p.x+=.037*sin(clock*1.7+p.z+p.x+p.y);
+  wp=p.xyz;
+  gl_Position=projectionMatrix*viewMatrix*p;
+}`
+const bodyFrag=shared+`
+varying vec3 norm,c;
+varying float surface;
+uniform sampler2D shade;
+uniform mat4 sunlight;
+uniform float texel;
+uniform vec3 hero;
+uniform vec3 lights[8];
+uniform float night;
+uniform float shadowOn;
+float shadeAt(vec3 p,vec3 n){
+  vec3 q=(sunlight*vec4(p+n*.021,1.)).xyz*.5+.5;
+  if(max(abs(q.x-.5),abs(q.y-.5))>.494 || q.z>.999 || shadowOn<.1)return 1.;
+  float bias=.00029+.00053*(1.-max(0.,dot(sun,n)));
+  vec4 d=texture2D(shade,q.xy+texel*vec2(.4,.43)).rrrr;
+  d.y=texture2D(shade,q.xy+texel*vec2(-.45,.5)).r;
+  d.z=texture2D(shade,q.xy+texel*vec2(-.4,-.39)).r;
+  d.w=texture2D(shade,q.xy+texel*vec2(.46,-.49)).r;
+  return dot(vec4(.25),smoothstep(vec4(q.z-bias-.00018),vec4(q.z-bias+.00015),d));
+}
+void main(){
+  vec3 n=normalize(norm)*(gl_FrontFacing?1.:-1.);
+  vec3 view=cameraPosition-wp;
+  float dist=length(view);view/=dist;
+  vec3 an=abs(n);
+  vec2 uv=an.y>.64?wp.xz:vec2(an.z>.67?wp.x:wp.z,wp.y);
+  vec4 g=texture2D(grain,uv*.225);
+  vec4 small=texture2D(grain,uv*1.74);
+  float mat=floor(surface+.5);
+  if(mat==4.&&dist<4.1&&hash(gl_FragCoord.xy)>smoothstep(1.2,4.1,dist))discard;
+  float diffuse=clamp(dot(n,sun),0.,1.);
+  float directLight=shadeAt(wp,n);
+  float facing=clamp(dot(n,view),0.,1.);
+  float up=.57+.43*n.y;
+  vec3 color=c;
+  float grainy=(g.r-.5)*.19+(g.g-.5)*.19+(small.b-.5)*.21;
+  float glint=.025;
+  if(mat==1.){
+    float streak=texture2D(grain,uv*vec2(3.7,.157)+.021*small.g).g;
+    grainy+=(streak-.5)*.33;
+    glint=.062;
+  }else if(mat==3.){
+    color=mix(color,vec3(.81,.898,.977),.23);
+    grainy*=.36;
+  }else if(mat==4.){
+    grainy*=.58;diffuse=.51+.49*abs(dot(n,sun));up=max(.56,up);
+  }else if(mat==5.){
+    grainy*=.48;up=max(.52,up);
+    color+=vec3(.094,.082,.063)*pow(1.-facing,3.);
+  }else if(mat==6.){
+    float age=texture2D(grain,uv*vec2(.638,.088)).r;
+    grainy+=.55*(age-.5)-.16*(1.-smoothstep(.7,2.56,wp.y));
+  }else if(mat==7.){
+    grainy*=.65;glint=.13;
+  }else if(mat==8.)glint=.26;
+  else if(mat==9.){
+    float damp=smoothstep(.41,.66,g.r+.1*(g.g-.5));
+    color*=1.-.243*damp;glint=.12+.224*damp;
+  }
+  vec3 sky=mix(vec3(.436,.558,.641),vec3(.413,.536,.708),winter);
+  vec3 ambient=sky*(.714+.46*up)+vec3(.066,.038,.026)*(1.-up);
+  vec3 day=vec3(.703,.542,.331)*(.34+.66*diffuse)*directLight;
+  if(mat==3.)day=vec3(.29,.253,.188)*directLight;
+  float pool=0.;
+  for(int i=0;i<8;i++){
+    vec3 l=lights[i]-wp;
+    float d2=dot(l,l);
+    pool+=max(0.,1.-d2*.077)*(.22+.78*max(0.,dot(n,normalize(l))))/(.8+d2);
+  }
+  vec3 hand=hero+vec3(.04,.84,-.16)-wp;
+  float self=1.-smoothstep(.15,1.65,length(hand));
+  float under=exp(-dot((wp.xz-hero.xz)*vec2(2.48,2.12),(wp.xz-hero.xz)*vec2(2.48,2.12)));
+  float contact=(1.-.68*under*step(wp.y,hero.y+.13));
+  vec3 lamplight=vec3(1.,.435,.123)*(pool*.84+self*.29);
+  if(mat==5.)ambient+=vec3(.034,.042,.044);
+  color*=max(vec3(.06),ambient+day+lamplight)*contact*(1.+grainy);
+  float spec=pow(max(0.,dot(reflect(-sun,n),view)),38.);
+  color+=glint*(spec*directLight*vec3(1.,.775,.46)+pow(1.-facing,4.)*vec3(.69,.787,.85));
+  if(mat==2.)color=c*(1.06+.052*sin(clock*4.+wp.z))+.13*vec3(1.,.71,.18);
+  float fog=air(dist);
+  vec3 mist=haze+vec3(.095,.063,.025)*smoothstep(1.,13.,wp.y);
+  color=mix(color,mist,fog);
+  color+=.014*(hash(gl_FragCoord.xy)-.5);
+  gl_FragColor=vec4(color,1.);
+}`
+const skyVertex=`
+varying vec3 wp;
+void main(){
+  wp=position;
+  gl_Position=projectionMatrix*viewMatrix*vec4(position+cameraPosition,1.);
+  gl_Position.z=gl_Position.w*.99998;
+}`
+const skyFrag=shared+`
+void main(){
+  vec3 v=normalize(wp);
+  float s=max(dot(v,sun),0.);
+  float h=max(0.,v.y);
+  vec3 base=mix(vec3(1.,.81,.575),vec3(.972,.862,.747),winter);
+  vec3 top=mix(vec3(.272,.482,.552),vec3(.294,.488,.71),winter);
+  vec3 sky=mix(base,top,smoothstep(-.043,.759,h));
+  vec2 uv=v.xz/(v.y+.23)*.216;
+  float cloud=texture2D(grain,uv+clock*.00082).r;
+  cloud+=.247*texture2D(grain,uv*3.6).r;
+  sky=mix(sky,vec3(.996,.906,.785),.57*smoothstep(.49,.889,cloud));
+  sky+=vec3(1.,.7,.38)*pow(s,19.)*.38+vec3(.93,.83,.73)*smoothstep(.99895,.9991,s);
+  sky=mix(haze,sky,smoothstep(-.092,.139,v.y));
+  gl_FragColor=vec4(sky+.016*(hash(gl_FragCoord.xy)-.5),1.);
+}`
+export function lighting(land:Land,small:boolean){
+  const target=new WebGLRenderTarget(small?1024:2048,small?1024:2048)
+  target.depthTexture=new DepthTexture(target.width,target.height)
+  const winter=land==='snow'
+  const grain=paper(),sun=new Vector3(winter?-.54:.64,winter?.81:.72,-.61).normalize()
+  const ortho=new OrthographicCamera(-32,32,32,-32,.1,123)
+  ortho.position.copy(sun).multiplyScalar(57)
+  ortho.lookAt(0,0,0);ortho.updateMatrixWorld()
+  const uniforms={
+    grain:{value:grain},clock:{value:0},winter:{value:+winter},
+    sun:{value:sun},haze:{value:winter?new Vector3(.67,.763,.842):new Vector3(.586,.699,.711)},
+    shade:{value:target.depthTexture},texel:{value:1/target.width},shadowOn:{value:1},
+    sunlight:{value:new Matrix4().multiplyMatrices(ortho.projectionMatrix,ortho.matrixWorldInverse)},
+    hero:{value:new Vector3()},lights:{value:Array.from({length:8},()=>new Vector3(100,0,100))}
+  }
+  const surface=new ShaderMaterial({vertexShader:bodyVertex,fragmentShader:bodyFrag,uniforms,side:DoubleSide})
+  function bake(renderer:WebGLRenderer,stage:Scene){
+    const depth=new MeshDepthMaterial({side:DoubleSide,blending:NoBlending})
+    stage.overrideMaterial=depth
+    renderer.setRenderTarget(target);renderer.render(stage,ortho)
+    renderer.setRenderTarget(null);stage.overrideMaterial=null;depth.dispose()
+  }
+  const vault=new Mesh(new SphereGeometry(95,32,20),new ShaderMaterial({
+    vertexShader:skyVertex,fragmentShader:skyFrag,uniforms,side:BackSide,depthWrite:false
+  }))
+  vault.frustumCulled=false;vault.renderOrder=8
+  function dispose(){target.dispose();grain.dispose()}
+  return {surface,bake,uniforms,vault,dispose}
+}
+
+const waterVertex=`
+varying vec3 wp;
+void main(){
+  wp=(modelMatrix*vec4(position,1.)).xyz;
+  gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);
+}`
+const waterFrag=shared+`
+uniform sampler2D river;
+uniform mat4 mirror;
+void main(){
+  vec3 v=cameraPosition-wp;
+  float d=length(v);v/=d;
+  vec4 clip=mirror*vec4(wp,1.);
+  vec2 pos=clip.xy/clip.w*.5+.5;
+  vec2 st=wp.xz;
+  float t=clock*.046;
+  vec2 ripple=texture2D(grain,st*vec2(.051,.207)+vec2(t*.26,t)).rg;
+  ripple+=texture2D(grain,st*vec2(.087,.362)-vec2(t*.46,t*.61)).gb*.43;
+  ripple=(ripple-.715)*vec2(.116,.179);
+  vec2 uv=clamp(pos+ripple*clamp(13./d,.32,1.),.003,.997);
+  vec3 ref=texture2D(river,uv).rgb;
+  float fres=.37+.49*pow(1.-max(0.,v.y),3.);
+  vec3 canal=vec3(.052,.153,.173)+vec3(.055,.092,.096)*ripple.y;
+  vec3 c=mix(canal,ref*vec3(.8,.92,.926),fres);
+  float foam=pow(max(0.,1.-abs(abs(wp.x)-4.95)),7.);
+  c+=vec3(.092,.124,.105)*foam;
+  vec3 L=vec3(-4.302,.82,9.024)-wp;
+  float shine=pow(max(0.,dot(normalize(vec3(ripple.x*5.,1.,ripple.y*6.)),normalize(normalize(L)+v))),19.);
+  c+=vec3(1.,.57,.193)*shine*2.2/(1.+length(L)*.29);
+  c+=vec3(.34,.143,.027)*pow(max(0.,ref.r-ref.b),1.24);
+  gl_FragColor=vec4(mix(c,haze,air(d)*.62),1.);
+}`
+export function stream(uniforms:ReturnType<typeof lighting>['uniforms'],small:boolean){
+  const rt=new WebGLRenderTarget(small?384:704,small?384:416)
+  const camera=new PerspectiveCamera()
+  const mirror=new Matrix4(),aim=new Vector3()
+  const mesh=new Mesh(new PlaneGeometry(10.4,72),new ShaderMaterial({
+    vertexShader:waterVertex,fragmentShader:waterFrag,
+    uniforms:{...uniforms,river:{value:rt.texture},mirror:{value:mirror}}
+  }))
+  mesh.rotation.x=-Math.PI/2
+  function draw(renderer:WebGLRenderer,scene:Scene,eye:PerspectiveCamera){
+    camera.position.copy(eye.position);camera.position.y*=-1
+    eye.getWorldDirection(aim);aim.y*=-1;aim.add(camera.position)
+    camera.up.set(0,-1,0);camera.lookAt(aim);camera.updateMatrixWorld()
+    camera.projectionMatrix.copy(eye.projectionMatrix)
+    mirror.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)
+    mesh.visible=false;renderer.setRenderTarget(rt);renderer.render(scene,camera)
+    renderer.setRenderTarget(null);mesh.visible=true
+  }
+  return {mesh,draw,dispose(){rt.dispose()}}
+}

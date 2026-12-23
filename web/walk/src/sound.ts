@@ -1,0 +1,71 @@
+import {type Land} from './places'
+/** Locally synthesised ambience. No permission prompt, download or microphone. */
+export class CourtyardSound {
+  private ctx?:AudioContext
+  private mix?:GainNode
+  private bed?:BiquadFilterNode
+  private wake=0
+  private lastStep=0
+  active=false
+  land:Land='river'
+  async set(value:boolean){
+    if(!value){this.active=false;await this.pause(true);return}
+    if(!this.ctx){
+      const ctx=this.ctx=new AudioContext()
+      const gain=this.mix=ctx.createGain()
+      gain.gain.value=.35;gain.connect(ctx.destination)
+      const buffer=ctx.createBuffer(1,ctx.sampleRate*5,ctx.sampleRate),data=buffer.getChannelData(0)
+      for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1
+      const noise=ctx.createBufferSource(),f=this.bed=ctx.createBiquadFilter()
+      f.type='lowpass';f.frequency.value=530;f.Q.value=.37
+      const volume=ctx.createGain();volume.gain.value=.298
+      noise.buffer=buffer;noise.loop=true;noise.connect(f);f.connect(volume);volume.connect(gain)
+      const wave=ctx.createOscillator(),sway=ctx.createGain()
+      wave.frequency.value=.113;sway.gain.value=175;wave.connect(sway);sway.connect(f.frequency)
+      wave.start();noise.start()
+    }
+    await this.ctx.resume()
+    if(this.ctx.state!=='running')throw Error('Audio blocked')
+    this.active=true
+    this.chime('open')
+  }
+  async pause(p:boolean){
+    if(!this.ctx)return
+    if(p)await this.ctx.suspend()
+    else if(this.active)await this.ctx.resume()
+  }
+  private note(pitch:number,length:number,level:number,wait=0,attack=.006){
+    if(!this.active||!this.ctx||!this.mix)return
+    const ctx=this.ctx,s=ctx.currentTime+wait
+    const o=ctx.createOscillator(),v=ctx.createGain()
+    o.frequency.setValueAtTime(pitch,s);o.frequency.exponentialRampToValueAtTime(pitch*.994,s+length)
+    v.gain.setValueAtTime(.00001,s)
+    v.gain.exponentialRampToValueAtTime(level,s+attack)
+    v.gain.exponentialRampToValueAtTime(.00001,s+length)
+    o.connect(v);v.connect(this.mix);o.start(s);o.stop(s+length+.04)
+    o.onended=()=>{o.disconnect();v.disconnect()}
+  }
+  chime(what:'open'|'stamp'|'bell'|'drum'|'arrive'){
+    if(what==='drum'){for(const t of [0,.35]){this.note(138,.44,.46,t);this.note(216,.28,.28,t)}return}
+    if(what==='bell'){for(const v of [136,204.9,272.9,327.5,493.2,704.6])this.note(v,6,v<300?.24:.078);return}
+    const tune=what==='stamp'?[392,587.33,784]:what==='arrive'?[523,659]:[349.2,523.25]
+    tune.forEach((v,i)=>{this.note(v,1.9,.235,i*.164);this.note(v*2.006,.7,.065,i*.164)})
+  }
+  update(steps:number){
+    if(!this.active||!this.ctx)return
+    const now=this.ctx.currentTime
+    if(now>this.wake){
+      const tones=this.land==='river'?[293.66,329.63,392,440,587.33]:[220,261.63,329.63,392,440]
+      const v=tones[Math.floor(Math.random()*tones.length)]
+      this.note(v,3.85,.116,0,.073);this.note(v*1.502,3.51,.061,.29,.061)
+      this.note(v*.5,5.2,.121,0,.31)
+      this.bed?.frequency.setTargetAtTime(this.land==='river'?831:446,now,.5)
+      this.wake=now+3.7+Math.random()*3.4
+    }
+    if(steps>this.lastStep+.717){
+      this.note((this.land==='river'?113:86)+Math.random()*12,.148,.122)
+      this.note(177,.079,.064)
+      this.lastStep=steps
+    }else if(steps<this.lastStep)this.lastStep=steps
+  }
+}

@@ -24,7 +24,12 @@
     "test": "node tests/viewer.mjs",
     "types": "tsc -p tsconfig.types.json",
     "site": "npm run build && node tools/site.mjs",
-    "test:site": "node tests/site.mjs"
+    "test:site": "node tests/site.mjs",
+    "build:walk": "tsc --noEmit -p walk/tsconfig.json && node walk/tools/build.mjs",
+    "test:walk": "node walk/tests/content.mjs && node walk/tests/navigation.mjs && node walk/tests/game.mjs",
+    "journey:walk": "node walk/tests/journey.mjs",
+    "inspect:walk": "node walk/tests/inspect.mjs",
+    "preview:walk": "node walk/tools/serve.mjs"
   },
   "types": "./dist/index.d.ts",
   "exports": {

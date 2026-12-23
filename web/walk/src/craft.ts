@@ -1,0 +1,134 @@
+import {Kit,type V,stone,wood,fire,snow,leaf,copper,roof,tint,mix} from './kit'
+import {TAU} from './places'
+
+export const timber=0x59362b,dark=0x392824,brass=0xc29655,ink=0x263439,red=0x922f20,marble=0xb5afa3
+export const frost=0xe9f2fa,tile=0x40484a,jade=0x296059
+export function lantern(k:Kit,x:number,y:number,z:number,r=.23,royal=false){
+  const c=royal?0xff702d:0xff9b42
+  k.lathe(x,y,z,[[-1.23*r,.55*r],[-.88*r,.91*r],[-.52*r,r],[.52*r,r],[.88*r,.91*r],[1.23*r,.55*r]],c,fire,12)
+  for(const sign of [-1,1]){
+    k.pole(x,y+sign*r*1.24-r*.1,z,r*.2,r*.64,dark,wood,10)
+    k.pole(x,y+sign*r*1.21-r*.04,z,r*.08,r*.66,brass,copper,10)
+    for(let j=1;j<=3;j++){
+      const t=j*.26
+      k.pole(x,y+sign*r*t,z,r*.046,r*(j===3?.95:1.01),0xc95225,fire,12)
+    }
+  }
+  for(let j=0;j<8;j++){
+    const a=j*TAU/8,px=x+Math.sin(a)*r,pz=z+Math.cos(a)*r
+    k.bar([px,y-r*.8,pz],[px,y+r*.8,pz],r*.023,0x933515,wood,4)
+  }
+  k.pole(x,y-2.3*r,z,.96*r,r*.14,0xbb3320,robeInk,5,r*.08)
+  k.glow(x,y,z,r*9)
+}
+const robeInk=5
+export function standingLamp(k:Kit,x:number,y:number,z:number,royal:boolean){
+  k.at(x,y,z,0,()=>{
+    const r=royal?.38:.27
+    k.box(0,.1,0,r*2,.2,r*2,royal?marble:0x625d53)
+    k.lathe(0,.2,0,[[0,r*.86],[.1,r*.77],[.2,r*.52],[.25,r*.46],[.94,.1],[1,.16],[1.08,.14],[1.11,r]],royal?0x857562:dark,royal?copper:wood,8)
+    k.box(0,1.37,0,1.9*r,.15,1.9*r,dark)
+    k.box(0,1.43+r,0,1.5*r,2*r,1.5*r,0xffbf79,fire)
+    for(const a of [-1,1])for(const b of [-1,1])k.box(a*r*.73,1.43+r,b*r*.73,.055,r*2,.055,timber,wood)
+    const cap=1.43+2*r
+    k.box(0,cap,0,2.28*r,.105,2.28*r,ink,wood)
+    k.lathe(0,cap,0,[[.04,r*1.62],[.14,r*.86],[.29,.065],[.36,0]],royal?frost:tile,royal?snow:roof,4)
+    k.ball(0,cap+.29,0,.071,.1,.071,brass,copper)
+    k.glow(0,1.45+r,0,r*6.8)
+  })
+}
+export function tiles(k:Kit,base:number,w:number,d:number,h:number,imperial=false,detail=1){
+  // A continuous curved roof with flared corners, exposed fascia and raised ridge.
+  const rise=imperial?1.18:.54,hip=imperial?.53:.23
+  const edge=imperial?0xbd7e35:ink,coat=imperial?frost:tile
+  const steps=detail?4:2
+  for(const sign of [-1,1]){
+    const p=(u:number,t:number,dy=0):V=>{
+      const flare=Math.pow(Math.abs(u),5)*rise
+      return [(w*.5-hip*d*.5*(1-t))*u,base+h*(1-t)**1.76+flare*(.42+t*t*.65)+dy,sign*t*d*.5]
+    }
+    const count=Math.max(10,Math.ceil(w/(detail?.235:.86)))
+    for(let i=0;i<count;i++){
+      const a=-1+2*i/count,b=a+2/count
+      const c=tint(coat,.9+k.random()*.13)
+      for(let j=0;j<steps;j++){
+        const v=j/steps,q=(j+1)/steps
+        k.quad(p(a,q),p(b,q),p(b,v),p(a,v),c,imperial?snow:roof)
+        if(detail&&(!imperial||j===steps-1)){
+          const bump=imperial?.065:.052
+          k.quad(p(a,q),p(a+.009,q,bump),p(a+.009,v,bump),p(a,v),tint(edge,1.25),roof)
+          k.quad(p(a+.009,q,bump),p(a+.017,q),p(a+.017,v),p(a+.009,v,bump),edge,roof)
+        }
+      }
+      k.quad(p(a,1,-.2),p(b,1,-.2),p(b,1,.005),p(a,1,.005),edge,wood)
+      k.quad(p(a,1,-.21),p(b,1,-.21),p(b,.34,-.22),p(a,.34,-.22),dark,wood)
+      if(detail){
+        const e=p(a,1,-.05)
+        k.bar([e[0],e[1],e[2]],[e[0],e[1],e[2]+sign*.085],.076,edge,roof,6)
+        k.tri([e[0]-.052,e[1],e[2]+sign*.086],[e[0]+.052,e[1],e[2]+sign*.086],[e[0],e[1]-.145,e[2]+sign*.086],tint(edge,1.34),copper)
+      }
+    }
+    for(const u of [-1,1]){
+      for(let i=0;i<steps;i++){
+        const a=i/steps,b=(i+1)/steps
+        const e=p(u,a),f=p(u,b)
+        k.tri(e,f,[u*w*.5,base,0],coat,imperial?snow:roof)
+        k.bar(e,f,.12,edge,wood,6)
+      }
+      const e=p(u,1),tip:V=[e[0]+u*.36,e[1]+rise*.64,e[2]+sign*.14]
+      k.bar(e,tip,.13,edge,copper,6,.055)
+      if(imperial){k.ball(...tip,.079,.11,.079,brass,copper);k.bar(e,[e[0],e[1]-.44,e[2]],.018,dark)}
+    }
+    const q=p(sign,0)
+    k.bar([0,base+h+.05,0],[q[0]*.72,base+h+.085,0],.145,edge,roof)
+    k.bar([q[0]*.72,base+h+.085,0],[q[0]+.23*sign,q[1]+.18,0],.15,edge,roof)
+  }
+}
+export function lattice(k:Kit,x:number,y:number,z:number,w:number,h:number,lit:boolean,imperial=false,simple=false){
+  const c=imperial?0x7a2e26:0x472e24
+  k.box(x,y,z,w+.076,h+.08,.115,c,wood)
+  k.quad([x-w/2+.061,y-h/2+.086,z+.066],[x+w/2-.061,y-h/2+.086,z+.066],
+    [x+w/2-.061,y+h/2-.086,z+.066],[x-w/2+.061,y+h/2-.086,z+.066],lit?0xffae58:0x505d5a,lit?fire:stone,lit?0xcc672c:ink)
+  const n=simple?4:Math.max(4,Math.round(w/.16))
+  for(let i=1;i<n;i++){
+    const bx=x+(i/n-.5)*w
+    k.box(bx,y,z+.082,i*2===n?.062:.028,h,.034,c,wood)
+  }
+  for(const jig of simple?[-.32,.32]:[-.356,-.265,0,.265,.356])k.box(x,y+jig*h,z+.085,w,.033,.04,c,wood)
+  for(const a of [-1,1])k.box(x,y+a*h*.5,z,w+.15,.068,.24,dark,wood)
+  if(lit&&!simple)k.glow(x,y,z+.16,w*1.5,0xe46f23)
+}
+export function teaTable(k:Kit,object:'scroll'|'teapot'|'drum'){
+  const y=.79
+  k.box(0,y-.07,0,1.66,.14,.84,0x804727,wood)
+  for(const x of [-.68,.68])for(const z of [-.32,.32])k.box(x,.36,z,.09,.72,.09,timber,wood)
+  for(const s of [-1,1])k.box(0,.57,s*.3,1.45,.095,.1,dark,wood)
+  if(object==='teapot'){
+    const c=0xa14a26
+    k.lathe(.08,y,0,[[0,.15],[.06,.24],[.21,.28],[.31,.21],[.34,.16],[.36,.18],[.41,.04],[.47,.045],[.48,0]],c,stone,18)
+    k.bar([-.12,y+.13,0],[-.38,y+.22,0],.092,c,stone,8,.061)
+    k.bar([-.38,y+.22,0],[-.47,y+.36,0],.063,c,stone,8,.051)
+    for(let i=0;i<12;i++){
+      const p=(a:number):V=>[.08+.287*Math.cos(a),y+.32+.4*Math.sin(a),0]
+      k.bar(p(i*Math.PI/12),p((i+1)*Math.PI/12),.026,brass,wood)
+    }
+    for(let i=0;i<3;i++)k.lathe(-.52+.48*i,y,.26,[[0,.059],[.04,.07],[.13,.103],[.13,.089],[.098,0]],0xe0cca7,stone,10)
+  }else if(object==='scroll'){
+    k.slab(0,y+.01,0,1.06,.62,0xf2d7a3)
+    for(const a of [-.54,.54])k.bar([a,y+.082,-.36],[a,y+.082,.36],.085,0xe4c786,stone,10)
+    for(let i=0;i<10;i++)for(let j=0;j<6;j++)k.slab(i*.083-.39,y+.012,j*.069-.18,.037+k.random()*.02,.041,ink)
+    k.bar([.58,y+.032,.31],[.79,y+.028,-.25],.029,timber)
+  }else{
+    k.lathe(0,y,0,[[0,.18],[.05,.2],[.26,.34],[.48,.37],[.6,.29],[.65,.21],[.75,.22],[.77,.25],[.77,.19],[.67,.17],[.52,0]],0x885139,stone,18)
+    for(const z of [.24,.32,.47])k.pole(0,y+z,0,.027,z===.24?.34:.37,dark,stone,16)
+    k.bar([.46,y+.04,.23],[.74,y+.04,-.27],.036,brass)
+  }
+}
+export function basket(k:Kit){
+  k.lathe(0,0,0,[[0,.33],[.5,.46],[.51,.41],[.04,.29]],0xb07a40,wood,18)
+  for(let i=0;i<12;i++)k.pole(0,i*.041,0,.016,.345+i*.011,0x70452b,wood,14)
+  for(let i=0;i<13;i++)k.ball(Math.sin(i*2.4)*.29,.42+k.random()*.16,Math.cos(i*2.4)*.29,.12,.09,.1,0xe38b3d,stone,6,3)
+  k.ball(0,.48,0,.33,.17,.35,0xe3cda7)
+  const p=(i:number):V=>[.45*Math.cos(i*Math.PI/14),.48+.49*Math.sin(i*Math.PI/14),0]
+  for(let i=0;i<14;i++)k.bar(p(i),p(i+1),.024,brass)
+}

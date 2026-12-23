@@ -1,0 +1,80 @@
+import {bridges,type Land,type Point,landmarks,props,lands,TAU} from './places'
+import type {Progress} from './progress'
+import type {Walker} from './navigation'
+
+const px=(x:number)=>+(x*10+250).toFixed(2)
+const pz=(z:number)=>+(z*10+250).toFixed(2)
+function woodcut(land:Land){
+  const river=land==='river'
+  const rect=(x:number,z:number,w:number,h:number,fill:string,edge='none',r=0)=>
+    `<rect x="${px(x-w/2)}" y="${pz(z-h/2)}" width="${w*10}" height="${h*10}" fill="${fill}" stroke="${edge}" rx="${r}"/>`
+  const row=(n:number,fn:(i:number)=>string)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+  function house(x:number,z:number,w:number,h:number,angle=0){
+    const a=w*5,b=h*5
+    return `<g transform="translate(${px(x)} ${pz(z)}) rotate(${angle})">
+    <rect x="${-a}" y="${-b}" width="${2*a}" height="${2*b}" fill="#5e695e" stroke="#384743"/>
+    <path d="M${-a} ${-b}l9 ${b} -9 ${b} M${a} ${-b}l-9 ${b} 9 ${b} M${9-a} 0H${a-9}" stroke="#e4cea0" stroke-width="2" fill="none"/>
+    ${row(Math.floor(w*1.65),i=>`<path d="M${10-a+i*5} ${-b+2}v${2*b-4}" stroke="#e6d7b6" opacity=".36"/>`)}
+    </g>`
+  }
+  let body=rect(0,0,50,50,river?'#c7c69f':'#b2bba7')
+  if(river){
+    body+=rect(0,0,10.6,50,'#6b9995')
+    body+=row(36,i=>`<path d="M${211+(i%3)*14} ${i*14}q8 3 16 0t16 0t16 0" fill="none" stroke="#c1d9c1" opacity=".54"/>`)
+    for(const a of [-1,1]){
+      body+=rect(a*7.58,0,4.91,44.4,'#e8d8b9','#877859')
+      body+=row(8,i=>house(a*13.55,3.41+(i-4)*5.96,5.78,6.64,90))
+      body+=row(6,i=>house(a*(20.2+Math.sin(i)*1.4),-18+i*7.3,5.55,4.72,90))
+    }
+    body+=rect(-12.27,3.4,5.7,5.5,'#ceaf83','#83583d')
+    for(const z of bridges){
+      body+=rect(0,z,10.8,3.12,'#dfcb9f','#77583e')
+      body+=row(16,i=>rect(-4.9+i*.65,z,.041,2.78,'#ad9975'))
+    }
+    body+=`<g transform="translate(215 361)"><path d="M0 -40Q-18 -10 -5 42H5Q17 -9 0 -40Z" fill="#a76a36" stroke="#69472a"/><rect x="-6" y="-23" width="12" height="41" rx="3" fill="#364744"/></g>`
+  }else{
+    body+=rect(0,.4,33.8,37.65,'#dedeca','#4d5549')
+    body+=rect(0,5.26,4.2,26.1,'#eae7d3','#c1aa7f')
+    body+=rect(0,-12.97,34.2,10.12,'#b7b399','#766f5c')
+    body+=rect(0,-15.72,33.64,5.71,'#ddd5bf')
+    for(const x of [-11.4,0,11.4]){
+      body+=row(12,i=>rect(x,-8.17-i*.409,x?3.6:8.15,.342,'#ded9c4'))
+    }
+    for(const a of [-1,1]){
+      body+=house(a*19.19,0,39.2,5.6,90)
+      body+=house(0,a*20.44,33.65,4.87)
+      body+=rect(a*7.7,5.4,.148,26.2,'#d0c29b')
+    }
+    body+=house(0,-20.29,18.1,6.13)
+  }
+  for(const o of props[land]){
+    if(o.kind==='tree'||o.kind==='plum'){
+      body+=`<g transform="translate(${px(o.x)} ${pz(o.z)})">${row(6,i=>`<circle cx="${7*Math.cos(i*TAU/6)}" cy="${7*Math.sin(i*TAU/6)}" r="8" fill="${river?'#54724e':'#a7554a'}" opacity=".73"/>`)}</g>`
+    }else body+=rect(o.x,o.z,o.r*1.8,o.r*1.8,'#886143','#694632',2)
+  }
+  return body
+}
+const cuts={river:woodcut('river'),snow:woodcut('snow')}
+export function atlas(land:Land,progress:Progress,play=false){
+  return `<div class="atlas ${play?'play-atlas':''}" data-atlas="${land}" role="group" aria-label="${lands[land].label}游览图，点选地标前往">
+    <svg viewBox="0 0 500 500" aria-hidden="true">
+      ${cuts[land]}
+      <rect x="6" y="6" width="488" height="488" stroke="#f8e4af" fill="none" stroke-width="2"/>
+      <path d="M36 24L46 66L36 58L26 66Z" fill="#6d2b1f"/><text x="29" y="85" font-size="16" fill="#432a19">北</text>
+      <polyline class="trail" stroke-width="3.7" stroke="#af3826" stroke-dasharray="7 5" fill="none"/>
+    </svg>
+    ${landmarks[land].map((p,i)=>`<button class="atlas-pin ${progress.has(p.id)?'collected':''}" type="button" aria-label="前往${p.name}" title="${p.name}" data-go="${p.id}" style="left:${px(p.pos.x)/5}%;top:${pz(p.pos.z)/5}%">${play?p.token:i+1}</button>`).join('')}
+    <span class="walker" aria-label="你的位置"></span>
+  </div>`
+}
+export function mapPosition(el:HTMLElement,w:Walker){
+  const mark=el.querySelector<HTMLElement>('.walker')!
+  mark.classList.toggle('here',landmarks[w.land].some(pin=>Math.hypot(pin.pos.x-w.x,pin.pos.z-w.z)<3.53))
+  mark.style.left=px(w.x)/5+'%';mark.style.top=pz(w.z)/5+'%'
+  mark.style.transform=`translate(-50%,-50%) rotate(${w.yaw}rad)`
+  el.querySelector('.trail')!.setAttribute('points',[w,...w.route].map(p=>px(p.x)+','+pz(p.z)).join(' '))
+}
+export function mapPoint(el:HTMLElement,x:number,y:number):Point{
+  const r=el.getBoundingClientRect()
+  return {x:50*(x-r.left)/r.width-25,z:50*(y-r.top)/r.height-25}
+}

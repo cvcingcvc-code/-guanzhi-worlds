@@ -6,6 +6,8 @@
 
 ## 变更与反馈记录
 
+- 2026-12-23 · 在独立分支开发[《山河行记》](walk.md)。优先完成自由步行、停步读史、两境十印与网页嵌入，自验记录和后续问题按实图更新。保留 W80 六镜及构件展示。
+
 - 2026-12-16 · [PR #1](https://github.com/cvcingcvc-code/-guanzhi-worlds/pull/1) 按项目发起人要求将双景作品与源码集中到 `main`。新增[看图讲解](../showcase/README.md)和[源码导读](../scenes/README.md)，保留原路径、制作分支与独立的工程归档。
 
 - [V1.0](https://github.com/cvcingcvc-code/-guanzhi-worlds/tree/e486504d25b43b9005e6241f24064b3ea333fbd6) 确立双景与作品集目标。S02 用户未验收，保留对照。[V1.1](https://github.com/cvcingcvc-code/-guanzhi-worlds/tree/60039ebb20aa70cf1d0d92b080fa42eea21c5b20) 转向中轴群殿，P1 远程复开已完成。

@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><title>游境嵌入示例 · 观止</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="./seal.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;background:#ede8d6;color:#193932}
+article{max-width:1300px;margin:auto;padding:24px}header,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-block:12px}
+h1{margin:0 auto 0 0;font:700 clamp(20px,3vw,28px) "Songti SC",serif}
+#host{height:76vh;height:76dvh;min-height:360px;background:#253932;border-radius:8px;overflow:hidden}
+button,a{font:inherit;color:inherit}button{padding:8px 14px;border-radius:6px;border:1px solid #8a947e;background:transparent;cursor:pointer}
+button:hover{background:#c9c5ae}footer{justify-content:space-between;font-size:14px}
+@media(max-width:650px){article{padding:8px}h1{width:100%}header{gap:8px}button{font-size:14px}}
+</style></head><body>
+<article>
+<header><h1>山河行记 · 嵌入示例</h1>
+<button id="river">烟雨江南</button><button id="snow">雪落京华</button><button id="tea">去茶寮</button><button id="pause">暂停</button></header>
+<div id="host"></div>
+<footer><span role="status" id="status">游境载入中</span><a href="./">独立游玩</a></footer>
+</article><script type="module" src="./example.js"></script></body></html>
