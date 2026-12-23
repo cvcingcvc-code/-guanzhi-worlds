@@ -53,6 +53,38 @@
   <section id="finder" aria-label="留影取景框" tabindex="-1" hidden></section>
   <div id="toast" role="status" aria-live="polite" hidden></div>
   <div id="splash" role="status">
+    <svg class="hills" aria-hidden="true" viewBox="0 0 1200 436" preserveAspectRatio="none" fill="none">
+      <defs>
+        <linearGradient id="ridge" x2="0" y2="1"><stop stop-color="#dcd8ad" stop-opacity=".18"/><stop offset="1" stop-color="#f9deb0" stop-opacity=".03"/></linearGradient>
+        <linearGradient id="wash" x2="0" y2="1"><stop stop-color="#18302d" stop-opacity=".6"/><stop offset="1" stop-color="#19302d" stop-opacity="0"/></linearGradient>
+        <g id="small-pine" fill="currentColor"><path d="m0-29-8 13 5-2-9 10 7-1-9 9h28L5-9l6 1-9-10 5 2Z"/></g>
+        <g id="roof-line"><path d="M-98 -36Q-42 -32-27 -62H27Q42 -32 98 -36Q87 -19 0 -19T-98 -36M-49 -23H49V0H-49Z" fill="currentColor"/>
+          <path d="M-98 -36Q-42 -32-27 -62H27Q42 -32 98 -36M-30 -64h60" stroke="#d9d7c4" stroke-width="3"/>
+          <path d="M-34 -17v12m6-12v12m6-12v12M22 -17v12m6-12v12m6-12v12" stroke="#eaae62" stroke-width="4"/></g>
+      </defs>
+      <path d="M0 12 75 61l41-7 58 47 120 29 23-17 72 14 38 33 43-5 74 44 52-4 115-47 19 6 46-54 13 6 29-14 48 16 55-36 37 8 26-29 47 11 51 39 102-26 56 34V250H0Z" fill="url(#ridge)"/>
+      <path d="M0 72 57 56l89 65 110-33 83 44 29 34 38-1 39 31 32 1 60 15 142 17 138-39 91-61 19 3 25-39 29 9 25-36 44-11 49-44 69 38 32-43L1200 24V260H0Z" fill="url(#ridge)"/>
+      <path d="M0 66q74 56 126 70l41 18 52-2 26 30 47-11 33 25 53-1 45 24 130 19h109l88-13 63-33 45 4 84-50 44 1 45-39 77-24 92-70v257H0Z" fill="url(#wash)"/>
+      <g class="river-seal" color="#112c29">
+        <path d="M0 218Q162 250 308 229C450 242 499 212 537 212H664Q812 251 936 220L1200 215V264H682C655 197 547 197 518 264H0Z" fill="currentColor"/>
+        <path d="M477 220Q600 164 723 220M475 231Q600 175 725 231" stroke="currentColor" stroke-width="4"/>
+        <path d="M479 229v-13m20 7v-15m22 11v-18m22 15v-20m23 19v-22m22 19v-20m24 20v-20m22 23v-22m23 23v-20m22 23v-18m22 22v-15m20 21v-13" stroke="currentColor" stroke-width="4"/>
+        <path d="M375 268h590m-524 9h145m24 0h145m-224 12h192m-96 14h85m-211 2h35m39 17h65" stroke="#edcd92" opacity=".31"/>
+        <path d="M506 283q16 6 86-1l-10 8h-66Z M531 285q0-21 10-21h25q11 0 14 18Z" fill="currentColor"/>
+        <path d="M565 265q10 0 14 17" stroke="#a48653"/><path d="M521 281v-20" stroke="currentColor" stroke-width="2"/>
+        <circle cx="521" cy="271" r="3.7" fill="#ffcf7b"/>
+        <path d="M518 297h8m-3 5h10m-18 8h12" stroke="#ffcf7b" stroke-width="1.5"/>
+      </g>
+      <g class="snow-seal" color="#132a35">
+        <use href="#small-pine" transform="translate(407 222) scale(2.6)"/><use href="#small-pine" transform="translate(767 214) scale(1.9)"/>
+        <use href="#roof-line" transform="translate(456 242) scale(.83)"/><use href="#roof-line" transform="translate(745 242) scale(.83)"/>
+        <use href="#roof-line" transform="translate(600 218) scale(.87)"/><use href="#roof-line" transform="translate(600 245) scale(1.08)"/>
+        <path d="M0 206 315 219 514 239H687L900 215 1200 209V436H0Z" fill="currentColor"/>
+        <path d="M308 219 515 239H686L870 218" stroke="#b3c1ce" stroke-width="3"/>
+        <path d="M561 244h78m-82 4h86m-90 5h94m-99 6h104m-108 7h112m-115 8h118m-123 9h128" stroke="#e2e0c2" opacity=".54"/>
+      </g>
+      <path class="flying" d="M447 94q7-1 14 6 0-7 9-11m-43 32q5 1 7 6 4-7 10-7m46-52 8 4 7-7" stroke="#dbc899" opacity=".72" stroke-width="1.7"/>
+    </svg>
     <div class="splash-text"><img src="./seal.svg" alt="" width="45" height="45"><h1>山河行记</h1>
     <p id="entry">正入烟雨江南</p><div class="silk"></div></div>
     <button id="skip" data-do="flat" hidden>以游览图进入</button>

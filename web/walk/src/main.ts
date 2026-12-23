@@ -21,6 +21,7 @@ import {openObject} from './folio'
 import {getHour,knownHour,saveHour,type Hour} from './hour'
 import {knownQuality,preference,remember,type Quality} from './quality'
 import type {View} from './renderer'
+import {loadModel} from './assets'
 
 const get=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T
 const game=get('game'), sheet=get<HTMLDialogElement>('sheet'), splash=get('splash')
@@ -429,7 +430,7 @@ async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
   splash.hidden=false
   get('entry').textContent='正入'+lands[land].label
   clearTimeout(skipTimer);get('skip').hidden=true
-  skipTimer=window.setTimeout(()=>{if(loading)get('skip').hidden=false},4200)
+  skipTimer=window.setTimeout(()=>{if(loading)get('skip').hidden=false},2500)
   toast.hidden=true;lastArrival=undefined;nearby=undefined
   walker=new Walker(land,home?undefined:progress.data.saved[land])
   const old=get<HTMLCanvasElement>('vista'),canvas=old.cloneNode(false) as HTMLCanvasElement
@@ -441,10 +442,10 @@ async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
   let warning=''
   if(!mode){
     try{
-      const {createView}=await import('./renderer')
+      const [{createView},source]=await Promise.all([import('./renderer'),loadModel(land,signal)])
       if(signal.aborted)return
       canvas.hidden=false
-      const world=await createView(canvas,land,signal,quality,hour)
+      const world=await createView(canvas,land,source,signal,quality,hour)
       if(signal.aborted){world.dispose();return}
       canvas.dataset.active='true'
       view=world

@@ -14,6 +14,7 @@ import {riverStage} from './river'
 import {palaceStage} from './palace'
 import {type Land,type Point,walkable,blend} from './places'
 import type {Observation} from './culture'
+import type {ModelSource} from './assets'
 import type {Hour} from './hour'
 import {cameraClear,unobstructed,groundTarget} from './sight'
 import {type Walker} from './navigation'
@@ -87,7 +88,7 @@ function free(scene:Scene){
   }
   scene.clear()
 }
-export async function createView(canvas:HTMLCanvasElement,land:Land,signal:AbortSignal,quality:Quality='auto',hour:Hour='scene'){
+export async function createView(canvas:HTMLCanvasElement,land:Land,source:ModelSource,signal:AbortSignal,quality:Quality='auto',hour:Hour='scene'){
   const winter=land==='snow',small=canvas.clientWidth<850||Math.min(screen.width,screen.height)<800
   const context=canvas.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance'})
   if(!context)throw Error('WebGL 2 unavailable')
@@ -104,7 +105,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,signal:Abort
     free(stage);sun.dispose();river?.dispose();renderer.dispose()
   }
   try{
-    const model=await studyModel(winter?'bay':'boat',sun.surface,signal)
+    const model=studyModel(source,sun.surface)
     if(signal.aborted){model.geometry.dispose();throw Error('Cancelled')}
     if(winter){
       palaceStage(kit)

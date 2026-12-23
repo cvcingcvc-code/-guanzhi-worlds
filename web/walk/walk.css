@@ -72,16 +72,27 @@ kbd{font:500 12px/1.3 system-ui;letter-spacing:.1em;display:inline-block;padding
 #route strong{font-weight:500;color:var(--gold);font-variant-numeric:tabular-nums}
 #toast{bottom:calc(var(--bottom) + 86px);text-align:center;background:#152723ed;pointer-events:none;padding:11px 18px;border-radius:9px;border:1px solid #d2b68765;white-space:normal;animation:up .25s var(--ease)}
 @keyframes up{from{opacity:0;margin-bottom:-8px}}
-#splash{display:grid;place-items:center;background:#183532 url(./art/stern.webp) center/cover no-repeat;z-index:10}
-#game[data-scene=snow] #splash{background-image:url(./art/axis.webp)}
-#splash:before,#flat:before{position:absolute;inset:0;content:"";background:#0a201fd1;backdrop-filter:blur(6px)}
-.splash-text{display:grid;justify-items:center;gap:16px;position:relative;color:var(--gold);text-align:center;text-shadow:0 3px 8px #051b15;}
+#splash{display:grid;place-items:center;isolation:isolate;background:radial-gradient(ellipse at 55% 72%,#42645b 0,transparent 48%),linear-gradient(172deg,#0b2324,#163733 69%,#122824);z-index:10;overflow:hidden}
+#game[data-scene=snow] #splash{background:radial-gradient(ellipse at 43% 74%,#466579,transparent 59%),linear-gradient(167deg,#102537,#1b3546 71%,#132a35)}
+#game[data-scene=snow] .river-seal,#game[data-scene=river] .snow-seal{display:none}
+.hills{position:absolute;width:max(101%,135dvh);height:auto;aspect-ratio:1200/436;bottom:-1px;pointer-events:none}
+@media(min-aspect-ratio:5/4){.flying{transform:translate(-120px,3px)}}
+#splash:after{position:absolute;content:"";inset:0;background:linear-gradient(0deg,#041b1d66,transparent 37%);pointer-events:none}
+#flat:before{position:absolute;inset:0;content:"";background:#0a201fd1;backdrop-filter:blur(6px)}
+.splash-text{transform:translateY(-7dvh);display:grid;justify-items:center;gap:16px;position:relative;color:var(--gold);text-align:center;text-shadow:0 3px 8px #051b15;}
 .splash-text h1{font:500 clamp(30px,4vw,60px)/1.55 var(--serif);letter-spacing:.35em;text-indent:.35em;color:var(--light)}
 .splash-text p{font-size:14px;letter-spacing:.22em}
 .silk{position:relative;height:1px;width:100%;overflow:hidden;background:#edd5ad5c}
 .silk:after{height:1px;content:"";display:block;background:#f6c270;width:35%;animation:silk 1.52s infinite ease-in-out}
 @keyframes silk{0%{transform:translateX(-108%)}100%{transform:translateX(300%)}}
-#skip{position:absolute;bottom:10%;font-size:14px;border-bottom:1px solid #ffefcc80;padding:9px 0}
+#skip{position:absolute;bottom:max(6.5%,env(safe-area-inset-bottom));font-size:14px;border-bottom:1px solid #ffefcc80;padding:10px 3px;min-height:44px;z-index:1}
+@media(min-aspect-ratio:17/10){.hills{width:100%;height:63dvh}}
+@media(max-height:540px){
+  .splash-text{gap:6px;transform:translateY(-14dvh)}
+  .splash-text h1{font-size:26px}
+  .splash-text img{width:30px;height:30px}
+  #skip{bottom:max(2.5%,env(safe-area-inset-bottom))}
+}
 
 
 /* Travel book, interludes and map */

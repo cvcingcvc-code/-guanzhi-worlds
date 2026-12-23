@@ -1,5 +1,6 @@
 import {BufferGeometry,BufferAttribute,Frustum,Matrix4,type PerspectiveCamera,Float32BufferAttribute,Uint8BufferAttribute,Mesh,Group,Material,Vector3} from 'three'
 import {TAU,clamp} from './places'
+import type {ModelSource} from './assets'
 export type V=[number,number,number]
 export const stone=0,wood=1,fire=2,snow=3,leaf=4,robe=5,plaster=6,roof=7,copper=8,wet=9,petal=11
 export const shadePaper=12,glaze=13,inkPaper=14,willow=15
@@ -192,17 +193,8 @@ export class Kit {
   }
 }
 
-const studyCache=new Map<string,ArrayBuffer>()
-export async function studyModel(name:'boat'|'bay',material:Material,signal:AbortSignal){
-  let data=studyCache.get(name)
-  if(!data){
-    const r=await fetch('./art/'+name+'.bin',{signal})
-    if(!r.ok)throw Error('Study model unavailable')
-    data=await r.arrayBuffer()
-  }
-  const dv=new DataView(data)
-  const n=dv.getUint32(0,true),len=dv.getUint32(4,true)
-  if(n>65535||!n||len%3||8+10*n+len*2!==data.byteLength)throw Error('Invalid model')
+export function studyModel({bytes,n,indices}:ModelSource,material:Material){
+  const dv=new DataView(bytes)
   const xyz=new Float32Array(n*3),ink=new Uint8Array(n*4)
   for(let i=0;i<n;i++){
     const p=i*10+8
@@ -212,10 +204,7 @@ export async function studyModel(name:'boat'|'bay',material:Material,signal:Abor
   const g=new BufferGeometry()
   g.setAttribute('position',new Float32BufferAttribute(xyz,3))
   g.setAttribute('ink',new Uint8BufferAttribute(ink,4,true))
-  const indices=new Uint16Array(data,8+n*10,len)
-  for(const idx of indices)if(idx>=n)throw Error('Index outside model')
   g.setIndex(new BufferAttribute(indices,1))
   g.computeVertexNormals()
-  if(!signal.aborted)studyCache.set(name,data)
   return new Mesh(g,material)
 }
