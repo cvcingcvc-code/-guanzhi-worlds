@@ -91,8 +91,9 @@ function free(scene:Scene){
   }
   scene.clear()
 }
-export async function createView(canvas:HTMLCanvasElement,land:Land,source:ModelSource,signal:AbortSignal,quality:Quality='auto',hour:Hour='scene'){
-  const winter=land==='snow',small=canvas.clientWidth<850||Math.min(screen.width,screen.height)<800
+// The GPU belongs to the canvas. Geometry, render targets, weather and
+// materials belong to a single visit. Keep those lifetimes separate.
+export function createDevice(canvas:HTMLCanvasElement){
   const context=canvas.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance'})
   if(!context)throw Error('WebGL 2 unavailable')
   const renderer=new WebGLRenderer({canvas,context,alpha:false})
@@ -100,12 +101,28 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
     console.error('Unable to render this stage',gl.getProgramInfoLog(program),gl.getShaderInfoLog(vs),gl.getShaderInfoLog(fs))
     throw Error('Shader compilation failed')
   }
+  return {renderer,context,close(){
+    renderer.dispose()
+    if(!context.isContextLost())context.getExtension('WEBGL_lose_context')?.loseContext()
+  }}
+}
+export type Device=ReturnType<typeof createDevice>
+export async function createView(canvas:HTMLCanvasElement,land:Land,source:ModelSource,signal:AbortSignal,quality:Quality='auto',hour:Hour='scene',device?:Device){
+  const winter=land==='snow',small=canvas.clientWidth<850||Math.min(screen.width,screen.height)<800
+  const {renderer,context}=device||createDevice(canvas)
+  if(context.canvas!==canvas||context.isContextLost())throw Error('Graphics device unavailable')
   const stage=new Scene(),camera=new PerspectiveCamera(53,1,.065,158)
   const sun=lighting(land,small)
   const kit=new Kit(sun.surface)
   const river=winter?undefined:stream(sun.uniforms,small)
   const dispose=()=>{
-    free(stage);sun.dispose();river?.dispose();renderer.dispose()
+    free(stage);sun.dispose();river?.dispose()
+    if(!device)renderer.dispose()
+    else if(!context.isContextLost()){
+      renderer.setRenderTarget(null)
+      renderer.renderLists.dispose()
+      renderer.resetState()
+    }
   }
   try{
     const model=studyModel(source,sun.surface)

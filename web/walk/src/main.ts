@@ -23,7 +23,7 @@ import {themePage,pairedReading,type Pair} from './theme-ui'
 import {openObject} from './folio'
 import {getHour,knownHour,saveHour,type Hour} from './hour'
 import {knownQuality,preference,remember,type Quality} from './quality'
-import type {View} from './renderer'
+import type {Device,View} from './renderer'
 import {loadModel} from './assets'
 import {SnowBell,routeId,journeyKey} from './route'
 import {routeSheet,resonance,storyStep} from './route-ui'
@@ -63,6 +63,7 @@ let heardBell=false
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const crossingButton=get<HTMLButtonElement>('passage')
 let approaching:{pier:Pier;route:Walker['route']}|undefined
+let device:Device|undefined
 let view:View|undefined,build:AbortController|undefined,pendingPin:Landmark|undefined
 const restore=get<HTMLButtonElement>('restore'),lensScale=get('lens-scale')
 let lensTimer=0
@@ -583,21 +584,29 @@ async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
   skipTimer=window.setTimeout(()=>{if(loading)get('skip').hidden=false},2500)
   toast.hidden=true;lastArrival=undefined;nearby=undefined
   walker=new Walker(land,home?undefined:progress.data.saved[land])
-  const old=get<HTMLCanvasElement>('vista'),canvas=old.cloneNode(false) as HTMLCanvasElement
-  old.replaceWith(canvas)
   view?.dispose();view=undefined
-  const oldContext=old.dataset.active==='true'?old.getContext('webgl2'):null
-  oldContext?.getExtension('WEBGL_lose_context')?.loseContext()
+  let canvas=get<HTMLCanvasElement>('vista')
+  // Reuse a live surface, never a lost context. Changing to paper or
+  // retrying after a failure must relinquish the device immediately.
+  if(mode||device?.context.isContextLost()||!device&&canvas.dataset.active){
+    device?.close();device=undefined
+    const fresh=canvas.cloneNode(false) as HTMLCanvasElement
+    canvas.replaceWith(fresh);canvas=fresh
+  }
+  delete canvas.dataset.active;delete canvas.dataset.light;delete canvas.dataset.zoom
+  canvas.hidden=true
+  wasMoving=renderingMotion=false;turningUntil=0
   audio.land=land;flat=mode
   let warning=''
   if(!mode){
     try{
-      const [{createView},source]=await Promise.all([import('./renderer'),loadModel(land,signal)])
+      const [{createView,createDevice},source]=await Promise.all([import('./renderer'),loadModel(land,signal)])
       if(signal.aborted)return
       canvas.hidden=false
-      const world=await createView(canvas,land,source,signal,quality,hour)
-      if(signal.aborted){world.dispose();return}
       canvas.dataset.active='true'
+      device??=createDevice(canvas)
+      const world=await createView(canvas,land,source,signal,quality,hour,device)
+      if(signal.aborted){world.dispose();return}
       view=world
       canvas.addEventListener('webglcontextlost',e=>{
         e.preventDefault()
@@ -609,6 +618,12 @@ async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
     }catch{
       if(signal.aborted)return
       view?.dispose();view=undefined;flat=true
+      device?.close();device=undefined
+      // A failed download after a previous visit also closed that surface.
+      // Give the explicit retry a completely fresh canvas.
+      const retry=canvas.cloneNode(false) as HTMLCanvasElement
+      delete retry.dataset.active
+      canvas.replaceWith(retry);canvas=retry
       warning='三维画面暂不可用，已转为游览图。设置中可重试。'
     }
   }
