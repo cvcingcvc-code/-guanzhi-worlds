@@ -1,4 +1,5 @@
 import {Kit,type V,wood,copper,tint} from './kit'
+import {pad,crossarm} from './cantilever'
 
 type RoofPoint=(u:number,t:number,dy?:number)=>V
 const recess=0x1e3535,ochre=0xa87b44,vermilion=0x873725,malachite=0x2c605d
@@ -103,8 +104,10 @@ export function bearing(k:Kit,x:number,z:number,h:number,r:number){
     const q=x+d*1.47*r
     k.box(q,h+.089,z+.544,.206*scale,.158,1.186,blue,wood)
     k.detail(1,()=>{
-      k.box(q,h+.181,z+.881,.292*scale,.127,.279,vermilion,wood)
-      k.box(q,h+.326,z+.893,.633*scale,.155,.188,malachite,wood)
+      k.at(q,h,z,0,()=>{
+        pad(k,scale,vermilion)
+        crossarm(k,scale,malachite)
+      })
       k.box(q,h+.093,z+1.14,.169*scale,.117,.031,ochre,wood)
     })
     k.detail(2,()=>{

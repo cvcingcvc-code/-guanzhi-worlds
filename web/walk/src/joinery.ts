@@ -1,6 +1,7 @@
 import {Kit,wood,copper,stone,snow,shadePaper,glaze,leaf,type V,tint} from './kit'
 import {TAU} from './places'
-import {dark,brass,timber,jade,ink} from './craft'
+import {diagonal} from './cantilever'
+import {dark,brass,timber,jade} from './craft'
 
 /** Individual pieces for a fictional timber tea room. The bamboo is a cast
  * silhouette on paper, built with local curves rather than a pasted backdrop. */
@@ -123,9 +124,7 @@ export function bracket(k:Kit,x:number,height:number,z:number,royal:boolean,size
         piece(.477*sign,-.142,.249,.156,.059,.241,cap)
         piece(.286*sign,-.275,.359,.153,.036,.017,inlay)
       }
-      const a:V=[0,-.48*size,.149*size],b:V=[0,-.177*size,.843*size]
-      k.bar(a,b,.088*size,royal?ink:dark,wood,6,.066*size)
-      k.ball(...b,.067*size,.068*size,.021*size,inlay,copper,7,3)
+      diagonal(k,size,royal?0x2c5050:dark,inlay,cap)
     })
   })
 }
