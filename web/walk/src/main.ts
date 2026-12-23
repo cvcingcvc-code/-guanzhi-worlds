@@ -38,7 +38,7 @@ const eyes=document.querySelector<HTMLButtonElement>('[data-do="eyes"]')!
 const params=new URLSearchParams(location.search)
 let hour:Hour=getHour(params.get('light'))
 let quality:Quality=preference(params.get('quality'))
-let turningUntil=0
+let turningUntil=0,renderingMotion=false
 const progress=new Progress(),audio=new CourtyardSound()
 const selected=params.get('scene')
 const stop=findPin(params.get('stop')||'')
@@ -729,13 +729,16 @@ function loop(){
   if(!enabled()){lastTime=0;return}
   const ms=performance.now(),moving=step(ms)
   audio.update(walker.steps,trip)
-  const settled=wasMoving&&!moving
+  const active=moving||ms<turningUntil||!lensScale.hidden
+  const settled=wasMoving&&!moving||renderingMotion&&!active
   wasMoving=moving
+  if(active&&renderingMotion&&!settled&&view?.busy(ms))return
   if(moving||settled||needsDraw||!lastDraw||view?.animating()&&ms-lastDraw>view.idleInterval()){
     const frameTime=lastDraw?Math.min((ms-lastDraw)*.001,.34):0
     lastDraw=ms
     const reframing=view?.settling()
-    view?.draw(walker,frameTime,false,trip,progress.data.pier,moving||ms<turningUntil||!lensScale.hidden)
+    renderingMotion=active
+    view?.draw(walker,frameTime,false,trip,progress.data.pier,active)
     if(moving||settled||needsDraw||reframing)updateHUD()
     needsDraw=false
     if(settled||ms-lastSave>1800&&(moving||Math.abs((progress.data.saved[walker.land]?.yaw??-10)-walker.yaw)>.01)){

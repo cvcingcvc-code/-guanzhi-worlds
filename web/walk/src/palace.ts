@@ -7,22 +7,27 @@ import {tree,distantPines} from './trees'
 function baluster(k:Kit,x:number,y:number,z:number){
   k.box(x,y+.428,z,.196,.926,.196,marble)
   k.box(x,y+.781,z,.234,.097,.234,0xdecdb4)
-  k.ball(x,y+.979,z,.133,.189,.133,0xd5cbb5,stone,8,5)
-  k.ball(x,y+1.064,z,.143,.096,.143,frost,snow,7,4)
+  k.detail(1,()=>{
+    k.ball(x,y+.979,z,.133,.189,.133,0xd5cbb5,stone,8,5)
+    k.ball(x,y+1.064,z,.143,.096,.143,frost,snow,7,4)
+  })
 }
 function rail(k:Kit,from:V,to:V,count:number){
   const p=(t:number,y:number):V=>[from[0]+(to[0]-from[0])*t,from[1]+(to[1]-from[1])*t+y,from[2]+(to[2]-from[2])*t]
   for(const h of [.12,.63,.722])k.bar(p(0,h),p(1,h),h<.7?.081:.071,h<.7?marble:frost,h<.7?stone:snow)
   for(let i=0;i<=count;i++){
     baluster(k,...p(i/count,0))
-    if(i!==count)for(const a of [.23,.47,.71])k.pole(...p((i+a)/count,.1),.52,.045,marble,stone,6)
+    if(i!==count)for(const a of [.23,.47,.71]){
+      const spindle=()=>k.pole(...p((i+a)/count,.1),.52,.045,marble,stone,6)
+      if(a===.47)spindle();else k.detail(1,spindle)
+    }
   }
 }
 function column(k:Kit,x:number,z:number,h:number,r:number){
   k.box(x,.129,z,r*2.83,.25,r*2.83,marble)
   k.pole(x,.21,z,.195,r*1.31,0xd7ccb3,stone,12)
   k.pole(x,.35,z,h-.35,r,red,wood,14,r*.918)
-  for(const a of [.39,.47,h-.6,h-.48,h-.294])k.pole(x,a,z,.069,r*1.044,a===.39||a===h-.48?jade:brass,copper,12)
+  for(const a of [.39,.47,h-.6,h-.48,h-.294])k.detail(1,()=>k.pole(x,a,z,.069,r*1.044,a===.39||a===h-.48?jade:brass,copper,12))
   for(let t=0;t<3;t++)k.box(x,h-.2+t*.195,z+.151*t,r*(2.4+t*1.72),.181,r*(2.32+t*1.62),t===1?jade:0x2a4651,wood)
 }
 function wing(k:Kit,w:number,h:number,segments:number,lit:boolean,main=false,plum=false){
@@ -91,6 +96,7 @@ function courtStone(k:Kit){
       if(i%4===0)k.slab(a*2.23,court+.016,i+.49,.4,.069,marble)
     }
   }
+  k.finish()
   const top=stoneHeight(-14)
   k.box(0,top/2-.03,-16.88,35,top,8.21,0x827e76,stone)
   for(let j=0;j<7;j++)for(let i=-9;i<=9;i++)k.slab(i*1.79,top,-13.26-j,1.767,.982,tint(0xb8b3aa,.91+.143*k.random()),wet)
@@ -122,6 +128,7 @@ function bronze(k:Kit){
 }
 export function palaceStage(k:Kit){
   courtStone(k)
+  k.finish()
   const top=stoneHeight(-14)
   for(const a of [-1,1]){
     for(const z of [-10.55,8.82]){

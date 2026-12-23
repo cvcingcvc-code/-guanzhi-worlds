@@ -1,5 +1,5 @@
 import {
-  DataTexture,DoubleSide,LinearFilter,LinearMipmapLinearFilter,Matrix4,Mesh,MeshDepthMaterial,OrthographicCamera,
+  Box3,Frustum,DataTexture,DoubleSide,LinearFilter,LinearMipmapLinearFilter,Matrix4,Mesh,MeshDepthMaterial,OrthographicCamera,
   PlaneGeometry,RepeatWrapping,RGBAFormat,Scene,ShaderMaterial,SphereGeometry,Vector3,Vector4,DepthTexture,WebGLRenderTarget,
   type WebGLRenderer,PerspectiveCamera,NoBlending,BackSide
 } from 'three'
@@ -122,6 +122,7 @@ uniform float texel;
 uniform vec3 hero;
 uniform vec4 shoes;
 uniform vec4 pressure;
+uniform float reflectionPass;
 uniform sampler2D field;
 uniform float shadowOn;
 float shadeAt(vec3 p,vec3 n){
@@ -138,6 +139,31 @@ void main(){
   vec3 n=normalize(norm)*(gl_FrontFacing?1.:-1.);
   vec3 view=cameraPosition-wp;
   float dist=length(view);view/=dist;
+  // A moving reflection retains silhouettes, lamps, mist and one shadow tap.
+  // Grain, paper fibres, wet-stone highlights and foot contact are subpixel here.
+  if(reflectionPass>.5){
+    vec3 q=(sunlight*vec4(wp+n*.021,1.)).xyz*.5+.5;
+    float lit=step(q.z-.0006,texture2D(shade,q.xy).r);
+    if(max(abs(q.x-.5),abs(q.y-.5))>.494)lit=1.;
+    float sunTerm=(.36+.64*max(0.,dot(n,sun)))*lit*(1.-.83*night);
+    vec4 pools=texture2D(field,wp.xz/64.+.5);
+    float lamps=mix(pools.b,pools.a,smoothstep(2.5,5.,wp.y))*(1.-smoothstep(5.,8.,wp.y));
+    vec3 bounce=vec3(.355,.451,.493)*(.94+.18*n.y)*(1.-.29*night);
+    vec3 paint=c*(bounce+vec3(.706,.541,.309)*sunTerm+vec3(.95,.471,.184)*lamps);
+    if(reflectionPass>1.5){
+      float alt=wp.y-mix(.68,.25+1.68*clamp((-wp.z-8.)/4.8,0.,1.),winter);
+      float foot=1.-.51*(1.-smoothstep(.06,.53,length(hero.xz-wp.xz)))*step(wp.y,hero.y+.13);
+      float ao=1.-pools.r*.515*(1.-smoothstep(.05,1.17,alt));
+      vec2 uv=abs(n.y)>.64?wp.xz:vec2(abs(n.z)>.67?wp.x:wp.z,wp.y);
+      paint=paint*foot*ao*(.87+texture2D(grain,uv*.43).r*.29);
+      if(abs(surface-3.)<.5)paint=mix(paint,vec3(.78,.847,.91),.2);
+      if(abs(surface-4.)<.5&&dist<4.1&&hash(gl_FragCoord.xy)>smoothstep(1.2,4.1,dist))discard;
+    }
+    if(abs(surface-2.)<.5||abs(surface-12.)<.5)paint=c+vec3(.092,.057,.021);
+    vec3 fog=mix(haze,vec3(.137,.246,.342),night);
+    gl_FragColor=vec4(mix(paint,fog,air(dist)),1.);
+    return;
+  }
   vec3 an=abs(n);
   vec2 uv=an.y>.64?wp.xz:vec2(an.z>.67?wp.x:wp.z,wp.y);
   vec4 g=texture2D(grain,uv*.225);
@@ -306,7 +332,7 @@ export function lighting(land:Land,small:boolean){
   ortho.lookAt(0,0,0);ortho.updateMatrixWorld()
   const field=illumination(land)
   const uniforms={
-    evening:{value:0},morning:{value:0},night:{value:0},way:{value:1},shower:{value:0},snowfall:{value:0},ferry:{value:new Vector3(-3.38,11.62,0)},rowing:{value:0},stroke:{value:0},
+    reflectionPass:{value:0},evening:{value:0},morning:{value:0},night:{value:0},way:{value:1},shower:{value:0},snowfall:{value:0},ferry:{value:new Vector3(-3.38,11.62,0)},rowing:{value:0},stroke:{value:0},
     grain:{value:grain},clock:{value:0},winter:{value:+winter},
     sun:{value:sun},haze:{value:winter?new Vector3(.67,.763,.842):new Vector3(.586,.699,.711)},
     shade:{value:target.depthTexture},texel:{value:1/target.width},shadowOn:{value:1},
@@ -377,6 +403,11 @@ void main(){
   }
   vec2 uv=clamp(pos+ripple*clamp(13./d,.32,1.),.003,.997);
   vec3 ref=texture2D(river,uv).rgb;
+  // Previous-camera projection can extend beyond the source during a fast turn.
+  // Fade that narrow strip into sky bounce instead of dragging a seam across the river.
+  vec2 outside=abs(pos-.5);
+  float valid=step(.001,clip.w)*(1.-smoothstep(.49,.613,max(outside.x,outside.y)));
+  ref=mix(haze*vec3(.406,.49,.53),ref,valid);
   float fres=.37+.49*pow(1.-max(0.,v.y),3.);
   vec3 canal=vec3(.052,.153,.173)+vec3(.055,.092,.096)*ripple.y;
   vec3 c=mix(canal,ref*vec3(.8,.92,.926),fres);
@@ -400,7 +431,10 @@ void main(){
   gl_FragColor=vec4(mix(c,mix(haze,vec3(.117,.197,.253),night),air(d)*.62),1.);
 }`
 export function stream(uniforms:ReturnType<typeof lighting>['uniforms'],small:boolean){
-  const rt=new WebGLRenderTarget(small?384:704,small?384:416)
+  const width=small?384:704,height=small?384:416
+  const rt=new WebGLRenderTarget(width,height)
+  const bounds=new Box3(new Vector3(-5.21,-.018,-36.1),new Vector3(5.21,.018,36.1))
+  const frustum=new Frustum(),clip=new Matrix4()
   const camera=new PerspectiveCamera()
   const mirror=new Matrix4(),aim=new Vector3()
   const mesh=new Mesh(new PlaneGeometry(10.4,72),new ShaderMaterial({
@@ -408,15 +442,20 @@ export function stream(uniforms:ReturnType<typeof lighting>['uniforms'],small:bo
     uniforms:{...uniforms,river:{value:rt.texture},mirror:{value:mirror}}
   }))
   mesh.rotation.x=-Math.PI/2
-  function draw(renderer:WebGLRenderer,scene:Scene,eye:PerspectiveCamera,before?:(view:PerspectiveCamera)=>void){
+  function draw(renderer:WebGLRenderer,scene:Scene,eye:PerspectiveCamera,before?:(view:PerspectiveCamera)=>void,economy=false){
+    if(!frustum.setFromProjectionMatrix(clip.multiplyMatrices(eye.projectionMatrix,eye.matrixWorldInverse)).intersectsBox(bounds))return false
+    if(economy)rt.setSize(small?202:312,202)
+    else rt.setSize(width,height)
     camera.position.copy(eye.position);camera.position.y*=-1
     eye.getWorldDirection(aim);aim.y*=-1;aim.add(camera.position)
     camera.up.set(0,-1,0);camera.lookAt(aim);camera.updateMatrixWorld()
     camera.projectionMatrix.copy(eye.projectionMatrix)
     mirror.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)
     before?.(camera)
-    mesh.visible=false;renderer.setRenderTarget(rt);renderer.render(scene,camera)
-    renderer.setRenderTarget(null);mesh.visible=true
+    mesh.visible=false
+    try{renderer.setRenderTarget(rt);renderer.render(scene,camera)}
+    finally{renderer.setRenderTarget(null);mesh.visible=true}
+    return true
   }
   return {mesh,draw,dispose(){rt.dispose()}}
 }

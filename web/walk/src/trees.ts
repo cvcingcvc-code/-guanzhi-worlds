@@ -91,7 +91,7 @@ export function tree(k:Kit,plum=false,scale=1,bloom=false){
             for(const d of [-1,1]){
               const v=mix(prev,p,d<0?.28:.72)
               const blade=()=>k.tri(v,[v[0]+.047*sg*d,v[1]-.096,v[2]+.029*d],[v[0]+.051*sg*d,v[1]-.236,v[2]+.075*d],tint(color,.8+r()*.42),willow)
-              if(g===0||d===-1)blade()
+              if(g===0||d===-1&&i%2===0)blade()
               else k.detail(1,blade)
             }
             prev=p
@@ -102,8 +102,9 @@ export function tree(k:Kit,plum=false,scale=1,bloom=false){
           const x=p[0]+r()*.9-.45,z=p[2]+r()*.9-.45,y=p[1]+r()*.5-.25
           const c=tint(r()>.3?0x536841:0x8d9440,.65+r()*.64)
           const dir=TAU*r(),ax=Math.cos(dir),az=Math.sin(dir)
-          k.quad([x,y+.104,z],[x+ax*.034+az*.045,y,z+az*.034-ax*.045],
+          const cluster=()=>k.quad([x,y+.104,z],[x+ax*.034+az*.045,y,z+az*.034-ax*.045],
             [x+ax*.117,y-.15,z+az*.117],[x+ax*.033-az*.046,y,z+az*.033+ax*.046],c,leaf)
+          if(j%2)cluster();else k.detail(1,cluster)
         }
       }
     }

@@ -193,18 +193,20 @@ export class Kit {
   }
 }
 
-export function studyModel({bytes,n,indices}:ModelSource,material:Material){
+export function studyModel({bytes,n,indices,offset,full}:ModelSource,material:Material){
   const dv=new DataView(bytes)
   const xyz=new Float32Array(n*3),ink=new Uint8Array(n*4)
   for(let i=0;i<n;i++){
-    const p=i*10+8
+    const p=i*10+offset
     for(let j=0;j<3;j++)xyz[i*3+j]=dv.getInt16(p+j*2,true)/2000
     for(let j=0;j<4;j++)ink[i*4+j]=dv.getUint8(p+6+j)
   }
   const g=new BufferGeometry()
   g.setAttribute('position',new Float32BufferAttribute(xyz,3))
   g.setAttribute('ink',new Uint8BufferAttribute(ink,4,true))
-  g.setIndex(new BufferAttribute(indices,1))
+  g.setIndex(new BufferAttribute(indices.subarray(0,full),1))
   g.computeVertexNormals()
+  if(indices.length>full)g.setIndex(new BufferAttribute(indices,1))
+  g.setDrawRange(0,full)
   return new Mesh(g,material)
 }

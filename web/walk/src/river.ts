@@ -23,7 +23,7 @@ function bridge(k:Kit,major:boolean){
       if(i%2===0)k.detail(2,()=>k.bar(low,[a,Math.min(arch(a)+.37,h),z+s*.025],.012,tint(c,.39),stone,4))
       k.bar([a,h,z],[b,j,z],.108,cap,stone,6)
       k.bar([a,h+.76,z],[b,j+.76,z],.077,cap,stone,6)
-      k.bar([a,h+.61,z],[b,j+.61,z],.044,rock,stone,4)
+      k.detail(1,()=>k.bar([a,h+.61,z],[b,j+.61,z],.044,rock,stone,4))
     }
   }
   for(const s of [-1,1]){
@@ -31,10 +31,13 @@ function bridge(k:Kit,major:boolean){
     for(let i=0;i<=12;i++){
       const x=(i-6)*.9,y=floor(x)
       k.box(x,y+.45,z,.161,.93,.178,tint(rock,.88))
-      k.box(x,y+.82,z,.215,.079,.213,cap)
+      k.detail(1,()=>k.box(x,y+.82,z,.215,.079,.213,cap))
       k.detail(1,()=>k.ball(x,y+.984,z,.106,.146,.11,cap,stone,8,5))
       if(i!==12){
-        for(let j=1;j<=3;j++)k.box(x+.225*j,floor(x+.225*j)+.353,z,.064,.572,.13,rock)
+        for(let j=1;j<=3;j++){
+          const spindle=()=>k.box(x+.225*j,floor(x+.225*j)+.353,z,.064,.572,.13,rock)
+          if(j===2)spindle();else k.detail(1,spindle)
+        }
       }
     }
     if(major){
@@ -183,10 +186,11 @@ export function riverStage(k:Kit){
         k.box(0,2.13,0,1.28,.19,.63,0x565950)
       }
     })
-    if(o.kind==='tree'||o.kind==='table')k.finish()
+    if(o.kind==='tree'||o.kind==='table'||o.kind==='basket'||o.kind==='stele'||o.kind==='bamboo'||o.kind==='lamp')k.finish()
   }
   for(const [x,z] of [[-4.427,5.81],[4.449,-.81],[4.46,10.88],[-4.393,-9.4]]){
     shallows(k,x,z)
+    k.finish()
   }
   k.finish()
   for(const [x,z] of [[-4.87,8.33],[-4.91,13.17],[4.91,7.65],[4.79,9.29],[4.822,-14.021],[4.823,-18.22]])k.pole(x,-.15,z,1.3,.085,timber)

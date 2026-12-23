@@ -12,7 +12,7 @@ export function lantern(k:Kit,x:number,y:number,z:number,r=.23,royal=false){
     k.lathe(x,y,z,[[-1.23*r,.55*r],[-.88*r,.91*r],[-.52*r,r],[.52*r,r],[.88*r,.91*r],[1.23*r,.55*r]],c,shadePaper,12)
     for(const sign of [-1,1]){
       k.pole(x,y+sign*r*1.24-r*.1,z,r*.2,r*.64,dark,wood,10)
-      k.pole(x,y+sign*r*1.21-r*.04,z,r*.08,r*.66,brass,copper,10)
+      k.detail(1,()=>k.pole(x,y+sign*r*1.21-r*.04,z,r*.08,r*.66,brass,copper,10))
       k.detail(2,()=>{
         for(let j=1;j<=3;j++){
           const t=j*.26
@@ -38,7 +38,7 @@ export function standingLamp(k:Kit,x:number,y:number,z:number,royal:boolean){
     k.lathe(0,.2,0,[[0,r*.86],[.1,r*.77],[.2,r*.52],[.25,r*.46],[.94,.1],[1,.16],[1.08,.14],[1.11,r]],royal?0x857562:dark,royal?copper:wood,8)
     k.box(0,1.37,0,1.9*r,.15,1.9*r,dark)
     k.box(0,1.43+r,0,1.5*r,2*r,1.5*r,0xff9b3e,shadePaper,0xffda7c)
-    for(const a of [-1,1]){
+    k.detail(1,()=>{for(const a of [-1,1]){
       for(const i of [.17,.293,.82,1.68,1.81]){
         const b=1.43+r*i
         k.box(0,b,a*r*.767,1.53*r,i===.82?.009:.019,.018,0x8d4923,wood)
@@ -48,14 +48,14 @@ export function standingLamp(k:Kit,x:number,y:number,z:number,royal:boolean){
         k.box(r*i,1.43+r,a*r*.771,.019,r*2,.015,0x945020,wood)
         k.box(a*r*.771,1.43+r,r*i,.015,r*2,.019,0x945020,wood)
       }
-    }
+    }})
     for(const a of [-1,1])for(const b of [-1,1])k.box(a*r*.73,1.43+r,b*r*.73,.055,r*2,.055,timber,wood)
     const cap=1.43+2*r
     k.box(0,cap,0,2.28*r,.105,2.28*r,ink,wood)
     k.box(0,cap-.06,0,2.14*r,.036,2.14*r,brass,copper)
     for(const a of [-1,1])for(const b of [-1,1]){
       k.bar([0,cap+.17,0],[a*r*1.22,cap+.061,b*r*1.22],.038,ink,copper)
-      k.ball(a*r*1.22,cap+.112,b*r*1.22,.047,.08,.047,brass,copper,6,3)
+      k.detail(1,()=>k.ball(a*r*1.22,cap+.112,b*r*1.22,.047,.08,.047,brass,copper,6,3))
     }
     k.lathe(0,cap,0,[[.04,r*1.62],[.14,r*.86],[.29,.065],[.36,0]],royal?frost:tile,royal?snow:roof,4)
     k.ball(0,cap+.29,0,.071,.1,.071,brass,copper)

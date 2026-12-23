@@ -10,7 +10,7 @@ export async function cook(name,out){
     .parseAsync(raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.byteLength),'')
   await MeshoptSimplifier.ready
   scene.updateMatrixWorld(true)
-  const vertices=[],indices=[]
+  const vertices=[],indices=[],coarse=[]
   scene.traverse(m=>{
     if(!m.isMesh)return
     const {position,color}=m.geometry.attributes
@@ -36,17 +36,26 @@ export async function cook(name,out){
       }
       indices.push(lookup.get(id))
     }
+    // A second index range shares all positions, paint and baked illumination.
+    // Simplify parts individually so a dark rail cannot collapse into a lantern.
+    const target=Math.max(12,Math.floor(ib.length*(moving?.42:.16)/3)*3)
+    const distant=lit||ib.length<=target?ib:MeshoptSimplifier.simplify(ib,xyz,3,target,.073,['Prune','Permissive'])[0]
+    for(const id of distant.length?distant:ib){
+      const index=lookup.get(id)
+      if(index===undefined)throw Error('LOD references unknown vertex')
+      coarse.push(index)
+    }
   })
   const n=vertices.length/4
   if(n>=65536)throw Error('Model requires rebatching')
-  const b=Buffer.alloc(8+10*n+2*indices.length)
-  b.writeUInt32LE(n);b.writeUInt32LE(indices.length,4)
+  const b=Buffer.alloc(12+10*n+2*(indices.length+coarse.length))
+  b.writeUInt32LE(0x475a0000+n);b.writeUInt32LE(indices.length,4);b.writeUInt32LE(coarse.length,8)
   for(let i=0;i<n;i++){
-    const at=8+i*10
+    const at=12+i*10
     for(let j=0;j<3;j++)b.writeInt16LE(Math.round(vertices[i*4+j]*2000),at+2*j)
     b.writeUInt32LE(vertices[4*i+3],at+6)
   }
-  indices.forEach((id,i)=>b.writeUInt16LE(id,8+10*n+i*2))
+  indices.concat(coarse).forEach((id,i)=>b.writeUInt16LE(id,12+10*n+i*2))
   await writeFile(out,b)
-  console.log(name,n,'vertices',indices.length/3,'triangles',b.length,'bytes')
+  console.log(name,n,'vertices',indices.length/3,'triangles,',coarse.length/3,'distant,',b.length,'bytes')
 }

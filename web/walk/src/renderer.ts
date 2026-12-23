@@ -121,6 +121,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
     function relight(next:Hour){
       if(painted===next)return
       sun.hour(next)
+      model.geometry.setDrawRange(0,source.full)
       kit.shadows()
       shadowStage.add(kit.group)
       try{sun.bake(renderer,shadowStage)}
@@ -161,8 +162,36 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
     let yaw0=10,pitch0=10,lastMirror=-1,frame=0,lastX=0,lastZ=0
     const reduced=matchMedia('(prefers-reduced-motion: reduce)')
     let slow=0,fast=0,low=false,late=0,wasMoving=false,restored=false,idle=0
-    const detail=()=>quality==='fine'?1.34:quality==='smooth'?.71:low&&wasMoving?.78:1
-    const reflected=(eye:PerspectiveCamera)=>kit.focus(eye,detail(),true)
+    const detail=()=>quality==='fine'?1.34:low&&wasMoving?.39:quality==='smooth'?.71:1
+    const simplified=source.indices.length-source.full
+    const focus=(eye:PerspectiveCamera,range:number,mirror=false,capture=false)=>{
+      const quick=low&&wasMoving&&!capture
+      sun.uniforms.reflectionPass.value=mirror?+(quality!=='fine'&&!capture):quick?2:0
+      kit.focus(eye,range,mirror)
+      const origin=winter?model.position:boat.position
+      const far=eye.position.distanceToSquared(origin)>(winter?12*12:5*5)
+      if(simplified&&(mirror&&quality!=='fine'&&!capture||quick&&far)){
+        model.geometry.setDrawRange(source.full,simplified)
+      }else model.geometry.setDrawRange(0,source.full)
+    }
+    const reflected=(eye:PerspectiveCamera)=>focus(eye,detail(),true,true)
+    const waterView=(eye:PerspectiveCamera)=>focus(eye,detail(),true)
+    let skips=0,lastEconomy=false
+    // The browser may accept multiple frames before presenting the first one.
+    // One outstanding frame is enough under pressure. Test without ever
+    // waiting on a GPU fence from the input handler.
+    const gl=context
+    let pending:WebGLSync|null=null,submitted=0
+    function release(){
+      if(pending)gl.deleteSync(pending)
+      pending=null
+    }
+    function busy(ms:number){
+      if(!pending)return false
+      if(ms-submitted<320&&gl.clientWaitSync(pending,0,0)===gl.TIMEOUT_EXPIRED)return true
+      release()
+      return false
+    }
     function setQuality(q:Quality){
       quality=q;canvas.dataset.quality=quality
       slow=fast=frame=late=0
@@ -191,6 +220,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
     }
     resize()
     const draw=(w:Walker,dt:number,still=false,v?:Skiff,pier:Pier='boat',moving=false)=>{
+      release()
       if(width!==canvas.clientWidth||height!==canvas.clientHeight)resize()
       if(!still&&!reduced.matches)time+=Math.min(dt,.1)
       if(!still&&moving&&wasMoving&&dt>0&&quality!=='fine'){
@@ -198,7 +228,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
         // input when adapting quality so that the cap, menus and pauses are not GPU stalls.
         if(dt>.046)slow++;else if(dt<.022)fast++
         late=dt>.115?late+1:0
-        if(late===3&&ratio>.62){ratio=quality==='smooth'?.5:.62;low=true;resolution()}
+        if(late===2&&ratio>.58){ratio=quality==='smooth'?.5:.575;low=true;resolution()}
         if(++frame%55===0){
           if(slow>22&&ratio>.54){ratio=Math.max(.53,ratio-.16);resolution()}
           else if(fast>47&&ratio<1){ratio=Math.min(1,ratio+.07);resolution()}
@@ -305,14 +335,29 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       if(river){
         const focal=v||w
         const moved=Math.abs(yaw-yaw0)+Math.abs(pitch-pitch0)+.12*(Math.abs(focal.x-lastX)+Math.abs(focal.z-lastZ))
-        if(lastMirror<0||moved>(low?.108:.043)||time-lastMirror>(low?.51:.16)){
-          flakes.visible=false;river.draw(renderer,stage,camera,reflected);flakes.visible=true
-          yaw0=yaw;pitch0=pitch;lastMirror=time;lastX=focal.x;lastZ=focal.z
+        const economy=low&&moving
+        // Only reuse a frame while the reflected texture is still projected
+        // with its original matrix. Render immediately on rest or lens change.
+        const refresh=lastMirror<0||economy!==lastEconomy||!moving&&moved>.009
+        if(refresh||moved>(low?.123:.043)||time-lastMirror>(low?.42:.18)){
+          if(!refresh&&economy&&skips<2)skips++
+          else{
+            skips=0
+            flakes.visible=false
+            const painted=river.draw(renderer,stage,camera,waterView,economy)
+            flakes.visible=true
+            yaw0=yaw;pitch0=pitch;lastMirror=painted?time:-1;lastX=focal.x;lastZ=focal.z
+            lastEconomy=economy
+          }
         }
       }
-      kit.focus(camera,detail())
+      focus(camera,detail())
       if(!v)guide.follow(w,w.route,time)
       renderer.render(stage,camera)
+      if(low&&moving&&!still){
+        pending=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0)
+        submitted=performance.now()
+      }
     }
     const lens=new PerspectiveCamera()
     // Use a separate camera. The actor, the skiff and the player's own view do not
@@ -343,7 +388,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
           river.draw(renderer,stage,lens,reflected)
           flakes.visible=rain
         }
-        kit.focus(lens,Math.max(1.15,detail()))
+        focus(lens,Math.max(1.15,detail()),false,true)
         renderer.render(stage,lens)
         if(!expose)return
         const image=document.createElement('canvas'),rx=canvas.width/width,ry=canvas.height/height
@@ -378,7 +423,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
         char.root.visible=guide.strip.visible=flakes.visible=false
         u.hero.value.set(300,0,300)
         river?.draw(renderer,stage,eye,reflected)
-        kit.focus(eye,1.48)
+        focus(eye,1.48,false,true)
         flakes.visible=air;flakes.material.uniforms.scale.value=height/680
         renderer.setRenderTarget(target)
         renderer.render(stage,eye)
@@ -412,8 +457,8 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       ray.setFromCamera(new Vector2(x/width*2-1,1-y/height*2),camera)
       return groundTarget(land,ray.ray.origin,ray.ray.direction,walkable)
     }
-    return {setQuality,setHour,dolly,draw,project,detailView,ground,dispose,resize,photograph,figureVisible:()=>char.root.visible,settling:()=>settling,animating:()=>!reduced.matches||settling,
-      idleInterval:()=>low&&!settling&&!reduced.matches?86:50}
+    return {setQuality,setHour,dolly,draw,busy,project,detailView,ground,dispose:()=>{release();dispose()},resize,photograph,figureVisible:()=>char.root.visible,settling:()=>settling,animating:()=>!reduced.matches||settling,
+      idleInterval:()=>low&&!settling&&!reduced.matches?124:50}
   }catch(err){dispose();throw err}
 }
 export type View=Awaited<ReturnType<typeof createView>>
