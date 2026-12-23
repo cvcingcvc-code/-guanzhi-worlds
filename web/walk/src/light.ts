@@ -82,6 +82,7 @@ void main(){
     vec2 hinge=vec2(-.15,1.76);
     mat2 wheel=mat2(cos(stroke),sin(stroke),-sin(stroke),cos(stroke));
     localPosition.xz=hinge+wheel*(localPosition.xz-hinge);
+    norm=normalize(mat3(modelMatrix)*vec3((wheel*normal.xz).x,normal.y,(wheel*normal.xz).y));
   }
   vec4 p=modelMatrix*vec4(localPosition,1.);
   if(tether>.5){
@@ -120,6 +121,7 @@ uniform sampler2D shade;
 uniform mat4 sunlight;
 uniform float texel;
 uniform vec3 hero;
+uniform vec3 carried;
 uniform vec4 shoes;
 uniform vec4 pressure;
 uniform float reflectionPass;
@@ -139,6 +141,13 @@ void main(){
   vec3 n=normalize(norm)*(gl_FrontFacing?1.:-1.);
   vec3 view=cameraPosition-wp;
   float dist=length(view);view/=dist;
+  vec3 toBody=hero-wp;
+  float actor=1.-smoothstep(.44,1.23,dot(toBody.xz,toBody.xz));
+  actor*=smoothstep(.01,.41,-toBody.y)*(1.-smoothstep(1.82,2.2,-toBody.y));
+  vec3 hand=toBody+carried;
+  float reach=dot(hand,hand);
+  float self=(1.-smoothstep(.015,2.51,reach))*(.15+.46*max(0.,dot(n,hand))*inversesqrt(.005+reach));
+  vec3 cold=night*actor*(vec3(.098,.146,.175)+vec3(.042,.089,.118)*(1.-abs(dot(n,view))));
   // A moving reflection retains silhouettes, lamps, mist and one shadow tap.
   // Grain, paper fibres, wet-stone highlights and foot contact are subpixel here.
   if(reflectionPass>.5){
@@ -149,7 +158,8 @@ void main(){
     vec4 pools=texture2D(field,wp.xz/64.+.5);
     float lamps=mix(pools.b,pools.a,smoothstep(2.5,5.,wp.y))*(1.-smoothstep(5.,8.,wp.y));
     vec3 bounce=vec3(.355,.451,.493)*(.94+.18*n.y)*(1.-.29*night);
-    vec3 paint=c*(bounce+vec3(.706,.541,.309)*sunTerm+vec3(.95,.471,.184)*lamps);
+    vec3 paint=c*(bounce+cold+vec3(.706,.541,.309)*sunTerm+vec3(.95,.471,.184)*(lamps+self*(.71+.58*night)));
+    paint+=cold*.21;
     if(reflectionPass>1.5){
       float alt=wp.y-mix(.68,.25+1.68*clamp((-wp.z-8.)/4.8,0.,1.),winter);
       float foot=1.-.51*(1.-smoothstep(.06,.53,length(hero.xz-wp.xz)))*step(wp.y,hero.y+.13);
@@ -226,8 +236,6 @@ void main(){
   float pool=mix(mix(local.g,local.b,smoothstep(0.,1.78,alt)),local.a,smoothstep(1.78,4.23,alt));
   pool*=1.-smoothstep(4.6,7.4,alt);
   float occlusion=1.-local.r*.596*(1.-smoothstep(.12,1.38,alt));
-  vec3 hand=hero+vec3(.04,.84,-.16)-wp;
-  float self=1.-smoothstep(.15,1.65,length(hand));
   float under=exp(-dot((wp.xz-hero.xz)*vec2(2.48,2.12),(wp.xz-hero.xz)*vec2(2.48,2.12)));
   vec2 shadowDir=normalize(sun.xz);
   vec2 rel=wp.xz-hero.xz;
@@ -245,7 +253,7 @@ void main(){
   point=mat2(cos(ferry.z),-sin(ferry.z),sin(ferry.z),cos(ferry.z))*point;
   vec3 relLamp=vec3(point.x+.844,wp.y-1.125,point.y+2.655);
   float boatLight=(1.-winter)*max(0.,1.-length(relLamp)*.455);
-  vec3 lamplight=vec3(1.,.435,.123)*(pool*.74+self*.19+boatLight*boatLight*1.42);
+  vec3 lamplight=vec3(1.,.435,.123)*(pool*.74+self*(.68+.34*night)+boatLight*boatLight*1.42);
   ambient*=vec3(1.)+vec3(-.059,.05,.068)*morning+vec3(-.056,-.126,-.13)*evening;
   day*=vec3(1.)+vec3(-.16,.064,.29)*morning+vec3(.231,-.159,-.341)*evening;
   lamplight*=1.-morning*.184+evening*.18;
@@ -253,7 +261,8 @@ void main(){
   day*=mix(vec3(1.),vec3(.232,.329,.502),night);
   lamplight*=1.+night*.38;
   if(mat==5.)ambient+=vec3(.034,.042,.044);
-  color*=max(vec3(.06),ambient+day+lamplight)*contact*(1.+grainy);
+  color*=max(vec3(.06),ambient+cold+day+lamplight)*contact*(1.+grainy);
+  color+=cold*.19;
   color=mix(color,color*(1.06+.33*(color-.5)),.52);
   color+=vec3(.029,.05,.061)*max(0.,1.-dot(color,vec3(.68)));
   float spec=pow(max(0.,dot(reflect(-sun,n),view)),38.);
@@ -337,7 +346,7 @@ export function lighting(land:Land,small:boolean){
     sun:{value:sun},haze:{value:winter?new Vector3(.67,.763,.842):new Vector3(.586,.699,.711)},
     shade:{value:target.depthTexture},texel:{value:1/target.width},shadowOn:{value:1},
     sunlight:{value:new Matrix4().multiplyMatrices(ortho.projectionMatrix,ortho.matrixWorldInverse)},
-    hero:{value:new Vector3()},shoes:{value:new Vector4()},pressure:{value:new Vector4()},field:{value:field.map}
+    hero:{value:new Vector3()},carried:{value:new Vector3()},shoes:{value:new Vector4()},pressure:{value:new Vector4()},field:{value:field.map}
   }
   const surface=new ShaderMaterial({vertexShader:bodyVertex,fragmentShader:bodyFrag,uniforms,side:DoubleSide})
   function hour(value:Hour){

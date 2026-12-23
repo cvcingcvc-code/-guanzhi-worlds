@@ -4,9 +4,9 @@ import {scrollText} from './petition'
 
 export const timber=0x59362b,dark=0x392824,brass=0xc29655,ink=0x263439,red=0x922f20,marble=0xb5afa3
 export const frost=0xe9f2fa,tile=0x40484a,jade=0x296059
-export function lantern(k:Kit,x:number,y:number,z:number,r=.23,royal=false){
+export function lantern(k:Kit,x:number,y:number,z:number,r=.23,royal=false,drop=Math.max(.72,1.45*r)){
   const c=royal?0xff702d:0xff9b42
-  const pivot=y+Math.max(.72,1.45*r)
+  const pivot=y+drop
   k.hanging(pivot,()=>{
     k.bar([x,pivot,z],[x,y+r*1.25,z],.016,dark,wood,5)
     k.lathe(x,y,z,[[-1.23*r,.55*r],[-.88*r,.91*r],[-.52*r,r],[.52*r,r],[.88*r,.91*r],[1.23*r,.55*r]],c,shadePaper,12)

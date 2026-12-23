@@ -9,11 +9,12 @@ import assert from 'node:assert/strict'
 const out=resolve(process.env.OUT||'.artifacts/walk/portrait')
 await mkdir(out,{recursive:true})
 const source=`import {createView} from './renderer'
+import {loadModel} from './assets'
 import {Walker} from './navigation'
 import {Skiff} from './boat'
 const canvas=document.querySelector('canvas')
 const w=new Walker('snow'),live=new AbortController()
-const view=await createView(canvas,w.land,live.signal)
+const view=await createView(canvas,w.land,await loadModel(w.land,live.signal),live.signal)
 window.pose=(face,steps,speed,z,zoom,yaw,pitch)=>{
   Object.assign(w,{x:0,z,yaw,pitch,face,steps,speed})
   view.dolly?.(0);view.dolly?.(zoom)

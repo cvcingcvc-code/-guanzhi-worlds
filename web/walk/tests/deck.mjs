@@ -7,15 +7,18 @@ import assert from 'node:assert/strict'
 const out=resolve(process.env.OUT||'.artifacts/walk/deck')
 await mkdir(out,{recursive:true})
 const source=`import {createView} from './renderer'
+import {loadModel} from './assets'
 import {Skiff} from './boat'
 import {Walker} from './navigation'
 const v=new Skiff('boat'),w=new Walker('river')
-const stage=await createView(document.querySelector('canvas'),'river',new AbortController().signal)
+const signal=new AbortController().signal
+const stage=await createView(document.querySelector('canvas'),'river',await loadModel('river',signal),signal)
 window.shot=(steps,opts)=>{
  const s=new Skiff('boat')
  s.sail('canal')
  for(let i=0;i<steps;i++)s.update(.04,0,0)
  Object.assign(s,opts)
+ stage.dolly(0);if(opts.zoom)stage.dolly(opts.zoom)
  stage.draw(w,.042,false,s)
  return {x:s.x,z:s.z}
 }
@@ -28,11 +31,15 @@ const files=new Map([
 const server=await local({directory:fileURLToPath(new URL('../../walk-dist',import.meta.url)),files})
 const browser=await launch()
 try{
-  const page=await browser.newPage({viewport:{width:950,height:560}}),errors=diagnostics(page)
+  const page=await browser.newPage({viewport:process.env.PORTRAIT?{width:390,height:844}:{width:950,height:560},reducedMotion:'reduce'}),errors=diagnostics(page)
   page.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,680))})
   await page.goto(server.origin+'/probe.html')
   await page.waitForFunction(()=>window.ready)
-  for(const [name,n,p] of process.env.ANGLES?[
+  for(const [name,n,p] of process.env.SCULL?[
+    ['bridge',86,{}],['river',55,{}],['helm',53,{yaw:.41,pitch:.24,zoom:1.48}],
+    ...[0,1,2,3,4].map(i=>['stroke'+i,71,{yaw:1.51,pitch:.068,phase:i*Math.PI/2,power:1,zoom:2.25}]),
+    ['hand',64,{yaw:2.21,pitch:.026,zoom:2.25}],['landing',241,{yaw:2.84,pitch:.217}]
+  ]:process.env.ANGLES?[
     ['reverse-bow',140,{way:-1,eyes:true,yaw:Math.PI,pitch:.095}],['stern',123,{eyes:true,yaw:Math.PI,pitch:.095}],
     ['across',123,{yaw:Math.PI/2,pitch:.4}],['trees',47,{yaw:Math.PI/2,pitch:.05}],
     ['quay',0,{yaw:1.13,pitch:.39}],['side-arch',143,{yaw:1.32,pitch:.21}],

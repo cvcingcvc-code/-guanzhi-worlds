@@ -3,6 +3,7 @@ import {Kit,robe,copper,wood,stone,tint,type V} from './kit'
 import {lantern,brass,timber,dark} from './craft'
 import {type Walker} from './navigation'
 import {TAU,clamp} from './places'
+import {rigScull,stern,quarter,upper,lower} from './scull'
 import {bend,stride,type Foot} from './gait'
 /** The traveller looks down local -Z. All joint origins are in metres. */
 export function traveller(material:Material){
@@ -167,40 +168,60 @@ export function traveller(material:Material){
   })
   const carry=part(limbs[1].arm,[0,-.529,0],k=>{
     k.bar([0,.016,.091],[0,.016,-.278],.016,brass)
-    k.bar([0,.016,-.272],[0,-.163,-.272],.008,dark)
-    lantern(k,0,-.269,-.272,.095)
+    lantern(k,0,-.269,-.272,.095,false,.284)
   })
-  const vertical=new Vector3(0,-1,0),grip=new Vector3()
-  function scull(t:number,stroke:number,power:number){
-    // Stay on the afterdeck. Attach the port hand to the moving handle about its pin.
-    root.visible=true;root.position.set(.218,1.104,1.132);root.rotation.y=.244
-    const lean=Math.sin(stroke)*.099
-    body.position.set(lean,.004*Math.sin(t*2),0)
-    body.rotation.set(-.046-power*.022,-.026*power,0)
-    hat.rotation.x=-.142
-    skirt.rotation.x=-.045
-    scarf.rotation.x=-.24-.33*power;scarf.rotation.z=-.184+.151*Math.sin(2.7*t)
-    let left=0,right=0
-    for(const {place,s} of limbs){
-      const extension=place(.825,{x:s*.132,y:0,z:s*.145,lift:0,pitch:0})
-      if(s<0)left=extension
-      else right=extension
+  const sail=rigScull(),down=new Vector3(0,-1,0),axis=new Vector3(0,1,0),limb=new Vector3()
+  const upperSleeve=part(body,[-.209,1.368,0],k=>{
+    k.lathe(0,0,0,[[-upper-.046,.091],[-upper+.015,.114],[-.056,.124],[.04,.109],[.089,.05]],verdigris,robe,14)
+    k.ball(0,-upper,0,.104,.103,.099,verdigris,robe,11,6)
+  })
+  const fold=part(body,[0,0,0],k=>{
+    k.lathe(0,0,0,[[-lower+.077,.118],[-.09,.115],[.018,.108]],verdigris,robe,14)
+    k.lathe(0,0,0,[[-.207,.113],[-.201,.133],[-.158,.13]],deep,robe,14)
+    k.lathe(0,0,0,[[-.158,.131],[-.146,.129]],brass,robe,14)
+    k.lathe(0,0,0,[[-.211,.056],[-.205,.113]],0x503928,robe,14)
+    k.pole(0,-.248,0,.051,.046,skin,stone,10)
+  })
+  const grasp=part(body,[0,0,0],k=>{
+    k.ball(-.038,0,0,.036,.055,.049,skin,stone,10,7)
+    for(let j=0;j<4;j++){
+      const y=-.034+j*.022
+      k.bar([-.044,y,.017],[-.013,y,.043],.013,skin,stone,7)
+      k.bar([-.013,y,.043],[.024,y,.029],.013,skin,stone,7)
+      k.ball(.026,y,.023,.013,.011,.014,skin,stone,8,4)
     }
-    drape(left,right)
-    skirt.rotation.y=hat.rotation.z=0
-    limbs[1].arm.rotation.z=.277
-    const arm=limbs[0].arm
-    const u=-.09,v=-.923
-    grip.set(-.15+Math.cos(stroke)*u-Math.sin(stroke)*v,2.187,1.76+Math.sin(stroke)*u+Math.cos(stroke)*v)
-    grip.sub(root.position).applyAxisAngle(new Vector3(0,1,0),-root.rotation.y)
-      .sub(body.position).applyQuaternion(body.quaternion.clone().invert()).sub(arm.position)
-    arm.scale.y=clamp(grip.length()/.533,.86,1.21)
-    arm.quaternion.setFromUnitVectors(vertical,grip.normalize())
-    limbs[1].arm.rotation.x=.276-.05*power
-    carry.rotation.x=-.176;carry.rotation.z=-.234
+    k.bar([-.031,-.028,-.021],[.012,-.01,-.044],.018,0xd88d5c,stone,8,.014)
+  })
+  function rowing(on:boolean){
+    limbs[0].arm.visible=!on
+    upperSleeve.visible=fold.visible=grasp.visible=on
   }
-  return {root,scull,animate(w:Walker,t:number,hidden:boolean){
+  function scull(t:number,stroke:number,power:number){
+    rowing(true)
+    root.visible=true;root.position.set(...stern);root.rotation.y=quarter
+    const hips=sail.solve(t,stroke,power)
+    body.position.copy(sail.body)
+    body.quaternion.copy(sail.rotation)
+    upperSleeve.quaternion.setFromUnitVectors(down,limb.copy(sail.elbow).sub(sail.anchor).normalize())
+    fold.position.copy(sail.elbow)
+    fold.quaternion.setFromUnitVectors(down,limb.copy(sail.forearm).normalize())
+    grasp.position.copy(sail.palm)
+    grasp.quaternion.setFromUnitVectors(axis,sail.shaft)
+    hat.rotation.set(-.126+.076*stroke,0,.135*stroke)
+    skirt.rotation.set(-.039,.17*stroke,.11*stroke)
+    scarf.rotation.x=-.24-.33*power;scarf.rotation.z=-.184+.151*Math.sin(2.7*t)+stroke*.43
+    const brace=(s:number)=>({x:s*.132,y:0,z:s*.145,lift:0,pitch:0})
+    drape(limbs[0].place(hips,brace(-1)),limbs[1].place(hips,brace(1)))
+    limbs[1].arm.rotation.set(-.155-.077*power-.28*stroke,0,.379-.34*stroke)
+    carry.rotation.set(.188+.05*power+.18*stroke,0,-.355+.41*stroke)
+  }
+  function lamp(point:Vector3){
+    return carry.localToWorld(point.set(0,-.269,-.272))
+  }
+  return {root,scull,lamp,animate(w:Walker,t:number,hidden:boolean){
     root.visible=!hidden
+    rowing(false)
+    skirt.rotation.z=0
     body.position.x=0;limbs[0].arm.scale.y=1;limbs[0].arm.rotation.set(0,0,-.257)
     root.position.set(w.x,w.y,w.z)
     root.rotation.y=-w.face

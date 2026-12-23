@@ -147,6 +147,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
     }
     stage.add(glows)
     const char=traveller(sun.surface),flakes=weather()
+    const port=new Vector3(),starboard=new Vector3()
     const guide=trail(land)
     stage.add(char.root,flakes,guide.strip)
     const ray=new Raycaster(),vector=new Vector3(),tgt=new Vector3()
@@ -276,7 +277,11 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
         if(char.root.parent!==boat)boat.add(char.root)
         char.scull(time,u.stroke.value,v.power)
         fromBoat(camera,v,time)
-        u.hero.value.set(v.x,.46,v.z+1.12)
+        char.root.getWorldPosition(u.hero.value)
+        char.root.localToWorld(port.set(-.132,0,-.19))
+        char.root.localToWorld(starboard.set(.132,0,.1))
+        u.shoes.value.set(port.x,port.z,starboard.x,starboard.z)
+        u.pressure.value.set(1,1,port.y,starboard.y)
         yaw=v.yaw;pitch=v.pitch;settling=false
       }else{
         if(char.root.parent!==stage)stage.add(char.root)
@@ -327,6 +332,8 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
         }
         u.hero.value.set(w.x,w.y,w.z)
       }
+      if(char.root.visible)char.lamp(u.carried.value).sub(u.hero.value)
+      else u.carried.value.set(.12,.77,-.12)
       settling=settling||scale0!==lensScale||targetScale!==lensScale
       camera.updateMatrixWorld()
       u.clock.value=time

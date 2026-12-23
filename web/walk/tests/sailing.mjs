@@ -5,17 +5,22 @@ import {build} from 'esbuild'
 const out=await build({entryPoints:[fileURLToPath(new URL('../src/boat.ts',import.meta.url))],bundle:true,format:'esm',write:false})
 const {Skiff,docks,otherPier,followBoat}=await import('data:text/javascript;base64,'+Buffer.from(out.outputFiles[0].contents).toString('base64'))
 const boat=await readFile(new URL('../../walk-dist/art/boat.bin',import.meta.url))
+const tag=boat.readUInt32LE(),dual=tag>>>16===0x475a
+const offset=dual?12:8,count=dual?tag&65535:tag
+const far=dual?boat.readUInt32LE(8):0
+assert.equal(boat.byteLength,offset+10*count+2*(boat.readUInt32LE(4)+far))
+assert(count>20000&&(!dual||far>0))
 const points=[]
-for(let i=0;i<boat.readUInt32LE();i++){
-  const pos=[0,1,2].map(n=>boat.readInt16LE(8+i*10+2*n)/2000)
+for(let i=0;i<count;i++){
+  const pos=[0,1,2].map(n=>boat.readInt16LE(offset+i*10+2*n)/2000)
   points.push(pos)
-  if(boat[8+i*10+9]===10)for(const angle of [-.196,.196]){
+  if(boat[offset+i*10+9]===10)for(const angle of [-.196,.196]){
     const [x,y,z]=pos
     points.push([-.15+(x+.15)*Math.cos(angle)-(z-1.76)*Math.sin(angle),y,1.76+(x+.15)*Math.sin(angle)+(z-1.76)*Math.cos(angle)])
   }
 }
 // Envelope of the standing rower, including the hat and extended sleeve.
-for(const x of [-.3,.82])for(const z of [.59,1.64])points.push([x,3.031,z])
+for(const x of [-.43,.82])for(const z of [.59,1.72])points.push([x,3.058,z])
 let bank=Infinity,arch=Infinity,ticks=0,locations=0,rays=0,headroom=Infinity
 let least
 function optics(v){
