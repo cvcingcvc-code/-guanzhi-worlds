@@ -50,13 +50,13 @@ export const landmarks:Record<Land,Landmark[]> = {
 export const allPins=[...landmarks.river,...landmarks.snow]
 export function findPin(id:string) {return allPins.find(p=>p.id===id)}
 // Obstacles shared between construction, traversal, automatic routing and the map.
-export type Prop = {kind:'tree'|'lamp'|'basket'|'plum'|'table'|'stele'|'pillar'|'vessel'|'lion'|'rock'; x:number; z:number; r:number}
+export type Prop = {kind:'tree'|'lamp'|'basket'|'plum'|'table'|'stele'|'pillar'|'vessel'|'lion'|'rock'|'bamboo'; x:number; z:number; r:number}
 const object=(kind:Prop['kind'],x:number,z:number,r:number):Prop=>({kind,x,z,r})
 export const props: Record<Land,Prop[]> = {
   river:[
     ...[[-5.42,-13.6],[-5.16,4.9],[5.38,14.4],[5.39,-.8],[5.37,-18.6],[-5.7,21.3]].map(([x,z])=>object('tree',x,z,.45)),
     object('stele',8.93,-14.7,.86),object('basket',5.32,7.4,.59),
-    object('table',-13.06,3.12,1.05),
+    object('table',-13.06,3.12,1.05),object('bamboo',-9.277,7.102,.361),object('bamboo',-9.256,-.633,.361),
     ...[[-5.39,15.84],[-5.41,-7.81],[5.36,-8.4],[5.39,4.55],[-5.4,.02],[5.32,16.58]].map(([x,z])=>object('lamp',x,z,.28)),
     ...[[-9.9,.43],[-9.9,6.37],[-13.95,.43],[-13.95,6.37]].map(([x,z])=>object('pillar',x,z,.22))
   ],

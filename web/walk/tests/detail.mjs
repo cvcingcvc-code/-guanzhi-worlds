@@ -50,3 +50,11 @@ for(const [create,x,y,z] of [[riverStage,-7,3,13],[palaceStage,-1,3,12]]){
   assert(near<all/3&&far<near)
   console.log('OK structural draw order, bounds and visible triangles', {all:all/3,near,normal,small,far})
 }
+const limbs=new Kit(new MeshBasicMaterial())
+const o=eye.position.set(0,0,0)
+limbs.at(0,0,-3,Math.PI/4,()=>limbs.limb([-2,0,0],[2,0,0],.17,0,5,.127))
+const boom=limbs.safeReach(o,0,0,-1,6)
+assert(boom>1.9&&boom<2.4)
+assert.equal(limbs.safeReach(o,0,0,1,6),6)
+assert.equal(limbs.safeReach(o,0,0,-1,1.5),1.5)
+console.log('OK camera arm stops before a slanting branch',boom)

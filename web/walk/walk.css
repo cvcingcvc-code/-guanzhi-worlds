@@ -924,3 +924,9 @@ details a svg{width:15px}
 .quality span{color:#745233;font-size:14px}
 .quality button{padding-inline:4px;min-height:44px}
 #quality-info,#light-info{font-size:13px;line-height:1.65;color:#64523e;margin-top:9px}
+
+/* The gold/ink gradient changes discretely at a stop. Keep the paired ink
+   colour on the same frame, including on a long software-rendered frame. */
+.quick #act{transition:transform .14s var(--ease),box-shadow .17s}
+#act:active{transform:scale(.955)}
+#act.live:active{box-shadow:inset 0 0 0 3px #aa834966,0 3px 11px #10232223}

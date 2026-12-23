@@ -1,9 +1,10 @@
 import {
-  AdditiveBlending,BufferGeometry,CanvasTexture,Float32BufferAttribute,Group,
+  AdditiveBlending,CanvasTexture,Group,
   Material,Mesh,MeshBasicMaterial,PerspectiveCamera,PlaneGeometry,Points,Raycaster,
-  Scene,ShaderMaterial,Sprite,SpriteMaterial,SRGBColorSpace,Texture,Vector2,Vector3,WebGLRenderer
+  Scene,Sprite,SpriteMaterial,SRGBColorSpace,Texture,Vector2,Vector3,WebGLRenderer
 } from 'three'
-import {Kit,type Sign,seeded,studyModel} from './kit'
+import {weather} from './weather'
+import {Kit,type Sign,studyModel} from './kit'
 import {lighting,stream} from './light'
 import {pixelLimit,type Quality} from './quality'
 import {trail} from './trail'
@@ -59,33 +60,6 @@ function fromBoat(camera:PerspectiveCamera,v:Skiff,time:number){
   const {ex,ey,ez,x,y,z}=followBoat(v,camera.aspect,bob)
   camera.position.set(ex,ey,ez)
   camera.lookAt(x,y,z)
-}
-function weather(winter:boolean){
-  const g=new BufferGeometry(),r=seeded(53)
-  const positions=Float32Array.from({length:(winter?2270:205)*3},r)
-  g.setAttribute('position',new Float32BufferAttribute(positions,3))
-  const mat=new ShaderMaterial({
-    transparent:true,depthWrite:false,uniforms:{clock:{value:0},snow:{value:+winter},scale:{value:1}},
-    vertexShader:`uniform float clock,snow,scale;varying float alpha;
-    void main(){
-      float t=clock,p=position.x*453.;
-      vec3 v=position*vec3(37.,14.,47.)-vec3(18.5,0.,23.5);
-      v.x+=sin(t*.5+p)*.68;
-      v.z+=sin(t*.83+p*1.27)*.35;
-      if(snow>.5)v.y=mod(v.y-t*(.58+position.z*.88),14.);
-      else v.y=v.y*.35+.236*sin(t+p)+.526;
-      vec4 q=viewMatrix*vec4(v,1.);
-      gl_Position=projectionMatrix*q;
-      alpha=smoothstep(.8,2.,-q.z)*(1.-smoothstep(11.,26.,-q.z))*(snow>.5?.78:.34+.3*sin(t*1.86+p));
-      gl_PointSize=clamp((snow>.5?16.:23.)*scale/max(.3,-q.z),1.,8.);
-    }`,
-    fragmentShader:`varying float alpha;uniform float snow;void main(){
-      float d=distance(gl_PointCoord,vec2(.5));
-      gl_FragColor=vec4(mix(vec3(1.,.768,.321),vec3(.956,.976,1.),snow),alpha*(1.-smoothstep(.19,.5,d)));
-    }`
-  })
-  const p=new Points(g,mat);p.frustumCulled=false
-  return p
 }
 function free(scene:Scene){
   const materials=new Set<Material>()
@@ -158,7 +132,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,signal:Abort
       glows.add(spot)
     }
     stage.add(glows)
-    const char=traveller(sun.surface),flakes=weather(true)
+    const char=traveller(sun.surface),flakes=weather()
     const guide=trail(land)
     stage.add(char.root,flakes,guide.strip)
     const ray=new Raycaster(),vector=new Vector3(),tgt=new Vector3()
@@ -244,8 +218,17 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,signal:Abort
       u.stroke.value=v?Math.sin(v.phase)*v.power*.19:0
       boat.position.set(pos.x,-.617+.024*Math.sin(time*1.57),pos.z)
       boat.rotation.set(0,-(v?.course||0),.012*Math.sin(time*1.38),'YXZ')
-      flakes.geometry.setDrawRange(0,winter||aft?2270:205)
-      flakes.material.uniforms.snow.value=+(winter||aft)
+      const shower=!winter&&!aft&&(hour==='scene'||hour==='dawn')
+      const density=low&&wasMoving?.42:1
+      const weather=flakes.material.uniforms
+      const count=winter||aft?2270:shower?1126:hour==='night'?137:0
+      flakes.geometry.setDrawRange(0,Math.round(count*density))
+      weather.snow.value=+(winter||aft)
+      weather.court.value=+winter
+      u.snowfall.value=+aft
+      u.shower.value=weather.shower.value=+(shower&&!reduced.matches)
+      if(shower&&reduced.matches)flakes.geometry.setDrawRange(0,0)
+      u.way.value=v&&v.speed<0?-1:1
       if(v){
         if(char.root.parent!==boat)boat.add(char.root)
         char.scull(time,u.stroke.value,v.power)
@@ -275,8 +258,8 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,signal:Abort
         const dx=-fwdX*Math.cos(pitch),dy=Math.sin(pitch),dz=-fwdZ*Math.cos(pitch)
         const shoulder=(portrait?tea?.39:.49:tea?.55:.65)*frameBlend+(portrait?.52:.65)*trailBlend
         tgt.set(w.x+shoulder*Math.cos(yaw),w.y+(winter?1.611:1.488)+(bell?.13:-.12)*frameBlend,w.z+shoulder*Math.sin(yaw))
-        let clear=reach
-        for(let t=.15;t<=reach;t+=.12){
+        let clear=kit.safeReach(tgt,dx,dy,dz,reach)
+        for(let t=.15;t<=clear;t+=.12){
           const x=tgt.x+dx*t,z=tgt.z+dz*t,y=tgt.y+dy*t
           if(!cameraClear(land,x,y,z)){
             clear=Math.max(.01,t-.21);break

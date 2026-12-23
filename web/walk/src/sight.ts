@@ -30,7 +30,7 @@ function mass(land:Land,x:number,y:number,z:number,margin:number){
 type Obstacle={x:number;z:number;top:number;r:number;bottom?:number}
 const furniture:Record<Land,Obstacle[]>={snow:[],river:[]}
 const sizes={
-  lamp:[2.38,.39],tree:[3.71,.247],plum:[3.27,.218],pillar:[4.68,.275],
+  bamboo:[1.56,.31],lamp:[2.38,.39],tree:[3.71,.247],plum:[3.27,.218],pillar:[4.68,.275],
   basket:[1.16,.4],table:[.96,.58],vessel:[1.86,.599],
   lion:[1.95,.66],rock:[1.28,.7],stele:[2.36,.46]
 }

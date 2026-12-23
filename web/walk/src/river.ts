@@ -2,6 +2,7 @@ import {Kit,type V,roof,stone,copper,wood,plaster,wet,tint} from './kit'
 import {timber,dark,brass,ink,tiles,lattice,standingLamp,lantern,teaTable,basket} from './craft'
 import {props,bridges,bridgeHeight,bank} from './places'
 import {teaRoom,bracket} from './joinery'
+import {screenBamboo,shallows} from './garden'
 import {tree,distantPines} from './trees'
 
 function bridge(k:Kit,major:boolean){
@@ -172,6 +173,7 @@ export function riverStage(k:Kit){
       if(o.kind==='tree')tree(k,false,.89+k.random()*.33)
       if(o.kind==='lamp')standingLamp(k,0,0,0,false)
       if(o.kind==='basket')basket(k)
+      if(o.kind==='bamboo')screenBamboo(k)
       if(o.kind==='table')teaTable(k,'teapot')
       if(o.kind==='stele'){
         k.box(0,.16,0,1.28,.32,.79,0x695f53)
@@ -183,6 +185,10 @@ export function riverStage(k:Kit){
     })
     if(o.kind==='tree'||o.kind==='table')k.finish()
   }
+  for(const [x,z] of [[-4.427,5.81],[4.449,-.81],[4.46,10.88],[-4.393,-9.4]]){
+    shallows(k,x,z)
+  }
+  k.finish()
   for(const [x,z] of [[-4.87,8.33],[-4.91,13.17],[4.91,7.65],[4.79,9.29],[4.822,-14.021],[4.823,-18.22]])k.pole(x,-.15,z,1.3,.085,timber)
   for(const a of [-1,1]){
     const z=a<0?8.33:-17.99

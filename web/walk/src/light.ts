@@ -52,6 +52,9 @@ uniform float evening;
 uniform float morning;
 uniform vec3 ferry;
 uniform float rowing;
+uniform float way;
+uniform float shower;
+uniform float snowfall;
 varying vec3 wp;
 float air(float d){
   return min(.98,1.-exp(-pow(max(d-3.,0.)*(.023-.006*winter),1.63)));
@@ -66,11 +69,13 @@ varying vec3 wp,norm,c;
 varying float surface;
 uniform float clock;
 uniform float stroke;
+uniform float snowfall;
 void main(){
   c=ink.rgb;
   float paint=floor(ink.a*255.+.5);
   float tether=floor(paint/16.);
   surface=paint-16.*tether;
+  if(paint>=248.)tether=0.;
   norm=normalize(mat3(modelMatrix)*normal);
   vec3 localPosition=position;
   if(abs(surface-10.)<.5){
@@ -89,6 +94,20 @@ void main(){
     float weight=1.-smoothstep(2.2,5.47,p.y);
     float a=sin(clock*1.19+.32*p.z+.54*p.x+.73*p.y);
     p.xz+=vec2(.139*a,.077*sin(.63*p.y+clock*.91+p.z))*(.18+weight);
+    surface=4.;
+    c=mix(c,c*vec3(.697,.637,.75),snowfall);
+  }
+  if(paint==249.||paint==250.){
+    if(snowfall>.5){
+      gl_Position=vec4(4.,4.,4.,1.);
+      return;
+    }
+    p.y+=.013*sin(clock*2.31+p.z*2.81+p.x*1.202);
+    p.z+=.023*sin(clock*1.47+p.x);
+    surface=paint==249.?4.:11.;
+  }
+  if(paint==251.){
+    p.xz+=.029*vec2(sin(clock*1.73+.72*p.y+p.z),cos(clock*1.42+p.x+.41*p.y));
     surface=4.;
   }
   wp=p.xyz;
@@ -287,7 +306,7 @@ export function lighting(land:Land,small:boolean){
   ortho.lookAt(0,0,0);ortho.updateMatrixWorld()
   const field=illumination(land)
   const uniforms={
-    evening:{value:0},morning:{value:0},night:{value:0},ferry:{value:new Vector3(-3.38,11.62,0)},rowing:{value:0},stroke:{value:0},
+    evening:{value:0},morning:{value:0},night:{value:0},way:{value:1},shower:{value:0},snowfall:{value:0},ferry:{value:new Vector3(-3.38,11.62,0)},rowing:{value:0},stroke:{value:0},
     grain:{value:grain},clock:{value:0},winter:{value:+winter},
     sun:{value:sun},haze:{value:winter?new Vector3(.67,.763,.842):new Vector3(.586,.699,.711)},
     shade:{value:target.depthTexture},texel:{value:1/target.width},shadowOn:{value:1},
@@ -348,6 +367,14 @@ void main(){
   vec2 ripple=texture2D(grain,st*vec2(.051,.207)+vec2(t*.26,t)).rg;
   ripple+=texture2D(grain,st*vec2(.087,.362)-vec2(t*.46,t*.61)).gb*.43;
   ripple=(ripple-.715)*vec2(.116,.179);
+  if(shower>.5){
+    vec2 q=(st+.32)*.894,cell=floor(q);
+    float seed=hash(cell);
+    float age=fract(seed+clock*(.659+.24*seed));
+    vec2 r=fract(q)-vec2(.32+.35*seed,.31+.36*hash(cell.yx+9.));
+    float wave=length(r)-age*.347;
+    ripple+=.169*r*exp(-abs(wave)*62.)*sin(141.*wave)*(1.-age);
+  }
   vec2 uv=clamp(pos+ripple*clamp(13./d,.32,1.),.003,.997);
   vec3 ref=texture2D(river,uv).rgb;
   float fres=.37+.49*pow(1.-max(0.,v.y),3.);
@@ -364,7 +391,11 @@ void main(){
   vec2 hull=transpose(rot)*(wp.xz-ferry.xy);
   float edge=abs(hull.x)-(.83+smoothstep(.12,6.5,abs(hull.y))*1.6);
   float froth=exp(-4.64*abs(edge+ripple.x*4.))*(1.-smoothstep(2.,7.9,abs(hull.y)))*rowing;
-  c+=vec3(.221,.341,.369)*froth;
+  float wake=hull.y*way;
+  float rear=smoothstep(1.71,4.,wake)*(1.-smoothstep(5.,9.55,wake));
+  float flank=abs(hull.x)-(.41+wake*.265+ripple.x*1.59);
+  float rings=exp(-abs(flank)*2.7)*max(0.,cos(flank*14.-clock*4.6));
+  c+=vec3(.224,.342,.352)*(froth+rear*rowing*rings*.66);
   c+=vec3(.239,.335,.357)*night*pow(max(0.,1.-abs(wp.x+st.y*.046+ripple.x*25.)*.326),4.)*smoothstep(2.,14.,d);
   gl_FragColor=vec4(mix(c,mix(haze,vec3(.117,.197,.253),night),air(d)*.62),1.);
 }`

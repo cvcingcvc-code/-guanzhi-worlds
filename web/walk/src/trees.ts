@@ -54,8 +54,8 @@ export function tree(k:Kit,plum=false,scale=1,bloom=false){
   const lean=plum?.44:.71
   const end:V=[lean,scale*2.93,.07]
   const crook:V=[.06,1.58*scale,.23]
-  k.bar([0,-.08,0],crook,.276,bark,wood,10,.196)
-  k.bar(crook,end,.199,bark,wood,9,.12)
+  k.limb([0,-.08,0],crook,.276,bark,10,.196)
+  k.limb(crook,end,.199,bark,9,.12)
   for(let i=0;i<5;i++){
     const a=i*TAU/5
     k.bar([0,.69,0],[Math.cos(a)*.44,-.038,Math.sin(a)*.44],.175,0x473529,wood,6,.087)
@@ -66,8 +66,8 @@ export function tree(k:Kit,plum=false,scale=1,bloom=false){
     const base=i%2?end:mix(crook,end,r())
     const b:V=[lean+length*.65*Math.sin(a),base[1]+.34+r(),length*.66*Math.cos(a)]
     const tip:V=[lean+length*Math.sin(a),b[1]+.43+r()*.96,length*Math.cos(a)]
-    k.bar(base,b,.119,bark,wood,6,.076)
-    k.bar(b,tip,.078,bark,wood,5,.025)
+    k.limb(base,b,.119,bark,6,.076)
+    k.limb(b,tip,.078,bark,5,.025)
     if(plum)k.bar([b[0],b[1]+.055,b[2]],[tip[0],tip[1]+.012,tip[2]],.042,frost,snow,4,.015)
     for(let j=0;j<4;j++){
       const from=mix(b,tip,j/4),q=a+r()*2.2-1.1

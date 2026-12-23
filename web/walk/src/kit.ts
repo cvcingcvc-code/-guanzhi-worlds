@@ -56,6 +56,34 @@ export class Kit {
     body()
     this.suspension=undefined
   }
+  private limbs:{a:V;axis:V;len2:number;r:number}[]=[]
+  limb(a:V,b:V,r:number,c:number,n:number,r2:number){
+    const start=this.world(...a),end=this.world(...b)
+    const axis=end.map((v,i)=>v-start[i]) as V
+    this.limbs.push({a:start,axis,len2:axis.reduce((t,v)=>t+v*v,0),r})
+    this.bar(a,b,r,c,wood,n,r2)
+  }
+  // The point on each large branch closest to the boom in 3D. Ease the camera
+  // in before contact, including branches at an angle to the trunk.
+  safeReach(o:Vector3,dx:number,dy:number,dz:number,length:number){
+    let reach=length
+    for(const {a,axis,len2,r} of this.limbs){
+      const x=a[0]-o.x,y=a[1]-o.y,z=a[2]-o.z
+      if(Math.abs(x)>length+4||Math.abs(z)>length+4)continue
+      const u=axis[0],v=axis[1],w=axis[2]
+      const start=x*dx+y*dy+z*dz,along=u*dx+v*dy+w*dz
+      if(Math.max(start,start+along)<.54||Math.min(start,start+along)>length+1.18)continue
+      const f=clamp((start*along-x*u-y*v-z*w)/Math.max(.00001,len2-along*along),0,1)
+      const at=start+along*f
+      if(at<.35||at>=reach+.71)continue
+      const d2=(x+u*f)**2+(y+v*f)**2+(z+w*f)**2-at*at
+      if(d2>(1.14+r)**2)continue
+      const edge=clamp((Math.sqrt(Math.max(0,d2))-r-.494)/.646,0,1)
+      const offset=Math.max(.21,at-.757)
+      reach=Math.min(reach,offset+(length-offset)*edge*edge*(3-2*edge))
+    }
+    return reach
+  }
   private origin:V=[0,0,0]
   private ca=1
   private sa=0

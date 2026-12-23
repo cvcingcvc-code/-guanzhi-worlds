@@ -673,6 +673,7 @@ sheet.addEventListener('click',e=>{
 })
 document.addEventListener('fullscreenchange',()=>{if(knownDialog==='options')panel('options');needsDraw=true})
 window.addEventListener('resize',()=>{needsDraw=true})
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',()=>{needsDraw=true})
 window.addEventListener('pagehide',()=>{persist();input.reset()})
 document.addEventListener('visibilitychange',()=>setPaused(paused))
 if(window.parent!==window&&typeof IntersectionObserver!=='undefined'){
