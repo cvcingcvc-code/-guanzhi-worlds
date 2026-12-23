@@ -914,3 +914,10 @@ details a svg{width:15px}
 @media (max-height:480px){#lens-scale{bottom:var(--bottom)}}
 @media (max-width:360px){.look-actions{gap:6px}.look-actions button.secondary{font-size:13px;padding:8px}}
 @media (prefers-reduced-motion:no-preference){#restore{animation:quiet-fade .2s ease-out}@keyframes quiet-fade{from{opacity:0}}}
+
+.quality{border-block:1px solid #a2875b42;padding:10px 0 12px}
+.quality>div{display:flex;align-items:center;gap:5px}
+.quality b{font:600 16px var(--serif);margin-right:clamp(4px,4vw,36px)}
+.quality button{font-size:15px;flex:1;min-height:42px;border-radius:6px;background:#98826912}
+.quality [aria-pressed=true]{color:var(--light);background:#244d44}
+#quality-info{font-size:13px;line-height:1.65;color:#64523e;margin-top:9px}

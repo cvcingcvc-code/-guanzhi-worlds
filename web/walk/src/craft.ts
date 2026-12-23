@@ -9,14 +9,18 @@ export function lantern(k:Kit,x:number,y:number,z:number,r=.23,royal=false){
   for(const sign of [-1,1]){
     k.pole(x,y+sign*r*1.24-r*.1,z,r*.2,r*.64,dark,wood,10)
     k.pole(x,y+sign*r*1.21-r*.04,z,r*.08,r*.66,brass,copper,10)
-    for(let j=1;j<=3;j++){
-      const t=j*.26
-      k.pole(x,y+sign*r*t,z,r*.046,r*(j===3?.95:1.01),0xc95225,fire,12)
-    }
+    k.detail(2,()=>{
+      for(let j=1;j<=3;j++){
+        const t=j*.26
+        // Racings are hoops. End discs inside the paper would never be visible.
+        const hoop=r*(j===3?.95:1.01)
+        k.lathe(x,y+sign*r*t,z,[[0,hoop],[r*.033,hoop]],0xb55221,fire,12)
+      }
+    })
   }
   for(let j=0;j<8;j++){
     const a=j*TAU/8,px=x+Math.sin(a)*r,pz=z+Math.cos(a)*r
-    k.bar([px,y-r*.8,pz],[px,y+r*.8,pz],r*.023,0x933515,wood,4)
+    k.detail(1,()=>k.bar([px,y-r*.8,pz],[px,y+r*.8,pz],r*.023,0x933515,wood,4))
   }
   k.pole(x,y-2.3*r,z,.96*r,r*.14,0xbb3320,robeInk,5,r*.08)
   k.glow(x,y,z,r*9)
@@ -72,16 +76,19 @@ export function tiles(k:Kit,base:number,w:number,d:number,h:number,imperial=fals
         k.quad(p(a,q),p(b,q),p(b,v),p(a,v),c,imperial?snow:roof)
         if(detail&&(!imperial||j===steps-1)){
           const bump=imperial?.065:.052
-          k.quad(p(a,q),p(a+.009,q,bump),p(a+.009,v,bump),p(a,v),tint(edge,1.25),roof)
-          k.quad(p(a+.009,q,bump),p(a+.017,q),p(a+.017,v),p(a+.009,v,bump),edge,roof)
+          const lip=Math.min(.024,1.59/count)
+          k.detail(1,()=>{
+            k.quad(p(a,q),p(a+lip*.5,q,bump),p(a+lip*.5,v,bump),p(a,v),tint(edge,1.25),roof)
+            k.quad(p(a+lip*.5,q,bump),p(a+lip,q),p(a+lip,v),p(a+lip*.5,v,bump),edge,roof)
+          })
         }
       }
       k.quad(p(a,1,-.2),p(b,1,-.2),p(b,1,.005),p(a,1,.005),edge,wood)
       k.quad(p(a,1,-.21),p(b,1,-.21),p(b,.34,-.22),p(a,.34,-.22),dark,wood)
       if(detail){
         const e=p(a,1,-.05)
-        k.bar([e[0],e[1],e[2]],[e[0],e[1],e[2]+sign*.085],.076,edge,roof,6)
-        k.tri([e[0]-.052,e[1],e[2]+sign*.086],[e[0]+.052,e[1],e[2]+sign*.086],[e[0],e[1]-.145,e[2]+sign*.086],tint(edge,1.34),copper)
+        k.detail(1,()=>k.bar([e[0],e[1],e[2]],[e[0],e[1],e[2]+sign*.085],.076,edge,roof,6))
+        k.detail(1,()=>k.tri([e[0]-.052,e[1],e[2]+sign*.086],[e[0]+.052,e[1],e[2]+sign*.086],[e[0],e[1]-.145,e[2]+sign*.086],tint(edge,1.34),copper))
       }
     }
     for(const u of [-1,1]){
@@ -108,9 +115,14 @@ export function lattice(k:Kit,x:number,y:number,z:number,w:number,h:number,lit:b
   const n=simple?4:Math.max(4,Math.round(w/.16))
   for(let i=1;i<n;i++){
     const bx=x+(i/n-.5)*w
-    k.box(bx,y,z+.082,i*2===n?.062:.028,h,.034,c,wood)
+    if(i%2)k.detail(1,()=>k.box(bx,y,z+.082,.028,h,.034,c,wood))
+    else k.box(bx,y,z+.082,i*2===n?.062:.034,h,.034,c,wood)
   }
-  for(const jig of simple?[-.32,.32]:[-.356,-.265,0,.265,.356])k.box(x,y+jig*h,z+.085,w,.033,.04,c,wood)
+  for(const jig of simple?[-.32,.32]:[-.356,-.265,0,.265,.356]){
+    const band=()=>k.box(x,y+jig*h,z+.085,w,.033,.04,c,wood)
+    if(Math.abs(jig)===.265)k.detail(1,band)
+    else band()
+  }
   for(const a of [-1,1])k.box(x,y+a*h*.5,z,w+.15,.068,.24,dark,wood)
   if(lit&&!simple)k.glow(x,y,z+.16,w*1.5,0xe46f23)
 }

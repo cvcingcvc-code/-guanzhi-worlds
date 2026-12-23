@@ -1,4 +1,4 @@
-import {BufferGeometry,Float32BufferAttribute,Uint8BufferAttribute,Mesh,Group,Material,Vector3} from 'three'
+import {BufferGeometry,BufferAttribute,Frustum,Matrix4,type PerspectiveCamera,Float32BufferAttribute,Uint8BufferAttribute,Mesh,Group,Material,Vector3} from 'three'
 import {TAU,clamp} from './places'
 export type V=[number,number,number]
 export const stone=0,wood=1,fire=2,snow=3,leaf=4,robe=5,plaster=6,roof=7,copper=8,wet=9,petal=11
@@ -15,7 +15,34 @@ export type Glow={position:V;scale:number;color:number}
 export class Kit {
   private pos:number[]=[]
   private ink:number[]=[]
-  private idx:number[]=[]
+  private layers:number[][]=[[],[],[]]
+  private tier=0
+  private get idx(){return this.layers[this.tier]}
+  private batches:{mesh:Mesh;mid:number;far:number;all:number;level:number}[]=[]
+  private frustum=new Frustum()
+  private vp=new Matrix4()
+  // Keep structural surfaces in the first segment of one index buffer.
+  // More distant batches omit only explicitly authored trim, never walls.
+  detail(level:1|2,body:()=>void){
+    const old=this.tier
+    this.tier=Math.max(level,old)
+    body();this.tier=old
+  }
+  focus(camera:PerspectiveCamera,detail:number,mirror=false){
+    const frustum=this.frustum.setFromProjectionMatrix(this.vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
+    const k=detail*camera.zoom*(mirror?.46:1)
+    for(const batch of this.batches){
+      const {mesh,mid,far,all}=batch,g=mesh.geometry
+      const box=g.boundingBox!
+      mesh.visible=frustum.intersectsBox(box)
+      if(!mesh.visible)continue
+      const meters=box.distanceToPoint(camera.position)
+      // Hysteresis prevents small motions on a threshold from flickering.
+      const last=batch.level,level=meters<(last===2?11:9.6)*k?2:meters<(last>=1?23:20)*k?1:0
+      if(!mirror)batch.level=level
+      g.setDrawRange(0,level===2?all:level===1?mid:far)
+    }
+  }
   private origin:V=[0,0,0]
   private ca=1
   private sa=0
@@ -105,21 +132,30 @@ export class Kit {
     }
   }
   finish(){
-    if(!this.idx.length)return
+    const [solid,trim,fine]=this.layers
+    const far=solid.length,mid=far+trim.length,all=mid+fine.length
+    if(!all)return
     const g=new BufferGeometry()
     g.setAttribute('position',new Float32BufferAttribute(this.pos,3))
     g.setAttribute('ink',new Uint8BufferAttribute(this.ink,4,true))
-    g.setIndex(this.idx)
-    g.computeVertexNormals();g.computeBoundingSphere()
-    this.group.add(new Mesh(g,this.material))
-    this.pos=[];this.idx=[];this.ink=[]
+    const index=this.pos.length/3>=65535?new Uint32Array(all):new Uint16Array(all)
+    index.set(solid);index.set(trim,far);index.set(fine,mid)
+    g.setIndex(new BufferAttribute(index,1))
+    g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere()
+    const mesh=new Mesh(g,this.material)
+    this.group.add(mesh);this.batches.push({mesh,mid,far,all,level:2})
+    this.pos=[];this.layers=[[],[],[]];this.ink=[]
   }
 }
 
+const studyCache=new Map<string,ArrayBuffer>()
 export async function studyModel(name:'boat'|'bay',material:Material,signal:AbortSignal){
-  const r=await fetch('./art/'+name+'.bin',{signal})
-  if(!r.ok)throw Error('Study model unavailable')
-  const data=await r.arrayBuffer()
+  let data=studyCache.get(name)
+  if(!data){
+    const r=await fetch('./art/'+name+'.bin',{signal})
+    if(!r.ok)throw Error('Study model unavailable')
+    data=await r.arrayBuffer()
+  }
   const dv=new DataView(data)
   const n=dv.getUint32(0,true),len=dv.getUint32(4,true)
   if(n>65535||!n||len%3||8+10*n+len*2!==data.byteLength)throw Error('Invalid model')
@@ -132,7 +168,10 @@ export async function studyModel(name:'boat'|'bay',material:Material,signal:Abor
   const g=new BufferGeometry()
   g.setAttribute('position',new Float32BufferAttribute(xyz,3))
   g.setAttribute('ink',new Uint8BufferAttribute(ink,4,true))
-  g.setIndex(Array.from(new Uint16Array(data,8+n*10,len)))
+  const indices=new Uint16Array(data,8+n*10,len)
+  for(const idx of indices)if(idx>=n)throw Error('Index outside model')
+  g.setIndex(new BufferAttribute(indices,1))
   g.computeVertexNormals()
+  if(!signal.aborted)studyCache.set(name,data)
   return new Mesh(g,material)
 }

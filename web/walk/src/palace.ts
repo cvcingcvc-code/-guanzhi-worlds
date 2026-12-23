@@ -1,6 +1,7 @@
 import {Kit, type V, stone,wood,copper,snow,wet,tint} from './kit'
 import {props,court,stoneHeight,findPin} from './places'
 import {brass,red,jade,frost,marble,tiles,lattice,standingLamp,teaTable,lantern} from './craft'
+import {bracket} from './joinery'
 import {tree,distantPines} from './trees'
 
 function baluster(k:Kit,x:number,y:number,z:number){
@@ -31,15 +32,41 @@ function wing(k:Kit,w:number,h:number,segments:number,lit:boolean,main=false){
   for(let i=0;i<segments;i++){
     const x=(i+.5)*step-w/2
     column(k,x-step*.5,.036,h,main?.37:.24)
+    k.detail(1,()=>bracket(k,x-step*.5,h+.173,.232,true,main?1.09:.87))
     for(const side of [-1,1]){
       lattice(k,x+side*.225*step,h*.538,-.371,.397*step,h*.548,lit&&i%3!==0,true,!main)
-      k.box(x+side*.225*step,.61,-.32,.399*step,.85,.093,0x71251d,wood)
+      const mid=x+side*.225*step
+      k.box(mid,.61,-.32,.399*step,.85,.093,0x71251d,wood)
+      k.detail(1,()=>{
+        k.box(mid,.614,-.256,.343*step,.658,.067,0x8b3022,wood)
+        for(const d of [-1,1]){
+          k.box(mid,.619+.361*d,-.208,.371*step,.058,.056,0x59221a,wood)
+          k.box(mid+.187*step*d,.617,-.216,.059,.773,.055,0x59221a,wood)
+        }
+        k.box(mid,1.16,-.217,.395*step,.085,.076,0x922e1f,wood)
+      })
     }
     k.box(x,h+.09,.354,step*.63,.31,.064,0x165552)
     k.ball(x,h+.115,.405,.113,.121,.051,brass,copper,6,3)
     if(i%2===0||main)lantern(k,x,h-.723,.89,main?.332:.258,true)
   }
   column(k,w/2,.036,h,main?.37:.24)
+  k.detail(1,()=>bracket(k,w/2,h+.173,.232,true,main?1.09:.87))
+  k.detail(2,()=>{
+    for(let i=0;i<segments;i++){
+      const x=(i+.5)*step-w/2
+      for(const a of [-1,1]){
+        const grip=x+a*.071*step
+        k.box(grip,1.092,-.174,.182,.221,.058,0x9c6635,copper)
+        for(const d of [-1,1])k.ball(grip,1.09+.086*d,-.138,.019,.019,.021,brass,copper,6,3)
+        k.ball(grip,1.06,-.115,.057,.046,.052,brass,copper)
+        for(let m=0;m<10;m++){
+          const hand=(j:number):V=>[grip+.076*Math.sin(j*Math.PI*.2),.993+.076*Math.cos(j*Math.PI*.2),-.084]
+          k.bar(hand(m),hand(m+1),.013,0xb59751,copper,5)
+        }
+      }
+    }
+  })
   k.box(0,h+.285,0,w+.69,.51,1.43,0x194448,wood)
   for(const a of [0,.44,.53])k.box(0,h+a,.735,w+.83,.065,.064,brass,copper)
   k.at(0,0,-1.671,0,()=>tiles(k,h+.58,w+3.1,7.15,main?2.83:1.765,true,1))
@@ -147,7 +174,7 @@ export function palaceStage(k:Kit){
         k.ball(0,.952,0,.633,.323,.46,frost,snow,6,4)
       }
     })
-    if(o.kind==='plum')k.finish()
+    if(o.kind==='plum'||o.kind==='vessel'||o.kind==='table')k.finish()
   }
   k.finish()
 }

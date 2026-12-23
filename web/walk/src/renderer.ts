@@ -5,6 +5,7 @@ import {
 } from 'three'
 import {Kit,type Sign,seeded,studyModel} from './kit'
 import {lighting,stream} from './light'
+import {pixelLimit,type Quality} from './quality'
 import {trail} from './trail'
 import {traveller} from './wanderer'
 import {followBoat,docks,type Pier,type Skiff} from './boat'
@@ -106,7 +107,7 @@ function inside(land:Land,x:number,y:number,z:number){
   if(Math.abs(x)<5.43&&bridges.some(b=>Math.abs(z-b)<1.78)&&y<floor(land,x,z)+.89)return false
   return y>.92
 }
-export async function createView(canvas:HTMLCanvasElement,land:Land,signal:AbortSignal){
+export async function createView(canvas:HTMLCanvasElement,land:Land,signal:AbortSignal,quality:Quality='auto'){
   const winter=land==='snow',small=canvas.clientWidth<850||Math.min(screen.width,screen.height)<800
   const context=canvas.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance'})
   if(!context)throw Error('WebGL 2 unavailable')
@@ -169,10 +170,23 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,signal:Abort
     let yaw0=10,pitch0=10,lastMirror=-1,frame=0,lastX=0,lastZ=0
     const reduced=matchMedia('(prefers-reduced-motion: reduce)')
     let slow=0,fast=0,low=false,late=0,wasMoving=false,restored=false,idle=0
+    const detail=()=>quality==='fine'?1.34:quality==='smooth'?.71:low&&wasMoving?.78:1
+    const reflected=(eye:PerspectiveCamera)=>kit.focus(eye,detail(),true)
+    function setQuality(q:Quality){
+      quality=q;canvas.dataset.quality=quality
+      slow=fast=frame=late=0
+      low=q==='smooth'
+      ratio=low?.78:1
+      lastMirror=-1;restored=false
+      if(width)resolution(true)
+    }
+    setQuality(quality)
     function resolution(full=false){
-      const px=Math.min(devicePixelRatio||1,1.7,Math.sqrt((small?1100000:2180000)/(width*height)))
+      const px=pixelLimit(quality,small,width,height,devicePixelRatio)
       currentPixel=Math.max(.42,px*(full?1:ratio))
-      renderer.setPixelRatio(currentPixel);renderer.setSize(width,height,false)
+      if(renderer.getPixelRatio()!==currentPixel)renderer.setPixelRatio(currentPixel)
+      if(canvas.width!==Math.floor(width*currentPixel)||canvas.height!==Math.floor(height*currentPixel))
+        renderer.setSize(width,height,false)
       flakes.material.uniforms.scale.value=height*currentPixel/680
     }
     function resize(){
@@ -185,22 +199,22 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,signal:Abort
     const draw=(w:Walker,dt:number,still=false,v?:Skiff,pier:Pier='boat',moving=false)=>{
       if(width!==canvas.clientWidth||height!==canvas.clientHeight)resize()
       if(!still&&!reduced.matches)time+=Math.min(dt,.1)
-      if(!still&&moving&&wasMoving&&dt>0){
+      if(!still&&moving&&wasMoving&&dt>0&&quality!=='fine'){
         // Idle animation is intentionally capped at 20 Hz. Only sample continuous
         // input when adapting quality so that the cap, menus and pauses are not GPU stalls.
         if(dt>.046)slow++;else if(dt<.022)fast++
         late=dt>.115?late+1:0
-        if(late===3&&ratio>.62){ratio=.62;low=true;resolution()}
+        if(late===3&&ratio>.62){ratio=quality==='smooth'?.5:.62;low=true;resolution()}
         if(++frame%55===0){
           if(slow>22&&ratio>.54){ratio=Math.max(.53,ratio-.16);resolution()}
           else if(fast>47&&ratio<1){ratio=Math.min(1,ratio+.07);resolution()}
-          low=ratio<.74;fast=slow=0
+          low=ratio<.74||quality==='smooth';fast=slow=0
         }
       }
       // Movement may temporarily lower resolution on slower devices. Never leave a
       // settled composition at the walking resolution just because snow is falling.
       idle=moving?0:idle+dt
-      if(moving&&restored){restored=false;resolution()}
+      if(moving&&(restored||!wasMoving&&ratio<1)){restored=false;resolution()}
       if(!moving&&!restored&&ratio<1&&(reduced.matches||idle>=.64)){
         restored=true;resolution(true);lastMirror=-1
       }
@@ -280,10 +294,11 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,signal:Abort
         const focal=v||w
         const moved=Math.abs(yaw-yaw0)+Math.abs(pitch-pitch0)+.12*(Math.abs(focal.x-lastX)+Math.abs(focal.z-lastZ))
         if(lastMirror<0||moved>(low?.108:.043)||time-lastMirror>(low?.51:.16)){
-          flakes.visible=false;river.draw(renderer,stage,camera);flakes.visible=true
+          flakes.visible=false;river.draw(renderer,stage,camera,reflected);flakes.visible=true
           yaw0=yaw;pitch0=pitch;lastMirror=time;lastX=focal.x;lastZ=focal.z
         }
       }
+      kit.focus(camera,detail())
       if(!v)guide.follow(w,w.route,time)
       renderer.render(stage,camera)
     }
@@ -313,9 +328,10 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,signal:Abort
         }
         if(river){
           flakes.visible=false
-          river.draw(renderer,stage,lens)
+          river.draw(renderer,stage,lens,reflected)
           flakes.visible=rain
         }
+        kit.focus(lens,Math.max(1.15,detail()))
         renderer.render(stage,lens)
         if(!expose)return
         const image=document.createElement('canvas'),rx=canvas.width/width,ry=canvas.height/height
@@ -348,7 +364,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,signal:Abort
         if(h<floor(land,a,b)&&walkable(land,a,b))return {x:a,z:b}
       }
     }
-    return {dolly,draw,project,ground,dispose,resize,photograph,figureVisible:()=>char.root.visible,settling:()=>settling,animating:()=>!reduced.matches||settling,
+    return {setQuality,dolly,draw,project,ground,dispose,resize,photograph,figureVisible:()=>char.root.visible,settling:()=>settling,animating:()=>!reduced.matches||settling,
       idleInterval:()=>low&&!settling&&!reduced.matches?86:50}
   }catch(err){dispose();throw err}
 }

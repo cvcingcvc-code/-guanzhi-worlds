@@ -85,8 +85,15 @@ try{
       await page.frameLocator('iframe').locator('#game[data-view="3d"]').waitFor({timeout:90000})
       await frame('embed')
     }else{
-      for(const target of stage.split(',')){
-        if(target==='river'||target==='snow')await start(target)
+      // Visit both openings before any stops. Saves intentionally restore the last
+      // walk position, which is not the opening if a stop was visited first.
+      const goals=stage.split(',')
+      const opening=id=>id==='river'||id==='snow'
+      for(const target of [...new Set(goals.filter(opening)),...goals.filter(id=>!opening(id))]){
+        if(opening(target)){
+          await start(target)
+          await wait('#game[data-near='+(target==='river'?'boat':'law')+']')
+        }
         else if(target==='night'||target==='bridge'){
           await start('river','boat');await tap('#board');await wait('.sailing[data-boat=boat]')
           if(target==='bridge'){await tap('#act');await wait('.sailing[data-boat=bridge]')}

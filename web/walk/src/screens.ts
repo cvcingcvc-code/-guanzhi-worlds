@@ -1,3 +1,4 @@
+import {type Quality,qualityLabels} from './quality'
 import {type Land,type Landmark,lands,landmarks,nearPin} from './places'
 import {type Walker,path,walkingMetres} from './navigation'
 import {Progress} from './progress'
@@ -133,10 +134,18 @@ export function story(pin:Landmark,p:Progress,choice?:number,review=false,fresh=
     </div>
   </div>`
 }
-export function options(w:Walker,p:Progress,flat:boolean,sound:boolean,fullscreen:boolean,canFull:boolean,sailing=false){
+export function qualityNote(q:Quality){
+  return q==='smooth'?'减少远景细节和移动时的绘制量。':q==='fine'?'保留近景细节与高分辨率，适合静赏。':'移动时按负载调整，停下后恢复清晰度。'
+}
+export function options(w:Walker,p:Progress,flat:boolean,sound:boolean,fullscreen:boolean,canFull:boolean,sailing=false,quality:Quality='auto'){
   return `<div class="pad">
     ${prefix('观止 · 山河行记')}${heading('玩法与设置')}
     ${flat?'':`<div class="look-actions">${secondary('静赏 · 隐藏界面','quiet','landscape')}${secondary('恢复镜头距离','zoom-reset','replay')}</div>`}
+    ${flat?'':`<div class="quality">
+      <div role="group" aria-label="画质"><b>画质</b>${(Object.keys(qualityLabels) as Quality[]).map(q=>
+        `<button data-quality="${q}" aria-pressed="${quality===q}">${qualityLabels[q]}</button>`).join('')}</div>
+      <p id="quality-info" aria-live="polite">${qualityNote(quality)}</p>
+    </div>`}
     <div class="manual">
       <p>${icon('route')}<span><b>走一走</b>${flat?'点图上道路行走，选印记自动前往。':'拖摇杆行走，拖空白处环看。双指或滚轮调整远近，点地面前往。'}选游览图里的地标可以自动寻路。</span></p>
       <p>${icon('star')}<span><b>读旧事</b>走近金标，点它或按探索。选一个答案，看看古书怎么记。不论选哪一项，都能获得印章。</span></p>

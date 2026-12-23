@@ -8,7 +8,9 @@ import {illumination} from './field'
 import {type Land} from './places'
 
 /** Tiling, deterministic multi-scale noise. Shader colours are authored in display space. */
-function paper(){
+let cachedPaper:Uint8Array<ArrayBuffer>|undefined
+function grainData(){
+  if(cachedPaper)return cachedPaper
   const r=seeded(1085),size=256,b=new Uint8Array(size*size*4)
   const octave=(side:number)=>{
     const grid=Float32Array.from({length:side*side},r)
@@ -29,7 +31,10 @@ function paper(){
     b[i+2]=(v[4]*.24+v[5]*.3+v[6]*.46)*255
     b[i+3]=Math.round(r()*255)
   }
-  const t=new DataTexture(b,size,size,RGBAFormat)
+  return cachedPaper=b
+}
+function paper(){
+  const t=new DataTexture(grainData(),256,256,RGBAFormat)
   t.wrapS=t.wrapT=RepeatWrapping;t.generateMipmaps=true
   t.magFilter=LinearFilter;t.minFilter=LinearMipmapLinearFilter;t.needsUpdate=true
   return t
@@ -280,12 +285,13 @@ export function stream(uniforms:ReturnType<typeof lighting>['uniforms'],small:bo
     uniforms:{...uniforms,river:{value:rt.texture},mirror:{value:mirror}}
   }))
   mesh.rotation.x=-Math.PI/2
-  function draw(renderer:WebGLRenderer,scene:Scene,eye:PerspectiveCamera){
+  function draw(renderer:WebGLRenderer,scene:Scene,eye:PerspectiveCamera,before?:(view:PerspectiveCamera)=>void){
     camera.position.copy(eye.position);camera.position.y*=-1
     eye.getWorldDirection(aim);aim.y*=-1;aim.add(camera.position)
     camera.up.set(0,-1,0);camera.lookAt(aim);camera.updateMatrixWorld()
     camera.projectionMatrix.copy(eye.projectionMatrix)
     mirror.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)
+    before?.(camera)
     mesh.visible=false;renderer.setRenderTarget(rt);renderer.render(scene,camera)
     renderer.setRenderTarget(null);mesh.visible=true
   }

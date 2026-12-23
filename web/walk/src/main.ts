@@ -17,6 +17,7 @@ import {finder} from './finder'
 import {expose,proof,develop,type Exposure} from './postcard'
 import {controls} from './input'
 import {connect,type Command} from './bridge'
+import {knownQuality,preference,remember,type Quality} from './quality'
 import type {View} from './renderer'
 
 const get=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T
@@ -31,6 +32,8 @@ let camera:ReturnType<typeof finder>|undefined,exposure:Exposure|undefined
 let studio:ReturnType<typeof practise>|undefined
 const eyes=document.querySelector<HTMLButtonElement>('[data-do="eyes"]')!
 const params=new URLSearchParams(location.search)
+let quality:Quality=preference(params.get('quality'))
+let turningUntil=0
 const progress=new Progress(),audio=new CourtyardSound()
 const selected=params.get('scene')
 const stop=findPin(params.get('stop')||'')
@@ -173,7 +176,7 @@ function panel(name:string){
       display('album',album);void listPrints(get('prints'),flat);break
     case 'journal':display(name,screen.journal(walker.land,progress));break
     case 'options':display(name,screen.options(walker,progress,flat,audio.active,
-      !!document.fullscreenElement,document.fullscreenEnabled,!!trip));break
+      !!document.fullscreenElement,document.fullscreenEnabled,!!trip,quality));break
     case 'reset':display(name,screen.reset);break
   }
 }
@@ -432,7 +435,7 @@ async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
       const {createView}=await import('./renderer')
       if(signal.aborted)return
       canvas.hidden=false
-      const world=await createView(canvas,land,signal)
+      const world=await createView(canvas,land,signal,quality)
       if(signal.aborted){world.dispose();return}
       canvas.dataset.active='true'
       view=world
@@ -591,7 +594,7 @@ async function act(name:string){
 const input=controls(game,{
   allowed:enabled,zoom,
   step(){if(enabled())step(performance.now())},
-  turn(dx,dy){if(!flat){(trip||walker).turn(dx,dy);needsDraw=true;hideTips()}},
+  turn(dx,dy){if(!flat){turningUntil=performance.now()+157;(trip||walker).turn(dx,dy);needsDraw=true;hideTips()}},
   manual(){if(walker.target)resumePin=walker.target;walker.cancel();hideTips();needsDraw=true},
   tap(x,y){
     if(trip){
@@ -612,6 +615,13 @@ game.addEventListener('click',event=>{
   const d=btn.dataset
   if(d.do){void act(d.do);return}
   if(loading)return
+  if(knownQuality(d.quality)&&knownDialog==='options'){
+    quality=d.quality;view?.setQuality(quality);needsDraw=true
+    for(const b of sheet.querySelectorAll<HTMLElement>('[data-quality]'))
+      b.setAttribute('aria-pressed',String(b.dataset.quality===quality))
+    get('quality-info').textContent=screen.qualityNote(quality)+(remember(quality)?'':' · 仅本次生效')
+    return
+  }
   if(d.photo){
     display('photo',albumEntry);void showPrint(get('album-entry'),Number(d.photo));return
   }
@@ -697,7 +707,7 @@ function loop(){
     const frameTime=lastDraw?Math.min((ms-lastDraw)*.001,.34):0
     lastDraw=ms
     const reframing=view?.settling()
-    view?.draw(walker,frameTime,false,trip,progress.data.pier,moving||!lensScale.hidden)
+    view?.draw(walker,frameTime,false,trip,progress.data.pier,moving||ms<turningUntil||!lensScale.hidden)
     if(moving||settled||needsDraw||reframing)updateHUD()
     needsDraw=false
     if(settled||ms-lastSave>1800&&(moving||Math.abs((progress.data.saved[walker.land]?.yaw??-10)-walker.yaw)>.01)){

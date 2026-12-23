@@ -1,6 +1,7 @@
 import {Kit,type V,roof,stone,copper,wood,plaster,wet,tint} from './kit'
 import {timber,dark,brass,ink,tiles,lattice,standingLamp,lantern,teaTable,basket} from './craft'
 import {props,bridges,bridgeHeight,bank} from './places'
+import {teaRoom,bracket} from './joinery'
 import {tree,distantPines} from './trees'
 
 function bridge(k:Kit,major:boolean){
@@ -18,7 +19,7 @@ function bridge(k:Kit,major:boolean){
       k.quad([a,arch(a)-.01,z],[b,arch(b)-.01,z],[b,j,z],[a,h,z],c,stone)
       const low:V=[a,arch(a),z+s*.025],high:V=[b,arch(b),z+s*.025]
       k.quad(low,high,[b,Math.min(arch(b)+.37,j),z+s*.025],[a,Math.min(arch(a)+.37,h),z+s*.025],tint(c,1.12),stone)
-      if(i%2===0)k.bar(low,[a,Math.min(arch(a)+.37,h),z+s*.025],.012,tint(c,.39),stone,4)
+      if(i%2===0)k.detail(2,()=>k.bar(low,[a,Math.min(arch(a)+.37,h),z+s*.025],.012,tint(c,.39),stone,4))
       k.bar([a,h,z],[b,j,z],.108,cap,stone,6)
       k.bar([a,h+.76,z],[b,j+.76,z],.077,cap,stone,6)
       k.bar([a,h+.61,z],[b,j+.61,z],.044,rock,stone,4)
@@ -30,7 +31,7 @@ function bridge(k:Kit,major:boolean){
       const x=(i-6)*.9,y=floor(x)
       k.box(x,y+.45,z,.161,.93,.178,tint(rock,.88))
       k.box(x,y+.82,z,.215,.079,.213,cap)
-      k.ball(x,y+.984,z,.106,.146,.11,cap,stone,8,5)
+      k.detail(1,()=>k.ball(x,y+.984,z,.106,.146,.11,cap,stone,8,5))
       if(i!==12){
         for(let j=1;j<=3;j++)k.box(x+.225*j,floor(x+.225*j)+.353,z,.064,.572,.13,rock)
       }
@@ -69,7 +70,7 @@ function house(k:Kit,width:number,height:number,up:boolean,idx:number,tea=false)
       k.box(doorX+a*.352,1.26,.18,.667,2.23,.08,timber,wood)
       k.box(doorX+a*.326,.694,.23,.523,.75,.06,0x452820,wood)
       lattice(k,doorX+a*.346,1.692,.225,.532,1.048,(idx%3!==1),false,true)
-      k.ball(doorX+a*.083,1.087,.32,.042,.055,.044,brass,copper,8,4)
+      k.detail(2,()=>k.ball(doorX+a*.083,1.087,.32,.042,.055,.044,brass,copper,8,4))
     }
     lattice(k,-doorX,1.734,.058,width*.37,1.48,idx%3===1)
     if(idx%3!==2){
@@ -77,16 +78,21 @@ function house(k:Kit,width:number,height:number,up:boolean,idx:number,tea=false)
       k.sign(doorX,2.674,.209,1.612,.36,['沽酒','绸庄','南货','书肆','渡头客舍'][Math.abs(idx)%5])
     }
     const beams=[-width*.49,width*.49,0]
-    for(const x of beams)k.pole(x,0,.225,height,.096,timber)
+    for(const x of beams){
+      k.pole(x,0,.225,height,.096,timber)
+      k.detail(2,()=>bracket(k,x,height-.119,.29,false,.65))
+    }
     for(const x of [-width*.47,width*.47])k.pole(x,.01,.22,.35,.16,0x746858,stone,8)
     k.box(0,height-.062,.26,width,.238,.24,timber,wood)
     if(idx%2!==0)lantern(k,doorX+.911,height-.798,.771,.25)
     if(idx%3===0)lantern(k,-doorX,height-.762,.761,.227)
   }else{
     k.box(0,1.71,-4.52,width,3.54,.21,mainColor,plaster)
+    teaRoom(k,height,width)
     for(const sign of [-1,1]){
       k.box(sign*width*.5,1.71,-2.4,.21,3.51,4.35,mainColor,plaster)
-      lattice(k,sign*1.39,1.91,-4.365,1.71,1.78,true)
+      lattice(k,sign*1.92,1.84,-4.365,1.18,1.82,true)
+      bracket(k,sign*2.824,height-.144,.3,false,.79)
       k.pole(sign*2.83,.01,.21,height,.163,dark)
       k.box(sign*2.39,.433,-2.48,.44,.155,2.91,timber,wood)
       for(const z of [-1.27,-3.65])k.box(sign*2.39,.218,z,.33,.42,.18,dark,wood)
@@ -110,7 +116,7 @@ function house(k:Kit,width:number,height:number,up:boolean,idx:number,tea=false)
     k.box(0,height-.1,.68,width+.26,.151,1.47,0x563b2b,wood)
     // Rafters visible from a walking eye level beneath the projecting upper floor.
     for(let i=-9;i<=9;i++){
-      k.box(i*width/19,height-.201,.804,.074,.085,1.18,0x845335,wood)
+      k.detail(1,()=>k.box(i*width/19,height-.201,.804,.074,.085,1.18,0x845335,wood))
     }
     for(const z of [.397,1.213])k.box(0,height-.273,z,width+.18,.087,.084,0x64422e,wood)
     for(let i=0;i<23;i++)k.bar([width*(i/22-.5),height+.15,.14],[width*(i/22-.5),height-.03,1.45],.047,0x474c48,roof,4)
@@ -147,8 +153,10 @@ export function riverStage(k:Kit){
   // Keep the space below the water clear for the reflected camera.
   k.slab(-12,bank-.012,3.4,5.8,6.1,0x966c42,wood)
   for(let i=0;i<13;i++)k.slab(-12.336,bank+.008,3.4+.443*(i-6),4.51,.433,tint(0x906042,.83+.26*k.random()),wood)
+  k.finish()
   for(const b of bridges)k.at(0,0,b,0,()=>bridge(k,b<0))
   for(const a of [-1,1]){
+    k.finish()
     bankside(k,a)
     for(const z of [-22.2,22.2]){
       k.at(a*7.53,bank,z,z<0?0:Math.PI,()=>{
@@ -158,6 +166,7 @@ export function riverStage(k:Kit){
       })
     }
   }
+  k.finish()
   for(const o of props.river){
     k.at(o.x,bank,o.z,o.x>0?-Math.PI/2:Math.PI/2,()=>{
       if(o.kind==='tree')tree(k,false,.89+k.random()*.33)
@@ -172,7 +181,7 @@ export function riverStage(k:Kit){
         k.box(0,2.13,0,1.28,.19,.63,0x565950)
       }
     })
-    if(o.kind==='tree')k.finish()
+    if(o.kind==='tree'||o.kind==='table')k.finish()
   }
   for(const [x,z] of [[-4.87,8.33],[-4.91,13.17],[4.91,7.65],[4.79,9.29],[4.822,-14.021],[4.823,-18.22]])k.pole(x,-.15,z,1.3,.085,timber)
   for(const a of [-1,1]){
