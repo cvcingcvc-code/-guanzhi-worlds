@@ -22,6 +22,8 @@ import {getHour,knownHour,saveHour,type Hour} from './hour'
 import {knownQuality,preference,remember,type Quality} from './quality'
 import type {View} from './renderer'
 import {loadModel} from './assets'
+import {SnowBell,routeId} from './route'
+import {routeSheet,resonance,storyStep} from './route-ui'
 
 const get=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T
 const game=get('game'), sheet=get<HTMLDialogElement>('sheet'), splash=get('splash')
@@ -40,8 +42,10 @@ let hour:Hour=getHour(params.get('light'))
 let quality:Quality=preference(params.get('quality'))
 let turningUntil=0,renderingMotion=false
 const progress=new Progress(),audio=new CourtyardSound()
+const journey=new SnowBell(progress)
+let requestedRoute=params.get('route')===routeId
 const selected=params.get('scene')
-const stop=findPin(params.get('stop')||'')
+const stop=requestedRoute?undefined:findPin(params.get('stop')||'')
 const initial=stop?.land||(selected==='river'||selected==='snow'?selected:progress.data.land)
 let walker=new Walker(initial)
 let trip:Skiff|undefined,afterDock:Landmark|undefined,lastPier:Pier|undefined
@@ -176,15 +180,21 @@ function display(type:string,html:string){
 function panel(name:string){
   switch(name){
     case 'atlas':display(name,screen.itinerary(walker,progress,trip));break
-    case 'worlds':display(name,screen.worlds(walker,progress));break
+    case 'worlds':display(name,screen.worlds(walker,progress,journey));break
+    case 'journey':display(name,routeSheet(journey,flat));break
     case 'album':
       if(camera)leaveFinder()
       display('album',album);void listPrints(get('prints'),flat);break
-    case 'journal':display(name,screen.journal(walker.land,progress));break
+    case 'journal':display(name,screen.journal(walker.land,progress,journey));break
     case 'options':display(name,screen.options(walker,progress,flat,audio.active,
       !!document.fullscreenElement,document.fullscreenEnabled,!!trip,quality,hour));break
     case 'reset':display(name,screen.reset);break
   }
+}
+const wantsBell=()=>journey.active&&journey.phase==='bell'
+const atBridge=()=>!!trip?.bell&&!trip.auto
+function inStory(id:string){
+  return journey.target===id&&(id==='bell'?atBridge():!trip&&nearPin(walker.land,walker)?.id===id)
 }
 function openTale(pin:Landmark,review=false){
   if(trip&&!review&&pin.id==='bell'&&trip.bell){
@@ -197,13 +207,18 @@ function openTale(pin:Landmark,review=false){
   if(walker.route.length)walker.cancel()
   active=pin
   display('story',screen.story(pin,progress,undefined,review,false,!!trip))
-  audio.chime(pin.id==='bell'?'bell':pin.id==='drum'?'drum':'open')
+  if(!review&&inStory(pin.id))storyStep(sheet,journey,pin.id,false)
+  if(!wantsBell()||pin.id!=='bell')audio.chime(pin.id==='bell'?'bell':pin.id==='drum'?'drum':'open')
   if(!review)notify({type:'visit',...details(),id:pin.id})
 }
 function reveal(value:number){
   if(!active||knownDialog!=='story'||!sheet.querySelector('[data-choice]'))return
+  const guided=inStory(active.id)
+  if(guided&&(value!==0&&value!==1||active.id==='bell'&&!journey.hearing))return
   const fresh=progress.award(active.id)
+  if(guided)journey.read(active.id,value,atBridge())
   display('story',screen.story(active,progress,value,false,fresh,!!trip))
+  if(guided)storyStep(sheet,journey,active.id,true)
   markPins()
   if(fresh){
     audio.chime('stamp')
@@ -215,15 +230,17 @@ function openStudy(id:Study){
   if(!progress.has(id))return
   const site=findPin(id)!
   if(sheet.open?knownDialog!=='story'||active?.id!==id:!!trip||nearby?.id!==id)return
+  const writing=id==='catkin'&&inStory(id)&&journey.phase==='verse'&&(!sheet.open||!sheet.querySelector('[data-journal]'))
   function record(verse?:string){
     const first=progress.completeStudy(id,verse)
+    if(writing&&verse)journey.finish(verse,true)
     if(first)notify({type:'practice',...details(),scene:site.land,id,count:progress.total(site.land)})
     return progress.local
   }
   if(id==='catkin'){
     display('practice',pavilion)
     studio=playSnow(sheet,flat,{
-      verse:progress.data.verse,record,
+      verse:writing?undefined:progress.data.verse,record,journey:writing?()=>panel('journey'):undefined,
       picture:!flat&&walker.land==='snow'?()=>{closeSheet();takePhoto()}:undefined
     })
   }else{
@@ -264,6 +281,7 @@ function boardAction(){
   if(pier!=='boat'&&pier!=='canal')return
   closeSheet();input.reset()
   atPier(pier);trip=new Skiff(pier)
+  journey.board(pier)
   lastPier=pier;heardBell=false
   initHUD();updateHUD();audio.chime('open')
   game.focus({preventScroll:true})
@@ -272,7 +290,7 @@ function sailStep(delta:number,lateral:number,forward:number,sprint:boolean){
   if(!trip)return
   if(lateral||forward){afterDock=undefined;hideTips()}
   trip.update(delta,lateral,forward,sprint)
-  if(trip.bell&&!heardBell){heardBell=true;audio.chime('bell')}
+  if(trip.bell&&!heardBell){heardBell=true;if(!wantsBell())audio.chime('bell')}
   if(!trip.bell)heardBell=false
   if(trip.landed!==lastPier){
     lastPier=trip.landed
@@ -301,9 +319,46 @@ function walkTo(pin:Landmark){
   }
   guide(pin)
 }
+function follow(){
+  if(!journey.active)journey.start()
+  closeSheet()
+  const site=nearPin(walker.land,walker)?.id
+  const target=journey.target
+  // A deliberately started or resumed guide can offer to walk, but it
+  // never reads a page, listens, writes a poem or awards a stamp for you.
+  if(target==='bell'&&trip){
+    if(atBridge()){openTale(findPin('bell')!);return}
+    afterDock=undefined;trip.sail('bell');needsDraw=true;updateHUD()
+    return
+  }
+  const pin=findPin(target==='catkin'?'catkin':'boat')!
+  if(trip||walker.land!==pin.land||walker.route.length||pin.id!==site){walkTo(pin);return}
+  if(journey.phase==='board'||target==='bell'){boardAction();return}
+  if(journey.phase==='verse'){openStudy('catkin');return}
+  openTale(pin)
+}
 function nextPin(){return progress.next(walker.land,nearby?.id)}
 function updateLead(){
   if(resumePin===nearby)resumePin=undefined
+  const home=!journey.phase&&!trip&&nearby?.id==='boat'&&!progress.has('boat')&&!resumePin
+  const complete=journey.phase==='finished'&&nearby?.id==='catkin'
+  if(!walker.route.length&&!trip?.auto&&(home||journey.active||complete)){
+    const label=home?'跟游三站 · 访戴听钟':complete?'看三站行记':journey.phase==='boat'?'一 · 乌篷渡读故事':
+      journey.phase==='board'?'一 · 登舟看雪':wantsBell()?trip?atBridge()?'二 · 停舟听钟':'二 · 划向听雨桥':'二 · 回渡口登舟':
+      journey.phase==='verse'?'三 · 拂絮题句':'三 · 照雪梅读咏雪'
+    if(lead.dataset.label!==label){
+      delete lead.dataset.go
+      lead.dataset.do=home||complete?'journey':'follow'
+      lead.dataset.label=label
+      lead.toggleAttribute('data-home',home)
+      lead.innerHTML=icon('route')+'<span>'+label+'</span>'+icon('down')
+    }
+    lead.hidden=false
+    return
+  }
+  if(lead.dataset.do){
+    delete lead.dataset.do;delete lead.dataset.label;delete lead.dataset.home
+  }
   const pin=walker.route.length||trip?undefined:resumePin||(nearby&&progress.has(nearby.id)?nextPin():undefined)
   if(!pin){if(!lead.hidden)lead.hidden=true;return}
   const label=(resumePin?'继续去':'下一处 · ')+pin.name
@@ -352,7 +407,8 @@ function updateHUD(){
   const framed=w.framed&&!w.turning&&!w.route.length&&!view?.settling()&&!trip?w.arrived?.id||'':''
   if(game.dataset.composed!==framed)game.dataset.composed=framed
   if(trip){
-    nearby=waterHUD(trip,progress,pinNodes,view)
+    nearby=waterHUD(trip,progress,pinNodes,view,wantsBell())
+    updateLead()
     if(flat)mapPosition(flatStage,w,trip)
     return
   }
@@ -476,6 +532,7 @@ async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
   else if(!progress.local)message('浏览器未允许保存，行记仅在本次游玩有效。',4800)
   notify({type:'ready',...details()})
   if(waitFor){const cmd=waitFor;waitFor=undefined;command(cmd)}
+  else if(requestedRoute){requestedRoute=false;panel('journey')}
 }
 function setPaused(state:boolean){
   paused=state;game.classList.toggle('paused',paused)
@@ -488,6 +545,7 @@ function setPaused(state:boolean){
 }
 function command(cmd:Command){
   if(cmd.type==='pause'||cmd.type==='resume'){setPaused(cmd.type==='pause');return}
+  requestedRoute=false
   if(loading){waitFor=cmd;return}
   if(camera)closeSheet()
   if(cmd.type==='open')void enter(cmd.scene)
@@ -500,8 +558,8 @@ const notify=connect(command)
 function interact(){
   if(trip){
     if(trip.landed&&trip.landed!==trip.start){disembark();return}
-    if(!trip.auto&&trip.bell&&!progress.has('bell')){openTale(findPin('bell')!);return}
-    afterDock=undefined;toggleVoyage(trip,progress);hideTips();needsDraw=true
+    if(!trip.auto&&trip.bell&&(wantsBell()||!progress.has('bell'))){openTale(findPin('bell')!);return}
+    afterDock=undefined;toggleVoyage(trip,progress,wantsBell());hideTips();needsDraw=true
     return
   }
   if(walker.route.length){walker.cancel();needsDraw=true;updateHUD();return}
@@ -517,6 +575,16 @@ async function act(name:string){
     if(name==='cancel')return
   }
   switch(name){
+    case 'follow':follow();break
+    case 'roam':
+      journey.pause()
+      if(walker.route.length)walker.cancel()
+      if(trip?.auto)trip.stop()
+      afterDock=undefined;closeSheet()
+      updateHUD();message('已暂停跟游 · 从行记可继续');break
+    case 'resonance':
+      if(knownDialog==='story'&&active?.id==='bell'&&journey.listen('silent',atBridge()))resonance(sheet,true)
+      break
     case 'quiet':
       if(flat)break
       if(sheet.open)closeSheet()
@@ -547,6 +615,8 @@ async function act(name:string){
       try{
         btn.disabled=true
         await audio.listen(id)
+        if(!btn.isConnected)return
+        if(id==='bell'&&sheet.querySelector('.ring-note')&&journey.listen('sound',atBridge()))resonance(sheet,false)
         status.textContent=id==='bell'?'钟声渐远…':'一声缶响'
         btn.classList.add('struck')
         window.setTimeout(()=>{
@@ -596,7 +666,7 @@ async function act(name:string){
       await enter(walker.land,loading?pendingPin:walker.target,paperOnly);break
     case 'home':await enter(walker.land,undefined,flat,true);persist();break
     case 'confirm':
-      if(knownDialog==='reset'){progress.clear();await enter('river',undefined,flat,true);message('已回到江南渡口')}
+      if(knownDialog==='reset'){progress.clear();journey.clear();await enter('river',undefined,flat,true);message('已回到江南渡口')}
       break
     default:panel(name)
   }
@@ -657,7 +727,7 @@ game.addEventListener('click',event=>{
   if(isStudy(d.study)){openStudy(d.study);return}
   if(d.land){if(d.land===walker.land)closeSheet();else void enter(d.land as Land);return}
   if(d.card){card(d.card as Land);return}
-  if(d.journal){display('journal',screen.journal(d.journal as Land,progress));return}
+  if(d.journal){display('journal',screen.journal(d.journal as Land,progress,journey));return}
   if(d.choice){reveal(Number(d.choice));return}
   const item=findPin(d.pin||d.go||d.review||'')
   if(!item)return

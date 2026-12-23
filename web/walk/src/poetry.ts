@@ -44,7 +44,7 @@ export const pavilion=`<div class="studio poetry" data-object="catkin" data-mode
   </div>
 </div>`
 
-type Hooks={record:(key:string)=>boolean;picture?:()=>void;verse?:string}
+type Hooks={record:(key:string)=>boolean;picture?:()=>void;verse?:string;journey?:()=>void}
 export function playSnow(parent:HTMLElement,flat:boolean,hooks:Hooks){
   const controller=new AbortController(),{signal}=controller
   const panel=parent.querySelector<HTMLElement>('.poetry')!
@@ -167,10 +167,11 @@ export function playSnow(parent:HTMLElement,flat:boolean,hooks:Hooks){
       page('finished')
       get('.finished .line').textContent=line(text)
       get('.credited').textContent=saved?'题句已收入行记':'题句仅在本页有效'
-      action('picture').hidden=!hooks.picture
+      action('picture').hidden=!hooks.picture&&!hooks.journey
+      if(hooks.journey)action('picture').innerHTML=icon('journal')+'看三站行记'
       play('tuft')
     }
-    if(key==='picture'&&panel.dataset.verse==='finished')hooks.picture?.()
+    if(key==='picture'&&panel.dataset.verse==='finished')(hooks.journey||hooks.picture)?.()
   }
   panel.addEventListener('click',e=>{
     if(pause||!(e.target instanceof Element))return

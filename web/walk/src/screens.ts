@@ -1,4 +1,6 @@
 import {invitation} from './folio'
+import type {SnowBell} from './route'
+import {routeLink} from './route-ui'
 import {type Hour,hours} from './hour'
 import {type Quality,qualityLabels} from './quality'
 import {type Land,type Landmark,lands,landmarks,nearPin} from './places'
@@ -21,7 +23,7 @@ const activities={
   river:[['boat','雪夜行舟'],['tea','茶寮煮水']],
   snow:[['drum','东廊击缶'],['catkin','檐下咏雪']]
 } as const
-export function worlds(w:Walker,p:Progress){
+export function worlds(w:Walker,p:Progress,book:SnowBell){
   return `<div class="pad">
     ${prefix('观止 · 山河行记')}${heading('择一境，入山河')}
     <div class="places">${(['river','snow'] as const).map(l=>`
@@ -35,7 +37,7 @@ export function worlds(w:Walker,p:Progress){
         ${icon(id)}${label}${icon('route')}</button>`).join('')}</div>
       </div>`).join('')}</div>
     <p class="caption">点图入境，点玩法自动领路。到达后点金标读故事。两境均为虚构空间。</p>
-    <div class="foot-actions">${secondary('看看玩法','options','help')}${secondary('返回游境','close','eye')}</div>
+    <div class="foot-actions">${secondary('看看玩法','options','help')}${routeLink(book)}${secondary('返回游境','close','eye')}</div>
   </div>`
 }
 function journeyLabel(w:Walker,pin:Landmark,v?:Skiff){
@@ -64,10 +66,11 @@ export function itinerary(w:Walker,p:Progress,trip?:Skiff){
     <div class="foot-actions">${secondary('切换游境','worlds','map')}${secondary('返回游境','close','eye')}</div>
   </div>`
 }
-export function journal(land:Land,p:Progress){
+export function journal(land:Land,p:Progress,book:SnowBell){
   const got=p.total(land),both=p.data.found.length===10
   return `<div class="pad">
     ${prefix('山河行记 · 共集 '+p.data.found.length+' 印')}<div class="journal-title">${heading('我的行记')}
+      ${routeLink(book)}
       <button class="album-link" data-do="album">${icon('picture')}我的留影${icon('down')}</button>
     </div>
     <div class="tabs">${(['river','snow'] as const).map(l=>`<button data-journal="${l}" aria-pressed="${l===land}">${lands[l].label} <small>${p.total(l)}/5</small></button>`).join('')}</div>
@@ -179,4 +182,4 @@ export function options(w:Walker,p:Progress,flat:boolean,sound:boolean,fullscree
     </div>
   </div>`
 }
-export const reset=`<div class="pad">${heading('清空两境行记？')}<p class="confirm">此浏览器中两处游境的印章、体验记录和所在位置都会清除，留影单独保存在本机相册中。此操作无法撤销。</p><div class="story-bottom">${secondary('保留行记','options','journal')}<button class="primary warn" data-do="confirm">确认清空</button></div></div>`
+export const reset=`<div class="pad">${heading('清空两境行记？')}<p class="confirm">此浏览器中两处游境的印章、跟游进度与题句、体验记录和所在位置都会清除，留影单独保存在本机相册中。此操作无法撤销。</p><div class="story-bottom">${secondary('保留行记','options','journal')}<button class="primary warn" data-do="confirm">确认清空</button></div></div>`

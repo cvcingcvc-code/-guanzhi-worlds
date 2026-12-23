@@ -506,16 +506,16 @@ details a svg{width:15px}
 
 /* Give the source and the invitation room alongside the vertical illustration. */
 @media(min-width:910px) and (min-height:551px){
-  #sheet.sheet-story:has(.tale:not([hidden]) .study-entry){width:min(928px,calc(100vw - 50px))}
-  .tale:has(.study-entry){display:grid;grid-template-columns:34% 66%;align-items:stretch}
-  .tale:has(.study-entry) .story-art{height:auto;padding:25px 21px;background-position:16% 50%}
+  #sheet.sheet-story:has(.tale:not([hidden]) .boarding){width:min(928px,calc(100vw - 50px))}
+  .tale:has(.boarding){display:grid;grid-template-columns:34% 66%;align-items:stretch}
+  .tale:has(.boarding) .story-art{height:auto;padding:25px 21px;background-position:16% 50%}
   .tale:has([data-study=tea]) .story-art:after{background:linear-gradient(0deg,#081817eb 0%,#10232435 39%,#10232411 85%)}
   .tale:has([data-study=drum]) .story-art{background-position:64% 50%}
-  #sheet .tale:has(.study-entry) h2{font-size:3cqw;letter-spacing:.064em}
-  .tale:has(.study-entry) .art-place{left:21px;top:22px}
-  .tale:has(.study-entry) .story-text{padding:26px 31px}
-  .tale:has(.study-entry) .verdict{padding-right:43px}
-  .tale:has(.study-entry) .prose:first-child{padding-right:32px}
+  #sheet .tale:has(.boarding) h2{font-size:3cqw;letter-spacing:.064em}
+  .tale:has(.boarding) .art-place{left:21px;top:22px}
+  .tale:has(.boarding) .story-text{padding:26px 31px}
+  .tale:has(.boarding) .verdict{padding-right:43px}
+  .tale:has(.boarding) .prose:first-child{padding-right:32px}
 }
 @media(min-width:641px) and (max-height:830px) and (min-height:551px){
   #sheet.sheet-practice .artifact{height:clamp(156px,calc(89dvh - 475px),242px)}
@@ -611,6 +611,10 @@ details a svg{width:15px}
   #lead{left:0;bottom:100px;transform:none;font-size:13px;padding-inline:9px;gap:4px}
   #lead:active{transform:scale(.97)}
   #game[data-view=map] #lead{display:none}
+}
+@media(max-height:450px) and (min-width:810px){
+  #game[data-view=map] #lead:not([hidden]){display:inline-flex;position:absolute;max-width:calc((100vw - 100dvh)/2 - 18px)}
+  #game[data-view=map] #lead svg:last-child{display:none}
 }
 @media(max-width:359px) and (min-height:541px){#lead{bottom:153px}}
 #game:has(#toast:not([hidden])) #lead{visibility:hidden}
@@ -1042,4 +1046,99 @@ details a svg{width:15px}
   .object-reading,.petition .gloss{padding-top:0}
   #sheet #object-title{font-size:26px}
   .petition .leaf{padding-bottom:24px}
+}
+
+/* Optional three-stop walk. Keep the primary story and helm controls in place. */
+#lead[data-home]+#tips{display:block}
+#lead[data-home]{order:0}
+@media(min-width:877px) and (min-height:541px) and (pointer:fine){
+  #lead[data-home]{position:absolute;bottom:68px;left:0}
+}
+@media(max-width:876px) and (min-height:541px),(pointer:coarse) and (min-height:541px){
+  #lead[data-home]+#tips{bottom:calc(clamp(106px,17vw,135px) + 65px)}
+}
+@media(max-height:540px),(max-width:359px){#lead[data-home]+#tips{display:none}}
+#game[data-view=map] #lead[data-home]+#tips{display:none}
+.route-link{min-height:44px;gap:5px;color:#704021;font-size:14px;padding:0 8px;white-space:nowrap;border:1px solid #a67c4b52;border-radius:8px}
+.route-link svg{width:18px}
+.journal-title h2{flex:1;white-space:nowrap}
+.journal-title{gap:7px}
+.foot-actions:has(.route-link){flex-wrap:nowrap}
+@media(max-width:540px){
+  .foot-actions:has(.route-link){gap:6px}
+  .foot-actions:has(.route-link)>button{flex:1;padding-inline:3px;font-size:14px;letter-spacing:0}
+  .foot-actions:has(.route-link) .secondary svg,.journal-title .album-link svg:last-child{display:none}
+  .journal-title{gap:6px;padding-right:36px}
+  .sheet-journal .pad .journal-title{padding-right:36px}
+  .journal-title .route-link,.journal-title .album-link{padding-inline:7px;font-size:13px}
+  #sheet .journal-title h2{font-size:clamp(19px,5.85cqw,24px);letter-spacing:.07em}
+}
+@media(max-width:374px){
+  .journal-title button svg,.route-link svg{display:none}
+  .journal-title .album-link,.journal-title .route-link{padding-inline:4px}
+  .sheet-journal .pad .journal-title{padding-right:28px}
+}
+.route-page header{background:linear-gradient(85deg,#0c2024f5,#0f2427b0 49%,#2125211c),url(./art/arch.webp) 50% 58%/cover;color:#fff1d7;padding:clamp(20px,3.4dvh,34px) clamp(20px,6cqw,35px) 23px}
+.route-page header p{display:flex;align-items:center;gap:7px;font-size:13px;letter-spacing:.11em;color:#f8d290;margin-bottom:16px}
+.route-page header svg{width:19px;height:19px}
+#sheet .route-page h2{font-size:clamp(25px,7.2cqw,33px);line-height:1.48;letter-spacing:.072em;color:#fff4de;margin:0;text-shadow:0 2px 8px #061820}
+.route-body{padding:20px clamp(19px,6cqw,34px) 19px}
+.route-note{font:500 16px/1.65 var(--serif);color:#25463e}
+.route-stops{list-style:none;padding:0;margin:20px 0}
+.route-stops li{display:grid;position:relative;grid-template-columns:42px 1fr;gap:13px;padding:0 0 19px}
+.route-stops li:last-child{padding-bottom:0}
+.route-stops li:not(:last-child):after{content:"";position:absolute;inset:45px auto 4px 21px;border-left:1px solid #b7996d91}
+.route-stops .seal{width:41px;height:41px;font-size:19px}
+.route-stops [aria-current] .seal{color:#865323;border-color:#9b6932;background:#fae7ba;outline:1px solid #bc8c50;outline-offset:2px}
+#sheet .route-stops h3{font-size:18px;letter-spacing:.05em;margin:0 0 4px;line-height:1.38;color:#244139}
+.route-stops small{font:400 13px/1.56 system-ui;color:#82552c;letter-spacing:.03em;display:inline-block;margin-left:6px}
+.route-stops p{font-size:15px;line-height:1.63;color:#514d42}
+.route-stops .passed p{font-family:var(--serif)}
+.route-actions{display:flex;gap:10px;margin-top:15px}
+.route-actions button{min-height:47px}
+.route-actions .primary{flex:1}
+.route-actions .secondary{flex:none}
+.route-page .caption,.guide-support{font-size:13px;line-height:1.58;margin:13px 0 0;color:#705d42}
+.own-line{margin-bottom:16px;border-block:1px solid #a488514c;padding-block:12px;color:#79482d}
+.own-line small,.own-line strong{display:block;text-align:center}
+.own-line strong{font:600 22px/1.65 var(--serif);letter-spacing:.12em;color:#173d35}
+.listen-quiet{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:2px}
+.listen-quiet button{min-height:44px;font-size:14px;color:#285047}
+.listen-quiet svg{width:18px}
+.ring-note{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#7a4525}
+.rings{position:relative;display:inline-grid;place-items:center;width:29px;height:29px}
+.rings i{position:absolute;width:100%;height:100%;border:1.55px solid #a96836;border-radius:50%;transform:scale(.3);animation:chime 2.18s both}
+.rings i:nth-child(2){animation-delay:.28s;transform:scale(.65)}
+.rings i:last-child{animation-delay:.56s;transform:scale(1)}
+@keyframes chime{from{transform:scale(.16);opacity:.8}to{transform:scale(1.1);opacity:0}}
+@media(prefers-reduced-motion:reduce){.rings i{animation:none}}
+@media(max-height:815px) and (min-height:541px){
+  .route-page header{padding:15px 20px}
+  .route-page header p{margin-bottom:7px}
+  #sheet .route-page h2{font-size:24px;line-height:1.34}
+  .route-body{padding:13px 18px}
+  .route-stops{margin:14px 0}
+  .route-stops li{padding-bottom:14px;gap:11px}
+  .route-stops p,.route-note{font-size:15px;line-height:1.52}
+  .route-actions{gap:8px}
+}
+@media(min-width:945px),(min-width:675px) and (max-height:540px){
+  #sheet.sheet-journey{width:min(908px,calc(100vw - 32px))}
+  .route-page{display:grid;grid-template-columns:36% 64%}
+  .route-page header{padding:34px 20px;display:flex;flex-direction:column;justify-content:end;background-image:linear-gradient(0deg,#122a27f0,transparent 92%),url(./art/arch.webp)}
+  #sheet .route-page h2{font-size:clamp(23px,3.05cqw,29px);letter-spacing:.03em}
+  .route-body{padding:34px 33px 23px}
+  .route-note{padding-right:27px}
+}
+@media(min-width:675px) and (max-height:540px){
+  .route-page{grid-template-columns:31% 69%}
+  .route-page header{position:sticky;top:0;align-self:start;height:calc(100dvh - 56px);padding:17px}
+  .route-page header p{letter-spacing:0}
+  #sheet .route-page h2{font-size:20px}
+  .route-body{padding:13px 25px 15px 17px}
+  .route-note{font-size:14px}
+  .route-stops{margin:12px 0}
+  .route-stops li{padding-bottom:11px}
+  .route-stops p{font-size:14px}
+  .route-actions{position:sticky;bottom:0;background:linear-gradient(0deg,#f4ecd9 89%,transparent);padding:8px 0}
 }

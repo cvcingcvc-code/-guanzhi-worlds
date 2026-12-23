@@ -26,13 +26,14 @@ export function resetVoyage(){
   act.removeAttribute('data-label');route.replaceChildren();route.hidden=true
   route.dataset.leg=''
 }
-export function toggleVoyage(v:Skiff,progress:Progress){
+export function toggleVoyage(v:Skiff,progress:Progress,guided=false){
   if(v.auto){v.stop();return}
+  if(guided){v.sail('bell');return}
   const goal=v.landed?otherPier(v.landed):v.goal
   const ahead=(v.z+.05)*(goal==='canal'?1:-1)
   v.sail(!progress.has('bell')&&ahead>.11?'bell':goal)
 }
-export function waterHUD(v:Skiff,progress:Progress,nodes:HTMLButtonElement[],view?:View){
+export function waterHUD(v:Skiff,progress:Progress,nodes:HTMLButtonElement[],view?:View,guided=false){
   if(bar.hidden){
     game.classList.add('sailing');bar.hidden=false;board.hidden=false
     stick.setAttribute('aria-label','摇杆前后划行，左右掌舵')
@@ -41,7 +42,7 @@ export function waterHUD(v:Skiff,progress:Progress,nodes:HTMLButtonElement[],vie
   const state=v.landed||v.auto&&'auto'||v.bell&&'bridge'||'afloat'
   if(game.dataset.boat!==state)game.dataset.boat=state
   const finish=v.landed&&v.landed!==v.start
-  const actionName=finish?'上岸':v.auto?'停舟':v.bell&&!progress.has('bell')?'听钟':v.landed?'启航':'自动划'
+  const actionName=finish?'上岸':v.auto?'停舟':v.bell&&(guided||!progress.has('bell'))?'听钟':guided?'去听钟':v.landed?'启航':'自动划'
   const label=v.landed?finish?'返航':'上岸':'调头'
   if(board.dataset.label!==label){
     board.dataset.label=label;board.title=label+' B'
