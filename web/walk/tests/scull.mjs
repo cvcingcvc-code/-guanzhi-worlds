@@ -1,6 +1,6 @@
 import {build} from 'esbuild'
 import assert from 'node:assert/strict'
-import {readFile} from 'node:fs/promises'
+import {readStudy} from './read-study.mjs'
 import {fileURLToPath} from 'node:url'
 import {BufferGeometry,BufferAttribute,Mesh,MeshBasicMaterial,DoubleSide,Raycaster,Vector3} from 'three'
 const resolveDir=fileURLToPath(new URL('../src/',import.meta.url))
@@ -29,7 +29,7 @@ for(const power of [0,.2,.6,1]){
   }
 }
 assert(low>22&&high<119)
-const data=await readFile(new URL('../../walk-dist/art/boat.bin',import.meta.url))
+const data=await readStudy(new URL('../../walk-dist/art/boat.bin',import.meta.url))
 const n=data.readUInt16LE(0),total=data.readUInt32LE(4)
 const xyz=new Float32Array(n*3),indices=new Uint16Array(total)
 for(let i=0;i<n;i++)for(let j=0;j<3;j++)xyz[3*i+j]=data.readInt16LE(12+i*10+2*j)/2000

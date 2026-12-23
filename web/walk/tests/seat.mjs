@@ -3,12 +3,12 @@
 import assert from 'node:assert/strict'
 import {build} from 'esbuild'
 import {fileURLToPath} from 'node:url'
-import {readFile} from 'node:fs/promises'
+import {readStudy} from './read-study.mjs'
 import {DoubleSide,MeshBasicMaterial,Raycaster,Vector3,BufferGeometry,Mesh,BufferAttribute} from 'three'
 const base=fileURLToPath(new URL('../src/',import.meta.url))
 const packed=await build({stdin:{contents:"export * from './boat';export * from './places'",resolveDir:base},bundle:true,format:'esm',write:false})
 const {Skiff,seatView}=await import('data:text/javascript;base64,'+Buffer.from(packed.outputFiles[0].contents).toString('base64'))
-const bin=await readFile(new URL('../../walk-dist/art/boat.bin',import.meta.url))
+const bin=await readStudy(new URL('../../walk-dist/art/boat.bin',import.meta.url))
 const n=bin.readUInt16LE(),full=bin.readUInt32LE(4)
 assert(full>90000)
 const points=new Float32Array(n*3),indices=new Uint16Array(full)

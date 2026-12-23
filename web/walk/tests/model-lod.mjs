@@ -2,13 +2,13 @@
 import {build} from 'esbuild'
 import {fileURLToPath} from 'node:url'
 import assert from 'node:assert/strict'
-import {readFile} from 'node:fs/promises'
+import {readStudy} from './read-study.mjs'
 import {join} from 'node:path'
 const {outputFiles}=await build({stdin:{contents:"export * from './assets';export {studyModel} from './kit'",resolveDir:fileURLToPath(new URL('../src/',import.meta.url))},bundle:true,write:false,format:'esm'})
 const mod='data:text/javascript;base64,'+Buffer.from(outputFiles[0].contents).toString('base64')
 const root=process.env.BUILD||fileURLToPath(new URL('../../walk-dist/',import.meta.url))
 for(const [land,name] of [['river','boat'],['snow','bay']]){
-  const src=await readFile(join(root,'art',name+'.bin'))
+  const src=await readStudy(join(root,'art',name+'.bin'))
   let wanted=src
   function provide(){return Promise.resolve(new Response(new Uint8Array(wanted)))}
   const original=globalThis.fetch
@@ -47,7 +47,7 @@ for(const [land,name] of [['river','boat'],['snow','bay']]){
     const old=Buffer.alloc(8+10*n+full*2)
     old.writeUInt32LE(n);old.writeUInt32LE(full,4)
     src.copy(old,8,offset,offset+10*n+full*2)
-    if(process.env.LEGACY_BUILD)assert(old.equals(await readFile(join(process.env.LEGACY_BUILD,'art',name+'.bin'))))
+    if(process.env.LEGACY_BUILD)assert(old.equals(await readStudy(join(process.env.LEGACY_BUILD,'art',name+'.bin'))))
     wanted=old
     const legacy=await (await import(mod+'#legacy')).loadModel(land,new AbortController().signal)
     assert.equal(legacy.full,legacy.indices.length)

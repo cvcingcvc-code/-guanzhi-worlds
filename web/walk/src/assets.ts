@@ -1,4 +1,5 @@
 import type {Land} from './places'
+import {unpackStudy} from './unpack'
 
 /** A plain buffer, independent of Three. Start the request alongside the engine.
  * Keep one checked copy for each stage. Never cache an aborted or malformed reply. */
@@ -9,7 +10,7 @@ export async function loadModel(land:Land,signal:AbortSignal):Promise<ModelSourc
   if(saved)return saved
   const response=await fetch(land==='river'?'./art/boat.bin':'./art/bay.bin',{signal})
   if(!response.ok)throw Error('Study model unavailable')
-  const bytes=await response.arrayBuffer()
+  const bytes=await unpackStudy(await response.arrayBuffer(),signal)
   if(bytes.byteLength<8)throw Error('Truncated model')
   const head=new DataView(bytes)
   const tag=head.getUint32(0,true),full=head.getUint32(4,true)

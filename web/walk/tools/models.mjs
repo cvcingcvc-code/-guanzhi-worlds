@@ -1,9 +1,37 @@
 // The exhibition has three carefully framed views per world. For free movement, use
 // the two complete study models instead. Preserve their mesh transforms and baked AO.
 import {readFile,writeFile} from 'node:fs/promises'
+import {deflateSync} from 'node:zlib'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {MeshoptDecoder,MeshoptSimplifier} from 'meshoptimizer'
 import {Color, Vector3} from 'three'
+// GWZ1 wraps the same dual-range model. Delta-code each of its ten
+// vertex byte planes and then the index stream. The nearest and distant
+// draws still share all vertices. The wire representation is reversible.
+export function packStudy(source){
+  const n=source.readUInt16LE(0),start=12+10*n
+  const delta=Buffer.alloc(source.length)
+  source.copy(delta,0,0,12)
+  for(let j=0;j<10;j++){
+    let last=0
+    for(let i=0;i<n;i++){
+      const value=source[12+i*10+j]
+      delta[12+j*n+i]=value-last
+      last=value
+    }
+  }
+  let last=0
+  for(let i=start;i<source.length;i+=2){
+    const index=source.readUInt16LE(i)
+    delta.writeUInt16LE((index-last)&65535,i)
+    last=index
+  }
+  const prefix=Buffer.alloc(8)
+  prefix.write('GWZ1')
+  prefix.writeUInt32LE(source.length,4)
+  return Buffer.concat([prefix,deflateSync(delta,{level:9})])
+}
+
 // The six central door leaves have thin strips in front of a solid backing.
 // A single error budget for the entire facade removes even the long rails.
 // Split out their outward shells, preserving the original cuts and baked
@@ -89,6 +117,8 @@ export async function cook(name,out){
     b.writeUInt32LE(vertices[4*i+3],at+6)
   }
   indices.concat(coarse).forEach((id,i)=>b.writeUInt16LE(id,12+10*n+i*2))
-  await writeFile(out,b)
-  console.log(name,n,'vertices',indices.length/3,'triangles,',coarse.length/3,'distant,',b.length,'bytes')
+  const packed=packStudy(b)
+  await writeFile(out,packed)
+  console.log(name,n,'vertices',indices.length/3,'triangles,',coarse.length/3,'distant,',b.length,'bytes packed to',packed.length)
+  return b
 }

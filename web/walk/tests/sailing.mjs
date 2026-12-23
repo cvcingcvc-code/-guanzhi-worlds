@@ -1,11 +1,11 @@
 import {trees,inspectEye,inspectHull,verifyCanopy} from './canopy.mjs'
 import assert from 'node:assert/strict'
-import {readFile} from 'node:fs/promises'
+import {readStudy} from './read-study.mjs'
 import {fileURLToPath} from 'node:url'
 import {build} from 'esbuild'
 const out=await build({entryPoints:[fileURLToPath(new URL('../src/boat.ts',import.meta.url))],bundle:true,format:'esm',write:false})
 const {Skiff,docks,otherPier,followBoat}=await import('data:text/javascript;base64,'+Buffer.from(out.outputFiles[0].contents).toString('base64'))
-const boat=await readFile(new URL('../../walk-dist/art/boat.bin',import.meta.url))
+const boat=await readStudy(new URL('../../walk-dist/art/boat.bin',import.meta.url))
 const tag=boat.readUInt32LE(),dual=tag>>>16===0x475a
 const offset=dual?12:8,count=dual?tag&65535:tag
 const far=dual?boat.readUInt32LE(8):0

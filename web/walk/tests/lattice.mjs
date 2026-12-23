@@ -1,11 +1,11 @@
 // Check the original joinery centre lines against the nearest cooked
 // triangle in the central bay. Source dimensions in scenes/v3/joinery.py.
-import {readFile} from 'node:fs/promises'
+import {readStudy} from './read-study.mjs'
 import {fileURLToPath} from 'node:url'
 import {resolve} from 'node:path'
 import assert from 'node:assert/strict'
 const out=process.env.BUILD||fileURLToPath(new URL('../../walk-dist/',import.meta.url))
-const data=await readFile(resolve(out,'art/bay.bin'))
+const data=await readStudy(resolve(out,'art/bay.bin'))
 const n=data.readUInt16LE(0),full=data.readUInt32LE(4),coarse=data.readUInt32LE(8)
 const xyz=i=>[0,2,4].map(a=>data.readInt16LE(12+i*10+a)/2000)
 const id=i=>data.readUInt16LE(12+10*n+2*i)

@@ -14,6 +14,7 @@
   "devDependencies": {
     "@types/three": "0.187.0",
     "esbuild": "0.28.2",
+    "fflate": "0.8.4",
     "gltf-validator": "2.0.0-dev.3.10",
     "playwright": "1.62.1",
     "typescript": "5.9.3"
@@ -93,6 +94,7 @@
     "shutter:walk": "node walk/tests/shutter.mjs && node walk/tests/photo-alignment.mjs",
     "satchel:walk": "node walk/tests/satchel.mjs",
     "flask:walk": "node walk/tests/flask.mjs",
+    "packing:walk": "node walk/tests/packing.mjs && node walk/tests/packed-view.mjs",
     "lattice:walk": "node walk/tests/lattice.mjs",
     "brackets:walk": "node walk/tests/brackets.mjs",
     "timber-sight:walk": "node walk/tests/timber-sight.mjs",
