@@ -551,13 +551,21 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       }
     }
     // The observation lens and a handheld photo share a readback path.
-    function detailView(frame:Observation,format?:'plum'|'motion'){
+    function studyEye(frame:Observation,aspect:number){
+      const eye=new PerspectiveCamera(frame.fov,aspect,.034,115)
+      eye.position.set(...frame.from);eye.lookAt(...frame.aim);eye.updateMatrixWorld()
+      return eye
+    }
+    function studyPoint(frame:Observation,point:[number,number,number]){
+      const p=new Vector3(...point).project(studyEye(frame,4/3))
+      return {x:(1+p.x)/2,y:(1-p.y)/2}
+    }
+    function detailView(frame:Observation,format?:'plum'|'motion'|'study'){
       if(signal.aborted||context?.isContextLost())throw Error('The stage has changed')
       frozenMirror=''
       const width=format==='motion'?400:quality==='smooth'?640:896
       const height=width*(format?3/4:9/16)
-      const eye=new PerspectiveCamera(frame.fov,width/height,.034,115)
-      eye.position.set(...frame.from);eye.lookAt(...frame.aim);eye.updateMatrixWorld()
+      const eye=studyEye(frame,width/height)
       const hero=char.root.visible,path=guide.strip.visible,air=flakes.visible
       const u=sun.uniforms,person=u.hero.value.clone(),size=flakes.material.uniforms.scale.value
       try{
@@ -591,7 +599,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       return pace.ready(ms)&&elapsed>(low?124:50)
     }
     return {setQuality,setHour,dolly,draw,busy,resume,
-      lensScale:(factor:number)=>{canvas.style.scale=factor>1?String(factor):''},ambientDue,project,detailView,ground,
+      lensScale:(factor:number)=>{canvas.style.scale=factor>1?String(factor):''},ambientDue,project,detailView,studyPoint,ground,
       intent:()=>pace.intent(performance.now()),calm:()=>pace.calm,blossoms:kit.blossoms,dispose:()=>{release();dispose()},resize,photograph,figureVisible:()=>char.root.visible,settling:()=>settling}
   }catch(err){dispose();throw err}
 }

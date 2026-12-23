@@ -1015,6 +1015,7 @@ details a svg{width:15px}
     grid-template-rows:auto 1fr
   }
   .object-page:has(.read-scroll){--tools:169px}
+  .object-page:has([data-timber]){--tools:182px}
   .object-page header{grid-column:2;grid-row:1;height:54px;top:0;position:sticky;z-index:2;
     background:linear-gradient(#f8efdd 80%,transparent);padding:4px 64px 5px var(--edge);letter-spacing:.06em}
   .object-page header span{font-size:13px;line-height:1.42;letter-spacing:.04em}
@@ -1478,4 +1479,56 @@ details a svg{width:15px}
   .plum-study header{height:56px}
   .plum-page img{height:31dvh}
   #sheet .plum-copy p{font-size:15px;line-height:1.51}
+}
+
+/* Follow a column to the eave. The in-world still and its projection
+   always occupy the same 4:3 rectangle, including on a rotated phone. */
+.timber-study{--edge:clamp(16px,4.4cqw,27px);padding-bottom:var(--edge)}
+.timber-study header{height:60px;display:flex;gap:13px;align-items:center;padding:0 62px 0 var(--edge)}
+.timber-study header button{min-height:44px;gap:3px;color:#205344;font-weight:600}
+.timber-study header button svg{transform:rotate(90deg)}
+#sheet #timber-title{padding-left:12px;border-left:1px solid #996b4080;margin:0;font-size:18px;color:#664428;letter-spacing:.15em}
+.timber-main{display:grid;align-items:center;gap:12px;padding-inline:var(--edge)}
+.timber-main section{min-width:0}
+.timber-lens{aspect-ratio:4/3;position:relative;isolation:isolate;overflow:hidden;background:#183934;border-radius:6px}
+.timber-scene{position:absolute;inset:0;display:grid;place-items:center;color:#fff4d1;font:17px var(--serif)}
+.timber-scene canvas,.timber-scene svg{display:block;width:100%;height:100%;pointer-events:none}
+.timber-scene svg{background:#eee4c7}
+.timber-pins button{position:absolute;width:46px;height:46px;transform:translate(-50%,-50%);touch-action:manipulation}
+.timber-pins button span{display:grid;place-items:center;width:31px;height:31px;border-radius:49%;border:1px solid #ffdfa0;box-shadow:0 0 0 3px #25251970,0 0 0 4px #fbebcd96;background:#93412a;color:#fff4cd;font:600 17px var(--serif)}
+.timber-pins button[data-seen=true] span{background:#143b33}
+.timber-pins button:active span{transform:scale(.88)}
+.timber-status{font-size:13px;line-height:1.55;color:#72573c;margin-top:6px;letter-spacing:.06em;text-align:center}
+.timber-text small{color:#854734;font-size:14px;letter-spacing:.1em}
+#sheet .timber-text h3{font:600 23px/1.4 var(--serif);letter-spacing:.08em;margin:3px 0}
+#sheet .timber-text p,.timber-note p{margin:5px 0 12px;color:#364941;font-size:16px;line-height:1.68}
+.timber-actions{display:flex;align-items:center;gap:10px;min-height:46px}
+.timber-actions button{flex:1;gap:2px;min-height:46px;white-space:nowrap;padding:6px 8px;font-size:15px}
+.timber-actions svg{transform:rotate(-90deg);width:16px}
+#sheet .timber-boundary{font-size:14px;line-height:1.62;color:#705641;margin:12px 0 0}
+.timber-note{grid-column:1/-1;border-top:1px solid #9b724b4f;font-size:15px}
+.timber-note summary{cursor:pointer;line-height:1.74;min-height:45px;padding-top:12px;color:#714323}
+.timber-note blockquote{margin:7px 0 12px;border-left:2px solid #974832;padding:2px 14px;font:500 18px/1.8 var(--serif);color:#19382f}
+.timber-note cite{display:block;font-size:15px;color:#855230}
+.timber-note a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px;color:#1a5444}
+@media (min-width:760px),(orientation:landscape) and (min-width:540px){
+  #sheet.sheet-story:has(.timber-study){width:min(970px,calc(100vw - 34px))}
+  .timber-main{grid-template-columns:minmax(0,1.55fr) minmax(283px,1fr);gap:18px 26px}
+}
+@media (orientation:landscape) and (max-height:560px){
+  #sheet.sheet-story:has(.timber-study){max-height:94dvh}
+  .timber-study{--edge:14px;padding-bottom:7px}
+  .timber-main{grid-template-columns:minmax(0,1fr) minmax(221px,46%);gap:10px 15px}
+  .timber-study header{height:49px}
+  .timber-lens{max-width:calc(112dvh - 89px);margin-inline:auto}
+  #sheet .timber-text p{font-size:15px;line-height:1.53;margin:4px 0 8px}
+  #sheet .timber-text h3{font-size:19px}
+  .timber-actions{gap:5px}
+  .timber-actions button{padding-inline:4px}
+  #sheet .timber-boundary{margin-top:6px;font-size:13px;line-height:1.5}
+  .timber-actions svg{display:none}
+}
+@media (max-width:365px){
+  #sheet .timber-text p{font-size:15px;line-height:1.56}
+  .timber-study header{height:54px}
 }

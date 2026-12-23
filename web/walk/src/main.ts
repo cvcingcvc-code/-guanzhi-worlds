@@ -921,7 +921,16 @@ sheet.addEventListener('change',e=>{
     try{develop(sheet,exposure);collectState(placed.has(e.target.value))}catch{shotFailed()}
   }
 })
+// Native close watchers can make a second cancel non-cancellable.
+// Navigate the open leaves on keydown so one Escape always goes up
+// one level. The outer dialog still uses its ordinary close behavior.
+sheet.addEventListener('keydown',e=>{
+  if(e.key!=='Escape'||e.defaultPrevented||e.isComposing||!folio?.active())return
+  e.preventDefault()
+  if(!paused&&!e.repeat)folio.back()
+})
 sheet.addEventListener('cancel',e=>{
+  if(!e.cancelable){closeSheet();return}
   e.preventDefault()
   if(paused)return
   if(folio?.active())folio.back()

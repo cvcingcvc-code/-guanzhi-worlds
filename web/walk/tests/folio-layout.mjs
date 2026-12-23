@@ -46,7 +46,7 @@ try{
           if(d.scrollWidth>d.clientWidth+1)list.push('horizontal overflow')
           if(b.left<side-1||b.right>innerWidth-side+1||b.bottom>innerHeight-bottom+1)list.push('inset')
           if(d.scrollTop>2)list.push('scrolled')
-          for(const item of d.querySelectorAll('.object-page header,.object-image,[data-angle],[data-unroll],[data-plum],.object-page .cue,header [data-return]')){
+          for(const item of d.querySelectorAll('.object-page header,.object-image,[data-angle],[data-unroll],[data-plum],[data-timber],.object-page .cue,header [data-return]')){
             const box=item.getBoundingClientRect()
             if(box.top<b.top-1||box.bottom>b.bottom+1)list.push([item.className,Math.ceil(box.bottom-b.bottom)])
             if(item.matches('button')){

@@ -9,7 +9,7 @@ import type {Pier,Skiff} from './boat'
 export function invitation(id:string){
   const note=notes[id]
   return `<button class="observation" data-object="${id}">
-    ${icon(id)}<span>近看${note.object}<small>${id==='catkin'?'移步看梅 · 一窗两景':note.theme}</small></span>${icon('down')}
+    ${icon(id)}<span>近看${note.object}<small>${id==='catkin'?'移步看梅 · 一窗两景':id==='terrace'?'檐下寻木 · 从朱柱到檐椽':note.theme}</small></span>${icon('down')}
   </button>`
 }
 
@@ -32,6 +32,7 @@ export function openObject(sheet:HTMLDialogElement,pin:Landmark,pier:Pier,view?:
       </div>
       <p class="cue" aria-live="polite"></p>
       ${id==='letter'?`<button class="read-scroll" data-unroll>${icon('letter')} 展读缇萦上书 ${icon('down')}</button>`:''}
+      ${id==='terrace'?`<button class="read-scroll" data-timber>${icon('terrace')} ${view?'檐下寻木 · 点看构件':'纸上寻木 · 认一认构件'} ${icon('down')}</button>`:''}
       ${id==='catkin'?`<button class="read-scroll" data-plum>${icon(view?'camera':'journal')} ${view?'移步看梅 · 亲手取景':'纸上读画 · 移步看梅'} ${icon('down')}</button>`:''}
     </section>
     <section class="object-reading">
@@ -62,7 +63,7 @@ export function openObject(sheet:HTMLDialogElement,pin:Landmark,pier:Pier,view?:
   let current=-1
   const requests=new Map<number,Promise<HTMLCanvasElement>>()
   let extra:ReturnType<typeof readPetition>|undefined
-  const read=body.querySelector<HTMLButtonElement>('[data-unroll],[data-plum]')
+  const read=body.querySelector<HTMLButtonElement>('[data-unroll],[data-plum],[data-timber]')
   read?.addEventListener('click',async()=>{
     if(extra||read.disabled)return
     const last=sheet.scrollTop
@@ -81,14 +82,14 @@ export function openObject(sheet:HTMLDialogElement,pin:Landmark,pier:Pier,view?:
     }
     read.disabled=true
     const original=read.innerHTML
-    read.textContent='正打开月窗…'
+    read.textContent=id==='terrace'?'正走到檐下…':'正打开月窗…'
     try{
-      const {studyPlum}=await import('./plum-study')
+      const study=id==='terrace'?(await import('./timber-study')).studyTimber:(await import('./plum-study')).studyPlum
       if(signal.aborted)return
       read.innerHTML=original
       body.hidden=true
-      sheet.setAttribute('aria-labelledby','plum-title')
-      extra=studyPlum(sheet,view,returnToObject,signal)
+      sheet.setAttribute('aria-labelledby',id==='terrace'?'timber-title':'plum-title')
+      extra=study(sheet,view,returnToObject,signal)
     }catch{
       if(signal.aborted)return
       returnToObject()
