@@ -3,6 +3,7 @@ import {props,court,stoneHeight,findPin} from './places'
 import {brass,red,jade,frost,marble,tiles,lattice,standingLamp,teaTable,lantern} from './craft'
 import {gateway,bearing} from './eaves'
 import {flags,steps} from './masonry'
+import {bronze} from './bronze'
 import {terraceSide} from './balustrade'
 import {bracket,plumMoon} from './joinery'
 import {tree,distantPines} from './trees'
@@ -85,15 +86,6 @@ function courtStone(k:Kit){
   for(const a of [-11.4,0,11.4])steps(k,a)
   k.finish()
 }
-function bronze(k:Kit){
-  k.box(0,.24,0,1.39,.47,1.26,marble)
-  k.box(0,.551,0,1.47,.169,1.32,0x93836d,stone)
-  const patina=0x45635d
-  k.lathe(0,.64,0,[[0,.42],[.09,.47],[.14,.33],[.26,.36],[.47,.53],[.66,.56],[.77,.41],[.79,.55],[.94,.58],[1,.52],[1.07,.17],[1.2,.12],[1.27,0]],patina,copper,16)
-  for(const h of [.69,1.351,1.527])k.pole(0,h,0,.041,h===.69?.45:.572,brass,copper,16)
-  for(const a of [-1,1])k.ball(.525*a,1.294,0,.13,.166,.1,brass,copper,8,4)
-  k.ball(0,1.61,0,.581,.188,.581,frost,snow,12,5)
-}
 export function palaceStage(k:Kit){
   courtStone(k)
   k.finish()
@@ -158,7 +150,8 @@ export function palaceStage(k:Kit){
       if(o.kind==='plum')tree(k,true,1.03,o.x===findPin('catkin')!.marker.x)
       if(o.kind==='table')teaTable(k,'scroll')
       if(o.kind==='vessel')teaTable(k,'drum')
-      if(o.kind==='lion')bronze(k)
+      // Keep the original collision slot used by the walk and camera.
+      if(o.kind==='lion')bronze(k,Math.sign(o.x))
       if(o.kind==='rock'){
         k.ball(0,.51,0,.747,.677,.581,0x505b5e,stone,7,4)
         k.ball(0,.952,0,.633,.323,.46,frost,snow,6,4)

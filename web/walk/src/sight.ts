@@ -43,7 +43,7 @@ const furniture:Record<Land,Obstacle[]>={snow:[],river:[]}
 const sizes={
   bamboo:[1.56,.31],lamp:[2.38,.39],tree:[3.71,.247],plum:[3.27,.218],pillar:[4.68,.275],
   basket:[1.16,.4],table:[.96,.58],vessel:[1.86,.599],
-  lion:[1.95,.66],rock:[1.28,.7],stele:[2.36,.46]
+  lion:[1.95,.744],rock:[1.28,.7],stele:[2.36,.46]
 }
 for(const land of ['river','snow'] as const){
   for(const obj of props[land]){

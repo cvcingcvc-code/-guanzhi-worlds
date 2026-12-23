@@ -187,6 +187,19 @@ export class Kit {
     this.quad(aa,a,e,ee,c,k,top);this.quad(e,g,gg,ee,top,k);this.quad(aa,qq,q,a,c,k)
     this.tier=old
   }
+  // Continuous turned shoulders share vertices across the meridian.
+  // Keep rims and feet in separate runs to preserve their sharp seams.
+  turned(profile:readonly (readonly [number,number])[],c:number,k:number,n:number){
+    const start=this.pos.length/3
+    for(const [height,radius] of profile)for(let i=0;i<n;i++){
+      const a=i*TAU/n
+      this.vertex([Math.sin(a)*radius,height,Math.cos(a)*radius],c,k)
+    }
+    for(let j=1;j<profile.length;j++)for(let i=0;i<n;i++){
+      const a=start+(j-1)*n+i,b=start+(j-1)*n+(i+1)%n
+      this.idx.push(a,b,b+n,a,b+n,a+n)
+    }
+  }
   /** Rotational profile in [height,radius], in ascending order. */
   lathe(x:number,y:number,z:number,profile:number[][],c:number,k=0,n=10,squash=1){
     for(let i=0;i<n;i++){

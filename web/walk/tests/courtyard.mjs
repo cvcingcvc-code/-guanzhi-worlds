@@ -26,6 +26,8 @@ const built=await build({stdin:{contents:source,resolveDir:fileURLToPath(new URL
 const files=new Map([['/rig.js',built.outputFiles[0].contents],['/rig.html','<!doctype html><html lang=zh><meta name="viewport" content="width=device-width,initial-scale=1"><link rel=icon href="data:,"><style>body{margin:0}canvas{display:block;width:100vw;height:100dvh}</style><canvas id="vista"></canvas><script type=module src="./rig.js"></script></html>']])
 const server=await local({directory:fileURLToPath(new URL('../../walk-dist',import.meta.url)),files}),browser=await launch()
 const poses=scene==='snow'?{
+  mount:[-5.359,-4.57,0,.188,true,1.49],ear:[-5.125,-4.888,-.228,.29,true,1.88],
+  cup:[-3.424,-5.961,-1.443,.34,true,1.49],eastern:[5.361,-3.924,.011,.246,true,1.41],
   pines:[-12.023,-13.65,-2.14,-.195,true,1.85], flanks:[-1.28,11.85,1.45,-.36,true,2.17],
   axis:[-1.28,11.85,.041,.22,false],ramp:[.6,-4.92,-.05,.01],bronze:[-4.5,-4.31,-.409,.317,true,1.17],
   rail:[2.57,-9.524,.587,.312],step:[-.95,-8.48,.03,.428],panel:[-.05,-15.3,-.011,.068],
