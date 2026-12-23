@@ -1,6 +1,7 @@
 import {Group,Material,Vector3,Mesh} from 'three'
 import {Kit,robe,wood,stone,complexion,tint,type V} from './kit'
 import {jacket,muffler} from './mantle'
+import {loop,hitch,flask} from './flask'
 import {knot,ribbons,satchel} from './satchel'
 import {visage} from './countenance'
 import {lantern,brass,timber,dark} from './craft'
@@ -13,7 +14,7 @@ import {bend,stride,type Foot} from './gait'
 export function traveller(material:Material){
   const root=new Group(),body=new Group()
   root.add(body)
-  const verdigris=0x1e5d61,deep=0x133039,boots=0x231d1c,cloth=0xead6aa,skin=0xd9a27a,scarlet=0xa62b18
+  const verdigris=0x1e5d61,deep=0x133039,boots=0x231d1c,cloth=0xead6aa,skin=0xd9a27a
   const part=(parent:Group,p:V,shape:(k:Kit)=>void)=>{
     const k=new Kit(material)
     shape(k);k.finish()
@@ -63,13 +64,17 @@ export function traveller(material:Material){
     muffler(k)
     k.bar([-.15,1.369,.139],[.149,1.058,.139],.021,0x743921,robe)
     satchel(k)
-    k.pole(.185,.848,.077,.17,.014,scarlet,robe,7)
-    k.bar([.146,1.02,.17],[.184,1.09,.083],.009,0x915329,robe)
-    k.ball(.182,.966,.069,.088,.098,.078,0xdb9c42,wood,10,6)
-    k.ball(.182,1.055,.069,.051,.062,.053,0xc47e2f,wood,10,5)
+    loop(k)
   })
   const scarf=part(body,knot,ribbons)
   scarf.name='scarf-tails'
+  const bottle=part(body,hitch,flask)
+  bottle.name='hip-gourd'
+  function sway(swing:number,breath:number,rowing=false){
+    // Carry the bottle further behind the elbow on the backstroke.
+    bottle.rotation.set((rowing?-.346:-.286)+.047*swing-.015*breath,.064*swing,
+      (rowing?.167:.22)+.083*swing+.024*breath)
+  }
   const hat=part(body,[0,1.708,0],k=>{
     k.lathe(0,0,0,[[-.042,.428],[-.021,.473],[.054,.346],[.216,.081],[.222,0]],0xcf9244,wood,36)
     k.lathe(0,0,0,[[-.044,.43],[-.016,.093]],0x583316,wood,24)
@@ -169,6 +174,7 @@ export function traveller(material:Material){
     grasp.quaternion.setFromUnitVectors(axis,sail.shaft)
     hat.rotation.set(-.126+.076*stroke,0,.135*stroke)
     skirt.rotation.set(-.039,.17*stroke,.11*stroke)
+    sway(stroke*4,Math.sin(1.92*t),true)
     scarf.rotation.x=-.24-.33*power;scarf.rotation.z=-.184+.151*Math.sin(2.7*t)+stroke*.43
     const brace=(s:number)=>({x:s*.132,y:0,z:s*.145,lift:0,pitch:0})
     drape(limbs[0].place(hips,brace(-1)),limbs[1].place(hips,brace(1)))
@@ -196,6 +202,7 @@ export function traveller(material:Material){
     hat.rotation.x=-.099-.013*air+.018*weight;hat.rotation.z=-.009*weight
     skirt.rotation.x=-.018*walk+.023*swing
     skirt.rotation.y=.09*swing
+    sway(swing,air)
     scarf.rotation.x=-.18-.42*walk+.109*Math.sin(t*2.6+w.steps)
     scarf.rotation.z=-.083+.159*Math.cos(t*2.33+w.steps*1.6)
     drape(limbs[0].place(hips,gait.left),limbs[1].place(hips,gait.right))
