@@ -670,6 +670,10 @@ details a svg{width:15px}
 .lens-top svg{width:21px}
 .frame-area{min-height:0;min-width:0;display:grid;place-items:center}
 .opening{position:relative;box-shadow:0 0 0 110vmax #081916d9;outline:1px solid #ffeac976;pointer-events:none}
+.opening .exposing{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font:500 15px/1.7 var(--serif);padding:5px 16px;border-radius:18px;background:#0c211fe6;color:#ffefce;white-space:nowrap}
+.opening .exposing:empty{display:none}
+#finder[aria-busy=true] [data-lens=snap] i{transform:scale(.73);background:#fdf1d1}
+#finder[aria-busy=true] button:disabled:not([data-lens=snap]){opacity:.57}
 .opening:before,.opening:after{position:absolute;inset:-1px;content:"";border:solid #ffefd0;border-width:2px 0;mask-image:linear-gradient(to right,black 22px,transparent 22px,transparent calc(100% - 22px),black calc(100% - 22px))}
 .opening:after{border-width:0 2px;mask-image:linear-gradient(black 22px,transparent 22px,transparent calc(100% - 22px),black calc(100% - 22px))}
 .opening.lined span,.opening.lined span:before{position:absolute;inset:0 33.333%;border:solid #fff3d683;border-width:0 1px}

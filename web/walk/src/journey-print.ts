@@ -7,7 +7,7 @@ import {storeRoute} from './album'
 
 const font='"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",serif'
 const vermilion='#a13724',pine='#1e3834',tea='#876238',paper='#f7edd8'
-type Options={land:Land;verse:string;frame?:()=>HTMLCanvasElement|undefined;paper:boolean}
+type Options={land:Land;verse:string;frame?:()=>HTMLCanvasElement|Promise<HTMLCanvasElement>|undefined;paper:boolean}
 
 function imprint(c:CanvasRenderingContext2D,x:number,y:number,id:string,i:number){
   const place=findPin(id)!,s=stories[id]
@@ -90,7 +90,7 @@ export async function press(root:HTMLElement,opts:Options){
     img.src=land==='snow'?'./art/axis.webp':'./art/arch.webp'
     await img.decode()
     scene=img
-  }else scene=opts.frame?.()
+  }else scene=await opts.frame?.()
   if(!root.isConnected)return
   if(!scene?.width||!scene.height)throw Error('No picture')
   const credit=lands[land].label+(paper?'　·　纸本配图':'　·　三维取景')

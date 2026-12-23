@@ -89,6 +89,8 @@
     "latency:walk": "node walk/tests/latency.mjs",
     "quayside:walk": "node walk/tests/quayside.mjs",
     "mantle:walk": "node walk/tests/mantle.mjs",
+    "finder-state:walk": "node walk/tests/finder-state.mjs",
+    "shutter:walk": "node walk/tests/shutter.mjs && node walk/tests/photo-alignment.mjs",
     "face:walk": "node walk/tests/face.mjs",
     "rock:walk": "node walk/tests/rock.mjs",
     "bronzes:walk": "node walk/tests/bronzes.mjs",

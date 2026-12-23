@@ -26,6 +26,7 @@ import {type Walker} from './navigation'
 export type Frame={
   yaw:number; pitch:number; zoom:number; figure:boolean
   x:number;y:number;width:number;height:number
+  viewport?:{width:number;height:number}
 }
 
 function decal(spec:Sign){
@@ -442,56 +443,80 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       }
     }
     const lens=new PerspectiveCamera()
-    // Use a separate camera. The actor, the skiff and the player's own view do not
-    // change during composition. Copy pixels in the render call (no permanent buffer).
+    // Offscreen captures never resize the visible canvas. Queue the read
+    // now, then release the target only after Three has copied its pixels.
+    async function plate(eye:PerspectiveCamera,w:number,h:number){
+      const target=new WebGLRenderTarget(w,h),pixels=new Uint8Array(w*h*4)
+      try{
+        let transfer:Promise<unknown>
+        try{
+          renderer.setRenderTarget(target)
+          renderer.render(stage,eye)
+          transfer=renderer.readRenderTargetPixelsAsync(target,0,0,w,h,pixels)
+        }finally{renderer.setRenderTarget(null)}
+        await transfer
+      }finally{target.dispose()}
+      if(signal.aborted||context?.isContextLost())throw Error('The stage has changed')
+      const picture=document.createElement('canvas')
+      picture.width=w;picture.height=h
+      const ctx=picture.getContext('2d',{alpha:false})
+      if(!ctx)throw Error('No print canvas')
+      const image=ctx.createImageData(w,h)
+      for(let y=0;y<h;y++)image.data.set(pixels.subarray(y*w*4,(y+1)*w*4),(h-1-y)*w*4)
+      ctx.putImageData(image,0,0)
+      return picture
+    }
+    // Use a separate camera. The actor, the skiff and the player's own
+    // view do not change during composition. Only pixels inside the finder
+    // are needed for a print, including when the phone is on its side.
+    function photograph(f:Frame,expose:true):Promise<HTMLCanvasElement>
+    function photograph(f:Frame,expose?:false):void
     function photograph(f:Frame,expose=false){
-      if(!context||context.isContextLost())throw Error('Context lost')
+      if(signal.aborted||!context||context.isContextLost())throw Error('The stage has changed')
       if(width!==canvas.clientWidth||height!==canvas.clientHeight)resize()
+      const vw=f.viewport?.width||width,vh=f.viewport?.height||height
       const visible=char.root.visible,hero=sun.uniforms.hero.value.clone()
-      const path=guide.strip.visible,rain=flakes.visible
-      const oldRatio=currentPixel
+      const path=guide.strip.visible,rain=flakes.visible,size=flakes.material.uniforms.scale.value
       try{
         lens.copy(camera)
+        lens.aspect=vw/vh
+        lens.fov=lens.aspect<.78?67:59
         lens.rotation.reorder('YXZ')
         lens.rotation.y-=f.yaw
         lens.rotation.x=Math.min(1.365,Math.max(-1.365,lens.rotation.x-f.pitch))
-        lens.zoom=camera.zoom*f.zoom*Math.min(1,1.24*f.height/height)
+        lens.zoom=camera.zoom*f.zoom*Math.min(1,1.24*f.height/vh)
         lens.updateProjectionMatrix();lens.updateMatrixWorld()
         guide.strip.visible=false
         if(!f.figure){char.root.visible=false;sun.uniforms.hero.value.set(100,0,100)}
-        if(expose){
-          const scale=Math.min(3,Math.sqrt(2480000/(width*height)),4096/Math.max(width,height),
-            Math.max(currentPixel,1480/Math.max(f.width,f.height)))
-          renderer.setPixelRatio(scale)
-          flakes.material.uniforms.scale.value=height*scale/680
-        }
         if(river){
+          // Preserve the original reflection transform and its footprint.
           flakes.visible=false
           river.draw(renderer,stage,lens,reflected)
           flakes.visible=rain
         }
+        if(expose){
+          if(f.width<1||f.height<1)throw Error('Empty viewfinder')
+          const scale=Math.min(3,Math.sqrt(2480000/(vw*vh)),4096/Math.max(vw,vh),
+            Math.max(currentPixel,1480/Math.max(f.width,f.height)))
+          // Match the old full-canvas calculation exactly, including
+          // the WebGL buffer's integer dimensions on fractional DPR.
+          const w=Math.round(f.width*Math.floor(vw*scale)/vw)
+          const h=Math.round(f.height*Math.floor(vh*scale)/vh)
+          lens.setViewOffset(vw,vh,f.x,f.y,f.width,f.height)
+          flakes.material.uniforms.scale.value=vh*scale/680
+          focus(lens,Math.max(1.15,detail()),false,true)
+          return plate(lens,w,h)
+        }
         focus(lens,Math.max(1.15,detail()),false,true)
         renderer.render(stage,lens)
-        if(!expose)return
-        const image=document.createElement('canvas'),rx=canvas.width/width,ry=canvas.height/height
-        image.width=Math.round(f.width*rx);image.height=Math.round(f.height*ry)
-        const ctx=image.getContext('2d',{alpha:false})
-        if(!ctx||!image.width||!image.height||context.isContextLost())throw Error('No frame')
-        ctx.drawImage(canvas,f.x*rx,f.y*ry,f.width*rx,f.height*ry,0,0,image.width,image.height)
-        return image
       }finally{
-        if(expose){
-          renderer.setPixelRatio(oldRatio)
-          flakes.material.uniforms.scale.value=height*oldRatio/680
-          renderer.render(stage,lens)
-        }
-        char.root.visible=visible;sun.uniforms.hero.value.copy(hero)
-        guide.strip.visible=path;flakes.visible=rain;lastMirror=-1
+        char.root.visible=visible;guide.strip.visible=path;flakes.visible=rain
+        sun.uniforms.hero.value.copy(hero);flakes.material.uniforms.scale.value=size
+        lastMirror=-1
       }
     }
-    // A curator can aim two independent lenses at a real prop. Reading a tale
-    // never teleports the actor, mutates the camera or captures the interface.
-    async function detailView(frame:Observation,format?:'plum'|'motion'){
+    // The observation lens and a handheld photo share a readback path.
+    function detailView(frame:Observation,format?:'plum'|'motion'){
       if(signal.aborted||context?.isContextLost())throw Error('The stage has changed')
       const width=format==='motion'?400:quality==='smooth'?640:896
       const height=width*(format?3/4:9/16)
@@ -499,37 +524,18 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       eye.position.set(...frame.from);eye.lookAt(...frame.aim);eye.updateMatrixWorld()
       const hero=char.root.visible,path=guide.strip.visible,air=flakes.visible
       const u=sun.uniforms,person=u.hero.value.clone(),size=flakes.material.uniforms.scale.value
-      const target=new WebGLRenderTarget(width,height)
-      const pixels=new Uint8Array(width*height*4)
-      let done:Promise<unknown>
       try{
         char.root.visible=guide.strip.visible=flakes.visible=false
         u.hero.value.set(300,0,300)
         river?.draw(renderer,stage,eye,reflected)
         focus(eye,1.48,false,true)
         flakes.visible=air;flakes.material.uniforms.scale.value=height/680
-        renderer.setRenderTarget(target)
-        renderer.render(stage,eye)
-        done=renderer.readRenderTargetPixelsAsync(target,0,0,width,height,pixels).finally(()=>target.dispose())
-      }catch(error){
-        target.dispose()
-        throw error
+        return plate(eye,width,height)
       }finally{
-        renderer.setRenderTarget(null)
         char.root.visible=hero;guide.strip.visible=path;flakes.visible=air
         u.hero.value.copy(person);flakes.material.uniforms.scale.value=size
         lastMirror=-1
       }
-      await done
-      if(signal.aborted||context?.isContextLost())throw Error('No object available')
-      const canvas=document.createElement('canvas')
-      canvas.width=width;canvas.height=height
-      const ctx=canvas.getContext('2d',{alpha:false})
-      if(!ctx)throw Error('Canvas unavailable')
-      const image=ctx.createImageData(width,height)
-      for(let y=0;y<height;y++)image.data.set(pixels.subarray(y*width*4,(y+1)*width*4),(height-1-y)*width*4)
-      ctx.putImageData(image,0,0)
-      return canvas
     }
     function project(p:Point,altitude:number){
       vector.set(p.x,altitude,p.z).project(camera)
