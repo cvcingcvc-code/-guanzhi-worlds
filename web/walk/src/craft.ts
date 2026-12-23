@@ -1,6 +1,7 @@
 import {Kit,type V,stone,wood,snow,copper,roof,wet,tint,shadePaper,glaze,inkPaper,robe} from './kit'
 import {TAU} from './places'
 import {scrollText} from './petition'
+import {soffit} from './eaves'
 import {pedestal,lightbox} from './lamps'
 
 export const timber=0x59362b,dark=0x392824,brass=0xc29655,ink=0x263439,red=0x922f20,marble=0xb5afa3
@@ -66,20 +67,26 @@ export function tiles(k:Kit,base:number,w:number,d:number,h:number,imperial=fals
         }
       }
       k.quad(p(a,1,-.2),p(b,1,-.2),p(b,1,.005),p(a,1,.005),edge,wood)
-      k.quad(p(a,1,-.21),p(b,1,-.21),p(b,.34,-.22),p(a,.34,-.22),dark,wood)
+      if(!imperial)k.quad(p(a,1,-.21),p(b,1,-.21),p(b,.34,-.22),p(a,.34,-.22),dark,wood)
       if(detail){
         const e=p(a,1,-.05)
         k.detail(1,()=>k.bar([e[0],e[1],e[2]],[e[0],e[1],e[2]+sign*.085],.076,edge,roof,6))
         k.detail(1,()=>k.tri([e[0]-.052,e[1],e[2]+sign*.086],[e[0]+.052,e[1],e[2]+sign*.086],[e[0],e[1]-.145,e[2]+sign*.086],tint(edge,1.34),copper))
       }
     }
+    if(imperial)soffit(k,p,w,sign===1,steps)
     for(const u of [-1,1]){
       for(let i=0;i<steps;i++){
         const a=i/steps,b=(i+1)/steps
         const e=p(u,a),f=p(u,b)
         k.tri(e,f,[u*w*.5,base,0],coat,imperial?snow:roof)
+        if(imperial){
+          k.tri(p(u,a,-.208),p(u,b,-.208),[u*w*.5,base-.208,0],dark,wood)
+          k.quad(p(u,a,-.211),p(u,b,-.211),f,e,0x682918,wood,edge)
+        }
         k.bar(e,f,.12,edge,wood,6)
       }
+      if(imperial)k.quad(p(u,1,-.208),[u*w*.5,base-.208,0],[u*w*.5,base,0],p(u,1),dark,wood)
       const e=p(u,1),tip:V=[e[0]+u*.36,e[1]+rise*.64,e[2]+sign*.14]
       k.bar(e,tip,.13,edge,copper,6,.055)
       if(imperial){k.ball(...tip,.079,.11,.079,brass,copper);k.bar(e,[e[0],e[1]-.44,e[2]],.018,dark)}

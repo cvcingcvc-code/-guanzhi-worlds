@@ -1,6 +1,7 @@
 import {Kit, type V, stone,wood,copper,snow,wet,tint} from './kit'
 import {props,court,stoneHeight,findPin} from './places'
 import {brass,red,jade,frost,marble,tiles,lattice,standingLamp,teaTable,lantern} from './craft'
+import {gateway,bearing} from './eaves'
 import {flags,steps} from './masonry'
 import {terraceSide} from './balustrade'
 import {bracket,plumMoon} from './joinery'
@@ -11,7 +12,7 @@ function column(k:Kit,x:number,z:number,h:number,r:number){
   k.pole(x,.21,z,.195,r*1.31,0xd7ccb3,stone,12)
   k.pole(x,.35,z,h-.35,r,red,wood,14,r*.918)
   for(const a of [.39,.47,h-.6,h-.48,h-.294])k.detail(1,()=>k.pole(x,a,z,.069,r*1.044,a===.39||a===h-.48?jade:brass,copper,12))
-  for(let t=0;t<3;t++)k.box(x,h-.2+t*.195,z+.151*t,r*(2.4+t*1.72),.181,r*(2.32+t*1.62),t===1?jade:0x2a4651,wood)
+  bearing(k,x,z,h,r)
 }
 function wing(k:Kit,w:number,h:number,segments:number,lit:boolean,main=false,plum=false){
   k.box(0,h*.5,-2,w,h,2.85,red,wood)
@@ -109,6 +110,7 @@ export function palaceStage(k:Kit){
   }
   k.at(0,top,-19.48,0,()=>{
     k.box(0,3.2,-3.44,7.42,6.51,1.47,0x591917,wood)
+    gateway(k)
     k.box(0,5.39,1.56,3.12,1.05,.17,brass,copper)
     k.sign(0,5.39,1.656,3.033,.975,'承霁殿')
     for(const s of [-1,1])lantern(k,s*1.56,4.57,1.07,.379,true)
