@@ -32,6 +32,15 @@ function imports(path){
   }
 }
 imports(entry)
-const preload=[...seen].map(path=>`<link rel="modulepreload" href="./${path.slice(out.length+1)}">`).join('\n')
+const link=path=>`<link rel="modulepreload" href="./${path.slice(out.length+1)}">`
+const eager=new Set(seen)
+const renderer=Object.entries(metafile.outputs).find(([,meta])=>meta.entryPoint==='walk/src/renderer.ts')?.[0]
+if(!renderer)throw Error('Could not find the game renderer')
+imports(renderer)
+// A template is inert until the first 3-D visit. Start Three and the
+// other renderer imports before the loader fetches and parses its entry.
+const engine=[...seen].filter(path=>!eager.has(path)).map(link).join('\n')
 const page=await readFile('walk/index.html','utf8')
-await writeFile(out+'/index.html',page.replace('</head>',preload+'\n</head>'))
+await writeFile(out+'/index.html',page
+  .replace('</head>',[...eager].map(link).join('\n')+'\n</head>')
+  .replace('<body>','<body>\n<template id="engine-files">'+engine+'</template>'))

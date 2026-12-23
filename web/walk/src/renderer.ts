@@ -4,6 +4,7 @@ import {
   Scene,Sprite,SpriteMaterial,SRGBColorSpace,Texture,Vector2,Vector3,WebGLRenderer,WebGLRenderTarget
 } from 'three'
 import {weather} from './weather'
+import {graphics} from './context'
 import {Kit,type Sign,studyModel} from './kit'
 import {lighting,stream} from './light'
 import {pixelLimit,type Quality} from './quality'
@@ -94,10 +95,13 @@ function free(scene:Scene){
 }
 // The GPU belongs to the canvas. Geometry, render targets, weather and
 // materials belong to a single visit. Keep those lifetimes separate.
-export function createDevice(canvas:HTMLCanvasElement){
-  const context=canvas.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance'})
-  if(!context)throw Error('WebGL 2 unavailable')
-  const renderer=new WebGLRenderer({canvas,context,alpha:false})
+export function createDevice(canvas:HTMLCanvasElement,context=graphics(canvas)){
+  let renderer:WebGLRenderer
+  try{renderer=new WebGLRenderer({canvas,context,alpha:false})}
+  catch(error){
+    if(!context.isContextLost())context.getExtension('WEBGL_lose_context')?.loseContext()
+    throw error
+  }
   renderer.debug.onShaderError=(gl,program,vs,fs)=>{
     console.error('Unable to render this stage',gl.getProgramInfoLog(program),gl.getShaderInfoLog(vs),gl.getShaderInfoLog(fs))
     throw Error('Shader compilation failed')

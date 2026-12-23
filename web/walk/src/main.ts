@@ -25,6 +25,7 @@ import {getHour,knownHour,saveHour,type Hour} from './hour'
 import {knownQuality,preference,remember,type Quality} from './quality'
 import type {Device,View} from './renderer'
 import {loadModel} from './assets'
+import {prime} from './context'
 import {SnowBell,routeId,journeyKey} from './route'
 import {routeSheet,resonance,storyStep} from './route-ui'
 
@@ -603,12 +604,15 @@ async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
   audio.land=land;flat=mode
   let warning=''
   if(!mode){
+    const links=document.querySelector<HTMLTemplateElement>('#engine-files')
+    if(links){document.head.append(links.content);links.remove()}
+    const warm=device?undefined:prime(canvas,signal)
     try{
       const [{createView,createDevice},source]=await Promise.all([import('./renderer'),loadModel(land,signal)])
       if(signal.aborted)return
       canvas.hidden=false
       canvas.dataset.active='true'
-      device??=createDevice(canvas)
+      device??=createDevice(canvas,warm?.take())
       const world=await createView(canvas,land,source,signal,quality,hour,device)
       if(signal.aborted){world.dispose();return}
       view=world
@@ -620,6 +624,7 @@ async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
       },{signal})
       view.draw(walker,0,true,trip,progress.data.pier)
     }catch{
+      warm?.release()
       if(signal.aborted)return
       view?.dispose();view=undefined;flat=true
       device?.close();device=undefined

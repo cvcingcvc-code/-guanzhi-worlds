@@ -66,8 +66,19 @@ try{
     }).observe(document,{subtree:true,attributes:true,attributeFilter:['data-view']})
   })
   for(const land of (process.env.SCENES||'river snow').split(' ')){
-    await page.goto(server.origin+'/?scene='+land)
-    await page.waitForFunction(()=>window.cost.done)
+    await page.goto(server.origin+'/?scene='+land).catch(async error=>{
+      console.log('Navigation failure',land,errors,server.requests.map(r=>r.path||r.status))
+      await page.evaluate(()=>[document.readyState,document.querySelector('#game')?.dataset.view,window.cost?.times]).then(console.log).catch(()=>{})
+      throw error
+    })
+    await page.waitForFunction(()=>window.cost.done||document.querySelector('#game')?.dataset.view==='map',undefined,{timeout:65000}).catch(async error=>{
+      console.log('Timed state',await page.evaluate(()=>[document.readyState,document.querySelector('#game')?.dataset.view,window.cost?.times]),errors)
+      throw error
+    })
+    if(!await page.evaluate(()=>window.cost.done)){
+      console.log('Fallback during timing',land,await page.evaluate(()=>window.cost.times),errors)
+      throw Error('Expected a live three-dimensional view during profiling')
+    }
     const facts=await page.evaluate(()=>{
       const files=performance.getEntriesByType('resource').map(r=>[r.name.split('/').at(-1),Math.round(r.startTime),Math.round(r.responseEnd),r.encodedBodySize])
       return {...window.cost,files}
