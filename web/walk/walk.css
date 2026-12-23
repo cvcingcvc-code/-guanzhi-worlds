@@ -99,6 +99,12 @@ kbd{font:500 12px/1.3 system-ui;letter-spacing:.1em;display:inline-block;padding
 #sheet{width:min(560px,calc(100vw - 38px));max-width:none;max-height:min(91dvh,calc(100dvh - max(28px,env(safe-area-inset-top)) - max(26px,env(safe-area-inset-bottom))));padding:0;border:0;outline:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a58d62 transparent;border-radius:15px;color:var(--ink);background:radial-gradient(ellipse at 0 4%,#fff6de 0%,transparent 49%),linear-gradient(114deg,#f9f3e7,#f0e6d1);box-shadow:0 22px 86px #05191785,0 0 0 1px #eed4a3a3;user-select:text;container-type:inline-size}
 #sheet[open]{animation:appear .19s var(--ease)}
 #sheet::backdrop{background:#061b1c99;backdrop-filter:blur(3px)}
+#sheet[data-calm]::backdrop{background:#051a1bc2;backdrop-filter:none}
+#sheet[data-calm][open]{animation:none}
+#sheet[data-calm] .close.circle{backdrop-filter:none}
+/* Leave the site itself visible behind the paper, without inviting a
+   tap on the walking controls while the native dialog owns input. */
+#game[data-dialog]:not([data-dialog=""]) > :is(#head,#footer,#route,#beacons,#compass,#voyage,#lens-scale,#passage,#restore){visibility:hidden}
 #sheet.sheet-atlas{width:min(855px,calc(100vw - 38px))}
 #sheet.sheet-worlds{width:min(750px,calc(100vw - 38px))}
 #sheet.sheet-reset{width:min(412px,calc(100vw - 38px))}

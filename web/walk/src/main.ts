@@ -212,6 +212,7 @@ function display(type:string,html:string){
   toast.hidden=true
   if(!sheet.open)previousFocus=document.activeElement as HTMLElement
   knownDialog=game.dataset.dialog=type
+  sheet.toggleAttribute('data-calm',view?.calm()??false)
   sheet.className='sheet-'+type
   sheet.innerHTML=screen.close+html
   if(!sheet.open)sheet.showModal()
@@ -841,6 +842,11 @@ const input=controls(game,{
   },
   action:name=>{void act(name)}
 })
+// Let a thumb reach a HUD action before submitting another weather
+// frame. No changes to the stick, camera gestures or keyboard movement.
+game.addEventListener('pointerdown',event=>{
+  if(!sheet.open&&event.target instanceof Element&&event.target.closest('button'))view?.intent()
+},{capture:true,passive:true})
 game.addEventListener('click',event=>{
   if(paused||!(event.target instanceof Element))return
   const btn=event.target.closest<HTMLButtonElement>('button')

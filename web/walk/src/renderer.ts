@@ -256,6 +256,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
     resize()
     const draw=(w:Walker,dt:number,still=false,v?:Skiff,pier:Pier='boat',moving=false)=>{
       release()
+      const started=still?performance.now():0
       if(width!==canvas.clientWidth||height!==canvas.clientHeight)resize()
       if(!still&&!reduced.matches)time+=Math.min(dt,.1)
       if(!moving)late=0
@@ -437,6 +438,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
         ambient=!moving
         pending=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0)
         submitted=performance.now()
+        if(still)pace.arrive(submitted-started,submitted)
       }
     }
     const lens=new PerspectiveCamera()
@@ -545,7 +547,8 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       if(reduced.matches)return false
       return pace.ready(ms)&&elapsed>(low?124:50)
     }
-    return {setQuality,setHour,dolly,draw,busy,resume,ambientDue,project,detailView,ground,dispose:()=>{release();dispose()},resize,photograph,figureVisible:()=>char.root.visible,settling:()=>settling}
+    return {setQuality,setHour,dolly,draw,busy,resume,ambientDue,project,detailView,ground,
+      intent:()=>pace.intent(performance.now()),calm:()=>pace.calm,dispose:()=>{release();dispose()},resize,photograph,figureVisible:()=>char.root.visible,settling:()=>settling}
   }catch(err){dispose();throw err}
 }
 export type View=Awaited<ReturnType<typeof createView>>
