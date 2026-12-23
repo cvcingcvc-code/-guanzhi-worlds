@@ -1251,3 +1251,68 @@ details a svg{width:15px}
   .guide-support{font-size:12px;margin-top:6px}
   .route-stops{margin:8px 0}
 }
+
+/* Pair the real story index with questions from the curator. */
+.atlas-heading{position:relative}
+.atlas-heading .theme-link{position:absolute;top:50%;right:45px;transform:translateY(-50%);padding:0 10px;min-height:44px;color:#5b432b;gap:6px;border:1px solid #b69c715e;border-radius:9px;font:600 15px var(--serif)}
+.atlas-heading svg{width:19px}
+#sheet.sheet-themes{width:min(761px,calc(100vw - 30px))}
+.theme-page{padding:clamp(19px,5cqw,35px)}
+.theme-page header{margin-bottom:22px}
+.theme-page header>p:last-child{font:500 17px/1.7 var(--serif);color:#425046}
+#sheet .theme-page h2{margin-bottom:12px}
+.theme-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.theme-pair button{display:block;text-align:left;background:#fffaeb;border:1px solid #ac8c5d70;box-shadow:0 5px 12px #5738000e;overflow:hidden;border-radius:8px}
+.theme-art{display:flex;align-items:end;background:#16362f no-repeat 50% 60%/cover;position:relative;height:clamp(115px,20dvh,189px);padding:18px 16px;color:#ffedcc;isolation:isolate}
+.theme-art:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 24%,#112a2bef);z-index:-1}
+.theme-art small,.theme-reading small{letter-spacing:.08em;font-size:14px}
+.theme-reading{padding:18px 18px 11px;display:grid;gap:4px;color:#754320}
+.theme-reading strong{color:#1e3d34;font:600 24px/1.55 var(--serif)}
+.theme-reading span{color:#474136;font-size:16px;line-height:1.62;min-height:3.24em}
+.theme-reading b{display:flex;align-items:center;gap:7px;color:#235445;font-size:15px;font-weight:500;min-height:43px}
+.theme-reading svg,.theme-page nav svg{width:19px;height:19px}
+.theme-page nav{display:block}
+.theme-page nav button{width:100%;gap:12px;text-align:left;padding:14px 0;min-height:65px;border-top:1px solid #ad8b5550}
+.theme-page nav button b{font:600 21px var(--serif);min-width:100px}
+.theme-page nav button span{color:#76583b;font-size:15px;flex:1}
+.theme-page nav button svg{transform:rotate(-90deg);color:#82562b}
+.theme-page .caption{font-size:14px;line-height:1.65;margin-top:17px}
+.theme-page .foot-actions{margin-top:16px;justify-content:end}
+@media(max-width:620px){
+  .theme-page header{margin-bottom:15px}
+  .theme-page header>p:last-child{font-size:16px}
+  .theme-page nav button{padding:10px 0;gap:6px}
+  .theme-page nav button span{font-size:14px}
+  .theme-page nav button b{min-width:82px;font-size:18px}
+  .theme-pair{grid-template-columns:1fr;gap:12px}
+  .theme-pair button{display:grid;grid-template-columns:32% minmax(0,1fr);gap:0}
+  .theme-art{height:100%;padding:13px 10px}
+  .theme-art small{font-size:13px;line-height:1.85}
+  .theme-reading{padding:12px 10px 7px 13px}
+  .theme-reading small{font-size:13px}
+  .theme-reading strong{font-size:19px}
+  .theme-reading span{font-size:15px;line-height:1.54}
+  .theme-reading b{min-height:36px}
+  .theme-page .caption{margin-top:13px;font-size:13px}
+  .theme-page .foot-actions{justify-content:space-between}
+}
+@media(min-width:621px) and (max-height:550px){
+  .theme-page{padding:13px 19px}
+  .theme-page header{padding-right:43px;margin-bottom:11px}
+  .theme-page header>.eyebrow{display:none}
+  #sheet .theme-page h2{font-size:21px;margin:0 0 5px}
+  .theme-page header>p:last-child{font-size:15px}
+  .theme-pair button{display:grid;grid-template-columns:32% minmax(0,1fr);gap:0}
+  .theme-art{height:100%;padding:12px 8px}
+  .theme-art small,.theme-reading small{font-size:13px}
+  .theme-reading{padding:9px 10px 6px}
+  .theme-reading strong{font-size:18px}
+  .theme-reading span{font-size:14px;line-height:1.47}
+  .theme-reading b{min-height:29px}
+  .theme-page .caption,.theme-page .foot-actions{margin-top:7px}
+  .theme-page .caption{font-size:13px}
+  .theme-page nav{display:grid;grid-template-columns:1fr 1fr;gap:8px 23px}
+  .theme-page nav button{padding-block:8px;gap:6px;min-height:53px}
+  .theme-page nav button b{font-size:17px;min-width:76px}
+  .theme-page nav button span{font-size:13px}
+}

@@ -1,0 +1,122 @@
+import {fileURLToPath} from 'node:url'
+import {mkdir,writeFile} from 'node:fs/promises'
+import {resolve} from 'node:path'
+import {launch,local,diagnostics} from '../../tests/serve.mjs'
+import assert from 'node:assert/strict'
+const out=resolve(process.env.OUT||'.artifacts/walk/integration')
+const directory=process.env.BUILD||fileURLToPath(new URL('../../walk-dist',import.meta.url))
+await mkdir(out,{recursive:true})
+const mode=process.env.PLAY||'map'
+const other=await local({directory})
+const files=new Map([['/partner.html',`<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="./seal.svg">
+<style>body{margin:0}main{height:100dvh}</style></head><body><main></main><script type="module">
+import {mountWalk} from './embed.js'
+const search=new URLSearchParams(location.search),foreign=search.has('other')
+window.events=[];window.wire=[]
+window.addEventListener('message',e=>{if(e.data?.ns==='guanzhi.walk.v1')window.wire.push(e.data)})
+const host=document.querySelector('main')
+window.api=mountWalk(host,{url:(foreign?'${other.origin}':'')+'/index.html?scene=river${mode==='map'?'&mode=map':''}',
+  report:false,onEvent:e=>events.push(e)})
+window.answers=[api.story('none'),api.route('bad'),api.theme('inheritance'),api.walk('family'),api.open('unknown')]
+if(!foreign){api.story('tea');api.walk('catkin');api.theme('listening');api.pause()}
+</script></body></html>`]])
+const server=await local({directory,files})
+const browser=await launch()
+const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'})
+const errors=diagnostics(page)
+await page.addInitScript(()=>{
+  if(!localStorage.getItem('guanzhi.walk.v1'))localStorage.setItem('guanzhi.walk.v1',JSON.stringify({
+    land:'river',found:['boat','bell','tea','canal','rice','drum','catkin'],studied:['catkin'],verse:'ink:梅影落寒窗',saved:{}
+  }))
+})
+const f=page.frameLocator('iframe')
+const wait=s=>f.locator(s).waitFor()
+const tap=s=>f.locator(s).tap()
+const call=(method,arg)=>page.evaluate(([fn,param])=>window.api[fn](param),[method,arg])
+const seen=type=>page.waitForFunction(t=>window.events.some(e=>e.type===t),type)
+const shot=tag=>page.screenshot({path:out+'/'+tag+'.jpg',quality:93})
+const visit=()=>page.goto(server.origin+'/partner.html')
+try{
+  await visit()
+  await wait('#game[data-view="'+mode+'"][inert]')
+  await wait('#sheet[inert] .theme-pair')
+  assert.equal(await f.locator('#heading').innerText(),'听见远方')
+  assert.deepEqual(await page.evaluate(()=>answers),[false,false,false,false,false])
+  assert.deepEqual(await page.evaluate(()=>events),[])
+  assert.deepEqual(await page.evaluate(()=>wire),[{ns:'guanzhi.walk.v1',type:'available'}])
+  await shot('paused')
+  await call('setReporting',true)
+  await seen('ready')
+  assert.equal(await page.evaluate(()=>events[0].count),0,'no previous stamps disclosed')
+  await call('resume')
+  await wait('#game:not([inert])')
+  await call('story','letter')
+  await wait('#game[data-scene=snow][data-near=letter]')
+  await wait('#sheet .choices')
+  assert.equal(await f.locator('#heading').innerText(),'缇萦的上书')
+  await shot('letter')
+  await tap('[data-choice="0"]')
+  await seen('stamp')
+  await tap('#sheet .close')
+  await call('walk','drum')
+  await wait('#game[data-near=drum]')
+  assert.equal(await f.locator('#sheet[open]').count(),0)
+  await call('open','river')
+  await wait('#game[data-scene=river][data-view="'+mode+'"]')
+  await call('route','snow-bell')
+  await wait('.route-page')
+  await tap('[data-do=follow]')
+  await wait('#sheet .choices')
+  await tap('[data-choice="0"]');await tap('#sheet [data-do=board]')
+  await wait('#game.sailing');await tap('#act')
+  await wait('#game[data-boat=bridge]');await tap('#act')
+  await tap('[data-do=resonance]');await tap('[data-choice="1"]')
+  await shot('bridge')
+  await tap('#sheet [data-do=follow]')
+  await wait('#game[data-near=catkin]')
+  await tap('#act');await tap('[data-choice="1"]')
+  await tap('#sheet .study-entry')
+  for(const name of ['salt','tuft','write','hand'])await tap('[data-wind='+name+']')
+  await f.locator('#my-verse').fill('风牵一树雪过墙')
+  await tap('[data-wind=save]')
+  await seen('route-complete')
+  await tap('[data-wind=change]')
+  await f.locator('#my-verse').fill('檐前雪正飞')
+  await tap('[data-wind=save]')
+  await tap('[data-wind=picture]')
+  await shot('receipt')
+  const events=await page.evaluate(()=>window.events)
+  assert.equal(events.filter(e=>e.type==='route-complete').length,1)
+  assert.deepEqual(events.filter(e=>e.type==='stamp').map(e=>[e.id,e.count]),[['letter',1],['boat',1],['bell',2],['catkin',2]])
+  assert.deepEqual(events.filter(e=>e.type==='practice').map(e=>e.id),['catkin'])
+  for(const e of events)assert(Object.keys(e).every(k=>['ns','type','scene','mode','count','id'].includes(k)))
+  assert.doesNotMatch(JSON.stringify(await page.evaluate(()=>wire)),/ink:|风牵|檐前|梅影|data:image|verse|saved|x":|yaw/)
+  await writeFile(out+'/events.json',JSON.stringify(events,null,2))
+  const n=events.length
+  await call('setReporting',false)
+  await call('story','law')
+  await wait('#game[data-near=law]');await wait('#sheet .choices')
+  await tap('[data-choice="0"]')
+  assert.equal(await page.evaluate(()=>events.length),n)
+  await call('destroy')
+  assert.equal(await page.locator('iframe').count(),0)
+  await page.goto(server.origin+'/partner.html?other=1')
+  await wait('#game[data-view="'+mode+'"]')
+  assert.equal(await call('walk','catkin'),false)
+  assert.equal(await call('setReporting',true),false)
+  await page.evaluate(origin=>{
+    const target=document.querySelector('iframe').contentWindow
+    target.postMessage({ns:'guanzhi.walk.v1',type:'attach',events:true},origin)
+    target.postMessage({ns:'guanzhi.walk.v1',type:'pause'},origin)
+    target.postMessage({ns:'guanzhi.walk.v1',type:'theme',id:'attention'},origin)
+  },other.origin)
+  await page.waitForTimeout(400)
+  assert.deepEqual(await page.evaluate(()=>[events,wire]),[[],[]])
+  assert.equal(await f.locator('#game[inert],#sheet[open]').count(),0)
+  assert.deepEqual(errors,[])
+  console.log('OK',mode,'opt-in / pause / theme / story / walk / route / revocation / foreign frame isolated',events.length,'minimal events')
+}catch(e){
+  await shot('fail').catch(()=>{})
+  console.log(await page.evaluate(()=>window.wire).catch(()=>[]),errors)
+  throw e
+}finally{await browser.close();server.close();other.close()}

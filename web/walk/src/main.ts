@@ -17,6 +17,8 @@ import {finder} from './finder'
 import {expose,proof,develop,type Exposure} from './postcard'
 import {controls} from './input'
 import {connect,type Command} from './bridge'
+import {getTheme} from './themes'
+import {themePage,pairedReading,type Pair} from './theme-ui'
 import {openObject} from './folio'
 import {getHour,knownHour,saveHour,type Hour} from './hour'
 import {knownQuality,preference,remember,type Quality} from './quality'
@@ -44,9 +46,15 @@ let turningUntil=0,renderingMotion=false
 const progress=new Progress(),audio=new CourtyardSound()
 const journey=new SnowBell(progress)
 let journalEpoch=progress.data.epoch
-let requestedRoute=params.get('route')===routeId
 const selected=params.get('scene')
-const stop=requestedRoute?undefined:findPin(params.get('stop')||'')
+const theme=getTheme(params.get('theme'))
+const linkedStory=findPin(params.get('story')||'')
+let requestedPanel=params.has('route')?params.get('route')===routeId?'journey':'unavailable':
+  params.has('theme')?theme?'theme':'unavailable':
+  params.has('story')&&!linkedStory||!params.has('story')&&params.has('stop')&&!findPin(params.get('stop')||'')?'unavailable':''
+const stop=requestedPanel?undefined:linkedStory||findPin(params.get('stop')||'')
+let taleOnArrival=requestedPanel?undefined:linkedStory
+let pair:Pair|undefined
 const initial=stop?.land||(selected==='river'||selected==='snow'?selected:progress.data.land)
 let walker=new Walker(initial)
 let trip:Skiff|undefined,afterDock:Landmark|undefined,lastPier:Pier|undefined
@@ -174,6 +182,7 @@ async function collectPhoto(){
   finally{button.disabled=select.disabled=false}
 }
 function closeSheet(retake=false){
+  pair=undefined
   if(!retake&&camera)leaveFinder()
   disposeStudio()
   if(sheet.open)sheet.close()
@@ -187,6 +196,7 @@ function closeSheet(retake=false){
   if(retake){exposure=undefined;camera?.refresh()}
 }
 function display(type:string,html:string){
+  taleOnArrival=undefined
   disposeStudio()
   input.reset()
   toast.hidden=true
@@ -202,6 +212,8 @@ function display(type:string,html:string){
 }
 function panel(name:string){
   switch(name){
+    case 'themes':display('themes',themePage('',progress));break
+    case 'unavailable':display('themes',themePage('',progress,true));break
     case 'atlas':display(name,screen.itinerary(walker,progress,trip));break
     case 'worlds':display(name,screen.worlds(walker,progress,journey));break
     case 'journey':journey.sync();display(name,routeSheet(journey,flat));break
@@ -226,28 +238,30 @@ function openTale(pin:Landmark,review=false){
     walkTo(pin);return
   }
   if(review&&!progress.has(pin.id))return
+  if(review||pair?.pin!==pin.id)pair=undefined
   // A reading pause must not discard the settled shoulder framing.
   if(walker.route.length)walker.cancel()
   active=pin
   display('story',screen.story(pin,progress,undefined,review,false,!!trip))
-  if(!review&&inStory(pin.id))storyStep(sheet,journey,pin.id,false)
+  if(pair)pairedReading(sheet,pair)
+  else if(!review&&inStory(pin.id))storyStep(sheet,journey,pin.id,false)
   if(!wantsBell()||pin.id!=='bell')audio.chime(pin.id==='bell'?'bell':pin.id==='drum'?'drum':'open')
   if(!review)notify({type:'visit',...details(),id:pin.id})
 }
 function reveal(value:number){
   if(!active||knownDialog!=='story'||!sheet.querySelector('[data-choice]'))return
-  const guided=inStory(active.id)
+  const guided=!pair&&inStory(active.id)
   if(guided&&(value!==0&&value!==1||active.id==='bell'&&!journey.hearing))return
   const fresh=progress.award(active.id)
   if(guided)journey.read(active.id,value,atBridge())
   display('story',screen.story(active,progress,value,false,fresh,!!trip))
-  if(guided)storyStep(sheet,journey,active.id,true)
+  if(pair)pairedReading(sheet,pair)
+  else if(guided)storyStep(sheet,journey,active.id,true)
   markPins()
-  if(fresh){
-    audio.chime('stamp')
-    notify({type:'stamp',...details(),id:active.id})
-    if(progress.total(active.land)===5)notify({type:'complete',...details()})
-  }
+  if(fresh)audio.chime('stamp')
+  notify({type:'stamp',...details(),id:active.id})
+  if(progress.total(active.land)===5)notify({type:'complete',...details()})
+  if(pair?.second)notify({type:'theme-complete',...details(),id:pair.theme.id})
 }
 function openStudy(id:Study){
   if(!progress.has(id))return
@@ -255,9 +269,11 @@ function openStudy(id:Study){
   if(sheet.open?knownDialog!=='story'||active?.id!==id:!!trip||nearby?.id!==id)return
   const writing=id==='catkin'&&inStory(id)&&journey.phase==='verse'&&(!sheet.open||!sheet.querySelector('[data-journal]'))
   function record(verse?:string){
-    const first=progress.completeStudy(id,verse)
-    if(writing&&verse)journey.finish(verse,true)
-    if(first)notify({type:'practice',...details(),scene:site.land,id,count:progress.total(site.land)})
+    progress.completeStudy(id,verse)
+    const done=journey.phase==='finished'
+    const completed=writing&&verse&&journey.finish(verse,true)
+    if(progress.data.studied.includes(id))notify({type:'practice',...details(),scene:site.land,id,count:progress.total(site.land)})
+    if(completed&&!done)notify({type:'route-complete',...details(),id:routeId})
     return progress.local&&(!writing||journey.local)
   }
   if(id==='catkin'){
@@ -324,14 +340,16 @@ function sailStep(delta:number,lateral:number,forward:number,sprint:boolean){
   }
 }
 function guide(pin:Landmark){
-  if(!walker.go(pin.pos,pin)){message('这条路暂时不通，请换个位置再试');return}
+  if(!walker.go(pin.pos,pin)){taleOnArrival=undefined;message('这条路暂时不通，请换个位置再试');return}
   lastArrival=undefined;resumePin=undefined
   needsDraw=true;hideTips()
   // A route can start within reach of its destination. Remove old actions before the next tap.
   if(!loading)updateHUD()
 }
-function walkTo(pin:Landmark){
+function walkTo(pin:Landmark,read=false,editorial?:Pair){
+  taleOnArrival=read?pin:undefined
   closeSheet()
+  pair=editorial
   if(pin.land!==walker.land){void enter(pin.land,pin);return}
   if(trip){
     afterDock=pin.id==='bell'?undefined:pin
@@ -341,6 +359,15 @@ function walkTo(pin:Landmark){
     return
   }
   guide(pin)
+}
+function arrivedForReading(){
+  const pin=taleOnArrival
+  if(!pin||pin.land!==walker.land||!enabled())return
+  if(trip){
+    if(pin.id!=='bell'||!atBridge())return
+  }else if(nearby!==pin||walker.route.length||walker.turning||view?.settling())return
+  taleOnArrival=undefined
+  openTale(pin)
 }
 function follow(){
   if(!journey.active)journey.start()
@@ -556,7 +583,12 @@ async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
   else if(!progress.local)message('浏览器未允许保存，行记仅在本次游玩有效。',4800)
   notify({type:'ready',...details()})
   if(waitFor){const cmd=waitFor;waitFor=undefined;command(cmd)}
-  else if(requestedRoute){requestedRoute=false;panel('journey')}
+  else if(requestedPanel){
+    const page=requestedPanel
+    requestedPanel=''
+    if(page==='theme'&&theme)display('themes',themePage(theme.id,progress,false,journey.active))
+    else panel(page)
+  }
 }
 function setPaused(state:boolean){
   paused=state;game.classList.toggle('paused',paused)
@@ -569,13 +601,22 @@ function setPaused(state:boolean){
 }
 function command(cmd:Command){
   if(cmd.type==='pause'||cmd.type==='resume'){setPaused(cmd.type==='pause');return}
-  requestedRoute=false
+  requestedPanel=''
+  taleOnArrival=pair=undefined
   if(loading){waitFor=cmd;return}
   if(camera)closeSheet()
+  if(!restore.hidden)quiet(false)
   if(cmd.type==='open')void enter(cmd.scene)
-  if(cmd.type==='walk'){
+  if(cmd.type==='walk'||cmd.type==='story'){
     const pin=findPin(cmd.id)
-    if(pin)walkTo(pin)
+    if(pin)walkTo(pin,cmd.type==='story')
+  }
+  if(cmd.type==='route'||cmd.type==='theme'){
+    if(walker.route.length)walker.cancel()
+    if(trip?.auto)trip.stop()
+    afterDock=undefined;needsDraw=true
+    if(cmd.type==='route')panel('journey')
+    else display('themes',themePage(cmd.id,progress,false,journey.active))
   }
 }
 const notify=connect(command)
@@ -594,6 +635,10 @@ function interact(){
 }
 async function act(name:string){
   if(loading&&name!=='flat')return
+  if(!loading&&name!=='eyes'&&name!=='zoom-reset'&&name!=='sound'){
+    if(taleOnArrival)pair=undefined
+    taleOnArrival=undefined
+  }
   if(!restore.hidden&&!['eyes','zoom-reset','quiet'].includes(name)){
     quiet(false)
     if(name==='cancel')return
@@ -707,8 +752,9 @@ const input=controls(game,{
   allowed:enabled,zoom,
   step(){if(enabled())step(performance.now())},
   turn(dx,dy){if(!flat){turningUntil=performance.now()+157;(trip||walker).turn(dx,dy);needsDraw=true;hideTips()}},
-  manual(){if(walker.target)resumePin=walker.target;walker.cancel();hideTips();needsDraw=true},
+  manual(){taleOnArrival=pair=undefined;if(walker.target)resumePin=walker.target;walker.cancel();hideTips();needsDraw=true},
   tap(x,y){
+    taleOnArrival=pair=undefined
     if(trip){
       if(trip.auto)void act('cancel')
       else message(mobile.matches?'前推摇杆划船，后拉倒划':'按 W 前划，S 倒划，A 和 D 调整航线')
@@ -727,6 +773,25 @@ game.addEventListener('click',event=>{
   const d=btn.dataset
   if(d.do){void act(d.do);return}
   if(loading)return
+  if(knownDialog==='themes'){
+    if(d.theme&&getTheme(d.theme)){display('themes',themePage(d.theme,progress,false,journey.active));return}
+    const pick=findPin(d.story||''),topic=getTheme(d.pair)
+    if(pick&&topic?.pins.some(id=>id===pick.id)){
+      if(journey.active)journey.pause()
+      walkTo(pick,true,{theme:topic,pin:pick.id,second:false})
+      return
+    }
+  }
+  if(d.peer&&pair&&knownDialog==='story'&&active?.id===pair.pin){
+    const peer=findPin(d.peer)
+    if(pair.second){
+      display('themes',themePage(pair.theme.id,progress,false,false,true))
+      pair=undefined
+    }else if(peer&&pair.theme.pins.some(id=>id===peer.id)&&peer.id!==pair.pin){
+      walkTo(peer,true,{theme:pair.theme,pin:peer.id,second:true})
+    }
+    return
+  }
   if(d.object&&knownDialog==='story'&&active?.id===d.object&&!folio?.active()){
     folio=openObject(sheet,active,progress.data.pier,walker.land===active.land?view:undefined,trip)
     return
@@ -848,6 +913,7 @@ function step(ms:number){
 function loop(){
   requestAnimationFrame(loop)
   if(!enabled()){lastTime=0;return}
+  if(taleOnArrival){arrivedForReading();if(!enabled())return}
   const ms=performance.now(),moving=step(ms)
   audio.update(walker.steps,trip)
   const active=moving||ms<turningUntil||!lensScale.hidden

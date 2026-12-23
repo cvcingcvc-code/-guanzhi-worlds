@@ -49,7 +49,7 @@ function journeyLabel(w:Walker,pin:Landmark,v?:Skiff){
 export function itinerary(w:Walker,p:Progress,trip?:Skiff){
   const land=w.land
   return `<div class="pad">
-    ${prefix(lands[land].label+' · '+lands[land].sub)}${heading('游览图')}
+    ${prefix(lands[land].label+' · '+lands[land].sub)}<div class="atlas-heading">${heading('游览图')}<button class="theme-link" data-do="themes">${icon('journal')} 主题导读</button></div>
     <div class="itinerary">
       <div class="mapbox">${atlas(land,p,false,trip)}
         <div class="map-legend"><span>你的位置</span><span>未阅</span><span>已集印</span></div>

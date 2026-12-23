@@ -31,6 +31,8 @@
     "ink:walk": "node walk/tests/own-verse.mjs",
     "keepsake:walk": "node walk/tests/keepsake.mjs",
     "route:walk": "node walk/tests/route-state.mjs && node walk/tests/snow-bell.mjs",
+    "themes:walk": "node walk/tests/themes.mjs",
+    "integration:walk": "node walk/tests/integration.mjs",
     "embedded:walk": "node walk/tests/embedded.mjs",
     "sight:walk": "node walk/tests/sight.mjs",
     "boundaries:walk": "node walk/tests/boundaries.mjs",
