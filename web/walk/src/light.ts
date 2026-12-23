@@ -188,7 +188,11 @@ void main(){
   float grainy=(g.r-.5)*.19+(g.g-.5)*.19+(small.b-.5)*.21;
   float wetness=0.;
   float glint=.025;
-  if(mat==1.||mat==10.){
+  if(mat==0.){
+    grainy+=(g.b-.5)*.166+(small.g-.5)*.175;
+    float fine=smoothstep(.636,.854,.41*small.g+.59*g.g);
+    color*=1.-.119*fine;
+  }else if(mat==1.||mat==10.){
     float streak=texture2D(grain,uv*vec2(3.7,.157)+.021*small.g).g;
     float flake=smoothstep(.59,.74,.7*g.r+.19*g.b+.11*streak);
     color=mix(color,color*vec3(1.316,1.17,.895),flake*.51);
@@ -224,7 +228,13 @@ void main(){
     wetness=damp*(1.-winter*.68)*max(0.,n.y);
     color*=1.-.25*damp;glint=.069+.183*damp;
     // Broad irregularities interrupt specular pools between the stones.
-    grainy+=(small.g-.5)*.108+(g.b-.5)*.144;
+    grainy+=(small.g-.5)*.164+(g.b-.5)*.188;
+    if(winter>.5&&wp.y<.26){
+      float margin=smoothstep(1.69,3.11,abs(wp.x));
+      float drift=margin*smoothstep(.565,.712,.52*g.g+.31*g.r+.17*small.b);
+      color=mix(color,vec3(.77,.803,.895),.66*drift);
+      glint*=1.-.72*drift;
+    }
   }
   vec3 sky=mix(vec3(.372,.483,.568),vec3(.409,.512,.683),winter);
   vec3 ambient=sky*(.714+.46*up)+vec3(.066,.038,.026)*(1.-up);

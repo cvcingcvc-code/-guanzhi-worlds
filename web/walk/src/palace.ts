@@ -1,6 +1,7 @@
 import {Kit, type V, stone,wood,copper,snow,wet,tint} from './kit'
 import {props,court,stoneHeight,findPin} from './places'
 import {brass,red,jade,frost,marble,tiles,lattice,standingLamp,teaTable,lantern} from './craft'
+import {flags,steps} from './masonry'
 import {bracket,plumMoon} from './joinery'
 import {tree,distantPines} from './trees'
 
@@ -85,17 +86,13 @@ function courtStone(k:Kit){
       const x=i*1.441,z=j+.5
       const path=Math.abs(i)<2
       const covered=!path&&(Math.abs(x)>8.9&&Math.abs(z-5.4)>1.43&&Math.abs(z+5.12)>1.34)
-      k.slab(x,court,z,1.423,.984,tint(covered?frost:path?0xbcb7ab:0x909496,.92+k.random()*.136),covered?snow:wet)
+      const tone=tint(covered?frost:path?0xbcb7ab:0x909496,.92+k.random()*.136)
+      if(!path)k.slab(x,court,z,1.423,.984,tone,covered?snow:wet)
       if(covered&&k.random()>.73)k.ball(x,court+.027,z,.82,.083,.56,frost,snow,6,3)
     }
     if(j%8===0)k.finish()
   }
-  for(const a of [-1,1]){
-    for(let i=-7;i<=18;i++){
-      k.slab(a*2.17,court+.014,i+.5,.211,.988,frost,snow)
-      if(i%4===0)k.slab(a*2.23,court+.016,i+.49,.4,.069,marble)
-    }
-  }
+  flags(k)
   k.finish()
   const top=stoneHeight(-14)
   k.box(0,top/2-.03,-16.88,35,top,8.21,0x827e76,stone)
@@ -109,12 +106,7 @@ function courtStone(k:Kit){
     }
     for(const x of [4.221,9.567,13.31])rail(k,[side*x,court,-7.85],[side*x,top,-12.79],4)
   }
-  for(const a of [-11.4,0,11.4])for(let i=0;i<14;i++){
-    const w=a===0?8.43:3.84,z=-8-(i+.5)*4.8/14
-    const h=stoneHeight(z)+.046
-    k.box(a,h-.105,z,w,.21,.347,tint(0xafa796,.943+.127*k.random()))
-    k.box(a,h,z+.163,w,.023,.042,frost,snow)
-  }
+  for(const a of [-11.4,0,11.4])steps(k,a)
   k.finish()
 }
 function bronze(k:Kit){
