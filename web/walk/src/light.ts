@@ -1,7 +1,7 @@
 import {
   Box3,Frustum,DataTexture,DoubleSide,LinearFilter,LinearMipmapLinearFilter,Matrix4,Mesh,MeshDepthMaterial,OrthographicCamera,
   PlaneGeometry,RepeatWrapping,RGBAFormat,Scene,ShaderMaterial,SphereGeometry,Vector3,Vector4,DepthTexture,WebGLRenderTarget,
-  type WebGLRenderer,PerspectiveCamera,NoBlending,BackSide
+  type WebGLRenderer,PerspectiveCamera,NoBlending,BackSide,LessEqualCompare
 } from 'three'
 import {seeded} from './kit'
 import {illumination} from './field'
@@ -117,7 +117,7 @@ void main(){
 const bodyFrag=shared+`
 varying vec3 norm,c;
 varying float surface;
-uniform sampler2D shade;
+uniform highp sampler2DShadow shade;
 uniform mat4 sunlight;
 uniform float texel;
 uniform vec3 hero;
@@ -130,12 +130,25 @@ uniform float shadowOn;
 float shadeAt(vec3 p,vec3 n){
   vec3 q=(sunlight*vec4(p+n*.021,1.)).xyz*.5+.5;
   if(max(abs(q.x-.5),abs(q.y-.5))>.494 || q.z>.999 || shadowOn<.1)return 1.;
-  float bias=.00029+.00053*(1.-max(0.,dot(sun,n)));
-  vec4 d=texture2D(shade,q.xy+texel*vec2(.4,.43)).rrrr;
-  d.y=texture2D(shade,q.xy+texel*vec2(-.45,.5)).r;
-  d.z=texture2D(shade,q.xy+texel*vec2(-.4,-.39)).r;
-  d.w=texture2D(shade,q.xy+texel*vec2(.46,-.49)).r;
-  return dot(vec4(.25),smoothstep(vec4(q.z-bias-.00018),vec4(q.z-bias+.00015),d));
+  // A separable 1:2:1 tent. Each comparison fetch blends four
+  // neighbours, preserving the sub-texel phase of a moving silhouette.
+  vec2 pTex=q.xy/texel+.5;
+  vec2 f=fract(pTex);
+  vec2 base=(floor(pTex)-.5)*texel;
+  vec2 a=3.-2.*f,b=1.+2.*f;
+  vec2 lo=(2.-f)/a-1.-f,hi=1.+f/b-f;
+  // Plane depth changes across a footprint at glancing angles. Project
+  // its normal using the same 64 m orthographic span and 122.9 m range.
+  float facing=max(.21,dot(sun,n));
+  vec2 slope=(sunlight*vec4(n,0.)).xy*(texel*16.664/facing);
+  float bias=max(.00025,.94*dot(abs(slope),vec2(1.))-.00015/facing);
+  vec2 l=base+(lo+f)*texel,r=base+(hi+f)*texel;
+  float z=q.z-bias;
+  float tl=texture(shade,vec3(l,z+dot(slope,lo)));
+  float tr=texture(shade,vec3(r.x,l.y,z+dot(slope,vec2(hi.x,lo.y))));
+  float bl=texture(shade,vec3(l.x,r.y,z+dot(slope,vec2(lo.x,hi.y))));
+  float br=texture(shade,vec3(r,z+dot(slope,hi)));
+  return (a.y*(tl*a.x+tr*b.x)+b.y*(bl*a.x+br*b.x))*.0625;
 }
 void main(){
   vec3 n=normalize(norm)*(gl_FrontFacing?1.:-1.);
@@ -152,7 +165,7 @@ void main(){
   // Grain, paper fibres, wet-stone highlights and foot contact are subpixel here.
   if(reflectionPass>.5){
     vec3 q=(sunlight*vec4(wp+n*.021,1.)).xyz*.5+.5;
-    float lit=step(q.z-.0006,texture2D(shade,q.xy).r);
+    float lit=texture(shade,vec3(q.xy,q.z-.0006));
     if(max(abs(q.x-.5),abs(q.y-.5))>.494)lit=1.;
     float sunTerm=(.36+.64*max(0.,dot(n,sun)))*lit*(1.-.83*night);
     vec4 pools=texture2D(field,wp.xz/64.+.5);
@@ -344,6 +357,8 @@ void main(){
 export function lighting(land:Land,small:boolean){
   const target=new WebGLRenderTarget(small?1024:2048,small?1024:2048)
   target.depthTexture=new DepthTexture(target.width,target.height)
+  target.depthTexture.magFilter=target.depthTexture.minFilter=LinearFilter
+  target.depthTexture.compareFunction=LessEqualCompare
   const winter=land==='snow'
   const grain=paper(),sun=new Vector3(winter?-.54:.64,winter?.81:.72,-.61).normalize()
   const ortho=new OrthographicCamera(-32,32,32,-32,.1,123)
