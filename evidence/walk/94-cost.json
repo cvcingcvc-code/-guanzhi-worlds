@@ -1,0 +1,85 @@
+{
+    "runtime": "24.22.3",
+    "units": "ms, Node CPU pose and buffer preparation only",
+    "timings": [
+        {
+            "dist": 32,
+            "lod": 0,
+            "faces": 0,
+            "batches": 0,
+            "dirtyBytes": 0,
+            "first": 0.241,
+            "samples": 540,
+            "p50": 0.0014,
+            "p95": 0.00387
+        },
+        {
+            "dist": 14,
+            "lod": 1,
+            "faces": 1576,
+            "batches": 2,
+            "dirtyBytes": 72324,
+            "first": 22.1151,
+            "samples": 540,
+            "p50": 0.06682,
+            "p95": 0.18092
+        },
+        {
+            "dist": 3,
+            "lod": 2,
+            "faces": 9762,
+            "batches": 2,
+            "dirtyBytes": 385716,
+            "first": 72.2513,
+            "samples": 540,
+            "p50": 0.36,
+            "p95": 0.88817
+        },
+        {
+            "dist": 8,
+            "lod": 2,
+            "faces": 9762,
+            "batches": 2,
+            "dirtyBytes": 385716,
+            "first": 0.3655,
+            "samples": 540,
+            "p50": 0.34819,
+            "p95": 0.55447
+        },
+        {
+            "dist": 11,
+            "lod": 1,
+            "faces": 1576,
+            "batches": 2,
+            "dirtyBytes": 72324,
+            "first": 0.1909,
+            "samples": 540,
+            "p50": 0.06215,
+            "p95": 0.18519
+        },
+        {
+            "dist": 8,
+            "lod": 1,
+            "faces": 1576,
+            "batches": 2,
+            "dirtyBytes": 72324,
+            "first": 0.6309,
+            "samples": 540,
+            "p50": 0.0631,
+            "p95": 0.18614
+        },
+        {
+            "dist": 3,
+            "lod": 2,
+            "faces": 9762,
+            "batches": 2,
+            "dirtyBytes": 385716,
+            "first": 0.3487,
+            "samples": 540,
+            "p50": 0.28469,
+            "p95": 0.61955
+        }
+    ],
+    "land": "river",
+    "setup": 57.11341099999993
+}

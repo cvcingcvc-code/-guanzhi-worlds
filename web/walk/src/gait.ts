@@ -1,11 +1,13 @@
 import {TAU,floor,clamp,court,stoneHeight,type Land} from './places'
 import type {Walker} from './navigation'
 
+export type Footfall=Pick<Walker,'x'|'y'|'z'|'land'|'face'|'speed'|'paces'|'steps'>
+
 // One cycle per two steps. During stance the sole moves backwards in the
 // traveller's local frame by the distance the pelvis travels in world space.
 const cycle=1.434
 const tread=4.8/14
-export function strideScale(p:Walker){
+export function strideScale(p:Footfall){
   if(p.land==='snow'){
     const d=clamp(Math.min(-7.35-p.z,p.z+13.45)/.6,0,1)
     return 1-d*.239
@@ -22,7 +24,7 @@ export function support(land:Land,x:number,z:number){
   if(land==='snow'&&z>=-8)return court
   return floor(land,x,z)
 }
-export function stride(w:Walker){
+export function stride(w:Footfall){
   const intensity=clamp(w.speed/1.67,0,1)
   const phase=(w.paces||w.steps)/cycle
   const scale=strideScale(w)
@@ -55,10 +57,10 @@ export function stride(w:Walker){
 
 export type Foot=ReturnType<typeof stride>['left']
 /** The knee points forwards in local -Z. Limb lengths remain equal. */
-export function bend(hip:number,foot:Foot){
+export function bend(hip:number,foot:Foot,segment=.431){
   const y=foot.y+.105*Math.cos(foot.pitch),z=foot.z+.105*Math.sin(foot.pitch)
   const down=hip-y,reach=Math.max(.1,Math.hypot(z,down))
-  const angle=Math.atan2(-z,down),half=Math.acos(Math.min(1,reach/.862))
-  const length=Math.max(.431,.5*reach)
+  const angle=Math.atan2(-z,down),half=Math.acos(Math.min(1,reach/(segment*2)))
+  const length=Math.max(segment,.5*reach)
   return {y,z,thigh:angle+half,calf:angle-half,length}
 }

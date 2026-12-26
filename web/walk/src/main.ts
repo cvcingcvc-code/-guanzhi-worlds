@@ -1182,6 +1182,7 @@ function step(ms:number){
     return true
   }
   if(trip){
+    if(!visiting())view?.resident?.actor.update(dt,walker,reduced.matches)
     const animating=!!trip.auto||!!lateral||!!forward||Math.abs(trip.speed)>.001||trip.power>.01||
       !trip.looking&&Math.abs(wrap(trip.forward-trip.yaw))>.002
     for(let left=dt;left>0;left-=.042)sailStep(Math.min(.042,left),lateral,forward,sprint)
@@ -1198,6 +1199,7 @@ function step(ms:number){
   while(elapsed>0){
     const delta=Math.min(elapsed,.069)
     walker.update(delta,x,z,sprint)
+    if(moving&&!visiting())view?.resident?.actor.update(delta,walker,reduced.matches)
     elapsed-=delta
   }
   if(approaching&&(approaching.route!==walker.route||!walker.route.length)){
@@ -1222,6 +1224,9 @@ function loop(){
   if(moving||settled||needsDraw||!lastDraw||view?.ambientDue(ms,ms-lastDraw)){
     const frameTime=lastDraw?Math.min((ms-lastDraw)*.001,.34):0
     lastDraw=ms
+    // The idle renderer can sleep for over a second on a constrained
+    // device. Do not play back an entire unseen walk in one painted step.
+    if(!moving&&!trip&&!visiting())view?.resident?.actor.update(Math.min(.18,frameTime),walker,reduced.matches)
     const reframing=view?.settling()
     renderingMotion=active
     if(monitor&&device&&view)monitor.frame(walker.land,quality,device,active,

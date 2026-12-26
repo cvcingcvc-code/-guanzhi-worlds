@@ -36,7 +36,7 @@ function front(x:number,y:number){
   return depth(x,y,row,Math.sqrt(Math.max(0,1-(x/row[1])**2)))
 }
 
-export function visage(k:Kit,skin:number){
+export function visage(k:Kit,skin:number,cords=true){
   const hair=0x271d1e,ink=0x341f1e
   const count=40
   // Give the face and bridge more vertices than the area under the hair.
@@ -86,6 +86,7 @@ export function visage(k:Kit,skin:number){
   k.ball(0,1.561,.134,.076,.129,.062,hair,robe,12,7)
   for(const side of [-1,1]){
     k.bar([side*.102,1.66,-.042],[side*.102,1.57,-.031],.015,hair,robe,7,.004)
+    if(!cords)continue
     // The cords pass in front of the ears, clear the cheeks and meet
     // at the throat, without drawing two lines through the chin.
     const points:V[]=[[side*.151,1.706,-.07],[side*.114,1.563,-.043],[side*.086,1.503,-.046],[0,1.467,-.098]]

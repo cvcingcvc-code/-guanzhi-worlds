@@ -3,6 +3,7 @@ import {
   Material,Mesh,MeshBasicMaterial,PerspectiveCamera,PlaneGeometry,Points,Raycaster,
   Scene,Sprite,SpriteMaterial,SRGBColorSpace,Texture,Vector2,Vector3,WebGLRenderer,WebGLRenderTarget
 } from 'three'
+import {neighbour} from './neighbour'
 import {doorway} from './doorway'
 import type {PassageNote} from './night'
 import {weather} from './weather'
@@ -177,6 +178,8 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
     }
     stage.add(glows)
     const char=traveller(sun.surface),flakes=weather()
+    const resident=winter?undefined:neighbour(sun.surface,land)
+    if(resident)stage.add(resident.group)
     const port=new Vector3(),starboard=new Vector3()
     const guide=trail(land)
     stage.add(char.root,flakes,guide.strip)
@@ -423,6 +426,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       else u.carried.value.set(.12,.77,-.12)
       settling=settling||scale0!==lensScale||targetScale!==lensScale
       camera.updateMatrixWorld()
+      resident?.show(camera,w,!visit)
       u.clock.value=time
       flakes.material.uniforms.clock.value=time
       guide.strip.visible=false
@@ -608,7 +612,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       if(reduced.matches)return false
       return pace.ready(ms)&&elapsed>(low?124:50)
     }
-    return {setQuality,setHour,dolly,draw,busy,resume,
+    return {setQuality,setHour,dolly,draw,busy,resume,resident,
       lensScale:(factor:number)=>{canvas.style.scale=factor>1?String(factor):''},ambientDue,project,detailView,studyPoint,ground,
       intent:()=>pace.intent(performance.now()),calm:()=>pace.calm,blossoms:kit.blossoms,dispose:()=>{release();dispose()},resize,photograph,figureVisible:()=>char.root.visible,settling:()=>settling}
   }catch(err){dispose();throw err}
