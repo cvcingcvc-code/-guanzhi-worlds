@@ -1,4 +1,4 @@
-import {states,Invalid,type Stop,type Language} from './schema'
+import {states,Invalid,sheet,type Stop,type Language} from './schema'
 import {parseRef,read,reference,type Edition} from './archive'
 import {Itinerary,type Side,ordered} from './session'
 import {el,button} from './ui'
@@ -49,6 +49,10 @@ function styling(){
 export async function prepare(key:string,host:Host){
   try{
     if(window.self!==window.top)throw new Invalid('本机稿只允许在独立页面试走。')
+    if(key==='water'){
+      const [{water}]=await Promise.all([import('./sample'),styling()])
+      return new Tour({id:'',rev:0,data:sheet(water()),date:0},host)
+    }
     const {id,rev}=parseRef(key)
     const [edition]=await Promise.all([read(id,rev),styling()])
     return new Tour(edition,host)
@@ -71,6 +75,7 @@ export class Tour{
   private lang:Language='zh'
   private step:'look'|'task'='look'
   private status=''
+  private get label(){return this.v.rev?'本机试走 · 第 '+this.v.rev+' 版':'样稿试走 · 待核'}
   private get en(){return this.lang==='en'}
   get pin(){return this.route.pin}
   get done(){return this.route.done}
@@ -82,7 +87,7 @@ export class Tour{
     const select=game.querySelector<HTMLElement>('.world-select')!
     select.title='本机试走 · 查看路线与返回工作台'
     select.setAttribute('aria-label',select.title)
-    select.querySelector('small')!.textContent='本机试走 · 第 '+v.rev+' 版'
+    select.querySelector('small')!.textContent=this.label
     const book=get('book')
     book.title='本次试走记录'
     book.setAttribute('aria-label',book.title)
@@ -90,7 +95,7 @@ export class Tour{
     const mode=nav.querySelector<HTMLElement>('[data-do=atlas]')!
     mode.title='试走路线与模式';mode.setAttribute('aria-label',mode.title)
     const edit=nav.querySelector<HTMLElement>('[data-do=options]')!
-    edit.title='返回工作台';edit.setAttribute('aria-label',edit.title)
+    edit.title=v.rev?'返回工作台':'返回交付册';edit.setAttribute('aria-label',edit.title)
     edit.textContent='返回'
     get('lead').dataset.do='tour-route'
     get('compass').hidden=true
@@ -110,8 +115,8 @@ export class Tour{
     lead.setAttribute('aria-label',r.done?'回看试走记录':'本机试走路线，当前第 '+(r.index+1)+' 站，'+r.pin.name)
   }
   private edit(){
-    const a=el('a','回工作台','secondary')
-    a.href='./curate.html#edit='+reference(this.v.id,this.v.rev)
+    const a=el('a',this.v.rev?'回工作台':'回交付册','secondary')
+    a.href=this.v.rev?'./curate.html#edit='+reference(this.v.id,this.v.rev):'./packet.html'
     return a
   }
   private frame(stage:string,title:string,refresh:()=>void){
@@ -122,13 +127,13 @@ export class Tour{
     const en=tap('lang',this.en?'中文':'EN',()=>{this.lang=this.en?'zh':'en';refresh()},'switch-language')
     en.setAttribute('aria-label',this.en?'切回中文':'Read in English')
     const meta=el('div','','tour-meta')
-    meta.append(el('span','本机试走 · 第 '+this.v.rev+' 版'),en)
+    meta.append(el('span',this.label),en)
     wrap.append(meta,h)
     return wrap
   }
   private returnToDesk(){
-    const x=this.frame('exit','回到编辑稿？',()=>this.returnToDesk())
-    x.append(el('p','本次选择只留在这次试走中。返回工作台可继续改第 '+this.v.rev+' 版，已保存的稿件不会丢失。'),
+    const x=this.frame('exit',this.v.rev?'回到编辑稿？':'回到试点交付册？',()=>this.returnToDesk())
+    x.append(el('p',this.v.rev?'本次选择只留在这次试走中。返回工作台可继续改第 '+this.v.rev+' 版，已保存的稿件不会丢失。':'本次选择只留在这次试走中，返回后可查看带队页、观察单和出处。'),
       foot(tap('stay','继续试走',this.host.close),this.edit()))
     this.host.show(x)
   }

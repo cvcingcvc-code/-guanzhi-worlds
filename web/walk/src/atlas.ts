@@ -64,6 +64,17 @@ const labels:Record<string,[number,number]>={
   law:[464,402],drum:[464,270],terrace:[464,86],letter:[36,185],catkin:[36,365]
 }
 const cuts={river:woodcut('river'),snow:woodcut('snow')}
+// A static, north-up locator for handouts. Draw exactly the same terrain
+// as the walk, but no controls, saved progress, or live positions.
+export function locator(land:Land,stand:Point){
+  const x=px(stand.x),y=pz(stand.z)
+  return `<svg viewBox="0 0 500 500" role="img" aria-label="借景示意，北朝上，朱点为站位">
+    ${cuts[land]}
+    <path d="M32 60L43 18L54 60L43 51Z" fill="#5a291b"/>
+    <circle cx="${x}" cy="${y}" r="40" fill="#7d2219" fill-opacity=".25" stroke="#fff9ec" stroke-width="4"/>
+    <circle cx="${x}" cy="${y}" r="21" fill="#a13223" stroke="#fff9ec" stroke-width="7"/>
+  </svg>`
+}
 export function atlas(land:Land,progress:Progress,play=false,trip?:Skiff,only?:Landmark|null){
   const dock=trip||docks[progress.data.pier]
   const points=(only===null?[]:only?[only]:landmarks[land]).map((p,i)=>{

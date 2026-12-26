@@ -42,11 +42,11 @@ async function assemble(out){
     await copyFile('assets/'+name+'.webp',out+'/art/'+name.split('/')[1]+'.webp')
   }
   await copyFile('THIRD_PARTY.md',out+'/NOTICE.md')
-  for(const file of ['walk.css','curate.css','curate.html','exhibit.css','host.css','paths.css','reading.css','graph.css','graph.html','guide.html','guide.css','folios.svg','library.html','library.css','seal.svg','embed.html','diagnostics.html','diagnostics.css']){
+  for(const file of ['walk.css','curate.css','curate.html','exhibit.css','packet.html','packet.css','host.css','paths.css','reading.css','graph.css','graph.html','guide.html','guide.css','folios.svg','library.html','library.css','seal.svg','embed.html','diagnostics.html','diagnostics.css']){
     await copyFile('walk/'+file,out+'/'+file)
   }
   const {metafile}=await build({metafile:true,
-    entryPoints:['walk/src/main.ts','walk/src/embed.ts','walk/src/example.ts','walk/src/library.ts','walk/src/graph.ts','walk/src/guide.ts','walk/src/curate.ts'],
+    entryPoints:['walk/src/main.ts','walk/src/embed.ts','walk/src/example.ts','walk/src/library.ts','walk/src/graph.ts','walk/src/guide.ts','walk/src/curate.ts','walk/src/packet.ts'],
     format:'esm',bundle:true,splitting:true,chunkNames:'chunk-[hash]',
     target:['es2022','safari16'],outdir:out,minify:true,legalComments:'eof',logLevel:'info'
   })

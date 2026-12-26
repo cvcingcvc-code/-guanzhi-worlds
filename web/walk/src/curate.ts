@@ -244,9 +244,15 @@ async function restore(){
   }catch(e){failed(e)}
 }
 function files(){
+  const deliver=button(parent&&!dirty?'查看交付册 · 第 '+parent.rev+' 版':'保存后可查看交付册',()=>{
+    if(parent&&!dirty)location.assign('./packet.html#draft='+reference(parent.id,parent.rev))
+  },'primary')
+  deliver.disabled=!parent||dirty
+  const example=el('a','先看江南三站交付册 ↗','browse-dossier')
+  example.href='./packet.html';example.target='_blank';example.rel='noopener noreferrer'
   drawer('本机文件',note('备份只含当前方案，不含玩家行记和其他版本。清除站点数据或更换浏览器可能导致本机稿件丢失。'),
-    button('另存副本',()=>keep(true)),button('导出备份 · JSON',backup),button('恢复方案 · JSON',()=>upload.click()),
-    note('导出前将检查必填项与内置引文。恢复前请核对来源，只导入可信工作台备份。'))
+    deliver,button('另存副本',()=>keep(true)),button('导出备份 · JSON',backup),button('恢复方案 · JSON',()=>upload.click()),
+    note('导出前将检查必填项与内置引文。恢复前请核对来源，只导入可信工作台备份。'),example)
 }
 get('close').onclick=()=>modal.close()
 get('new').onclick=()=>library('new')
