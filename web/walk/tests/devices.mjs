@@ -10,12 +10,15 @@ const server=await local({directory:process.env.BUILD||fileURLToPath(new URL('..
 const browser=await launch()
 await mkdir(out,{recursive:true})
 const report=[]
+const turns=Number(process.env.HEAP_SWITCHES??6)
+assert(Number.isInteger(turns)&&turns>=6&&turns<=300&&turns%2===0)
+const memory=[]
 try{
   const [width,height]=(process.env.SIZE||'390x844').split('x').map(Number)
   const touch=width<900
   const page=await browser.newPage({viewport:{width,height},isMobile:touch,hasTouch:touch,reducedMotion:'reduce'})
   const errors=diagnostics(page),tap=s=>touch?page.tap(s):page.click(s)
-  const wait=s=>page.waitForSelector(s)
+  const wait=s=>page.locator(s).waitFor()
   const shot=id=>page.screenshot({path:out+'/'+id+'.jpg',quality:95})
   await page.addInitScript(()=>{
     window.stages=[]
@@ -53,8 +56,11 @@ try{
     await tap('[data-land='+land+']')
   }
   const start=()=>page.goto(server.origin+'/?scene=river')
+  const snapshots=process.env.HEAP_TYPES?(await import('./heap-types.mjs')).heapTypes:undefined
+  const cdp=process.env.HEAP_SWITCHES?await page.context().newCDPSession(page):null
+  if(cdp)await cdp.send('Runtime.enable')
   await start()
-  for(let i=0;i<=6;i++){
+  for(let i=0;i<=turns;i++){
     const land=i%2?'snow':'river'
     if(i)await enter(land)
     await ready(land)
@@ -64,7 +70,17 @@ try{
     })
     console.log(i,land,JSON.stringify(current))
     report.push(current)
-    if(i===0||i>=5)await shot(land+i)
+    if(cdp){
+      await cdp.send('HeapProfiler.collectGarbage')
+      const heap=await cdp.send('Runtime.getHeapUsage')
+      const counters=await cdp.send('Memory.getDOMCounters')
+      const mib=value=>Math.round(value/10485.76)/100
+      memory.push({index:i,land,js:mib(heap.usedSize),buffers:mib(heap.backingStorageSize),embedder:mib(heap.embedderHeapUsedSize),...counters})
+      if(i%10===0)console.log('HEAP',memory.at(-1))
+      if(snapshots&&[10,30,turns].includes(i))
+        await writeFile(out+'/groups-'+i+'.json',JSON.stringify(await snapshots(cdp),null,2)+'\n')
+    }
+    if(i===0||i===5||i===6||i>=turns-1)await shot(land+i)
     if(i===2){
       await tap('#act')
       await tap('[data-choice="0"]')
@@ -92,6 +108,7 @@ try{
   assert.deepEqual(errors,[])
   console.log('OK stable resources, context reuse, corrupt transfer, fresh device recovery, preserved stamp')
 }finally{
+  if(memory.length)await writeFile(out+'/heap.json',JSON.stringify(memory,null,2)+'\n')
   await writeFile(out+'/devices.json',JSON.stringify(report,null,2)+'\n')
   await browser.close();server.close()
 }

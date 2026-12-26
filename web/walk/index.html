@@ -8,9 +8,17 @@
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="撑一盏灯，走过江南水巷与雪中宫城。寻十件旧物，读十则古书里的故事。">
 <link rel="icon" href="./seal.svg" type="image/svg+xml">
+<style>
+/* A native escape route must survive a lost stylesheet or module, or both. */
+html{background:#142420;color:#f7efdd}
+#game{display:none}
+#entry-retry{margin:25vh auto 0;max-width:30em;padding:24px;text-align:center;font:16px/1.65 system-ui}
+#entry-retry a{display:inline-flex;align-items:center;min-height:44px;color:#ffdda1}
+</style>
 <link rel="stylesheet" href="./walk.css">
 </head>
 <body>
+<aside id="entry-retry" role="status"><span>游境还未载入。请检查网络后</span> <a href="">重新进入</a></aside>
 <main id="game" tabindex="-1" aria-label="观止·山河行记" data-scene="river">
   <div id="stage">
     <canvas id="vista" aria-label="三维场景，拖动环看，点地行走，也可用方向键" tabindex="0"></canvas>

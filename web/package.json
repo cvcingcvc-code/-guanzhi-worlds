@@ -96,6 +96,8 @@
     "flask:walk": "node walk/tests/flask.mjs",
     "packing:walk": "node walk/tests/packing.mjs && node walk/tests/packed-view.mjs",
     "sockets:walk": "node walk/tests/sockets.mjs",
+    "costs:walk": "node walk/tests/costs.mjs",
+    "recovery:walk": "node walk/tests/build-safe.mjs && node walk/tests/recovery.mjs",
     "night:walk": "node walk/tests/night-state.mjs && node walk/tests/night.mjs",
     "measure:walk": "node walk/tests/measure.mjs",
     "endurance:walk": "node walk/tests/endurance.mjs",

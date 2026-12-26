@@ -1235,7 +1235,19 @@ function loop(){
   }
 }
 function launch(){
-  void enter(initial,stop)
+  const backup=get('entry-retry')
+  if(!getComputedStyle(document.documentElement).getPropertyValue('--serif').trim()){
+    game.hidden=true
+    backup.querySelector('span')!.textContent='排版文件未能载入。请检查网络后'
+    return
+  }
+  // This link is present even when the entry itself or one of its static
+  // imports failed. Only retire it once a working loader has taken over.
+  backup.hidden=true
+  void enter(initial,stop).catch(()=>{
+    backup.hidden=false
+    backup.querySelector('span')!.textContent='本次载入中断，请检查网络后'
+  })
   requestAnimationFrame(loop)
 }
 const measureChoice=params.get('measure')

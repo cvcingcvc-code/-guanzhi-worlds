@@ -11,7 +11,7 @@ a{color:#824026;text-underline-offset:4px}
 svg,img{display:block;flex-shrink:0}i{display:inline-grid;place-items:center;font-style:normal}
 h1,h2,h3,p,blockquote{margin:0}h1,h2,h3{font-family:var(--serif)}
 [hidden]{display:none!important}
-#game{height:100%;height:100dvh;position:relative;isolation:isolate;outline:none;overflow:hidden;user-select:none;container-type:size}
+#game{display:block;height:100%;height:100dvh;position:relative;isolation:isolate;outline:none;overflow:hidden;user-select:none;container-type:size}
 #stage,#vista,.shade,#flat,#beacons,#splash{position:absolute;inset:0;width:100%;height:100%}
 #stage{background:#213f3c;touch-action:none}
 #vista{display:block;outline:none;cursor:grab;touch-action:none}
@@ -1686,3 +1686,9 @@ details a svg{width:15px}
   #edition .reflection .photo-paper img{max-height:max(160px,calc(93dvh - 323px))}
   .reflection .proof-actions{margin-top:5px}
 }
+
+/* Keep a native link available even without the game module. A single
+   discrete visibility change has no motion, including in reduced mode. */
+#entry-retry{position:fixed;margin:0;z-index:51;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center;bottom:max(7%,var(--bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;padding:6px 14px;border-radius:13px;background:#0b2629ed;border:1px solid #f4d99761;color:#f4e8cc;font-size:15px;line-height:1.65;animation:entry-backup 5s steps(1,end) both!important}
+#entry-retry a{color:#ffe2a2;font-weight:600;display:inline-flex;align-items:center;min-height:44px;padding:0 8px}
+@keyframes entry-backup{from{visibility:hidden}to{visibility:visible}}
