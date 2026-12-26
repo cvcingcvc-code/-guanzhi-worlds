@@ -730,3 +730,9 @@
 - 同路低头看[原版](../evidence/walk/97-unmarked.jpg)、[第一版](../evidence/walk/97-rough.jpg)、[重做鞋形和分辨率后](../evidence/walk/97-contact.jpg)。[扫过前](../evidence/walk/97-brush-before.jpg)、[扫过后](../evidence/walk/97-brush-after.jpg)，[转身](../evidence/walk/97-turn.jpg)、[另一光照](../evidence/walk/97-dawn.jpg)。[摇杆](../evidence/walk/97-touch.jpg)与[键鼠](../evidence/walk/97-key.jpg)实玩。`npm --prefix web run traces:walk` 包含数值 5000 帧、固定镜位和真实按键、触屏模拟。
 - 第一版测试把各纹理单元的最后绑定混在一起，误报有两张。改查写入当下活动单元的真实绑定。两端京华 → 江南 → 京华为 1 → 0 → 1，原版三次均 0。[成本与局限](performance.md)。
 - **模拟复核**　游客、手机新手看得见自己走过的路，亲子可比较扫与踩。文化公司、合作方和编辑可复用同一场景，暂不加第二种地面。文旅与研究者需注明雪痕为艺术模拟。模拟评委追问「会滑吗」「会越积越多吗」「比真机要求慢多少」。前两项用跨原点取样、存量上限与换境实测回答，最后一项留给真机。
+
+## 第 98 轮 · F/G　读出“吾聞”两字的分量
+
+- 家族路线缺乏可追溯证据，讲分家容易捏造遗嘱，读者也难分清回信和后人解读。先做[原文圈读](../evidence/walk/98-circle.jpg)、[主动对读](../evidence/walk/98-pair.jpg)与[编审卡](cultural-audit.md)。7 份文件的固定版本、摘要、15 个摘句、分词回拼机核通过。回信与后人的解释可[来](../evidence/walk/98-letter.jpg)[回](../evidence/walk/98-reader.jpg)查。题下注释为现代编写。
+- 从[主题导读](../evidence/walk/98-gate.jpg)进入。[首版](../evidence/walk/98-first.jpg)手机前翻箭头被样式误伤、搜索输入框偏矮、朱圈越界。重拍并增加箭头可见、触点高度与溢出断言。[桌面](../evidence/walk/98-desk.jpg)、[英文](../evidence/walk/98-en.jpg)、[11 尺寸](../evidence/walk/98-screen.json)、3 倍像素比、150% 文字、横竖切换、回车圈词、未知地址、不可信查询与[15 次实点](../evidence/walk/98-book.json)通过。`npm --prefix web run library:walk`。不默认读远端或记个人笔记。
+- **模拟复核**　游客可直接看笺注，新手手机可用卷目，亲子可先找证据。文化公司与编辑可查编号及版本，政府文旅和研究者仍需页影，合作方能展示中英文。模拟评委追问「是范钦原话吗」「能证明真的借过书吗」「是否能在宁波照此参观」。三项皆不能，页面、对读和审校卡分层提示。下一步从查一段推进到人与物、地点、游戏探索之间的查询。

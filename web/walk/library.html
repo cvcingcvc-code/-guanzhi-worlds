@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light">
+  <title>天一阁读本 · 问境</title>
+  <link rel="icon" href="./seal.svg">
+  <link rel="stylesheet" href="./library.css">
+  <script type="module" src="./library.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="inner">
+      <a class="brand" href="./"><img src="./seal.svg" width="28" height="28" alt="">问境<span>观止山河</span></a>
+      <button type="button" id="lang" lang="en">English</button>
+      <a href="./" id="home">回游境</a>
+    </div>
+  </header>
+  <div class="layout">
+    <aside id="side"></aside>
+    <main id="book">
+      <p class="starting">正在展卷。若未能打开，请<a href="./library.html">重新加载读本</a>或<a href="./">回到游境</a>。</p>
+    </main>
+  </div>
+  <dialog id="index" aria-labelledby="ititle"></dialog>
+  <template id="directory">
+    <header>
+      <h2 id="ititle"></h2>
+      <button type="button" id="dismiss"></button>
+    </header>
+    <label class="searchbox">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></g>
+      </svg>
+      <input type="search" maxlength="80" autocomplete="off">
+    </label>
+    <nav id="topics"></nav>
+    <p id="count" role="status"></p>
+  </template>
+</body>
+</html>
