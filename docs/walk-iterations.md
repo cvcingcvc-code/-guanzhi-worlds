@@ -815,3 +815,11 @@
 - [初版横屏](../evidence/walk/107-before.jpg)两列集中在右侧，844 宽多滚 144 像素，568 宽多滚 260 像素，英语预览还在显示中文标题。[改后横屏](../evidence/walk/107-after.jpg)、[电脑](../evidence/walk/107-desktop.jpg)、[手机](../evidence/walk/107-plan.jpg)均明确显示顺序，与游戏共用导读数据。[英文研学](../evidence/walk/107-en.jpg)和[实际三站](../evidence/walk/107-arrived.jpg)依次为茶寮、承霁殿、西廊。
 - 用 `host-plan.mjs` 重走配置、取消、进场、切换、撤回、暂停、刷新。修正测试选择器的数字引号后，[三维两尺寸](../evidence/walk/107-3d.json)、[图文 11 尺寸](../evidence/walk/107-map.json)、[三倍像素比四尺寸](../evidence/walk/107-dpr3.json)全部通过。原示例在 360、844 和 1280 宽重测。视窗为 Chromium 模拟。
 - **模拟复核**　游客、新手能返回，亲子和研学可选不同任务。文化公司、景区、文旅可核对参数和回传，编辑、研究者可逐站读出处。模拟评委问「英文覆盖多广」「切换后站次会乱吗」「刷新会默认追踪吗」。对照英文导读范围、三站顺序断言与授权清零用例。
+
+
+## 第 108 轮 · H　一个能复用旧资料的本机编辑台
+
+- 三处缺口是内容人员需改代码、新稿可能影响原故事、交付无法定位版本。先把资料和存储边界做实。[电脑](../evidence/walk/108-desktop.jpg)与[手机](../evidence/walk/108-phone.jpg)能按[步骤](curation.md)新建、[自录](../evidence/walk/108-manual.jpg)、编写双语、设定立场或辨据或排次、[布点](../evidence/walk/108-plot.jpg)、调整路线、自查、备份恢复。原 25 条全部可作模板，另存的是地方编辑稿。
+- [原试读](../evidence/walk/108-before.jpg)被网格压短，改为按内容撑开，检查[开头](../evidence/walk/108-after.jpg)与[末站](../evidence/walk/108-last.jpg)都能滚到。[放大前](../evidence/walk/108-large-old.jpg)站次数字拆行，[调整后](../evidence/walk/108-large.jpg)恢复。用当前路线标识区分同名副本，修正测试误点禁用的第一行与异步版本尚未返回就计数的问题。[双页冲突](../evidence/walk/108-conflict.jpg)、[回旧稿](../evidence/walk/108-versions.jpg)、[错误引文](../evidence/walk/108-invalid.jpg)。
+- [11 视窗与三次放大](../evidence/walk/108-ui.json)、[三倍像素](../evidence/walk/108-dpr.json)。360、390、1280 宽完整编辑路径与禁存导出通过。4,410 个候选站位中 2,395 个获准，均可从出生点抵达。拒绝 200 个篡改引用、30 份无效稿、10 个异常链接。复核同源宿主两尺寸和离线 168 例。尚需用真实三维现场触发。
+- **模拟复核**　游客与手机新手检查读稿，亲子看题目。公司与合作方看复用和版本，文旅看自查标记，编辑和研究者核关系与出处。模拟评委问「谁能发布」「会不会篡改原文」「同名稿会覆盖吗」。无发布入口，固定条目对照原库，分配独立编号和事务版本。
