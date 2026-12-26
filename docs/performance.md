@@ -126,3 +126,10 @@ SECONDS_RUN=1800 SWITCHES=20 npm --prefix web run endurance:walk
 采用该优化。两次运动中位帧时都有改善，绘制次数约多三成，P95 尚不稳定，未达到 30 或 60 FPS。两次新构建首屏均超过三秒，六次换境中一次超过 1.5 秒。不能外推至硬件 GPU，需配对测量真实设备的功耗、首次编译、帧时和内存。
 
 合入第 112 轮后，`HEAP_SWITCHES=20 npm --prefix web run devices:walk`。第 6 和 20 次江南[图形资源](../evidence/walk/113-device.json)相同，程序 14、缓冲对象 358、纹理 17，单一上下文。[JS 堆](../evidence/walk/113-heap.json) 7.89 → 8.84 MiB，数组缓冲 18.95 MiB 不变。强制坏包后可切图文、重建三维并读回印章。此组只观察资源，有一部分和其他检查共用 CPU。
+
+## 第 114 轮 · 白鹭增量
+
+沿用第 113 轮机器、画幅、网络和先后顺序。`5694505` 对照加入木桩、水鸟、飞行动画和移动同步。静态江南新增 688 个三角形，鸟在远近两档分别 1,126 和 2,962，主体一次提交，不含倒影重画。两个模型按需创建。单次 [Node 姿态计时](../evidence/walk/114-sweep.json)全套关节更新中位约 0.027 / 0.055 ms，上传缓冲 37,344 / 102,768 B。第 6 次换境时[江南缓冲对象](../evidence/walk/114-device.json)为 362，比前一轮多 4，程序和纹理未增加。此固定镜头只显示近档，不能当全程资源上界。
+
+- `SCENES=river SAMPLES=12 npm --prefix web run render-time:walk`。每处每版 24 帧合并中位，渡口 474.70 → 482.35 ms，桥下 538.65 → 541.25 ms。含读回，开销约 +1.6% 和 +0.5%。[旧一](../evidence/walk/114-r1.json) / [新一](../evidence/walk/114-r2.json) / [新二](../evidence/walk/114-r3.json) / [旧二](../evidence/walk/114-r4.json)。
+- `FRAMES=40 SWITCHES=3 QUALITY=auto npm --prefix web run metrics:walk`。江南转向 FPS 依次为 [7.4](../evidence/walk/114-m1.json) / [7.1](../evidence/walk/114-m2.json) / [7.1](../evidence/walk/114-m3.json) / [7.1](../evidence/walk/114-m4.json)，P95 分别为 183.3、216.6、200.1、183.4 ms。首批传输 +9713 B。新版本可操作 3397 / 3458 ms，切境最高 1569.3 ms。画面中可见的收益为起航和轻重脚步触发的不同动作。帧时尾部变慢，不能宣称零成本。

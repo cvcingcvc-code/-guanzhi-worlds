@@ -71,13 +71,14 @@ varying float surface;
 uniform float clock;
 uniform float stroke;
 uniform float snowfall;
+uniform float night;
 void main(){
   c=ink.rgb;
   float paint=floor(ink.a*255.+.5);
   float tether=floor(paint/16.);
   surface=paint-16.*tether;
   if(paint>=248.)tether=0.;
-  if(paint==255.)surface=16.;
+  if(paint>=254.)surface=16.;
   norm=normalize(mat3(modelMatrix)*normal);
   vec3 localPosition=position;
   if(abs(surface-10.)<.5){
@@ -87,6 +88,10 @@ void main(){
     norm=normalize(mat3(modelMatrix)*vec3((wheel*normal.xz).x,normal.y,(wheel*normal.xz).y));
   }
   vec4 p=modelMatrix*vec4(localPosition,1.);
+  if(paint==254.){
+    float edge=.83+.17*(1.-abs(norm.y));
+    c+=c*vec3(1.68,1.32,1.06)*night*edge*(.26+.74*smoothstep(2.03,2.83,p.y));
+  }
   if(tether>.5){
     float gust=.0062*sin(clock*1.73+.146*p.z)+.0019*sin(clock*.79+.44*p.x);
     p.xz+=tether*vec2(gust,.0028*sin(.124*p.x+clock*1.45));

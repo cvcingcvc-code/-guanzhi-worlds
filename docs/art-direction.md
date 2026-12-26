@@ -27,3 +27,9 @@
 京华需要一个在做事的人。[御道原景](../evidence/walk/96-before.jpg)与[同机位加人物](../evidence/walk/96-now.jpg)。扫雪人的弯腰、回收、移步共用一根刚性扫帚。分别控制两肘和两个握点，扫的时候帚尖贴地，回程挑起。红褐外袍、毛帽和手套为当代创作，未指定官职和朝代。
 
 [第一版](../evidence/walk/96-eye-old.jpg)上端穿过围领。先把手向前伸，数值检查仍可能擦过帽子。再把帚头移近，复查[侧面](../evidence/walk/96-eye.jpg)和[手套](../evidence/walk/96-grip.jpg)。以 1980 组姿势查手腕和柄轴，另用两个包围球检查肩颈和头部。相对两个球体的最小间距约 9.8 和 7.6 厘米。这是动作轨迹抽样，未做全身布料碰撞。开场人物原被[左灯遮住](../evidence/walk/96-old.jpg)，改在[右前方开始扫](../evidence/walk/96-start.jpg)。[夜色近景](../evidence/walk/96-night.jpg)仍需真机查暗部。
+
+### 第 114 轮 · 乌篷渡白鹭
+
+[折翼前](../evidence/walk/114-fold-before.jpg)与[收翼后](../evidence/walk/114-fold.jpg)。制作时给上臂补圆肩、颈部以四个关节连续放样，初级与次级飞羽分别随腕、前臂重叠，趾尖压在同一木桩上。[受灯过强](../evidence/walk/114-late-before.jpg)与[降低近灯补光](../evidence/walk/114-late.jpg)。飞离水面后才补冷光，[起飞](../evidence/walk/114-lift.jpg)、[掠桥](../evidence/walk/114-bridge.jpg)、[落桩](../evidence/walk/114-touch.jpg)来自可走位置的受控镜头，不是用户操作证据。
+
+[靠近时](../evidence/walk/114-slow.jpg)、[船尾实拍](../evidence/walk/114-ahead.jpg)、[船头实拍](../evidence/walk/114-eyes.jpg)是正常操作。按移动速度触发，不出现多余按钮。只有江南有这一只白鹭，属于原创环境叙事。不可将它解释成张继笔下的乌啼。

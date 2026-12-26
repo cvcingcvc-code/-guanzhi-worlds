@@ -3,6 +3,7 @@ import {
   Material,Mesh,MeshBasicMaterial,PerspectiveCamera,PlaneGeometry,Points,Raycaster,
   Scene,Sprite,SpriteMaterial,SRGBColorSpace,Texture,Vector2,Vector3,WebGLRenderer,WebGLRenderTarget
 } from 'three'
+import {egret} from './egret'
 import {neighbour} from './neighbour'
 import {doorway} from './doorway'
 import type {PassageNote} from './night'
@@ -180,6 +181,9 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
     const char=traveller(sun.surface),flakes=weather()
     const resident=neighbour(sun.surface,land)
     stage.add(resident.group)
+    const wader=river?egret(sun.surface):undefined
+    delete canvas.dataset.egret
+    if(wader)stage.add(wader.group)
     const port=new Vector3(),starboard=new Vector3()
     const guide=trail(land)
     stage.add(char.root,flakes,guide.strip)
@@ -436,6 +440,11 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       settling=settling||scale0!==lensScale||targetScale!==lensScale
       camera.updateMatrixWorld()
       resident.show(camera,w,!visit)
+      if(wader){
+        wader.show(camera,v||w,!!v,0,reduced.matches)
+        const label=wader.bird.flying?'air':wader.bird.post?'east':'west'
+        if(canvas.dataset.egret!==label)canvas.dataset.egret=label
+      }
       sun.traces?.update(w,resident.actor,dt,reduced.matches)
       u.clock.value=time
       flakes.material.uniforms.clock.value=time
@@ -617,12 +626,12 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
     // Only decorative animation may wait. A zoom, a view change, steering
     // and the resting redraw at full resolution bypass the idle delay.
     function ambientDue(ms:number,elapsed:number){
-      if(settling)return true
+      if(settling||wader&&(wader.bird.flying||canvas.dataset.egret==='air'))return true
       if(!restored&&ratio<1)return elapsed>50
       if(reduced.matches)return false
       return pace.ready(ms)&&elapsed>(low?124:50)
     }
-    return {setQuality,setHour,dolly,draw,busy,resume,resident,
+    return {setQuality,setHour,dolly,draw,busy,resume,resident,egret:wader?.bird,
       lensScale:(factor:number)=>{canvas.style.scale=factor>1?String(factor):''},ambientDue,project,detailView,studyPoint,ground,
       intent:()=>pace.intent(performance.now()),calm:()=>pace.calm,blossoms:kit.blossoms,dispose:()=>{release();dispose()},resize,photograph,figureVisible:()=>char.root.visible,settling:()=>settling}
   }catch(err){dispose();throw err}

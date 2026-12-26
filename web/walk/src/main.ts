@@ -527,6 +527,9 @@ function sailStep(delta:number,lateral:number,forward:number,sprint:boolean){
   if(!trip)return
   if(lateral||forward){afterDock=undefined;hideTips()}
   trip.update(delta,lateral,forward,sprint,reduced.matches)
+  // Keep the flight and the bow on the same simulation clock. The
+  // renderer may skip multiple frames while the boat keeps travelling.
+  view?.egret?.advance(delta,trip,true,reduced.matches)
   if(trip.bell&&!heardBell){heardBell=true;if(!wantsBell()&&!visiting())audio.chime('bell')}
   if(!trip.bell)heardBell=false
   if(trip.landed!==lastPier){
@@ -1436,6 +1439,7 @@ function step(ms:number){
   lastTime=ms
   const {lateral,forward,sprint}=input.read(dt)
   if(trip?.passage){
+    view?.egret?.advance(dt,trip,true,reduced.matches)
     if(trip.passage.advance(dt)||reduced.matches||lateral||forward)settlePassage()
     return true
   }
@@ -1457,6 +1461,7 @@ function step(ms:number){
   while(elapsed>0){
     const delta=Math.min(elapsed,.069)
     walker.update(delta,x,z,sprint)
+    if(!approaching||view?.egret?.flying)view?.egret?.advance(delta,walker,false,reduced.matches)
     if(moving&&!visiting())view?.resident?.actor.update(delta,walker,reduced.matches)
     elapsed-=delta
   }

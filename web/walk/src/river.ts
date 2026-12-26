@@ -1,3 +1,4 @@
+import {roosts} from './egret-path'
 import {archRing,bridgeHalfWidth,deckStone,pierced} from './arch'
 import {Kit,roof,stone,copper,wood,plaster,wet,tint} from './kit'
 import {timber,dark,brass,ink,tiles,lattice,standingLamp,lantern,teaTable,basket} from './craft'
@@ -215,7 +216,15 @@ export function riverStage(k:Kit){
     k.finish()
   }
   k.finish()
-  for(const [x,z] of [[-4.87,8.33],[-4.91,13.67],[4.91,7.65],[4.79,9.29],[4.822,-14.021],[4.823,-18.22]])k.pole(x,-.15,z,1.3,.085,timber)
+  for(const [x,z] of [[-4.87,8.33],[-4.91,13.67],[4.79,9.29],[4.822,-14.021],[4.823,-18.22]])k.pole(x,-.15,z,1.3,.085,timber)
+  for(const {x,y,z} of roosts){
+    k.pole(x,-.15,z,y+.14,.086,timber,wood,10)
+    k.pole(x,y-.017,z,.017,.088,0x88715d,wet,10)
+    k.detail(1,()=>{
+      for(const d of [.082,.107,.132,.158])k.lathe(x,y-d,z,[[0,.089],[.006,.096],[.016,.096],[.025,.089]],0xb28f5f,wood,10)
+      k.pole(x,y-.209,z,.04,.089,0x73523a,copper,10)
+    })
+  }
   for(const a of [-1,1]){
     const z=a<0?8.33:-17.99
     k.bar([a*4.87,1.05,z],[a*5.1,.84,z-.7],.017,brass,wood,5)
