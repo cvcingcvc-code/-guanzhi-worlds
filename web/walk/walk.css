@@ -1883,3 +1883,6 @@ details a svg{width:15px}
  .host-brief li{padding-bottom:3px}
  .host-brief .brief-actions{padding:6px 12px 9px}
 }
+
+#entry-retry[data-local]{bottom:auto;top:50%;transform:translate(-50%,-50%);width:min(90vw,385px);padding:24px;flex-direction:column;gap:14px;animation:none!important}
+#entry-retry[data-local] a{background:#f8e9bc;border-radius:6px;padding:8px 18px;color:#1d3b34}

@@ -49,7 +49,7 @@ function summary(){
   get('meta').textContent=[groups[draft.group],draft.stops.length+' 站',parent?'第 '+parent.rev+' 版'+(dirty?' *':''):'未存稿'].join(' · ')
   get('where').textContent=String(index+1).padStart(2,'0')+'　'+pin.name
   get('audit').textContent='自查 · '+(draft.state==='check'?'待审':draft.state==='return'?'退修':'草稿')
-  get('keep').textContent=parent&&!dirty?'已存 · '+parent.rev:'保存版本'
+  get('keep').textContent=parent&&!dirty?'试走 · '+parent.rev+' 版':'保存版本'
   get('view').replaceChildren(el('h2','读稿 · 仅本机'),proof(s,lang,index))
   const names=document.querySelectorAll<HTMLElement>('#list span')
   draft.stops.forEach((s,i)=>{if(names[i])names[i].textContent=s.zh.title||'未题名'})
@@ -87,7 +87,10 @@ function replacePage(fn:()=>void){
 }
 async function keep(copy=false){
   if(busy)return
-  if(parent&&!dirty&&!copy){await shelf(parent.id);return}
+  if(parent&&!dirty&&!copy){
+    location.assign('./?preview=local#draft='+reference(parent.id,parent.rev))
+    return
+  }
   busy=true
   const last=document.activeElement
   get('bench').inert=get('tools').inert=body.inert=true

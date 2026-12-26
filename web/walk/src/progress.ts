@@ -42,7 +42,8 @@ export class Progress {
   private previous:string|null=null
   private lastPose=''
   private otherPage=false
-  constructor(){
+  constructor(readonly temporary=false){
+    if(temporary)return
     try{
       this.previous=localStorage.getItem(journalKey)??null
       try{this.data=unpack(this.previous)}
@@ -51,7 +52,7 @@ export class Progress {
     }catch{this.local=false}
   }
   private commit(){
-    if(this.damaged)return
+    if(this.temporary||this.damaged)return
     try{
       const raw=JSON.stringify(this.data)
       if(raw===this.previous)return
@@ -60,6 +61,7 @@ export class Progress {
     }catch{this.local=false}
   }
   sync(){
+    if(this.temporary)return
     let raw
     try{raw=localStorage.getItem(journalKey)??null}
     catch{this.local=false;return}

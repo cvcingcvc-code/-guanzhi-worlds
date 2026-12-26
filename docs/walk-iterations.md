@@ -823,3 +823,12 @@
 - [原试读](../evidence/walk/108-before.jpg)被网格压短，改为按内容撑开，检查[开头](../evidence/walk/108-after.jpg)与[末站](../evidence/walk/108-last.jpg)都能滚到。[放大前](../evidence/walk/108-large-old.jpg)站次数字拆行，[调整后](../evidence/walk/108-large.jpg)恢复。用当前路线标识区分同名副本，修正测试误点禁用的第一行与异步版本尚未返回就计数的问题。[双页冲突](../evidence/walk/108-conflict.jpg)、[回旧稿](../evidence/walk/108-versions.jpg)、[错误引文](../evidence/walk/108-invalid.jpg)。
 - [11 视窗与三次放大](../evidence/walk/108-ui.json)、[三倍像素](../evidence/walk/108-dpr.json)。360、390、1280 宽完整编辑路径与禁存导出通过。4,410 个候选站位中 2,395 个获准，均可从出生点抵达。拒绝 200 个篡改引用、30 份无效稿、10 个异常链接。复核同源宿主两尺寸和离线 168 例。尚需用真实三维现场触发。
 - **模拟复核**　游客与手机新手检查读稿，亲子看题目。公司与合作方看复用和版本，文旅看自查标记，编辑和研究者核关系与出处。模拟评委问「谁能发布」「会不会篡改原文」「同名稿会覆盖吗」。无发布入口，固定条目对照原库，分配独立编号和事务版本。
+
+
+## 第 109 轮 · H　在原游戏走进刚写出的下一篇
+
+- 缺口是文本预览不能验站、游戏可能误写个人进度、试走后无选择对照。选择动态加载已存版本，复用游戏本身的行走、投影、视角、碰撞、标记和轻量图，试走正篇存档全隔离。内置图谱只读，不展示其他草稿。离开不保存试走小记。
+- 从「新建」检索张继，自己填两语观察、问题和回应，改[站位和旗标](../evidence/walk/109-plot.jpg)后到[桥上](../evidence/walk/109-custom.jpg)答[新英文题](../evidence/walk/109-english.jpg)。中断 WebGL，切到[轻量图重看选项](../evidence/walk/109-recover.jpg)，再回三维。改成[第二版](../evidence/walk/109-second.jpg)。拒绝框内试走，破坏前版引文不影响后版。[原报错](../evidence/walk/109-fail-before.jpg)沿用 5 秒兜底，改成[即时报错](../evidence/walk/109-fail-now.jpg)。[记录](../evidence/walk/109-local.json)。
+- [茶寮三维](../evidence/walk/109-cup.jpg)按次[排水象](../evidence/walk/109-sort.jpg)，[反次需对读](../evidence/walk/109-retry.jpg)，到桥[辨诗句](../evidence/walk/109-poem.jpg)，[碑旁](../evidence/walk/109-stone.jpg)自选立场，最后去[京华西廊](../evidence/walk/109-book.jpg)并[回看四项](../evidence/walk/109-ledger.jpg)。[电脑三维](../evidence/walk/109-wide.jpg)单走三站。修正小屏 40 像素工具、折叠出处仍有布局盒、无效地址长等待、同地址切换版本与自动化等待隐藏按钮的错误。
+- 实测[390 三维](../evidence/walk/109-3d.json)、[1280 三维](../evidence/walk/109-pc.json)与[图文 11 视窗](../evidence/walk/109-map.json)。状态层跑 25 条 × 5 玩法配置 × 2 种起手，切换、接管、拒绝和重走。回归三条原旅程状态、选卷、双页相册、宿主与工作台。
+- **模拟复核**　游客、初用手机、亲子分别看触发、方向接管和选错重来。公司与商业方查原资源复用，文旅和研究者核素材边界，编辑复跑原稿。模拟评委问「真的新写了吗」「弄坏一版会怎样」「会污染用户行记吗」。对照一篇新建到改稿的连续操作、两版本隔离及已有记录前后比对。

@@ -1,3 +1,4 @@
+import type {Tour} from './curation/tour'
 import {type Land,type Landmark,lands,landmarks,findPin,nearPin,wrap,floor,distance,TAU} from './places'
 import {meet,placeCall,streetTalk,callName} from './encounter'
 import {placeBeacon} from './beacons'
@@ -53,11 +54,14 @@ let camera:ReturnType<typeof finder>|undefined,exposure:Exposure|undefined
 let folio:ReturnType<typeof openObject>|undefined
 let studio:ReturnType<typeof practise>|undefined
 const eyes=document.querySelector<HTMLButtonElement>('[data-do="eyes"]')!
-const params=new URLSearchParams(location.search)
+const search=new URLSearchParams(location.search)
+const rehearsal=search.get('preview')==='local'||location.hash.startsWith('#draft=')
+const params=rehearsal?new URLSearchParams(search.get('mode')==='map'?'mode=map':''):search
+let exhibit:Tour|undefined
 let hour:Hour=getHour(params.get('light'))
 let quality:Quality=preference(params.get('quality'))
 let turningUntil=0,renderingMotion=false
-const progress=new Progress(),audio=new CourtyardSound()
+const progress=new Progress(rehearsal),audio=new CourtyardSound()
 const journey=new SnowBell(progress)
 const records=new PathMemory(recording,progress),family=new PathMemory(heritage,progress)
 let chronicle=records,opened=records
@@ -730,6 +734,7 @@ async function openRecords(page:PathPage,index=0,book=chronicle){
 }
 function nextPin(){return progress.next(walker.land,nearby?.id)}
 function updateLead(){
+  if(exhibit){exhibit.hud();return}
   if(resumePin===nearby)resumePin=undefined
   if(chronicle.active&&!walker.route.length&&!trip?.auto){
     const inherited=chronicle===family
@@ -770,16 +775,23 @@ function updateLead(){
   }
   if(lead.hidden)lead.hidden=false
 }
+function displayedPins(){
+  if(!exhibit)return landmarks[walker.land]
+  return !exhibit.done&&exhibit.pin.land===walker.land?[exhibit.pin]:[]
+}
 function markPins(){
-  counter.textContent=progress.total(walker.land)+'/5'
-  get('book').setAttribute('aria-label','我的行记，当前已集 '+progress.total(walker.land)+' 枚印章')
+  if(!exhibit){
+    counter.textContent=progress.total(walker.land)+'/5'
+    get('book').setAttribute('aria-label','我的行记，当前已集 '+progress.total(walker.land)+' 枚印章')
+  }
+  const pins=displayedPins()
   pinNodes.forEach((el,i)=>{
-    const pin=landmarks[walker.land][i],done=progress.has(pin.id)
+    const pin=pins[i],done=progress.has(pin.id)
     el.classList.toggle('done',done)
     el.innerHTML=`<span class="flag">${pin.name}<small>${done?'再读':'读故事'}</small></span><span class="target">${icon(pin.id)}</span><span class="stalk"></span>`
   })
   if(flat){
-    flatStage.innerHTML=`<div class="flat-content"><p>${lands[walker.land].sub} · 轻量游览图</p>${atlas(walker.land,progress,true,trip)}<small>点图上道路行走，点印记前往故事地点</small></div>`
+    flatStage.innerHTML=`<div class="flat-content"><p>${lands[walker.land].sub} · 轻量游览图</p>${atlas(walker.land,progress,true,trip,exhibit?(pins[0]??null):undefined)}<small>点图上道路行走，点印记前往故事地点</small></div>`
     mapPosition(flatStage,walker,trip)
   }
   lastLabel=lastProximity=lastGuide='';needsDraw=true
@@ -789,18 +801,18 @@ function initHUD(){
   if(!trip)resetVoyage()
   place.textContent=lands[walker.land].label
   game.dataset.view=flat?'map':'3d'
-  eyes.hidden=get('camera').hidden=flat
-  get('compass').hidden=flat
+  eyes.hidden=flat
+  get('camera').hidden=get('compass').hidden=flat||!!exhibit
   eyes.setAttribute('aria-pressed',String(walker.eyes))
   eyes.setAttribute('aria-label',walker.eyes?'切换跟随视角':'切换第一人称')
   beacons.replaceChildren()
-  if(view?.resident){
+  if(view?.resident&&!exhibit){
     streetButton.hidden=true
     streetButton.setAttribute('aria-label','向'+callName(walker.land)+'问路')
     streetButton.innerHTML=icon('chat')+'问路'
     beacons.append(streetButton)
   }
-  pinNodes=flat?[]:landmarks[walker.land].map(s=>{
+  pinNodes=flat?[]:displayedPins().map(s=>{
     const el=document.createElement('button')
     el.className='beacon';el.hidden=true;el.dataset.pin=s.id
     beacons.append(el)
@@ -827,7 +839,7 @@ function updateHUD(){
   if(w.arrived&&w.arrived!==lastArrival){
     lastArrival=w.arrived;audio.chime('arrive');persist()
   }
-  nearby=w.route.length?undefined:nearPin(w.land,w)
+  nearby=exhibit?(exhibit.ready()?exhibit.pin:undefined):w.route.length?undefined:nearPin(w.land,w)
   const night=visiting()
   if(night){
     const destination=w.destination
@@ -842,7 +854,7 @@ function updateHUD(){
   }
   lamplight.clear()
   updateLead()
-  updateBoard(nearby,progress.data.pier)
+  if(!exhibit)updateBoard(nearby,progress.data.pier)
   const task=nearby?.id
   if(isStudy(task)&&progress.has(task)){
     if(perform.dataset.study!==task){
@@ -852,7 +864,7 @@ function updateHUD(){
     }
     perform.hidden=false
   }else if(!perform.hidden)perform.hidden=true
-  const label=w.route.length?'停步':chronicle.active&&nearby&&task===chronicle.pin?chronicle.pending===undefined?chronicle===family?'理书':'执笔':'对读':nearby?progress.has(nearby.id)?'重读':'读故事':nextPin()?'寻故事':'看行记'
+  const label=w.route.length?'停步':exhibit?(exhibit.done?'回看':nearby?'到场读':'引路'):chronicle.active&&nearby&&task===chronicle.pin?chronicle.pending===undefined?chronicle===family?'理书':'执笔':'对读':nearby?progress.has(nearby.id)?'重读':'读故事':nextPin()?'寻故事':'看行记'
   if(label!==lastLabel||lastProximity!==(nearby?.id||'')){
     action.classList.toggle('live',!!nearby)
     action.innerHTML=icon(w.route.length?'close':nearby?'star':nextPin()?'route':'journal')+
@@ -884,17 +896,17 @@ function updateHUD(){
   const margin=Math.max(9,head.offsetLeft-6)
   const bounds={left:margin,right:wid-margin,top:low,bottom:h-(h<=540?110:mobile.matches?158:94)}
   const used:typeof bounds[]=[]
-  const order=landmarks[w.land].map((s,i)=>({s,i,d:distance(s.pos,w)})).sort((a,b)=>a.d-b.d)
+  const order=displayedPins().map((s,i)=>({s,i,d:distance(s.pos,w)})).sort((a,b)=>a.d-b.d)
   for(const {s,i,d} of order){
     const btn=pinNodes[i],close=s.id===nearby?.id
     if(!close&&(d>(mobile.matches?12.4:18.7)||w.target&&w.target.id!==s.id)){
       if(!btn.hidden)btn.hidden=true
       continue
     }
-    const alt=s.id==='boat'?2.39:floor(w.land,s.pos.x,s.pos.z)+s.height
-    placeBeacon(btn,s,w,view.project(s.marker,alt),close,bounds,used,h*.395,close&&chronicle.active&&chronicle.pin===s.id?label:'')
+    const alt=s.id==='boat'?(exhibit?s.height+.25:2.39):floor(w.land,s.pos.x,s.pos.z)+s.height
+    placeBeacon(btn,s,w,view.project(s.marker,alt),close,bounds,used,h*.395,close&&(exhibit||chronicle.active&&chronicle.pin===s.id)?label:'')
   }
-  if(view.resident&&!w.route.length&&!w.turning){
+  if(!exhibit&&view.resident&&!w.route.length&&!w.turning){
     const resident=view.resident
     reproject=()=>{
       const p=resident.actor
@@ -1069,7 +1081,7 @@ function command(cmd:Command,lens?:Lens){
     }else display('themes',themePage(cmd.id,progress,false,journey.active))
   }
 }
-const notify=connect(command)
+const notify=rehearsal?()=>{}:connect(command)
 function interact(){
   if(readyToWrite()){recordStep();return}
   if(visiting()){visitNext();return}
@@ -1087,6 +1099,7 @@ function interact(){
 }
 async function act(name:string){
   if(loading&&name!=='flat')return
+  if(rehearsal&&(!exhibit||exhibit.handle(name)))return
   if(trip?.passage){
     settlePassage()
     if(['settle','board','interact','cancel','follow'].includes(name))return
@@ -1267,6 +1280,10 @@ game.addEventListener('click',event=>{
   if(!btn||btn.disabled)return
   const d=btn.dataset
   if(d.do){void act(d.do);return}
+  if(rehearsal){
+    if(exhibit&&!loading&&!sheet.open&&(d.pin||d.go)===exhibit.pin.id)exhibit.activate()
+    return
+  }
   if(d.ask&&knownDialog==='chat'){display('chat',streetTalk(walker.land,flat,progress,d.ask));return}
   if(isTurn(d.turn)){decideNight(d.turn);return}
   if(d.thought!==undefined){writeNight(thoughts[Number(d.thought)]||'');return}
@@ -1369,6 +1386,7 @@ window.addEventListener('resize',()=>{
 reduced.addEventListener('change',()=>{if(reduced.matches)settlePassage();needsDraw=true})
 window.addEventListener('pagehide',()=>{rememberBoat();persist(true);input.reset()})
 function otherTab(){
+  if(rehearsal)return
   const change=progress.sync(),guideChanged=journey.sync()
   const recordsChanged=records.sync(),familyChanged=family.sync()
   const recordChanged=recordsChanged||familyChanged
@@ -1481,7 +1499,7 @@ function launch(){
   // This link is present even when the entry itself or one of its static
   // imports failed. Only retire it once a working loader has taken over.
   backup.hidden=true
-  void enter(initial,stop).catch(()=>{
+  void enter(exhibit?.pin.land??initial,stop).then(()=>exhibit?.intro()).catch(()=>{
     backup.hidden=false
     backup.querySelector('span')!.textContent='本次载入中断，请检查网络后'
   })
@@ -1490,7 +1508,22 @@ function launch(){
 const measureChoice=params.get('measure')
 // No instrumentation, object counts or additional download for normal
 // sessions or embeds. Diagnostics are never required to enter the world.
-if(measureChoice&&window.top===window&&['local','ios','android','desktop','simulation'].includes(measureChoice)){
+if(rehearsal){
+  // Do not initialize or mutate a player's journal when opening a local revision.
+  const requestedHash=location.hash
+  const id=requestedHash.startsWith('#draft=')?requestedHash.slice(7):''
+  window.addEventListener('hashchange',()=>{if(location.hash!==requestedHash)location.reload()})
+  void import('./curation/tour').then(({prepare})=>prepare(id,{
+    show(node){display('exhibit','');sheet.append(node)},
+    close:closeSheet,walker:()=>walker,flat:()=>flat,
+    walk:pin=>walkTo(pin),rewind:()=>{initHUD();updateHUD()},
+    cancel:()=>{void act('cancel')}
+  })).then(tour=>{if(tour){exhibit=tour;launch()}}).catch(()=>{
+    game.hidden=true
+    const backup=get('entry-retry')
+    backup.hidden=false;backup.dataset.local='true';backup.querySelector('span')!.textContent='试走模块载入中断，请检查网络后'
+  })
+}else if(measureChoice&&window.top===window&&['local','ios','android','desktop','simulation'].includes(measureChoice)){
   void import('./measure').then(({measure})=>{monitor=measure(measureChoice)})
     .catch(()=>message('测量模块未能载入，仍可正常游玩。')).finally(launch)
 }else launch()

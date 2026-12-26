@@ -65,6 +65,7 @@ export class PathMemory{
   get stops(){return this.draft?.lens&&this.spec.orders?this.spec.orders[this.draft.lens]:this.spec.stops}
   get pin(){return this.draft&&this.stops[this.index]}
   sync(){
+    if(this.book.temporary)return false
     this.book.sync()
     const epoch=this.book.data.epoch,changed=this.epoch!==epoch
     let raw:string|null
@@ -83,6 +84,7 @@ export class PathMemory{
     return invalidate
   }
   private save(){
+    if(this.book.temporary)return
     if(this.damaged||!this.book.local){this.local=false;return}
     try{
       const raw=JSON.stringify({...this.data,version:1,epoch:this.epoch})
@@ -126,6 +128,7 @@ export class PathMemory{
   clear(){
     this.data={works:[]};this.active=false;this.epoch=this.book.data.epoch
     this.previous=null;this.damaged=false
+    if(this.book.temporary)return
     try{localStorage.removeItem(this.key);this.local=this.book.local}catch{this.local=false}
   }
 }

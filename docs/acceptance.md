@@ -13,14 +13,14 @@
 | 5 寻路与接管 | 已测。`test:walk`、`crossing:walk`、[地图](../evidence/walk/87-maps.json) |
 | 6 操作与镜头 | 部分。摇杆、变焦、静赏、视角、旋转均复测，低帧率风险仍在 |
 | 7 十处故事 | 已测。`journey:walk` 实走两境重开各五印和纪念笺 |
-| 8 三线与重游 | 部分。雪钟诗、[记录历史](../evidence/walk/101-start.jpg)两线均可重游，传承路线待接 |
-| 9 文化情境 | 部分。实做掌橹、听钟、煮水、击缶、风雪比喻、木构和取梅，[雪夜四种决定](../evidence/walk/90-choice.jpg)及原典对读已测。历史线可[执笔](../evidence/walk/101-act.jpg)、[展读](../evidence/walk/101-scroll.jpg)、[比算](../evidence/walk/101-scale.jpg)，传承路线待做 |
+| 8 三线与重游 | 已测。雪钟诗、[记录历史](../evidence/walk/101-start.jpg)和[家书](../evidence/walk/104-letter.jpg)都从首页实走、保存并重游 |
+| 9 文化情境 | 已测。实做掌橹、听钟、煮水、击缶、风雪比喻、木构和取梅，[雪夜四种决定](../evidence/walk/90-choice.jpg)及原典对读已测。历史线可[执笔](../evidence/walk/101-act.jpg)、[展读](../evidence/walk/101-scroll.jpg)、[比算](../evidence/walk/101-scale.jpg)，传承线可[开匣](../evidence/walk/104-case.jpg)、换目和[排次](../evidence/walk/104-index.jpg) |
 | 10 选择留痕 | 部分。题句、印章、相册可重开，已分开记录[玩家决定和书中记载](../evidence/walk/90-compare.jpg)，[桥下呼应](../evidence/walk/90-echo.jpg)，[纪念笺](../evidence/walk/91-photo.jpg)可保留或隐去个人随想 |
 | 11 可追溯 | 部分。十篇、画论及[天一阁 15 处录文](cultural-audit.md)有版本、位置与摘句。核过 7 份天一阁相关电子文本的文件摘要。影本、史实、权属和译文仍需专家审校 |
 | 12 保存 | 已测。`test:walk`、`snow-bell.mjs` 与 `reprint:walk`。[五印笺原图](../evidence/walk/99-proof.json)在跨像素比及并发窗口重开校验，原始失败和保存策略见[决策记录](decisions.md)。[相册回读](../evidence/walk/89-journey.jpg)。清除网站数据或浏览器回收不在保障内 |
 | 13 异常恢复 | 部分。[入口脚本或样式丢失后可手动重试](../evidence/walk/92-weak.jpg)，保留原来场景。模型坏包、跳过与[中断转图](../evidence/walk/89-fallback.jpg)可重试，平台差异待验 |
 | 14 三维与游览图 | 已测。`preload:walk`、`runtime:walk`。游览图不加载 WebGL，不能替代真实取景 |
-| 15 嵌入权限 | 已测。`host:walk`、`embedded:walk`，默认无进度回传，只在同源授权下开启 |
+| 15 嵌入权限 | 已测。`host:walk`、`embedded:walk` 与[最少回传](../evidence/walk/106-wire.json)，默认关闭，需同源和本次授权 |
 
 ## 技术与交付
 
@@ -34,10 +34,10 @@
 | 21 未达项目 | 已记录。冷启动、响应、帧率均低于目标。自动、流畅、精致各测两境，精致档切换最高 2048 ms |
 | 22 严重缺陷 | 部分。保留软件渲染性能风险，不以通过回归销项 |
 | 23 长时间资源 | 部分。[1813.6 秒、20 次换境](../evidence/walk/89-endurance.json)无丢上下文，缓冲趋稳。GC 后堆增加 2.5 MiB。[60 次固定视角换境](../evidence/walk/92-heap.json)同境节点和图形对象数量稳定，长期增长与实体机需再核 |
-| 24 工作台编辑 | 待实现。无账户本地编辑 |
-| 25 游戏触发 | 待实现。新建故事在实际三维触发 |
-| 26 路线编排 | 待实现。调整顺序、预览和复跑 |
-| 27 审核与导出 | 待实现。版本边界、校验、备份、方案导出 |
+| 24 工作台编辑 | 已测。[本机编辑、资料、玩法、布点](curation.md)与恢复，普通编辑人员独立操作待人测 |
+| 25 游戏触发 | 已测。[听雨桥新稿](../evidence/walk/109-custom.jpg)、[场景中读第二版](../evidence/walk/109-second.jpg)，原游戏读档隔离 |
+| 26 路线编排 | 已测。调整顺序、跨境试走、预览、重游和[分版回读](../evidence/walk/109-local.json) |
+| 27 审核与导出 | 部分。可编辑自查、退回、校验及 JSON 备份恢复，专家审定与交付版另核 |
 | 28 试点材料 | 待验。含中英讲解、教师与学生活动、验收、权利与维护 |
 | 29 成本可解释 | 待验。实测资源、工作量假设与待询价分开 |
 | 30 客户验证 | 待验。尚无本轮真人或签约结果 |

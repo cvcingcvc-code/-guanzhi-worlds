@@ -40,6 +40,7 @@ export class SnowBell {
   damaged=false
   constructor(private progress:Progress){this.sync()}
   sync(){
+    if(this.progress.temporary)return false
     this.progress.sync()
     let value
     try{value=localStorage.getItem(journeyKey)??null}
@@ -156,6 +157,7 @@ export class SnowBell {
     return this.phase==='finished'?3:this.phase==='verse'||this.phase==='catkin'?2:this.phase==='bell'?1:0
   }
   private save(){
+    if(this.progress.temporary)return true
     if(this.damaged||this.progress.damaged){this.local=false;return true}
     try{
       const value=JSON.stringify({...this.state,epoch:this.epoch})
@@ -168,6 +170,7 @@ export class SnowBell {
   clear(){
     this.state={lines:[]}
     this.epoch=this.progress.data.epoch;this.damaged=false;this.previous=null
+    if(this.progress.temporary)return
     try{localStorage.removeItem(journeyKey);this.local=this.progress.local}catch{this.local=false}
   }
   start(){

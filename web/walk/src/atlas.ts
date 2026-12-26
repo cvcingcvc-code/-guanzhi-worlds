@@ -1,4 +1,4 @@
-import {bridges,type Land,type Point,landmarks,props,lands,TAU} from './places'
+import {bridges,type Land,type Landmark,type Point,landmarks,props,lands,TAU} from './places'
 import type {Progress} from './progress'
 import type {Walker} from './navigation'
 import {threshold} from './night'
@@ -64,19 +64,19 @@ const labels:Record<string,[number,number]>={
   law:[464,402],drum:[464,270],terrace:[464,86],letter:[36,185],catkin:[36,365]
 }
 const cuts={river:woodcut('river'),snow:woodcut('snow')}
-export function atlas(land:Land,progress:Progress,play=false,trip?:Skiff){
+export function atlas(land:Land,progress:Progress,play=false,trip?:Skiff,only?:Landmark|null){
   const dock=trip||docks[progress.data.pier]
-  const points=landmarks[land].map((p,i)=>{
+  const points=(only===null?[]:only?[only]:landmarks[land]).map((p,i)=>{
     const [x,y]=labels[p.id]
     const tx=px(p.pos.x),ty=pz(p.pos.z)
     const via=tx+Math.sign(x-tx)*Math.min(Math.abs(tx-x)*.4,Math.abs(ty-y))
     const path=`M${x} ${y}H${via}L${tx} ${ty}`
     const label=play?p.token:i+1
-    const collected=progress.has(p.id)
+    const collected=!only&&progress.has(p.id)
     const style=`left:${x/5}%;top:${y/5}%;--dx:${(tx-x)/5}cqw;--dy:${(ty-y)/5}cqw`
     return {
       line:`<path d="${path}" class="guide-base"/><path d="${path}" class="guide-ink"/>`,
-      button:`<button class="atlas-pin ${collected?'collected':''}" type="button" aria-label="${label}，前往${p.name}，${collected?'已集印':'未阅'}" title="${p.name}" data-go="${p.id}" style="${style}">${label}<span class="map-spot" aria-hidden="true"></span></button>`
+      button:`<button class="atlas-pin ${collected?'collected':''}" type="button" aria-label="${label}，前往${p.name}，${only?'本机试走':collected?'已集印':'未阅'}" title="${p.name}" data-go="${p.id}" style="${style}">${label}<span class="map-spot" aria-hidden="true"></span></button>`
     }
   })
   return `<div class="atlas ${play?'play-atlas':''}" data-atlas="${land}" role="group" aria-label="${lands[land].label}游览图，点选地标前往">
