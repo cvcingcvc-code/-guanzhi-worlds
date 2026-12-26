@@ -66,3 +66,7 @@
 ### 第 94–95 轮补充
 
 第 4–6、9、10、19 项追加[行人造型与落脚](art-direction.md)、[11 组对话窗口](../evidence/walk/95-all.json)、[旋转](../evidence/walk/95-rotate.json)、[跨河问路](../evidence/walk/95-cross.json)。行人是虚构的向导，反应由位置、选择和本机印章决定，未调用大模型。问路不会替用户盖章。屏幕模拟与真实人群反馈继续分列。
+
+### 第 101–103 轮补充
+
+第 8–11 项追加京华手记、原典核对与[问境识别](guide-evaluation.md)。第 6、22 项记录一次慢帧问路状态不同步并在双境复验。第 19 项新增[历史线轻量窗口](../evidence/walk/101-windows.json)和[提问界面](../evidence/walk/103-windows.json)。第 31 项保持未验，完整三条线还需实录计时。

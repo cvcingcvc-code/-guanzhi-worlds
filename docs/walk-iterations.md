@@ -770,3 +770,11 @@
 - 查到运动画面可以因上一帧未完成而延后。对话先暂停主循环，镜头就位信息因而可能停在前一帧。加入 `DEFER=1`，在浏览器测试中将绘制完成信号延迟，保留角色、路线和输入。对比[旧画面](../evidence/walk/102-delay.jpg)与[新画面](../evidence/walk/102-after.jpg)没有明显视觉差别，[旧状态](../evidence/walk/102-first.json)却为空。现在同一帧绘制人物并同步行走与镜头状态，再显示对话。[修后状态](../evidence/walk/102-phone.json)为 `street-call`，二次对话后可[走到茶寮](../evidence/walk/102-tea.jpg)。
 - `SIZE=1280x800 CANCEL=1 REPEAT=1 node walk/tests/meet.mjs` [电脑重试](../evidence/walk/102-desk.json)。延迟信号复验[京华横屏](../evidence/walk/102-snow.json)。保留原等待与到达断言，并在对话出现之时立即核对状态。延迟次数仅是故障注入记录，不是帧率。
 - **模拟复核**　游客、手机新手与亲子可以停步后改问另一处。文化公司和合作方需要演示可复现，文旅、编辑与研究者复核虚构提示及目的地没有改变。模拟评委追问「画面正常为什么报错」「有没有绕过等待」「另一境能复现吗」。看失败采样、新增即时断言和双境对照。
+
+
+## 第 103 轮 · G　从问题出发
+
+- 此前选旅程只能按题名。现实需求、拒绝某主题和跨轮保留信息优先于加景。`dafea33` 先冻结题集。[问境](../evidence/walk/103-from.jpg)从[首页入口](../evidence/walk/103-ask.jpg)或 `guide.html` 进入，按用户意愿[追问](../evidence/walk/103-follow.jpg)、[换题](../evidence/walk/103-switch.jpg)、[查出处](../evidence/walk/103-evidence.jpg)、[调整英语导读](../evidence/walk/103-en.jpg)。保留[资料外提示](../evidence/walk/103-unsupported.jpg)。选择公开书目标签进入游戏或读本，原句不进地址和存储。
+- [之前](../evidence/walk/103-old.jpg)桌面茶器被裁，WH6 为网络泄漏检查用的虚构字样。[调整后](../evidence/walk/103-answer.jpg)、[大字](../evidence/walk/103-large.jpg)、[11 尺寸](../evidence/walk/103-windows.json)。核对折叠时没有错点隐藏按钮，展开后逐个试点。`guide:walk` 另测[自由输入](../evidence/walk/103-go.jpg)进入[三维击缶](../evidence/walk/103-drums.jpg)。[操作报告](../evidence/walk/103-play.json)。
+- [冻结题和首次成绩](guide-evaluation.md)。本地规则开发首次 111/112，修正后 112/112，保留首次 56/56。补测 433 项。若撤掉主依据则没有推荐。无在线模型与第三方盲测。家族题目前能引导圈读，三站另验。
+- **模拟复核**　游客、手机新手、亲子可改口或换同行者，文化公司、编辑与合作方能复用知识和追问，文旅与研究者可回查传闻。模拟评委追问「是否在调用大模型」「是否验证了陌生用户」「接班一定是家事吗」。分别展示页面规则说明、留出题局限与排班反例。
