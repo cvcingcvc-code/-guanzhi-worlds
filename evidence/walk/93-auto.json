@@ -1,0 +1,344 @@
+{
+    "config": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "mbps": 20,
+        "latency": 40,
+        "engine": "156.0.8078.79",
+        "build": "framed-93"
+    },
+    "frames": [
+        {
+            "land": "river",
+            "n": 40,
+            "fps": 4.7,
+            "frameMs": {
+                "mean": 212.5,
+                "p50": 200,
+                "p95": 400
+            },
+            "calls": {
+                "mean": 55.3,
+                "p50": 51,
+                "p95": 116
+            },
+            "triangles": {
+                "mean": 74206,
+                "p50": 66076,
+                "p95": 109140
+            },
+            "buffers": {
+                "224x485": 40
+            }
+        },
+        {
+            "land": "snow",
+            "n": 40,
+            "fps": 7.9,
+            "frameMs": {
+                "mean": 126.7,
+                "p50": 100.1,
+                "p95": 183.3
+            },
+            "calls": {
+                "mean": 39.1,
+                "p50": 36,
+                "p95": 61
+            },
+            "triangles": {
+                "mean": 43319,
+                "p50": 39584,
+                "p95": 80028
+            },
+            "buffers": {
+                "224x485": 40
+            }
+        }
+    ],
+    "switches": [
+        {
+            "land": "snow",
+            "ms": 1417.1
+        },
+        {
+            "land": "river",
+            "ms": 2023.4
+        },
+        {
+            "land": "snow",
+            "ms": 904.2
+        },
+        {
+            "land": "river",
+            "ms": 482.3
+        },
+        {
+            "land": "snow",
+            "ms": 960.4
+        },
+        {
+            "land": "river",
+            "ms": 1496.2
+        },
+        {
+            "land": "snow",
+            "ms": 896.6
+        },
+        {
+            "land": "river",
+            "ms": 425.5
+        },
+        {
+            "land": "snow",
+            "ms": 894.9
+        },
+        {
+            "land": "river",
+            "ms": 1605
+        },
+        {
+            "land": "snow",
+            "ms": 1366.9
+        },
+        {
+            "land": "river",
+            "ms": 518.9
+        },
+        {
+            "land": "snow",
+            "ms": 926.7
+        },
+        {
+            "land": "river",
+            "ms": 423
+        },
+        {
+            "land": "snow",
+            "ms": 936
+        },
+        {
+            "land": "river",
+            "ms": 522.7
+        },
+        {
+            "land": "snow",
+            "ms": 955.5
+        },
+        {
+            "land": "river",
+            "ms": 423
+        },
+        {
+            "land": "snow",
+            "ms": 1147.5
+        },
+        {
+            "land": "river",
+            "ms": 1434.1
+        }
+    ],
+    "heap": [
+        {
+            "label": "river",
+            "jsMiB": 6.1,
+            "buffersMiB": 18.2
+        },
+        {
+            "label": "snow1",
+            "jsMiB": 7.2,
+            "buffersMiB": 18.7
+        },
+        {
+            "label": "river2",
+            "jsMiB": 7.5,
+            "buffersMiB": 18.7
+        },
+        {
+            "label": "snow3",
+            "jsMiB": 7.5,
+            "buffersMiB": 18.7
+        },
+        {
+            "label": "river4",
+            "jsMiB": 7.8,
+            "buffersMiB": 18.7
+        },
+        {
+            "label": "snow5",
+            "jsMiB": 7.8,
+            "buffersMiB": 18.7
+        },
+        {
+            "label": "river6",
+            "jsMiB": 8,
+            "buffersMiB": 18.7
+        },
+        {
+            "label": "snow7",
+            "jsMiB": 7.9,
+            "buffersMiB": 18.7
+        },
+        {
+            "label": "river8",
+            "jsMiB": 8.2,
+            "buffersMiB": 18.7
+        },
+        {
+            "label": "snow9",
+            "jsMiB": 8.1,
+            "buffersMiB": 18.7
+        },
+        {
+            "label": "river10",
+            "jsMiB": 8.3,
+            "buffersMiB": 18.7
+        },
+        {
+            "label": "snow11",
+            "jsMiB": 8.2,
+            "buffersMiB": 18.7
+        },
+        {
+            "label": "river12",
+            "jsMiB": 8.3,
+            "buffersMiB": 18.7
+        },
+        {
+            "label": "snow13",
+            "jsMiB": 8.2,
+            "buffersMiB": 18.7
+        },
+        {
+            "label": "river14",
+            "jsMiB": 8.4,
+            "buffersMiB": 18.7
+        },
+        {
+            "label": "snow15",
+            "jsMiB": 8.3,
+            "buffersMiB": 18.7
+        },
+        {
+            "label": "river16",
+            "jsMiB": 8.5,
+            "buffersMiB": 18.7
+        },
+        {
+            "label": "snow17",
+            "jsMiB": 8.3,
+            "buffersMiB": 18.7
+        },
+        {
+            "label": "river18",
+            "jsMiB": 8.6,
+            "buffersMiB": 18.7
+        },
+        {
+            "label": "snow19",
+            "jsMiB": 8.4,
+            "buffersMiB": 18.7
+        },
+        {
+            "label": "river20",
+            "jsMiB": 8.7,
+            "buffersMiB": 18.7
+        }
+    ],
+    "events": [
+        {
+            "label": "worlds",
+            "ms": 126.6
+        },
+        {
+            "label": "worlds",
+            "ms": 243.3
+        },
+        {
+            "label": "worlds",
+            "ms": 24.2
+        },
+        {
+            "label": "worlds",
+            "ms": 39.2
+        },
+        {
+            "label": "worlds",
+            "ms": 14.2
+        },
+        {
+            "label": "worlds",
+            "ms": 26.4
+        },
+        {
+            "label": "worlds",
+            "ms": 19.5
+        },
+        {
+            "label": "worlds",
+            "ms": 42.9
+        },
+        {
+            "label": "worlds",
+            "ms": 25.3
+        },
+        {
+            "label": "worlds",
+            "ms": 33.9
+        },
+        {
+            "label": "worlds",
+            "ms": 19
+        },
+        {
+            "label": "worlds",
+            "ms": 52.1
+        },
+        {
+            "label": "worlds",
+            "ms": 22.2
+        },
+        {
+            "label": "worlds",
+            "ms": 37.6
+        },
+        {
+            "label": "worlds",
+            "ms": 20.3
+        },
+        {
+            "label": "worlds",
+            "ms": 43
+        },
+        {
+            "label": "worlds",
+            "ms": 18.7
+        },
+        {
+            "label": "worlds",
+            "ms": 25.3
+        },
+        {
+            "label": "worlds",
+            "ms": 19.6
+        },
+        {
+            "label": "worlds",
+            "ms": 33.7
+        },
+        {
+            "label": "journal",
+            "ms": 23.7
+        }
+    ],
+    "first": {
+        "engine": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "uiMs": 3478,
+        "buffer": [
+            390,
+            844
+        ],
+        "bytes": 1222644
+    },
+    "totalBytes": 1862521
+}

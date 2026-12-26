@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#eae3d1">
+<title>行舟试镜 · 问境 · 观止山河</title>
+<link rel="icon" href="./seal.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./diagnostics.css">
+<main>
+  <div class="vista" role="img" aria-label="江南石桥，项目三维原景渲染"></div>
+  <section>
+    <header><img src="./seal.svg" width="37" height="37" alt=""> 问境 · 观止山河</header>
+    <h1>行舟试镜</h1>
+    <p>在这台设备上测一次真实游玩。进入后走动、转身约 20 秒，再从左上角换到京华，继续走一段。</p>
+    <form method="get" action="./index.html">
+      <fieldset>
+        <legend>先选画质</legend>
+        <div>
+          <label><input type="radio" name="quality" value="auto" checked>自动</label>
+          <label><input type="radio" name="quality" value="smooth">流畅</label>
+          <label><input type="radio" name="quality" value="fine">精致</label>
+        </div>
+      </fieldset>
+      <label class="kind">测试环境
+        <select name="measure" aria-label="设备类型，自述">
+          <option value="local">不注明</option>
+          <option value="ios">iPhone 实机</option>
+          <option value="android">安卓实机</option>
+          <option value="desktop">电脑实机</option>
+          <option value="simulation">浏览器模拟</option>
+        </select>
+      </label>
+      <input type="hidden" name="scene" value="river">
+      <button>进入游境 · 开始测量</button>
+    </form>
+    <p class="exit">在游境右上角打开「玩法与设置」，点「本机测量」查看结果，按需导出。</p>
+    <small>仅本页内存统计帧时、资源与响应。不会发送测量结果，不含机型、问题、照片或题句。照常保留本机游玩进度。测量会有少量开销，浏览器未提供的数据留空。</small>
+    <a href="./index.html">直接游玩，关闭测量</a>
+  </section>
+</main>
+</html>

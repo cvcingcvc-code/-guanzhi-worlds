@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light">
+  <title>从问题出发 · 问境</title>
+  <link rel="icon" href="./seal.svg">
+  <link rel="stylesheet" href="./reading.css">
+  <link rel="stylesheet" href="./guide.css">
+  <script type="module" src="./guide.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="inner">
+      <a class="brand" href="./"><img src="./seal.svg" width="28" height="28" alt="">问境<span>观止山河</span></a>
+      <a href="./graph.html" id="catalog">文化图谱</a>
+      <button type="button" id="lang" lang="en">English</button>
+      <a href="./" id="home">回游境</a>
+    </div>
+  </header>
+  <main>
+    <aside id="scene">
+      <h1>带着一个问题<br>走进山河</h1>
+      <p>江南　·　乌篷渡</p>
+    </aside>
+    <section id="desk">
+      <div id="step"><p role="status">正在翻开读本…　<a href="./">回游境</a></p></div>
+      <form id="compose" autocomplete="off">
+        <label for="note">此刻，想聊点什么？</label>
+        <div class="write">
+          <textarea id="note" rows="3" maxlength="240" spellcheck="false" autocomplete="off" autocapitalize="sentences" aria-describedby="local"></textarea>
+          <div class="submit"><span id="length" aria-hidden="true"></span><button id="send" type="submit" disabled>问境</button></div>
+        </div>
+        <p id="local">本页离线规则 · 问题不上传，请勿输入个人信息</p>
+      </form>
+      <div id="tail"></div>
+    </section>
+  </main>
+</body>
+</html>

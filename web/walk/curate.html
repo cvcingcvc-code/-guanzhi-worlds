@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light">
+  <title>策展工作台 · 问境</title>
+  <link rel="icon" href="./seal.svg">
+  <link rel="stylesheet" href="./reading.css">
+  <link rel="stylesheet" href="./curate.css">
+  <script type="module" src="./curate.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="inner">
+      <a class="brand" href="./"><img src="./seal.svg" width="28" height="28" alt="">问境<span>策展工作台</span></a>
+      <button id="new">新建</button>
+      <button id="shelf">版本库</button>
+      <button id="file">文件</button>
+    </div>
+  </header>
+  <main id="bench">
+    <aside id="outline">
+      <button id="plan" aria-label="编辑路线与学习目标">
+        <small id="meta"></small>
+        <strong id="title">打开本机工作台…</strong>
+        <span>路线与目标　↗</span>
+      </button>
+      <div class="toc">
+        <nav id="list" aria-label="路线站次"></nav>
+        <button id="add">＋ 新故事</button>
+      </div>
+      <button id="sort">调整顺序或移除</button>
+      <p class="tips">仅存本机，不发布。<br>请定期导出备份，勿录入个人信息。</p>
+    </aside>
+    <section id="studio" aria-label="故事编排">
+      <div class="row">
+        <h1 id="where">故事编排</h1>
+        <button id="language" aria-label="切换编辑语言">English</button>
+      </div>
+      <nav aria-label="编辑内容" id="sections">
+        <button data-part="story">讲述</button>
+        <button data-part="task">互动</button>
+        <button data-part="source">出处</button>
+        <button data-part="place">布点</button>
+      </nav>
+      <div id="fields"><p>若加载失败，请<a href="./curate.html">重试</a>或<a href="./">返回游境</a>。</p></div>
+    </section>
+    <aside id="view" aria-label="游客读稿"></aside>
+  </main>
+  <footer id="tools">
+    <div class="bar">
+      <button id="audit"></button>
+      <p role="status" id="status"></p>
+      <button id="sample">试读</button>
+      <button id="keep" class="primary">保存版本</button>
+    </div>
+  </footer>
+  <dialog id="drawer" aria-labelledby="head">
+    <div class="row">
+      <h2 id="head"></h2>
+      <button id="close">返回</button>
+    </div>
+    <div id="body"></div>
+    <p role="alert" id="alert" hidden></p>
+  </dialog>
+  <input type="file" id="upload" accept=".json,application/json" hidden>
+</body>
+</html>

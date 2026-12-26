@@ -1,0 +1,2677 @@
+{
+    "width": 390,
+    "height": 844,
+    "quality": "auto",
+    "engine": "156.0.8078.79",
+    "probes": [
+        {
+            "setup": 223,
+            "release": 0,
+            "land": "river",
+            "mesh": 61.200000000186265,
+            "batches": 112,
+            "methods": {
+                "texImage2D": {
+                    "n": 4,
+                    "ms": 0.2
+                },
+                "texStorage2D": {
+                    "n": 12,
+                    "ms": 0.1
+                },
+                "bufferData": {
+                    "n": 374,
+                    "ms": 15.2
+                },
+                "compileShader": {
+                    "n": 28,
+                    "ms": 0
+                },
+                "linkProgram": {
+                    "n": 14,
+                    "ms": 0.1
+                },
+                "getProgramParameter": {
+                    "n": 42,
+                    "ms": 7.6
+                },
+                "texSubImage2D": {
+                    "n": 11,
+                    "ms": 0.8
+                },
+                "bufferSubData": {
+                    "n": 20,
+                    "ms": 0
+                }
+            },
+            "passes": [
+                {
+                    "name": "shadow",
+                    "phase": "first",
+                    "start": 397,
+                    "byBatch": {
+                        "skyline / riverStage": {
+                            "calls": 6,
+                            "triangles": 25152
+                        },
+                        "tower / skyline": {
+                            "calls": 2,
+                            "triangles": 6070
+                        },
+                        "bankside / riverStage": {
+                            "calls": 26,
+                            "triangles": 90632
+                        },
+                        "embankment / skyline": {
+                            "calls": 2,
+                            "triangles": 1080
+                        },
+                        "riverStage / createView": {
+                            "calls": 25,
+                            "triangles": 46756
+                        },
+                        "bridge / Kit.at": {
+                            "calls": 2,
+                            "triangles": 16548
+                        }
+                    },
+                    "materials": 1,
+                    "ms": 34.3,
+                    "calls": 63,
+                    "triangles": 186238,
+                    "points": 0,
+                    "programs": 1,
+                    "textures": 2,
+                    "geometries": 63
+                },
+                {
+                    "name": "reflection",
+                    "phase": "first",
+                    "start": 440.4,
+                    "byBatch": {
+                        "embankment / skyline": {
+                            "calls": 2,
+                            "triangles": 1080
+                        },
+                        "bankside / riverStage": {
+                            "calls": 12,
+                            "triangles": 23858
+                        },
+                        "part / Array.map": {
+                            "calls": 8,
+                            "triangles": 2234
+                        },
+                        "part / traveller": {
+                            "calls": 3,
+                            "triangles": 7802
+                        },
+                        "ShaderMaterial": {
+                            "calls": 3,
+                            "triangles": 9177
+                        },
+                        "riverStage / createView": {
+                            "calls": 14,
+                            "triangles": 11983
+                        },
+                        "bridge / Kit.at": {
+                            "calls": 1,
+                            "triangles": 4906
+                        },
+                        "skyline / riverStage": {
+                            "calls": 2,
+                            "triangles": 6000
+                        },
+                        "MeshBasicMaterial": {
+                            "calls": 8,
+                            "triangles": 176
+                        },
+                        "SpriteMaterial": {
+                            "calls": 13,
+                            "triangles": 26
+                        }
+                    },
+                    "materials": 23,
+                    "ms": 105.7,
+                    "calls": 66,
+                    "triangles": 67242,
+                    "points": 0,
+                    "programs": 5,
+                    "textures": 13,
+                    "geometries": 86
+                },
+                {
+                    "name": "screen",
+                    "phase": "first",
+                    "start": 546.5,
+                    "byBatch": {
+                        "embankment / skyline": {
+                            "calls": 2,
+                            "triangles": 1080
+                        },
+                        "bankside / riverStage": {
+                            "calls": 13,
+                            "triangles": 30980
+                        },
+                        "part / traveller": {
+                            "calls": 6,
+                            "triangles": 10418
+                        },
+                        "part / Array.map": {
+                            "calls": 8,
+                            "triangles": 2234
+                        },
+                        "ShaderMaterial": {
+                            "calls": 5,
+                            "triangles": 35934
+                        },
+                        "riverStage / createView": {
+                            "calls": 14,
+                            "triangles": 19586
+                        },
+                        "bridge / Kit.at": {
+                            "calls": 1,
+                            "triangles": 9010
+                        },
+                        "skyline / riverStage": {
+                            "calls": 2,
+                            "triangles": 6000
+                        },
+                        "MeshBasicMaterial": {
+                            "calls": 8,
+                            "triangles": 176
+                        },
+                        "SpriteMaterial": {
+                            "calls": 13,
+                            "triangles": 26
+                        }
+                    },
+                    "materials": 25,
+                    "ms": 121.6,
+                    "calls": 72,
+                    "triangles": 115444,
+                    "points": 1126,
+                    "programs": 12,
+                    "textures": 13,
+                    "geometries": 91
+                },
+                {
+                    "name": "reflection",
+                    "phase": "motion1",
+                    "start": 1711.5,
+                    "byBatch": {
+                        "embankment / skyline": {
+                            "calls": 2,
+                            "triangles": 1080
+                        },
+                        "bankside / riverStage": {
+                            "calls": 12,
+                            "triangles": 25112
+                        },
+                        "part / Array.map": {
+                            "calls": 8,
+                            "triangles": 2234
+                        },
+                        "part / traveller": {
+                            "calls": 3,
+                            "triangles": 7802
+                        },
+                        "ShaderMaterial": {
+                            "calls": 3,
+                            "triangles": 9177
+                        },
+                        "riverStage / createView": {
+                            "calls": 12,
+                            "triangles": 14646
+                        },
+                        "bridge / Kit.at": {
+                            "calls": 1,
+                            "triangles": 4906
+                        },
+                        "skyline / riverStage": {
+                            "calls": 2,
+                            "triangles": 6000
+                        },
+                        "MeshBasicMaterial": {
+                            "calls": 8,
+                            "triangles": 176
+                        },
+                        "SpriteMaterial": {
+                            "calls": 11,
+                            "triangles": 22
+                        }
+                    },
+                    "materials": 21,
+                    "ms": 1.8,
+                    "calls": 62,
+                    "triangles": 71155,
+                    "points": 0,
+                    "programs": 12,
+                    "textures": 13,
+                    "geometries": 91
+                },
+                {
+                    "name": "screen",
+                    "phase": "motion1",
+                    "start": 1713.4,
+                    "byBatch": {
+                        "embankment / skyline": {
+                            "calls": 2,
+                            "triangles": 1080
+                        },
+                        "bankside / riverStage": {
+                            "calls": 13,
+                            "triangles": 34644
+                        },
+                        "part / traveller": {
+                            "calls": 6,
+                            "triangles": 10418
+                        },
+                        "part / Array.map": {
+                            "calls": 8,
+                            "triangles": 2234
+                        },
+                        "ShaderMaterial": {
+                            "calls": 5,
+                            "triangles": 35934
+                        },
+                        "riverStage / createView": {
+                            "calls": 12,
+                            "triangles": 18921
+                        },
+                        "bridge / Kit.at": {
+                            "calls": 1,
+                            "triangles": 9010
+                        },
+                        "skyline / riverStage": {
+                            "calls": 2,
+                            "triangles": 6000
+                        },
+                        "MeshBasicMaterial": {
+                            "calls": 8,
+                            "triangles": 176
+                        },
+                        "SpriteMaterial": {
+                            "calls": 12,
+                            "triangles": 24
+                        }
+                    },
+                    "materials": 24,
+                    "ms": 1.5,
+                    "calls": 69,
+                    "triangles": 118441,
+                    "points": 1126,
+                    "programs": 12,
+                    "textures": 13,
+                    "geometries": 91
+                },
+                {
+                    "name": "reflection",
+                    "phase": "motion2",
+                    "start": 2290.6,
+                    "byBatch": {
+                        "embankment / skyline": {
+                            "calls": 2,
+                            "triangles": 1080
+                        },
+                        "bankside / riverStage": {
+                            "calls": 12,
+                            "triangles": 26204
+                        },
+                        "part / Array.map": {
+                            "calls": 6,
+                            "triangles": 1202
+                        },
+                        "part / traveller": {
+                            "calls": 2,
+                            "triangles": 1010
+                        },
+                        "ShaderMaterial": {
+                            "calls": 3,
+                            "triangles": 9177
+                        },
+                        "riverStage / createView": {
+                            "calls": 11,
+                            "triangles": 12308
+                        },
+                        "bridge / Kit.at": {
+                            "calls": 1,
+                            "triangles": 4906
+                        },
+                        "skyline / riverStage": {
+                            "calls": 2,
+                            "triangles": 6000
+                        },
+                        "MeshBasicMaterial": {
+                            "calls": 8,
+                            "triangles": 176
+                        },
+                        "SpriteMaterial": {
+                            "calls": 11,
+                            "triangles": 22
+                        }
+                    },
+                    "materials": 21,
+                    "ms": 2,
+                    "calls": 58,
+                    "triangles": 62085,
+                    "points": 0,
+                    "programs": 12,
+                    "textures": 13,
+                    "geometries": 91
+                },
+                {
+                    "name": "screen",
+                    "phase": "motion2",
+                    "start": 2292.8,
+                    "byBatch": {
+                        "embankment / skyline": {
+                            "calls": 2,
+                            "triangles": 1080
+                        },
+                        "bankside / riverStage": {
+                            "calls": 12,
+                            "triangles": 28614
+                        },
+                        "part / traveller": {
+                            "calls": 6,
+                            "triangles": 10418
+                        },
+                        "part / Array.map": {
+                            "calls": 8,
+                            "triangles": 2234
+                        },
+                        "ShaderMaterial": {
+                            "calls": 5,
+                            "triangles": 35934
+                        },
+                        "riverStage / createView": {
+                            "calls": 11,
+                            "triangles": 16583
+                        },
+                        "bridge / Kit.at": {
+                            "calls": 1,
+                            "triangles": 9010
+                        },
+                        "skyline / riverStage": {
+                            "calls": 2,
+                            "triangles": 6000
+                        },
+                        "MeshBasicMaterial": {
+                            "calls": 8,
+                            "triangles": 176
+                        },
+                        "SpriteMaterial": {
+                            "calls": 10,
+                            "triangles": 20
+                        }
+                    },
+                    "materials": 22,
+                    "ms": 0.7,
+                    "calls": 65,
+                    "triangles": 110069,
+                    "points": 1126,
+                    "programs": 12,
+                    "textures": 13,
+                    "geometries": 91
+                },
+                {
+                    "name": "reflection",
+                    "phase": "motion3",
+                    "start": 2889.8,
+                    "byBatch": {
+                        "embankment / skyline": {
+                            "calls": 2,
+                            "triangles": 1080
+                        },
+                        "bankside / riverStage": {
+                            "calls": 11,
+                            "triangles": 16056
+                        },
+                        "part / Array.map": {
+                            "calls": 4,
+                            "triangles": 1082
+                        },
+                        "part / traveller": {
+                            "calls": 2,
+                            "triangles": 1010
+                        },
+                        "ShaderMaterial": {
+                            "calls": 3,
+                            "triangles": 9177
+                        },
+                        "riverStage / createView": {
+                            "calls": 11,
+                            "triangles": 8980
+                        },
+                        "bridge / Kit.at": {
+                            "calls": 1,
+                            "triangles": 4906
+                        },
+                        "skyline / riverStage": {
+                            "calls": 2,
+                            "triangles": 6000
+                        },
+                        "MeshBasicMaterial": {
+                            "calls": 8,
+                            "triangles": 176
+                        },
+                        "SpriteMaterial": {
+                            "calls": 10,
+                            "triangles": 20
+                        }
+                    },
+                    "materials": 20,
+                    "ms": 1.1,
+                    "calls": 54,
+                    "triangles": 48487,
+                    "points": 0,
+                    "programs": 12,
+                    "textures": 13,
+                    "geometries": 91
+                },
+                {
+                    "name": "screen",
+                    "phase": "motion3",
+                    "start": 2891,
+                    "byBatch": {
+                        "embankment / skyline": {
+                            "calls": 2,
+                            "triangles": 1080
+                        },
+                        "bankside / riverStage": {
+                            "calls": 11,
+                            "triangles": 20692
+                        },
+                        "part / traveller": {
+                            "calls": 6,
+                            "triangles": 10418
+                        },
+                        "part / Array.map": {
+                            "calls": 8,
+                            "triangles": 2234
+                        },
+                        "ShaderMaterial": {
+                            "calls": 5,
+                            "triangles": 9179
+                        },
+                        "riverStage / createView": {
+                            "calls": 11,
+                            "triangles": 12308
+                        },
+                        "bridge / Kit.at": {
+                            "calls": 1,
+                            "triangles": 4906
+                        },
+                        "skyline / riverStage": {
+                            "calls": 2,
+                            "triangles": 6000
+                        },
+                        "MeshBasicMaterial": {
+                            "calls": 8,
+                            "triangles": 176
+                        },
+                        "SpriteMaterial": {
+                            "calls": 10,
+                            "triangles": 20
+                        }
+                    },
+                    "materials": 22,
+                    "ms": 0.9,
+                    "calls": 64,
+                    "triangles": 67013,
+                    "points": 473,
+                    "programs": 12,
+                    "textures": 13,
+                    "geometries": 91
+                },
+                {
+                    "name": "screen",
+                    "phase": "motion4",
+                    "start": 3094.5,
+                    "byBatch": {
+                        "embankment / skyline": {
+                            "calls": 2,
+                            "triangles": 1080
+                        },
+                        "bankside / riverStage": {
+                            "calls": 11,
+                            "triangles": 20692
+                        },
+                        "part / traveller": {
+                            "calls": 6,
+                            "triangles": 10418
+                        },
+                        "part / Array.map": {
+                            "calls": 8,
+                            "triangles": 2234
+                        },
+                        "ShaderMaterial": {
+                            "calls": 5,
+                            "triangles": 9179
+                        },
+                        "riverStage / createView": {
+                            "calls": 12,
+                            "triangles": 13480
+                        },
+                        "bridge / Kit.at": {
+                            "calls": 1,
+                            "triangles": 4906
+                        },
+                        "skyline / riverStage": {
+                            "calls": 2,
+                            "triangles": 6000
+                        },
+                        "MeshBasicMaterial": {
+                            "calls": 5,
+                            "triangles": 10
+                        },
+                        "SpriteMaterial": {
+                            "calls": 9,
+                            "triangles": 18
+                        }
+                    },
+                    "materials": 18,
+                    "ms": 1,
+                    "calls": 61,
+                    "triangles": 68017,
+                    "points": 473,
+                    "programs": 12,
+                    "textures": 13,
+                    "geometries": 91
+                },
+                {
+                    "name": "screen",
+                    "phase": "motion5",
+                    "start": 3231.2,
+                    "byBatch": {
+                        "embankment / skyline": {
+                            "calls": 2,
+                            "triangles": 1080
+                        },
+                        "bankside / riverStage": {
+                            "calls": 12,
+                            "triangles": 22334
+                        },
+                        "part / traveller": {
+                            "calls": 6,
+                            "triangles": 10418
+                        },
+                        "part / Array.map": {
+                            "calls": 8,
+                            "triangles": 2234
+                        },
+                        "ShaderMaterial": {
+                            "calls": 5,
+                            "triangles": 9179
+                        },
+                        "riverStage / createView": {
+                            "calls": 11,
+                            "triangles": 11142
+                        },
+                        "bridge / Kit.at": {
+                            "calls": 1,
+                            "triangles": 4906
+                        },
+                        "skyline / riverStage": {
+                            "calls": 2,
+                            "triangles": 6000
+                        },
+                        "MeshBasicMaterial": {
+                            "calls": 3,
+                            "triangles": 6
+                        },
+                        "SpriteMaterial": {
+                            "calls": 8,
+                            "triangles": 16
+                        }
+                    },
+                    "materials": 15,
+                    "ms": 0.6,
+                    "calls": 58,
+                    "triangles": 67315,
+                    "points": 473,
+                    "programs": 12,
+                    "textures": 13,
+                    "geometries": 91
+                },
+                {
+                    "name": "reflection",
+                    "phase": "rest",
+                    "start": 3405.4,
+                    "byBatch": {
+                        "embankment / skyline": {
+                            "calls": 2,
+                            "triangles": 1080
+                        },
+                        "bankside / riverStage": {
+                            "calls": 12,
+                            "triangles": 22864
+                        },
+                        "ShaderMaterial": {
+                            "calls": 3,
+                            "triangles": 9177
+                        },
+                        "riverStage / createView": {
+                            "calls": 11,
+                            "triangles": 11142
+                        },
+                        "bridge / Kit.at": {
+                            "calls": 1,
+                            "triangles": 4906
+                        },
+                        "skyline / riverStage": {
+                            "calls": 2,
+                            "triangles": 6000
+                        },
+                        "MeshBasicMaterial": {
+                            "calls": 3,
+                            "triangles": 6
+                        },
+                        "SpriteMaterial": {
+                            "calls": 8,
+                            "triangles": 16
+                        }
+                    },
+                    "materials": 13,
+                    "ms": 0.8,
+                    "calls": 42,
+                    "triangles": 55191,
+                    "points": 0,
+                    "programs": 12,
+                    "textures": 13,
+                    "geometries": 91
+                },
+                {
+                    "name": "screen",
+                    "phase": "rest",
+                    "start": 3406.4,
+                    "byBatch": {
+                        "embankment / skyline": {
+                            "calls": 2,
+                            "triangles": 1080
+                        },
+                        "bankside / riverStage": {
+                            "calls": 12,
+                            "triangles": 26818
+                        },
+                        "part / traveller": {
+                            "calls": 6,
+                            "triangles": 10418
+                        },
+                        "part / Array.map": {
+                            "calls": 8,
+                            "triangles": 2234
+                        },
+                        "ShaderMaterial": {
+                            "calls": 5,
+                            "triangles": 35934
+                        },
+                        "riverStage / createView": {
+                            "calls": 11,
+                            "triangles": 15450
+                        },
+                        "bridge / Kit.at": {
+                            "calls": 1,
+                            "triangles": 9010
+                        },
+                        "skyline / riverStage": {
+                            "calls": 2,
+                            "triangles": 6000
+                        },
+                        "MeshBasicMaterial": {
+                            "calls": 3,
+                            "triangles": 6
+                        },
+                        "SpriteMaterial": {
+                            "calls": 8,
+                            "triangles": 16
+                        }
+                    },
+                    "materials": 15,
+                    "ms": 0.5,
+                    "calls": 58,
+                    "triangles": 106966,
+                    "points": 1126,
+                    "programs": 12,
+                    "textures": 13,
+                    "geometries": 91
+                },
+                {
+                    "name": "shadow",
+                    "phase": "bridge",
+                    "start": 3751.5,
+                    "byBatch": {
+                        "tower / skyline": {
+                            "calls": 2,
+                            "triangles": 6070
+                        },
+                        "skyline / riverStage": {
+                            "calls": 6,
+                            "triangles": 25152
+                        },
+                        "embankment / skyline": {
+                            "calls": 2,
+                            "triangles": 1080
+                        },
+                        "bankside / riverStage": {
+                            "calls": 26,
+                            "triangles": 90632
+                        },
+                        "riverStage / createView": {
+                            "calls": 25,
+                            "triangles": 46756
+                        },
+                        "bridge / Kit.at": {
+                            "calls": 2,
+                            "triangles": 16548
+                        }
+                    },
+                    "materials": 1,
+                    "ms": 2.7,
+                    "calls": 63,
+                    "triangles": 186238,
+                    "points": 0,
+                    "programs": 13,
+                    "textures": 13,
+                    "geometries": 91
+                },
+                {
+                    "name": "reflection",
+                    "phase": "bridge",
+                    "start": 3775.1,
+                    "byBatch": {
+                        "riverStage / createView": {
+                            "calls": 9,
+                            "triangles": 17935
+                        },
+                        "part / Array.map": {
+                            "calls": 7,
+                            "triangles": 1718
+                        },
+                        "part / traveller": {
+                            "calls": 7,
+                            "triangles": 9726
+                        },
+                        "ShaderMaterial": {
+                            "calls": 2,
+                            "triangles": 7763
+                        },
+                        "bridge / Kit.at": {
+                            "calls": 1,
+                            "triangles": 9010
+                        },
+                        "bankside / riverStage": {
+                            "calls": 7,
+                            "triangles": 10698
+                        },
+                        "skyline / riverStage": {
+                            "calls": 3,
+                            "triangles": 9180
+                        },
+                        "embankment / skyline": {
+                            "calls": 1,
+                            "triangles": 540
+                        },
+                        "tower / skyline": {
+                            "calls": 1,
+                            "triangles": 3035
+                        },
+                        "MeshBasicMaterial": {
+                            "calls": 4,
+                            "triangles": 8
+                        },
+                        "SpriteMaterial": {
+                            "calls": 6,
+                            "triangles": 12
+                        }
+                    },
+                    "materials": 12,
+                    "ms": 1.9,
+                    "calls": 48,
+                    "triangles": 69625,
+                    "points": 0,
+                    "programs": 12,
+                    "textures": 14,
+                    "geometries": 95
+                },
+                {
+                    "name": "screen",
+                    "phase": "bridge",
+                    "start": 3777,
+                    "byBatch": {
+                        "part / traveller": {
+                            "calls": 9,
+                            "triangles": 11330
+                        },
+                        "part / Array.map": {
+                            "calls": 7,
+                            "triangles": 1718
+                        },
+                        "ShaderMaterial": {
+                            "calls": 4,
+                            "triangles": 34520
+                        },
+                        "riverStage / createView": {
+                            "calls": 7,
+                            "triangles": 14826
+                        },
+                        "bridge / Kit.at": {
+                            "calls": 1,
+                            "triangles": 11342
+                        },
+                        "bankside / riverStage": {
+                            "calls": 6,
+                            "triangles": 8930
+                        },
+                        "skyline / riverStage": {
+                            "calls": 2,
+                            "triangles": 6260
+                        },
+                        "embankment / skyline": {
+                            "calls": 1,
+                            "triangles": 540
+                        },
+                        "tower / skyline": {
+                            "calls": 1,
+                            "triangles": 3035
+                        },
+                        "MeshBasicMaterial": {
+                            "calls": 4,
+                            "triangles": 8
+                        },
+                        "SpriteMaterial": {
+                            "calls": 6,
+                            "triangles": 12
+                        }
+                    },
+                    "materials": 14,
+                    "ms": 0.7,
+                    "calls": 48,
+                    "triangles": 92521,
+                    "points": 2270,
+                    "programs": 12,
+                    "textures": 14,
+                    "geometries": 95
+                }
+            ],
+            "model": 30.5,
+            "construct": 334.9,
+            "ext": true,
+            "frames": {
+                "first": {
+                    "submit": 297.1,
+                    "end": 1307.7,
+                    "screen": [
+                        390,
+                        844
+                    ],
+                    "pixel": [
+                        34,
+                        30,
+                        32,
+                        255
+                    ],
+                    "error": 0
+                },
+                "motion1": {
+                    "submit": 4.8,
+                    "end": 574.4,
+                    "screen": [
+                        390,
+                        844
+                    ],
+                    "pixel": [
+                        34,
+                        30,
+                        32,
+                        255
+                    ],
+                    "error": 0
+                },
+                "motion2": {
+                    "submit": 3.8,
+                    "end": 591.8,
+                    "screen": [
+                        390,
+                        844
+                    ],
+                    "pixel": [
+                        34,
+                        30,
+                        32,
+                        255
+                    ],
+                    "error": 0
+                },
+                "motion3": {
+                    "submit": 7.1,
+                    "end": 203.7,
+                    "screen": [
+                        224,
+                        485
+                    ],
+                    "pixel": [
+                        30,
+                        21,
+                        18,
+                        255
+                    ],
+                    "error": 0
+                },
+                "motion4": {
+                    "submit": 1.9,
+                    "end": 131.9,
+                    "screen": [
+                        224,
+                        485
+                    ],
+                    "pixel": [
+                        30,
+                        21,
+                        18,
+                        255
+                    ],
+                    "error": 0
+                },
+                "motion5": {
+                    "submit": 1.2,
+                    "end": 153.2,
+                    "screen": [
+                        224,
+                        485
+                    ],
+                    "pixel": [
+                        30,
+                        20,
+                        18,
+                        255
+                    ],
+                    "error": 0
+                },
+                "rest": {
+                    "submit": 2.2,
+                    "end": 312.9,
+                    "screen": [
+                        224,
+                        485
+                    ],
+                    "pixel": [
+                        37,
+                        32,
+                        33,
+                        255
+                    ],
+                    "error": 0
+                },
+                "bridge": {
+                    "submit": 26.7,
+                    "end": 377.2,
+                    "screen": [
+                        224,
+                        485
+                    ],
+                    "pixel": [
+                        78,
+                        56,
+                        47,
+                        255
+                    ],
+                    "error": 0
+                }
+            }
+        },
+        {
+            "setup": 223,
+            "release": 2.5,
+            "land": "snow",
+            "mesh": 52.6,
+            "batches": 70,
+            "methods": {
+                "texImage2D": {
+                    "n": 1,
+                    "ms": 0
+                },
+                "texStorage2D": {
+                    "n": 5,
+                    "ms": 0
+                },
+                "bufferData": {
+                    "n": 283,
+                    "ms": 11.9
+                },
+                "compileShader": {
+                    "n": 12,
+                    "ms": 0
+                },
+                "linkProgram": {
+                    "n": 6,
+                    "ms": 0
+                },
+                "getProgramParameter": {
+                    "n": 18,
+                    "ms": 1.7
+                },
+                "texSubImage2D": {
+                    "n": 4,
+                    "ms": 0.1
+                }
+            },
+            "passes": [
+                {
+                    "name": "shadow",
+                    "phase": "first",
+                    "start": 232.3,
+                    "byBatch": {
+                        "palaceStage / createView": {
+                            "calls": 27,
+                            "triangles": 106682
+                        },
+                        "Kit.at / Kit.at": {
+                            "calls": 1,
+                            "triangles": 10316
+                        },
+                        "wing / Kit.at": {
+                            "calls": 9,
+                            "triangles": 45842
+                        },
+                        "MeshDepthMaterial": {
+                            "calls": 1,
+                            "triangles": 32021
+                        },
+                        "Kit.at / palaceStage": {
+                            "calls": 1,
+                            "triangles": 1926
+                        },
+                        "terraceSide / courtStone": {
+                            "calls": 4,
+                            "triangles": 10392
+                        },
+                        "courtStone / palaceStage": {
+                            "calls": 7,
+                            "triangles": 5346
+                        },
+                        "flags / courtStone": {
+                            "calls": 4,
+                            "triangles": 622
+                        }
+                    },
+                    "materials": 1,
+                    "ms": 60.6,
+                    "calls": 54,
+                    "triangles": 213147,
+                    "points": 0,
+                    "programs": 1,
+                    "textures": 2,
+                    "geometries": 54
+                },
+                {
+                    "name": "screen",
+                    "phase": "first",
+                    "start": 293.7,
+                    "byBatch": {
+                        "courtStone / palaceStage": {
+                            "calls": 7,
+                            "triangles": 5430
+                        },
+                        "part / traveller": {
+                            "calls": 6,
+                            "triangles": 10418
+                        },
+                        "part / Array.map": {
+                            "calls": 8,
+                            "triangles": 2234
+                        },
+                        "flags / courtStone": {
+                            "calls": 4,
+                            "triangles": 830
+                        },
+                        "palaceStage / createView": {
+                            "calls": 8,
+                            "triangles": 22566
+                        },
+                        "terraceSide / courtStone": {
+                            "calls": 4,
+                            "triangles": 2968
+                        },
+                        "wing / Kit.at": {
+                            "calls": 2,
+                            "triangles": 3796
+                        },
+                        "ShaderMaterial": {
+                            "calls": 3,
+                            "triangles": 33237
+                        },
+                        "Kit.at / palaceStage": {
+                            "calls": 1,
+                            "triangles": 1100
+                        },
+                        "Kit.at / Kit.at": {
+                            "calls": 1,
+                            "triangles": 4580
+                        },
+                        "MeshBasicMaterial": {
+                            "calls": 1,
+                            "triangles": 2
+                        },
+                        "SpriteMaterial": {
+                            "calls": 16,
+                            "triangles": 32
+                        }
+                    },
+                    "materials": 20,
+                    "ms": 96.5,
+                    "calls": 61,
+                    "triangles": 87193,
+                    "points": 2270,
+                    "programs": 5,
+                    "textures": 6,
+                    "geometries": 72
+                },
+                {
+                    "name": "screen",
+                    "phase": "motion1",
+                    "start": 954.3,
+                    "byBatch": {
+                        "palaceStage / createView": {
+                            "calls": 10,
+                            "triangles": 42566
+                        },
+                        "courtStone / palaceStage": {
+                            "calls": 7,
+                            "triangles": 5430
+                        },
+                        "part / traveller": {
+                            "calls": 6,
+                            "triangles": 10418
+                        },
+                        "part / Array.map": {
+                            "calls": 8,
+                            "triangles": 2234
+                        },
+                        "flags / courtStone": {
+                            "calls": 4,
+                            "triangles": 830
+                        },
+                        "terraceSide / courtStone": {
+                            "calls": 4,
+                            "triangles": 2968
+                        },
+                        "wing / Kit.at": {
+                            "calls": 3,
+                            "triangles": 5404
+                        },
+                        "ShaderMaterial": {
+                            "calls": 3,
+                            "triangles": 33237
+                        },
+                        "Kit.at / palaceStage": {
+                            "calls": 1,
+                            "triangles": 1100
+                        },
+                        "Kit.at / Kit.at": {
+                            "calls": 1,
+                            "triangles": 4580
+                        },
+                        "MeshBasicMaterial": {
+                            "calls": 1,
+                            "triangles": 2
+                        },
+                        "SpriteMaterial": {
+                            "calls": 16,
+                            "triangles": 32
+                        }
+                    },
+                    "materials": 20,
+                    "ms": 0.9,
+                    "calls": 64,
+                    "triangles": 108801,
+                    "points": 2270,
+                    "programs": 5,
+                    "textures": 6,
+                    "geometries": 72
+                },
+                {
+                    "name": "screen",
+                    "phase": "motion2",
+                    "start": 1266.4,
+                    "byBatch": {
+                        "palaceStage / createView": {
+                            "calls": 10,
+                            "triangles": 41678
+                        },
+                        "courtStone / palaceStage": {
+                            "calls": 7,
+                            "triangles": 5430
+                        },
+                        "part / traveller": {
+                            "calls": 6,
+                            "triangles": 10418
+                        },
+                        "part / Array.map": {
+                            "calls": 8,
+                            "triangles": 2234
+                        },
+                        "flags / courtStone": {
+                            "calls": 4,
+                            "triangles": 830
+                        },
+                        "terraceSide / courtStone": {
+                            "calls": 4,
+                            "triangles": 2968
+                        },
+                        "wing / Kit.at": {
+                            "calls": 3,
+                            "triangles": 5404
+                        },
+                        "ShaderMaterial": {
+                            "calls": 3,
+                            "triangles": 33237
+                        },
+                        "Kit.at / palaceStage": {
+                            "calls": 1,
+                            "triangles": 1100
+                        },
+                        "Kit.at / Kit.at": {
+                            "calls": 1,
+                            "triangles": 4580
+                        },
+                        "MeshBasicMaterial": {
+                            "calls": 1,
+                            "triangles": 2
+                        },
+                        "SpriteMaterial": {
+                            "calls": 17,
+                            "triangles": 34
+                        }
+                    },
+                    "materials": 21,
+                    "ms": 0.9,
+                    "calls": 65,
+                    "triangles": 107915,
+                    "points": 2270,
+                    "programs": 5,
+                    "textures": 6,
+                    "geometries": 72
+                },
+                {
+                    "name": "screen",
+                    "phase": "motion3",
+                    "start": 1599.9,
+                    "byBatch": {
+                        "palaceStage / createView": {
+                            "calls": 11,
+                            "triangles": 36962
+                        },
+                        "wing / Kit.at": {
+                            "calls": 4,
+                            "triangles": 13234
+                        },
+                        "courtStone / palaceStage": {
+                            "calls": 7,
+                            "triangles": 5430
+                        },
+                        "part / traveller": {
+                            "calls": 6,
+                            "triangles": 10418
+                        },
+                        "part / Array.map": {
+                            "calls": 8,
+                            "triangles": 2234
+                        },
+                        "flags / courtStone": {
+                            "calls": 4,
+                            "triangles": 734
+                        },
+                        "terraceSide / courtStone": {
+                            "calls": 2,
+                            "triangles": 1484
+                        },
+                        "ShaderMaterial": {
+                            "calls": 3,
+                            "triangles": 5720
+                        },
+                        "Kit.at / palaceStage": {
+                            "calls": 1,
+                            "triangles": 1100
+                        },
+                        "Kit.at / Kit.at": {
+                            "calls": 1,
+                            "triangles": 4580
+                        },
+                        "MeshBasicMaterial": {
+                            "calls": 1,
+                            "triangles": 2
+                        },
+                        "SpriteMaterial": {
+                            "calls": 15,
+                            "triangles": 30
+                        }
+                    },
+                    "materials": 19,
+                    "ms": 0.8,
+                    "calls": 63,
+                    "triangles": 81928,
+                    "points": 953,
+                    "programs": 5,
+                    "textures": 6,
+                    "geometries": 72
+                },
+                {
+                    "name": "screen",
+                    "phase": "motion4",
+                    "start": 1708.9,
+                    "byBatch": {
+                        "palaceStage / createView": {
+                            "calls": 10,
+                            "triangles": 34266
+                        },
+                        "wing / Kit.at": {
+                            "calls": 3,
+                            "triangles": 11336
+                        },
+                        "courtStone / palaceStage": {
+                            "calls": 7,
+                            "triangles": 5430
+                        },
+                        "part / traveller": {
+                            "calls": 6,
+                            "triangles": 10418
+                        },
+                        "part / Array.map": {
+                            "calls": 8,
+                            "triangles": 2234
+                        },
+                        "flags / courtStone": {
+                            "calls": 4,
+                            "triangles": 734
+                        },
+                        "terraceSide / courtStone": {
+                            "calls": 2,
+                            "triangles": 1484
+                        },
+                        "ShaderMaterial": {
+                            "calls": 3,
+                            "triangles": 5720
+                        },
+                        "Kit.at / palaceStage": {
+                            "calls": 1,
+                            "triangles": 1100
+                        },
+                        "Kit.at / Kit.at": {
+                            "calls": 1,
+                            "triangles": 4580
+                        },
+                        "MeshBasicMaterial": {
+                            "calls": 1,
+                            "triangles": 2
+                        },
+                        "SpriteMaterial": {
+                            "calls": 14,
+                            "triangles": 28
+                        }
+                    },
+                    "materials": 18,
+                    "ms": 0.7,
+                    "calls": 60,
+                    "triangles": 77332,
+                    "points": 953,
+                    "programs": 5,
+                    "textures": 6,
+                    "geometries": 72
+                },
+                {
+                    "name": "screen",
+                    "phase": "motion5",
+                    "start": 1820.3,
+                    "byBatch": {
+                        "palaceStage / createView": {
+                            "calls": 11,
+                            "triangles": 37502
+                        },
+                        "wing / Kit.at": {
+                            "calls": 3,
+                            "triangles": 11336
+                        },
+                        "courtStone / palaceStage": {
+                            "calls": 7,
+                            "triangles": 5430
+                        },
+                        "part / traveller": {
+                            "calls": 6,
+                            "triangles": 10418
+                        },
+                        "part / Array.map": {
+                            "calls": 8,
+                            "triangles": 2234
+                        },
+                        "flags / courtStone": {
+                            "calls": 4,
+                            "triangles": 734
+                        },
+                        "terraceSide / courtStone": {
+                            "calls": 2,
+                            "triangles": 1484
+                        },
+                        "ShaderMaterial": {
+                            "calls": 3,
+                            "triangles": 5720
+                        },
+                        "Kit.at / palaceStage": {
+                            "calls": 1,
+                            "triangles": 1100
+                        },
+                        "Kit.at / Kit.at": {
+                            "calls": 1,
+                            "triangles": 4580
+                        },
+                        "MeshBasicMaterial": {
+                            "calls": 1,
+                            "triangles": 2
+                        },
+                        "SpriteMaterial": {
+                            "calls": 14,
+                            "triangles": 28
+                        }
+                    },
+                    "materials": 18,
+                    "ms": 0.8,
+                    "calls": 61,
+                    "triangles": 80568,
+                    "points": 953,
+                    "programs": 5,
+                    "textures": 6,
+                    "geometries": 72
+                },
+                {
+                    "name": "screen",
+                    "phase": "rest",
+                    "start": 1948.5,
+                    "byBatch": {
+                        "palaceStage / createView": {
+                            "calls": 11,
+                            "triangles": 44092
+                        },
+                        "wing / Kit.at": {
+                            "calls": 3,
+                            "triangles": 11336
+                        },
+                        "courtStone / palaceStage": {
+                            "calls": 7,
+                            "triangles": 5430
+                        },
+                        "part / traveller": {
+                            "calls": 6,
+                            "triangles": 10418
+                        },
+                        "part / Array.map": {
+                            "calls": 8,
+                            "triangles": 2234
+                        },
+                        "flags / courtStone": {
+                            "calls": 4,
+                            "triangles": 734
+                        },
+                        "terraceSide / courtStone": {
+                            "calls": 2,
+                            "triangles": 1484
+                        },
+                        "ShaderMaterial": {
+                            "calls": 3,
+                            "triangles": 33237
+                        },
+                        "Kit.at / palaceStage": {
+                            "calls": 1,
+                            "triangles": 1100
+                        },
+                        "Kit.at / Kit.at": {
+                            "calls": 1,
+                            "triangles": 4580
+                        },
+                        "MeshBasicMaterial": {
+                            "calls": 1,
+                            "triangles": 2
+                        },
+                        "SpriteMaterial": {
+                            "calls": 14,
+                            "triangles": 28
+                        }
+                    },
+                    "materials": 18,
+                    "ms": 0.5,
+                    "calls": 61,
+                    "triangles": 114675,
+                    "points": 2270,
+                    "programs": 5,
+                    "textures": 6,
+                    "geometries": 72
+                }
+            ],
+            "model": 10.4,
+            "construct": 213.6,
+            "ext": true,
+            "frames": {
+                "first": {
+                    "submit": 158.4,
+                    "end": 692.9,
+                    "screen": [
+                        390,
+                        844
+                    ],
+                    "pixel": [
+                        33,
+                        31,
+                        37,
+                        255
+                    ],
+                    "error": 0
+                },
+                "motion1": {
+                    "submit": 1.3,
+                    "end": 307.6,
+                    "screen": [
+                        390,
+                        844
+                    ],
+                    "pixel": [
+                        33,
+                        31,
+                        37,
+                        255
+                    ],
+                    "error": 0
+                },
+                "motion2": {
+                    "submit": 1.2,
+                    "end": 304.3,
+                    "screen": [
+                        390,
+                        844
+                    ],
+                    "pixel": [
+                        33,
+                        31,
+                        37,
+                        255
+                    ],
+                    "error": 0
+                },
+                "motion3": {
+                    "submit": 3,
+                    "end": 105.8,
+                    "screen": [
+                        224,
+                        485
+                    ],
+                    "pixel": [
+                        28,
+                        21,
+                        20,
+                        255
+                    ],
+                    "error": 0
+                },
+                "motion4": {
+                    "submit": 1,
+                    "end": 106.8,
+                    "screen": [
+                        224,
+                        485
+                    ],
+                    "pixel": [
+                        28,
+                        21,
+                        20,
+                        255
+                    ],
+                    "error": 0
+                },
+                "motion5": {
+                    "submit": 1.1,
+                    "end": 103.8,
+                    "screen": [
+                        224,
+                        485
+                    ],
+                    "pixel": [
+                        35,
+                        25,
+                        22,
+                        255
+                    ],
+                    "error": 0
+                },
+                "rest": {
+                    "submit": 0.8,
+                    "end": 108,
+                    "screen": [
+                        224,
+                        485
+                    ],
+                    "pixel": [
+                        43,
+                        37,
+                        40,
+                        255
+                    ],
+                    "error": 0
+                }
+            }
+        },
+        {
+            "setup": 223,
+            "release": 0.9,
+            "land": "river",
+            "mesh": 73.49999999925494,
+            "batches": 112,
+            "methods": {
+                "texImage2D": {
+                    "n": 4,
+                    "ms": 0
+                },
+                "texStorage2D": {
+                    "n": 12,
+                    "ms": 0
+                },
+                "bufferData": {
+                    "n": 374,
+                    "ms": 29.4
+                },
+                "compileShader": {
+                    "n": 28,
+                    "ms": 0
+                },
+                "linkProgram": {
+                    "n": 14,
+                    "ms": 0
+                },
+                "getProgramParameter": {
+                    "n": 42,
+                    "ms": 3.8
+                },
+                "texSubImage2D": {
+                    "n": 11,
+                    "ms": 0.5
+                },
+                "bufferSubData": {
+                    "n": 20,
+                    "ms": 0.2
+                }
+            },
+            "passes": [
+                {
+                    "name": "shadow",
+                    "phase": "first",
+                    "start": 182.9,
+                    "byBatch": {
+                        "skyline / riverStage": {
+                            "calls": 6,
+                            "triangles": 25152
+                        },
+                        "tower / skyline": {
+                            "calls": 2,
+                            "triangles": 6070
+                        },
+                        "bankside / riverStage": {
+                            "calls": 26,
+                            "triangles": 90632
+                        },
+                        "embankment / skyline": {
+                            "calls": 2,
+                            "triangles": 1080
+                        },
+                        "riverStage / createView": {
+                            "calls": 25,
+                            "triangles": 46756
+                        },
+                        "bridge / Kit.at": {
+                            "calls": 2,
+                            "triangles": 16548
+                        }
+                    },
+                    "materials": 1,
+                    "ms": 35.7,
+                    "calls": 63,
+                    "triangles": 186238,
+                    "points": 0,
+                    "programs": 1,
+                    "textures": 2,
+                    "geometries": 63
+                },
+                {
+                    "name": "reflection",
+                    "phase": "first",
+                    "start": 219.6,
+                    "byBatch": {
+                        "embankment / skyline": {
+                            "calls": 2,
+                            "triangles": 1080
+                        },
+                        "bankside / riverStage": {
+                            "calls": 12,
+                            "triangles": 23858
+                        },
+                        "part / Array.map": {
+                            "calls": 8,
+                            "triangles": 2234
+                        },
+                        "part / traveller": {
+                            "calls": 3,
+                            "triangles": 7802
+                        },
+                        "ShaderMaterial": {
+                            "calls": 3,
+                            "triangles": 9177
+                        },
+                        "riverStage / createView": {
+                            "calls": 14,
+                            "triangles": 11983
+                        },
+                        "bridge / Kit.at": {
+                            "calls": 1,
+                            "triangles": 4906
+                        },
+                        "skyline / riverStage": {
+                            "calls": 2,
+                            "triangles": 6000
+                        },
+                        "MeshBasicMaterial": {
+                            "calls": 8,
+                            "triangles": 176
+                        },
+                        "SpriteMaterial": {
+                            "calls": 13,
+                            "triangles": 26
+                        }
+                    },
+                    "materials": 23,
+                    "ms": 90.7,
+                    "calls": 66,
+                    "triangles": 67242,
+                    "points": 0,
+                    "programs": 5,
+                    "textures": 13,
+                    "geometries": 86
+                },
+                {
+                    "name": "screen",
+                    "phase": "first",
+                    "start": 310.4,
+                    "byBatch": {
+                        "embankment / skyline": {
+                            "calls": 2,
+                            "triangles": 1080
+                        },
+                        "bankside / riverStage": {
+                            "calls": 13,
+                            "triangles": 30980
+                        },
+                        "part / traveller": {
+                            "calls": 6,
+                            "triangles": 10418
+                        },
+                        "part / Array.map": {
+                            "calls": 8,
+                            "triangles": 2234
+                        },
+                        "ShaderMaterial": {
+                            "calls": 5,
+                            "triangles": 35934
+                        },
+                        "riverStage / createView": {
+                            "calls": 14,
+                            "triangles": 19586
+                        },
+                        "bridge / Kit.at": {
+                            "calls": 1,
+                            "triangles": 9010
+                        },
+                        "skyline / riverStage": {
+                            "calls": 2,
+                            "triangles": 6000
+                        },
+                        "MeshBasicMaterial": {
+                            "calls": 8,
+                            "triangles": 176
+                        },
+                        "SpriteMaterial": {
+                            "calls": 13,
+                            "triangles": 26
+                        }
+                    },
+                    "materials": 25,
+                    "ms": 108.8,
+                    "calls": 72,
+                    "triangles": 115444,
+                    "points": 1126,
+                    "programs": 12,
+                    "textures": 13,
+                    "geometries": 91
+                },
+                {
+                    "name": "reflection",
+                    "phase": "motion1",
+                    "start": 1427.3,
+                    "byBatch": {
+                        "embankment / skyline": {
+                            "calls": 2,
+                            "triangles": 1080
+                        },
+                        "bankside / riverStage": {
+                            "calls": 12,
+                            "triangles": 25112
+                        },
+                        "part / Array.map": {
+                            "calls": 8,
+                            "triangles": 2234
+                        },
+                        "part / traveller": {
+                            "calls": 3,
+                            "triangles": 7802
+                        },
+                        "ShaderMaterial": {
+                            "calls": 3,
+                            "triangles": 9177
+                        },
+                        "riverStage / createView": {
+                            "calls": 12,
+                            "triangles": 14646
+                        },
+                        "bridge / Kit.at": {
+                            "calls": 1,
+                            "triangles": 4906
+                        },
+                        "skyline / riverStage": {
+                            "calls": 2,
+                            "triangles": 6000
+                        },
+                        "MeshBasicMaterial": {
+                            "calls": 8,
+                            "triangles": 176
+                        },
+                        "SpriteMaterial": {
+                            "calls": 11,
+                            "triangles": 22
+                        }
+                    },
+                    "materials": 21,
+                    "ms": 1.2,
+                    "calls": 62,
+                    "triangles": 71155,
+                    "points": 0,
+                    "programs": 12,
+                    "textures": 13,
+                    "geometries": 91
+                },
+                {
+                    "name": "screen",
+                    "phase": "motion1",
+                    "start": 1428.6,
+                    "byBatch": {
+                        "embankment / skyline": {
+                            "calls": 2,
+                            "triangles": 1080
+                        },
+                        "bankside / riverStage": {
+                            "calls": 13,
+                            "triangles": 34644
+                        },
+                        "part / traveller": {
+                            "calls": 6,
+                            "triangles": 10418
+                        },
+                        "part / Array.map": {
+                            "calls": 8,
+                            "triangles": 2234
+                        },
+                        "ShaderMaterial": {
+                            "calls": 5,
+                            "triangles": 35934
+                        },
+                        "riverStage / createView": {
+                            "calls": 12,
+                            "triangles": 18921
+                        },
+                        "bridge / Kit.at": {
+                            "calls": 1,
+                            "triangles": 9010
+                        },
+                        "skyline / riverStage": {
+                            "calls": 2,
+                            "triangles": 6000
+                        },
+                        "MeshBasicMaterial": {
+                            "calls": 8,
+                            "triangles": 176
+                        },
+                        "SpriteMaterial": {
+                            "calls": 12,
+                            "triangles": 24
+                        }
+                    },
+                    "materials": 24,
+                    "ms": 0.5,
+                    "calls": 69,
+                    "triangles": 118441,
+                    "points": 1126,
+                    "programs": 12,
+                    "textures": 13,
+                    "geometries": 91
+                },
+                {
+                    "name": "reflection",
+                    "phase": "motion2",
+                    "start": 2003.8,
+                    "byBatch": {
+                        "embankment / skyline": {
+                            "calls": 2,
+                            "triangles": 1080
+                        },
+                        "bankside / riverStage": {
+                            "calls": 12,
+                            "triangles": 26204
+                        },
+                        "part / Array.map": {
+                            "calls": 6,
+                            "triangles": 1202
+                        },
+                        "part / traveller": {
+                            "calls": 2,
+                            "triangles": 1010
+                        },
+                        "ShaderMaterial": {
+                            "calls": 3,
+                            "triangles": 9177
+                        },
+                        "riverStage / createView": {
+                            "calls": 11,
+                            "triangles": 12308
+                        },
+                        "bridge / Kit.at": {
+                            "calls": 1,
+                            "triangles": 4906
+                        },
+                        "skyline / riverStage": {
+                            "calls": 2,
+                            "triangles": 6000
+                        },
+                        "MeshBasicMaterial": {
+                            "calls": 8,
+                            "triangles": 176
+                        },
+                        "SpriteMaterial": {
+                            "calls": 11,
+                            "triangles": 22
+                        }
+                    },
+                    "materials": 21,
+                    "ms": 0.9,
+                    "calls": 58,
+                    "triangles": 62085,
+                    "points": 0,
+                    "programs": 12,
+                    "textures": 13,
+                    "geometries": 91
+                },
+                {
+                    "name": "screen",
+                    "phase": "motion2",
+                    "start": 2004.7,
+                    "byBatch": {
+                        "embankment / skyline": {
+                            "calls": 2,
+                            "triangles": 1080
+                        },
+                        "bankside / riverStage": {
+                            "calls": 12,
+                            "triangles": 28614
+                        },
+                        "part / traveller": {
+                            "calls": 6,
+                            "triangles": 10418
+                        },
+                        "part / Array.map": {
+                            "calls": 8,
+                            "triangles": 2234
+                        },
+                        "ShaderMaterial": {
+                            "calls": 5,
+                            "triangles": 35934
+                        },
+                        "riverStage / createView": {
+                            "calls": 11,
+                            "triangles": 16583
+                        },
+                        "bridge / Kit.at": {
+                            "calls": 1,
+                            "triangles": 9010
+                        },
+                        "skyline / riverStage": {
+                            "calls": 2,
+                            "triangles": 6000
+                        },
+                        "MeshBasicMaterial": {
+                            "calls": 8,
+                            "triangles": 176
+                        },
+                        "SpriteMaterial": {
+                            "calls": 10,
+                            "triangles": 20
+                        }
+                    },
+                    "materials": 22,
+                    "ms": 0.5,
+                    "calls": 65,
+                    "triangles": 110069,
+                    "points": 1126,
+                    "programs": 12,
+                    "textures": 13,
+                    "geometries": 91
+                },
+                {
+                    "name": "reflection",
+                    "phase": "motion3",
+                    "start": 2573.8,
+                    "byBatch": {
+                        "embankment / skyline": {
+                            "calls": 2,
+                            "triangles": 1080
+                        },
+                        "bankside / riverStage": {
+                            "calls": 11,
+                            "triangles": 16056
+                        },
+                        "part / Array.map": {
+                            "calls": 4,
+                            "triangles": 1082
+                        },
+                        "part / traveller": {
+                            "calls": 2,
+                            "triangles": 1010
+                        },
+                        "ShaderMaterial": {
+                            "calls": 3,
+                            "triangles": 9177
+                        },
+                        "riverStage / createView": {
+                            "calls": 11,
+                            "triangles": 8980
+                        },
+                        "bridge / Kit.at": {
+                            "calls": 1,
+                            "triangles": 4906
+                        },
+                        "skyline / riverStage": {
+                            "calls": 2,
+                            "triangles": 6000
+                        },
+                        "MeshBasicMaterial": {
+                            "calls": 8,
+                            "triangles": 176
+                        },
+                        "SpriteMaterial": {
+                            "calls": 10,
+                            "triangles": 20
+                        }
+                    },
+                    "materials": 20,
+                    "ms": 0.6,
+                    "calls": 54,
+                    "triangles": 48487,
+                    "points": 0,
+                    "programs": 12,
+                    "textures": 13,
+                    "geometries": 91
+                },
+                {
+                    "name": "screen",
+                    "phase": "motion3",
+                    "start": 2574.4,
+                    "byBatch": {
+                        "embankment / skyline": {
+                            "calls": 2,
+                            "triangles": 1080
+                        },
+                        "bankside / riverStage": {
+                            "calls": 11,
+                            "triangles": 20692
+                        },
+                        "part / traveller": {
+                            "calls": 6,
+                            "triangles": 10418
+                        },
+                        "part / Array.map": {
+                            "calls": 8,
+                            "triangles": 2234
+                        },
+                        "ShaderMaterial": {
+                            "calls": 5,
+                            "triangles": 9179
+                        },
+                        "riverStage / createView": {
+                            "calls": 11,
+                            "triangles": 12308
+                        },
+                        "bridge / Kit.at": {
+                            "calls": 1,
+                            "triangles": 4906
+                        },
+                        "skyline / riverStage": {
+                            "calls": 2,
+                            "triangles": 6000
+                        },
+                        "MeshBasicMaterial": {
+                            "calls": 8,
+                            "triangles": 176
+                        },
+                        "SpriteMaterial": {
+                            "calls": 10,
+                            "triangles": 20
+                        }
+                    },
+                    "materials": 22,
+                    "ms": 0.6,
+                    "calls": 64,
+                    "triangles": 67013,
+                    "points": 473,
+                    "programs": 12,
+                    "textures": 13,
+                    "geometries": 91
+                },
+                {
+                    "name": "screen",
+                    "phase": "motion4",
+                    "start": 2783.6,
+                    "byBatch": {
+                        "embankment / skyline": {
+                            "calls": 2,
+                            "triangles": 1080
+                        },
+                        "bankside / riverStage": {
+                            "calls": 11,
+                            "triangles": 20692
+                        },
+                        "part / traveller": {
+                            "calls": 6,
+                            "triangles": 10418
+                        },
+                        "part / Array.map": {
+                            "calls": 8,
+                            "triangles": 2234
+                        },
+                        "ShaderMaterial": {
+                            "calls": 5,
+                            "triangles": 9179
+                        },
+                        "riverStage / createView": {
+                            "calls": 12,
+                            "triangles": 13480
+                        },
+                        "bridge / Kit.at": {
+                            "calls": 1,
+                            "triangles": 4906
+                        },
+                        "skyline / riverStage": {
+                            "calls": 2,
+                            "triangles": 6000
+                        },
+                        "MeshBasicMaterial": {
+                            "calls": 5,
+                            "triangles": 10
+                        },
+                        "SpriteMaterial": {
+                            "calls": 9,
+                            "triangles": 18
+                        }
+                    },
+                    "materials": 18,
+                    "ms": 1.2,
+                    "calls": 61,
+                    "triangles": 68017,
+                    "points": 473,
+                    "programs": 12,
+                    "textures": 13,
+                    "geometries": 91
+                },
+                {
+                    "name": "screen",
+                    "phase": "motion5",
+                    "start": 2936.3,
+                    "byBatch": {
+                        "embankment / skyline": {
+                            "calls": 2,
+                            "triangles": 1080
+                        },
+                        "bankside / riverStage": {
+                            "calls": 12,
+                            "triangles": 22334
+                        },
+                        "part / traveller": {
+                            "calls": 6,
+                            "triangles": 10418
+                        },
+                        "part / Array.map": {
+                            "calls": 8,
+                            "triangles": 2234
+                        },
+                        "ShaderMaterial": {
+                            "calls": 5,
+                            "triangles": 9179
+                        },
+                        "riverStage / createView": {
+                            "calls": 11,
+                            "triangles": 11142
+                        },
+                        "bridge / Kit.at": {
+                            "calls": 1,
+                            "triangles": 4906
+                        },
+                        "skyline / riverStage": {
+                            "calls": 2,
+                            "triangles": 6000
+                        },
+                        "MeshBasicMaterial": {
+                            "calls": 3,
+                            "triangles": 6
+                        },
+                        "SpriteMaterial": {
+                            "calls": 8,
+                            "triangles": 16
+                        }
+                    },
+                    "materials": 15,
+                    "ms": 0.8,
+                    "calls": 58,
+                    "triangles": 67315,
+                    "points": 473,
+                    "programs": 12,
+                    "textures": 13,
+                    "geometries": 91
+                },
+                {
+                    "name": "reflection",
+                    "phase": "rest",
+                    "start": 3126.3,
+                    "byBatch": {
+                        "embankment / skyline": {
+                            "calls": 2,
+                            "triangles": 1080
+                        },
+                        "bankside / riverStage": {
+                            "calls": 12,
+                            "triangles": 22864
+                        },
+                        "ShaderMaterial": {
+                            "calls": 3,
+                            "triangles": 9177
+                        },
+                        "riverStage / createView": {
+                            "calls": 11,
+                            "triangles": 11142
+                        },
+                        "bridge / Kit.at": {
+                            "calls": 1,
+                            "triangles": 4906
+                        },
+                        "skyline / riverStage": {
+                            "calls": 2,
+                            "triangles": 6000
+                        },
+                        "MeshBasicMaterial": {
+                            "calls": 3,
+                            "triangles": 6
+                        },
+                        "SpriteMaterial": {
+                            "calls": 8,
+                            "triangles": 16
+                        }
+                    },
+                    "materials": 13,
+                    "ms": 0.7,
+                    "calls": 42,
+                    "triangles": 55191,
+                    "points": 0,
+                    "programs": 12,
+                    "textures": 13,
+                    "geometries": 91
+                },
+                {
+                    "name": "screen",
+                    "phase": "rest",
+                    "start": 3127.1,
+                    "byBatch": {
+                        "embankment / skyline": {
+                            "calls": 2,
+                            "triangles": 1080
+                        },
+                        "bankside / riverStage": {
+                            "calls": 12,
+                            "triangles": 26818
+                        },
+                        "part / traveller": {
+                            "calls": 6,
+                            "triangles": 10418
+                        },
+                        "part / Array.map": {
+                            "calls": 8,
+                            "triangles": 2234
+                        },
+                        "ShaderMaterial": {
+                            "calls": 5,
+                            "triangles": 35934
+                        },
+                        "riverStage / createView": {
+                            "calls": 11,
+                            "triangles": 15450
+                        },
+                        "bridge / Kit.at": {
+                            "calls": 1,
+                            "triangles": 9010
+                        },
+                        "skyline / riverStage": {
+                            "calls": 2,
+                            "triangles": 6000
+                        },
+                        "MeshBasicMaterial": {
+                            "calls": 3,
+                            "triangles": 6
+                        },
+                        "SpriteMaterial": {
+                            "calls": 8,
+                            "triangles": 16
+                        }
+                    },
+                    "materials": 15,
+                    "ms": 0.4,
+                    "calls": 58,
+                    "triangles": 106966,
+                    "points": 1126,
+                    "programs": 12,
+                    "textures": 13,
+                    "geometries": 91
+                },
+                {
+                    "name": "shadow",
+                    "phase": "bridge",
+                    "start": 3470.3,
+                    "byBatch": {
+                        "tower / skyline": {
+                            "calls": 2,
+                            "triangles": 6070
+                        },
+                        "skyline / riverStage": {
+                            "calls": 6,
+                            "triangles": 25152
+                        },
+                        "embankment / skyline": {
+                            "calls": 2,
+                            "triangles": 1080
+                        },
+                        "bankside / riverStage": {
+                            "calls": 26,
+                            "triangles": 90632
+                        },
+                        "riverStage / createView": {
+                            "calls": 25,
+                            "triangles": 46756
+                        },
+                        "bridge / Kit.at": {
+                            "calls": 2,
+                            "triangles": 16548
+                        }
+                    },
+                    "materials": 1,
+                    "ms": 2.6,
+                    "calls": 63,
+                    "triangles": 186238,
+                    "points": 0,
+                    "programs": 13,
+                    "textures": 13,
+                    "geometries": 91
+                },
+                {
+                    "name": "reflection",
+                    "phase": "bridge",
+                    "start": 3484.4,
+                    "byBatch": {
+                        "riverStage / createView": {
+                            "calls": 9,
+                            "triangles": 17935
+                        },
+                        "part / Array.map": {
+                            "calls": 7,
+                            "triangles": 1718
+                        },
+                        "part / traveller": {
+                            "calls": 7,
+                            "triangles": 9726
+                        },
+                        "ShaderMaterial": {
+                            "calls": 2,
+                            "triangles": 7763
+                        },
+                        "bridge / Kit.at": {
+                            "calls": 1,
+                            "triangles": 9010
+                        },
+                        "bankside / riverStage": {
+                            "calls": 7,
+                            "triangles": 10698
+                        },
+                        "skyline / riverStage": {
+                            "calls": 3,
+                            "triangles": 9180
+                        },
+                        "embankment / skyline": {
+                            "calls": 1,
+                            "triangles": 540
+                        },
+                        "tower / skyline": {
+                            "calls": 1,
+                            "triangles": 3035
+                        },
+                        "MeshBasicMaterial": {
+                            "calls": 4,
+                            "triangles": 8
+                        },
+                        "SpriteMaterial": {
+                            "calls": 6,
+                            "triangles": 12
+                        }
+                    },
+                    "materials": 12,
+                    "ms": 1.1,
+                    "calls": 48,
+                    "triangles": 69625,
+                    "points": 0,
+                    "programs": 12,
+                    "textures": 14,
+                    "geometries": 95
+                },
+                {
+                    "name": "screen",
+                    "phase": "bridge",
+                    "start": 3485.5,
+                    "byBatch": {
+                        "part / traveller": {
+                            "calls": 9,
+                            "triangles": 11330
+                        },
+                        "part / Array.map": {
+                            "calls": 7,
+                            "triangles": 1718
+                        },
+                        "ShaderMaterial": {
+                            "calls": 4,
+                            "triangles": 34520
+                        },
+                        "riverStage / createView": {
+                            "calls": 7,
+                            "triangles": 14826
+                        },
+                        "bridge / Kit.at": {
+                            "calls": 1,
+                            "triangles": 11342
+                        },
+                        "bankside / riverStage": {
+                            "calls": 6,
+                            "triangles": 8930
+                        },
+                        "skyline / riverStage": {
+                            "calls": 2,
+                            "triangles": 6260
+                        },
+                        "embankment / skyline": {
+                            "calls": 1,
+                            "triangles": 540
+                        },
+                        "tower / skyline": {
+                            "calls": 1,
+                            "triangles": 3035
+                        },
+                        "MeshBasicMaterial": {
+                            "calls": 4,
+                            "triangles": 8
+                        },
+                        "SpriteMaterial": {
+                            "calls": 6,
+                            "triangles": 12
+                        }
+                    },
+                    "materials": 14,
+                    "ms": 1.3,
+                    "calls": 48,
+                    "triangles": 92521,
+                    "points": 2270,
+                    "programs": 12,
+                    "textures": 14,
+                    "geometries": 95
+                }
+            ],
+            "model": 0,
+            "construct": 179.7,
+            "ext": true,
+            "frames": {
+                "first": {
+                    "submit": 236.8,
+                    "end": 1205.5,
+                    "screen": [
+                        390,
+                        844
+                    ],
+                    "pixel": [
+                        34,
+                        30,
+                        32,
+                        255
+                    ],
+                    "error": 0
+                },
+                "motion1": {
+                    "submit": 2.2,
+                    "end": 551.1,
+                    "screen": [
+                        390,
+                        844
+                    ],
+                    "pixel": [
+                        34,
+                        30,
+                        32,
+                        255
+                    ],
+                    "error": 0
+                },
+                "motion2": {
+                    "submit": 2,
+                    "end": 564.5,
+                    "screen": [
+                        390,
+                        844
+                    ],
+                    "pixel": [
+                        34,
+                        30,
+                        32,
+                        255
+                    ],
+                    "error": 0
+                },
+                "motion3": {
+                    "submit": 4.4,
+                    "end": 204.5,
+                    "screen": [
+                        224,
+                        485
+                    ],
+                    "pixel": [
+                        30,
+                        21,
+                        18,
+                        255
+                    ],
+                    "error": 0
+                },
+                "motion4": {
+                    "submit": 1.5,
+                    "end": 149.1,
+                    "screen": [
+                        224,
+                        485
+                    ],
+                    "pixel": [
+                        30,
+                        21,
+                        18,
+                        255
+                    ],
+                    "error": 0
+                },
+                "motion5": {
+                    "submit": 1.1,
+                    "end": 137.4,
+                    "screen": [
+                        224,
+                        485
+                    ],
+                    "pixel": [
+                        30,
+                        20,
+                        18,
+                        255
+                    ],
+                    "error": 0
+                },
+                "rest": {
+                    "submit": 1.8,
+                    "end": 308.3,
+                    "screen": [
+                        224,
+                        485
+                    ],
+                    "pixel": [
+                        37,
+                        32,
+                        33,
+                        255
+                    ],
+                    "error": 0
+                },
+                "bridge": {
+                    "submit": 16.6,
+                    "end": 389.7,
+                    "screen": [
+                        224,
+                        485
+                    ],
+                    "pixel": [
+                        78,
+                        56,
+                        47,
+                        255
+                    ],
+                    "error": 0
+                }
+            }
+        }
+    ]
+}

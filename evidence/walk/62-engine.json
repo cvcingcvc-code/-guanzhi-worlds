@@ -1,0 +1,227 @@
+{
+    "times": [
+        {
+            "label": "DOM",
+            "ms": 344
+        },
+        {
+            "label": "context request",
+            "ms": 412
+        },
+        {
+            "label": "context ready",
+            "ms": 1808
+        },
+        {
+            "label": "ready",
+            "ms": 3199
+        },
+        {
+            "label": "two frames",
+            "ms": 3208
+        }
+    ],
+    "longTasks": [
+        [
+            412,
+            1395
+        ],
+        [
+            1986,
+            1213
+        ]
+    ],
+    "slow": [
+        [
+            "bufferData",
+            2682,
+            7
+        ],
+        [
+            "bufferData",
+            2691,
+            9
+        ],
+        [
+            "getProgramInfoLog",
+            2742,
+            18
+        ],
+        [
+            "getProgramInfoLog",
+            2770,
+            252
+        ],
+        [
+            "getProgramInfoLog",
+            3051,
+            48
+        ],
+        [
+            "getProgramInfoLog",
+            3103,
+            17
+        ],
+        [
+            "getProgramInfoLog",
+            3139,
+            32
+        ]
+    ],
+    "passes": [
+        {
+            "start": 2732,
+            "viewport": "1024x1024",
+            "target": "offscreen",
+            "calls": 36,
+            "tri": 194705,
+            "groups": [
+                11130,
+                24366,
+                11310,
+                25869,
+                6552,
+                2016,
+                3180,
+                11130,
+                2112,
+                12658,
+                2436,
+                2650,
+                4928,
+                3180,
+                2016,
+                2112,
+                11310,
+                2728,
+                1874,
+                2112,
+                2462,
+                23800,
+                6552,
+                11310
+            ],
+            "end": 2736
+        },
+        {
+            "start": 2765,
+            "viewport": "390x844",
+            "target": "screen",
+            "calls": 56,
+            "tri": 78055,
+            "groups": [
+                2038,
+                3776,
+                2650,
+                2728,
+                2112,
+                2436,
+                25869,
+                5074,
+                5074,
+                12724
+            ],
+            "end": 3188
+        }
+    ],
+    "live": true,
+    "done": true,
+    "files": [
+        [
+            "walk.css",
+            169,
+            279,
+            94466
+        ],
+        [
+            "main.js",
+            169,
+            333,
+            132905
+        ],
+        [
+            "chunk-IVF7HKPE.js",
+            169,
+            241,
+            3800
+        ],
+        [
+            "chunk-2UULOQOR.js",
+            170,
+            242,
+            4019
+        ],
+        [
+            "chunk-7NHGB3OY.js",
+            170,
+            244,
+            3882
+        ],
+        [
+            "chunk-Q5562FCQ.js",
+            170,
+            248,
+            6107
+        ],
+        [
+            "chunk-DTZ6YMJR.js",
+            170,
+            285,
+            3082
+        ],
+        [
+            "chunk-7NY4VZ7G.js",
+            170,
+            306,
+            18209
+        ],
+        [
+            "chunk-AHUBYFW4.js",
+            170,
+            300,
+            9224
+        ],
+        [
+            "chunk-KWWQCEFO.js",
+            171,
+            298,
+            4493
+        ],
+        [
+            "seal.svg",
+            171,
+            324,
+            326
+        ],
+        [
+            "chunk-PNJQHX6O.js",
+            343,
+            410,
+            13060
+        ],
+        [
+            "chunk-44WAFX3S.js",
+            343,
+            888,
+            581300
+        ],
+        [
+            "chunk-AODR2CBC.js",
+            344,
+            502,
+            84328
+        ],
+        [
+            "bay.bin",
+            344,
+            814,
+            432976
+        ],
+        [
+            "seal.svg",
+            354,
+            400,
+            326
+        ]
+    ]
+}

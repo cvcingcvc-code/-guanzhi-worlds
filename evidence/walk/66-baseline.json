@@ -1,0 +1,110 @@
+{
+    "config": {
+        "width": 390,
+        "height": 844,
+        "dpr": 3,
+        "mbps": 20,
+        "latency": 40,
+        "engine": "156.0.8078.79",
+        "build": "touchbefore"
+    },
+    "frames": [
+        {
+            "land": "river",
+            "n": 24,
+            "fps": 1.4,
+            "frameMs": {
+                "mean": 720.8,
+                "p50": 700,
+                "p95": 1133.3
+            },
+            "calls": {
+                "mean": 60.5,
+                "p50": 48,
+                "p95": 155
+            },
+            "triangles": {
+                "mean": 73294.8,
+                "p50": 61852,
+                "p95": 157865
+            },
+            "buffers": {
+                "381x825": 24
+            }
+        },
+        {
+            "land": "snow",
+            "n": 24,
+            "fps": 2.3,
+            "frameMs": {
+                "mean": 432.6,
+                "p50": 450,
+                "p95": 616.6
+            },
+            "calls": {
+                "mean": 39.7,
+                "p50": 35,
+                "p95": 60
+            },
+            "triangles": {
+                "mean": 39465.6,
+                "p50": 34250,
+                "p95": 71808
+            },
+            "buffers": {
+                "381x825": 24
+            }
+        }
+    ],
+    "switches": [
+        {
+            "land": "snow",
+            "ms": 1453.1
+        },
+        {
+            "land": "river",
+            "ms": 3896
+        }
+    ],
+    "heap": [
+        {
+            "label": "river",
+            "jsMiB": 5.9,
+            "buffersMiB": 17.5
+        },
+        {
+            "label": "snow1",
+            "jsMiB": 6.8,
+            "buffersMiB": 17.1
+        },
+        {
+            "label": "river2",
+            "jsMiB": 7.1,
+            "buffersMiB": 18
+        }
+    ],
+    "events": [
+        {
+            "label": "worlds",
+            "ms": 735.1
+        },
+        {
+            "label": "worlds",
+            "ms": 310.4
+        },
+        {
+            "label": "journal",
+            "ms": 58.1
+        }
+    ],
+    "first": {
+        "engine": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "uiMs": 10080,
+        "buffer": [
+            663,
+            1434
+        ],
+        "bytes": 1443670
+    },
+    "totalBytes": 2412910
+}

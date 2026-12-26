@@ -1,0 +1,1529 @@
+import type {Tour} from './curation/tour'
+import {type Land,type Landmark,lands,landmarks,findPin,nearPin,wrap,floor,distance,TAU} from './places'
+import {meet,placeCall,streetTalk,callName} from './encounter'
+import {placeBeacon} from './beacons'
+import {Walker,walkingMetres} from './navigation'
+import {Passage,slip,ashoreHeading} from './landing'
+import {Skiff,otherPier,pierNames,quay,type Pier} from './boat'
+import {updateBoard,resetVoyage,toggleVoyage,waterHUD,pierFor} from './voyage'
+import {icon} from './icons'
+import {Progress,journalKey} from './progress'
+import {PathMemory,recording,heritage,isLens} from './path-memory'
+import type {PathActivity,PathPage,PathControls,Presenter} from './path-screen'
+import type {Lens} from './guide/signals'
+import {isStudy,studyNames,type Study} from './practice'
+import {playSnow,pavilion} from './poetry'
+import {practise,workshop} from './studio'
+import {CourtyardSound} from './sound'
+import {atlas,mapPosition,mapPoint} from './atlas'
+import * as screen from './screens'
+import {paintCard,souvenir} from './card'
+import {album,albumEntry,clearCardArchive,listPrints,showPrint,removePrompt,deletePhoto,storePrint} from './album'
+import {finder} from './finder'
+import {expose,proof,develop,type Exposure} from './postcard'
+import {controls} from './input'
+import {connect,type Command} from './bridge'
+import {checkOffer,type Brief} from './contract'
+import {getTheme} from './themes'
+import {themePage,pairedReading,type Pair} from './theme-ui'
+import {openObject} from './folio'
+import {getHour,knownHour,saveHour,type Hour} from './hour'
+import {knownQuality,preference,remember,type Quality} from './quality'
+import type {Device,View} from './renderer'
+import type {LocalMeasurement} from './measure'
+import {loadModel} from './assets'
+import {prime} from './context'
+import {SnowBell,routeId,journeyKey,type Edition} from './route'
+import {threshold,closeToLight,recordWake,driftwood,thoughts,isThought,isTurn,type Turn} from './night'
+import {inviteNight,chooseNight,compareNight,nightHUD} from './night-ui'
+import {routeSheet,resonance,storyStep,previewImprint} from './route-ui'
+
+const get=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T
+const game=get('game'), sheet=get<HTMLDialogElement>('sheet'), splash=get('splash')
+const flatStage=get('flat'),beacons=get('beacons'),action=get('act'),route=get('route')
+const toast=get('toast'),place=get('place'),counter=get('counter'),audioBtn=document.querySelector<HTMLButtonElement>('[data-do="sound"]')!
+const lead=get<HTMLButtonElement>('lead')
+let resumePin:Landmark|undefined
+const streetButton=document.createElement('button')
+streetButton.id='street-call';streetButton.dataset.do='greet';streetButton.hidden=true
+let reproject:(()=>void)|undefined
+let encounter:{route:Walker['route'];pin:Landmark}|undefined
+const perform=get<HTMLButtonElement>('perform')
+const placed=new Set<string>()
+let camera:ReturnType<typeof finder>|undefined,exposure:Exposure|undefined
+let folio:ReturnType<typeof openObject>|undefined
+let studio:ReturnType<typeof practise>|undefined
+const eyes=document.querySelector<HTMLButtonElement>('[data-do="eyes"]')!
+const search=new URLSearchParams(location.search)
+const rehearsal=search.get('preview')==='local'||location.hash.startsWith('#draft=')
+const params=rehearsal?new URLSearchParams(search.get('mode')==='map'?'mode=map':''):search
+let exhibit:Tour|undefined
+let hour:Hour=getHour(params.get('light'))
+let quality:Quality=preference(params.get('quality'))
+let turningUntil=0,renderingMotion=false
+const progress=new Progress(rehearsal),audio=new CourtyardSound()
+const journey=new SnowBell(progress)
+const records=new PathMemory(recording,progress),family=new PathMemory(heritage,progress)
+let chronicle=records,opened=records
+let routeScreen:PathActivity|undefined
+const pathCodes=new Map<PathMemory,Presenter>()
+const sharedLens=params.get('route')==='family'?new URLSearchParams(location.hash.slice(1)).get('lens'):null
+let givenLens=isLens(sharedLens)?sharedLens:undefined
+if(sharedLens!==null){
+  try{history.replaceState(history.state,'',location.pathname+location.search)}catch{ /* optional in a restricted embed */ }
+}
+let journalEpoch=progress.data.epoch
+const selected=params.get('scene')
+const theme=getTheme(params.get('theme'))
+const linkedStory=findPin(params.get('story')||'')
+let requestedPanel=params.has('route')?params.get('route')===heritage.id?'family':params.get('route')===recording.id?'history':params.get('route')===routeId?'journey':'unavailable':
+  params.has('theme')?theme?'theme':'unavailable':
+  params.has('story')&&!linkedStory||!params.has('story')&&params.has('stop')&&!findPin(params.get('stop')||'')?'unavailable':''
+const stop=requestedPanel?undefined:linkedStory||findPin(params.get('stop')||'')
+let taleOnArrival=requestedPanel?undefined:linkedStory
+let pair:Pair|undefined
+const initial=stop?.land||(requestedPanel==='family'?findPin(heritage.orders[family.draft?.lens||givenLens||'succession'][family.index]||'tea')!.land:requestedPanel==='history'?'snow':selected==='river'||selected==='snow'?selected:progress.data.land)
+let walker=new Walker(initial)
+let trip:Skiff|undefined,afterDock:Landmark|undefined,lastPier:Pier|undefined
+let heardBell=false
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const crossingButton=get<HTMLButtonElement>('passage')
+let approaching:{pier:Pier;route:Walker['route']}|undefined
+let monitor:LocalMeasurement|undefined
+let device:Device|undefined
+let view:View|undefined,build:AbortController|undefined,pendingPin:Landmark|undefined
+const restore=get<HTMLButtonElement>('restore'),lensScale=get('lens-scale')
+let lensTimer=0
+function quiet(on:boolean){
+  restore.hidden=!on
+  game.classList.toggle('unframed',on)
+  toast.hidden=lensScale.hidden=true
+  game.focus({preventScroll:true})
+  needsDraw=true
+}
+function zoom(factor:number){
+  if(flat||!view||trip?.passage)return false
+  const scale=view.dolly(factor)
+  needsDraw=true
+  clearTimeout(lensTimer)
+  if(restore.hidden){
+    lensScale.textContent=scale.toFixed(1)+' ×'
+    lensScale.hidden=false
+    lensTimer=window.setTimeout(()=>{lensScale.hidden=true},780)
+  }
+  return true
+}
+let flat=params.get('mode')==='map',paperOnly=flat,loading=true,paused=false,visible=true
+let toastTimer=0,lastTime=0,lastDraw=0,lastSave=0,skipTimer=0,hintTimer=0
+let nearby:Landmark|undefined,active:Landmark|undefined,lastArrival:Landmark|undefined
+let lastLabel='',lastGuide='',lastProximity='',needsDraw=false,waitFor:Command|undefined
+let pinNodes:HTMLButtonElement[]=[]
+let wasMoving=false
+let knownDialog='',previousFocus:HTMLElement|null=null
+const mobile=matchMedia('(pointer: coarse), (max-width: 780px)')
+const directions=['北','东北','东','东南','南','西南','西','西北'].map((d,i)=>{
+  const item=document.createElement('span')
+  item.textContent=d
+  get('bearings').append(item)
+  return {node:item,angle:i*TAU/8}
+})
+for(const element of document.querySelectorAll<HTMLElement>('[data-icon]'))element.innerHTML=icon(element.dataset.icon!)
+function message(text:string,ms=2200){
+  clearTimeout(toastTimer);toast.textContent=text;toast.hidden=false
+  toastTimer=window.setTimeout(()=>{toast.hidden=true},ms)
+}
+function hideTips(){
+  if(!hintTimer)hintTimer=window.setTimeout(()=>{get('tips').classList.add('quiet')},2200)
+}
+function details(){return {scene:walker.land,count:progress.total(walker.land),mode:flat?'map' as const:'3d' as const}}
+function enabled(){return !camera&&!loading&&!sheet.open&&!paused&&visible&&!document.hidden}
+function persist(passive=false){
+  if(!loading)progress.checkpoint(walker.land,walker.pose(),passive)
+}
+function disposeStudio(){
+  routeScreen?.dispose();routeScreen=undefined
+  folio?.dispose();folio=undefined
+  studio?.dispose();studio=undefined
+}
+function leaveFinder(){
+  camera?.dispose();camera=undefined;exposure=undefined;placed.clear()
+  delete game.dataset.camera
+  lastTime=lastDraw=0;needsDraw=true
+}
+function shotFailed(){
+  leaveFinder()
+  if(sheet.open)closeSheet()
+  game.focus({preventScroll:true})
+  message('当前画面无法保存，请稍后再试。')
+}
+let printEntry:Edition|undefined
+async function edition(frame?:HTMLCanvasElement,entry=journey.editions[0]){
+  if(!entry||!journey.lines.includes(entry.verse))return
+  const {verse,memory}=entry
+  printEntry=entry
+  const stage=view,land=walker.land,paper=flat
+  display('photo','<section id="edition"><div class="pad"><h2 id="heading">三站纪念笺</h2><p role="status">正在取景落印…</p></div></section>')
+  const root=get('edition')
+  try{
+    const [{press}]=await Promise.all([import('./journey-print'),new Promise<void>(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done())))])
+    if(!root.isConnected||stage!==view||!sheet.open)return
+    await press(root,{land,verse,memory,paper,frame:()=>{
+      if(frame)return frame
+      if(!stage)return
+      const width=game.clientWidth,height=game.clientHeight
+      return stage.photograph({x:0,y:0,width,height,figure:stage.figureVisible(),zoom:1,pitch:0,yaw:0},true)
+    }})
+  }catch{
+    if(!root.isConnected)return
+    root.innerHTML='<div class="pad"><h2 id="heading">三站纪念笺</h2><p role="status">取景暂时不可用，题句和三站印章仍留在本次行记里。</p><div class="story-bottom"><button class="secondary" data-do="journey">三站行记</button><button class="primary" data-do="edition">重新制作</button></div></div>'
+  }
+}
+function takePhoto(forRoute?:Edition){
+  if(!view||!enabled()||flat)return
+  input.reset();persist();toast.hidden=true;game.dataset.camera='active'
+  const name=trip?(trip.bell?'听雨桥':'雪夜行舟'):nearby?.name||''
+  camera=finder(get('finder'),view,forRoute?'三站纪念笺':name||lands[walker.land].label,{
+    available:()=>!sheet.open&&!loading&&visible&&!paused&&!document.hidden,
+    exit(){leaveFinder();if(forRoute)panel('journey');else game.focus({preventScroll:true})},
+    fail:shotFailed,
+    take(image){
+      if(forRoute){leaveFinder();void edition(image,forRoute);return}
+      placed.clear();exposure=expose(image,walker.land,name,nearby?.id,progress)
+      display('photo',proof(exposure))
+      develop(sheet,exposure)
+    }
+  })
+}
+function collectState(saved:boolean,full=false){
+  const button=get<HTMLButtonElement>('collect'),note=sheet.querySelector<HTMLElement>('.photo-note [role=status]')!
+  note.textContent=full?'相册已满，已有留影会保留':saved?'已存入本机行记':'仅存本机，长按也可保存'
+  button.dataset.do=saved||full?'album':'collect'
+  button.innerHTML=saved||full?icon('picture')+'查看留影':icon('journal')+'存入行记'
+}
+async function collectPhoto(){
+  if(!exposure||knownDialog!=='photo')return
+  const photo=exposure,select=get<HTMLSelectElement>('caption'),button=get<HTMLButtonElement>('collect')
+  const note=sheet.querySelector<HTMLElement>('.photo-note [role=status]')!
+  if(button.disabled)return
+  button.disabled=select.disabled=true
+  note.textContent='正在存入…'
+  try{
+    const ok=await storePrint(get<HTMLImageElement>('picture'),photo,select.value)
+    if(photo!==exposure||!button.isConnected)return
+    if(ok)placed.add(select.value)
+    collectState(ok,!ok)
+  }catch{note.textContent='未存入，可长按或另存图片'}
+  finally{button.disabled=select.disabled=false}
+}
+function closeSheet(retake=false){
+  const reading=sheet.open&&!camera&&!retake
+  if(knownDialog==='chat')needsDraw=true
+  pair=undefined
+  if(!retake&&camera)leaveFinder()
+  disposeStudio()
+  if(sheet.open)sheet.close()
+  if(knownDialog==='photo'||knownDialog==='album')sheet.replaceChildren()
+  game.dataset.dialog=''
+  knownDialog=''
+  active=undefined
+  if(previousFocus?.isConnected&&!previousFocus.hidden)previousFocus.focus({preventScroll:true})
+  else game.focus({preventScroll:true})
+  if(reading&&view&&!loading){
+    lastTime=0;lastDraw=performance.now();view.resume()
+    updateHUD()
+  }else{lastTime=lastDraw=0;needsDraw=true}
+  if(retake){exposure=undefined;camera?.refresh()}
+}
+function display(type:string,html:string){
+  taleOnArrival=undefined
+  disposeStudio()
+  input.reset()
+  toast.hidden=true
+  if(!sheet.open)previousFocus=document.activeElement as HTMLElement
+  monitor?.rest()
+  knownDialog=game.dataset.dialog=type
+  sheet.toggleAttribute('data-calm',view?.calm()??false)
+  sheet.className='sheet-'+type
+  sheet.innerHTML=screen.close+html
+  if(!sheet.open)sheet.showModal()
+  sheet.scrollTop=0
+  sheet.querySelector<HTMLElement>('.close')?.focus({preventScroll:true})
+  if(type==='atlas')mapPosition(sheet,walker,trip)
+  persist()
+}
+function panel(name:string){
+  switch(name){
+    case 'history':void openRecords('home',0,records);break
+    case 'family':void openRecords('home',0,family);break
+    case 'themes':display('themes',themePage('',progress));break
+    case 'unavailable':display('themes',themePage('',progress,true));break
+    case 'atlas':display(name,screen.itinerary(walker,progress,trip,!trip&&!visiting()?flat?'paper':'street':undefined));break
+    case 'worlds':display(name,screen.worlds(walker,progress,journey));break
+    case 'journey':
+      journey.sync();records.sync();family.sync()
+      display(name,routeSheet(journey,flat,records,family));break
+    case 'album':
+      if(camera)leaveFinder()
+      display('album',album);void listPrints(get('prints'),flat);break
+    case 'journal':display(name,screen.journal(walker.land,progress,journey));break
+    case 'options':display(name,screen.options(walker,progress,flat,audio.active,
+      !!document.fullscreenElement,document.fullscreenEnabled,!!trip,quality,hour,!!monitor));break
+    case 'reset':display(name,screen.reset);break
+  }
+}
+const lamplight=nightHUD()
+// Receiving a checkpoint must not put a second tab into the first
+// tab's boat. Only an explicit resume takes the helm.
+let nightElsewhere=false
+function visiting(){return !nightElsewhere&&walker.land==='river'&&journey.active?journey.night:undefined}
+function nightMark(turn?:Turn):Landmark{
+  if(turn==='return')return {...threshold,pos:slip('canal'),marker:{x:3.34,z:-16.28},id:'back-to-boat',name:'乌篷船'}
+  if(turn==='roam')return {...threshold,pos:{x:6.28,z:-12.15},marker:{x:.33,z:-5.15},id:'snow-bank',name:'沿岸赏景'}
+  return threshold
+}
+function rememberBoat(){
+  if(trip&&!trip.passage&&visiting()?.stage==='sailing')journey.anchor(recordWake(trip))
+}
+function pauseVisit(){
+  if(!visiting())return
+  rememberBoat()
+  journey.pause()
+  walker.cancel();trip?.stop()
+  afterDock=resumePin=approaching=undefined
+  lamplight.clear()
+  resetVoyage()
+  needsDraw=true;lastLabel=lastProximity=lastGuide=''
+}
+function resumeVisit(){
+  const note=visiting()
+  if(!note)return
+  if(note.stage==='sailing'&&!trip){
+    trip=driftwood(note.wake)
+    lastPier=trip.landed;heardBell=false
+    initHUD()
+  }else if(note.stage==='casting'&&!trip&&nearPin('river',walker)?.id==='boat'){
+    boardAction();return
+  }
+  if(note.stage==='read'&&note.turn){
+    display('compare',compareNight(note.turn,note.paper))
+  }
+  needsDraw=true;updateHUD()
+}
+function startNight(){
+  if(knownDialog!=='story'||active?.id!=='boat'||trip||nearPin('river',walker)?.id!=='boat')return
+  if(journey.night){follow();return}
+  if(!journey.embark(flat))return
+  nightElsewhere=false
+  closeSheet()
+  boardAction()
+}
+function visitNext(){
+  const note=visiting()
+  if(!note||sheet.open||trip?.passage)return
+  if(trip?.auto||walker.route.length){
+    trip?.stop();walker.cancel()
+    afterDock=approaching=undefined
+  }else if(note.stage==='casting'){
+    if(nearPin('river',walker)?.id==='boat')boardAction()
+    else guide(findPin('boat')!)
+  }else if(note.stage==='sailing'){
+    if(!trip)resumeVisit()
+    else if(trip.landed==='canal')disembark()
+    else trip.sail('canal')
+  }else if(note.stage==='ashore'){
+    if(!closeToLight(walker))guide(threshold)
+    else{
+      display('night',chooseNight(note.paper))
+    }
+  }else if(note.turn){
+    if(note.stage==='chosen'){
+      const fresh=progress.award('boat')
+      if(!journey.compare())return
+      markPins()
+      if(fresh)audio.chime('stamp')
+      notify({type:'stamp',...details(),id:'boat'})
+      if(progress.total('river')===5)notify({type:'complete',...details()})
+    }
+    display('compare',compareNight(note.turn,note.paper))
+  }
+  needsDraw=true;updateHUD()
+}
+function decideNight(turn:Turn){
+  if(knownDialog!=='night'||!visiting()||!closeToLight(walker)||!journey.choose(turn))return
+  closeSheet()
+  if(turn==='knock')audio.knock()
+  if(turn==='return'||turn==='roam'){
+    guide(nightMark(turn))
+  }
+  needsDraw=true;updateHUD()
+}
+function writeNight(value:string){
+  if(knownDialog!=='compare'||!visiting())return
+  if(!isThought(value)){
+    get('thought-status').textContent='请选择一句，或用 1 至 24 个字写下想法。请用文字和常用标点。'
+    get('thought').focus();return
+  }
+  if(!journey.reflect(value))return
+  closeSheet()
+  lamplight.clear();resetVoyage()
+  initHUD();updateHUD()
+  boardAt('canal')
+}
+const wantsBell=()=>journey.active&&journey.phase==='bell'
+const atBridge=()=>!!trip?.bell&&!trip.auto
+function inStory(id:string){
+  return journey.target===id&&(id==='bell'?atBridge():!trip&&nearPin(walker.land,walker)?.id===id)
+}
+function openTale(pin:Landmark,review=false){
+  if(trip&&!review&&pin.id==='bell'&&trip.bell){
+    trip.stop();afterDock=undefined
+  }else if(!review&&(nearPin(walker.land,walker)?.id!==pin.id||!!walker.route.length)){
+    walkTo(pin);return
+  }
+  if(review&&!progress.has(pin.id))return
+  if(review||pair?.pin!==pin.id)pair=undefined
+  // A reading pause must not discard the settled shoulder framing.
+  if(walker.route.length)walker.cancel()
+  active=pin
+  display('story',screen.story(pin,progress,undefined,review,false,!!trip))
+  if(pair)pairedReading(sheet,pair)
+  else if(!review&&inStory(pin.id))storyStep(sheet,journey,pin.id,false)
+  if(!wantsBell()||pin.id!=='bell')audio.chime(pin.id==='bell'?'bell':pin.id==='drum'?'drum':'open')
+  if(!review&&!pair&&pin.id==='boat'&&!trip&&(!journey.phase||journey.phase==='boat'||journey.phase==='finished')){
+    sheet.querySelector('.story-text .prose')?.insertAdjacentHTML('afterend',inviteNight(flat,journey.night))
+    const alternate=sheet.querySelector('.story-text h3')
+    if(alternate)alternate.textContent='也可猜一猜，书里的王子猷怎么做？'
+  }
+  if(!review)notify({type:'visit',...details(),id:pin.id})
+}
+function reveal(value:number){
+  if(!active||knownDialog!=='story'||!sheet.querySelector('[data-choice]'))return
+  const guided=!pair&&inStory(active.id)
+  if(guided&&(value!==0&&value!==1||active.id==='bell'&&!journey.hearing))return
+  const fresh=progress.award(active.id)
+  if(guided)journey.read(active.id,value,atBridge())
+  display('story',screen.story(active,progress,value,false,fresh,!!trip))
+  if(pair)pairedReading(sheet,pair)
+  else if(guided)storyStep(sheet,journey,active.id,true)
+  markPins()
+  if(fresh)audio.chime('stamp')
+  notify({type:'stamp',...details(),id:active.id})
+  if(progress.total(active.land)===5)notify({type:'complete',...details()})
+  if(pair?.second)notify({type:'theme-complete',...details(),id:pair.theme.id})
+}
+function openStudy(id:Study){
+  if(!progress.has(id))return
+  const site=findPin(id)!
+  if(sheet.open?knownDialog!=='story'||active?.id!==id:!!trip||nearby?.id!==id)return
+  const writing=id==='catkin'&&inStory(id)&&journey.phase==='verse'&&(!sheet.open||!sheet.querySelector('[data-journal]'))
+  function record(verse?:string){
+    progress.completeStudy(id,verse)
+    const done=journey.phase==='finished'
+    const completed=writing&&verse&&journey.finish(verse,true)
+    if(progress.data.studied.includes(id))notify({type:'practice',...details(),scene:site.land,id,count:progress.total(site.land)})
+    if(completed&&!done)notify({type:'route-complete',...details(),id:routeId})
+    return progress.local&&(!writing||journey.local)
+  }
+  if(id==='catkin'){
+    display('practice',pavilion)
+    studio=playSnow(sheet,flat,{
+      verse:writing?undefined:progress.data.verse,record,journey:writing?()=>panel('journey'):undefined,
+      picture:!flat&&walker.land==='snow'?()=>{closeSheet();takePhoto()}:undefined
+    })
+  }else{
+    display('practice',workshop(id))
+    studio=practise(sheet,id,flat,{strike:delay=>audio.listen('drum',delay),record})
+  }
+}
+function card(land:Land){
+  if(progress.total(land)!==5)return
+  display('print',souvenir(land));void paintCard(land,progress,get('print'))
+}
+function atPier(pier:Pier,onFoot=false){
+  const pos=onFoot?slip(pier):quay(pier)
+  walker.cancel();walker.x=pos.x;walker.z=pos.z;walker.speed=0
+  walker.yaw=walker.face=onFoot?ashoreHeading(pier):pier==='boat'?.457:-2.78
+  walker.pitch=.167;walker.eyes=false
+  progress.setPier(pier);persist()
+}
+function ashore(pier:Pier,crossed=false){
+  const landed=visiting()?.stage==='sailing'&&pier==='canal'&&journey.alight()
+  atPier(pier,crossed)
+  if(landed&&!crossed){
+    walker.face=walker.yaw=ashoreHeading('canal');walker.pitch=.044
+    persist()
+  }
+  trip=undefined;lastPier=undefined
+  initHUD();updateHUD()
+  audio.chime('arrive')
+  if(landed){afterDock=undefined;return}
+  if(afterDock){const target=afterDock;afterDock=undefined;guide(target)}
+  else message('已在'+pierNames[pier]+'上岸')
+}
+function setPassage(pass?:Passage){
+  if(trip)trip.passage=pass
+  crossingButton.hidden=!pass
+  if(pass){
+    game.dataset.passage=pass.aboard?'boarding':'landing'
+    crossingButton.innerHTML=(pass.aboard?'踏板登舟':'靠岸下船')+'<span>跳过 →</span>'
+    view?.dolly(0);lensScale.hidden=toast.hidden=true
+    lastTime=0
+  }else delete game.dataset.passage
+  needsDraw=true
+}
+function settlePassage(){
+  const cross=trip?.passage
+  if(!cross)return
+  setPassage()
+  if(cross.aboard){
+    if(visiting()?.stage==='casting')journey.launch()
+    else journey.board(cross.port)
+    initHUD();updateHUD()
+  }else ashore(cross.port,true)
+  game.focus({preventScroll:true})
+}
+function disembark(){
+  if(!trip?.landed)return
+  if(flat||reduced.matches){ashore(trip.landed);return}
+  trip.stop()
+  setPassage(new Passage(trip.landed,false,-.244))
+}
+function takeBoat(pier:Pier,animated:boolean){
+  const face=walker.face
+  atPier(pier,animated);trip=new Skiff(pier)
+  lastPier=pier;heardBell=false
+  if(animated)setPassage(new Passage(pier,true,face))
+  else if(visiting()?.stage==='casting')journey.launch()
+  else journey.board(pier)
+  initHUD();updateHUD();audio.chime('open')
+  game.focus({preventScroll:true})
+}
+function boardAction(){
+  if(trip){
+    afterDock=undefined
+    if(trip.landed===trip.start){disembark();return}
+    if(trip.landed)trip.sail(otherPier(trip.landed))
+    else{trip.reverse();message('已调头 · 前推摇杆或点自动划')}
+    needsDraw=true;return
+  }
+  const pier=nearPin(walker.land,walker)?.id
+  if(pier!=='boat'&&pier!=='canal')return
+  boardAt(pier)
+}
+function boardAt(pier:Pier){
+  if(trip||walker.land!=='river')return
+  closeSheet();input.reset()
+  if((flat||reduced.matches)&&nearPin('river',walker)?.id===pier){takeBoat(pier,false);return}
+  const end=slip(pier)
+  if(distance(walker,end)<.035){takeBoat(pier,true);return}
+  if(!walker.go(end)){message('靠近渡口的跳板再试一次');return}
+  approaching={pier,route:walker.route}
+  walker.turning=true
+  resumePin=lastArrival=undefined
+  needsDraw=true;hideTips();updateHUD()
+  game.focus({preventScroll:true})
+}
+function sailStep(delta:number,lateral:number,forward:number,sprint:boolean){
+  if(!trip)return
+  if(lateral||forward){afterDock=undefined;hideTips()}
+  trip.update(delta,lateral,forward,sprint,reduced.matches)
+  if(trip.bell&&!heardBell){heardBell=true;if(!wantsBell()&&!visiting())audio.chime('bell')}
+  if(!trip.bell)heardBell=false
+  if(trip.landed!==lastPier){
+    lastPier=trip.landed
+    if(lastPier){
+      if(afterDock){disembark();return}
+      audio.chime('arrive')
+      if(visiting())journey.anchor(recordWake(trip))
+      else message(pierNames[lastPier]+'已到，点上岸继续步行')
+    }
+  }
+}
+function releaseCaller(){
+  if(view?.resident)view.resident.actor.invited=false
+  encounter=undefined
+}
+function greet(){
+  if(trip||visiting())return
+  if(flat){
+    walker.cancel()
+    display('chat',streetTalk(walker.land,true,progress))
+    return
+  }
+  const caller=view?.resident?.actor
+  if(!caller)return
+  const pin=meet(walker,caller)
+  closeSheet()
+  if(!pin){message('此处不便停步，往街巷里走一点再问路');return}
+  guide(pin)
+  if(walker.target===pin){
+    caller.invited=true
+    encounter={pin,route:walker.route}
+  }
+}
+function paintTalk(){
+  if(view&&!flat&&!loading)view.draw(walker,0,false,undefined,progress.data.pier,false,undefined,true)
+}
+function tryChat(){
+  const actor=view?.resident?.actor
+  if(!encounter||!actor)return
+  const {route,pin}=encounter
+  if(trip||visiting()||walker.route!==route||walker.target!==pin&&walker.arrived!==pin){
+    releaseCaller();return
+  }
+  if(route.length||walker.turning||view?.settling())return
+  releaseCaller()
+  if(distance(actor,walker)>2.7){message('对方让开了路，可再靠近一些');return}
+  // Freeze a settled full-resolution picture behind the conversation.
+  paintTalk()
+  // The last walking paint can still be queued. A dialog suspends the loop,
+  // so publish arrival and retire the route in this same settled frame.
+  updateHUD()
+  display('chat',streetTalk(walker.land,false,progress))
+}
+function guide(pin:Landmark){
+  if(!walker.go(pin.pos,pin)){taleOnArrival=undefined;message('这条路暂时不通，请换个位置再试');return}
+  lastArrival=undefined;resumePin=undefined
+  needsDraw=true;hideTips()
+  // A route can start within reach of its destination. Remove old actions before the next tap.
+  if(!loading)updateHUD()
+}
+function walkTo(pin:Landmark,read=false,editorial?:Pair){
+  pauseVisit()
+  taleOnArrival=read?pin:undefined
+  closeSheet()
+  pair=editorial
+  if(pin.land!==walker.land){void enter(pin.land,pin);return}
+  if(trip){
+    afterDock=pin.id==='bell'?undefined:pin
+    const dest=pin.id==='bell'?'bell':pierFor(pin)
+    if(dest===trip.landed)disembark()
+    else{trip.sail(dest);hideTips();needsDraw=true}
+    return
+  }
+  guide(pin)
+}
+function arrivedForReading(){
+  const pin=taleOnArrival
+  if(!pin||pin.land!==walker.land||!enabled())return
+  if(trip){
+    if(pin.id!=='bell'||!atBridge())return
+  }else if(nearby!==pin||walker.route.length||walker.turning||view?.settling())return
+  taleOnArrival=undefined
+  openTale(pin)
+}
+function follow(){
+  chronicle.pause()
+  const resuming=journey.paused||nightElsewhere
+  nightElsewhere=false
+  if(!journey.active)journey.start()
+  closeSheet()
+  if(journey.night){
+    if(walker.land!=='river'){void enter('river');return}
+    if(trip&&(journey.night.stage!=='sailing'||resuming)){
+      trip=undefined;lastPier=undefined;initHUD()
+    }
+    resumeVisit()
+    return
+  }
+  const site=nearPin(walker.land,walker)?.id
+  const target=journey.target
+  // A deliberately started or resumed guide can offer to walk, but it
+  // never reads a page, listens, writes a poem or awards a stamp for you.
+  if(target==='bell'&&trip){
+    if(atBridge()){openTale(findPin('bell')!);return}
+    afterDock=undefined;trip.sail('bell');needsDraw=true;updateHUD()
+    return
+  }
+  if(target==='bell'&&journey.echo&&walker.land==='river'&&site==='canal'){boardAction();return}
+  const pin=findPin(target==='catkin'?'catkin':target==='bell'&&journey.echo?'canal':'boat')!
+  if(trip||walker.land!==pin.land||walker.route.length||pin.id!==site){walkTo(pin);return}
+  if(journey.phase==='board'||target==='bell'){boardAction();return}
+  if(journey.phase==='verse'){openStudy('catkin');return}
+  openTale(pin)
+}
+function readyToWrite(){
+  return chronicle.active&&!trip&&!walker.route.length&&chronicle.pin===nearPin(walker.land,walker)?.id&&!!chronicle.pin
+}
+function pathConflict(){
+  chronicle.pause();closeSheet();updateHUD()
+  message('另一页已更新这条路线。请从行记重新打开。',3500)
+}
+function recordStep(){
+  if(!chronicle.active){panel(chronicle.spec.id);return}
+  if(chronicle.complete){void openRecords('finish');return}
+  const pin=findPin(chronicle.pin||'')
+  if(!pin)return
+  if(!readyToWrite()){walkTo(pin);return}
+  void openRecords(chronicle.pending===undefined?'activity':'compare')
+}
+let pathStyle:Promise<void>|undefined
+function routeStyles(){
+  return pathStyle??=new Promise<void>((resolve,reject)=>{
+    const link=document.createElement('link')
+    link.rel='stylesheet';link.href='./paths.css'
+    link.onload=()=>resolve()
+    link.onerror=()=>{pathStyle=undefined;link.remove();reject(Error('Missing route styles'))}
+    document.head.append(link)
+  })
+}
+async function openRecords(page:PathPage,index=0,book=chronicle){
+  const inherited=book===family
+  opened=book
+  let present=pathCodes.get(book)
+  if(!present){
+    display('records','<div class="pad"><h2 id="heading">'+book.spec.title+'</h2><p id="open-records" role="status">正在取简…</p></div>')
+    const gate=get('open-records')
+    try{
+      const module=inherited?import('./family-route').then(m=>m.familyRoute):import('./history-route').then(m=>m.historyRoute)
+      ;[present]=await Promise.all([module,routeStyles()])
+      pathCodes.set(book,present)
+    }catch{
+      if(gate.isConnected)gate.innerHTML='内容暂未取到。请检查网络，关闭后从行记重试。'
+      return
+    }
+    if(!gate.isConnected||!sheet.open)return
+  }
+  if(book.sync()&&page!=='home'){pathConflict();return}
+  const i=book.index
+  const move=(lens?:Lens,restart=false)=>{
+    if(!book.resume(flat,lens,restart)){pathConflict();return}
+    if(book!==chronicle)chronicle.pause()
+    chronicle=book
+    if(inherited)givenLens=undefined
+    pauseVisit();journey.pause()
+    closeSheet();recordStep();updateHUD()
+  }
+  const leave=()=>{
+    if(chronicle===book){chronicle.pause();walker.cancel();afterDock=undefined}
+    closeSheet();updateHUD()
+    if(book.draft)message('本次记录已暂停 · 从行记的旅程入口继续')
+  }
+  const controls:PathControls={
+    display:html=>display('records',html),routes:()=>panel('journey'),begin:move,leave,
+    show:(where,edition)=>{void openRecords(where,edition,book)},
+    choose:(pick,paper)=>{
+      if(chronicle!==book||!readyToWrite()||!book.seal(i,pick,paper)){pathConflict();return}
+      void openRecords('compare')
+    },
+    rewrite:()=>{
+      if(chronicle!==book||!book.reconsider(i)){pathConflict();return}
+      recordStep()
+    },
+    accept:()=>{
+      const id=book.pin
+      if(chronicle!==book||!id||!readyToWrite()||!book.accept(i)){pathConflict();return}
+      // The family activities are separate from Lu Yu, Tiying and the terrace.
+      if(!inherited)progress.award(id)
+      markPins()
+      recordStep()
+    },
+    finish:line=>{
+      if(chronicle!==book||!book.finish(line)){pathConflict();return}
+      notify({type:'route-complete',...details(),id:book.spec.id})
+      updateHUD();void openRecords('work')
+    },
+    preview:frame=>{
+      if(!view||flat||!inherited&&walker.land!=='snow')return Promise.reject(Error('Paper route'))
+      return view.detailView(frame)
+    },
+    sound:delay=>audio.listen('drum',delay)
+  }
+  routeScreen=present(sheet,book,page,index,flat,controls,inherited?givenLens:undefined)
+  routeScreen.pause(paused||!visible||document.hidden)
+}
+function nextPin(){return progress.next(walker.land,nearby?.id)}
+function updateLead(){
+  if(exhibit){exhibit.hud();return}
+  if(resumePin===nearby)resumePin=undefined
+  if(chronicle.active&&!walker.route.length&&!trip?.auto){
+    const inherited=chronicle===family
+    const label=chronicle.complete?(inherited?'给后来人写信':'给自己的手记题跋'):readyToWrite()?(chronicle.pending===undefined?inherited?'接着理书':'接着记录':'对读原典')+' · '+findPin(chronicle.pin!)!.name:'继续去'+findPin(chronicle.pin!)!.name
+    if(lead.dataset.label!==label){
+      delete lead.dataset.go;delete lead.dataset.home
+      lead.dataset.do='record-next';lead.dataset.label=label
+      lead.innerHTML=icon('journal')+'<span>'+label+'</span>'+icon('down')
+    }
+    lead.hidden=false
+    return
+  }
+  const home=!journey.phase&&!trip&&nearby?.id==='boat'&&!progress.has('boat')&&!resumePin
+  const complete=journey.phase==='finished'&&nearby?.id==='catkin'
+  if(!walker.route.length&&!trip?.auto&&(home||journey.active||complete)){
+    const label=home?'问境 · 选旅程':complete?'看三站行记':journey.night?'接续雪夜访戴':journey.phase==='boat'?'一 · 乌篷渡读故事':
+      journey.phase==='board'?'一 · 登舟看雪':wantsBell()?trip?atBridge()?'二 · 停舟听钟':'二 · 划向听雨桥':'二 · 回渡口登舟':
+      journey.phase==='verse'?'三 · 拂絮题句':'三 · 照雪梅读咏雪'
+    if(lead.dataset.label!==label){
+      delete lead.dataset.go
+      lead.dataset.do=home||complete?'journey':'follow'
+      lead.dataset.label=label
+      lead.toggleAttribute('data-home',home)
+      lead.innerHTML=icon('route')+'<span>'+label+'</span>'+icon('down')
+    }
+    lead.hidden=false
+    return
+  }
+  if(lead.dataset.do){
+    delete lead.dataset.do;delete lead.dataset.label;delete lead.dataset.home
+  }
+  const pin=walker.route.length||trip?undefined:resumePin||(nearby&&progress.has(nearby.id)?nextPin():undefined)
+  if(!pin){if(!lead.hidden)lead.hidden=true;return}
+  const label=(resumePin?'继续去':'下一处 · ')+pin.name
+  if(lead.dataset.label!==label){
+    lead.dataset.go=pin.id;lead.dataset.label=label
+    lead.innerHTML=icon('route')+'<span>'+label+'</span>'+icon('down')
+  }
+  if(lead.hidden)lead.hidden=false
+}
+function displayedPins(){
+  if(!exhibit)return landmarks[walker.land]
+  return !exhibit.done&&exhibit.pin.land===walker.land?[exhibit.pin]:[]
+}
+function markPins(){
+  if(!exhibit){
+    counter.textContent=progress.total(walker.land)+'/5'
+    get('book').setAttribute('aria-label','我的行记，当前已集 '+progress.total(walker.land)+' 枚印章')
+  }
+  const pins=displayedPins()
+  pinNodes.forEach((el,i)=>{
+    const pin=pins[i],done=progress.has(pin.id)
+    el.classList.toggle('done',done)
+    el.innerHTML=`<span class="flag">${pin.name}<small>${done?'再读':'读故事'}</small></span><span class="target">${icon(pin.id)}</span><span class="stalk"></span>`
+  })
+  if(flat){
+    flatStage.innerHTML=`<div class="flat-content"><p>${lands[walker.land].sub} · 轻量游览图</p>${atlas(walker.land,progress,true,trip,exhibit?(pins[0]??null):undefined)}<small>点图上道路行走，点印记前往故事地点</small></div>`
+    mapPosition(flatStage,walker,trip)
+  }
+  lastLabel=lastProximity=lastGuide='';needsDraw=true
+}
+function initHUD(){
+  perform.hidden=lead.hidden=true;resumePin=undefined
+  if(!trip)resetVoyage()
+  place.textContent=lands[walker.land].label
+  game.dataset.view=flat?'map':'3d'
+  eyes.hidden=flat
+  get('camera').hidden=get('compass').hidden=flat||!!exhibit
+  eyes.setAttribute('aria-pressed',String(walker.eyes))
+  eyes.setAttribute('aria-label',walker.eyes?'切换跟随视角':'切换第一人称')
+  beacons.replaceChildren()
+  if(view?.resident&&!exhibit){
+    streetButton.hidden=true
+    streetButton.setAttribute('aria-label','向'+callName(walker.land)+'问路')
+    streetButton.innerHTML=icon('chat')+'问路'
+    beacons.append(streetButton)
+  }
+  pinNodes=flat?[]:displayedPins().map(s=>{
+    const el=document.createElement('button')
+    el.className='beacon';el.hidden=true;el.dataset.pin=s.id
+    beacons.append(el)
+    return el
+  })
+  clearTimeout(hintTimer);hintTimer=0
+  get('tips').classList.toggle('quiet',walker.framed&&!trip)
+  markPins()
+}
+function updateHUD(){
+  reproject=undefined
+  if(!streetButton.hidden)streetButton.hidden=true
+  const w=walker
+  const framed=w.framed&&!w.turning&&!w.route.length&&!view?.settling()&&!trip?w.arrived?.id||'':''
+  if(game.dataset.composed!==framed)game.dataset.composed=framed
+  if(trip){
+    const night=visiting()
+    nearby=waterHUD(trip,progress,pinNodes,view,wantsBell(),!!night)
+    if(night)lamplight.draw(night,w,trip,view)
+    else{lamplight.clear();updateLead()}
+    if(flat)mapPosition(flatStage,w,trip)
+    return
+  }
+  if(w.arrived&&w.arrived!==lastArrival){
+    lastArrival=w.arrived;audio.chime('arrive');persist()
+  }
+  nearby=exhibit?(exhibit.ready()?exhibit.pin:undefined):w.route.length?undefined:nearPin(w.land,w)
+  const night=visiting()
+  if(night){
+    const destination=w.destination
+    route.hidden=!destination
+    if(destination){
+      const title='前往'+(w.target?.name||'目标')+' · '+Math.max(1,walkingMetres(w,w.route))+' m'
+      if(lastGuide!==title){route.innerHTML=icon('route')+title+icon('close');lastGuide=title}
+    }
+    lamplight.draw(night,w,undefined,view)
+    if(flat)mapPosition(flatStage,w)
+    return
+  }
+  lamplight.clear()
+  updateLead()
+  if(!exhibit)updateBoard(nearby,progress.data.pier)
+  const task=nearby?.id
+  if(isStudy(task)&&progress.has(task)){
+    if(perform.dataset.study!==task){
+      perform.dataset.study=task
+      perform.title=studyNames[task];perform.setAttribute('aria-label',studyNames[task])
+      perform.innerHTML=icon(task)+'<span>'+(task==='tea'?'煮水':task==='catkin'?'咏雪':'击缶')+'</span>'
+    }
+    perform.hidden=false
+  }else if(!perform.hidden)perform.hidden=true
+  const label=w.route.length?'停步':exhibit?(exhibit.done?'回看':nearby?'到场读':'引路'):chronicle.active&&nearby&&task===chronicle.pin?chronicle.pending===undefined?chronicle===family?'理书':'执笔':'对读':nearby?progress.has(nearby.id)?'重读':'读故事':nextPin()?'寻故事':'看行记'
+  if(label!==lastLabel||lastProximity!==(nearby?.id||'')){
+    action.classList.toggle('live',!!nearby)
+    action.innerHTML=icon(w.route.length?'close':nearby?'star':nextPin()?'route':'journal')+
+      `<span>${label}</span><kbd>E</kbd>`
+    action.setAttribute('aria-label',label+(nearby?' · '+nearby.name:''))
+    lastLabel=label;lastProximity=game.dataset.near=nearby?.id||''
+  }
+  const next=w.destination
+  route.hidden=!next
+  if(next){
+    const rem=Math.max(1,walkingMetres(w,w.route))
+    const title=approaching?.route===w.route?'走向跳板':w.target?.name||'正在前往'
+    if(lastGuide!==title+rem){
+      route.innerHTML=icon('route')+title+` <strong>${rem} m</strong> `+icon('close')
+      lastGuide=title+rem
+    }
+  }
+  if(flat){mapPosition(flatStage,w);return}
+  if(!view)return
+  if(!mobile.matches)for(const {node,angle} of directions){
+    const offset=wrap(angle-w.yaw)/1.873
+    node.hidden=Math.abs(offset)>.54
+    if(!node.hidden)node.style.left=(.5+offset)*100+'%'
+  }
+  const wid=game.clientWidth,h=game.clientHeight
+  const head=get('head')
+  const headerBottom=head.offsetTop+head.offsetHeight+10
+  const low=next?route.offsetTop+route.offsetHeight+10:headerBottom
+  const margin=Math.max(9,head.offsetLeft-6)
+  const bounds={left:margin,right:wid-margin,top:low,bottom:h-(h<=540?110:mobile.matches?158:94)}
+  const used:typeof bounds[]=[]
+  const order=displayedPins().map((s,i)=>({s,i,d:distance(s.pos,w)})).sort((a,b)=>a.d-b.d)
+  for(const {s,i,d} of order){
+    const btn=pinNodes[i],close=s.id===nearby?.id
+    if(!close&&(d>(mobile.matches?12.4:18.7)||w.target&&w.target.id!==s.id)){
+      if(!btn.hidden)btn.hidden=true
+      continue
+    }
+    const alt=s.id==='boat'?(exhibit?s.height+.25:2.39):floor(w.land,s.pos.x,s.pos.z)+s.height
+    placeBeacon(btn,s,w,view.project(s.marker,alt),close,bounds,used,h*.395,close&&(exhibit||chronicle.active&&chronicle.pin===s.id)?label:'')
+  }
+  if(!exhibit&&view.resident&&!w.route.length&&!w.turning){
+    const resident=view.resident
+    reproject=()=>{
+      const p=resident.actor
+      const shown=resident.group.visible&&!p.invited&&distance(w,p)<4.68
+      placeCall(streetButton,shown?view?.project(p,p.y+(p.land==='river'?2.57:2.04))??null:null,bounds,used)
+    }
+    reproject()
+  }
+}
+
+async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
+  releaseCaller()
+  reproject=undefined
+  if(!loading&&!home){rememberBoat();persist()}
+  if(home||land!=='river')pauseVisit()
+  if(!restore.hidden)quiet(false)
+  lensScale.hidden=true
+  approaching=undefined
+  if(trip?.passage)settlePassage()
+  pendingPin=pin
+  monitor?.open()
+  leaveFinder();disposeStudio();input.reset();sheet.close();active=undefined;knownDialog='';game.dataset.dialog=''
+  build?.abort()
+  if(land!=='river'||home){trip=undefined;afterDock=undefined;lastPier=undefined}
+  if(home&&land==='river')progress.setPier('boat')
+  const controller=build=new AbortController()
+  const {signal}=controller
+  loading=true;game.dataset.scene=land;game.dataset.view='loading'
+  splash.hidden=false
+  get('entry').textContent='正入'+lands[land].label
+  clearTimeout(skipTimer);get('skip').hidden=true
+  skipTimer=window.setTimeout(()=>{if(loading)get('skip').hidden=false},2500)
+  toast.hidden=true;lastArrival=undefined;nearby=undefined
+  walker=new Walker(land,home?undefined:progress.data.saved[land])
+  if(visiting()&&progress.data.saved[land]?.framed){
+    const target=nightMark(visiting()?.turn)
+    if(distance(walker,target.pos)<.02){
+      walker.arrived=target;walker.framed=true;walker.turning=true
+    }
+  }
+  if(visiting()?.stage==='sailing'&&!trip){
+    trip=driftwood(visiting()?.wake)
+    lastPier=trip.landed
+  }
+  view?.dispose();view=undefined
+  let canvas=get<HTMLCanvasElement>('vista')
+  // Reuse a live surface, never a lost context. Changing to paper or
+  // retrying after a failure must relinquish the device immediately.
+  if(mode||device?.context.isContextLost()||!device&&canvas.dataset.active){
+    device?.close();device=undefined
+    const fresh=canvas.cloneNode(false) as HTMLCanvasElement
+    canvas.replaceWith(fresh);canvas=fresh
+  }
+  delete canvas.dataset.active;delete canvas.dataset.light;delete canvas.dataset.zoom
+  canvas.hidden=true
+  wasMoving=renderingMotion=false;turningUntil=0
+  audio.land=land;flat=mode
+  let warning=''
+  if(!mode){
+    const links=document.querySelector<HTMLTemplateElement>('#engine-files')
+    if(links){document.head.append(links.content);links.remove()}
+    const warm=device?undefined:prime(canvas,signal)
+    try{
+      const [{createView,createDevice},source]=await Promise.all([import('./renderer'),loadModel(land,signal)])
+      if(signal.aborted)return
+      canvas.hidden=false
+      canvas.dataset.active='true'
+      device??=createDevice(canvas,warm?.take())
+      const world=await createView(canvas,land,source,signal,quality,hour,device)
+      if(signal.aborted){world.dispose();return}
+      view=world
+      canvas.addEventListener('webglcontextlost',e=>{
+        e.preventDefault()
+        if(!signal.aborted&&!loading){
+          void enter(land,undefined,true).then(()=>message('三维画面中断，已转为游览图。设置中可重试。',4600))
+        }
+      },{signal})
+      view.draw(walker,0,true,trip,progress.data.pier,false,visiting())
+    }catch{
+      warm?.release()
+      if(signal.aborted)return
+      view?.dispose();view=undefined;flat=true
+      device?.close();device=undefined
+      // A failed download after a previous visit also closed that surface.
+      // Give the explicit retry a completely fresh canvas.
+      const retry=canvas.cloneNode(false) as HTMLCanvasElement
+      delete retry.dataset.active
+      canvas.replaceWith(retry);canvas=retry
+      warning='三维画面暂不可用，已转为游览图。设置中可重试。'
+    }
+  }
+  if(signal.aborted)return
+  clearTimeout(skipTimer)
+  flatStage.hidden=!flat;canvas.hidden=flat;get('skip').hidden=true
+  if(!flat)flatStage.replaceChildren()
+  initHUD()
+  if(pin&&pin.land===land)guide(pin)
+  pendingPin=undefined
+  updateHUD()
+  loading=false;splash.hidden=true;lastTime=lastDraw=performance.now();needsDraw=false
+  monitor?.ready(land,quality,flat?undefined:device)
+  game.focus({preventScroll:true})
+  if(warning)message(warning,5000)
+  else if(progress.damaged||journey.damaged)message('本机旧记录无法读取，已保留原件。本次进度可能无法保存。',5200)
+  else if(!progress.local)message('浏览器未允许保存，行记仅在本次游玩有效。',4800)
+  notify({type:'ready',...details()})
+  if(waitFor){const cmd=waitFor;waitFor=undefined;command(cmd)}
+  else if(requestedPanel){
+    const page=requestedPanel
+    requestedPanel=''
+    if(page==='theme'&&theme)display('themes',themePage(theme.id,progress,false,journey.active))
+    else panel(page)
+  }
+}
+function setPaused(state:boolean){
+  monitor?.rest()
+  paused=state;game.classList.toggle('paused',paused)
+  game.inert=sheet.inert=state
+  studio?.pause(paused||!visible||document.hidden)
+  routeScreen?.pause(paused||!visible||document.hidden)
+  camera?.pause(paused||!visible||document.hidden)
+  if(state){input.reset();rememberBoat();persist()}
+  lastTime=lastDraw=0
+  void audio.pause(paused||!visible||document.hidden).catch(()=>{})
+}
+async function offerGuide(brief:Brief){
+  const en=brief.lang==='en'
+  display('brief',`<div class="pad"><h2 id="heading">${en?'Guide':'行前导读'}</h2><p id="loading-guide" role="status">${en?'Opening…':'正在展开…'}</p></div>`)
+  const gate=get('loading-guide')
+  try{
+    const {briefPage}=await import('./brief')
+    if(!gate.isConnected||!sheet.open)return
+    function show(selection:Brief){
+      display('brief',briefPage(selection,flat,family.draft?.lens))
+      sheet.querySelector<HTMLButtonElement>('[data-lang]')!.onclick=()=>{
+        if(!paused)show({...selection,lang:selection.lang==='en'?'zh':'en'})
+      }
+      sheet.querySelector<HTMLButtonElement>('[data-enter]')!.onclick=()=>{
+        if(!paused)command(selection.target,selection.lens)
+      }
+    }
+    show(brief)
+  }catch{
+    if(gate.isConnected)gate.textContent=en?'Guide unavailable. Close and retry after checking your connection.':'导读暂未取到。请检查网络后重新选择。'
+  }
+}
+function command(cmd:Command,lens?:Lens){
+  if(cmd.type==='pause'||cmd.type==='resume'){setPaused(cmd.type==='pause');return}
+  if(trip?.passage)settlePassage()
+  requestedPanel=''
+  taleOnArrival=pair=undefined
+  if(loading){waitFor=cmd;return}
+  if(camera)closeSheet()
+  if(!restore.hidden)quiet(false)
+  if(cmd.type==='present'){
+    const check=checkOffer(cmd.offer)
+    if(check.ok)void offerGuide(check.brief)
+    return
+  }
+  if(cmd.type==='open')void enter(cmd.scene)
+  if(cmd.type==='walk'||cmd.type==='story'){
+    const pin=findPin(cmd.id)
+    if(pin)walkTo(pin,cmd.type==='story')
+  }
+  if(cmd.type==='route'||cmd.type==='theme'){
+    if(walker.route.length)walker.cancel()
+    if(trip?.auto)trip.stop()
+    afterDock=undefined;needsDraw=true
+    if(cmd.type==='route'){
+      if(cmd.id===heritage.id)givenLens=lens
+      panel(cmd.id===routeId?'journey':cmd.id)
+    }else display('themes',themePage(cmd.id,progress,false,journey.active))
+  }
+}
+const notify=rehearsal?()=>{}:connect(command)
+function interact(){
+  if(readyToWrite()){recordStep();return}
+  if(visiting()){visitNext();return}
+  if(trip){
+    if(trip.landed&&trip.landed!==trip.start){disembark();return}
+    if(!trip.auto&&trip.bell&&(wantsBell()||!progress.has('bell'))){openTale(findPin('bell')!);return}
+    afterDock=undefined;toggleVoyage(trip,progress,wantsBell());hideTips();needsDraw=true
+    return
+  }
+  if(walker.route.length){walker.cancel();needsDraw=true;updateHUD();return}
+  const pin=nearPin(walker.land,walker)
+  if(pin)openTale(pin)
+  else if(nextPin())panel('atlas')
+  else panel('journal')
+}
+async function act(name:string){
+  if(loading&&name!=='flat')return
+  if(rehearsal&&(!exhibit||exhibit.handle(name)))return
+  if(trip?.passage){
+    settlePassage()
+    if(['settle','board','interact','cancel','follow'].includes(name))return
+  }
+  if(name==='settle')return
+  if(!loading&&name!=='eyes'&&name!=='zoom-reset'&&name!=='sound'){
+    if(taleOnArrival)pair=undefined
+    taleOnArrival=undefined
+  }
+  if(!restore.hidden&&!['eyes','zoom-reset','quiet'].includes(name)){
+    quiet(false)
+    if(name==='cancel')return
+  }
+  switch(name){
+    case 'record-next':recordStep();break
+    case 'greet':greet();break
+    case 'chat':if(knownDialog==='chat')display('chat',streetTalk(walker.land,flat,progress));break
+    case 'night-cast':chronicle.pause();startNight();break
+    case 'night-next':visitNext();break
+    case 'night-pause':if(visiting())panel('journey');break
+    case 'night-bind':if(knownDialog==='compare')writeNight(get<HTMLInputElement>('thought').value.trim());break
+    case 'night-again':
+      if(knownDialog==='compare'&&visiting()&&journey.reconsider()){
+        closeSheet()
+        if(closeToLight(walker))visitNext()
+        else guide(threshold)
+      }
+      break
+    case 'measurement':if(monitor)display('options',monitor.html());break
+    case 'save-measure':
+      if(monitor&&get('save-result')){
+        try{monitor.download();get('save-result').textContent='已请求保存，请检查浏览器的下载列表。'}
+        catch{get('save-result').textContent='此浏览器无法保存，可以直接截屏。'}
+      }
+      break
+    case 'end-measure':
+      if(monitor){
+        monitor.stop();monitor=undefined
+        try{
+          const address=new URL(location.href)
+          address.searchParams.delete('measure')
+          history.replaceState(history.state,'',address)
+        }catch{/* URL changes can be disabled in a sandbox. */}
+        panel('options')
+      }
+      break
+    case 'follow':follow();break
+    case 'roam':
+      pauseVisit();journey.pause();chronicle.pause()
+      if(walker.route.length)walker.cancel()
+      if(trip?.auto)trip.stop()
+      afterDock=undefined;closeSheet()
+      updateHUD();message('已暂停跟游 · 从行记可继续');break
+    case 'resonance':
+      if(knownDialog==='story'&&active?.id==='bell'&&journey.listen('silent',atBridge()))resonance(sheet,true)
+      break
+    case 'quiet':
+      if(flat)break
+      if(sheet.open)closeSheet()
+      quiet(restore.hidden)
+      break
+    case 'zoom-reset':
+      if(sheet.open)closeSheet()
+      zoom(0);break
+    case 'close':closeSheet();break
+    case 'camera':takePhoto();break
+    case 'edition':{
+      const archive=sheet.querySelector<HTMLSelectElement>('#archive')
+      await edition(undefined,archive?journey.editions[archive.selectedIndex]:knownDialog==='photo'?printEntry:undefined)
+      break
+    }
+    case 'reframe':
+      if(printEntry&&journey.lines.includes(printEntry.verse)&&!flat&&view){closeSheet();takePhoto(printEntry)}
+      break
+    case 'collect':await collectPhoto();break
+    case 'retake':if(camera&&knownDialog==='photo')closeSheet(true);break
+    case 'board':if(visiting())visitNext();else boardAction();break
+    case 'interact':interact();break
+    case 'next':{
+      if(trip){closeSheet();trip.sail(trip.goal);hideTips();break}
+      const pin=nextPin()
+      if(pin)walkTo(pin)
+      else panel('journal')
+      break
+    }
+    case 'cancel':resumePin=undefined;trip?.stop();afterDock=undefined;walker.cancel();needsDraw=true;updateHUD();break
+    case 'listen':{
+      const btn=sheet.querySelector<HTMLButtonElement>('[data-do=listen]')
+      const id=active?.id
+      if(!btn||btn.disabled||!(id==='drum'||id==='bell'))return
+      const status=btn.querySelector('small')!
+      try{
+        btn.disabled=true
+        await audio.listen(id)
+        if(!btn.isConnected)return
+        if(id==='bell'&&sheet.querySelector('.ring-note')&&journey.listen('sound',atBridge()))resonance(sheet,false)
+        status.textContent=id==='bell'?'钟声渐远…':'一声缶响'
+        btn.classList.add('struck')
+        window.setTimeout(()=>{
+          btn.disabled=false
+          btn.classList.remove('struck')
+          status.textContent='再听一次'
+        },id==='bell'?2650:680)
+      }catch{
+        status.textContent='声音不可用'
+        btn.disabled=false
+      }
+      break
+    }
+    case 'sound':{
+      try{
+        await audio.set(!audio.active)
+        audioBtn.setAttribute('aria-pressed',String(audio.active))
+        audioBtn.setAttribute('aria-label',audioBtn.title=audio.active?'关闭声音':'开启声音')
+        audioBtn.innerHTML=icon(audio.active?'audio':'mute')
+        if(sheet.open)panel('options')
+        else message(audio.active?'已开启环境声与乐音':'已静音',1250)
+      }catch{if(sheet.open)closeSheet();message('浏览器未能开启声音，可继续静音游玩。')}
+      break
+    }
+    case 'eyes':
+      if(flat)break
+      if(sheet.open)closeSheet()
+      if(trip){
+        trip.eyes=!trip.eyes;trip.looking=false;trip.yaw=trip.forward;trip.pitch=trip.eyes?.095:.213
+        message(trip.eyes?'船上第一人称 · 拖动环看':'跟随视角');needsDraw=true;break
+      }
+      walker.toggleEyes()
+      eyes.setAttribute('aria-label',walker.eyes?'切换跟随视角':'切换第一人称')
+      eyes.setAttribute('aria-pressed',String(walker.eyes))
+      message(walker.eyes?'第一人称 · 拖动环看':'跟随视角',1200)
+      needsDraw=true;persist();break
+    case 'fullscreen':
+      if(!document.fullscreenEnabled)break
+      try{
+        if(document.fullscreenElement)await document.exitFullscreen()
+        else await game.requestFullscreen()
+      }catch{closeSheet();message('当前浏览器未允许全屏')}
+      break
+    case 'flat':
+    case 'three':
+      paperOnly=name==='flat'
+      await enter(walker.land,loading?pendingPin:walker.target,paperOnly);break
+    case 'home':await enter(walker.land,undefined,flat,true);persist();break
+    case 'confirm':
+      if(knownDialog==='reset'){progress.clear();journey.clear();records.clear();family.clear();void clearCardArchive().catch(()=>{});printEntry=undefined;journalEpoch=progress.data.epoch;await enter('river',undefined,flat,true);message('已回到江南渡口')}
+      break
+    default:panel(name)
+  }
+}
+const input=controls(game,{
+  allowed:enabled,zoom,
+  step(){if(enabled())step(performance.now())},
+  turn(dx,dy){if(!flat&&!trip?.passage){turningUntil=performance.now()+157;(trip||walker).turn(dx,dy);needsDraw=true;hideTips()}},
+  manual(){if(trip?.passage)settlePassage();taleOnArrival=pair=undefined;if(walker.target&&walker.target!==encounter?.pin)resumePin=walker.target;walker.cancel();hideTips();needsDraw=true},
+  tap(x,y){
+    if(trip?.passage)return
+    taleOnArrival=pair=undefined
+    if(trip){
+      if(trip.auto)void act('cancel')
+      else message(mobile.matches?'前推摇杆划船，后拉倒划':'按 W 前划，S 倒划，A 和 D 调整航线')
+      return
+    }
+    const target=flat?mapPoint(flatStage.querySelector<HTMLElement>('.atlas')!,x,y):view?.ground(x,y)
+    if(target&&walker.go(target)){resumePin=undefined;hideTips();needsDraw=true;updateHUD()}
+    else message('请点石板路、桥面或游览图上的地标',1700)
+  },
+  action:name=>{void act(name)}
+})
+// Let a thumb reach a HUD action before submitting another weather
+// frame. No changes to the stick, camera gestures or keyboard movement.
+game.addEventListener('pointerdown',event=>{
+  if(!sheet.open&&event.target instanceof Element&&event.target.closest('button'))view?.intent()
+},{capture:true,passive:true})
+game.addEventListener('click',event=>{
+  if(paused||!(event.target instanceof Element))return
+  const btn=event.target.closest<HTMLButtonElement>('button')
+  if(!btn||btn.disabled)return
+  const d=btn.dataset
+  if(d.do){void act(d.do);return}
+  if(rehearsal){
+    if(exhibit&&!loading&&!sheet.open&&(d.pin||d.go)===exhibit.pin.id)exhibit.activate()
+    return
+  }
+  if(d.ask&&knownDialog==='chat'){display('chat',streetTalk(walker.land,flat,progress,d.ask));return}
+  if(isTurn(d.turn)){decideNight(d.turn);return}
+  if(d.thought!==undefined){writeNight(thoughts[Number(d.thought)]||'');return}
+  if(loading)return
+  if(knownDialog==='themes'){
+    if(d.theme&&getTheme(d.theme)){display('themes',themePage(d.theme,progress,false,journey.active));return}
+    const pick=findPin(d.story||''),topic=getTheme(d.pair)
+    if(pick&&topic?.pins.some(id=>id===pick.id)){
+      if(journey.active)journey.pause()
+      walkTo(pick,true,{theme:topic,pin:pick.id,second:false})
+      return
+    }
+  }
+  if(d.peer&&pair&&knownDialog==='story'&&active?.id===pair.pin){
+    const peer=findPin(d.peer)
+    if(pair.second){
+      display('themes',themePage(pair.theme.id,progress,false,false,true))
+      pair=undefined
+    }else if(peer&&pair.theme.pins.some(id=>id===peer.id)&&peer.id!==pair.pin){
+      walkTo(peer,true,{theme:pair.theme,pin:peer.id,second:true})
+    }
+    return
+  }
+  if(d.object&&knownDialog==='story'&&active?.id===d.object&&!folio?.active()){
+    folio=openObject(sheet,active,progress.data.pier,walker.land===active.land?view:undefined,trip)
+    return
+  }
+  if(knownHour(d.light)&&knownDialog==='options'&&!trip){
+    hour=d.light;view?.setHour(hour);needsDraw=true
+    for(const b of sheet.querySelectorAll<HTMLElement>('[data-light]'))
+      b.setAttribute('aria-pressed',String(b.dataset.light===hour))
+    get('light-info').textContent=screen.lightNote(hour)+(saveHour(hour)?'':' · 仅本次生效')
+    return
+  }
+  if(knownQuality(d.quality)&&knownDialog==='options'){
+    quality=d.quality;view?.setQuality(quality);needsDraw=true
+    for(const b of sheet.querySelectorAll<HTMLElement>('[data-quality]'))
+      b.setAttribute('aria-pressed',String(b.dataset.quality===quality))
+    get('quality-info').textContent=screen.qualityNote(quality)+(remember(quality)?'':' · 仅本次生效')
+    return
+  }
+  if(d.photo){
+    display('photo',albumEntry);void showPrint(get('album-entry'),Number(d.photo));return
+  }
+  if(d.remove){display('reset',removePrompt(Number(d.remove)));return}
+  if(d.erase){
+    btn.disabled=true
+    void deletePhoto(Number(d.erase)).then(()=>{if(btn.isConnected)panel('album')}).catch(()=>{
+      btn.disabled=false;btn.textContent='重试移除'
+    })
+    return
+  }
+  if(isStudy(d.study)){openStudy(d.study);return}
+  if(d.land){if(d.land===walker.land)closeSheet();else void enter(d.land as Land);return}
+  if(d.card){card(d.card as Land);return}
+  if(d.journal){display('journal',screen.journal(d.journal as Land,progress,journey));return}
+  if(d.choice){reveal(Number(d.choice));return}
+  const item=findPin(d.pin||d.go||d.review||'')
+  if(!item)return
+  if(d.review)openTale(item,true)
+  else if(trip?.bell&&item.id==='bell')openTale(item)
+  else if(!trip&&(d.pin||!sheet.open&&flat)&&nearPin(walker.land,walker)?.id===item.id){
+    if(walker.route.length)walker.cancel()
+    if(readyToWrite()&&chronicle.pin===item.id)recordStep()
+    else openTale(item)
+  }else walkTo(item)
+})
+sheet.addEventListener('change',e=>{
+  if(!paused&&e.target instanceof HTMLSelectElement&&e.target.id==='archive')
+    previewImprint(sheet,journey,e.target.selectedIndex)
+  if(!paused&&e.target instanceof HTMLSelectElement&&e.target.id==='caption'&&exposure){
+    try{develop(sheet,exposure);collectState(placed.has(e.target.value))}catch{shotFailed()}
+  }
+})
+// Native close watchers can make a second cancel non-cancellable.
+// Navigate the open leaves on keydown so one Escape always goes up
+// one level. The outer dialog still uses its ordinary close behavior.
+sheet.addEventListener('keydown',e=>{
+  if(e.key!=='Escape'||e.defaultPrevented||e.isComposing||!folio?.active())return
+  e.preventDefault()
+  if(!paused&&!e.repeat)folio.back()
+})
+sheet.addEventListener('cancel',e=>{
+  if(!e.cancelable){closeSheet();return}
+  e.preventDefault()
+  if(paused)return
+  if(folio?.active())folio.back()
+  else closeSheet()
+})
+sheet.addEventListener('click',e=>{
+  if(paused||e.target!==sheet)return
+  const r=sheet.getBoundingClientRect()
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeSheet()
+})
+document.addEventListener('fullscreenchange',()=>{if(knownDialog==='options')panel('options');needsDraw=true})
+window.addEventListener('resize',()=>{
+  needsDraw=true
+  if(knownDialog==='chat'&&!document.hidden)paintTalk()
+})
+reduced.addEventListener('change',()=>{if(reduced.matches)settlePassage();needsDraw=true})
+window.addEventListener('pagehide',()=>{rememberBoat();persist(true);input.reset()})
+function otherTab(){
+  if(rehearsal)return
+  const change=progress.sync(),guideChanged=journey.sync()
+  const recordsChanged=records.sync(),familyChanged=family.sync()
+  const recordChanged=recordsChanged||familyChanged
+  const visiblePathChanged=opened===family?familyChanged:recordsChanged
+  const reset=change==='reset'||journalEpoch!==progress.data.epoch
+  if(guideChanged||reset)nightElsewhere=!!journey.night
+  journalEpoch=progress.data.epoch
+  if(loading)return
+  if(!reset&&visiblePathChanged&&knownDialog==='records'){pathConflict();return}
+  if(!recordChanged&&!reset&&!guideChanged&&(!change||change==='location'))return
+  if(reset){
+    lamplight.clear();printEntry=undefined
+    if(sheet.open&&knownDialog!=='album'&&!(knownDialog==='photo'&&sheet.querySelector('#album-entry')))closeSheet()
+    message('另一页已清空行记，留影仍在本机相册中。',3700)
+  }else if(knownDialog==='journey'&&(guideChanged||recordChanged)||knownDialog==='journal'&&change==='collection'){
+    // Refresh only a summary. Do not interrupt a reading, a draft or a camera.
+    const tab=sheet.querySelector<HTMLElement>('[data-journal][aria-pressed=true]')?.dataset.journal
+    if(tab==='river'||tab==='snow')display('journal',screen.journal(tab,progress,journey))
+    else panel(knownDialog)
+  }
+  markPins();updateHUD();needsDraw=true
+}
+window.addEventListener('storage',e=>{if(e.key===null||e.key===journalKey||e.key===family.key||e.key===records.key||e.key===journeyKey)otherTab()})
+window.addEventListener('pageshow',e=>{if(e.persisted)otherTab()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)rememberBoat();setPaused(paused)})
+if(window.parent!==window&&typeof IntersectionObserver!=='undefined'){
+  const watch=new IntersectionObserver(rows=>{
+    visible=rows[0].isIntersecting
+    if(!visible){input.reset();persist(true)}
+    setPaused(paused)
+  })
+  watch.observe(game)
+}
+// Sample at input edges too. A key may be pressed and released between two paints.
+function step(ms:number){
+  const dt=lastTime?Math.min(.38,Math.max(0,(ms-lastTime)/1000)):0
+  lastTime=ms
+  const {lateral,forward,sprint}=input.read(dt)
+  if(trip?.passage){
+    if(trip.passage.advance(dt)||reduced.matches||lateral||forward)settlePassage()
+    return true
+  }
+  if(trip){
+    if(!visiting())view?.resident?.actor.update(dt,walker,reduced.matches)
+    const animating=!!trip.auto||!!lateral||!!forward||Math.abs(trip.speed)>.001||trip.power>.01||
+      !trip.looking&&Math.abs(wrap(trip.forward-trip.yaw))>.002
+    for(let left=dt;left>0;left-=.042)sailStep(Math.min(.042,left),lateral,forward,sprint)
+    if(animating)needsDraw=true
+    return animating
+  }
+  let x=lateral,z=forward
+  if(flat){
+    x=lateral*Math.cos(walker.yaw)-forward*Math.sin(walker.yaw)
+    z=lateral*Math.sin(walker.yaw)+forward*Math.cos(walker.yaw)
+  }
+  const moving=walker.route.length>0||!!x||!!z||walker.speed>.025||walker.turning
+  let elapsed=dt
+  while(elapsed>0){
+    const delta=Math.min(elapsed,.069)
+    walker.update(delta,x,z,sprint)
+    if(moving&&!visiting())view?.resident?.actor.update(delta,walker,reduced.matches)
+    elapsed-=delta
+  }
+  if(approaching&&(approaching.route!==walker.route||!walker.route.length)){
+    const a=approaching
+    approaching=undefined
+    if(a.route===walker.route&&distance(walker,slip(a.pier))<.04)takeBoat(a.pier,!reduced.matches&&!flat)
+  }
+  if(moving)needsDraw=true
+  return moving
+}
+function loop(){
+  requestAnimationFrame(loop)
+  if(!enabled()){lastTime=0;return}
+  if(encounter){tryChat();if(!enabled())return}
+  if(taleOnArrival){arrivedForReading();if(!enabled())return}
+  const ms=performance.now(),moving=step(ms)
+  audio.update(walker.steps,trip)
+  const active=moving||ms<turningUntil||!lensScale.hidden
+  const settled=wasMoving&&!moving||renderingMotion&&!active
+  wasMoving=moving
+  const pending=view?.busy(ms)
+  if(pending&&!settled&&(active&&renderingMotion||!active&&!needsDraw))return
+  if(moving||settled||needsDraw||!lastDraw||view?.ambientDue(ms,ms-lastDraw)){
+    const frameTime=lastDraw?Math.min((ms-lastDraw)*.001,.34):0
+    lastDraw=ms
+    // The idle renderer can sleep for over a second on a constrained
+    // device. Do not play back an entire unseen walk in one painted step.
+    if(!moving&&!trip&&!visiting())view?.resident?.actor.update(Math.min(.18,frameTime),walker,reduced.matches)
+    const reframing=view?.settling()
+    renderingMotion=active
+    if(monitor&&device&&view)monitor.frame(walker.land,quality,device,active,
+      ()=>view!.draw(walker,frameTime,false,trip,progress.data.pier,active,visiting()))
+    else view?.draw(walker,frameTime,false,trip,progress.data.pier,active,visiting())
+    if(moving||settled||needsDraw||reframing)updateHUD()
+    else reproject?.()
+    needsDraw=false
+    if(settled||ms-lastSave>1800&&(moving||Math.abs((progress.data.saved[walker.land]?.yaw??-10)-walker.yaw)>.01)){
+      rememberBoat();persist();lastSave=ms
+    }
+  }
+}
+function launch(){
+  const backup=get('entry-retry')
+  if(!getComputedStyle(document.documentElement).getPropertyValue('--serif').trim()){
+    game.hidden=true
+    backup.querySelector('span')!.textContent='排版文件未能载入。请检查网络后'
+    return
+  }
+  // This link is present even when the entry itself or one of its static
+  // imports failed. Only retire it once a working loader has taken over.
+  backup.hidden=true
+  void enter(exhibit?.pin.land??initial,stop).then(()=>exhibit?.intro()).catch(()=>{
+    backup.hidden=false
+    backup.querySelector('span')!.textContent='本次载入中断，请检查网络后'
+  })
+  requestAnimationFrame(loop)
+}
+const measureChoice=params.get('measure')
+// No instrumentation, object counts or additional download for normal
+// sessions or embeds. Diagnostics are never required to enter the world.
+if(rehearsal){
+  // Do not initialize or mutate a player's journal when opening a local revision.
+  const requestedHash=location.hash
+  const id=requestedHash.startsWith('#draft=')?requestedHash.slice(7):''
+  window.addEventListener('hashchange',()=>{if(location.hash!==requestedHash)location.reload()})
+  void import('./curation/tour').then(({prepare})=>prepare(id,{
+    show(node){display('exhibit','');sheet.append(node)},
+    close:closeSheet,walker:()=>walker,flat:()=>flat,
+    walk:pin=>walkTo(pin),rewind:()=>{initHUD();updateHUD()},
+    cancel:()=>{void act('cancel')}
+  })).then(tour=>{if(tour){exhibit=tour;launch()}}).catch(()=>{
+    game.hidden=true
+    const backup=get('entry-retry')
+    backup.hidden=false;backup.dataset.local='true';backup.querySelector('span')!.textContent='试走模块载入中断，请检查网络后'
+  })
+}else if(measureChoice&&window.top===window&&['local','ios','android','desktop','simulation'].includes(measureChoice)){
+  void import('./measure').then(({measure})=>{monitor=measure(measureChoice)})
+    .catch(()=>message('测量模块未能载入，仍可正常游玩。')).finally(launch)
+}else launch()
