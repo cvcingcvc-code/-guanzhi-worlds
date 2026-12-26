@@ -142,15 +142,31 @@ kbd{font:500 12px/1.3 system-ui;letter-spacing:.1em;display:inline-block;padding
 .land-info small{font-size:14px}
 .itinerary{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(16px,3.2cqw,29px);align-items:center}
 .mapbox{display:grid;justify-items:center;width:100%}
-.atlas{width:100%;aspect-ratio:1;position:relative;overflow:hidden;background:#dad3ad;border-radius:9px;box-shadow:0 0 0 1px #92886b73}
-.atlas>svg{width:100%;height:100%;display:block}
-.atlas button{position:absolute;transform:translate(-50%,-50%);width:42px;height:42px;z-index:1}
-.atlas button:active{transform:translate(-50%,-50%) scale(.91)}
+.atlas{width:100%;aspect-ratio:1;position:relative;container-type:inline-size;background:#dad3ad;border-radius:9px;box-shadow:0 0 0 1px #92886b73}
+.atlas>svg{width:100%;height:100%;display:block;border-radius:inherit}
+.chart-lines{fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.chart-lines path{vector-effect:non-scaling-stroke}
+.guide-base{stroke:#ffefc9d9;stroke-width:3.3}
+.guide-ink{stroke:#59422d;stroke-width:1.25}
+.atlas button,.atlas button:active{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;z-index:1}
 .atlas-pin,.number{color:#fff5d7;font:600 16px var(--serif)}
-.atlas-pin:before{content:"";position:absolute;inset:4px;z-index:-1;box-shadow:0 1px 4px #3123119c;border-radius:50%;border:2px solid #ffefbb;background:#21483e}
-.atlas-pin.collected:before{background:var(--red)}
-.walker{position:absolute;pointer-events:none;display:block;width:17px;height:17px;box-shadow:0 0 0 2px white,0 0 0 7px #2c94da43,0 1px 6px #26343b84;background:#226aac;border-radius:50%;z-index:2}
-.walker:before{content:"";position:absolute;left:1px;top:-11px;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:12px solid #226aac}
+.atlas-pin{--seal:#21483e;letter-spacing:0}
+.atlas-pin.collected{--seal:var(--red)}
+.atlas-pin:before{content:"";position:absolute;inset:4px;z-index:-1;box-shadow:0 1px 4px #31231190;border-radius:50%;border:2px solid #ffefcf;background:var(--seal)}
+.atlas-pin:active:before{transform:scale(.92)}
+.map-spot{position:absolute;left:calc(50% + var(--dx));top:calc(50% + var(--dy));width:22px;height:22px;transform:translate(-50%,-50%)}
+.map-spot:after{content:"";position:absolute;inset:6px;background:var(--seal);border-radius:50%;border:1.8px solid #ffefd3;box-shadow:0 1px 3px #35211c85}
+.walker{position:absolute;pointer-events:none;display:block;width:15px;height:15px;background:#155894;box-shadow:0 0 0 2px #fff,0 1px 0 5px #225b9e39,0 1px 6px #26343b84;border-radius:50%;z-index:2}
+.walker:before{content:"";position:absolute;left:calc(50% - 6px);top:-8px;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:7px solid #155894;filter:drop-shadow(0 -1px 0 white)}
+@container (max-width:285px){
+  .atlas-pin:before{inset:7px}
+  .walker{width:12px;height:12px}
+  .walker:before{top:-7px}
+}
+@container (max-width:211px){
+  .atlas-pin:before{inset:9px}
+  .map-spot:after{inset:7px}
+}
 .map-legend{display:flex;gap:20px;justify-content:center;align-items:center;margin-top:11px}
 .map-legend span{font-size:13px;color:#605942;display:inline-flex;align-items:center;gap:5px}
 .map-legend span:before{content:"";width:10px;height:10px;border-radius:50%;background:#226aac}
@@ -268,8 +284,6 @@ details a svg{width:15px}
   .destination{aspect-ratio:auto;min-height:172px;padding:16px 19px}
   .land-info{gap:3px}.land-info strong{font-size:23px}
   .mapbox .atlas{width:min(100%,max(198px,calc(100dvh - 602px)),285px);min-width:198px}
-  .atlas-pin:before{inset:6px}.mapbox .walker{width:12px;height:12px}
-  .mapbox .walker:before{left:-1px;top:-8px}
   .map-row{min-height:53px;padding:7px 0;gap:10px}
   .map-row b,.journal-row b{font-size:16px}
   .map-row .number{width:26px;height:26px}
@@ -362,9 +376,6 @@ details a svg{width:15px}
 
 
 /* Preserve the number and letter when standing on a stop. */
-.walker.here{width:41px;height:41px;background:transparent;border:2px solid #2368a1;box-shadow:0 0 0 1px white}
-.mapbox .walker.here{width:34px;height:34px}
-.walker.here:before,.mapbox .walker.here:before{left:calc(50% - 7px);top:-11px}
 .world-select small{font-size:12px;letter-spacing:.04em}
 @media(max-width:410px){.world-select small{letter-spacing:0;font-size:11px}.world-select span{white-space:nowrap}}
 @media(max-width:375px){.world-select small{display:none}}
@@ -1533,4 +1544,45 @@ details a svg{width:15px}
 @media (max-width:365px){
   #sheet .timber-text p{font-size:15px;line-height:1.56}
   .timber-study header{height:54px}
+}
+/* The 5 destinations should remain in view as the phone turns.
+   Use the header for actions, so the list can still give context. */
+@media (max-height:560px) and (min-width:510px){
+  #sheet.sheet-atlas .pad{
+    display:grid;grid-template-columns:1fr 1.18fr;gap:8px clamp(14px,3cqw,29px);align-items:center;
+    padding:10px clamp(18px,3.6cqw,30px) 12px;
+    grid-template-areas:"title actions" "chart stops";
+  }
+  #sheet.sheet-atlas .eyebrow{display:none}
+  #sheet.sheet-atlas .atlas-heading{grid-area:title}
+  #sheet.sheet-atlas h2{margin:0;line-height:44px;font-size:clamp(22px,4cqw,28px)}
+  #sheet.sheet-atlas .theme-link{right:0}
+  .sheet-atlas .itinerary{display:contents}
+  .sheet-atlas .mapbox{grid-area:chart;align-self:start}
+  .sheet-atlas .mapbox .atlas{
+    width:min(100%,max(180px,min(91dvh - 103px,100dvh - 106px - env(safe-area-inset-top) - env(safe-area-inset-bottom))));
+    min-width:0;
+  }
+  .sheet-atlas .map-legend{margin-top:7px;gap:10px}
+  .sheet-atlas .map-legend span{font-size:12px}
+  .sheet-atlas .stop-list{grid-area:stops}
+  .sheet-atlas .stop-list .caption{margin:0 0 2px;line-height:1.4}
+  .sheet-atlas .map-row{min-height:clamp(45px,12.8dvh,61px);padding:2px 0;gap:10px}
+  .sheet-atlas .map-row b{font-size:16px;line-height:1.27}
+  .sheet-atlas .map-row small{line-height:1.38}
+  .sheet-atlas .close.circle{top:11px;margin-top:11px}
+  #sheet.sheet-atlas .foot-actions{grid-area:actions;justify-content:flex-end;gap:8px;flex-wrap:nowrap;margin:0 44px 0 0}
+  .sheet-atlas .foot-actions button{font-size:14px;padding:6px 10px;min-height:44px;white-space:nowrap}
+}
+@media (max-height:560px) and (min-width:510px) and (max-width:674px){
+  #sheet.sheet-atlas .foot-actions .secondary{padding-inline:7px}
+  .sheet-atlas .foot-actions svg{display:none}
+  .sheet-atlas .map-row{gap:6px}
+}
+
+@media (min-width:510px) and (max-height:345px){
+  #sheet.sheet-atlas .pad{padding-block:5px;row-gap:4px}
+  .sheet-atlas .close.circle{top:6px;margin-top:6px}
+  .sheet-atlas .map-row{min-height:44px;padding-block:1px}
+  .sheet-atlas .stop-list .caption{font-size:12px;line-height:1.27;margin:0}
 }

@@ -96,6 +96,7 @@
     "flask:walk": "node walk/tests/flask.mjs",
     "packing:walk": "node walk/tests/packing.mjs && node walk/tests/packed-view.mjs",
     "sockets:walk": "node walk/tests/sockets.mjs",
+    "cartography:walk": "node walk/tests/cartography.mjs",
     "lattice:walk": "node walk/tests/lattice.mjs",
     "brackets:walk": "node walk/tests/brackets.mjs",
     "timber-sight:walk": "node walk/tests/timber-sight.mjs",

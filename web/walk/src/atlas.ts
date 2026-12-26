@@ -55,17 +55,38 @@ function woodcut(land:Land){
   }
   return body
 }
+// Keep touch targets at fixed positions outside the roads, including
+// under a moving traveller. Leaders end at real walking destinations.
+// The chart is 500 units square. Its narrowest supported size is 176px.
+const labels:Record<string,[number,number]>={
+  boat:[43,405],tea:[43,275],bell:[43,143],canal:[457,102],rice:[457,341],
+  law:[464,402],drum:[464,270],terrace:[464,86],letter:[36,185],catkin:[36,365]
+}
 const cuts={river:woodcut('river'),snow:woodcut('snow')}
 export function atlas(land:Land,progress:Progress,play=false,trip?:Skiff){
   const dock=trip||docks[progress.data.pier]
+  const points=landmarks[land].map((p,i)=>{
+    const [x,y]=labels[p.id]
+    const tx=px(p.pos.x),ty=pz(p.pos.z)
+    const via=tx+Math.sign(x-tx)*Math.min(Math.abs(tx-x)*.4,Math.abs(ty-y))
+    const path=`M${x} ${y}H${via}L${tx} ${ty}`
+    const label=play?p.token:i+1
+    const collected=progress.has(p.id)
+    const style=`left:${x/5}%;top:${y/5}%;--dx:${(tx-x)/5}cqw;--dy:${(ty-y)/5}cqw`
+    return {
+      line:`<path d="${path}" class="guide-base"/><path d="${path}" class="guide-ink"/>`,
+      button:`<button class="atlas-pin ${collected?'collected':''}" type="button" aria-label="${label}，前往${p.name}，${collected?'已集印':'未阅'}" title="${p.name}" data-go="${p.id}" style="${style}">${label}<span class="map-spot" aria-hidden="true"></span></button>`
+    }
+  })
   return `<div class="atlas ${play?'play-atlas':''}" data-atlas="${land}" role="group" aria-label="${lands[land].label}游览图，点选地标前往">
     <svg viewBox="0 0 500 500" aria-hidden="true">
       ${cuts[land].replace('translate(215 361)','translate('+px(dock.x)+' '+pz(dock.z)+')')}
       <rect x="6" y="6" width="488" height="488" stroke="#f8e4af" fill="none" stroke-width="2"/>
       <path d="M36 24L46 66L36 58L26 66Z" fill="#6d2b1f"/><text x="29" y="85" font-size="16" fill="#432a19">北</text>
+      <g class="chart-lines">${points.map(p=>p.line).join('')}</g>
       <polyline class="trail" stroke-width="3.7" stroke="#af3826" stroke-dasharray="7 5" fill="none"/>
     </svg>
-    ${landmarks[land].map((p,i)=>`<button class="atlas-pin ${progress.has(p.id)?'collected':''}" type="button" aria-label="前往${p.name}" title="${p.name}" data-go="${p.id}" style="left:${px(p.pos.x)/5}%;top:${pz(p.pos.z)/5}%">${play?p.token:i+1}</button>`).join('')}
+    ${points.map(p=>p.button).join('')}
     <span class="walker" aria-label="你的位置"></span>
   </div>`
 }
@@ -73,7 +94,6 @@ export function mapPosition(el:HTMLElement,w:Walker,trip?:Skiff){
   const pos=trip||w
   if(trip)el.querySelector('.map-boat')?.setAttribute('transform',`translate(${px(pos.x)} ${pz(pos.z)}) rotate(${trip.course*180/Math.PI})`)
   const mark=el.querySelector<HTMLElement>('.walker')!
-  mark.classList.toggle('here',landmarks[w.land].some(pin=>Math.hypot(pin.pos.x-pos.x,pin.pos.z-pos.z)<3.53))
   mark.style.left=px(pos.x)/5+'%';mark.style.top=pz(pos.z)/5+'%'
   mark.style.transform=`translate(-50%,-50%) rotate(${pos.yaw}rad)`
   el.querySelector('.trail')!.setAttribute('points',[pos,...w.route].map(p=>px(p.x)+','+pz(p.z)).join(' '))
