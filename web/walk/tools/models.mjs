@@ -77,11 +77,21 @@ export async function cook(name,out){
     const input=new Uint32Array(m.geometry.index.array)
     const lit=m.material.emissive.getHex()!==0
     const moving=name==='boat'&&m.name.startsWith('07_')&&!m.name.endsWith('_6')
-    const fraction=lit?.8:name==='boat'?.18:.123
+    const stone=name==='bay'&&['stone','ashlar'].includes(m.material.name)
+    const metal=name==='bay'&&['bronze','gold'].includes(m.material.name)
+    const surface=moving?10:lit?2:stone?0:metal?8:1
+    const fraction=lit?.8:name==='boat'?.18:stone?.43:.123
     const sash=name==='bay'&&m.name.startsWith('03_')&&['wood','绛木'].includes(m.material.name)
       ?tracery(m,xyz,input):null
     const rest=sash?.rest??input
-    const [body]=MeshoptSimplifier.simplify(rest,xyz,3,Math.floor(rest.length*fraction/3)*3,.021,['Prune','Permissive'])
+    // The three thin metal hoops share a column axis with the wood.
+    // A looser error budget than their relief buries them in the post.
+    // Keep the source rings only for the near draw. At a distance the
+    // unbroken underlying lacquer remains visible instead of fragments.
+    const hoops=metal&&m.name.startsWith('02_')
+    const square=stone&&m.material.name==='ashlar'
+    const body=hoops||square?rest:MeshoptSimplifier.simplify(rest,xyz,3,
+      Math.floor(rest.length*fraction/3)*3,stone?.0038:.021,['Prune','Permissive'])[0]
     const ib=sash?[...body,...sash.close]:body
     const lookup=new Map()
     for(const id of ib){
@@ -92,14 +102,15 @@ export async function cook(name,out){
         lookup.set(id,vertices.length/4)
         vertices.push(...xyz.subarray(id*3,id*3+3),
           Math.min(255,Math.round(c.r*255)) | Math.min(255,Math.round(c.g*255))<<8 |
-          Math.min(255,Math.round(c.b*255))<<16 | ((moving?10:lit?2:1)<<24))
+          Math.min(255,Math.round(c.b*255))<<16 | (surface<<24))
       }
       indices.push(lookup.get(id))
     }
     // A second index range shares all positions, paint and baked illumination.
     // Simplify parts individually so a dark rail cannot collapse into a lantern.
+    if(hoops)return
     const target=Math.max(12,Math.floor(body.length*(moving?.42:.16)/3)*3)
-    const distant=lit||body.length<=target?body:MeshoptSimplifier.simplify(body,xyz,3,target,.073,['Prune','Permissive'])[0]
+    const distant=lit||square||body.length<=target?body:MeshoptSimplifier.simplify(body,xyz,3,target,.073,['Prune','Permissive'])[0]
     const base=distant.length?distant:body
     for(const id of sash?[...base,...sash.far]:base){
       const index=lookup.get(id)

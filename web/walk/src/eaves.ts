@@ -1,4 +1,4 @@
-import {Kit,type V,wood,copper,tint} from './kit'
+import {Kit,type V,wood,stone,copper,tint} from './kit'
 import {pad,crossarm} from './cantilever'
 
 type RoofPoint=(u:number,t:number,dy?:number)=>V
@@ -61,6 +61,10 @@ export function gateway(k:Kit){
   k.box(0,6.159,1.154,6.84,.104,.914,ink,wood)
   k.box(0,6.069,1.65,6.77,.039,.048,ochre,copper)
   for(const sign of [-1,1]){
+    // Tie the .827 scale study's sill (x=±2.556) into the wings
+    // (x=±3.19). This return runs down to the podium, over its edge.
+    k.box(sign*2.871,.108,-1.982,.706,.27,1.479,0x999690,stone)
+    k.box(sign*2.871,3.133,-2.197,.706,5.793,1.094,0x581918,wood)
     k.box(sign*2.982,4.605,-1.27,.554,3.08,1.613,vermilion,wood)
     k.box(sign*1.196,5.87,1.463,.152,.332,.17,0x7a3320,wood)
     k.box(sign*1.552,5.832,1.044,.171,.164,.253,0x902d1d,wood)
