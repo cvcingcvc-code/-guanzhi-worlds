@@ -1,4 +1,5 @@
-import {BufferGeometry,BufferAttribute,Frustum,Matrix4,type PerspectiveCamera,Float32BufferAttribute,Uint8BufferAttribute,Mesh,Group,Material,Vector3} from 'three'
+import {BufferGeometry,BufferAttribute,Frustum,Matrix4,type PerspectiveCamera,Mesh,Group,Material,Vector3} from 'three'
+import {frameMesh} from './mesh-frame'
 import {TAU,clamp} from './places'
 import type {ModelSource} from './assets'
 export type V=[number,number,number]
@@ -254,12 +255,13 @@ export class Kit {
     const far=solid.length,mid=far+trim.length,all=mid+fine.length
     if(!all)return
     const g=new BufferGeometry()
-    g.setAttribute('position',new Float32BufferAttribute(this.pos,3))
-    g.setAttribute('ink',new Uint8BufferAttribute(this.ink,4,true))
+    const vertices=new Float32Array(this.pos)
+    g.setAttribute('position',new BufferAttribute(vertices,3))
+    g.setAttribute('ink',new BufferAttribute(new Uint8Array(this.ink),4,true))
     const index=this.pos.length/3>=65535?new Uint32Array(all):new Uint16Array(all)
     index.set(solid);index.set(trim,far);index.set(fine,mid)
     g.setIndex(new BufferAttribute(index,1))
-    g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere()
+    frameMesh(g,vertices,index)
     const mesh=new Mesh(g,this.material)
     this.group.add(mesh);this.batches.push({mesh,mid,far,all,level:2})
     this.pos=[];this.layers=[[],[],[]];this.ink=[]
@@ -275,11 +277,10 @@ export function studyModel({bytes,n,indices,offset,full}:ModelSource,material:Ma
     for(let j=0;j<4;j++)ink[i*4+j]=dv.getUint8(p+6+j)
   }
   const g=new BufferGeometry()
-  g.setAttribute('position',new Float32BufferAttribute(xyz,3))
-  g.setAttribute('ink',new Uint8BufferAttribute(ink,4,true))
-  g.setIndex(new BufferAttribute(indices.subarray(0,full),1))
-  g.computeVertexNormals()
-  if(indices.length>full)g.setIndex(new BufferAttribute(indices,1))
+  g.setAttribute('position',new BufferAttribute(xyz,3))
+  g.setAttribute('ink',new BufferAttribute(ink,4,true))
+  frameMesh(g,xyz,indices.subarray(0,full))
+  g.setIndex(new BufferAttribute(indices,1))
   g.setDrawRange(0,full)
   return new Mesh(g,material)
 }

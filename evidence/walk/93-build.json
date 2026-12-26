@@ -1,0 +1,582 @@
+{
+  "engine": "156.0.8078.79",
+  "width": 390,
+  "height": 844,
+  "quality": "auto",
+  "method": "costs:walk, milliseconds, readback includes GPU synchronisation",
+  "identicalJpegs": [
+    {
+      "image": "0-bridge.jpg",
+      "original": "585ec12182c442a6df03c590201e25f2e441015195a4bc0879bf2a8527b2d44a",
+      "optimized": "585ec12182c442a6df03c590201e25f2e441015195a4bc0879bf2a8527b2d44a"
+    },
+    {
+      "image": "0-first.jpg",
+      "original": "2964f5a46c18147ee28ef41a10898a6d4902fdb3f398ddc982c7b5164e1b12da",
+      "optimized": "2964f5a46c18147ee28ef41a10898a6d4902fdb3f398ddc982c7b5164e1b12da"
+    },
+    {
+      "image": "0-motion5.jpg",
+      "original": "0604ae2eab7d0d61397d9fd763bd83760efbc94b53a7eac835534c879f174f18",
+      "optimized": "0604ae2eab7d0d61397d9fd763bd83760efbc94b53a7eac835534c879f174f18"
+    },
+    {
+      "image": "0-rest.jpg",
+      "original": "8592f7a205a50c206dfc90aeffdbf62b25daa3831b12d3ce8d73b74e0a9b51af",
+      "optimized": "8592f7a205a50c206dfc90aeffdbf62b25daa3831b12d3ce8d73b74e0a9b51af"
+    },
+    {
+      "image": "1-first.jpg",
+      "original": "ac9369117441b778635f9c4132a49a6871725db22f4b4fa77f5c78c36d25effa",
+      "optimized": "ac9369117441b778635f9c4132a49a6871725db22f4b4fa77f5c78c36d25effa"
+    },
+    {
+      "image": "1-motion5.jpg",
+      "original": "b3c9eedea19a18a1515defb84187599ce662250b48f32cb2839c5c7a28396f37",
+      "optimized": "b3c9eedea19a18a1515defb84187599ce662250b48f32cb2839c5c7a28396f37"
+    },
+    {
+      "image": "1-rest.jpg",
+      "original": "07ccdd7127afa72fd4952db350a59e868dbac915ee5ac4895ea376b21d83bdff",
+      "optimized": "07ccdd7127afa72fd4952db350a59e868dbac915ee5ac4895ea376b21d83bdff"
+    },
+    {
+      "image": "2-bridge.jpg",
+      "original": "585ec12182c442a6df03c590201e25f2e441015195a4bc0879bf2a8527b2d44a",
+      "optimized": "585ec12182c442a6df03c590201e25f2e441015195a4bc0879bf2a8527b2d44a"
+    },
+    {
+      "image": "2-first.jpg",
+      "original": "2964f5a46c18147ee28ef41a10898a6d4902fdb3f398ddc982c7b5164e1b12da",
+      "optimized": "2964f5a46c18147ee28ef41a10898a6d4902fdb3f398ddc982c7b5164e1b12da"
+    },
+    {
+      "image": "2-motion5.jpg",
+      "original": "0604ae2eab7d0d61397d9fd763bd83760efbc94b53a7eac835534c879f174f18",
+      "optimized": "0604ae2eab7d0d61397d9fd763bd83760efbc94b53a7eac835534c879f174f18"
+    },
+    {
+      "image": "2-rest.jpg",
+      "original": "8592f7a205a50c206dfc90aeffdbf62b25daa3831b12d3ce8d73b74e0a9b51af",
+      "optimized": "8592f7a205a50c206dfc90aeffdbf62b25daa3831b12d3ce8d73b74e0a9b51af"
+    }
+  ],
+  "runs": [
+    {
+      "variant": "reference",
+      "samples": [
+        {
+          "land": "river",
+          "batches": 82,
+          "release": 0.1,
+          "setup": 257.5,
+          "model": 38.2,
+          "mesh": 96.6,
+          "construct": 354,
+          "firstReadback": 1219.6,
+          "passes": [
+            {
+              "name": "shadow",
+              "phase": "first",
+              "ms": 38.1,
+              "materials": 1,
+              "calls": 63,
+              "triangles": 186238
+            },
+            {
+              "name": "reflection",
+              "phase": "first",
+              "ms": 149.5,
+              "materials": 22,
+              "calls": 64,
+              "triangles": 65666
+            },
+            {
+              "name": "screen",
+              "phase": "first",
+              "ms": 108.3,
+              "materials": 24,
+              "calls": 70,
+              "triangles": 113868
+            },
+            {
+              "name": "screen",
+              "phase": "motion5",
+              "ms": 1.7,
+              "materials": 15,
+              "calls": 57,
+              "triangles": 65901
+            }
+          ]
+        },
+        {
+          "land": "snow",
+          "batches": 70,
+          "release": 3.1,
+          "setup": 257.5,
+          "model": 23.9,
+          "mesh": 122.4,
+          "construct": 354.7,
+          "firstReadback": 687.5,
+          "passes": [
+            {
+              "name": "shadow",
+              "phase": "first",
+              "ms": 57.7,
+              "materials": 1,
+              "calls": 54,
+              "triangles": 213147
+            },
+            {
+              "name": "screen",
+              "phase": "first",
+              "ms": 91,
+              "materials": 20,
+              "calls": 61,
+              "triangles": 87193
+            },
+            {
+              "name": "screen",
+              "phase": "motion5",
+              "ms": 0.9,
+              "materials": 18,
+              "calls": 61,
+              "triangles": 80568
+            }
+          ]
+        },
+        {
+          "land": "river",
+          "batches": 82,
+          "release": 3,
+          "setup": 257.5,
+          "model": 0,
+          "mesh": 76.3,
+          "construct": 196.3,
+          "firstReadback": 1066.8,
+          "passes": [
+            {
+              "name": "shadow",
+              "phase": "first",
+              "ms": 17.6,
+              "materials": 1,
+              "calls": 63,
+              "triangles": 186238
+            },
+            {
+              "name": "reflection",
+              "phase": "first",
+              "ms": 74.8,
+              "materials": 22,
+              "calls": 64,
+              "triangles": 65666
+            },
+            {
+              "name": "screen",
+              "phase": "first",
+              "ms": 90.2,
+              "materials": 24,
+              "calls": 70,
+              "triangles": 113868
+            },
+            {
+              "name": "screen",
+              "phase": "motion5",
+              "ms": 0.7,
+              "materials": 15,
+              "calls": 57,
+              "triangles": 65901
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "direct normals",
+      "samples": [
+        {
+          "land": "river",
+          "batches": 82,
+          "release": 0.1,
+          "setup": 353.4,
+          "model": 27.4,
+          "mesh": 48.5,
+          "construct": 304.2,
+          "firstReadback": 1235.2,
+          "passes": [
+            {
+              "name": "shadow",
+              "phase": "first",
+              "ms": 39.7,
+              "materials": 1,
+              "calls": 63,
+              "triangles": 186238
+            },
+            {
+              "name": "reflection",
+              "phase": "first",
+              "ms": 138.9,
+              "materials": 22,
+              "calls": 64,
+              "triangles": 65666
+            },
+            {
+              "name": "screen",
+              "phase": "first",
+              "ms": 113.2,
+              "materials": 24,
+              "calls": 70,
+              "triangles": 113868
+            },
+            {
+              "name": "screen",
+              "phase": "motion5",
+              "ms": 1.1,
+              "materials": 15,
+              "calls": 57,
+              "triangles": 65901
+            }
+          ]
+        },
+        {
+          "land": "snow",
+          "batches": 70,
+          "release": 3.2,
+          "setup": 353.4,
+          "model": 27.1,
+          "mesh": 49.8,
+          "construct": 203.5,
+          "firstReadback": 713.2,
+          "passes": [
+            {
+              "name": "shadow",
+              "phase": "first",
+              "ms": 52.8,
+              "materials": 1,
+              "calls": 54,
+              "triangles": 213147
+            },
+            {
+              "name": "screen",
+              "phase": "first",
+              "ms": 92.7,
+              "materials": 20,
+              "calls": 61,
+              "triangles": 87193
+            },
+            {
+              "name": "screen",
+              "phase": "motion5",
+              "ms": 0.8,
+              "materials": 18,
+              "calls": 61,
+              "triangles": 80568
+            }
+          ]
+        },
+        {
+          "land": "river",
+          "batches": 82,
+          "release": 1,
+          "setup": 353.4,
+          "model": 0,
+          "mesh": 78.4,
+          "construct": 196,
+          "firstReadback": 1124.2,
+          "passes": [
+            {
+              "name": "shadow",
+              "phase": "first",
+              "ms": 38.8,
+              "materials": 1,
+              "calls": 63,
+              "triangles": 186238
+            },
+            {
+              "name": "reflection",
+              "phase": "first",
+              "ms": 79.7,
+              "materials": 22,
+              "calls": 64,
+              "triangles": 65666
+            },
+            {
+              "name": "screen",
+              "phase": "first",
+              "ms": 133.3,
+              "materials": 24,
+              "calls": 70,
+              "triangles": 113868
+            },
+            {
+              "name": "screen",
+              "phase": "motion5",
+              "ms": 0.7,
+              "materials": 15,
+              "calls": 57,
+              "triangles": 65901
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "direct normals",
+      "samples": [
+        {
+          "land": "river",
+          "batches": 82,
+          "release": 0,
+          "setup": 349.6,
+          "model": 27.5,
+          "mesh": 49.9,
+          "construct": 263.4,
+          "firstReadback": 1329.7,
+          "passes": [
+            {
+              "name": "shadow",
+              "phase": "first",
+              "ms": 32,
+              "materials": 1,
+              "calls": 63,
+              "triangles": 186238
+            },
+            {
+              "name": "reflection",
+              "phase": "first",
+              "ms": 94.6,
+              "materials": 22,
+              "calls": 64,
+              "triangles": 65666
+            },
+            {
+              "name": "screen",
+              "phase": "first",
+              "ms": 103.1,
+              "materials": 24,
+              "calls": 70,
+              "triangles": 113868
+            },
+            {
+              "name": "screen",
+              "phase": "motion5",
+              "ms": 1.1,
+              "materials": 15,
+              "calls": 57,
+              "triangles": 65901
+            }
+          ]
+        },
+        {
+          "land": "snow",
+          "batches": 70,
+          "release": 8,
+          "setup": 349.6,
+          "model": 17.9,
+          "mesh": 42.7,
+          "construct": 187,
+          "firstReadback": 733.3,
+          "passes": [
+            {
+              "name": "shadow",
+              "phase": "first",
+              "ms": 87.8,
+              "materials": 1,
+              "calls": 54,
+              "triangles": 213147
+            },
+            {
+              "name": "screen",
+              "phase": "first",
+              "ms": 91.3,
+              "materials": 20,
+              "calls": 61,
+              "triangles": 87193
+            },
+            {
+              "name": "screen",
+              "phase": "motion5",
+              "ms": 0.8,
+              "materials": 18,
+              "calls": 61,
+              "triangles": 80568
+            }
+          ]
+        },
+        {
+          "land": "river",
+          "batches": 82,
+          "release": 0.9,
+          "setup": 349.6,
+          "model": 0,
+          "mesh": 48.5,
+          "construct": 146.5,
+          "firstReadback": 1137.4,
+          "passes": [
+            {
+              "name": "shadow",
+              "phase": "first",
+              "ms": 35.7,
+              "materials": 1,
+              "calls": 63,
+              "triangles": 186238
+            },
+            {
+              "name": "reflection",
+              "phase": "first",
+              "ms": 77.5,
+              "materials": 22,
+              "calls": 64,
+              "triangles": 65666
+            },
+            {
+              "name": "screen",
+              "phase": "first",
+              "ms": 106.5,
+              "materials": 24,
+              "calls": 70,
+              "triangles": 113868
+            },
+            {
+              "name": "screen",
+              "phase": "motion5",
+              "ms": 0.7,
+              "materials": 15,
+              "calls": 57,
+              "triangles": 65901
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "reference",
+      "samples": [
+        {
+          "land": "river",
+          "batches": 82,
+          "release": 0,
+          "setup": 278.3,
+          "model": 96.7,
+          "mesh": 80.9,
+          "construct": 298.7,
+          "firstReadback": 1504.3,
+          "passes": [
+            {
+              "name": "shadow",
+              "phase": "first",
+              "ms": 55.2,
+              "materials": 1,
+              "calls": 63,
+              "triangles": 186238
+            },
+            {
+              "name": "reflection",
+              "phase": "first",
+              "ms": 106.9,
+              "materials": 22,
+              "calls": 64,
+              "triangles": 65666
+            },
+            {
+              "name": "screen",
+              "phase": "first",
+              "ms": 140.8,
+              "materials": 24,
+              "calls": 70,
+              "triangles": 113868
+            },
+            {
+              "name": "screen",
+              "phase": "motion5",
+              "ms": 0.6,
+              "materials": 15,
+              "calls": 57,
+              "triangles": 65901
+            }
+          ]
+        },
+        {
+          "land": "snow",
+          "batches": 70,
+          "release": 2.2,
+          "setup": 278.3,
+          "model": 21.2,
+          "mesh": 101.3,
+          "construct": 323.6,
+          "firstReadback": 930,
+          "passes": [
+            {
+              "name": "shadow",
+              "phase": "first",
+              "ms": 60.2,
+              "materials": 1,
+              "calls": 54,
+              "triangles": 213147
+            },
+            {
+              "name": "screen",
+              "phase": "first",
+              "ms": 124.2,
+              "materials": 20,
+              "calls": 61,
+              "triangles": 87193
+            },
+            {
+              "name": "screen",
+              "phase": "motion5",
+              "ms": 0.8,
+              "materials": 18,
+              "calls": 61,
+              "triangles": 80568
+            }
+          ]
+        },
+        {
+          "land": "river",
+          "batches": 82,
+          "release": 1.4,
+          "setup": 278.3,
+          "model": 0,
+          "mesh": 85.5,
+          "construct": 251.4,
+          "firstReadback": 1205.6,
+          "passes": [
+            {
+              "name": "shadow",
+              "phase": "first",
+              "ms": 23.3,
+              "materials": 1,
+              "calls": 63,
+              "triangles": 186238
+            },
+            {
+              "name": "reflection",
+              "phase": "first",
+              "ms": 76.9,
+              "materials": 22,
+              "calls": 64,
+              "triangles": 65666
+            },
+            {
+              "name": "screen",
+              "phase": "first",
+              "ms": 132.8,
+              "materials": 24,
+              "calls": 70,
+              "triangles": 113868
+            },
+            {
+              "name": "screen",
+              "phase": "motion5",
+              "ms": 1,
+              "materials": 15,
+              "calls": 57,
+              "triangles": 65901
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
