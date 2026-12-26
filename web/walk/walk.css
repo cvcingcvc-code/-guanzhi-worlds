@@ -1678,3 +1678,11 @@ details a svg{width:15px}
   .personal-turn{padding:7px 12px}
   #thought-status:empty{display:none}
 }
+
+#edition .share-thought{min-height:44px;display:flex;align-items:center;gap:10px;cursor:pointer;font-size:15px;color:#234039}
+.share-thought input{width:19px;height:19px;accent-color:#17483f}
+.reflection #verse{margin-bottom:4px}
+@media(max-width:620px) and (min-height:490px){
+  #edition .reflection .photo-paper img{max-height:max(160px,calc(93dvh - 323px))}
+  .reflection .proof-actions{margin-top:5px}
+}

@@ -57,6 +57,18 @@ assert(b.alight());assert(b.choose('return'));assert(b.compare());assert(b.refle
 assert.equal(b.echo.turn,'return')
 assert(b.echo.paper)
 assert.equal(b.impression('line12').turn,'wait')
+assert(b.listen('silent',true));assert(b.read('bell',1,true));assert(b.read('catkin',0,false))
+p.completeStudy('catkin','line12');assert(b.finish('line12'));reload()
+assert.deepEqual(b.lines,['line12'])
+assert.deepEqual(b.editions.map(w=>w.memory.turn),['return','wait'])
+assert(b.finish('line12',true));reload()
+assert.equal(b.editions.length,2)
+const current=JSON.parse(rows.get(key))
+const {works,...old}=current
+rows.set(key,JSON.stringify({...old,imprints:[{...works[0].memory,verse:'line12'}]}));reload()
+assert.equal(b.impression('line12').turn,'return')
+rows.set(key,JSON.stringify({...old,works:[{verse:'line12',memory:{turn:'__proto__',thought:'x'}},{verse:'ink:<x>',memory:works[0].memory}]}));reload()
+assert.deepEqual(b.editions,[{verse:'line12'}])
 // A reset made in another tab must invalidate an active episode and old imprints.
 const newPage=new Progress()
 newPage.clear()

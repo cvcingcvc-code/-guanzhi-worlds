@@ -8,7 +8,26 @@ export const stops=['boat','bell','catkin'] as const
 export type Hearing='sound'|'silent'
 const stages=['boat','board','bell','catkin','verse','finished'] as const
 export type Stage=typeof stages[number]
-type Log={phase?:Stage;paused?:boolean;heard?:Hearing;verse?:string;lines:string[];night?:PassageNote;echo?:Memory;imprints?:(Memory&{verse:string})[]}
+export type Edition={verse:string;memory?:Memory}
+function editions(rows:unknown[],lines:readonly string[]):Edition[]{
+  const available=new Set(lines),seen=new Set<string>(),bound=new Set<string>()
+  const result:Edition[]=[]
+  for(const raw of rows){
+    if(!raw||typeof raw!=='object')continue
+    const row=raw as Edition
+    if(!available.has(row.verse))continue
+    const echo=memory(row.memory)
+    if(row.memory!==undefined&&!echo)continue
+    const page=echo?{verse:row.verse,memory:echo}:{verse:row.verse}
+    const key=JSON.stringify(page)
+    if(seen.has(key))continue
+    seen.add(key);bound.add(row.verse)
+    result.push(page)
+  }
+  for(const verse of lines)if(!bound.has(verse))result.push({verse})
+  return result
+}
+type Log={phase?:Stage;paused?:boolean;heard?:Hearing;verse?:string;lines:string[];night?:PassageNote;echo?:Memory;works?:Edition[]}
 export const journeyKey='guanzhi.walk.snow-bell.v1'
 
 /** A stamp records a single reading. The curated route needs a second, independent
@@ -29,6 +48,7 @@ export class SnowBell {
     if(this.previous===value&&this.epoch===progress.data.epoch)return false
     const changed=this.previous!==undefined
     const earlier=this.epoch===progress.data.epoch?this.state.lines:[]
+    const archive=this.epoch===progress.data.epoch?this.editions:[]
     this.previous=value
     this.epoch=progress.data.epoch
     this.local=progress.local
@@ -42,10 +62,11 @@ export class SnowBell {
         const lines:string[]=Array.isArray(raw.lines)?raw.lines.filter(isLine):[]
         if(progress.data.studied.includes('catkin')&&stops.every(id=>progress.has(id)))
           this.state.lines=Array.from(new Set([...lines,...earlier]))
-        if(Array.isArray(raw.imprints))this.state.imprints=raw.imprints.flatMap((row:unknown)=>{
-          const echo=memory(row),verse=(row as {verse?:string})?.verse
-          return echo&&verse&&this.state.lines.includes(verse)?[{...echo,verse}]:[]
-        }).slice(0,this.state.lines.length)
+        // Read both older verse-only journals and the first snow-night
+        // edition. One line may legitimately accompany several choices.
+        const saved=Array.isArray(raw.works)?raw.works:Array.isArray(raw.imprints)?
+          raw.imprints.map((row:{verse:string})=>({verse:row?.verse,memory:row})):[]
+        this.state.works=editions([...saved,...archive],this.state.lines)
         const pos=stages.indexOf(raw.phase)
         if(pos<0)return changed
         if(pos>=1&&!progress.has('boat'))return changed
@@ -69,7 +90,8 @@ export class SnowBell {
   get phase(){return this.state.phase}
   get night(){return this.state.night}
   get echo(){return this.state.echo}
-  impression(verse:string){return this.state.imprints?.find(row=>row.verse===verse)}
+  get editions():readonly Edition[]{return this.state.works||[]}
+  impression(verse:string){return this.editions.find(row=>row.verse===verse)?.memory}
   embark(paper:boolean){
     this.sync()
     if(this.night||this.phase&&this.phase!=='boat'&&this.phase!=='finished')return false
@@ -150,7 +172,7 @@ export class SnowBell {
   }
   start(){
     this.sync()
-    if(!this.phase||this.phase==='finished')this.state={phase:'boat',lines:this.state.lines,imprints:this.state.imprints}
+    if(!this.phase||this.phase==='finished')this.state={phase:'boat',lines:this.state.lines,works:this.state.works}
     this.state.paused=false
     this.save()
   }
@@ -192,9 +214,8 @@ export class SnowBell {
       !this.progress.data.studied.includes('catkin'))return false
     this.state.phase='finished'
     this.state.verse=verse
-    const previous=this.state.imprints?.filter(e=>e.verse!==verse)||[]
-    this.state.imprints=this.echo?[{...this.echo,verse},...previous]:previous
     this.state.lines=[verse,...this.state.lines.filter(id=>id!==verse)]
+    this.state.works=editions([{verse,memory:this.echo},...this.editions],this.state.lines)
     return this.save()
   }
 }

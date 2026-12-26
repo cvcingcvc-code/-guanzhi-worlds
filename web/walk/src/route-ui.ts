@@ -1,3 +1,4 @@
+import {responses} from './night'
 import {icon} from './icons'
 import {memoryNote,stageName,cue as bellCue} from './night-ui'
 import {findPin} from './places'
@@ -24,13 +25,19 @@ export function routeLink(book:SnowBell){
   return `<button class="route-link" data-do="journey" aria-label="${text} · ${routeTitle}">${icon('route')}${text}</button>`
 }
 
+export function previewImprint(root:HTMLElement,book:SnowBell,index:number){
+  const holder=root.querySelector<HTMLElement>('[data-archive-note]')
+  const item=book.editions[index]
+  if(holder&&item)holder.innerHTML=item.memory?memoryNote(item.memory):''
+}
+
 function anthology(book:SnowBell){
   if(!book.lines.length)return ''
   const completed=book.phase==='finished'
-  if(completed&&book.lines.length===1&&book.verse)return `<div class="own-line"><small>照雪梅　·　我的当代拟句</small><strong>${line(book.verse)}</strong></div>`
+  if(completed&&book.editions.length===1&&book.verse)return `<div class="own-line"><small>照雪梅　·　我的当代拟句</small><strong>${line(book.verse)}</strong></div>`
   return `<div class="own-line anthology">
-    <label for="archive">${completed?'选择入笺的题句':'往期三站题句'} · 共 ${book.lines.length} 句</label>
-    <div><select id="archive">${book.lines.map((v,i)=>`<option value="${i}"${v===book.verse?' selected':''}>${line(v)} · ${isInk(v)?'自题':'选配'}</option>`).join('')}</select>
+    <label for="archive">${completed?'选择入笺的题句':'往期三站题句'} · 共 ${book.editions.length} 篇</label>
+    <div><select id="archive">${book.editions.map(({verse:v,memory:m},i)=>`<option value="${i}">${line(v)} · ${isInk(v)?'自题':'选配'}${m?' · '+responses[m.turn].name+' · '+(i+1):''}</option>`).join('')}</select>
     ${completed?'':'<button data-do="edition" class="secondary">制笺</button>'}</div>
   </div>`
 }
@@ -60,7 +67,7 @@ export function routeSheet(book:SnowBell,flat:boolean){
           </li>`
         }).join('')}
       </ol>
-      ${book.echo?memoryNote(book.echo):''}
+      <div${complete?' data-archive-note':''}>${book.echo?memoryNote(book.echo):''}</div>
       ${complete?anthology(book):''}
       ${flat?'<p class="guide-support">本次为游览图与文字体验，未进行三维取景。</p>':''}
       ${!book.local?'<p class="guide-support" role="status">暂时无法保存，离开本页会失去本次跟游进度。</p>':''}
@@ -70,7 +77,7 @@ export function routeSheet(book:SnowBell,flat:boolean){
         `<button class="secondary" data-do="${book.active?'roam':'close'}">${book.active?'暂停跟游':'自由漫游'}</button>
         <button class="primary" data-do="follow">${action} ${icon('route')}</button>`}
       </div>
-      ${complete?'':anthology(book)}
+      ${complete?'':anthology(book)+(book.editions.length?' <div data-archive-note></div>':'')}
       <p class="caption">${complete?'再次启程将保留印章和题句。点右上角可回到游境。':'随时可停下自由走，从行记继续跟游。进度只存在本机。'}</p>
     </div>
   </article>`

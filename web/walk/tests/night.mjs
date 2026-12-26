@@ -1,6 +1,6 @@
 import {launch,local,diagnostics} from '../../tests/serve.mjs'
 import {fileURLToPath} from 'node:url'
-import {mkdir,writeFile} from 'node:fs/promises'
+import {mkdir,writeFile,readFile} from 'node:fs/promises'
 import {resolve} from 'node:path'
 import assert from 'node:assert/strict'
 const out=resolve(process.env.OUT||'.artifacts/walk/night')
@@ -14,6 +14,15 @@ const record=[]
 try{
   const context=await browser.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch,reducedMotion:process.env.ANIMATE?'no-preference':'reduce',deviceScaleFactor:Number(process.env.DPR||1)})
   const page=await context.newPage()
+  if(process.env.FULL)await page.addInitScript(()=>{
+    const proto=CanvasRenderingContext2D.prototype
+    const draw=proto.fillText
+    globalThis.printed=[]
+    proto.fillText=function(...args){
+      if(this.canvas.width===1080&&this.canvas.height===1536)globalThis.printed.push(args[0])
+      return draw.apply(this,args)
+    }
+  })
   const errors=diagnostics(page),tap=id=>touch?page.tap(id):page.click(id)
   page.setDefaultTimeout(50000)
   const wait=id=>page.waitForSelector(id)
@@ -210,6 +219,67 @@ try{
     await journal()
     assert.equal((await night()).echo.turn,paths.at(-1))
     await capture('14-reopen')
+    if(process.env.FULL){
+      const {verifyEdition}=await import('./press.mjs')
+      await tap('#sheet[open] [data-do=follow]')
+      await wait('#game[data-scene="snow"][data-near=catkin]')
+      await settle()
+      await tap('#act')
+      await tap('[data-choice="0"]')
+      await tap('#sheet .study-entry[data-study=catkin]')
+      await wait('.poetry:not([data-mode=loading])')
+      await tap('[data-wind=salt]');assert(await page.isDisabled('[data-wind=write]'))
+      await tap('[data-wind=tuft]');await tap('[data-wind=write]')
+      await tap('[data-piece="02"]');await tap('[data-piece="11"]')
+      await tap('[data-wind=save]');await wait('.finished')
+      await tap('[data-wind=picture]');await wait('.route-page[data-step=finished]')
+      assert.equal((await night()).works[0].memory.turn,paths.at(-1))
+      assert.equal((await night()).works[0].verse,'line21')
+      assert.equal(await page.locator('.route-page .passed').count(),3)
+      await capture('15-finished')
+      const expected=(await night()).works[0].memory
+      await tap('[data-do=edition]');await wait('#edition img')
+      const printed=await page.evaluate(()=>globalThis.printed.join(''))
+      for(const phrase of [expected.thought,'我选了'+names[expected.turn],'吾本乘兴而行，兴尽而返，何必见戴？','《世说新语·任诞》','乌篷渡','听雨桥','照雪梅','当代拟句'])
+        assert(printed.includes(phrase),phrase)
+      const photo=await page.getAttribute('#keep','href')
+      await page.evaluate(()=>globalThis.printed.length=0)
+      await tap('.share-thought input')
+      await wait('#keep[href]')
+      assert.notEqual(await page.getAttribute('#keep','href'),photo)
+      assert(!(await page.getAttribute('#edition img','alt')).includes(expected.thought))
+      assert(!(await page.evaluate(()=>globalThis.printed.join(''))).includes(expected.thought))
+      await capture('16-hidden')
+      const privatePrint=await page.getAttribute('#keep','href')
+      const receive=page.waitForEvent('download')
+      await tap('#keep')
+      const hiddenBytes=await readFile(await (await receive).path())
+      assert.deepEqual(hiddenBytes,Buffer.from(privatePrint.split(',')[1],'base64'))
+      await writeFile(out+'/private.jpg',hiddenBytes)
+      const retake=mode==='3d'&&!!process.env.RETAKE
+      if(retake){
+        await tap('[data-do=reframe]');await wait('#finder:not([hidden])')
+        await tap('[data-lens=snap]');await wait('#edition img')
+        assert(!await page.isChecked('.share-thought input'))
+        assert(!(await page.getAttribute('#edition img','alt')).includes(expected.thought))
+        await capture('16-retake')
+      }
+      await tap('.share-thought input')
+      await wait('#keep[href]')
+      assert((await page.getAttribute('#edition img','alt')).includes(expected.thought))
+      if(!retake)assert.equal(await page.getAttribute('#keep','href'),photo)
+      await tap('#edition [data-do=journey]')
+      await verifyEdition(page,{mode,tap,out,shot:key=>capture('print-'+key)})
+      await journal()
+      await tap('#sheet[open] [data-do=follow]')
+      await wait('#game[data-scene=river]')
+      await journal();await wait('#archive')
+      assert.equal((await night()).works[0].memory.turn,expected.turn)
+      await tap('#sheet[open] [data-do=edition]')
+      await wait('#edition img')
+      assert((await page.getAttribute('#edition img','alt')).includes(expected.thought))
+      await capture('17-previous')
+    }
     console.log('OK night',mode,paths,'separate memory, verified quotation, bridge, resume')
     assert.deepEqual(errors,[])
   }catch(e){

@@ -27,10 +27,10 @@ import type {Device,View} from './renderer'
 import type {LocalMeasurement} from './measure'
 import {loadModel} from './assets'
 import {prime} from './context'
-import {SnowBell,routeId,journeyKey} from './route'
+import {SnowBell,routeId,journeyKey,type Edition} from './route'
 import {threshold,closeToLight,recordWake,driftwood,thoughts,isThought,isTurn,type Turn} from './night'
 import {inviteNight,chooseNight,compareNight,nightHUD} from './night-ui'
-import {routeSheet,resonance,storyStep} from './route-ui'
+import {routeSheet,resonance,storyStep,previewImprint} from './route-ui'
 
 const get=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T
 const game=get('game'), sheet=get<HTMLDialogElement>('sheet'), splash=get('splash')
@@ -133,17 +133,18 @@ function shotFailed(){
   game.focus({preventScroll:true})
   message('当前画面无法保存，请稍后再试。')
 }
-let printLine:string|undefined
-async function edition(frame?:HTMLCanvasElement,verse=journey.verse){
-  if(!verse||!journey.lines.includes(verse))return
-  printLine=verse
+let printEntry:Edition|undefined
+async function edition(frame?:HTMLCanvasElement,entry=journey.editions[0]){
+  if(!entry||!journey.lines.includes(entry.verse))return
+  const {verse,memory}=entry
+  printEntry=entry
   const stage=view,land=walker.land,paper=flat
   display('photo','<section id="edition"><div class="pad"><h2 id="heading">三站纪念笺</h2><p role="status">正在取景落印…</p></div></section>')
   const root=get('edition')
   try{
     const [{press}]=await Promise.all([import('./journey-print'),new Promise<void>(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done())))])
     if(!root.isConnected||stage!==view||!sheet.open)return
-    await press(root,{land,verse,paper,frame:()=>{
+    await press(root,{land,verse,memory,paper,frame:()=>{
       if(frame)return frame
       if(!stage)return
       const width=game.clientWidth,height=game.clientHeight
@@ -154,7 +155,7 @@ async function edition(frame?:HTMLCanvasElement,verse=journey.verse){
     root.innerHTML='<div class="pad"><h2 id="heading">三站纪念笺</h2><p role="status">取景暂时不可用，题句和三站印章仍留在本次行记里。</p><div class="story-bottom"><button class="secondary" data-do="journey">三站行记</button><button class="primary" data-do="edition">重新制作</button></div></div>'
   }
 }
-function takePhoto(forRoute?:string){
+function takePhoto(forRoute?:Edition){
   if(!view||!enabled()||flat)return
   input.reset();persist();toast.hidden=true;game.dataset.camera='active'
   const name=trip?(trip.bell?'听雨桥':'雪夜行舟'):nearby?.name||''
@@ -934,11 +935,11 @@ async function act(name:string){
     case 'camera':takePhoto();break
     case 'edition':{
       const archive=sheet.querySelector<HTMLSelectElement>('#archive')
-      await edition(undefined,archive?journey.lines[archive.selectedIndex]:knownDialog==='photo'?printLine:journey.verse)
+      await edition(undefined,archive?journey.editions[archive.selectedIndex]:knownDialog==='photo'?printEntry:undefined)
       break
     }
     case 'reframe':
-      if(printLine&&journey.lines.includes(printLine)&&!flat&&view){closeSheet();takePhoto(printLine)}
+      if(printEntry&&journey.lines.includes(printEntry.verse)&&!flat&&view){closeSheet();takePhoto(printEntry)}
       break
     case 'collect':await collectPhoto();break
     case 'retake':if(camera&&knownDialog==='photo')closeSheet(true);break
@@ -1011,7 +1012,7 @@ async function act(name:string){
       await enter(walker.land,loading?pendingPin:walker.target,paperOnly);break
     case 'home':await enter(walker.land,undefined,flat,true);persist();break
     case 'confirm':
-      if(knownDialog==='reset'){progress.clear();journey.clear();printLine=undefined;journalEpoch=progress.data.epoch;await enter('river',undefined,flat,true);message('已回到江南渡口')}
+      if(knownDialog==='reset'){progress.clear();journey.clear();printEntry=undefined;journalEpoch=progress.data.epoch;await enter('river',undefined,flat,true);message('已回到江南渡口')}
       break
     default:panel(name)
   }
@@ -1112,6 +1113,8 @@ game.addEventListener('click',event=>{
   }else walkTo(item)
 })
 sheet.addEventListener('change',e=>{
+  if(!paused&&e.target instanceof HTMLSelectElement&&e.target.id==='archive')
+    previewImprint(sheet,journey,e.target.selectedIndex)
   if(!paused&&e.target instanceof HTMLSelectElement&&e.target.id==='caption'&&exposure){
     try{develop(sheet,exposure);collectState(placed.has(e.target.value))}catch{shotFailed()}
   }
@@ -1147,7 +1150,7 @@ function otherTab(){
   journalEpoch=progress.data.epoch
   if(loading||!reset&&!guideChanged&&(!change||change==='location'))return
   if(reset){
-    lamplight.clear();printLine=undefined
+    lamplight.clear();printEntry=undefined
     if(sheet.open&&knownDialog!=='album'&&!(knownDialog==='photo'&&sheet.querySelector('#album-entry')))closeSheet()
     message('另一页已清空行记，留影仍在本机相册中。',3700)
   }else if(knownDialog==='journey'&&guideChanged||knownDialog==='journal'&&change==='collection'){
