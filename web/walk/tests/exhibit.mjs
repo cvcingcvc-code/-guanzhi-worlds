@@ -97,10 +97,27 @@ try{
     assert.match(await page.innerText('#heading'),/reading water/)
     await inspect('02-en');await tour('lang')
     await tour('begin');await wait('#route:not([hidden])')
-    await inspect('03-going')
+    // Interrupt while the route is active. A slow full-screen readback
+    // before the key used to let the walker enter the interaction radius.
+    await page.evaluate(()=>{
+      window.addEventListener('keydown',e=>{
+        if(e.code==='KeyD')window.stopState={
+          stopped:document.querySelector('#route').hidden,
+          text:document.querySelector('#act span').textContent,
+          near:document.querySelector('#game').dataset.near
+        }
+      },{once:true})
+    })
     await page.keyboard.down('d');await page.waitForTimeout(165);await page.keyboard.up('d')
+    const stopped=await page.evaluate(()=>window.stopState)
+    console.log('At manual takeover',stopped)
+    assert.deepEqual(stopped,{stopped:true,text:'引路',near:''})
     await page.waitForSelector('#route',{state:'hidden'});assert(!await page.isVisible('#sheet'))
+    await inspect('03-takeover')
+    assert.equal(await page.getAttribute('#game','data-near'),'')
+    assert.equal(await page.innerText('#act span'),'引路')
     await tap('#act');await wait('#route:not([hidden])')
+    await inspect('03-going')
     const reach=async(id,n)=>{
       await wait('#game[data-near='+id+'] #act.live')
       await page.waitForSelector('#route',{state:'hidden'})

@@ -78,7 +78,23 @@ async function run(touch){
     await act('#board','b');await wait('.sailing[data-boat=boat]')
     if(!flat){await act('#footer [data-do=eyes]','v');await wait('#footer [aria-pressed=true]')}
     await act('#act','e');await wait('.sailing[data-boat=auto]')
+    await page.evaluate(touch=>{
+      const name=touch?'pointermove':'keydown'
+      const observe=e=>{
+        if(touch&&!e.target.closest('#stick'))return
+        window.removeEventListener(name,observe)
+        window.stopState={
+          hidden:document.querySelector('#route').hidden,
+          automatic:document.querySelector('#game').dataset.boat==='auto',
+          text:document.querySelector('#act span').textContent
+        }
+      }
+      window.addEventListener(name,observe)
+    },touch)
     await row(680,-1)
+    const state=await page.evaluate(()=>window.stopState)
+    console.log(width,'input edge',state)
+    assert(state?.hidden&&!state.automatic&&state.text!=='停舟')
     await page.waitForSelector('#route',{state:'hidden'})
     await wait('.sailing[data-boat=afloat],.sailing[data-boat=bridge]')
     if(flat){

@@ -1254,7 +1254,17 @@ const input=controls(game,{
   allowed:enabled,zoom,
   step(){if(enabled())step(performance.now())},
   turn(dx,dy){if(!flat&&!trip?.passage){turningUntil=performance.now()+157;(trip||walker).turn(dx,dy);needsDraw=true;hideTips()}},
-  manual(){if(trip?.passage)settlePassage();taleOnArrival=pair=undefined;if(walker.target&&walker.target!==encounter?.pin)resumePin=walker.target;walker.cancel();hideTips();needsDraw=true},
+  manual(){
+    if(trip?.passage)settlePassage()
+    // Update controls during this input event. A busy GPU can delay the
+    // next painted frame even though the walker has already been released.
+    const guided=!!trip?.auto||!!walker.route.length||!route.hidden
+    if(trip?.auto){trip.auto=undefined;afterDock=undefined}
+    taleOnArrival=pair=undefined
+    if(walker.target&&walker.target!==encounter?.pin)resumePin=walker.target
+    walker.cancel();hideTips();needsDraw=true
+    if(guided)updateHUD()
+  },
   tap(x,y){
     if(trip?.passage)return
     taleOnArrival=pair=undefined
