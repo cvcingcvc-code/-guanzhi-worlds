@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <title>问境与山河行记 · 网页接入示例</title>
+  <title>问境 · 观止山河 | 带团导览与网页接入</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="icon" href="./seal.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./host.css">
@@ -10,8 +10,8 @@
 <body>
   <main>
     <header>
-      <div class="brand"><img alt="" src="./seal.svg" width="37" height="37"><h1>问境 <i>×</i> 山河行记</h1></div>
-      <span class="flag">接入示例</span>
+      <div class="brand"><img alt="" src="./seal.svg" width="37" height="37"><h1>问境 <i>·</i> 观止山河</h1></div>
+      <span class="flag">网页接入示例</span>
       <button id="pause" aria-pressed="false">暂停</button>
       <a href="./" target="_blank" rel="noopener noreferrer">独立游玩 <span aria-hidden="true">↗</span></a>
     </header>
@@ -25,10 +25,15 @@
     <div id="side">
       <aside id="guide">
         <button id="snow-bell" class="cover">
-          <span>跨境跟游　·　三站</span>
+          <span>诗　/　雪夜行舟</span>
           <strong>一场雪，一声钟，<br>一句自己的诗</strong>
           <small>展开旅程　→</small>
         </button>
+        <div class="launches">
+          <button id="history" aria-label="如果由你来记录历史"><i>史</i> 记录历史</button>
+          <button id="family" aria-label="一个家族，究竟应该传承什么"><i>家</i> 致后来人</button>
+          <button id="tailor" aria-haspopup="dialog">为来宾配导读 <span lang="en">中 / EN</span></button>
+        </div>
         <div class="field">
           <label for="topic">从一个问题出发</label>
           <p id="question"></p>
@@ -46,8 +51,9 @@
           </div>
         </div>
         <div class="privacy">
-          <label><input type="checkbox" id="report" autocomplete="off" aria-describedby="notice">向本页显示本次进度</label>
-          <p id="notice">开启后本页可见到访、集印与任务进度。关闭即清除本页计数。题句、照片和旧行记不回传。示例未接入问境服务。</p>
+          <label><input type="checkbox" id="complete-only" autocomplete="off" aria-describedby="notice">只告诉本页完成了哪条旅程</label>
+          <label><input type="checkbox" id="report" autocomplete="off" aria-describedby="notice">向本页显示本次到访、任务和集印</label>
+          <p id="notice">两项任选其一，也可都关闭。关闭即清除本页计数。问题、题句、照片和旧行记不回传。未连接问境后台。</p>
         </div>
       </aside>
     </div>
@@ -55,13 +61,38 @@
       <div class="receipt"><span id="status" role="status">本页进度显示已关闭</span></div>
       <span class="boundary">虚构借景　·　原典见各篇出处</span>
       <nav aria-label="外页导览">
-        <button id="quick-route">三站跟游</button>
-        <button id="choose" aria-haspopup="dialog">主题与选篇</button>
+        <button id="quick-route">选旅程</button>
+        <button id="choose" aria-haspopup="dialog">选篇与导读</button>
       </nav>
     </footer>
   </main>
   <dialog id="chooser" aria-labelledby="title">
     <div class="bar"><h2 id="title">从问境进入游境</h2><button id="back">收起</button></div>
+  </dialog>
+  <dialog id="tailoring" aria-labelledby="make-title">
+    <form id="brief-form">
+      <div class="bar"><h2 id="make-title">为来宾配导读</h2><button type="button" id="leave-plan">返回</button></div>
+      <div id="brief-cover">
+        <span id="plan-role"></span><strong id="plan-title"></strong>
+        <p id="plan-sample"></p><p id="plan-path"></p>
+      </div>
+      <label class="plan-field">从哪里开始<select id="target" required></select></label>
+      <label class="plan-field" id="lens-box">家书视角<select id="lens"></select></label>
+      <div class="plan-two">
+        <label class="plan-field">同行者<select id="audience"></select></label>
+        <label class="plan-field">导读语言<select id="language">
+          <option value="zh">中文</option><option value="en" lang="en">English</option>
+        </select></label>
+      </div>
+      <p class="plan-note">英文覆盖行前导读，游戏内操作为中文。各站均属虚构借景。导读选择不会改变进度回传偏好。</p>
+      <details id="handoff">
+        <summary>查看接入参数</summary>
+        <p id="versions"></p>
+        <pre id="offer"></pre>
+      </details>
+      <p class="plan-error" role="status" id="plan-error" hidden></p>
+      <button type="submit" id="present" disabled>预览行前导读</button>
+    </form>
   </dialog>
   <script type="module" src="./example.js"></script>
 </body>

@@ -1,4 +1,5 @@
 import {mountWalk} from './embed'
+import {prepareVisit} from './host-plan'
 import {allPins} from './places'
 import {stories} from './stories'
 import {themes,getTheme} from './themes'
@@ -6,13 +7,17 @@ import {themes,getTheme} from './themes'
 const el=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T
 const status=el('status'),pause=el('pause'),dialog=el<HTMLDialogElement>('chooser')
 const topic=el<HTMLSelectElement>('topic'),story=el<HTMLSelectElement>('story'),report=el<HTMLInputElement>('report')
+const only=el<HTMLInputElement>('complete-only')
+const plan=el<HTMLDialogElement>('tailoring')
+const routes={'snow-bell':'雪夜与诗',history:'记录历史',family:'致后来人'}
 const mobile=matchMedia('(max-width:1039px),(max-height:680px)')
-let paused=false,approved=false
+let paused=false,approved=false,minimal=false
 // Consent belongs to this document only, including after form restoration.
-report.checked=false
+only.checked=report.checked=false
 const game=mountWalk(el('host'),{
   url:new URLSearchParams(location.search).get('mode')==='map'?'./index.html?mode=map':'./index.html',
   report:false,
+  onComplete:id=>{if(minimal)status.textContent='已完成 · '+routes[id]},
   onEvent:event=>{
     const label=event.scene==='river'?'烟雨江南':'雪落京华'
     const outcome=event.type==='practice'?(event.id==='tea'?'已辨二沸':event.id==='catkin'?'已题新雪':'已记缶声'):
@@ -21,13 +26,20 @@ const game=mountWalk(el('host'),{
       (outcome?' · '+outcome:'')
   }
 })
+only.onchange=()=>{
+  minimal=only.checked
+  approved=report.checked=false
+  status.textContent=minimal?'仅提示本次完成的旅程':'本页进度显示已关闭'
+  game.setCompletionReporting(minimal)
+}
 report.onchange=()=>{
+  minimal=only.checked=false
   approved=report.checked
   status.textContent=report.checked?'从现在开始记录进度':'本页进度显示已关闭'
   game.setReporting(report.checked)
 }
 function syncPlayback(){
-  if(paused||dialog.open)game.pause()
+  if(paused||dialog.open||plan.open)game.pause()
   else game.resume()
   pause.textContent=paused?'继续':'暂停'
   pause.setAttribute('aria-pressed',String(paused))
@@ -66,7 +78,20 @@ el('open-story').onclick=()=>enter(()=>game.story(story.value))
 for(const id of ['snow-bell','quick-route'])el(id).onclick=()=>enter(()=>game.route())
 for(const land of ['river','snow'] as const)el(land).onclick=()=>enter(()=>game.open(land))
 for(const id of ['tea','catkin'])el(id).onclick=()=>enter(()=>game.walk(id))
+for(const id of ['history','family'])el(id).onclick=()=>enter(()=>game.route(id))
+prepareVisit(game,{
+  show(){
+    if(dialog.open)dialog.close()
+    plan.showModal();plan.scrollTop=0;syncPlayback()
+  },
+  start(){
+    plan.close()
+    enter(()=>true)
+  }
+})
+plan.onclose=syncPlayback
 function clearConsent(){
+  minimal=only.checked=false
   approved=report.checked=false
   game.setReporting(false)
   status.textContent='本页进度显示已关闭'
@@ -77,5 +102,5 @@ window.addEventListener('pagehide',e=>{
 })
 window.addEventListener('pageshow',e=>{
   if(e.persisted)clearConsent()
-  else report.checked=approved
+  else {report.checked=approved;only.checked=minimal}
 })

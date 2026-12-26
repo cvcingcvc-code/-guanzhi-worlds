@@ -78,7 +78,11 @@ export function briefData(brief:Brief,flat:boolean,resume?:Lens){
   const role=roles[audience][k]
   const task=en&&audience==='school'?'Work in pairs. Find a quote and an invented detail. Swap roles.':roleTasks[audience][k]
   const kind=flat?pick('轻量图文','Map'):pick('三维游境','3D walk')
-  return {title,note,button,items,role,task,kind}
+  const places=items.map(({code})=>{
+    const s=byCode(code)!.stage
+    return {id:s.pin,label:en?englishStops[s.pin]:s.name}
+  })
+  return {title,note,button,items,places,role,task,kind}
 }
 export function briefPage(brief:Brief,flat:boolean,resume?:Lens){
   const en=brief.lang==='en'

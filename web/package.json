@@ -107,6 +107,7 @@
     "recovery:walk": "node walk/tests/build-safe.mjs && node walk/tests/recovery.mjs",
     "eval:walk": "node walk/tests/guide-eval.mjs && node walk/tests/guide-variants.mjs",
     "guide:walk": "npm run eval:walk && node walk/tests/guide.mjs",
+    "host-plan:walk": "node walk/tests/host-plan.mjs",
     "handoff:walk": "node walk/tests/contract.mjs && node walk/tests/handoff.mjs",
     "volumes:walk": "node walk/tests/volumes.mjs",
     "family:walk": "node walk/tests/family-state.mjs && node walk/tests/family.mjs",
