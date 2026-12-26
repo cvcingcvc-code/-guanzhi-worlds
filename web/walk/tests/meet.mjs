@@ -14,6 +14,19 @@ const report=[]
 try{
   const page=await browser.newPage({viewport:{width,height},hasTouch:touch,isMobile:touch,reducedMotion:process.env.ANIMATE?'no-preference':'reduce'})
   const errors=diagnostics(page)
+  // Delay the render fences, leaving input and the walk clock on their normal ticks.
+  // Model a saturated device without replacing either character or their arrival.
+  if(process.env.DEFER)await page.addInitScript(()=>{
+    const proto=WebGL2RenderingContext.prototype,real=proto.clientWaitSync
+    const since=new WeakMap()
+    window.waitCount=0
+    proto.clientWaitSync=function(sync,...rest){
+      const now=performance.now()
+      if(!since.has(sync))since.set(sync,now)
+      if(now-since.get(sync)<1430){window.waitCount++;return this.TIMEOUT_EXPIRED}
+      return real.call(this,sync,...rest)
+    }
+  })
   const tap=selector=>touch?page.tap(selector):page.click(selector)
   const wait=selector=>page.waitForSelector(selector)
   const hidden=selector=>page.waitForSelector(selector,{state:'hidden'})
@@ -45,7 +58,7 @@ try{
     await page.locator('.meet-guide').scrollIntoViewIfNeeded()
   }
   try{
-    await page.goto(server.origin+'/?scene='+(snow?'snow':'river')+(mode==='map'?'&mode=map':'')+(process.env.STOP?'&stop='+process.env.STOP:''))
+    await page.goto(server.origin+'/?scene='+(snow?'snow':'river')+(mode==='map'?'&mode=map':'')+(process.env.DEFER?'&quality=smooth':'')+(process.env.STOP?'&stop='+process.env.STOP:''))
     await wait('#game[data-view="'+mode+'"]')
     if(process.env.STOP)await wait('#game[data-near="'+process.env.STOP+'"]')
     await hidden('#route')
@@ -60,7 +73,16 @@ try{
     }
     await locate();await check('02-map')
     await tap('.meet-guide')
-    if(mode==='3d')await wait('#game[data-composed=street-call]')
+    if(mode==='3d'){
+      await wait('.sheet-chat[open]')
+      const snapshot=await page.evaluate(()=>({composed:document.getElementById('game').dataset.composed,walking:!document.getElementById('route').hidden,waits:window.waitCount||0}))
+      report.push({key:'settled',...snapshot})
+      console.log('chat opens',snapshot)
+      assert.equal(snapshot.composed,'street-call')
+      assert.equal(snapshot.walking,false)
+      if(process.env.DEFER)assert(snapshot.waits>0)
+      await wait('#game[data-composed=street-call]')
+    }
     await wait('.sheet-chat[open]')
     const title=await page.locator('.sheet-chat').textContent()
     assert(title.includes('虚构人物')&&title.includes(snow?'扫雪人':'送伞人'))
@@ -87,6 +109,8 @@ try{
       await check('06-street')
       await tap('#street-call')
       await wait('.sheet-chat[open]')
+      await wait('#game[data-composed=street-call]')
+      await hidden('#route')
       await tap('[data-ask='+second+']')
     }
     const target=process.env.DEST||second

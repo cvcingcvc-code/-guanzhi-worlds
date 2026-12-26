@@ -561,6 +561,9 @@ function tryChat(){
   if(distance(actor,walker)>2.7){message('对方让开了路，可再靠近一些');return}
   // Freeze a settled full-resolution picture behind the conversation.
   paintTalk()
+  // The last walking paint can still be queued. A dialog suspends the loop,
+  // so publish arrival and retire the route in this same settled frame.
+  updateHUD()
   display('chat',streetTalk(walker.land,false,progress))
 }
 function guide(pin:Landmark){

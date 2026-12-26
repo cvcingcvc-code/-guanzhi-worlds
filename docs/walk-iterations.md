@@ -762,3 +762,11 @@
 - [击缶](../evidence/walk/101-hit.jpg)后拟一行，[对照两方所记](../evidence/walk/101-pair.jpg)，可以改笔。先记哪一幕影响[展卷](../evidence/walk/101-scroll.jpg)起句。滑到卷末可以[补读漏段](../evidence/walk/101-skip.jpg)。[中途返回](../evidence/walk/101-return.jpg)后再把[十户](../evidence/walk/101-bal.jpg)与[百金](../evidence/walk/101-scale.jpg)放上筹盘。可留[题跋](../evidence/walk/101-work.jpg)、再走、[重看原典](../evidence/walk/101-revisit.jpg)、导出[取景手记](../evidence/walk/101-page.jpg)或[文字版](../evidence/walk/101-paper.jpg)。本机保存的是取舍和题跋，导出时再排版与取景。无自动上传。
 - `history:walk`。27 种取舍逐站验暂停、重开、冲突、清空、拒写和坏档。八处摘文对照[固定行](cultural-audit.md)。[手机实操](../evidence/walk/101-game.json)、[横屏](../evidence/walk/101-wide.json)、[电脑](../evidence/walk/101-screen.json)、[11 尺寸轻量窗口](../evidence/walk/101-windows.json)。修正小于 44 像素的关闭键及全局导航样式导致的三篇出处横排，按行展开。首测有选择器语法错误和恢复后等待被对读页遮住的行走按钮，改成检查真实停驻位置及原来记录，保留全程断言。
 - **模拟复核**　游客与新手需要可点的缶与简易按钮，亲子可对照只记一方的后果。文化公司、合作方得到一页分层手记，文旅、编辑与研究者可逐站检查时代、文字与借景。模拟评委追问「玩家真能取舍吗」「拿西汉比喻换算了实际财富吗」「重开还能看原文吗」。分别查 27 组、筹盘声明和旧作原文。
+
+
+## 第 102 轮 · B　站定再问路
+
+- 第 100 轮干净重建后，电脑端中止再问路 [68 秒超时](../evidence/walk/102-timeout.jpg)。此时送伞人已经说话。相比增加居民、扩充对白，更急的是在慢帧时保证画面与行走状态一致。
+- 查到运动画面可以因上一帧未完成而延后。对话先暂停主循环，镜头就位信息因而可能停在前一帧。加入 `DEFER=1`，在浏览器测试中将绘制完成信号延迟，保留角色、路线和输入。对比[旧画面](../evidence/walk/102-delay.jpg)与[新画面](../evidence/walk/102-after.jpg)没有明显视觉差别，[旧状态](../evidence/walk/102-first.json)却为空。现在同一帧绘制人物并同步行走与镜头状态，再显示对话。[修后状态](../evidence/walk/102-phone.json)为 `street-call`，二次对话后可[走到茶寮](../evidence/walk/102-tea.jpg)。
+- `SIZE=1280x800 CANCEL=1 REPEAT=1 node walk/tests/meet.mjs` [电脑重试](../evidence/walk/102-desk.json)。延迟信号复验[京华横屏](../evidence/walk/102-snow.json)。保留原等待与到达断言，并在对话出现之时立即核对状态。延迟次数仅是故障注入记录，不是帧率。
+- **模拟复核**　游客、手机新手与亲子可以停步后改问另一处。文化公司和合作方需要演示可复现，文旅、编辑与研究者复核虚构提示及目的地没有改变。模拟评委追问「画面正常为什么报错」「有没有绕过等待」「另一境能复现吗」。看失败采样、新增即时断言和双境对照。
