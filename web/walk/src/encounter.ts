@@ -30,14 +30,18 @@ export function meet(w:Walker,p:Resident):Landmark|undefined{
 
 export function streetTalk(land:Land,flat:boolean,p:Progress,question=''){
   const past=p.has('tea'),met=p.has('bell')
-  const intro='送完这把伞，我还要过桥。你是想歇一歇，还是在等人？'
-  const replies=[
+  const winter=land==='snow'
+  const intro=winter?'我把路上的雪扫开，你倒可以慢一点。想看雪落在哪儿，还是听一听廊下的声音？':'送完这把伞，我还要过桥。你是想歇一歇，还是在等人？'
+  const replies=winter?[
+    {ask:'想看雪',id:'catkin',go:'去照雪梅',reply:p.has('catkin')?'回到红梅旁试着挪半步。原先藏在窗框后面的那一枝，露出来了吗？':'西南角有一株红梅。站在枝下，追着一片雪花看。风一吹，它落得还像刚才那么直吗？'},
+    {ask:'想听廊下的声音',id:'drum',go:'去东廊击缶',reply:p.has('drum')?'你已经听过缶声。这次读读记载，谁下令，谁动手，又是谁把它写了下来？':'去东廊看看那件陶器，先听缶声，再读不同人的记录。廊子是我们借用的舞台，故事说的是渑池。'}
+  ]:[
     {ask:'想歇歇脚',id:'tea',go:'去茶寮试火候',reply:past?'这回别急着落茶。再看一看，小泡挤在锅底和沿边连成一串，中间隔了多久？':'靠水那间茶寮可以坐坐。你留意壶边，水刚有动静和满壶翻滚，听起来一样吗？'},
     {ask:'我在等一个人',id:'bell',go:'上桥听钟',reply:met?'这次换个位置，在桥上朝来路听。人还没到，什么声音会先到呢？':'要是等得心焦，去听雨桥吧。把眼睛从来路上挪开一会儿，听听有多远的声音能过水。'}
   ]
   const answer=replies.find(r=>r.id===question)
   return `<div class="pad encounter">
-    <p class="eyebrow"><span></span>${flat?'纸上相逢':'巷陌相逢'} · 虚构人物</p>
+    <p class="eyebrow"><span></span>${flat?'纸上相逢':winter?'雪中相逢':'巷陌相逢'} · 虚构人物</p>
     <h2 id="heading">${callName(land)}</h2>
     <p class="said">${answer?.reply??intro}</p>
     <div class="talk-actions">${answer?`<button data-do="chat" class="secondary">再问一句</button>

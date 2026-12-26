@@ -6,12 +6,14 @@ import {visage} from './countenance'
 import {puppet,footShade} from './puppet'
 import {Resident} from './resident'
 import {parasol} from './parasol'
+import {caretaker,broomShaft,broomHead,sweepPose} from './sweeper'
 import {bend,stride,type Foot} from './gait'
 
-const skin=0xe3af88,ink=0x1a2833,linen=0xede0bf,carmine=0x93362a
-const jacketBlue=0x50697c,boot=0x33272a,hair=0x211c1c,ochre=0xcb9347
+const ink=0x1a2833,carmine=0x93362a
+const boot=0x33272a,hair=0x211c1c,ochre=0xcb9347
 type Pose=ReturnType<typeof stride>
 function hairpin(k:Kit){
+  const linen=0xede0bf
   k.ball(0,1.693,.015,.109,.095,.134,hair,robe,18,8)
   k.ball(0,1.721,.125,.09,.088,.093,hair,robe,16,7)
   k.lathe(0,0,.123,[[1.732,.095],[1.751,.09],[1.765,.083]],carmine,robe,14)
@@ -26,13 +28,15 @@ function hairpin(k:Kit){
 }
 // A short, belted, cross-collar jacket. The skirt ends above the knees.
 // The head, two sleeves, wrists, legs and carried object have their own pivots.
-function costume(material:Material,near:boolean){
+function costume(material:Material,near:boolean,winter:boolean){
+  const skin=winter?0xc38961:0xe3af88,cloth=winter?0x7d3832:0x50697c
+  const linen=winter?0x988467:0xede0bf
   const {rig,joint,bind}=puppet(material)
   const torso=joint(rig,[0,.863,0])
   const body=joint(torso,[0,-.863,0],k=>{
-    if(near)jacket(k,jacketBlue,ink,linen)
+    if(near)jacket(k,cloth,ink,linen)
     else{
-      k.lathe(0,0,0,[[.973,.181],[1.124,.191],[1.326,.249],[1.461,.079]],jacketBlue,robe,8,.69)
+      k.lathe(0,0,0,[[.973,.181],[1.124,.191],[1.326,.249],[1.461,.079]],cloth,robe,8,.69)
       k.pole(0,.989,0,.073,.192,ink,robe,8)
       k.bar([-.089,1.377,-.112],[.09,1.049,-.13],.024,linen,robe,5)
     }
@@ -40,7 +44,7 @@ function costume(material:Material,near:boolean){
       const a=TAU*i/(near?28:12)
       const r=[.314,.316,.318,.309,.3,.259,.209,.19][j]+.021*Math.cos(a*7)*(1-j/7)
       const y=[.727,.744,.752,.767,.78,.855,.911,1][j]+.024*Math.sin(a*3)*(1-j/7)
-      return [[r*Math.sin(a),y,-.88*r*Math.cos(a)-.049*(1-j/7)],tint(j===2?ochre:j<4?ink:jacketBlue,1+.076*Math.sin(7*a))]
+      return [[r*Math.sin(a),y,-.88*r*Math.cos(a)-.049*(1-j/7)],tint(j===2?ochre:j<4?ink:cloth,1+.076*Math.sin(7*a))]
     })
     if(near){
       // Close the lapel where it meets the folded shawl.
@@ -56,6 +60,15 @@ function costume(material:Material,near:boolean){
         const h=(.022*s+.048*s*s-.04*c+.009*Math.sin(3*a+1.7))*(1-j/8)
         return [[rx*s,y+h,-rz*c],tint(col,.94+.081*Math.cos(a*3+j*.4))]
       })
+      if(winter){
+        // A heavier double belt, brass rings and tabs in place of a parcel.
+        k.lathe(0,0,0,[[.942,.218],[.959,.22],[.975,.205]],0x3e2e29,wood,20,.87)
+        for(const s of [-1,1]){
+          k.box(.138*s,.988,-.136,.031,.116,.017,0x392925,wood)
+          k.ball(.138*s,.987,-.149,.016,.016,.006,ochre,copper,6,4)
+        }
+        return
+      }
       for(const s of [-1,1]){
         const a:V=[.152*s,1.067,.062],b:V=[.203*s,1.232,.068],c:V=[.142*s,1.401,.094]
         k.bar(a,b,.017,ochre,robe,6)
@@ -72,13 +85,14 @@ function costume(material:Material,near:boolean){
   })
   const neck=joint(body,[0,1.473,0])
   joint(neck,[0,-1.473,0],k=>{
-    if(near){visage(k,skin,false);hairpin(k)}
+    if(near){visage(k,skin,false);if(!winter)hairpin(k)}
     else{
       k.pole(0,1.423,0,.143,.067,skin,complexion,6)
       k.ball(0,1.602,0,.113,.14,.133,skin,complexion,8,4)
       k.ball(0,1.684,.043,.122,.106,.158,hair,robe,8,4)
-      k.ball(0,1.736,.127,.09,.081,.091,hair,robe,6,3)
+      if(!winter)k.ball(0,1.736,.127,.09,.081,.091,hair,robe,6,3)
     }
+    if(winter)caretaker(k,near)
   })
   function leg(){
     const n=near?10:6
@@ -109,16 +123,24 @@ function costume(material:Material,near:boolean){
   function sleeve(s:number){
     const n=near?11:6
     const upper=joint(body,[s*.21,1.356,0],k=>{
-      k.lathe(0,0,0,[[-.31,.087],[-.214,.105],[-.042,.109],[.023,.087],[.062,0]],jacketBlue,robe,n)
+      k.lathe(0,0,0,[[-.31,.087],[-.214,.105],[-.042,.109],[.023,.087],[.062,0]],cloth,robe,n)
     })
     const lower=joint(upper,[0,-.307,0],k=>{
-      k.ball(0,0,0,.093,.092,.093,jacketBlue,robe,n,4)
-      k.lathe(0,0,0,[[-.223,.085],[-.05,.101],[.02,.09]],jacketBlue,robe,n)
+      k.ball(0,0,0,.093,.092,.093,cloth,robe,n,4)
+      k.lathe(0,0,0,[[-.223,.085],[-.05,.101],[.02,.09]],cloth,robe,n)
       k.lathe(0,0,0,[[-.242,.081],[-.202,.089],[-.183,.094]],ink,robe,n)
       k.pole(0,-.242,0,.014,.087,linen,robe,n)
       k.pole(0,-.27,0,.06,.041,skin,complexion,n)
     })
     const hand=joint(lower,[0,-.284,0],k=>{
+      if(winter){
+        k.ball(0,0,0,.057,.071,.049,boot,robe,n,5)
+        if(near){
+          k.ball(-.04*s,-.008,-.022,.031,.046,.033,boot,robe,8,4)
+          k.pole(0,.032,0,.019,.056,0xa88054,robe,n)
+        }
+        return
+      }
       k.ball(0,0,0,.042,.055,.039,skin,complexion,n,4)
       if(near){
         k.ball(-.03*s,-.003,-.022,.023,.036,.021,skin,complexion,8,4)
@@ -131,7 +153,8 @@ function costume(material:Material,near:boolean){
     return {upper,lower,hand}
   }
   const free=sleeve(-1),carry=sleeve(1)
-  const cane=joint(rig,[0,0,0],k=>parasol(k,near))
+  const cane=joint(rig,[0,0,0],k=>winter?broomShaft(k,near):parasol(k,near))
+  const sweep=winter?sweepPose(free,carry,cane,joint(rig,[0,0,0],k=>broomHead(k,near))):undefined
   const {mesh,sync}=bind()
   function pose(c:Resident,gait:Pose){
     const t=c.clock,breath=Math.sin(2.12*t)
@@ -142,6 +165,15 @@ function costume(material:Material,near:boolean){
     torso.rotation.set(.021+gait.grade*.19+work*.093,-.069*swing,.014*weight)
     neck.rotation.set(-.039-.024*breath+.09*work,-c.glance+.033*swing,.036*breath)
     left(gait.left,hips);right(gait.right,hips)
+    if(sweep){
+      const wave=Math.sin(t*3.08)
+      torso.rotation.set(-.017-.177*work,-.094*swing-.134*work*wave,.018*weight+.039*work*wave)
+      torso.position.x+=.043*work*wave
+      neck.rotation.set(-.046-.21*work,-c.glance+.176*wave*work,.024*breath)
+      sweep(t,work,swing)
+      sync()
+      return
+    }
     free.upper.rotation.set(.039+.32*swing+.49*work,0,-.229-.03*breath)
     free.lower.rotation.x=.194+work*(1.125+.518*offer)
     carry.upper.rotation.set(.137-.076*swing+.162*work,0,.21+.033*swing)
@@ -154,8 +186,8 @@ function costume(material:Material,near:boolean){
 }
 
 export function neighbour(material:Material,land:Land){
-  const actor=new Resident(),group=new Group(),shadow=footShade()
-  const far=costume(material,false)
+  const actor=new Resident(land),group=new Group(),shadow=footShade()
+  const far=costume(material,false,land==='snow')
   let near:ReturnType<typeof costume>|undefined
   const target=new Vector3(),line=new Vector3(),offset=new Vector3()
   group.name='street-resident'
@@ -176,7 +208,7 @@ export function neighbour(material:Material,land:Land){
     if(!group.visible){level=0;return}
     const detail=range<(level===2?8.7:7.26)
     level=detail?2:1
-    if(detail&&!near){near=costume(material,true);group.add(near.mesh)}
+    if(detail&&!near){near=costume(material,true,land==='snow');group.add(near.mesh)}
     const figure=detail?near!:far
     if(near)near.mesh.visible=detail
     far.mesh.visible=!detail

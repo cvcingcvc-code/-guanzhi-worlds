@@ -45,7 +45,22 @@ const built=await build({stdin:{contents:source,resolveDir:fileURLToPath(new URL
 const files=new Map([['/rig.js',built.outputFiles[0].contents],['/rig.html','<!doctype html><html lang=zh><meta name="viewport" content="width=device-width,initial-scale=1"><link rel=icon href="data:,"><style>body{margin:0}canvas{display:block;width:100vw;height:100dvh}</style><canvas id="vista"></canvas><script type=module src="./rig.js"></script></html>']])
 const server=await local({directory:fileURLToPath(new URL('../../walk-dist',import.meta.url)),files}),browser=await launch()
 const mark=[-6.63,6.98,2.64]
-const poses={
+const poses=scene==='snow'?{
+  arrival:[-1.28,11.85,.041,.042,false,1,[.82,5.67,-2.235,0,1]],
+  whole:[-4.16,8.81,.161,.126,true,1.3,[-3.58,5.29,2.68,0,1]],
+  portrait:[-3.02,6.824,-.36,.121,true,1.93,[-3.58,5.29,2.68,0,1]],
+  profile:[-5.75,6.02,1.22,.175,true,1.06,[-3.58,5.29,2.91,0,1]],
+  hands:[-3.348,6.912,-.181,.32,true,1.84,[-3.58,5.29,2.91,0,1]],
+  ground:[-3.315,7.309,.207,.772,true,1.18,[-3.58,5.29,2.91,0,1]],
+  reverse:[-3.315,7.309,.207,.772,true,1.18,[-3.58,5.29,2.91,.75,1]],
+  behind:[-1.28,11.85,0,.15,false,1,[-1.28,13.28,0]],
+  far:[-1.28,11.85,.05,.038,true,1,[-1.48,-3.55,.14]],
+  distant:[-13.333,16.584,.76,.051,true,1,[6.84,-5.05,.35]],
+  working:[-1.59,5.94,-1.18,.32,true,1,[-3.58,5.29,1.876,0,1]],
+  walking:[-4.13,1.56,-.459,.169,true,1.6,[-5.64,-2.94,2.68,.603]],
+  resting:[-.52,.137,-.245,.161,true,1.29,[-1.48,-3.55,2.925]],
+  back:[-4.13,1.56,-.459,.169,true,1.6,[-5.64,-2.94,-.566,.916]]
+}:{
   arrival:[-6.86,12.9,.444,.139,false,1,mark],
   road:[-6.74,11.58,-.04,.11,false,1,mark],
   parcel:[-6.98,9.6,.15,.147,true,1,[-6.63,6.98,.14,.368]],

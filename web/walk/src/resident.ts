@@ -13,30 +13,45 @@ const street:Stop[]=[
   {x:7.02,z:-4.53,face:1.7,seconds:2,act:'rest'},
   {x:7.04,z:-1.84,face:2.61,seconds:3.8,act:'work'}
 ]
+const avenue:Stop[]=[
+  {x:.82,z:5.67,face:-2.235,seconds:6.2,act:'work'},
+  {x:-5.7,z:2.32,face:-1.83,seconds:1.7,act:'watch'},
+  {x:-5.64,z:-2.94,face:.623,seconds:5.45,act:'work'},
+  {x:-1.48,z:-3.55,face:.14,seconds:2.9,act:'rest'},
+  {x:4.31,z:-3.56,face:-1.68,seconds:6.97,act:'work'},
+  {x:5.01,z:2.47,face:1.96,seconds:4.12,act:'work'},
+  {x:2.31,z:3.89,face:-2.2,seconds:1.86,act:'watch'}
+]
 const distanceFrom=(q:Point,at:number,r:number)=>({x:q.x+Math.sin(at)*r,z:q.z-Math.cos(at)*r})
 
 // One actor per district. The player never waits for a crossing resident.
 // The resident keeps the original destination while taking a short detour.
 export class Resident {
-  readonly land:Land='river'
-  readonly stops=street
-  x=this.stops[0].x
-  z=this.stops[0].z
-  face=this.stops[0].face
+  readonly stops:Stop[]
+  x:number
+  z:number
+  face:number
   speed=0
   steps=0
   paces=0
   clock=0
-  activity:Activity=this.stops[0].act
+  activity:Activity
   working=0
   glance=0
   invited=false
   private index=0
   private direction=1
-  private rest=this.stops[0].seconds
+  private rest:number
   private detour?:Point
   private progress=0
   private start=true
+  constructor(readonly land:Land='river'){
+    this.stops=land==='snow'?avenue:street
+    const start=this.stop
+    this.x=start.x;this.z=start.z;this.face=start.face
+    this.activity=start.act;this.rest=start.seconds
+    if(land==='snow')this.working=1
+  }
   get y(){return floor(this.land,this.x,this.z)}
   get stop(){return this.stops[this.index]}
   private onward(){
@@ -57,6 +72,7 @@ export class Resident {
       const stop=this.stop
       this.x=stop.x;this.z=stop.z;this.face=stop.face
       this.activity=stop.act;this.rest=stop.seconds
+      this.working=+(stop.act==='work'&&this.land==='snow')
     }
   }
   private turn(toward:number,dt:number){
@@ -162,7 +178,7 @@ export class Resident {
       this.speed=paused?0:blend(this.speed,d/h,18,h)
       const looking=this.activity==='watch'?Math.sin(this.clock*1.32)*.58:0
       this.glance=reduced?0:blend(this.glance,looking,4,h)
-      this.working=reduced?0:blend(this.working,+(this.activity==='work'),3,h)
+      this.working=reduced?+(this.land==='snow'&&this.activity==='work'):blend(this.working,+(this.activity==='work'),3,h)
     }
   }
 }

@@ -237,7 +237,7 @@ function panel(name:string){
   switch(name){
     case 'themes':display('themes',themePage('',progress));break
     case 'unavailable':display('themes',themePage('',progress,true));break
-    case 'atlas':display(name,screen.itinerary(walker,progress,trip,!trip&&!visiting()&&walker.land==='river'?flat?'paper':'street':undefined));break
+    case 'atlas':display(name,screen.itinerary(walker,progress,trip,!trip&&!visiting()?flat?'paper':'street':undefined));break
     case 'worlds':display(name,screen.worlds(walker,progress,journey));break
     case 'journey':journey.sync();display(name,routeSheet(journey,flat));break
     case 'album':
@@ -522,7 +522,7 @@ function releaseCaller(){
   encounter=undefined
 }
 function greet(){
-  if(trip||visiting()||walker.land!=='river')return
+  if(trip||visiting())return
   if(flat){
     walker.cancel()
     display('chat',streetTalk(walker.land,true,progress))
@@ -776,7 +776,7 @@ function updateHUD(){
     reproject=()=>{
       const p=resident.actor
       const shown=resident.group.visible&&!p.invited&&distance(w,p)<4.68
-      placeCall(streetButton,shown?view?.project(p,p.y+2.57)??null:null,bounds,used)
+      placeCall(streetButton,shown?view?.project(p,p.y+(p.land==='river'?2.57:2.04))??null:null,bounds,used)
     }
     reproject()
   }

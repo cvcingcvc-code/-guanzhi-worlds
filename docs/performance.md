@@ -93,3 +93,10 @@ SECONDS_RUN=1800 SWITCHES=20 npm --prefix web run endurance:walk
 [原版一](../evidence/walk/94-move-0.json) → [加行人一](../evidence/walk/94-move-1.json) → [加行人二](../evidence/walk/94-move-2.json) → [原版二](../evidence/walk/94-move-3.json)，390 × 844，自动档，每境 40 帧，每次 3 次切换。首屏传输 1,222,644 → 1,235,302 字节，首帧交互均值 3564.5 → 3652.5 ms。江南四次 5.5、5.6、5.6、5.7 帧/秒，加行人前后均值都为 5.6。运动时平均图元约 74608 → 76655，平均绘制 53.85 → 54.2。各次角速度、实际取样位置有浮动。结论限于这四次软件渲染，不能声称没有成本。两次新版首屏堆 6.2 MiB、缓冲 18.4 MiB。另有[建场和完整渲染通道](../evidence/walk/94-render.json)。
 
 一次姿势合并为一个人物网格和一个贴地阴影网格。每通道最多两次提交。取景[逐帧核对](../evidence/walk/94-poses.json)，远景 1576 面、近景 9762 面，超距或挡住跟拍相机时不画。`cd web && node walk/tests/costume.mjs` 的 [Node 侧取样](../evidence/walk/94-cost.json)每级预热后 540 次。初次装配近景另花 72.25 ms，首组近景 P50 / P95 为 0.36 / 0.89 ms，近景需更新 385716 字节，远景 72324 字节，未计 GPU 上传及驱动。此项测量同时有浏览器任务，冷建模可能造成停顿，复用前需关注。
+
+### 第 96 轮 · 京华扫雪人的成本
+
+同样的短程转向与三次换境。每境每版每次 40 帧，Chromium、SwiftShader、390 × 844 自动档。新增首屏传输 5291 字节。可见时[近景 8130 面、远景 1586 面](../evidence/walk/96-poses.json)，各含人物与贴地阴影两次提交。
+
+- [旧一](../evidence/walk/96-move-0.json) → [新一](../evidence/walk/96-move-1.json) → [新二](../evidence/walk/96-move-2.json) → [旧二](../evidence/walk/96-move-3.json)。京华 9.3、9.0、6.0、10.3 帧/秒。第二次新版测试期间同时进行了后续代码构建，不能单独归因于人物。
+- 不同时构建或启动第二个图形任务。[新三](../evidence/walk/96-back-0.json) → [旧三](../evidence/walk/96-back-1.json) → [旧四](../evidence/walk/96-back-2.json) → [新四](../evidence/walk/96-back-3.json)。京华 8.5、9.1、8.6、8.8，两次新版首屏 3486、3354 ms。最后一次切入京华后堆与缓冲旧版 7.6 / 18.7 MiB，新版 7.8 / 19.7 MiB。两批结果都没有给出稳定的速度增益，保留一名可带路的角色，暂不加人群。

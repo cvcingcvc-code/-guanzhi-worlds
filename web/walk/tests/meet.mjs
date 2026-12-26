@@ -8,6 +8,7 @@ const base=process.env.BUILD||fileURLToPath(new URL('../../walk-dist',import.met
 const server=await local({directory:base}),browser=await launch()
 await mkdir(out,{recursive:true})
 const [width,height]=(process.env.SIZE||'390x844').split('x').map(Number)
+const snow=process.env.LAND==='snow',first=snow?'drum':'bell',second=snow?'catkin':'tea'
 const mode=process.env.PLAY||'3d',touch=width<=900
 const report=[]
 try{
@@ -44,7 +45,7 @@ try{
     await page.locator('.meet-guide').scrollIntoViewIfNeeded()
   }
   try{
-    await page.goto(server.origin+'/?scene=river'+(mode==='map'?'&mode=map':'')+(process.env.STOP?'&stop='+process.env.STOP:''))
+    await page.goto(server.origin+'/?scene='+(snow?'snow':'river')+(mode==='map'?'&mode=map':'')+(process.env.STOP?'&stop='+process.env.STOP:''))
     await wait('#game[data-view="'+mode+'"]')
     if(process.env.STOP)await wait('#game[data-near="'+process.env.STOP+'"]')
     await hidden('#route')
@@ -62,12 +63,12 @@ try{
     if(mode==='3d')await wait('#game[data-composed=street-call]')
     await wait('.sheet-chat[open]')
     const title=await page.locator('.sheet-chat').textContent()
-    assert(title.includes('虚构人物')&&title.includes('送伞人'))
+    assert(title.includes('虚构人物')&&title.includes(snow?'扫雪人':'送伞人'))
     if(mode==='map')assert(title.includes('纸上相逢'))
     await check('03-talk')
-    await tap('[data-ask=bell]')
-    await check('04-bell')
-    assert((await page.locator('.said').textContent()).includes('桥'))
+    await tap('[data-ask='+first+']')
+    await check('04-'+first)
+    assert((await page.locator('.said').textContent()).includes(snow?'渑池':'桥'))
     if(process.env.SWEEP){
       for(const size of process.env.SWEEP.split(' ')){
         const [width,height]=size.split('x').map(Number)
@@ -77,19 +78,19 @@ try{
       await page.setViewportSize({width,height})
     }
     await tap('[data-do=chat]')
-    await tap('[data-ask=tea]')
-    await check('05-tea')
-    assert((await page.locator('.said').textContent()).includes('水'))
+    await tap('[data-ask='+second+']')
+    await check('05-'+second)
+    assert((await page.locator('.said').textContent()).includes(snow?'梅':'水'))
     if(mode==='3d'&&process.env.REPEAT){
       await tap('dialog[open] .close')
       await wait('#street-call')
       await check('06-street')
       await tap('#street-call')
       await wait('.sheet-chat[open]')
-      await tap('[data-ask=tea]')
+      await tap('[data-ask='+second+']')
     }
-    const target=process.env.DEST||'tea'
-    if(target==='bell'){await tap('[data-do=chat]');await tap('[data-ask=bell]')}
+    const target=process.env.DEST||second
+    if(target===first){await tap('[data-do=chat]');await tap('[data-ask='+first+']')}
     await tap('[data-go='+target+'].primary')
     await hidden('#route')
     await wait('#game[data-near='+target+']')

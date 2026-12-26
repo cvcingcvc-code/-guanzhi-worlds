@@ -178,8 +178,8 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
     }
     stage.add(glows)
     const char=traveller(sun.surface),flakes=weather()
-    const resident=winter?undefined:neighbour(sun.surface,land)
-    if(resident)stage.add(resident.group)
+    const resident=neighbour(sun.surface,land)
+    stage.add(resident.group)
     const port=new Vector3(),starboard=new Vector3()
     const guide=trail(land)
     stage.add(char.root,flakes,guide.strip)
@@ -435,7 +435,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       else u.carried.value.set(.12,.77,-.12)
       settling=settling||scale0!==lensScale||targetScale!==lensScale
       camera.updateMatrixWorld()
-      resident?.show(camera,w,!visit)
+      resident.show(camera,w,!visit)
       u.clock.value=time
       flakes.material.uniforms.clock.value=time
       guide.strip.visible=false

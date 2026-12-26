@@ -21,3 +21,9 @@
 ## 复看
 
 在 web 目录运行 `npm run resident:walk`，再以 `SIZE=390x844 LIGHT=dusk node walk/tests/people.mjs` 检查同组机位。`node walk/tests/lookbook.mjs` 复拍游戏内游览、茶房、桥下、雪院、前后身、夜色等十个尺寸。程序机位受控与用户实际操作分开留证。姿态取样、面数和视线遮挡检测只做辅助。低帧设备近距离交错、斜坡鞋底与窄屏对话仍需真机复看。
+
+### 第 96 轮 · 扫雪人的手与重心
+
+京华需要一个在做事的人。[御道原景](../evidence/walk/96-before.jpg)与[同机位加人物](../evidence/walk/96-now.jpg)。扫雪人的弯腰、回收、移步共用一根刚性扫帚。分别控制两肘和两个握点，扫的时候帚尖贴地，回程挑起。红褐外袍、毛帽和手套为当代创作，未指定官职和朝代。
+
+[第一版](../evidence/walk/96-eye-old.jpg)上端穿过围领。先把手向前伸，数值检查仍可能擦过帽子。再把帚头移近，复查[侧面](../evidence/walk/96-eye.jpg)和[手套](../evidence/walk/96-grip.jpg)。以 1980 组姿势查手腕和柄轴，另用两个包围球检查肩颈和头部。相对两个球体的最小间距约 9.8 和 7.6 厘米。这是动作轨迹抽样，未做全身布料碰撞。开场人物原被[左灯遮住](../evidence/walk/96-old.jpg)，改在[右前方开始扫](../evidence/walk/96-start.jpg)。[夜色近景](../evidence/walk/96-night.jpg)仍需真机查暗部。
