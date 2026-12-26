@@ -133,3 +133,7 @@ SECONDS_RUN=1800 SWITCHES=20 npm --prefix web run endurance:walk
 
 - `SCENES=river SAMPLES=12 npm --prefix web run render-time:walk`。每处每版 24 帧合并中位，渡口 474.70 → 482.35 ms，桥下 538.65 → 541.25 ms。含读回，开销约 +1.6% 和 +0.5%。[旧一](../evidence/walk/114-r1.json) / [新一](../evidence/walk/114-r2.json) / [新二](../evidence/walk/114-r3.json) / [旧二](../evidence/walk/114-r4.json)。
 - `FRAMES=40 SWITCHES=3 QUALITY=auto npm --prefix web run metrics:walk`。江南转向 FPS 依次为 [7.4](../evidence/walk/114-m1.json) / [7.1](../evidence/walk/114-m2.json) / [7.1](../evidence/walk/114-m3.json) / [7.1](../evidence/walk/114-m4.json)，P95 分别为 183.3、216.6、200.1、183.4 ms。首批传输 +9713 B。新版本可操作 3397 / 3458 ms，切境最高 1569.3 ms。画面中可见的收益为起航和轻重脚步触发的不同动作。帧时尾部变慢，不能宣称零成本。
+
+### R115 · 听位是不是可见，合卷后会不会留下资源
+
+第一次比较沿途资源计数失败。角度和视口变了，未进入视野的网格与牌匾也在载入。保留全程冷读数，再用同组镜头先绘制无水纹场景，逐个对比打开与销毁。最初还有横屏位置测出水纹像素 0。调整舷外视点和观察点后，Chromium 软件渲染两尺寸各十船位、每处三个水纹，同一静帧内红通道差值大于 20 的近区像素最少 539 个。打开时多 1 份几何与 1 个程序，未增加纹理。预热后 20 次关闭回到 107 几何、26 纹理、14 程序。[记录](../evidence/walk/115-depth.json)不代表显存字节。嵌入浏览器内[两声道读数](../evidence/walk/115-audio.json)在静音、退出后归零，暂停测试从外部承载页轮询，避免隐藏 iframe 帧回调停顿。

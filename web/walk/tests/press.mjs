@@ -15,6 +15,7 @@ export async function verifyEdition(page,{mode,tap,out,shot,blocked=false}){
   assert.match(print.desc,paper?/纸本配图/:/三维取景/)
   assert.match(print.desc,/当代拟句/)
   assert.match(print.desc,/乌篷渡、听雨桥、照雪梅/)
+  if(!print.desc.includes('王子猷至门而返'))assert.match(print.desc,/张继《枫桥夜泊》.*姑苏城外寒山寺，夜半钟声到客船。/)
   const save=(title,p=print)=>writeFile(out+'/'+title+'.jpg',Buffer.from(p.src.split(',')[1],'base64'))
   await save('leaf')
   await shot('13-edition')

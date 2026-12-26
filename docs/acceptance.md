@@ -116,3 +116,9 @@
 ### 第 114 轮补充
 
 第 4、6、9 项。`banks:walk` 实测[轻推与快步](../evidence/walk/114-choose.json)，切换减少动态效果中止飞行。`departure:walk` [掌橹至读诗](../evidence/walk/114-play.json)，另验船头、短横屏及 1280 桌面减动。`wings:walk` 白昼 23 个、夜间 7 个受控姿势。`egret:walk` 2124 组姿态采样，至可行边界、船壳包络、枝干包络及桥区边界余量均为正。保守几何模型不含每片动态叶子和桨叶，细节遮挡与实体机帧率仍需检查。
+
+### 第 115 轮补充
+
+- 第 4、6、19 项。前轮白天、京华、行舟、桥下[四景十尺寸](../evidence/walk/114-layout.json)。本轮停舟比较在同一页连续切换十种指定尺寸，另含 1366 × 768、320 × 568、568 × 320，实看截图及检查点击。16 个尺寸共 960 组投影与名牌净距检查，最小 17.94 CSS 像素。浏览器模拟不代表实体设备。
+- 第 8–13 项。三维与纸本均走过全线和直接读诗路径，含普通点听、静看、浏览器禁声、未集印先退出、键盘、遮出嵌入区后恢复、同题句四种存档、另一页改写和清空、禁用存储、重拍与重开。导出图与相册重开字节一致。听位与导读为当代观察，资料沿用听雨桥张继诗句及出处。没有观测外部体验者。
+- 复现由 `npm --prefix web run build:walk` 开始。`echo:walk` 查旧档与实玩，`echo-audio:walk` 查嵌入暂停、禁声恢复和同步，`echo-depth:walk` 对同机位静帧读回。`ECHO=1 FULL=1 CUSTOM=1 PATHS=roam node web/walk/tests/night.mjs` 与 `ECHO=1 PRINT=1 AUDIO=1 node web/walk/tests/snow-bell.mjs` 分别测先选择和先读故事。`PLAY=map BLOCK=1 ECHO=1 node web/walk/tests/snow-bell.mjs` 测禁止本机存储。

@@ -1886,3 +1886,73 @@ details a svg{width:15px}
 
 #entry-retry[data-local]{bottom:auto;top:50%;transform:translate(-50%,-50%);width:min(90vw,385px);padding:24px;flex-direction:column;gap:14px;animation:none!important}
 #entry-retry[data-local] a{background:#f8e9bc;border-radius:6px;padding:8px 18px;color:#1d3b34}
+
+/* 听雨桥。只在停舟时向水面借一刻，不占日常掌橹的屏幕。 */
+.listen-way{display:flex;align-items:center;margin:12px 0 4px;gap:9px;flex-wrap:wrap}
+.listen-way button{border-radius:30px;font-size:15px;min-height:46px;line-height:1.25}
+.listen-way .listen{margin:0;gap:6px;padding:7px 13px}
+.listen-way .listen small{font-size:12px}
+.listen-way [data-do=audition]{background:#224b43;color:#fff2d4;gap:6px;padding:8px 14px}
+.listen-way [data-do=audition] svg{width:17px;color:var(--gold)}
+.echo-saved,.echo-kept{font-size:15px;line-height:1.6;border-left:2px solid #ac6c33;padding:5px 12px;margin-top:10px;color:#794628}
+.echo-kept small{display:block;font-size:15px;color:#305044}
+@container (max-width:455px){
+  .listen-way .listen small{display:none}
+  .listen-way .listen,.listen-way [data-do=audition]{padding:6px 10px;font-size:14px}
+}
+@container (max-width:337px){
+  .listen-way [data-do=audition] svg{display:none}
+  .listen-way{gap:5px}
+}
+#game[data-dialog=listening]>:not(#stage,#sheet){visibility:hidden!important}
+#sheet.sheet-listening:modal{inset:0;width:100%;height:100%;max-height:none;max-width:none;background:none;margin:0;box-shadow:none;border-radius:0;color:var(--light);user-select:none;overflow:hidden}
+#sheet.sheet-listening:modal::backdrop{background:none;backdrop-filter:none}
+#sheet.sheet-listening .close{position:absolute;top:max(13px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));width:46px;height:46px;margin:0}
+#sheet.sheet-listening :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#ear,#opening-sound{position:absolute;inset:0;isolation:isolate}
+#opening-sound,#ear[data-view=waiting]{background:#132827}
+#ear[data-view=paper]{background:#1b343c}
+#echo-print{position:absolute;inset:0;z-index:-2;pointer-events:none}
+#ear:before{content:"";position:absolute;inset:0;background:linear-gradient(#081917bf,transparent 28%,transparent 64%,#081813bf 84%,#081918ef);z-index:-1}
+#ear header{position:absolute;max-width:calc(100% - max(var(--pad),env(safe-area-inset-left)) - max(76px,env(safe-area-inset-right) + 58px));top:max(4dvh,env(safe-area-inset-top));left:max(var(--pad),env(safe-area-inset-left));text-shadow:0 1px 4px #082123,0 0 11px #061512}
+#ear header small{color:#ffe4af;font-size:clamp(13px,1.8vw,15px)}
+#ear h2{font-size:clamp(19px,5.45vw,34px);font-weight:600;letter-spacing:.05em;margin-top:5px}
+#echo-marks{position:absolute;inset:0}
+#echo-marks button{position:absolute;translate:-50% -100%;top:0;left:0;width:76px;height:53px;align-items:flex-start;overflow:visible;white-space:nowrap}
+#echo-marks button span{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;height:34px;color:#fff2d4;box-shadow:0 2px 8px #06191873,inset 0 0 0 1px #f5d4a37a;background:#112c2be8;border-radius:20px;font:600 16px var(--serif)}
+#echo-marks button[data-seen] span:before{content:"";display:block;width:6px;height:6px;rotate:45deg;background:#fbd897}
+#echo-marks button[aria-pressed=true] span{background:#ffe1a7;color:#122926}
+#echo-marks button[aria-pressed=true] span:before{background:#975e27}
+#echo-marks button:after{content:"";position:absolute;bottom:0;left:50%;width:1px;height:19px;background:linear-gradient(#f4d49869,#ffe1a1);transform-origin:top;transform:skewX(var(--lean))}
+#echo-marks i{position:absolute;bottom:-3px;translate:var(--to-water) 0;border-radius:100%;width:8px;height:8px;color:#ffdda2;background:currentColor;box-shadow:0 0 11px currentColor,0 0 0 2px #35281a8c}
+#echo-marks i:before,#echo-marks i:after{content:"";position:absolute;width:39px;height:12px;border-radius:50%;border:1px solid currentColor;opacity:.9}
+#echo-marks i:after{width:62px;height:19px;opacity:.6}
+#ear[data-view=river] button[aria-pressed=true] i:before,#ear[data-view=river] button[aria-pressed=true] i:after{display:none}
+#ear[data-view=paper] button[aria-pressed=true] i:after{width:128px;height:37px;border-width:2px}
+#echo-foot{position:absolute;bottom:max(5dvh,env(safe-area-inset-bottom));left:50%;translate:-50% 0;width:min(94%,580px);text-align:center}
+#echo-foot p{margin:0 auto clamp(10px,3dvh,26px);font-size:clamp(15px,2vw,19px);line-height:1.6;text-shadow:0 1px 4px #071b1a,0 0 6px #051719}
+#echo-foot small{display:inline-block;margin-right:.65em;color:var(--gold);font-size:15px;font-variant-numeric:tabular-nums}
+#echo-foot small:empty{display:none}
+#echo-foot>div{display:flex;justify-content:center;gap:clamp(6px,1.8vw,17px)}
+#echo-foot button{min-height:48px;min-width:26%;font-size:clamp(14px,2vw,16px);padding:6px clamp(10px,2vw,22px);border-radius:34px;background:#102d2aca;box-shadow:inset 0 0 0 1px #ffe1ab70;gap:5px;white-space:nowrap}
+#echo-foot svg{width:18px}
+#echo-foot [data-keep]{min-width:34%;background:var(--gold);color:var(--ink);font-weight:600}
+#echo-foot [data-keep]:disabled{opacity:.7}
+#echo-foot [aria-pressed=true]{color:var(--gold);box-shadow:inset 0 0 0 1px currentColor}
+@media(max-height:520px){
+  #ear header{top:max(9px,env(safe-area-inset-top))}
+  #ear header small{font-size:13px}
+  #ear h2{font-size:20px;margin-top:0}
+  #echo-foot{bottom:max(10px,env(safe-area-inset-bottom))}
+  #echo-foot p{font-size:15px;line-height:1.45;margin-bottom:7px}
+  #echo-foot button{min-height:44px;font-size:15px}
+  #echo-marks button{width:68px;height:45px}
+  #echo-marks button span{font-size:15px;height:30px}
+  #echo-marks button:after{height:15px}
+}
+@media(max-height:345px){
+  #echo-foot{bottom:max(5px,env(safe-area-inset-bottom))}
+  #echo-foot p{margin-bottom:0}
+  #ear header small{font-size:12px}
+  #ear h2{font-size:16px}
+}

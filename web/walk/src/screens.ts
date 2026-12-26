@@ -9,6 +9,7 @@ import {type Walker,path,walkingMetres} from './navigation'
 import {Progress} from './progress'
 import {stories} from './stories'
 import {line} from './verse'
+import {reachText} from './echo-bank'
 import {icon} from './icons'
 import {isStudy,studied,studyNames} from './practice'
 import {atlas} from './atlas'
@@ -82,10 +83,11 @@ export function journal(land:Land,p:Progress,book:SnowBell){
     <div class="collection">
       ${landmarks[land].map(s=>{
         const yes=p.has(s.id)
-        const detail=s.id==='catkin'&&p.data.verse?'题句 · '+line(p.data.verse):isStudy(s.id)&&p.data.studied.includes(s.id)?studied[s.id]:stories[s.id].period+' · '+stories[s.id].genre
+        const hearing=s.id==='bell'&&p.data.reach?'听位 · '+reachText[p.data.reach].tag:''
+        const detail=hearing?hearing:s.id==='catkin'&&p.data.verse?'题句 · '+line(p.data.verse):isStudy(s.id)&&p.data.studied.includes(s.id)?studied[s.id]:stories[s.id].period+' · '+stories[s.id].genre
         return `<button class="journal-row" ${yes?'data-review':'data-go'}="${s.id}">
           <span class="seal ${yes?'stamped':''}">${yes?s.token:'未'}</span>
-          <span><b>${yes?stories[s.id].title:s.name}</b><small>${yes?s.name+' · '+detail:s.hint}</small></span>
+          <span><b>${yes?stories[s.id].title:s.name}</b><small>${yes?s.name+' · '+detail:hearing?hearing+' · 待读诗':s.hint}</small></span>
           <span>${yes?'重读':'前往'} </span>
         </button>`
       }).join('')}
@@ -150,7 +152,7 @@ export function qualityNote(q:Quality){
 export function lightNote(hour:Hour){
   return {scene:'随游境光色，登舟时进入雪夜。',dawn:'晨光照过屋檐，远处有薄雾。',dusk:'斜阳穿过檐角，留意石面上的暖光。',night:'月色与灯火。登舟时会有落雪。'}[hour]
 }
-export function options(w:Walker,p:Progress,flat:boolean,sound:boolean,fullscreen:boolean,canFull:boolean,sailing=false,quality:Quality='auto',hour:Hour='scene',monitor=false){
+export function options(w:Walker,p:Progress,flat:boolean,sound:boolean,fullscreen:boolean,canFull:boolean,sailing=false,quality:Quality='auto',hour:Hour='scene',monitor=false,hasWriting=false){
   return `<div class="pad">
     ${prefix('问境 · 观止山河')}${heading('玩法与设置')}
     ${monitor?'<button class="secondary view-report" data-do="measurement">本机测量 · 查看与导出</button>':''}
@@ -183,9 +185,9 @@ export function options(w:Walker,p:Progress,flat:boolean,sound:boolean,fullscree
     <p class="caption">关卡为虚构空间，借景读史。叙述、提问和观察任务为当代创作。原典可在每篇结尾查阅。</p>
     <div class="foot-actions">
       <a href="./NOTICE.md" target="_blank" rel="noopener noreferrer">第三方许可</a>
-      ${p.data.found.length?`<button class="plain" data-do="reset">清空行记</button>`:''}
+      ${p.data.found.length||p.data.reach||hasWriting?`<button class="plain" data-do="reset">清空行记</button>`:''}
       <button class="primary" data-do="close">回到游境 </button>
     </div>
   </div>`
 }
-export const reset=`<div class="pad">${heading('清空两境行记？')}<p class="confirm">此浏览器中两处游境的印章与五印笺、跟游进度与题句、体验记录和所在位置都会清除，留影单独保存在本机相册中。此操作无法撤销。</p><div class="story-bottom">${secondary('保留行记','options','journal')}<button class="primary warn" data-do="confirm">确认清空</button></div></div>`
+export const reset=`<div class="pad">${heading('清空两境行记？')}<p class="confirm">此浏览器中两处游境的印章与五印笺、跟游进度与题句、夜访随想与听位、记史和家书的草稿及成篇、所在位置都会清除，留影单独保存在本机相册中。此操作无法撤销。</p><div class="story-bottom">${secondary('保留行记','options','journal')}<button class="primary warn" data-do="confirm">确认清空</button></div></div>`

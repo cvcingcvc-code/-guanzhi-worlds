@@ -1,4 +1,5 @@
 import {type PassageNote,type Turn,type Wake,type Memory,isTurn,isThought,memory,parseNote} from './night'
+import {isReach,type Reach} from './echo-bank'
 import {isLine} from './verse'
 import type {Progress} from './progress'
 
@@ -8,7 +9,7 @@ export const stops=['boat','bell','catkin'] as const
 export type Hearing='sound'|'silent'
 const stages=['boat','board','bell','catkin','verse','finished'] as const
 export type Stage=typeof stages[number]
-export type Edition={verse:string;memory?:Memory}
+export type Edition={verse:string;memory?:Memory;reach?:Reach}
 function editions(rows:unknown[],lines:readonly string[]):Edition[]{
   const available=new Set(lines),seen=new Set<string>(),bound=new Set<string>()
   const result:Edition[]=[]
@@ -18,7 +19,8 @@ function editions(rows:unknown[],lines:readonly string[]):Edition[]{
     if(!available.has(row.verse))continue
     const echo=memory(row.memory)
     if(row.memory!==undefined&&!echo)continue
-    const page=echo?{verse:row.verse,memory:echo}:{verse:row.verse}
+    const page:Edition=echo?{verse:row.verse,memory:echo}:{verse:row.verse}
+    if(isReach(row.reach))page.reach=row.reach
     const key=JSON.stringify(page)
     if(seen.has(key))continue
     seen.add(key);bound.add(row.verse)
@@ -27,7 +29,7 @@ function editions(rows:unknown[],lines:readonly string[]):Edition[]{
   for(const verse of lines)if(!bound.has(verse))result.push({verse})
   return result
 }
-type Log={phase?:Stage;paused?:boolean;heard?:Hearing;verse?:string;lines:string[];night?:PassageNote;echo?:Memory;works?:Edition[]}
+type Log={phase?:Stage;reach?:Reach;paused?:boolean;heard?:Hearing;verse?:string;lines:string[];night?:PassageNote;echo?:Memory;works?:Edition[]}
 export const journeyKey='guanzhi.walk.snow-bell.v1'
 
 /** A stamp records a single reading. The curated route needs a second, independent
@@ -82,6 +84,7 @@ export class SnowBell {
         }else if(pos>=2)this.state.echo=memory(raw.echo)
         this.state.paused=raw.paused===true
         if(pos>=2)this.state.heard=heard
+        if(pos>=2&&heard&&isReach(raw.reach))this.state.reach=raw.reach
         if(pos===5)this.state.verse=raw.verse
         if(earlier.some(line=>!lines.includes(line))&&this.state.lines.length)this.save()
       }
@@ -144,6 +147,7 @@ export class SnowBell {
     this.state.phase='bell'
     return this.save()
   }
+  get reach(){return this.state.reach}
   get hearing(){return this.state.heard}
   get verse(){return this.state.verse}
   get lines():readonly string[]{return this.state.lines}
@@ -191,9 +195,13 @@ export class SnowBell {
     this.state.phase='bell'
     return this.save()
   }
-  listen(method:Hearing,atBridge:boolean){
+  listen(method:Hearing,atBridge:boolean,reach?:Reach){
     this.sync()
-    if(!this.active||this.phase!=='bell'||!atBridge)return false
+    if(!this.active||this.phase!=='bell'||!atBridge||!['sound','silent'].includes(method))return false
+    if(reach!==undefined){
+      if(!isReach(reach))return false
+      this.state.reach=reach
+    }
     this.state.heard=method
     return this.save()
   }
@@ -218,7 +226,7 @@ export class SnowBell {
     this.state.phase='finished'
     this.state.verse=verse
     this.state.lines=[verse,...this.state.lines.filter(id=>id!==verse)]
-    this.state.works=editions([{verse,memory:this.echo},...this.editions],this.state.lines)
+    this.state.works=editions([{verse,memory:this.echo,reach:this.reach},...this.editions],this.state.lines)
     return this.save()
   }
 }

@@ -2,6 +2,7 @@ import {responses,type Memory} from './night'
 import {icon} from './icons'
 import {findPin,lands,type Land} from './places'
 import {stories} from './stories'
+import {type Reach,reachText} from './echo-bank'
 import {line,creditFor} from './verse'
 import {stops,routeTitle} from './route'
 import {storeRoute} from './album'
@@ -11,7 +12,7 @@ const font='"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",serif
 // The preference lives only for this page.
 let hideThought=false
 const vermilion='#a13724',pine='#1e3834',tea='#876238',paper='#f7edd8'
-type Options={memory?:Memory;land:Land;verse:string;frame?:()=>HTMLCanvasElement|Promise<HTMLCanvasElement>|undefined;paper:boolean}
+type Options={memory?:Memory;reach?:Reach;land:Land;verse:string;frame?:()=>HTMLCanvasElement|Promise<HTMLCanvasElement>|undefined;paper:boolean}
 
 function imprint(c:CanvasRenderingContext2D,x:number,y:number,id:string,i:number){
   const place=findPin(id)!,s=stories[id]
@@ -68,7 +69,7 @@ function reflection(c:CanvasRenderingContext2D,credit:string,memory:Memory,hide:
   c.fillText(stories.boat.book+'　·　王子猷至门而返　·　东晋人物轶事',540,1446,909)
 }
 
-function print(scene:HTMLCanvasElement|HTMLImageElement,verse:string,credit:string,authorship:string,memory?:Memory,hide=false){
+function print(scene:HTMLCanvasElement|HTMLImageElement,verse:string,credit:string,authorship:string,memory?:Memory,hide=false,reach?:Reach){
   const canvas=document.createElement('canvas')
   canvas.width=1080;canvas.height=1536
   const c=canvas.getContext('2d',{alpha:false})!
@@ -105,6 +106,14 @@ function print(scene:HTMLCanvasElement|HTMLImageElement,verse:string,credit:stri
     c.fillStyle=tea;c.font='500 30px '+font
     c.fillText(authorship,540,memory?905:976)
   }
+  if(reach){
+    c.save()
+    const tag='听位 · '+reachText[reach].tag
+    c.font='500 27px '+font
+    c.fillStyle='#142d2bec';c.beginPath();c.roundRect(88,y+h-80,203,58,29);c.fill()
+    c.fillStyle=paper;c.fillText(tag,189.5,y+h-41,182)
+    c.restore()
+  }
   if(memory){
     reflection(c,credit,memory,hide)
     return canvas.toDataURL('image/jpeg',.94)
@@ -112,20 +121,22 @@ function print(scene:HTMLCanvasElement|HTMLImageElement,verse:string,credit:stri
   c.fillStyle=tea;c.font='500 28px '+font
   c.fillText(credit,540,1067,516)
   c.beginPath()
-  for(const [a,b,baseline] of [[68,278,1058],[802,1012,1058],[308,457,1186],[623,772,1186],[68,1012,1418]]){
+  for(const [a,b,baseline] of [[68,278,1058],[802,1012,1058],[308,457,1186],[623,772,1186],[68,1012,1389]]){
     c.moveTo(a,baseline);c.lineTo(b,baseline)
   }
   c.stroke()
   stops.forEach((id,i)=>imprint(c,218+322*i,1186,id,i))
-  c.font='500 29px '+font;c.fillStyle=pine
-  c.fillText('山河行记　·　借虚构两境，读不同时地的轶事与诗',540,1470,925)
+  c.font='600 36px '+font;c.fillStyle=pine
+  c.fillText(stories.bell.quote,540,1441,925)
+  c.font='500 25px '+font;c.fillStyle=tea
+  c.fillText(stories.bell.book+'　·　借虚构两境读诗',540,1483,925)
   return canvas.toDataURL('image/jpeg',.94)
 }
 
 /** Each print is generated on this device. A map illustration is always
  * explicitly credited, including on an exported JPEG outside the game. */
 export async function press(root:HTMLElement,opts:Options){
-  const {land,verse,paper,memory}=opts
+  const {land,verse,paper,memory,reach}=opts
   let scene:HTMLCanvasElement|HTMLImageElement|undefined
   if(paper){
     const img=new Image()
@@ -138,12 +149,12 @@ export async function press(root:HTMLElement,opts:Options){
   const credit=lands[land].label+(paper?'　·　纸本配图':'　·　三维取景')
   const authorship=creditFor(verse)
   const frame=scene
-  const render=(hide:boolean)=>print(frame,line(verse),credit,authorship,memory,hide)
+  const render=(hide:boolean)=>print(frame,line(verse),credit,authorship,memory,hide,reach)
   const src=render(hideThought)
   if(!src.startsWith('data:image/jpeg;base64,'))throw Error('No print')
   const picture=new Image()
-  const base=routeTitle+'。乌篷渡、听雨桥、照雪梅。'+credit+'。'+authorship+'，'+line(verse)
-  const caption=(hide:boolean)=>base+(memory?'。我选了'+responses[memory.turn].name+'。'+(hide?'':memory.thought)+'。王子猷至门而返。'+stories.boat.book+stories.boat.quote:'')
+  const base=routeTitle+'。乌篷渡、听雨桥、照雪梅。'+credit+'。'+authorship+'，'+line(verse)+(reach?'。听位 · '+reachText[reach].tag:'')
+  const caption=(hide:boolean)=>base+(memory?'。我选了'+responses[memory.turn].name+'。'+(hide?'':memory.thought)+'。王子猷至门而返。'+stories.boat.book+stories.boat.quote:'。'+stories.bell.book+'。'+stories.bell.quote)
   picture.alt=caption(hideThought)
   picture.src=src
   await picture.decode()

@@ -4,7 +4,9 @@ import {type Pier} from './boat'
 import {isLine} from './verse'
 import {isStudy,type Study} from './practice'
 
-type Save={land:Land; pier:Pier; found:string[]; studied:Study[]; verse?:string; saved:Partial<Record<Land,Pose>>; epoch?:string}
+import {isReach,type Reach} from './echo-bank'
+
+type Save={reach?:Reach;land:Land; pier:Pier; found:string[]; studied:Study[]; verse?:string; saved:Partial<Record<Land,Pose>>; epoch?:string}
 export const journalKey='guanzhi.walk.v1'
 const blank=():Save=>({land:'river',pier:'boat',found:[],studied:[],saved:{}})
 
@@ -13,6 +15,7 @@ function unpack(raw:string|null):Save{
   if(raw===null)return data
   const info=JSON.parse(raw)
   if(!info||typeof info!=='object'||Array.isArray(info))throw Error('Unrecognised journal')
+  if(isReach(info.reach))data.reach=info.reach
   if(info.land==='snow')data.land='snow'
   if(info.pier==='canal')data.pier='canal'
   if(typeof info.epoch==='string'&&/^[a-z0-9-]{1,64}$/.test(info.epoch))data.epoch=info.epoch
@@ -84,7 +87,7 @@ export class Progress {
     disk.verse??=mine.verse
     for(const land of ['river','snow'] as const)disk.saved[land]??=mine.saved[land]
     if(added)this.commit()
-    if(mine.pier!==disk.pier||mine.verse!==disk.verse||mine.found.length!==found.length||
+    if(mine.reach!==disk.reach||mine.pier!==disk.pier||mine.verse!==disk.verse||mine.found.length!==found.length||
       mine.studied.length!==studied.length)return 'collection'
     return 'location'
   }
@@ -100,6 +103,12 @@ export class Progress {
   setPier(pier:Pier){
     if(this.sync()==='reset'||this.data.pier===pier)return
     this.data.pier=pier;this.commit()
+  }
+  keepSound(reach:Reach){
+    if(this.sync()==='reset'||!isReach(reach))return false
+    this.data.reach=reach
+    this.commit()
+    return true
   }
   has(id:string){return this.data.found.includes(id)}
   award(id:string){

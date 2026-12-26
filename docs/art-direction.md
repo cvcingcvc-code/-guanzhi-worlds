@@ -33,3 +33,7 @@
 [折翼前](../evidence/walk/114-fold-before.jpg)与[收翼后](../evidence/walk/114-fold.jpg)。制作时给上臂补圆肩、颈部以四个关节连续放样，初级与次级飞羽分别随腕、前臂重叠，趾尖压在同一木桩上。[受灯过强](../evidence/walk/114-late-before.jpg)与[降低近灯补光](../evidence/walk/114-late.jpg)。飞离水面后才补冷光，[起飞](../evidence/walk/114-lift.jpg)、[掠桥](../evidence/walk/114-bridge.jpg)、[落桩](../evidence/walk/114-touch.jpg)来自可走位置的受控镜头，不是用户操作证据。
 
 [靠近时](../evidence/walk/114-slow.jpg)、[船尾实拍](../evidence/walk/114-ahead.jpg)、[船头实拍](../evidence/walk/114-eyes.jpg)是正常操作。按移动速度触发，不出现多余按钮。只有江南有这一只白鹭，属于原创环境叙事。不可将它解释成张继笔下的乌啼。
+
+### 115 · 舷灯、水纹和视线
+
+[笼罩船头的旧构图](../evidence/walk/115-hull.jpg)挡住了近水，灯与船篷移到[右缘](../evidence/walk/115-river.jpg)，中部留给三个距离的水纹。波纹受真实深度遮挡，点击目标单独计算，短横屏压缩连线，保留 45 像素高的控制。无三维时以[金线图示](../evidence/walk/115-paper.jpg)标出桥、舟和水路，不用静帧假扮实船。

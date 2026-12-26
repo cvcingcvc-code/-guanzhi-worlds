@@ -4,6 +4,8 @@ import {
   Scene,Sprite,SpriteMaterial,SRGBColorSpace,Texture,Vector2,Vector3,WebGLRenderer,WebGLRenderTarget
 } from 'three'
 import {egret} from './egret'
+import type {listeningLens} from './echo-lens'
+import type {Ripple} from './echo-bank'
 import {neighbour} from './neighbour'
 import {doorway} from './doorway'
 import type {PassageNote} from './night'
@@ -225,12 +227,12 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       if(pending)gl.deleteSync(pending)
       pending=null
     }
-    function busy(ms:number){
+    function busy(ms:number,measure=true){
       if(!pending)return false
       const cost=Math.max(0,ms-submitted)
       if(cost<2300&&gl.clientWaitSync(pending,0,0)===gl.TIMEOUT_EXPIRED)return true
       release()
-      pace.sample(cost,ms,ambient)
+      if(measure)pace.sample(cost,ms,ambient)
       return false
     }
     function resume(){
@@ -614,6 +616,45 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
         lastMirror=-1
       }
     }
+    // A fixed observation point on the existing skiff. Render the
+    // same river and restore the player's own lens on closing. Only
+    // refresh the mirror when the viewport changes, never for ripples.
+    function soundView(lens:ReturnType<typeof listeningLens>){
+      if(!river)throw Error('The river is not available')
+      const sky=river
+      stage.add(lens.wave)
+      let w=0,h=0
+      const render=(pulse:Ripple)=>{
+        if(signal.aborted||gl.isContextLost())throw Error('Stage unavailable')
+        if(width!==canvas.clientWidth||height!==canvas.clientHeight)resize()
+        const reframe=w!==width||h!==height
+        if(!reframe&&busy(performance.now(),false))return
+        const eye=lens.camera,hero=char.root.visible,path=guide.strip.visible,air=flakes.visible
+        const u=sun.uniforms,person=u.hero.value.clone(),before=u.clock.value
+        release()
+        try{
+          char.root.visible=guide.strip.visible=lens.wave.visible=flakes.visible=false
+          u.hero.value.set(300,0,300)
+          if(reframe){
+            w=width;h=height;lens.aim(w/h)
+            sky.draw(renderer,stage,eye,waterView)
+            focus(eye,detail())
+          }
+          lens.place(pulse)
+          flakes.visible=air
+          u.clock.value=before+(pulse.still?0:pulse.seconds)
+          renderer.render(stage,eye)
+          pending=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0)
+          submitted=performance.now();ambient=false
+          return lens.marks
+        }finally{
+          char.root.visible=hero;guide.strip.visible=path;flakes.visible=air
+          u.hero.value.copy(person);u.clock.value=before
+          lastMirror=-1;frozenMirror=''
+        }
+      }
+      return {render,dispose(){release();lens.dispose();lastMirror=-1}}
+    }
     function project(p:Point,altitude:number){
       vector.set(p.x,altitude,p.z).project(camera)
       if(vector.z>1||vector.z< -1||!unobstructed(land,camera.position,p,altitude))return null
@@ -631,7 +672,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       if(reduced.matches)return false
       return pace.ready(ms)&&elapsed>(low?124:50)
     }
-    return {setQuality,setHour,dolly,draw,busy,resume,resident,egret:wader?.bird,
+    return {setQuality,setHour,dolly,draw,soundView,busy,resume,resident,egret:wader?.bird,
       lensScale:(factor:number)=>{canvas.style.scale=factor>1?String(factor):''},ambientDue,project,detailView,studyPoint,ground,
       intent:()=>pace.intent(performance.now()),calm:()=>pace.calm,blossoms:kit.blossoms,dispose:()=>{release();dispose()},resize,photograph,figureVisible:()=>char.root.visible,settling:()=>settling}
   }catch(err){dispose();throw err}

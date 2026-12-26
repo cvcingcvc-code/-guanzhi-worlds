@@ -1,3 +1,4 @@
+import {reachText,type Reach} from './echo-bank'
 import {responses} from './night'
 import {icon} from './icons'
 import {memoryNote,stageName,cue as bellCue} from './night-ui'
@@ -26,10 +27,24 @@ export function routeLink(book:SnowBell){
   return `<button class="route-link" data-do="journey" aria-label="${text} · 雪夜、记史、家书">${icon('route')}${text}</button>`
 }
 
+function keepsake(place?:Reach){
+  if(!place)return ''
+  const text=reachText[place]
+  return `<p class="echo-kept">听雨桥 · 我选了${text.tag}<small>当代导读　${text.after}</small></p>`
+}
+
+export function heardHere(sheet:HTMLDialogElement,place:Reach|undefined,read:boolean,local:boolean){
+  if(!place)return
+  const at=reachText[place]
+  if(read)sheet.querySelector('blockquote')?.insertAdjacentHTML('afterend',keepsake(place))
+  else sheet.querySelector('.listen-way')?.insertAdjacentHTML('beforebegin',
+    `<p class="echo-saved" role="status">${local?'行记':'仅本页'} · 我选了${at.tag}　${at.sense}</p>`)
+}
+
 export function previewImprint(root:HTMLElement,book:SnowBell,index:number){
   const holder=root.querySelector<HTMLElement>('[data-archive-note]')
   const item=book.editions[index]
-  if(holder&&item)holder.innerHTML=item.memory?memoryNote(item.memory):''
+  if(holder&&item)holder.innerHTML=(item.memory?memoryNote(item.memory):'')+keepsake(item.reach)
 }
 
 function anthology(book:SnowBell){
@@ -38,7 +53,7 @@ function anthology(book:SnowBell){
   if(completed&&book.editions.length===1&&book.verse)return `<div class="own-line"><small>照雪梅　·　我的当代拟句</small><strong>${line(book.verse)}</strong></div>`
   return `<div class="own-line anthology">
     <label for="archive">${completed?'选择入笺的题句':'往期三站题句'} · 共 ${book.editions.length} 篇</label>
-    <div><select id="archive">${book.editions.map(({verse:v,memory:m},i)=>`<option value="${i}">${line(v)} · ${isInk(v)?'自题':'选配'}${m?' · '+responses[m.turn].name+' · '+(i+1):''}</option>`).join('')}</select>
+    <div><select id="archive">${book.editions.map(({verse:v,memory:m,reach:r},i)=>`<option value="${i}">${line(v)} · ${isInk(v)?'自题':'选配'}${r?' · '+reachText[r].tag:''}${m?' · '+responses[m.turn].name+' · '+(i+1):''}</option>`).join('')}</select>
     ${completed?'':'<button data-do="edition" class="secondary">制笺</button>'}</div>
   </div>`
 }
@@ -109,7 +124,7 @@ export function routeSheet(book:SnowBell,flat:boolean,history:PathMemory,family:
           </li>`
         }).join('')}
       </ol>
-      <div${complete?' data-archive-note':''}>${book.echo?memoryNote(book.echo):''}</div>
+      <div${complete?' data-archive-note':''}>${book.echo?memoryNote(book.echo):''}${keepsake(book.reach)}</div>
       ${complete?anthology(book):''}
       ${flat?'<p class="guide-support">本次为游览图与文字体验，未进行三维取景。</p>':''}
       ${!book.local?'<p class="guide-support" role="status">暂时无法保存，离开本页会失去本次跟游进度。</p>':''}
@@ -136,6 +151,11 @@ export function storyStep(sheet:HTMLDialogElement,book:SnowBell,id:string,answer
   if(top)top.textContent=`第${'一二三'[index]}站 · ${findPin(id)!.name} · 虚构借景`
   if(!answer){
     tale.querySelector('[data-choice="2"]')?.remove()
+    if(id==='catkin'&&book.reach){
+      const here=reachText[book.reach]
+      tale.querySelector('.story-text .prose')?.insertAdjacentHTML('afterend',
+        `<p class="night-link">在听雨桥，你留下的是「${here.tag}」。${here.prompt}</p>`)
+    }
     if(id!=='bell')return
     if(book.echo)tale.querySelector('.story-text .prose')?.insertAdjacentHTML('afterend',`<p class="night-link">${bellCue(book.echo)}</p>`)
     const listen=tale.querySelector<HTMLElement>('.listen')!
@@ -145,7 +165,8 @@ export function storyStep(sheet:HTMLDialogElement,book:SnowBell,id:string,answer
     tale.querySelectorAll<HTMLButtonElement>('[data-choice]').forEach(b=>b.disabled=!book.hearing)
     const cue=tale.querySelector<HTMLElement>('.ring-note')!
     cue.textContent=book.hearing?'请试着补一个字。':'先听或看，再补一个字。'
-    if(book.hearing)resonance(sheet,book.hearing==='silent')
+    if(book.reach)cue.textContent='听位已记 · 请补字'
+    else if(book.hearing)resonance(sheet,book.hearing==='silent')
     return
   }
   const next=tale.querySelector<HTMLElement>('.story-bottom .primary')

@@ -36,7 +36,7 @@ import {prime} from './context'
 import {SnowBell,routeId,journeyKey,type Edition} from './route'
 import {threshold,closeToLight,recordWake,driftwood,thoughts,isThought,isTurn,type Turn} from './night'
 import {inviteNight,chooseNight,compareNight,nightHUD} from './night-ui'
-import {routeSheet,resonance,storyStep,previewImprint} from './route-ui'
+import {routeSheet,resonance,storyStep,previewImprint,heardHere} from './route-ui'
 
 const get=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T
 const game=get('game'), sheet=get<HTMLDialogElement>('sheet'), splash=get('splash')
@@ -141,6 +141,7 @@ function persist(passive=false){
   if(!loading)progress.checkpoint(walker.land,walker.pose(),passive)
 }
 function disposeStudio(){
+  if(knownDialog==='listening')needsDraw=true
   routeScreen?.dispose();routeScreen=undefined
   folio?.dispose();folio=undefined
   studio?.dispose();studio=undefined
@@ -159,7 +160,7 @@ function shotFailed(){
 let printEntry:Edition|undefined
 async function edition(frame?:HTMLCanvasElement,entry=journey.editions[0]){
   if(!entry||!journey.lines.includes(entry.verse))return
-  const {verse,memory}=entry
+  const {verse,memory,reach}=entry
   printEntry=entry
   const stage=view,land=walker.land,paper=flat
   display('photo','<section id="edition"><div class="pad"><h2 id="heading">三站纪念笺</h2><p role="status">正在取景落印…</p></div></section>')
@@ -167,7 +168,7 @@ async function edition(frame?:HTMLCanvasElement,entry=journey.editions[0]){
   try{
     const [{press}]=await Promise.all([import('./journey-print'),new Promise<void>(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done())))])
     if(!root.isConnected||stage!==view||!sheet.open)return
-    await press(root,{land,verse,memory,paper,frame:()=>{
+    await press(root,{land,verse,memory,reach,paper,frame:()=>{
       if(frame)return frame
       if(!stage)return
       const width=game.clientWidth,height=game.clientHeight
@@ -267,7 +268,8 @@ function panel(name:string){
       display('album',album);void listPrints(get('prints'),flat);break
     case 'journal':display(name,screen.journal(walker.land,progress,journey));break
     case 'options':display(name,screen.options(walker,progress,flat,audio.active,
-      !!document.fullscreenElement,document.fullscreenEnabled,!!trip,quality,hour,!!monitor));break
+      !!document.fullscreenElement,document.fullscreenEnabled,!!trip,quality,hour,!!monitor,
+      !!(journey.phase||journey.lines.length||records.draft||records.works.length||family.draft||family.works.length)));break
     case 'reset':display(name,screen.reset);break
   }
 }
@@ -374,7 +376,40 @@ const atBridge=()=>!!trip?.bell&&!trip.auto
 function inStory(id:string){
   return journey.target===id&&(id==='bell'?atBridge():!trip&&nearPin(walker.land,walker)?.id===id)
 }
-function openTale(pin:Landmark,review=false){
+let otherHearing=0
+
+function listenByBoat(){
+  const boat=trip,pin=active
+  if(!boat||pin?.id!=='bell'||!atBridge()||pair||rehearsal||visiting()||
+    knownDialog!=='story'||!sheet.querySelector('[data-do="audition"]'))return
+  audio.hush()
+  const guided=inStory('bell'),epoch=progress.data.epoch,revision=otherHearing
+  display('listening','<div id="opening-sound" class="pad"><h2 id="heading">听雨桥 · 停舟</h2></div>')
+  const pending=get('opening-sound')
+  const back=()=>openTale(pin,false,true)
+  void import('./hearing').then(({soundscape,audition})=>{
+    if(!pending.isConnected||!sheet.open||knownDialog!=='listening'||trip!==boat)return
+    pending.outerHTML=soundscape
+    studio=audition(sheet,boat,flat?undefined:view,audio,{back,keep(reach,audible){
+      otherTab()
+      if(knownDialog!=='listening')return
+      if(epoch!==progress.data.epoch||trip!==boat||!atBridge()||
+         guided!==inStory('bell')||otherHearing!==revision||
+         (guided&&!journey.listen(audible?'sound':'silent',true,reach))||
+         !progress.keepSound(reach)){
+        closeSheet();message('行记已在别处更新，请重新停舟听钟。',3600);return
+      }
+      back()
+    }})
+    if(paused||!visible||document.hidden)studio.pause(true)
+  }).catch(()=>{
+    if(!sheet.open||knownDialog!=='listening'||trip!==boat)return
+    back()
+    sheet.querySelector('.listen-way')?.insertAdjacentHTML('beforebegin',
+      '<p role="status">暂时无法看水纹，仍可读诗或直接听钟。</p>')
+  })
+}
+function openTale(pin:Landmark,review=false,fromBoat=false){
   if(trip&&!review&&pin.id==='bell'&&trip.bell){
     trip.stop();afterDock=undefined
   }else if(!review&&(nearPin(walker.land,walker)?.id!==pin.id||!!walker.route.length)){
@@ -388,13 +423,24 @@ function openTale(pin:Landmark,review=false){
   display('story',screen.story(pin,progress,undefined,review,false,!!trip))
   if(pair)pairedReading(sheet,pair)
   else if(!review&&inStory(pin.id))storyStep(sheet,journey,pin.id,false)
-  if(!wantsBell()||pin.id!=='bell')audio.chime(pin.id==='bell'?'bell':pin.id==='drum'?'drum':'open')
+  if(!pair&&pin.id==='bell'){
+    const guided=!review&&inStory(pin.id)
+    if(!review&&!rehearsal&&atBridge()&&!visiting()){
+      const listen=sheet.querySelector<HTMLElement>('.listen')!
+      listen.insertAdjacentHTML('beforebegin',`<div class="listen-way">
+        <button data-do="audition">${icon('star')} ${flat?'看图 · 辨远近':'回到船上 · 辨远近'}</button>
+      </div>`)
+      sheet.querySelector('.listen-way')!.append(listen)
+    }
+    heardHere(sheet,guided?journey.reach:progress.data.reach,review,progress.local&&(!guided||journey.local))
+  }
+  if(!fromBoat&&(!wantsBell()||pin.id!=='bell'))audio.chime(pin.id==='bell'?'bell':pin.id==='drum'?'drum':'open')
   if(!review&&!pair&&pin.id==='boat'&&!trip&&(!journey.phase||journey.phase==='boat'||journey.phase==='finished')){
     sheet.querySelector('.story-text .prose')?.insertAdjacentHTML('afterend',inviteNight(flat,journey.night))
     const alternate=sheet.querySelector('.story-text h3')
     if(alternate)alternate.textContent='也可猜一猜，书里的王子猷怎么做？'
   }
-  if(!review)notify({type:'visit',...details(),id:pin.id})
+  if(!review&&!fromBoat)notify({type:'visit',...details(),id:pin.id})
 }
 function reveal(value:number){
   if(!active||knownDialog!=='story'||!sheet.querySelector('[data-choice]'))return
@@ -405,6 +451,7 @@ function reveal(value:number){
   display('story',screen.story(active,progress,value,false,fresh,!!trip))
   if(pair)pairedReading(sheet,pair)
   else if(guided)storyStep(sheet,journey,active.id,true)
+  if(!pair&&active.id==='bell')heardHere(sheet,guided?journey.reach:progress.data.reach,true,progress.local&&(!guided||journey.local))
   markPins()
   if(fresh)audio.chime('stamp')
   notify({type:'stamp',...details(),id:active.id})
@@ -1156,6 +1203,7 @@ async function act(name:string){
       if(trip?.auto)trip.stop()
       afterDock=undefined;closeSheet()
       updateHUD();message('已暂停跟游 · 从行记可继续');break
+    case 'audition':listenByBoat();break
     case 'resonance':
       if(knownDialog==='story'&&active?.id==='bell'&&journey.listen('silent',atBridge()))resonance(sheet,true)
       break
@@ -1406,6 +1454,7 @@ function otherTab(){
   const visiblePathChanged=opened===family?familyChanged:recordsChanged
   const reset=change==='reset'||journalEpoch!==progress.data.epoch
   if(guideChanged||reset)nightElsewhere=!!journey.night
+  if(guideChanged||reset||change==='collection')otherHearing++
   journalEpoch=progress.data.epoch
   if(loading)return
   if(!reset&&visiblePathChanged&&knownDialog==='records'){pathConflict();return}

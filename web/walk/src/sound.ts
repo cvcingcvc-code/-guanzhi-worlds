@@ -1,5 +1,6 @@
 import {type Land} from './places'
 import {type Skiff} from './boat'
+import type {Reach} from './echo-bank'
 
 type Timbre='bell'|'drum'
 /** Locally synthesised ambience. No permission prompt, download or microphone. */
@@ -55,7 +56,7 @@ export class CourtyardSound {
     if(p)await this.ctx.suspend()
     else if(this.active)await this.ctx.resume()
   }
-  private note(pitch:number,length:number,level:number,wait=0,attack=.006){
+  private note(pitch:number,length:number,level:number,wait=0,attack=.006,bus?:AudioNode){
     if(!this.ctx||!this.mix)return
     const ctx=this.ctx,s=ctx.currentTime+wait
     const o=ctx.createOscillator(),v=ctx.createGain()
@@ -63,10 +64,10 @@ export class CourtyardSound {
     v.gain.setValueAtTime(.00001,s)
     v.gain.exponentialRampToValueAtTime(level,s+attack)
     v.gain.exponentialRampToValueAtTime(.00001,s+length)
-    o.connect(v);v.connect(this.mix);o.start(s);o.stop(s+length+.04)
+    o.connect(v);v.connect(bus||this.mix);o.start(s);o.stop(s+length+.04)
     o.onended=()=>{o.disconnect();v.disconnect()}
   }
-  private strike(what:Timbre,wait=0){
+  private strike(what:Timbre,wait=0,bus?:AudioNode){
     if(what==='drum'){
       // One stroke, with inharmonic partials and a short clay-like attack.
       this.note(173,.59,.44,wait);this.note(281,.33,.26,wait);this.note(562,.14,.175,wait)
@@ -75,19 +76,60 @@ export class CourtyardSound {
     }
     this.lastBell=this.ctx!.currentTime
     for(const v of [136,204.9,272.9,327.5,493.2,704.6]){
-      this.note(v,v<300?6:4.8,v<300?.217:.079)
-      this.note(v*1.003,4.3,.043,.052,.02)
+      this.note(v,v<300?6:4.8,v<300?.217:.079,wait,.006,bus)
+      this.note(v*1.003,4.3,.043,.052+wait,.02,bus)
     }
+  }
+  private auditionId=0
+  private audition?:GainNode
+  private restAfter(ms:number){
+    clearTimeout(this.silentTimer)
+    if(!this.active)this.silentTimer=window.setTimeout(()=>{
+      if(!this.active)void this.pause(true).catch(()=>{})
+    },ms)
+  }
+  hush(){
+    this.auditionId++
+    if(!this.audition)return
+    const gain=this.audition
+    this.audition=undefined
+    gain.gain.setTargetAtTime(0,gain.context.currentTime,.018)
+    setTimeout(()=>gain.disconnect(),110)
+  }
+  // The same isolated strike is damped and placed to match the three
+  // marks. No global opt-in and no microphone. Superseded taps cannot
+  // start a bell after the sheet has closed.
+  async listenAt(site:Reach,balance:number){
+    this.hush()
+    const token=this.auditionId
+    await this.unlock()
+    this.restAfter(6250)
+    if(token!==this.auditionId)return
+    const ctx=this.ctx!,voice=ctx.createBiquadFilter(),gain=this.audition=ctx.createGain()
+    const [volume,hz]=site==='far'?[.46,258]:site==='crossing'?[.68,471]:[.96,1600]
+    gain.gain.value=volume
+    voice.type='lowpass';voice.frequency.value=hz;voice.Q.value=-3
+    if(typeof ctx.createStereoPanner==='function'){
+      const pan=ctx.createStereoPanner()
+      pan.pan.value=Math.min(.48,Math.max(-.48,balance))
+      voice.connect(pan);pan.connect(gain)
+    }else voice.connect(gain)
+    gain.connect(this.mix!)
+    this.strike('bell',0,voice)
   }
   // A deliberate one-shot from a story never opts the player into background audio.
   async listen(what:Timbre,delay=0){
     const impact=performance.now()+delay*1000
+    if(what==='bell')this.hush()
+    const token=this.auditionId
     await this.unlock()
-    this.strike(what,Math.max(0,(impact-performance.now())*.001))
-    clearTimeout(this.silentTimer)
-    if(!this.active)this.silentTimer=window.setTimeout(()=>{
-      if(!this.active)void this.pause(true).catch(()=>{})
-    },what==='bell'?6250:980+delay*1000)
+    this.restAfter(what==='bell'?6250:980+delay*1000)
+    if(what==='bell'){
+      if(token!==this.auditionId)return
+      const bus=this.audition=this.ctx!.createGain()
+      bus.connect(this.mix!)
+      this.strike(what,Math.max(0,(impact-performance.now())*.001),bus)
+    }else this.strike(what,Math.max(0,(impact-performance.now())*.001))
   }
   chime(what:'open'|'stamp'|Timbre|'arrive'){
     if(!this.active||!this.ctx)return

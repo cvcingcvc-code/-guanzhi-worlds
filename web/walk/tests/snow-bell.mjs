@@ -92,8 +92,21 @@ try{
   await wait('.listen-quiet')
   assert(await page.isDisabled('[data-choice="1"]'))
   await shot('06-sound')
-  await tap(process.env.AUDIO?'.listen':'[data-do=resonance]')
-  await wait('.rings')
+  if(process.env.ECHO){
+    await tap('[data-do=audition]')
+    await wait('#ear[data-view='+(mode==='map'?'paper':'river')+'] [data-hear=far]')
+    if(process.env.AUDIO)await tap('[data-sound]')
+    await tap('[data-hear=bow]')
+    await tap('[data-hear=far]')
+    await shot('06-far')
+    await tap('[data-keep]')
+    await wait('.echo-saved')
+    if(!blocked)assert.equal(await tag('reach'),'far')
+    else assert.match(await page.textContent('.echo-saved'),/仅本页/)
+  }else{
+    await tap(process.env.AUDIO?'.listen':'[data-do=resonance]')
+    await wait('.rings')
+  }
   assert(!await page.isDisabled('[data-choice="1"]'))
   if(!blocked)assert.equal(await tag('heard'),process.env.AUDIO?'sound':'silent')
   await tap('[data-choice="1"]')
@@ -125,6 +138,7 @@ try{
   await wait('.route-page[data-step=finished]')
   assert.match(await page.innerText('.route-page'),/满天碎玉落满阶/)
   assert.equal(await page.locator('.route-page .passed').count(),3)
+  if(process.env.ECHO)assert.match(await page.innerText('.echo-kept'),/桥外/)
   await shot('11-saved')
   if(!blocked){
     await page.goto(server.origin+'/?scene=snow'+(mode==='map'?'&mode=map':''))
@@ -136,6 +150,7 @@ try{
     const data=await page.evaluate(()=>JSON.parse(localStorage.getItem('guanzhi.walk.v1')))
     for(const id of ['boat','bell','catkin'])assert(data.found.includes(id))
     assert.equal(data.found.length,returning?10:3)
+    if(process.env.ECHO)assert.equal((await tag('works'))[0].reach,'far')
     await shot('12-reopened')
   }else assert.match(await page.innerText('.route-page'),/无法保存/)
   if(process.env.PRINT){
