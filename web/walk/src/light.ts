@@ -203,7 +203,9 @@ void main(){
       #ifdef WINTER_TRACKS
         paint=impressed(paint,wp,surface);
       #endif
-      if(abs(surface-4.)<.5&&dist<4.1&&hash(gl_FragCoord.xy)>smoothstep(1.2,4.1,dist))discard;
+      #ifdef DOUBLE_SIDED
+        if(abs(surface-4.)<.5&&dist<4.1&&hash(gl_FragCoord.xy)>smoothstep(1.2,4.1,dist))discard;
+      #endif
     }
     if(abs(surface-2.)<.5||abs(surface-12.)<.5)paint=c+vec3(.092,.057,.021);
     vec3 fog=mix(haze,vec3(.137,.246,.342),night);
@@ -215,7 +217,9 @@ void main(){
   vec4 g=texture2D(grain,uv*.225);
   vec4 small=texture2D(grain,uv*1.74);
   float mat=floor(surface+.5);
-  if(mat==4.&&dist<4.1&&hash(gl_FragCoord.xy)>smoothstep(1.2,4.1,dist))discard;
+  #ifdef DOUBLE_SIDED
+    if(mat==4.&&dist<4.1&&hash(gl_FragCoord.xy)>smoothstep(1.2,4.1,dist))discard;
+  #endif
   float diffuse=clamp(dot(n,sun),0.,1.);
   float directLight=shadeAt(wp,n);
   float facing=clamp(dot(n,view),0.,1.);
@@ -414,8 +418,10 @@ export function lighting(land:Land,small:boolean){
     sunlight:{value:new Matrix4().multiplyMatrices(ortho.projectionMatrix,ortho.matrixWorldInverse)},
     hero:{value:new Vector3()},carried:{value:new Vector3()},shoes:{value:new Vector4()},pressure:{value:new Vector4()},field:{value:field.map}
   }
-  const surface=new ShaderMaterial({vertexShader:bodyVertex,fragmentShader:bodyFrag,uniforms,side:DoubleSide,
-    defines:traces?{WINTER_TRACKS:1}:{}})
+  const paint={vertexShader:bodyVertex,fragmentShader:bodyFrag,uniforms,defines:traces?{WINTER_TRACKS:1}:{}}
+  // Front faces of closed solids can be rendered before open trim.
+  const closed=new ShaderMaterial(paint)
+  const surface=new ShaderMaterial({...paint,side:DoubleSide})
   function hour(value:Hour){
     const haze=uniforms.haze.value
     uniforms.night.value=+(value==='night')
@@ -447,7 +453,7 @@ export function lighting(land:Land,small:boolean){
   }))
   vault.frustumCulled=false;vault.renderOrder=8
   function dispose(){target.dispose();grain.dispose();field.map.dispose();traces?.map.dispose()}
-  return {surface,bake,hour,uniforms,vault,dispose,traces,light:field.build}
+  return {surface,closed,bake,hour,uniforms,vault,dispose,traces,light:field.build}
 }
 
 const waterVertex=`

@@ -22,8 +22,10 @@ export class Kit {
   private ink:number[]=[]
   private layers:number[][]=[[],[],[]]
   private tier=0
-  private get idx(){return this.layers[this.tier]}
-  private batches:{mesh:Mesh;mid:number;far:number;all:number;level:number}[]=[]
+  private outer:number[][]=[[],[],[]]
+  private closed=false
+  private get idx(){return (this.closed?this.outer:this.layers)[this.tier]}
+  private batches:{mesh:Mesh;offsets:number[];far:number;mid:number;all:number;level:number}[]=[]
   private frustum=new Frustum()
   private vp=new Matrix4()
   // Keep structural surfaces in the first segment of one index buffer.
@@ -37,7 +39,7 @@ export class Kit {
     const frustum=this.frustum.setFromProjectionMatrix(this.vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
     const k=detail*camera.zoom*(mirror?.46:1)
     for(const batch of this.batches){
-      const {mesh,mid,far,all}=batch,g=mesh.geometry
+      const {mesh,offsets,far,mid,all}=batch,g=mesh.geometry
       const box=g.boundingBox!
       mesh.visible=frustum.intersectsBox(box)
       if(!mesh.visible)continue
@@ -45,13 +47,13 @@ export class Kit {
       // Hysteresis prevents small motions on a threshold from flickering.
       const last=batch.level,level=meters<(last===2?11:9.6)*k?2:meters<(last>=1?23:20)*k?1:0
       if(!mirror)batch.level=level
-      g.setDrawRange(0,level===2?all:level===1?mid:far)
+      g.setDrawRange(offsets[level],level===2?all:level===1?mid:far)
     }
   }
   shadows(){
-    for(const {mesh,mid} of this.batches){
+    for(const {mesh,offsets,mid} of this.batches){
       mesh.visible=true
-      mesh.geometry.setDrawRange(0,mid)
+      mesh.geometry.setDrawRange(offsets[1],mid)
     }
   }
   private suspension?:number
@@ -129,7 +131,7 @@ export class Kit {
   glows:Glow[]=[]
   signs:Sign[]=[]
   blossoms:V[]=[]
-  constructor(private material:Material,public seed=12){}
+  constructor(private material:Material,public seed=12,private faces?:Material){}
   random=()=>((this.seed=Math.imul(1664525,this.seed)+1013904223|0)>>>0)/4294967296
   world(x:number,y:number,z:number):V {
     const [a,b,c]=this.origin
@@ -184,8 +186,13 @@ export class Kit {
     const l=x-w/2,r=x+w/2,f=z+d/2,b=z-d/2
     this.quad([l,y,f],[r,y,f],[r,y,b],[l,y,b],c,k)
   }
+  private sealable(k:number){
+    return !!this.faces&&this.suspension===undefined&&k!==leaf&&k!==willow&&k>=0&&k<16
+  }
   box(x:number,y:number,z:number,w:number,h:number,d:number,c:number,k=0,top=c){
+    this.closed=this.sealable(k)&&w>0&&d>0&&h>0
     this.casework(x,y,z,w,h,d,c,k,top,false)
+    this.closed=false
   }
   /** Only use on relief backed by a solid wall or sash. Keep the face,
    * add the full depth in local views and for the baked shadow pass. */
@@ -218,6 +225,9 @@ export class Kit {
   }
   /** Rotational profile in [height,radius], in ascending order. */
   lathe(x:number,y:number,z:number,profile:number[][],c:number,k=0,n=10,squash=1){
+    const last=profile.at(-1)!
+    this.closed=this.sealable(k)&&squash>0&&profile[0][1]===0&&last[1]===0&&profile[0][0]<last[0]
+      &&profile.every(([h,r],i)=>r>=0&&(!i||h>=profile[i-1][0]))
     for(let i=0;i<n;i++){
       const a=i*TAU/n,b=a+TAU/n
       const p=(j:number,t:number):V=>[x+Math.sin(t)*profile[j][1],y+profile[j][0],z+Math.cos(t)*profile[j][1]*squash]
@@ -227,6 +237,7 @@ export class Kit {
         else this.quad(p(j-1,a),p(j-1,b),p(j,b),p(j,a),c,k)
       }
     }
+    this.closed=false
   }
   pole(x:number,y:number,z:number,height:number,r:number,c:number,k=1,n=8,r2=r){
     this.lathe(x,y,z,[[0,0],[0,r],[height,r2],[height,0]],c,k,n)
@@ -252,18 +263,31 @@ export class Kit {
   }
   finish(){
     const [solid,trim,fine]=this.layers
-    const far=solid.length,mid=far+trim.length,all=mid+fine.length
+    const [a,b,c]=this.outer,outer=a.length+b.length+c.length
+    const open=solid.length+trim.length+fine.length,all=open+outer
+    const far=solid.length+a.length,mid=far+trim.length+b.length
     if(!all)return
     const g=new BufferGeometry()
     const vertices=new Float32Array(this.pos)
     g.setAttribute('position',new BufferAttribute(vertices,3))
     g.setAttribute('ink',new BufferAttribute(new Uint8Array(this.ink),4,true))
     const index=this.pos.length/3>=65535?new Uint32Array(all):new Uint16Array(all)
-    index.set(solid);index.set(trim,far);index.set(fine,mid)
+    // Open and sealed surfaces meet at the centre. Expanding the index
+    // interval adds the matching detail layer to both material groups.
+    let offsets=[0,0,0]
+    if(!outer){index.set(solid);index.set(trim,far);index.set(fine,mid)}
+    else{
+      offsets=[fine.length+trim.length,fine.length,0]
+      index.set(fine);index.set(trim,fine.length);index.set(solid,offsets[0])
+      index.set(a,open);index.set(b,open+a.length);index.set(c,open+a.length+b.length)
+      if(open){g.addGroup(0,open,0);g.addGroup(open,outer,1)}
+    }
     g.setIndex(new BufferAttribute(index,1))
     frameMesh(g,vertices,index)
-    const mesh=new Mesh(g,this.material)
-    this.group.add(mesh);this.batches.push({mesh,mid,far,all,level:2})
+    const material=!outer?this.material:open?[this.material,this.faces!]:this.faces!
+    const mesh=new Mesh(g,material)
+    this.group.add(mesh);this.batches.push({mesh,offsets,far,mid,all,level:2})
+    this.outer=[[],[],[]]
     this.pos=[];this.layers=[[],[],[]];this.ink=[]
   }
 }

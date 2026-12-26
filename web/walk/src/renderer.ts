@@ -122,7 +122,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
   if(context.canvas!==canvas||context.isContextLost())throw Error('Graphics device unavailable')
   const stage=new Scene(),camera=new PerspectiveCamera(53,1,.065,158)
   const sun=lighting(land,small)
-  const kit=new Kit(sun.surface)
+  const kit=new Kit(sun.surface,12,sun.closed)
   const river=winter?undefined:stream(sun.uniforms,small)
   const dispose=()=>{
     free(stage);sun.dispose();river?.dispose()

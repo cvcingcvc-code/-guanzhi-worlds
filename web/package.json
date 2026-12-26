@@ -108,6 +108,8 @@
     "eval:walk": "node walk/tests/guide-eval.mjs && node walk/tests/guide-variants.mjs",
     "guide:walk": "npm run eval:walk && node walk/tests/guide.mjs",
     "packet:walk": "node walk/tests/packet.mjs",
+    "solids:walk": "node walk/tests/solids.mjs",
+    "coverage:walk": "node walk/tests/coverage.mjs",
     "research:walk": "node walk/tests/observe.mjs",
     "exhibit:walk": "node walk/tests/itinerary.mjs && node walk/tests/exhibit.mjs && node walk/tests/local-story.mjs",
     "curate:walk": "node walk/tests/curation.mjs && node walk/tests/curate.mjs",
