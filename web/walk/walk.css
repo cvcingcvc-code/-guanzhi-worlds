@@ -1801,3 +1801,85 @@ details a svg{width:15px}
 @media(min-width:690px) and (min-height:481px){
  .shelf-about b{min-height:2.94em}
 }
+
+/* A short translated guide precedes the existing Chinese controls. */
+#sheet.sheet-brief{width:min(580px,calc(100vw - 22px))}
+#sheet.sheet-brief .close{height:44px;width:44px}
+.brief-head{background:#193d36;color:var(--paper);padding:25px 55px 21px 25px}
+.brief-head p:first-child{font-size:.93em;color:#f2d18d}
+#sheet .brief-head h2{font:600 clamp(22px,6.5cqw,30px)/1.42 var(--serif);color:#fff2d6;margin:10px 0;letter-spacing:.03em}
+.brief-body{padding:4px clamp(17px,5.4cqw,31px) 20px;line-height:1.58}
+.host-brief ol{padding:0;list-style:none;margin:4px 0 15px}
+.host-brief li{padding:9px 0 13px;display:grid;grid-template-columns:32px 1fr;border-bottom:1px solid #9b7c4f4f}
+.host-brief li b{padding-top:10px;color:#8d412e;font-size:.94em}
+.host-brief li strong{font:600 1.08em var(--serif)}
+.host-brief li a{margin-left:7px;display:inline-flex;align-items:center;min-height:44px;min-width:44px;font-size:.91em}
+.host-brief .brief-task{border-left:3px solid #b4833e;background:#ad823c13;padding:10px 12px}
+.host-brief .caption{font-size:.92em;line-height:1.6}
+.brief-actions{display:flex;gap:9px;margin-top:17px;flex-wrap:wrap}
+.brief-actions .primary{flex:1}
+.host-brief[lang=en] p,.host-brief[lang=en] .primary{letter-spacing:0}
+@media(min-width:700px) and (max-height:580px),(min-width:950px){
+ #sheet.sheet-brief{width:min(930px,calc(100vw - 32px))}
+ .host-brief{display:grid;grid-template-columns:37% 63%}
+ .brief-head{padding:32px 25px}
+ .brief-body{padding:13px 26px 24px}
+ .host-brief li:first-child{padding-right:38px}
+}
+@media(max-width:600px){
+ .brief-head{padding:18px 58px 16px 19px}
+ .host-brief li{padding:4px 0 10px}
+ .host-brief .primary,.host-brief .secondary{padding-inline:11px}
+}
+.host-brief li span{color:#76592e;font-size:.88rem}
+@media(max-width:699px){
+ .brief-head{padding:16px 19px 12px}
+ .brief-head p:first-child{padding-right:45px;min-height:31px}
+ #sheet .brief-head h2{margin:3px 0 4px;line-height:1.32}
+ .host-brief ol{margin:0 0 9px}
+ .host-brief li{padding:0 0 7px;grid-template-columns:27px 1fr}
+ .host-brief li p{margin-top:-3px}
+ .brief-body{line-height:1.46;padding-bottom:12px}
+ .brief-context .brief-task{padding:7px 10px}
+ .brief-actions{margin-top:9px}
+}
+@media(min-width:530px) and (max-height:580px),(min-width:950px){
+ #sheet.sheet-brief{width:min(930px,calc(100vw - 24px))}
+ .host-brief{display:grid;grid-template-columns:39% 61%;grid-template-rows:auto 1fr auto;background:linear-gradient(to right,#193d36 39%,transparent 39%)}
+ .host-brief .brief-body{display:contents}
+ .brief-head{grid-area:1/1/2/2;padding:24px 21px 15px}
+ .brief-context{grid-area:2/1/4/2;padding:0 21px 18px}
+ .brief-context .brief-task{color:#fff2d4;border-color:#d6ae73;padding:7px 0 7px 13px;background:transparent}
+ .brief-context .caption{color:#e4d6b8;margin-top:12px}
+ .host-brief ol{grid-area:1/2/3/3;padding:12px 24px 0;align-self:center}
+ .host-brief li:first-child{padding-right:39px}
+ .brief-head p:first-child{min-height:auto;padding:0}
+ .brief-actions{grid-area:3/2/4/3;margin:0;padding:7px 23px 23px}
+}
+@media(min-width:530px) and (max-height:460px){
+ .host-brief .brief-head{padding:15px 14px 9px}
+ .brief-head p:first-child{font-size:.89rem}
+ #sheet .brief-head h2{font-size:clamp(19px,2.85cqw,23px);margin:4px 0 7px;line-height:1.22}
+ .host-brief,.host-brief .brief-task{font-size:.94rem;line-height:1.47}
+ .host-brief ol{padding:10px 17px 0;margin:0}
+ .host-brief li{padding:0 0 6px;grid-template-columns:26px 1fr}
+ .host-brief li p{margin-top:-3px}
+ .brief-context{padding:0 14px 13px}
+ .brief-actions{padding:9px 16px 14px}
+ .brief-context .caption{margin-top:8px;font-size:.87rem}
+}
+@media(min-width:530px) and (max-width:680px) and (max-height:460px){
+ .host-brief li b{display:none}
+ .host-brief li{grid-template-columns:1fr}
+ .host-brief li a{margin-left:2px}
+}
+#sheet .brief-head h2{text-wrap:balance}
+@media(min-width:530px) and (max-height:350px){
+ .host-brief .brief-head{padding-top:10px}
+ .host-brief .brief-context{padding-bottom:10px}
+ .host-brief .brief-context .brief-task{padding-block:3px}
+ .host-brief .brief-context .caption{margin-top:5px}
+ .host-brief ol{padding:6px 12px 0}
+ .host-brief li{padding-bottom:3px}
+ .host-brief .brief-actions{padding:6px 12px 9px}
+}

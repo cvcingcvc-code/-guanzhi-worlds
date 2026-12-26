@@ -1,29 +1,29 @@
 import {type Land,findPin} from './places'
 import {getTheme} from './themes'
-import {routeId} from './route'
-export const ns='guanzhi.walk.v1'
-export type Command={type:'open';scene:Land}|{type:'walk'|'story'|'theme'|'route';id:string}|{type:'pause'|'resume'}
+import {ns,isRoute,isScene,target,contract,checkOffer,type Destination,type Offer,type RouteName} from './contract'
+export {ns}
+export type Command=Destination|{type:'present';offer:Offer}|{type:'pause'|'resume'}
+export type Finished={type:'finished';id:RouteName}
 export type Event={
   scene:Land; mode:'3d'|'map'; count:number; id?:string
   type:'ready'|'visit'|'stamp'|'complete'|'practice'|'route-complete'|'theme-complete'
 }
-const land=(id:unknown):id is Land=>id==='river'||id==='snow'
-type Wire={ns?:unknown;type?:unknown;scene?:unknown;mode?:unknown;count?:unknown;id?:unknown}
+type Wire={ns?:unknown;type?:unknown;scene?:unknown;mode?:unknown;count?:unknown;id?:unknown;offer?:unknown}
 export function destination(msg:Wire):Command|undefined{
-  const {type,id}=msg
-  if(type==='open'&&land(msg.scene))return {type,scene:msg.scene}
-  if(type==='pause'||type==='resume')return {type}
-  if(typeof id!=='string')return
-  if((type==='walk'||type==='story')&&findPin(id))return {type,id}
-  if(type==='theme'&&getTheme(id))return {type,id}
-  if(type==='route'&&id===routeId)return {type,id}
+  if(msg.type==='pause'||msg.type==='resume')return {type:msg.type}
+  if(msg.type==='present'){
+    const check=checkOffer(msg.offer)
+    if(check.ok)return {type:'present',offer:check.offer}
+    return
+  }
+  return target(msg)
 }
 
 /** Reconstruct the public payload, never relay DOM state, the full save, input,
  * album entries, the current position, supplied message fields or query text. */
 export function publicEvent(msg:Wire):Event|undefined{
   const {scene,type,id,mode,count}=msg
-  if(!land(scene)||mode!=='map'&&mode!=='3d'||typeof count!=='number'||!Number.isInteger(count)||count<0||count>5)return
+  if(!isScene(scene)||mode!=='map'&&mode!=='3d'||typeof count!=='number'||!Number.isInteger(count)||count<0||count>5)return
   if(type==='ready'||type==='complete')return {type,mode,scene,count}
   if(typeof id!=='string')return
   if((type==='visit'||type==='stamp'||type==='practice')&&findPin(id)?.land===scene){
@@ -31,29 +31,34 @@ export function publicEvent(msg:Wire):Event|undefined{
     return {type,mode,id,scene,count}
   }
   if(type==='theme-complete'&&getTheme(id))return {type,mode,id,scene,count}
-  if(type==='route-complete'&&id===routeId)return {type,mode,id,scene,count}
+  if(type==='route-complete'&&isRoute(id))return {type,mode,id,scene,count}
 }
 
 /** Same-origin parent only. With no explicit subscription the only response
  * to the host handshake is readiness, without any scene or collection data. */
 export function connect(accept:(value:Command)=>void){
   if(parent===window||location.origin==='null')return (_e:Event)=>{}
-  let connected=false,report=false,last:Event|undefined
+  let connected=false,report=false,completion=false,ack=false,last:Event|undefined
   const stamps={river:new Set<string>(),snow:new Set<string>()}
   const practised=new Set<string>()
-  const post=(data:Event|{type:'available'})=>parent.postMessage({ns,...data},location.origin)
+  const post=(data:Event|Finished|{type:'available'}|{type:'capabilities';contract:typeof contract})=>parent.postMessage({ns,...data},location.origin)
   function ready(){
     if(!connected||!last)return
     if(report)post({...last,count:stamps[last.scene].size})
-    else post({type:'available'})
+    else if(!ack){ack=true;post({type:'available'})}
   }
   window.addEventListener('message',e=>{
     const msg=e.data
     if(e.origin!==location.origin||e.source!==parent||!msg||msg.ns!==ns||typeof msg!=='object')return
     if(msg.type==='attach'&&typeof msg.events==='boolean'){
-      connected=true;report=msg.events
+      connected=true;report=msg.events;ack=false
+      completion=!report&&msg.completion===true
       if(!report){stamps.river.clear();stamps.snow.clear();practised.clear()}
       ready()
+      return
+    }
+    if(msg.type==='describe'){
+      post({type:'capabilities',contract})
       return
     }
     const cmd=destination(msg)
@@ -63,7 +68,10 @@ export function connect(accept:(value:Command)=>void){
     const clean=publicEvent(event)
     if(!clean)return
     if(clean.type==='ready'){last=clean;ready();return}
-    if(!report)return
+    if(!report){
+      if(completion&&clean.type==='route-complete'&&isRoute(clean.id))post({type:'finished',id:clean.id})
+      return
+    }
     const active=stamps[clean.scene]
     if(clean.type==='stamp'&&clean.id){if(active.has(clean.id))return;active.add(clean.id)}
     if(clean.type==='practice'&&clean.id){if(practised.has(clean.id))return;practised.add(clean.id)}

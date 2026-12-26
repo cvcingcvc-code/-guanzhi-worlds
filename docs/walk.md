@@ -115,7 +115,7 @@ npm --prefix web run preview:walk
 | `?scene=snow`、`?scene=river` | 选择雪落京华或烟雨江南 |
 | 不带参数 | 本浏览器上一次的进度 |
 
-可另加 `mode=map` 进入轻量游览图。地点与故事共用下表的十个代号。主题有 `choice` 去与留、`listening` 听见远方、`attention` 看见细微、`care` 如何回应、`common` 共同生活。家族传承、天一阁、拙政园等尚未建成，无法直接进入，示例不会把未建地点换成别的故事。把用户的完整问题留在问境，游戏只接收约定代号。
+可另加 `mode=map` 进入轻量游览图。地点与故事共用下表的十个代号。主题有 `choice` 去与留、`listening` 听见远方、`attention` 看见细微、`care` 如何回应、`common` 共同生活。家族传承从家书策展路线进入。天一阁与拙政园真实建筑尚未复原，不能用地点代号假装前往实景。把用户的完整问题留在问境，游戏只接收约定代号。
 
 ### 同源网页控制
 
@@ -144,6 +144,41 @@ consent.onchange = () => trip.setReporting(consent.checked)
 - [通信层](../web/walk/src/bridge.ts)校验来源和父窗口，消息命名空间沿用 `guanzhi.walk.v1`。宿主未注册 `onEvent` 时只做可用性握手。仅注册接收函数不会收取进度。接入旧版的页面请在玩家主动选择后调用 `setReporting(true)`。只有已取得本次授权的宿主才能在初始参数中传入 `report: true`。取消授权清除本次计数，重新订阅从零开始。内置示例默认关闭，勾选后仅向本页显示本次进度，刷新页面后恢复关闭。
 - `ready` 表示景已可用，切境会再次发送。`visit`、`stamp`、`practice` 对应到访、集印及辨水、记缶、咏雪。`complete` 为当次在一境集满五印，`theme-complete` 为完成对读，`route-complete` 为首次完成这一趟三站。回传字段限命名空间、事件类型、场景、模式、当次本境印数及适用的代号。不会回传用户的答案、历史存档、题句原文、照片、身份和坐标。此机制用于展陈提示，不能当作身份或学分认证。
 - 异源 iframe 无控制权限，实际嵌入受宿主与资源方的 CSP、框架策略、授权和浏览器存储策略约束。来源相同的脚本仍共享浏览器安全边界，请只与可信网页同源托管。
+
+### 同源导读与最少回传
+
+`embed.js` 保留既有布尔方法，`trip.route('history')` 和 `trip.route('family')` 可直接到相应的路线页。协议扩展为 `guanzhi.walk/1.1`。只在收到 `describe` 时回答合约版本，未授权的普通握手仅返回 `available`。SDK 版本与播放器匹配才会给出本地声明的能力清单。主界面为中文，英文覆盖行前导读和知识条目。使用纯净可信的游戏地址，切勿把用户信息拼进地址或查询串。
+
+```js
+import {mountWalk, checkOffer} from './walk/embed.js'
+const player = mountWalk(document.querySelector('#scene'), {
+  onComplete: route => showOnlyTheFinishedRoute(route)
+})
+const request = {route:'family', lens:'gift', lang:'en', audience:'school'}
+const current = await player.discover()
+if (current.ok && checkOffer(request).ok) {
+  const result = player.present(request)
+  if (!result.ok) showGuideError(result.reason)
+} else {
+  showIndependentEntry()
+}
+// 由来宾亲自切换，刷新或离开前取消，回调仅作本页提醒
+completeOnly.onchange = () => player.setCompletionReporting(completeOnly.checked)
+window.addEventListener('pagehide', () => player.setCompletionReporting(false))
+```
+
+| 字段或方法 | 约束 |
+|---|---|
+| `scene`、`stop`、`story`、`theme`、`route` | `present` 严格五选一，代号见上表及 `featureList()`。进入前来宾可切换导读语言或关闭 |
+| `lang`、`audience` | 可选 `zh`、`en` 与 `public`、`parent`、`school`、`guest`、`curator`。缺省中文个人漫游 |
+| `lens` | 仅限 `route: 'family'`。可选 `succession`、`freedom`、`gift`、`effort`、`practice`。与旧稿不同需玩家再选 |
+| `checkOffer(input)` | 本地验证。只收公开代号，未知字段或多目标均拒绝。错误为 `fields`、`one-target`、`destination`、`language`、`audience`、`lens`。失败对象不反射输入 |
+| `discover()` | 返回版本匹配的能力声明。失败为 `version`、`timeout`、`destroyed`、`origin`，8 秒无响应报超时，宿主应提供独立游玩入口 |
+| `present(input)` | 返回 `{ok:true}` 表示排队或发送成功，错误同本地验证及销毁、异源状态。收到无效的原始消息时游戏静默丢弃 |
+| `setCompletionReporting(true)` | 必须有 `onComplete`。新完成一趟后仅发 `{ns:'guanzhi.walk.v1', type:'finished', id:'family'}` 或另两条公开路线代号。无到访、场景、印数或答案。重开旧作不回传 |
+| `setReporting(true)` | 旧版会话回传，须有 `onEvent`。与上项互斥，二者任一设为 `false` 即停止回传并清空本次计数。权限由可信的宿主页说明并取得，不可替来宾勾选 |
+
+复查命令为 `npm --prefix web run handoff:walk`。另在 `web` 下跑 `PLAY=3d node walk/tests/handoff.mjs` 与 `node walk/tests/integration.mjs`。同源本机验证不能代替客户站点的框架策略、单点登录及数据处理审计。
 
 ## 两境十处
 

@@ -22,6 +22,7 @@ import {finder} from './finder'
 import {expose,proof,develop,type Exposure} from './postcard'
 import {controls} from './input'
 import {connect,type Command} from './bridge'
+import {checkOffer,type Brief} from './contract'
 import {getTheme} from './themes'
 import {themePage,pairedReading,type Pair} from './theme-ui'
 import {openObject} from './folio'
@@ -715,6 +716,7 @@ async function openRecords(page:PathPage,index=0,book=chronicle){
     },
     finish:line=>{
       if(chronicle!==book||!book.finish(line)){pathConflict();return}
+      notify({type:'route-complete',...details(),id:book.spec.id})
       updateHUD();void openRecords('work')
     },
     preview:frame=>{
@@ -1018,7 +1020,28 @@ function setPaused(state:boolean){
   lastTime=lastDraw=0
   void audio.pause(paused||!visible||document.hidden).catch(()=>{})
 }
-function command(cmd:Command){
+async function offerGuide(brief:Brief){
+  const en=brief.lang==='en'
+  display('brief',`<div class="pad"><h2 id="heading">${en?'Guide':'行前导读'}</h2><p id="loading-guide" role="status">${en?'Opening…':'正在展开…'}</p></div>`)
+  const gate=get('loading-guide')
+  try{
+    const {briefPage}=await import('./brief')
+    if(!gate.isConnected||!sheet.open)return
+    function show(selection:Brief){
+      display('brief',briefPage(selection,flat,family.draft?.lens))
+      sheet.querySelector<HTMLButtonElement>('[data-lang]')!.onclick=()=>{
+        if(!paused)show({...selection,lang:selection.lang==='en'?'zh':'en'})
+      }
+      sheet.querySelector<HTMLButtonElement>('[data-enter]')!.onclick=()=>{
+        if(!paused)command(selection.target,selection.lens)
+      }
+    }
+    show(brief)
+  }catch{
+    if(gate.isConnected)gate.textContent=en?'Guide unavailable. Close and retry after checking your connection.':'导读暂未取到。请检查网络后重新选择。'
+  }
+}
+function command(cmd:Command,lens?:Lens){
   if(cmd.type==='pause'||cmd.type==='resume'){setPaused(cmd.type==='pause');return}
   if(trip?.passage)settlePassage()
   requestedPanel=''
@@ -1026,6 +1049,11 @@ function command(cmd:Command){
   if(loading){waitFor=cmd;return}
   if(camera)closeSheet()
   if(!restore.hidden)quiet(false)
+  if(cmd.type==='present'){
+    const check=checkOffer(cmd.offer)
+    if(check.ok)void offerGuide(check.brief)
+    return
+  }
   if(cmd.type==='open')void enter(cmd.scene)
   if(cmd.type==='walk'||cmd.type==='story'){
     const pin=findPin(cmd.id)
@@ -1035,8 +1063,10 @@ function command(cmd:Command){
     if(walker.route.length)walker.cancel()
     if(trip?.auto)trip.stop()
     afterDock=undefined;needsDraw=true
-    if(cmd.type==='route')panel('journey')
-    else display('themes',themePage(cmd.id,progress,false,journey.active))
+    if(cmd.type==='route'){
+      if(cmd.id===heritage.id)givenLens=lens
+      panel(cmd.id===routeId?'journey':cmd.id)
+    }else display('themes',themePage(cmd.id,progress,false,journey.active))
   }
 }
 const notify=connect(command)
