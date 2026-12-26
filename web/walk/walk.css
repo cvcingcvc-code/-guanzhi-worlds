@@ -954,7 +954,16 @@ details a svg{width:15px}
 .unframed :is(#head,#beacons,#compass,#route,#tips,#voyage,.quick,#lead,.shade,#toast){visibility:hidden!important;pointer-events:none!important}
 .unframed #stick:not(.held){opacity:0}
 #game[data-camera] :is(#restore,#lens-scale){display:none}
-@media (max-height:480px){#lens-scale{bottom:var(--bottom)}}
+/* Put the value on the gesture hint's line. Keep the route reachable
+   even when the player is changing the lens with the other hand. */
+#game:has(#lens-scale:not([hidden])) #tips{visibility:hidden}
+#game:has(#toast:not([hidden])) #lens-scale{visibility:hidden}
+@media(max-width:876px) and (min-height:541px),(pointer:coarse) and (min-height:541px){
+  #lens-scale{bottom:calc(var(--bottom) + clamp(106px,17vw,135px) + 16px)}
+  #game:has(#lead:not([hidden])) #lens-scale{bottom:calc(var(--bottom) + clamp(106px,17vw,135px) + 66px)}
+}
+@media (max-height:540px){#lens-scale{bottom:var(--bottom)}}
+@media (max-width:359px) and (min-height:541px){#game:has(#lead:not([hidden])) #lens-scale{bottom:calc(var(--bottom) + 208px)}}
 @media (max-width:360px){.look-actions{gap:6px}.look-actions button.secondary{font-size:13px;padding:8px}}
 @media (prefers-reduced-motion:no-preference){#restore{animation:quiet-fade .2s ease-out}@keyframes quiet-fade{from{opacity:0}}}
 
