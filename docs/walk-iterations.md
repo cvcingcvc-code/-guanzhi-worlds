@@ -778,3 +778,12 @@
 - [之前](../evidence/walk/103-old.jpg)桌面茶器被裁，WH6 为网络泄漏检查用的虚构字样。[调整后](../evidence/walk/103-answer.jpg)、[大字](../evidence/walk/103-large.jpg)、[11 尺寸](../evidence/walk/103-windows.json)。核对折叠时没有错点隐藏按钮，展开后逐个试点。`guide:walk` 另测[自由输入](../evidence/walk/103-go.jpg)进入[三维击缶](../evidence/walk/103-drums.jpg)。[操作报告](../evidence/walk/103-play.json)。
 - [冻结题和首次成绩](guide-evaluation.md)。本地规则开发首次 111/112，修正后 112/112，保留首次 56/56。补测 433 项。若撤掉主依据则没有推荐。无在线模型与第三方盲测。家族题目前能引导圈读，三站另验。
 - **模拟复核**　游客、手机新手、亲子可改口或换同行者，文化公司、编辑与合作方能复用知识和追问，文旅与研究者可回查传闻。模拟评委追问「是否在调用大模型」「是否验证了陌生用户」「接班一定是家事吗」。分别展示页面规则说明、留出题局限与排班反例。
+
+
+## 第 104 轮 · F　给后来的人留封信
+
+- 问境原先通到阅读页。比起继续加材料、模拟未获测绘的建筑，先解决“我的决定如何留到下一站”。从[自由输入和追问](../evidence/walk/104-ask.jpg)、[接班视角](../evidence/walk/104-yes.jpg)进[三站家书](../evidence/walk/104-options.jpg)。同样提到接班，[不愿强求](../evidence/walk/104-choice.jpg)会先谈个人选择，走[另一顺序](../evidence/walk/104-freedom.jpg)。五种顺序均可手动切换。三件自制道具配四则[文献](cultural-audit.md)，未把江南或京华当作真实天一阁。
+- [匣盖曾出画](../evidence/walk/104-case-old.jpg)，现[按开合算边界](../evidence/walk/104-case.jpg)。[误碰舟册](../evidence/walk/104-before.jpg)先改射线与 22 像素内的空隙，仍有误选。按透视算出中签中心只在画布高度的 40.3%，改为更陡的看纸角度。保留原触点和错误反馈，复验[选到梅册](../evidence/walk/104-touch.jpg)、[递签](../evidence/walk/104-letter.jpg)、[两两换位](../evidence/walk/104-index.jpg)、[留线索](../evidence/walk/104-gift.jpg)。上一站的选择决定缺项、初排或引语。每站均可[与节录对读](../evidence/walk/104-read.jpg)和改选。可用下方按钮或[轻量题签](../evidence/walk/104-fallback.jpg)完成。
+- [暂停与重开](../evidence/walk/104-continue.jpg)、[换题前确认](../evidence/walk/104-switch.jpg)。家书与普通印章、历史手记和雪夜题句分存。[接班](../evidence/walk/104-note.jpg)与[各自选择](../evidence/walk/104-cross.jpg)两份成品为实际导出转图，心愿为合成样例。封面避开缇萦上书的内容。无相应地点画面时明确印文字版。
+- 加入触控相交断言，保留[首次结果](../evidence/walk/104-obstructed.json)、[小横屏](../evidence/walk/104-touch-old.jpg)与[题目选择旧图](../evidence/walk/104-land-old.jpg)。[横屏修后](../evidence/walk/104-land.jpg)与[轻量 11 尺寸](../evidence/walk/104-windows.json)。[二次失败](../evidence/walk/104-still.json)发现导出[收起区重叠](../evidence/walk/104-before-ex.jpg)。图片解码完才[滚到独立操作区](../evidence/walk/104-now-ex.jpg)。`family-state.mjs` 穷举 5 × 27 种家书、坏档与多页冲突，简化包围体 1,650 姿态检查，非实机。触摸模拟[接班](../evidence/walk/104-play.json)、[不强求](../evidence/walk/104-freedom.json)、[前人付出](../evidence/walk/104-land.json)保留步骤。
+- **模拟复核**　游客与新手容易碰到邻签，亲子可共同读原页。文化公司、文旅与合作方可对照两封成品，编辑与研究者核“吾闻”及碑目范围。模拟评委追问「是否只是换个标题」「替范钦作了决定吗」「刷新后可否改主意」。用不同站序和缺项、转述标签、旧稿复验回答。

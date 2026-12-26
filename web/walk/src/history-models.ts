@@ -1,11 +1,12 @@
 import {
-  ACESFilmicToneMapping,BoxGeometry,BufferGeometry,CanvasTexture,CylinderGeometry,
-  DirectionalLight,DoubleSide,Group,HemisphereLight,Material,Mesh,MeshBasicMaterial,MeshStandardMaterial,
-  PerspectiveCamera,PlaneGeometry,Scene,SRGBColorSpace,Texture,WebGLRenderer
+  BoxGeometry,BufferGeometry,CanvasTexture,CylinderGeometry,
+  DoubleSide,Group,Material,Mesh,MeshBasicMaterial,MeshStandardMaterial,
+  PlaneGeometry,SRGBColorSpace
 } from 'three'
 import {seeded} from './kit'
 import {clamp} from './places'
 import {passages} from './petition'
+import {propView} from './prop-view'
 import type {ModelViewer} from './practice'
 
 // Original teaching props. Nothing here claims to reproduce a Han letter,
@@ -201,93 +202,7 @@ function account(root:Group){
 }
 
 export function diorama(canvas:HTMLCanvasElement,type:'scroll'|'account',signal:AbortSignal,broken:()=>void):ModelViewer{
-  const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'})
-  if(!gl)throw Error('No 3-D object view')
-  const renderer=new WebGLRenderer({canvas,context:gl,alpha:true,antialias:true})
-  const scene=new Scene(),group=new Group(),camera=new PerspectiveCamera(30,1,.1,50)
-  const roll=type==='scroll'
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-  let raf=0,paused=false,dead=false,prior=0
-  let yaw=roll?-.127:.118,pitch=roll?-.101:.448,setpoint=0,position=0
-  function dispose(){
-    if(dead)return
-    dead=true
-    cancelAnimationFrame(raf)
-    const mats=new Set<Material>()
-    scene.traverse(node=>{
-      if(node instanceof Mesh){
-        node.geometry.dispose();mats.add(node.material)
-      }
-    })
-    for(const m of mats){
-      if('map' in m&&m.map instanceof Texture)m.map.dispose()
-      m.dispose()
-    }
-    scene.clear();renderer.dispose()
-    if(!gl!.isContextLost())renderer.forceContextLoss()
-  }
-  function lost(){
-    if(dead)return
-    dispose()
-    if(!signal.aborted)broken()
-  }
-  try{
-    renderer.toneMapping=ACESFilmicToneMapping
-    renderer.toneMappingExposure=1.17
-    renderer.debug.onShaderError=()=>{throw Error('Model shader failed')}
-    scene.add(group)
-    const sun=new DirectionalLight(0xffe1a7,3.1)
-    const rim=new DirectionalLight(0x9fc7ff,2.12)
-    const blush=new DirectionalLight(0xffbd67,3.6)
-    sun.position.set(-3,5,4.1)
-    rim.position.set(4,2.5,1.5)
-    blush.position.set(-2,1,-4.5)
-    scene.add(sun,rim,blush,new HemisphereLight(0xfff3db,0xb2936e,1.34))
-    const pose=roll?writing(group):account(group)
-    const refresh=()=>{if(!dead&&!paused&&!raf&&!document.hidden)raf=requestAnimationFrame(draw)}
-    let w=0,h=0
-    function paint(){
-      const width=canvas.clientWidth||1,height=canvas.clientHeight||1
-      if(w!==width||h!==height){
-        w=width;h=height
-        const dpr=Math.min(2,devicePixelRatio||1,880/Math.max(w,h))
-        renderer.setSize(Math.max(1,Math.round(w*dpr)),Math.max(1,Math.round(h*dpr)),false)
-        camera.aspect=w/h
-        camera.updateProjectionMatrix()
-      }
-      pose(position)
-      group.rotation.set(pitch,yaw,0,'YXZ')
-      camera.position.set(0,0,Math.max((roll?4.81:5.26),(roll?7.39:10.59)/camera.aspect))
-      renderer.render(scene,camera)
-    }
-    function draw(ms:number){
-      raf=0
-      if(dead||paused||document.hidden)return
-      const dt=prior?Math.min(.109,(ms-prior)*.001):.02
-      prior=ms
-      position+=Math.sign(setpoint-position)*Math.min(Math.abs(setpoint-position),dt*(roll?4.8:14))
-      if(reduced.matches||Math.abs(setpoint-position)<.001)position=setpoint
-      try{paint()}catch{lost();return}
-      if(setpoint!==position)refresh()
-      else prior=0
-    }
-    canvas.addEventListener('webglcontextlost',lost,{signal})
-    signal.addEventListener('abort',dispose,{once:true})
-    window.addEventListener('resize',refresh,{signal})
-    document.addEventListener('visibilitychange',refresh,{signal})
-    paint()
-    return {
-      dispose,phase(n){setpoint=clamp(n,0,roll?2:10);refresh()},act(){refresh()},
-      aim(x,y){
-        yaw=clamp(yaw+x,roll?-.72:-1.18,roll?.72:1.18)
-        pitch=clamp(pitch+y,roll?-.5:.06,roll?.5:.84)
-        refresh()
-      },
-      pause(value){
-        paused=value
-        if(value){cancelAnimationFrame(raf);raf=prior=0}
-        else refresh()
-      }
-    }
-  }catch(e){dispose();throw e}
+  return propView(canvas,signal,broken,type==='scroll'?
+    {yaw:-.127,pitch:-.101,turn:.72,low:-.5,high:.5,width:7.39,height:4.81,max:2,speed:4.8,pose:writing}:
+    {yaw:.118,pitch:.448,turn:1.18,low:.06,high:.84,width:10.59,height:5.26,max:10,speed:14,pose:account})
 }

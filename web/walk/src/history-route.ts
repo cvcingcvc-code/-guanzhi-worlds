@@ -1,26 +1,18 @@
+import {warning,showPrint,type PathActivity,type PathPage,type PathControls} from './path-screen'
 import {records,questions,heard,recordAt,finalNote} from './histories'
 import {recording,type PathMemory,type Bound} from './path-memory'
 import {isThought} from './night'
 import {activity} from './history-task'
 import {icon} from './icons'
 import {findPin} from './places'
-import {notes,type Observation} from './culture'
+import {notes} from './culture'
 
-export type PathActivity={dispose:()=>void;pause:(value:boolean)=>void}
-export type PathPage='home'|'activity'|'compare'|'finish'|'work'
-type PathControls={
-  display:(text:string)=>void;routes:()=>void;begin:()=>void;leave:()=>void
-  show:(page:PathPage,index?:number)=>void;choose:(option:number,paper:boolean)=>void
-  rewrite:()=>void;accept:()=>void;finish:(line:string)=>void
-  preview:(frame:Observation)=>Promise<HTMLCanvasElement>;sound:(delay:number)=>Promise<void>
-}
 const num=(i:number)=>'一二三'[i]
 const pin=(i:number)=>findPin(recording.stops[i])!
 const where=(i:number)=>records[i].where+'　·　借景 '+pin(i).name
 const source=(i:number)=>`<a class="h-reference" href="${recordAt(i).links[0]}" target="_blank" rel="noopener noreferrer">${recordAt(i).book} ↗</a>`
 const act=(id:string,text:string,on=true)=>`<button class="${on?'primary':'secondary'}" data-path="${id}">${text}</button>`
 const free=()=>act('pause','暂歇漫游',false)
-const warning=(book:PathMemory)=>book.local?'':`<p class="h-alert" role="status">${book.damaged?'本机旧手记损坏，已保留原件。':'本次无法存入浏览器。'}离开页面会丢失新进度，请在完成后导出。</p>`
 function ledger(picks:readonly number[]){
   return `<ol class="h-stations">${recording.stops.map((_,i)=>{
     const passed=i<picks.length
@@ -157,16 +149,7 @@ async function makePrint(sheet:HTMLElement,work:Bound,cb:PathControls,flat:boole
     const {printHistory}=await import('./history-print')
     if(signal.aborted)return
     const image=printHistory(work,frame)
-    const save=document.createElement('a')
-    save.download='观止山河-三站历史手记.png';save.href=image.src;save.textContent='另存图片'
-    save.className='primary'
-    const hide=document.createElement('button')
-    hide.className='secondary';hide.textContent='收起'
-    hide.addEventListener('click',()=>{holder.replaceChildren();button.focus()},{once:true})
-    const hint=document.createElement('p')
-    hint.textContent='含个人题跋。可长按图片或点另存，原典链接见下方。'
-    holder.replaceChildren(image,hint,hide,save)
-    holder.scrollIntoView({block:'start'})
+    await showPrint(holder,image,button,signal)
   }catch{holder.textContent='暂时无法制图，手记仍可阅读。可检查网络后重试。'}
   finally{button.disabled=false}
 }

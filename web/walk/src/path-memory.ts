@@ -1,11 +1,18 @@
 import {isThought} from './night'
 import type {Progress} from './progress'
+import type {Lens} from './guide/signals'
 
 // A short authored journey has its own notebook. Visiting a story in free
 // play must never tick off a situated action, even at exactly the same pin.
 export const recording={id:'history',title:'如果由你来记录历史',stops:['drum','letter','terrace'],options:[3,3,3]} as const
-export type PathSpec={id:string;title:string;stops:readonly string[];options:readonly number[]}
-export type Bound={picks:number[];paper:boolean;line:string}
+export const familyOrders={
+  succession:['tea','letter','terrace'],effort:['terrace','tea','letter'],
+  practice:['letter','terrace','tea'],gift:['letter','tea','terrace'],freedom:['tea','terrace','letter']
+} as const satisfies Record<Lens,readonly string[]>
+export const isLens=(value:unknown):value is Lens=>typeof value==='string'&&Object.hasOwn(familyOrders,value)
+export const heritage={id:'family',title:'一个家族，究竟应该传承什么',stops:familyOrders.succession,options:[3,3,3],orders:familyOrders} as const
+export type PathSpec={id:string;title:string;stops:readonly string[];options:readonly number[];orders?:typeof familyOrders}
+export type Bound={picks:number[];paper:boolean;line:string;lens?:Lens}
 type Draft=Omit<Bound,'line'>&{pending?:number}
 type Store={draft?:Draft;works:Bound[]}
 const valid=(n:unknown,count:number):n is number=>typeof n==='number'&&Number.isInteger(n)&&n>=0&&n<count
@@ -20,7 +27,8 @@ export function unpackPath(raw:string|null,epoch:string|undefined,spec:PathSpec)
   const parsed=(v:Draft)=>{
     if(!v||typeof v!=='object'||!Array.isArray(v.picks)||v.picks.length>options.length||
       typeof v.paper!=='boolean'||!v.picks.every((pick,i)=>valid(pick,options[i])))throw Error('Invalid trail decisions')
-    return {picks:[...v.picks],paper:v.paper}
+    if(spec.orders?!isLens(v.lens):v.lens!==undefined)throw Error('Invalid journey view')
+    return {picks:[...v.picks],paper:v.paper,...(v.lens?{lens:v.lens}:{})}
   }
   const works=value.works.map((w:Bound)=>{
     const part=parsed(w)
@@ -54,7 +62,8 @@ export class PathMemory{
   get index(){return this.draft?.picks.length??0}
   get pending(){return this.draft?.pending}
   get complete(){return this.index===this.spec.stops.length}
-  get pin(){return this.draft&&this.spec.stops[this.index]}
+  get stops(){return this.draft?.lens&&this.spec.orders?this.spec.orders[this.draft.lens]:this.spec.stops}
+  get pin(){return this.draft&&this.stops[this.index]}
   sync(){
     this.book.sync()
     const epoch=this.book.data.epoch,changed=this.epoch!==epoch
@@ -81,9 +90,10 @@ export class PathMemory{
       this.previous=raw;this.local=true
     }catch{this.local=false}
   }
-  resume(paper:boolean){
-    if(this.sync())return false
-    if(!this.draft)this.data.draft={picks:[],paper}
+  resume(paper:boolean,lens?:Lens,restart=false){
+    if(this.sync()||this.spec.orders&&(!isLens(lens)&&(!this.draft||restart))||!this.spec.orders&&lens!==undefined)return false
+    if(this.draft&&lens&&this.draft.lens!==lens&&!restart)return false
+    if(!this.draft||restart)this.data.draft={picks:[],paper,...(lens?{lens}:{})}
     this.active=true;this.save();return true
   }
   pause(){this.active=false}
@@ -107,7 +117,7 @@ export class PathMemory{
   }
   finish(line:string){
     if(this.sync()||!this.active||!this.draft||!this.complete||!isThought(line))return false
-    const work:Bound={picks:this.draft.picks,paper:this.draft.paper,line}
+    const work:Bound={...this.draft,line}
     const key=JSON.stringify(work)
     this.data.works=[work,...this.data.works.filter(w=>JSON.stringify(w)!==key)]
     delete this.data.draft

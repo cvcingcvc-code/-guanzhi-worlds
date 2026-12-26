@@ -83,14 +83,14 @@ function plan(subject:Subject){
   const a=lead.item,track=route(subject),focus=subject==='legacy'&&user.lens
   const label=t(a.name,a.en.name),where=a.leaf?t('宁波 · 天一阁读本','Ningbo · Tianyi reader'):t('虚构借景 · '+a.stage.name,'Fictional setting · '+a.stage.name)
   const content=t(a.look,a.en.watch)
-  const to=track&&user.time!=='short'&&!(subject==='history'&&a.stage.pin!=='drum')?localHref('./?route='+track):''
-  const head=to?t('进入三站旅程','Begin three stops'):a.leaf?t('去圈读原文','Read the passage'):t('去现场体验','Visit the scene')
+  const to=focus?localHref('./?route=family')+'#lens='+focus:track&&user.time!=='short'&&!(subject==='history'&&a.stage.pin!=='drum')?localHref('./?route='+track):''
+  const head=focus?t('理书写家信','Begin the letter'):to?t('进入三站旅程','Begin three stops'):a.leaf?t('去圈读原文','Read the passage'):t('去现场体验','Visit the scene')
   return '<div class="cue">'+text(titles[subject])+'</div>'+heading(label)+
     '<p class="where">'+where+' · '+t(a.kind,a.en.kind)+'</p>'+
     '<p class="reply">'+(focus?text(bridge[focus]):text(reasons[subject]))+'</p>'+
     (focus?'<p class="note">'+text(reasons.legacy)+'</p>':'')+
     '<a class="primary" data-start href="'+(to||direct(lead))+'">'+head+' →</a>'+
-    (to?'<a class="direct" href="'+direct(lead)+'">'+t('只看这一篇','Only this story')+'</a>':'')+
+    (to?'<a class="direct" href="'+direct(lead)+'">'+(focus?t('先读原文','Read first'):t('只看这一篇','Only this story'))+'</a>':'')+
     '<div class="brief"><h3>'+t('现场留心','Look for')+'</h3><p>'+content+'</p>'+
     '<p>'+text(roleTasks[user.audience])+'</p></div>'+
     references(lead)+

@@ -107,6 +107,7 @@
     "recovery:walk": "node walk/tests/build-safe.mjs && node walk/tests/recovery.mjs",
     "eval:walk": "node walk/tests/guide-eval.mjs && node walk/tests/guide-variants.mjs",
     "guide:walk": "npm run eval:walk && node walk/tests/guide.mjs",
+    "family:walk": "node walk/tests/family-state.mjs && node walk/tests/family.mjs",
     "history:walk": "node walk/tests/history-state.mjs && node walk/tests/history.mjs",
     "night:walk": "node walk/tests/night-state.mjs && node walk/tests/night.mjs",
     "measure:walk": "node walk/tests/measure.mjs",
