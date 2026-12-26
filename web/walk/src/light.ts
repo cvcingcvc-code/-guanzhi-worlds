@@ -4,6 +4,7 @@ import {
   type WebGLRenderer,PerspectiveCamera,NoBlending,BackSide,LessEqualCompare
 } from 'three'
 import {seeded} from './kit'
+import {snowTraces} from './traces'
 import {illumination} from './field'
 import {type Hour} from './hour'
 import {type Land} from './places'
@@ -127,6 +128,24 @@ uniform vec4 shoes;
 uniform vec4 pressure;
 uniform float reflectionPass;
 uniform sampler2D field;
+#ifdef WINTER_TRACKS
+uniform sampler2D snowMask;
+uniform vec2 traceCentre;
+float imprint(vec3 world){
+  vec2 v=world.xz-traceCentre;
+  float rim=max(abs(v.x),abs(v.y));
+  if(rim>5.85)return 0.;
+  float f=(texture2D(snowMask,v/12.+.5).r*255.-128.)/128.;
+  return f*(1.-smoothstep(4.65,5.85,rim));
+}
+vec3 impressed(vec3 paint,vec3 world,float kind){
+  if(world.y<.18||world.y>.381||world.z< -8.||world.z>19.||abs(world.x)>15.94)return paint;
+  if(abs(kind-3.)>.25&&abs(kind-9.)>.25)return paint;
+  float mark=imprint(world);
+  float ink=kind<4.?.427:mix(.178,.31,smoothstep(1.72,3.12,abs(world.x)));
+  return paint*(1.+ink*min(0.,mark))+vec3(.164,.202,.248)*max(0.,mark);
+}
+#endif
 uniform float shadowOn;
 float shadeAt(vec3 p,vec3 n){
   vec3 q=(sunlight*vec4(p+n*.021,1.)).xyz*.5+.5;
@@ -181,6 +200,9 @@ void main(){
       vec2 uv=abs(n.y)>.64?wp.xz:vec2(abs(n.z)>.67?wp.x:wp.z,wp.y);
       paint=paint*foot*ao*(.87+texture2D(grain,uv*.43).r*.29);
       if(abs(surface-3.)<.5)paint=mix(paint,vec3(.78,.847,.91),.2);
+      #ifdef WINTER_TRACKS
+        paint=impressed(paint,wp,surface);
+      #endif
       if(abs(surface-4.)<.5&&dist<4.1&&hash(gl_FragCoord.xy)>smoothstep(1.2,4.1,dist))discard;
     }
     if(abs(surface-2.)<.5||abs(surface-12.)<.5)paint=c+vec3(.092,.057,.021);
@@ -252,10 +274,16 @@ void main(){
     if(winter>.5&&wp.y<.26){
       float margin=smoothstep(1.69,3.11,abs(wp.x));
       float drift=margin*smoothstep(.565,.712,.52*g.g+.31*g.r+.17*small.b);
+      #ifdef WINTER_TRACKS
+        drift*=1.+min(0.,imprint(wp));
+      #endif
       color=mix(color,vec3(.77,.803,.895),.66*drift);
       glint*=1.-.72*drift;
     }
   }
+  #ifdef WINTER_TRACKS
+    color=impressed(color,wp,mat);
+  #endif
   vec3 sky=mix(vec3(.372,.483,.568),vec3(.409,.512,.683),winter);
   vec3 ambient=sky*(.714+.46*up)+vec3(.066,.038,.026)*(1.-up);
   vec3 day=vec3(.703,.542,.331)*(.34+.66*diffuse)*directLight;
@@ -376,8 +404,9 @@ export function lighting(land:Land,small:boolean){
   const ortho=new OrthographicCamera(-32,32,32,-32,.1,123)
   ortho.position.copy(sun).multiplyScalar(57)
   ortho.lookAt(0,0,0);ortho.updateMatrixWorld()
-  const field=illumination(land)
+  const field=illumination(land),traces=winter?snowTraces():undefined
   const uniforms={
+    snowMask:{value:traces?.map},traceCentre:{value:traces?.centre},
     reflectionPass:{value:0},evening:{value:0},morning:{value:0},night:{value:0},way:{value:1},shower:{value:0},snowfall:{value:0},ferry:{value:new Vector3(-3.38,11.62,0)},rowing:{value:0},stroke:{value:0},
     grain:{value:grain},clock:{value:0},winter:{value:+winter},
     sun:{value:sun},haze:{value:winter?new Vector3(.67,.763,.842):new Vector3(.586,.699,.711)},
@@ -385,7 +414,8 @@ export function lighting(land:Land,small:boolean){
     sunlight:{value:new Matrix4().multiplyMatrices(ortho.projectionMatrix,ortho.matrixWorldInverse)},
     hero:{value:new Vector3()},carried:{value:new Vector3()},shoes:{value:new Vector4()},pressure:{value:new Vector4()},field:{value:field.map}
   }
-  const surface=new ShaderMaterial({vertexShader:bodyVertex,fragmentShader:bodyFrag,uniforms,side:DoubleSide})
+  const surface=new ShaderMaterial({vertexShader:bodyVertex,fragmentShader:bodyFrag,uniforms,side:DoubleSide,
+    defines:traces?{WINTER_TRACKS:1}:{}})
   function hour(value:Hour){
     const haze=uniforms.haze.value
     uniforms.night.value=+(value==='night')
@@ -416,8 +446,8 @@ export function lighting(land:Land,small:boolean){
     vertexShader:skyVertex,fragmentShader:skyFrag,uniforms,side:BackSide,depthWrite:false
   }))
   vault.frustumCulled=false;vault.renderOrder=8
-  function dispose(){target.dispose();grain.dispose();field.map.dispose()}
-  return {surface,bake,hour,uniforms,vault,dispose,light:field.build}
+  function dispose(){target.dispose();grain.dispose();field.map.dispose();traces?.map.dispose()}
+  return {surface,bake,hour,uniforms,vault,dispose,traces,light:field.build}
 }
 
 const waterVertex=`

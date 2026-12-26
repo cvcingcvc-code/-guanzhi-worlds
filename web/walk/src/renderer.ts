@@ -436,6 +436,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       settling=settling||scale0!==lensScale||targetScale!==lensScale
       camera.updateMatrixWorld()
       resident.show(camera,w,!visit)
+      sun.traces?.update(w,resident.actor,dt,reduced.matches)
       u.clock.value=time
       flakes.material.uniforms.clock.value=time
       guide.strip.visible=false

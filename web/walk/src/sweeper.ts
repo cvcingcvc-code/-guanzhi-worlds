@@ -81,6 +81,13 @@ function fit(s:Sleeve,side:number){
     aim(s.lower,out.subVectors(target,base))
   }
 }
+// Shared with snow impressions, so only the moving bundle, never the
+// whole handle or an arbitrary circle beneath the man, brushes the ground.
+export function bristles(clock:number,amount:number,swing:number){
+  const t=clock*3.08,a=Math.sin(t),b=Math.cos(t)
+  const lift=(1-amount)*(.192+.056*swing)+amount*.106*Math.max(0,-b)**2
+  return {x:-.552+amount*(.159+.394*a),y:lift,z:-.503-.064*amount-.079*b*amount,angle:.21+.37*a*amount}
+}
 export function sweepPose(left:Sleeve,right:Sleeve,shaft:Group,brush:Group){
   const setLeft=fit(left,-1),setRight=fit(right,1)
   const low=new Vector3(),high=new Vector3(),axis=new Vector3()
@@ -88,10 +95,9 @@ export function sweepPose(left:Sleeve,right:Sleeve,shaft:Group,brush:Group){
     const t=clock*3.08,a=Math.sin(t),b=Math.cos(t)
     // The back stroke lifts the bundle from the ground. While walking
     // carry it clear of the boots, with only a small counter-swing.
-    const lift=(1-amount)*(.192+.056*swing)+amount*.106*Math.max(0,-b)**2
-    const dx=amount*(.159+.394*a)
-    brush.position.set(-.552+dx,lift,-.503-.064*amount-.079*b*amount)
-    brush.rotation.y=.21+.37*a*amount
+    const {x,y:lift,z,angle}=bristles(clock,amount,swing)
+    brush.position.set(x,lift,z)
+    brush.rotation.y=angle
     shaft.position.copy(brush.position);shaft.position.y+=.302
     low.set(-.094+.062*amount*a,1.079-.03*amount+.013*swing,-.419-.069*amount-.031*b*amount)
     axis.subVectors(low,shaft.position).normalize()

@@ -100,3 +100,9 @@ SECONDS_RUN=1800 SWITCHES=20 npm --prefix web run endurance:walk
 
 - [旧一](../evidence/walk/96-move-0.json) → [新一](../evidence/walk/96-move-1.json) → [新二](../evidence/walk/96-move-2.json) → [旧二](../evidence/walk/96-move-3.json)。京华 9.3、9.0、6.0、10.3 帧/秒。第二次新版测试期间同时进行了后续代码构建，不能单独归因于人物。
 - 不同时构建或启动第二个图形任务。[新三](../evidence/walk/96-back-0.json) → [旧三](../evidence/walk/96-back-1.json) → [旧四](../evidence/walk/96-back-2.json) → [新四](../evidence/walk/96-back-3.json)。京华 8.5、9.1、8.6、8.8，两次新版首屏 3486、3354 ms。最后一次切入京华后堆与缓冲旧版 7.6 / 18.7 MiB，新版 7.8 / 19.7 MiB。两批结果都没有给出稳定的速度增益，保留一名可带路的角色，暂不加人群。
+
+### 第 97 轮 · 脚下的变化
+
+- 沿用上述模拟条件。[旧一](../evidence/walk/97-move-0.json)、[新一](../evidence/walk/97-move-1.json)、[新二](../evidence/walk/97-move-2.json)、[旧二](../evidence/walk/97-move-3.json)。每境各 40 帧，京华 9.0、8.6、8.5、8.5 帧/秒，前后均值 8.75 → 8.55。可交互分别为 3462、3808、3867、3991 ms。样本很短，不能推出硬件表现。
+- [20 次换境](../evidence/walk/97-auto.json)使用同一新版，s97a 为自动档测试标签。首屏 3919 ms，传输 1,250,781 字节，本次总计 1,890,658 字节。江南 5.8 帧/秒，帧间隔 P50 / P95 为 166.6 / 250 ms，京华 8.3，100 / 283.3 ms。最慢一次切换 1460.1 ms。JS 堆 6.2 → 9 MiB，缓冲 18.4 → 19.9 MiB，不能单凭这两项排除泄漏。未达首屏、帧率目标。
+- 京华单通道纹理 768 × 768，原始数据 589824 字节。共用原石板绘制，不随脚印个数增加绘制调用。一般模式更新间隔至少 107 ms，静止待淡出时至多每秒更新一次，清空后停止。减少动态时不计淡出时间且不播扫动。以真实输入和 [WebGL 绑定、上传、销毁](../evidence/walk/97-release.json)验证换境，观测用的同步查询只在测试中运行。

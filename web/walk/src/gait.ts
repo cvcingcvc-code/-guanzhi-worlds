@@ -5,7 +5,7 @@ export type Footfall=Pick<Walker,'x'|'y'|'z'|'land'|'face'|'speed'|'paces'|'step
 
 // One cycle per two steps. During stance the sole moves backwards in the
 // traveller's local frame by the distance the pelvis travels in world space.
-const cycle=1.434
+export const cycle=1.434
 const tread=4.8/14
 export function strideScale(p:Footfall){
   if(p.land==='snow'){
