@@ -22,7 +22,7 @@ export function themePage(id:string,p:Progress,missing=false,following=false,fin
         </span>
       </button>`
     }).join('')}</div>`:`<nav aria-label="主题">${themes.map(t=>`<button data-theme="${t.id}"><b>${t.title}</b><span>${t.pins.map(k=>stories[k].title).join(' · ')}</span>${icon('down')}</button>`).join('')}</nav>`}
-    ${focus?'':'<a class="shelf" href="./library.html?leaf=fan.gossip" target="_blank" rel="noopener noreferrer">天一阁读本　·　谁说书不可分？ ↗</a>'}
+    ${focus?'':'<div class="books"><a class="shelf" href="./library.html?leaf=fan.gossip" target="_blank" rel="noopener noreferrer">天一阁读本 ↗</a><a class="shelf" href="./graph.html" target="_blank" rel="noopener noreferrer">文化图谱 ↗</a></div>'}
     <p class="caption">两境为虚构借景。配对是今人的提问，故事各有时地。${focus&&following?'选篇会暂停三站跟游，可从行记继续。':'选择后自动领路并展读，途中可停步。'}</p>
     <div class="foot-actions">${focus?' <button class="secondary" data-do="themes">全部主题</button>':''}
       <button class="primary" data-do="close">回到游境</button></div>
