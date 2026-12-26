@@ -42,7 +42,7 @@ async function assemble(out){
     await copyFile('assets/'+name+'.webp',out+'/art/'+name.split('/')[1]+'.webp')
   }
   await copyFile('THIRD_PARTY.md',out+'/NOTICE.md')
-  for(const file of ['walk.css','host.css','reading.css','graph.css','graph.html','folios.svg','library.html','library.css','seal.svg','embed.html','diagnostics.html','diagnostics.css']){
+  for(const file of ['walk.css','host.css','paths.css','reading.css','graph.css','graph.html','folios.svg','library.html','library.css','seal.svg','embed.html','diagnostics.html','diagnostics.css']){
     await copyFile('walk/'+file,out+'/'+file)
   }
   const {metafile}=await build({metafile:true,

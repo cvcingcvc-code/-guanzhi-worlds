@@ -7,6 +7,8 @@ import {Skiff,otherPier,pierNames,quay,type Pier} from './boat'
 import {updateBoard,resetVoyage,toggleVoyage,waterHUD,pierFor} from './voyage'
 import {icon} from './icons'
 import {Progress,journalKey} from './progress'
+import {PathMemory,recording} from './path-memory'
+import type {PathActivity,PathPage} from './history-route'
 import {isStudy,studyNames,type Study} from './practice'
 import {playSnow,pavilion} from './poetry'
 import {practise,workshop} from './studio'
@@ -55,17 +57,20 @@ let quality:Quality=preference(params.get('quality'))
 let turningUntil=0,renderingMotion=false
 const progress=new Progress(),audio=new CourtyardSound()
 const journey=new SnowBell(progress)
+const chronicle=new PathMemory(recording,progress)
+let routeScreen:PathActivity|undefined
+let trailCode:typeof import('./history-route')|undefined
 let journalEpoch=progress.data.epoch
 const selected=params.get('scene')
 const theme=getTheme(params.get('theme'))
 const linkedStory=findPin(params.get('story')||'')
-let requestedPanel=params.has('route')?params.get('route')===routeId?'journey':'unavailable':
+let requestedPanel=params.has('route')?params.get('route')===recording.id?'history':params.get('route')===routeId?'journey':'unavailable':
   params.has('theme')?theme?'theme':'unavailable':
   params.has('story')&&!linkedStory||!params.has('story')&&params.has('stop')&&!findPin(params.get('stop')||'')?'unavailable':''
 const stop=requestedPanel?undefined:linkedStory||findPin(params.get('stop')||'')
 let taleOnArrival=requestedPanel?undefined:linkedStory
 let pair:Pair|undefined
-const initial=stop?.land||(selected==='river'||selected==='snow'?selected:progress.data.land)
+const initial=stop?.land||(requestedPanel==='history'?'snow':selected==='river'||selected==='snow'?selected:progress.data.land)
 let walker=new Walker(initial)
 let trip:Skiff|undefined,afterDock:Landmark|undefined,lastPier:Pier|undefined
 let heardBell=false
@@ -124,6 +129,7 @@ function persist(passive=false){
   if(!loading)progress.checkpoint(walker.land,walker.pose(),passive)
 }
 function disposeStudio(){
+  routeScreen?.dispose();routeScreen=undefined
   folio?.dispose();folio=undefined
   studio?.dispose();studio=undefined
 }
@@ -235,6 +241,7 @@ function display(type:string,html:string){
 }
 function panel(name:string){
   switch(name){
+    case 'history':void openRecords('home');break
     case 'themes':display('themes',themePage('',progress));break
     case 'unavailable':display('themes',themePage('',progress,true));break
     case 'atlas':display(name,screen.itinerary(walker,progress,trip,!trip&&!visiting()?flat?'paper':'street':undefined));break
@@ -588,6 +595,7 @@ function arrivedForReading(){
   openTale(pin)
 }
 function follow(){
+  chronicle.pause()
   const resuming=journey.paused||nightElsewhere
   nightElsewhere=false
   if(!journey.active)journey.start()
@@ -616,13 +624,100 @@ function follow(){
   if(journey.phase==='verse'){openStudy('catkin');return}
   openTale(pin)
 }
+function readyToWrite(){
+  return chronicle.active&&!trip&&!walker.route.length&&chronicle.pin===nearPin(walker.land,walker)?.id&&!!chronicle.pin
+}
+function pathConflict(){
+  chronicle.pause();closeSheet();updateHUD()
+  message('另一页已更新这条路线。请从行记重新打开。',3500)
+}
+function recordStep(){
+  if(!chronicle.active){panel('history');return}
+  if(chronicle.complete){void openRecords('finish');return}
+  const pin=findPin(chronicle.pin||'')
+  if(!pin)return
+  if(!readyToWrite()){walkTo(pin);return}
+  void openRecords(chronicle.pending===undefined?'activity':'compare')
+}
+let pathStyle:Promise<void>|undefined
+function routeStyles(){
+  return pathStyle??=new Promise<void>((resolve,reject)=>{
+    const link=document.createElement('link')
+    link.rel='stylesheet';link.href='./paths.css'
+    link.onload=()=>resolve()
+    link.onerror=()=>{pathStyle=undefined;link.remove();reject(Error('Missing route styles'))}
+    document.head.append(link)
+  })
+}
+async function openRecords(page:PathPage,index=0){
+  if(!trailCode){
+    display('records','<div class="pad"><h2 id="heading">记录历史</h2><p id="open-records" role="status">正在取简…</p></div>')
+    const gate=get('open-records')
+    try{[trailCode]=await Promise.all([import('./history-route'),routeStyles()])}
+    catch{
+      if(gate.isConnected)gate.innerHTML='内容暂未取到。请检查网络，关闭后从行记重试。'
+      return
+    }
+    if(!gate.isConnected||!sheet.open)return
+  }
+  if(chronicle.sync()&&page!=='home'){pathConflict();return}
+  const i=chronicle.index
+  const move=()=>{
+    if(!chronicle.resume(flat)){pathConflict();return}
+    pauseVisit();journey.pause()
+    closeSheet();recordStep();updateHUD()
+  }
+  const leave=()=>{
+    chronicle.pause();walker.cancel();afterDock=undefined
+    closeSheet();updateHUD()
+    if(chronicle.draft)message('本次记录已暂停 · 从行记的旅程入口继续')
+  }
+  routeScreen=trailCode.historyRoute(sheet,chronicle,page,index,flat,{
+    display:html=>display('records',html),routes:()=>panel('journey'),begin:move,leave,
+    show:(where,edition)=>{void openRecords(where,edition)},
+    choose:(pick,paper)=>{
+      if(!readyToWrite()||!chronicle.seal(i,pick,paper)){pathConflict();return}
+      void openRecords('compare')
+    },
+    rewrite:()=>{
+      if(!chronicle.reconsider(i)){pathConflict();return}
+      recordStep()
+    },
+    accept:()=>{
+      const id=chronicle.pin
+      if(!id||!readyToWrite()||!chronicle.accept(i)){pathConflict();return}
+      progress.award(id);markPins()
+      recordStep()
+    },
+    finish:line=>{
+      if(!chronicle.finish(line)){pathConflict();return}
+      updateHUD();void openRecords('work')
+    },
+    preview:frame=>{
+      if(!view||flat||walker.land!=='snow')return Promise.reject(Error('Paper route'))
+      return view.detailView(frame)
+    },
+    sound:delay=>audio.listen('drum',delay)
+  })
+  routeScreen.pause(paused||!visible||document.hidden)
+}
 function nextPin(){return progress.next(walker.land,nearby?.id)}
 function updateLead(){
   if(resumePin===nearby)resumePin=undefined
+  if(chronicle.active&&!walker.route.length&&!trip?.auto){
+    const label=chronicle.complete?'给自己的手记题跋':readyToWrite()?(chronicle.pending===undefined?'接着记录':'对读原典')+' · '+findPin(chronicle.pin!)!.name:'继续去'+findPin(chronicle.pin!)!.name
+    if(lead.dataset.label!==label){
+      delete lead.dataset.go;delete lead.dataset.home
+      lead.dataset.do='record-next';lead.dataset.label=label
+      lead.innerHTML=icon('journal')+'<span>'+label+'</span>'+icon('down')
+    }
+    lead.hidden=false
+    return
+  }
   const home=!journey.phase&&!trip&&nearby?.id==='boat'&&!progress.has('boat')&&!resumePin
   const complete=journey.phase==='finished'&&nearby?.id==='catkin'
   if(!walker.route.length&&!trip?.auto&&(home||journey.active||complete)){
-    const label=home?'跟游三站 · 访戴听钟':complete?'看三站行记':journey.night?'接续雪夜访戴':journey.phase==='boat'?'一 · 乌篷渡读故事':
+    const label=home?'选旅程 · 访戴听钟':complete?'看三站行记':journey.night?'接续雪夜访戴':journey.phase==='boat'?'一 · 乌篷渡读故事':
       journey.phase==='board'?'一 · 登舟看雪':wantsBell()?trip?atBridge()?'二 · 停舟听钟':'二 · 划向听雨桥':'二 · 回渡口登舟':
       journey.phase==='verse'?'三 · 拂絮题句':'三 · 照雪梅读咏雪'
     if(lead.dataset.label!==label){
@@ -729,7 +824,7 @@ function updateHUD(){
     }
     perform.hidden=false
   }else if(!perform.hidden)perform.hidden=true
-  const label=w.route.length?'停步':nearby?progress.has(nearby.id)?'重读':'读故事':nextPin()?'寻故事':'看行记'
+  const label=w.route.length?'停步':chronicle.active&&nearby&&task===chronicle.pin?chronicle.pending===undefined?'执笔':'对读':nearby?progress.has(nearby.id)?'重读':'读故事':nextPin()?'寻故事':'看行记'
   if(label!==lastLabel||lastProximity!==(nearby?.id||'')){
     action.classList.toggle('live',!!nearby)
     action.innerHTML=icon(w.route.length?'close':nearby?'star':nextPin()?'route':'journal')+
@@ -769,7 +864,7 @@ function updateHUD(){
       continue
     }
     const alt=s.id==='boat'?2.39:floor(w.land,s.pos.x,s.pos.z)+s.height
-    placeBeacon(btn,s,w,view.project(s.marker,alt),close,bounds,used,h*.395)
+    placeBeacon(btn,s,w,view.project(s.marker,alt),close,bounds,used,h*.395,close&&chronicle.active&&chronicle.pin===s.id?label:'')
   }
   if(view.resident&&!w.route.length&&!w.turning){
     const resident=view.resident
@@ -891,6 +986,7 @@ function setPaused(state:boolean){
   paused=state;game.classList.toggle('paused',paused)
   game.inert=sheet.inert=state
   studio?.pause(paused||!visible||document.hidden)
+  routeScreen?.pause(paused||!visible||document.hidden)
   camera?.pause(paused||!visible||document.hidden)
   if(state){input.reset();rememberBoat();persist()}
   lastTime=lastDraw=0
@@ -919,6 +1015,7 @@ function command(cmd:Command){
 }
 const notify=connect(command)
 function interact(){
+  if(readyToWrite()){recordStep();return}
   if(visiting()){visitNext();return}
   if(trip){
     if(trip.landed&&trip.landed!==trip.start){disembark();return}
@@ -948,9 +1045,10 @@ async function act(name:string){
     if(name==='cancel')return
   }
   switch(name){
+    case 'record-next':recordStep();break
     case 'greet':greet();break
     case 'chat':if(knownDialog==='chat')display('chat',streetTalk(walker.land,flat,progress));break
-    case 'night-cast':startNight();break
+    case 'night-cast':chronicle.pause();startNight();break
     case 'night-next':visitNext();break
     case 'night-pause':if(visiting())panel('journey');break
     case 'night-bind':if(knownDialog==='compare')writeNight(get<HTMLInputElement>('thought').value.trim());break
@@ -1078,7 +1176,7 @@ async function act(name:string){
       await enter(walker.land,loading?pendingPin:walker.target,paperOnly);break
     case 'home':await enter(walker.land,undefined,flat,true);persist();break
     case 'confirm':
-      if(knownDialog==='reset'){progress.clear();journey.clear();void clearCardArchive().catch(()=>{});printEntry=undefined;journalEpoch=progress.data.epoch;await enter('river',undefined,flat,true);message('已回到江南渡口')}
+      if(knownDialog==='reset'){progress.clear();journey.clear();chronicle.clear();void clearCardArchive().catch(()=>{});printEntry=undefined;journalEpoch=progress.data.epoch;await enter('river',undefined,flat,true);message('已回到江南渡口')}
       break
     default:panel(name)
   }
@@ -1176,7 +1274,8 @@ game.addEventListener('click',event=>{
   else if(trip?.bell&&item.id==='bell')openTale(item)
   else if(!trip&&(d.pin||!sheet.open&&flat)&&nearPin(walker.land,walker)?.id===item.id){
     if(walker.route.length)walker.cancel()
-    openTale(item)
+    if(readyToWrite()&&chronicle.pin===item.id)recordStep()
+    else openTale(item)
   }else walkTo(item)
 })
 sheet.addEventListener('change',e=>{
@@ -1215,10 +1314,13 @@ reduced.addEventListener('change',()=>{if(reduced.matches)settlePassage();needsD
 window.addEventListener('pagehide',()=>{rememberBoat();persist(true);input.reset()})
 function otherTab(){
   const change=progress.sync(),guideChanged=journey.sync()
+  const recordChanged=chronicle.sync()
   const reset=change==='reset'||journalEpoch!==progress.data.epoch
   if(guideChanged||reset)nightElsewhere=!!journey.night
   journalEpoch=progress.data.epoch
-  if(loading||!reset&&!guideChanged&&(!change||change==='location'))return
+  if(loading)return
+  if(!reset&&recordChanged&&knownDialog==='records'){pathConflict();return}
+  if(!recordChanged&&!reset&&!guideChanged&&(!change||change==='location'))return
   if(reset){
     lamplight.clear();printEntry=undefined
     if(sheet.open&&knownDialog!=='album'&&!(knownDialog==='photo'&&sheet.querySelector('#album-entry')))closeSheet()
@@ -1231,7 +1333,7 @@ function otherTab(){
   }
   markPins();updateHUD();needsDraw=true
 }
-window.addEventListener('storage',e=>{if(e.key===null||e.key===journalKey||e.key===journeyKey)otherTab()})
+window.addEventListener('storage',e=>{if(e.key===null||e.key===journalKey||e.key===chronicle.key||e.key===journeyKey)otherTab()})
 window.addEventListener('pageshow',e=>{if(e.persisted)otherTab()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden)rememberBoat();setPaused(paused)})
 if(window.parent!==window&&typeof IntersectionObserver!=='undefined'){

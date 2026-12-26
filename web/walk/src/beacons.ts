@@ -6,7 +6,7 @@ type Viewer=Point&{yaw:number}
 
 /** Hide distant hit areas as a whole. Keep a nearby story operable when looking away. */
 export function placeBeacon(button:HTMLButtonElement,pin:Landmark,viewer:Viewer,p:Pixel|null,
-  near:boolean,bounds:Bounds,occupied:Bounds[],horizon:number){
+  near:boolean,bounds:Bounds,occupied:Bounds[],horizon:number,action=''){
   const {left,right,top,bottom}=bounds
   const width=right-left,mid=left+width/2
   if(!near&&(!p||p.x<left+24||p.x>right-24||p.y<top+54||p.y>bottom)){
@@ -21,8 +21,11 @@ export function placeBeacon(button:HTMLButtonElement,pin:Landmark,viewer:Viewer,
   }
   if(button.hidden)button.hidden=false
   button.classList.toggle('near',near)
-  const desc=!near?'前往':button.classList.contains('done')?'重读':'读故事'
+  const done=button.classList.contains('done')
+  const desc=!near?'前往':action||(done?'重读':'读故事')
   if(button.dataset.label!==desc){
+    const tag=button.querySelector('small')
+    if(tag)tag.textContent=action||(done?'再读':'读故事')
     button.dataset.label=desc
     button.setAttribute('aria-label',desc+' · '+pin.name)
     button.title=pin.name+' · '+desc

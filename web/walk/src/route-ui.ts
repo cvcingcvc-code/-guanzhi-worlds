@@ -53,6 +53,7 @@ export function routeSheet(book:SnowBell,flat:boolean){
       <h2 id="heading">一场雪，一声钟，<br>一句自己的诗</h2>
     </header>
     <div class="route-body">
+      <nav class="more-routes" aria-label="选择旅程"><button data-do="history">${icon('journal')} 如果由你来记录历史 ${icon('down')}</button></nav>
       <p class="route-note">从一时兴起，到听见远方，再到自己题诗。借两处虚构景致，串起不同时地的东晋轶事与唐诗。</p>
       <ol class="route-stops">
         ${stops.map((id,i)=>{
