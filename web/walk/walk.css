@@ -1692,3 +1692,28 @@ details a svg{width:15px}
 #entry-retry{position:fixed;margin:0;z-index:51;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center;bottom:max(7%,var(--bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;padding:6px 14px;border-radius:13px;background:#0b2629ed;border:1px solid #f4d99761;color:#f4e8cc;font-size:15px;line-height:1.65;animation:entry-backup 5s steps(1,end) both!important}
 #entry-retry a{color:#ffe2a2;font-weight:600;display:inline-flex;align-items:center;min-height:44px;padding:0 8px}
 @keyframes entry-backup{from{visibility:hidden}to{visibility:visible}}
+
+/* A person on the street is a secondary invitation, below the story pins. */
+#street-call{position:absolute;top:0;left:0;pointer-events:auto;min-height:44px;padding:6px 12px;border:1px solid #fae6b89c;border-radius:22px;background:#112c2bed;color:var(--light);font-size:15px;gap:6px;box-shadow:0 2px 12px #161a1752;transition:none}
+#street-call svg,.meet-guide svg{color:var(--gold);width:18px;height:18px}
+.meet-guide{width:100%;min-height:48px;margin-top:9px;border:1px solid #8e74484f;border-radius:7px;color:#2c483c;background:#c0ab7121;font-weight:600}
+.meet-guide svg{color:#885b36}
+.meet-guide small{font-weight:400;font-size:12px;color:#6b604b}
+#sheet.sheet-chat{width:min(524px,calc(100vw - 26px));margin:auto auto max(22px,env(safe-area-inset-bottom));border-radius:13px}
+#sheet.sheet-chat::backdrop{backdrop-filter:none;background:linear-gradient(#1322240a 40%,#131d2166 94%)}
+#sheet.sheet-chat .pad{padding:20px 24px}
+#sheet.sheet-chat .close{width:44px;height:44px}
+.encounter h2{font-size:24px;line-height:1.55}
+.said{font:500 17px/1.8 var(--serif);margin:7px 0 16px}
+.talk-actions{display:flex;gap:9px;flex-wrap:wrap}
+.talk-actions button{flex:1;min-height:48px;white-space:nowrap;padding:7px 11px}
+@media(max-height:520px) and (min-width:540px){
+  #sheet.sheet-chat{width:min(390px,49vw);margin:auto 16px auto auto}
+  #sheet.sheet-chat .pad{padding:14px 16px}
+  .said{font-size:15px;margin:4px 0 9px}
+  .encounter h2{font-size:20px}
+}
+@media(max-width:390px){
+  #sheet.sheet-chat .pad{padding:16px}
+  .talk-actions button{font-size:15px;padding:6px 8px}
+}

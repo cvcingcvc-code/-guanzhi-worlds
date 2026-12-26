@@ -1,0 +1,105 @@
+import {launch,local,diagnostics} from '../../tests/serve.mjs'
+import {fileURLToPath} from 'node:url'
+import {mkdir,writeFile} from 'node:fs/promises'
+import {resolve} from 'node:path'
+import assert from 'node:assert/strict'
+const out=resolve(process.env.OUT||'.artifacts/walk/meet')
+const base=process.env.BUILD||fileURLToPath(new URL('../../walk-dist',import.meta.url))
+const server=await local({directory:base}),browser=await launch()
+await mkdir(out,{recursive:true})
+const [width,height]=(process.env.SIZE||'390x844').split('x').map(Number)
+const mode=process.env.PLAY||'3d',touch=width<=900
+const report=[]
+try{
+  const page=await browser.newPage({viewport:{width,height},hasTouch:touch,isMobile:touch,reducedMotion:process.env.ANIMATE?'no-preference':'reduce'})
+  const errors=diagnostics(page)
+  const tap=selector=>touch?page.tap(selector):page.click(selector)
+  const wait=selector=>page.waitForSelector(selector)
+  const hidden=selector=>page.waitForSelector(selector,{state:'hidden'})
+  page.setDefaultTimeout(68000)
+  async function check(key){
+    const result=await page.evaluate(()=>{
+      const panel=document.querySelector('dialog[open]')||document.getElementById('game')
+      const missed=[],small=[]
+      for(const el of panel.querySelectorAll('button:enabled')){
+        const r=el.getBoundingClientRect()
+        if(!r.width||!r.height||getComputedStyle(el).visibility!=='visible')continue
+        const x=r.x+r.width/2,y=r.y+r.height/2,id=el.id||el.dataset.do||el.textContent.trim().slice(0,9)
+        const at=document.elementFromPoint(x,y)
+        if(el.matches('.meet-guide,#street-call,.sheet-chat button')&&(r.width<44||r.height<44))small.push(id)
+        if(el.contains(at)||!at||!at.closest('button'))continue
+        missed.push([id,at.closest('button').id||at.closest('button').dataset.do])
+      }
+      return {w:innerWidth,h:innerHeight,missed,small,over:panel.scrollWidth-panel.clientWidth}
+    })
+    report.push({key,...result})
+    console.log(key,result)
+    await page.screenshot({path:out+'/'+key+'.jpg',quality:95})
+    assert.deepEqual(result.missed,[])
+    assert.deepEqual(result.small,[])
+    assert(result.over<=1)
+  }
+  const locate=async()=>{
+    await tap('#head [data-do=atlas]');await wait('.meet-guide')
+    await page.locator('.meet-guide').scrollIntoViewIfNeeded()
+  }
+  try{
+    await page.goto(server.origin+'/?scene=river'+(mode==='map'?'&mode=map':'')+(process.env.STOP?'&stop='+process.env.STOP:''))
+    await wait('#game[data-view="'+mode+'"]')
+    if(process.env.STOP)await wait('#game[data-near="'+process.env.STOP+'"]')
+    await hidden('#route')
+    await check('01-start')
+    if(mode==='3d'&&process.env.CANCEL){
+      await locate()
+      await tap('.meet-guide');await wait('#route')
+      await tap('#route')
+      await hidden('#route')
+      assert(!await page.locator('dialog[open]').count())
+      assert(!await page.locator('#lead[data-go=street-call]').count())
+    }
+    await locate();await check('02-map')
+    await tap('.meet-guide')
+    if(mode==='3d')await wait('#game[data-composed=street-call]')
+    await wait('.sheet-chat[open]')
+    const title=await page.locator('.sheet-chat').textContent()
+    assert(title.includes('虚构人物')&&title.includes('送伞人'))
+    if(mode==='map')assert(title.includes('纸上相逢'))
+    await check('03-talk')
+    await tap('[data-ask=bell]')
+    await check('04-bell')
+    assert((await page.locator('.said').textContent()).includes('桥'))
+    if(process.env.SWEEP){
+      for(const size of process.env.SWEEP.split(' ')){
+        const [width,height]=size.split('x').map(Number)
+        await page.setViewportSize({width,height})
+        await check('panel-'+size)
+      }
+      await page.setViewportSize({width,height})
+    }
+    await tap('[data-do=chat]')
+    await tap('[data-ask=tea]')
+    await check('05-tea')
+    assert((await page.locator('.said').textContent()).includes('水'))
+    if(mode==='3d'&&process.env.REPEAT){
+      await tap('dialog[open] .close')
+      await wait('#street-call')
+      await check('06-street')
+      await tap('#street-call')
+      await wait('.sheet-chat[open]')
+      await tap('[data-ask=tea]')
+    }
+    const target=process.env.DEST||'tea'
+    if(target==='bell'){await tap('[data-do=chat]');await tap('[data-ask=bell]')}
+    await tap('[data-go='+target+'].primary')
+    await hidden('#route')
+    await wait('#game[data-near='+target+']')
+    if(mode==='3d')await wait('#game[data-composed='+target+']')
+    await check('07-arrive')
+    await tap('#act')
+    await wait('.sheet-story[open]')
+    await check('08-story')
+    assert.deepEqual(errors,[])
+    console.log('OK directions, independent roles, choice, arrival',mode)
+  }catch(e){await page.screenshot({path:out+'/failure.jpg'});console.log(errors);throw e}
+  finally{await writeFile(out+'/meet.json',JSON.stringify(report))}
+}finally{await browser.close();server.close()}

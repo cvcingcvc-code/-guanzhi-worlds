@@ -1,3 +1,4 @@
+import {callName} from './encounter'
 import {invitation} from './folio'
 import type {SnowBell} from './route'
 import {routeLink} from './route-ui'
@@ -47,7 +48,7 @@ function journeyLabel(w:Walker,pin:Landmark,v?:Skiff){
   const plan=path(w.land,w,pin.pos)
   return plan.length?walkingMetres(w,plan)+' m':'暂不可达'
 }
-export function itinerary(w:Walker,p:Progress,trip?:Skiff){
+export function itinerary(w:Walker,p:Progress,trip?:Skiff,meet?:'street'|'paper'){
   const land=w.land
   return `<div class="pad">
     ${prefix(lands[land].label+' · '+lands[land].sub)}<div class="atlas-heading">${heading('游览图')}<button class="theme-link" data-do="themes">${icon('journal')} 主题导读</button></div>
@@ -62,6 +63,8 @@ export function itinerary(w:Walker,p:Progress,trip?:Skiff){
           <span><b>${s.name}</b><small>${s.hint}</small></span>
           <small>${journeyLabel(w,s,trip)}</small>
         </button>`).join('')}
+        ${meet?`<button class="meet-guide" data-do="greet">${icon('chat')}
+          ${meet==='paper'?'纸上问路':'找'+callName(land)+'问路'}<small>虚构人物</small>${icon('route')}</button>`:''}
       </div>
     </div>
     <div class="foot-actions">${secondary('切换游境','worlds','map')}${secondary('返回游境','close','eye')}</div>

@@ -1,4 +1,5 @@
 import {type Land,type Landmark,lands,landmarks,findPin,nearPin,wrap,floor,distance,TAU} from './places'
+import {meet,placeCall,streetTalk,callName} from './encounter'
 import {placeBeacon} from './beacons'
 import {Walker,walkingMetres} from './navigation'
 import {Passage,slip,ashoreHeading} from './landing'
@@ -38,6 +39,10 @@ const flatStage=get('flat'),beacons=get('beacons'),action=get('act'),route=get('
 const toast=get('toast'),place=get('place'),counter=get('counter'),audioBtn=document.querySelector<HTMLButtonElement>('[data-do="sound"]')!
 const lead=get<HTMLButtonElement>('lead')
 let resumePin:Landmark|undefined
+const streetButton=document.createElement('button')
+streetButton.id='street-call';streetButton.dataset.do='greet';streetButton.hidden=true
+let reproject:(()=>void)|undefined
+let encounter:{route:Walker['route'];pin:Landmark}|undefined
 const perform=get<HTMLButtonElement>('perform')
 const placed=new Set<string>()
 let camera:ReturnType<typeof finder>|undefined,exposure:Exposure|undefined
@@ -194,6 +199,7 @@ async function collectPhoto(){
 }
 function closeSheet(retake=false){
   const reading=sheet.open&&!camera&&!retake
+  if(knownDialog==='chat')needsDraw=true
   pair=undefined
   if(!retake&&camera)leaveFinder()
   disposeStudio()
@@ -231,7 +237,7 @@ function panel(name:string){
   switch(name){
     case 'themes':display('themes',themePage('',progress));break
     case 'unavailable':display('themes',themePage('',progress,true));break
-    case 'atlas':display(name,screen.itinerary(walker,progress,trip));break
+    case 'atlas':display(name,screen.itinerary(walker,progress,trip,!trip&&!visiting()&&walker.land==='river'?flat?'paper':'street':undefined));break
     case 'worlds':display(name,screen.worlds(walker,progress,journey));break
     case 'journey':journey.sync();display(name,routeSheet(journey,flat));break
     case 'album':
@@ -511,6 +517,45 @@ function sailStep(delta:number,lateral:number,forward:number,sprint:boolean){
     }
   }
 }
+function releaseCaller(){
+  if(view?.resident)view.resident.actor.invited=false
+  encounter=undefined
+}
+function greet(){
+  if(trip||visiting()||walker.land!=='river')return
+  if(flat){
+    walker.cancel()
+    display('chat',streetTalk(walker.land,true,progress))
+    return
+  }
+  const caller=view?.resident?.actor
+  if(!caller)return
+  const pin=meet(walker,caller)
+  closeSheet()
+  if(!pin){message('此处不便停步，往街巷里走一点再问路');return}
+  guide(pin)
+  if(walker.target===pin){
+    caller.invited=true
+    encounter={pin,route:walker.route}
+  }
+}
+function paintTalk(){
+  if(view&&!flat&&!loading)view.draw(walker,0,false,undefined,progress.data.pier,false,undefined,true)
+}
+function tryChat(){
+  const actor=view?.resident?.actor
+  if(!encounter||!actor)return
+  const {route,pin}=encounter
+  if(trip||visiting()||walker.route!==route||walker.target!==pin&&walker.arrived!==pin){
+    releaseCaller();return
+  }
+  if(route.length||walker.turning||view?.settling())return
+  releaseCaller()
+  if(distance(actor,walker)>2.7){message('对方让开了路，可再靠近一些');return}
+  // Freeze a settled full-resolution picture behind the conversation.
+  paintTalk()
+  display('chat',streetTalk(walker.land,false,progress))
+}
 function guide(pin:Landmark){
   if(!walker.go(pin.pos,pin)){taleOnArrival=undefined;message('这条路暂时不通，请换个位置再试');return}
   lastArrival=undefined;resumePin=undefined
@@ -626,6 +671,12 @@ function initHUD(){
   eyes.setAttribute('aria-pressed',String(walker.eyes))
   eyes.setAttribute('aria-label',walker.eyes?'切换跟随视角':'切换第一人称')
   beacons.replaceChildren()
+  if(view?.resident){
+    streetButton.hidden=true
+    streetButton.setAttribute('aria-label','向'+callName(walker.land)+'问路')
+    streetButton.innerHTML=icon('chat')+'问路'
+    beacons.append(streetButton)
+  }
   pinNodes=flat?[]:landmarks[walker.land].map(s=>{
     const el=document.createElement('button')
     el.className='beacon';el.hidden=true;el.dataset.pin=s.id
@@ -637,6 +688,8 @@ function initHUD(){
   markPins()
 }
 function updateHUD(){
+  reproject=undefined
+  if(!streetButton.hidden)streetButton.hidden=true
   const w=walker
   const framed=w.framed&&!w.turning&&!w.route.length&&!view?.settling()&&!trip?w.arrived?.id||'':''
   if(game.dataset.composed!==framed)game.dataset.composed=framed
@@ -718,9 +771,20 @@ function updateHUD(){
     const alt=s.id==='boat'?2.39:floor(w.land,s.pos.x,s.pos.z)+s.height
     placeBeacon(btn,s,w,view.project(s.marker,alt),close,bounds,used,h*.395)
   }
+  if(view.resident&&!w.route.length&&!w.turning){
+    const resident=view.resident
+    reproject=()=>{
+      const p=resident.actor
+      const shown=resident.group.visible&&!p.invited&&distance(w,p)<4.68
+      placeCall(streetButton,shown?view?.project(p,p.y+2.57)??null:null,bounds,used)
+    }
+    reproject()
+  }
 }
 
 async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
+  releaseCaller()
+  reproject=undefined
   if(!loading&&!home){rememberBoat();persist()}
   if(home||land!=='river')pauseVisit()
   if(!restore.hidden)quiet(false)
@@ -884,6 +948,8 @@ async function act(name:string){
     if(name==='cancel')return
   }
   switch(name){
+    case 'greet':greet();break
+    case 'chat':if(knownDialog==='chat')display('chat',streetTalk(walker.land,flat,progress));break
     case 'night-cast':startNight();break
     case 'night-next':visitNext();break
     case 'night-pause':if(visiting())panel('journey');break
@@ -1021,7 +1087,7 @@ const input=controls(game,{
   allowed:enabled,zoom,
   step(){if(enabled())step(performance.now())},
   turn(dx,dy){if(!flat&&!trip?.passage){turningUntil=performance.now()+157;(trip||walker).turn(dx,dy);needsDraw=true;hideTips()}},
-  manual(){if(trip?.passage)settlePassage();taleOnArrival=pair=undefined;if(walker.target)resumePin=walker.target;walker.cancel();hideTips();needsDraw=true},
+  manual(){if(trip?.passage)settlePassage();taleOnArrival=pair=undefined;if(walker.target&&walker.target!==encounter?.pin)resumePin=walker.target;walker.cancel();hideTips();needsDraw=true},
   tap(x,y){
     if(trip?.passage)return
     taleOnArrival=pair=undefined
@@ -1047,6 +1113,7 @@ game.addEventListener('click',event=>{
   if(!btn||btn.disabled)return
   const d=btn.dataset
   if(d.do){void act(d.do);return}
+  if(d.ask&&knownDialog==='chat'){display('chat',streetTalk(walker.land,flat,progress,d.ask));return}
   if(isTurn(d.turn)){decideNight(d.turn);return}
   if(d.thought!==undefined){writeNight(thoughts[Number(d.thought)]||'');return}
   if(loading)return
@@ -1140,7 +1207,10 @@ sheet.addEventListener('click',e=>{
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeSheet()
 })
 document.addEventListener('fullscreenchange',()=>{if(knownDialog==='options')panel('options');needsDraw=true})
-window.addEventListener('resize',()=>{needsDraw=true})
+window.addEventListener('resize',()=>{
+  needsDraw=true
+  if(knownDialog==='chat'&&!document.hidden)paintTalk()
+})
 reduced.addEventListener('change',()=>{if(reduced.matches)settlePassage();needsDraw=true})
 window.addEventListener('pagehide',()=>{rememberBoat();persist(true);input.reset()})
 function otherTab(){
@@ -1213,6 +1283,7 @@ function step(ms:number){
 function loop(){
   requestAnimationFrame(loop)
   if(!enabled()){lastTime=0;return}
+  if(encounter){tryChat();if(!enabled())return}
   if(taleOnArrival){arrivedForReading();if(!enabled())return}
   const ms=performance.now(),moving=step(ms)
   audio.update(walker.steps,trip)
@@ -1233,6 +1304,7 @@ function loop(){
       ()=>view!.draw(walker,frameTime,false,trip,progress.data.pier,active,visiting()))
     else view?.draw(walker,frameTime,false,trip,progress.data.pier,active,visiting())
     if(moving||settled||needsDraw||reframing)updateHUD()
+    else reproject?.()
     needsDraw=false
     if(settled||ms-lastSave>1800&&(moving||Math.abs((progress.data.saved[walker.land]?.yaw??-10)-walker.yaw)>.01)){
       rememberBoat();persist();lastSave=ms

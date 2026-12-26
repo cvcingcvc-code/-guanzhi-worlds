@@ -263,11 +263,20 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
     }
     resize()
     let lamp:ReturnType<typeof doorway>|undefined
-    const draw=(w:Walker,dt:number,still=false,v?:Skiff,pier:Pier='boat',moving=false,episode?:PassageNote)=>{
+    const draw=(w:Walker,dt:number,still=false,v?:Skiff,pier:Pier='boat',moving=false,episode?:PassageNote,conversation=false)=>{
       release()
       frozenMirror=''
       const started=still?performance.now():0
       if(width!==canvas.clientWidth||height!==canvas.clientHeight)resize()
+      // In landscape the reply is at the right. Shift the projection,
+      // keeping both feet and the same camera position in the world.
+      if(conversation&&height<=520&&width>=540){
+        camera.setViewOffset(width,height,width*.223,0,width,height)
+        lastMirror=-1
+      }else if(camera.view?.enabled){
+        camera.clearViewOffset()
+        lastMirror=-1
+      }
       if(!still&&!reduced.matches)time+=Math.min(dt,.1)
       if(!moving)late=0
       if(moving&&!wasMoving&&pace.constrained&&quality!=='fine'){
@@ -296,7 +305,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       // settled composition at the walking resolution just because snow is falling.
       idle=moving?0:idle+dt
       if(moving&&(restored||!wasMoving&&ratio<1)){restored=false;resolution()}
-      if(!moving&&!restored&&ratio<1&&(reduced.matches||idle>=.64)){
+      if(!moving&&!restored&&ratio<1&&(reduced.matches||idle>=.64||w.arrived?.id==='street-call')){
         restored=true;resolution(true);lastMirror=-1
       }
       wasMoving=moving
