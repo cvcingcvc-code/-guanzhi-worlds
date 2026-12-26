@@ -1,6 +1,7 @@
 import {bridges,type Land,type Point,landmarks,props,lands,TAU} from './places'
 import type {Progress} from './progress'
 import type {Walker} from './navigation'
+import {threshold} from './night'
 import {docks,type Skiff} from './boat'
 
 const px=(x:number)=>+(x*10+250).toFixed(2)
@@ -84,6 +85,12 @@ export function atlas(land:Land,progress:Progress,play=false,trip?:Skiff){
       <rect x="6" y="6" width="488" height="488" stroke="#f8e4af" fill="none" stroke-width="2"/>
       <path d="M36 24L46 66L36 58L26 66Z" fill="#6d2b1f"/><text x="29" y="85" font-size="16" fill="#432a19">北</text>
       <g class="chart-lines">${points.map(p=>p.line).join('')}</g>
+      ${land==='river'?`<g class="lamp-mark" transform="translate(${px(threshold.marker.x)} ${pz(threshold.marker.z)})">
+        <path d="M0 0L28 -30" stroke="#85421a" stroke-width="4" fill="none"/>
+        <circle cx="0" cy="0" r="5" fill="#ffb637" stroke="#733716" stroke-width="3"/>
+        <circle cx="28" cy="-30" r="22" fill="#ffce72" stroke="#6c3615" stroke-width="3"/>
+        <text x="28" y="-21" text-anchor="middle" font-weight="bold" font-size="27" fill="#632614">灯</text>
+      </g>`:''}
       <polyline class="trail" stroke-width="3.7" stroke="#af3826" stroke-dasharray="7 5" fill="none"/>
     </svg>
     ${points.map(p=>p.button).join('')}

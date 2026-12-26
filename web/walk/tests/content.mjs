@@ -29,6 +29,8 @@ const normalized=t=>t.replace(/<pb:[^>]+>/g,'').normalize('NFKC').replace(/[^\p{
   .replace(/願/g,'愿').replace(/沒/g,'没').replace(/贖/g,'赎')
 let lines=0
 assert(!stories.catkin.links.includes(mountainReading.passage))
+assert(stories.boat.turn.includes('造门不前而返'))
+assert(!stories.boat.turn.includes('没敲'))
 for(const [key,link] of [['passage',mountainReading.passage],['authors',mountainReading.authors]]){
   const match=link.match(/^https:\/\/github\.com\/kanripo\/KR3h0018\/blob\/([a-f0-9]{40})\/KR3h0018_000\.txt#L(\d+)-L(\d+)$/)
   assert(match)
@@ -72,6 +74,7 @@ for(const s of allPins){
       primary+=block.join('');lines+=block.length
     }
   }
+  if(path&&s.id==='boat')assert(normalized(primary).includes('造門不前而返'))
   if(path&&s.id==='letter'){
     assert(normalized(primary).includes(normalized(scrollText)),'in-world text must be continuous in the pinned Shiji')
     console.log('OK petition',passages.length,'passages',scrollText.length,'characters')

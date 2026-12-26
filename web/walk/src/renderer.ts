@@ -3,6 +3,8 @@ import {
   Material,Mesh,MeshBasicMaterial,PerspectiveCamera,PlaneGeometry,Points,Raycaster,
   Scene,Sprite,SpriteMaterial,SRGBColorSpace,Texture,Vector2,Vector3,WebGLRenderer,WebGLRenderTarget
 } from 'three'
+import {doorway} from './doorway'
+import type {PassageNote} from './night'
 import {weather} from './weather'
 import {graphics} from './context'
 import {Kit,type Sign,studyModel} from './kit'
@@ -257,7 +259,8 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       lastMirror=-1;restored=false
     }
     resize()
-    const draw=(w:Walker,dt:number,still=false,v?:Skiff,pier:Pier='boat',moving=false)=>{
+    let lamp:ReturnType<typeof doorway>|undefined
+    const draw=(w:Walker,dt:number,still=false,v?:Skiff,pier:Pier='boat',moving=false,episode?:PassageNote)=>{
       release()
       frozenMirror=''
       const started=still?performance.now():0
@@ -305,7 +308,13 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
         lastMirror=-1
       }
       const pos=v||docks[pier]
-      const aft=!!v,light:Hour=v?'night':hour,u=sun.uniforms
+      const visit=!!episode&&!winter
+      if(visit&&!lamp){lamp=doorway(sun.surface,map);stage.add(lamp.group)}
+      if(lamp){
+        lamp.group.visible=visit
+        if(visit)lamp.update(episode?.turn,dt,reduced.matches)
+      }
+      const aft=!!v||visit,light:Hour=aft?'night':hour,u=sun.uniforms
       if(painted!==light){lastMirror=-1;relight(light)}
       if(gangways){
         gangways.boat.visible=passage?.port==='boat'
@@ -313,7 +322,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       }
       // Bake once on boarding. Interpolate sky and lamplight while crossing
       // instead of re-rendering the static shadow map every animation frame.
-      const dark=passage?passage.night:Number(aft)
+      const dark=visit?1:passage?passage.night:Number(aft)
       u.night.value=hour==='night'?1:dark
       u.morning.value=hour==='dawn'?1-dark:0
       u.evening.value=hour==='dusk'?1-dark:0
@@ -377,11 +386,12 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
         if(Math.abs(frameBlend-pose)<.009)frameBlend=pose
         const tea=w.arrived?.id==='tea'
         const bell=w.arrived?.id==='bell'
-        const framingDistance=tea?3.34:bell?3.56:3.94
+        const gate=w.arrived?.id==='lamplight'
+        const framingDistance=gate?2.92:tea?3.34:bell?3.56:3.94
         const reach=(follow+(framingDistance-follow)*frameBlend)/push
         const fwdX=Math.sin(yaw),fwdZ=-Math.cos(yaw)
         const dx=-fwdX*Math.cos(pitch),dy=Math.sin(pitch),dz=-fwdZ*Math.cos(pitch)
-        const shoulder=(portrait?tea?.39:.49:tea?.55:.65)*frameBlend+(portrait?.52:.65)*trailBlend
+        const shoulder=(gate?(portrait?.61:.92):portrait?tea?.39:.49:tea?.55:.65)*frameBlend+(portrait?.52:.65)*trailBlend
         tgt.set(w.x+shoulder*Math.cos(yaw),w.y+(winter?1.611:1.488)+(bell?.13:-.12)*frameBlend,w.z+shoulder*Math.sin(yaw))
         let clear=kit.safeReach(tgt,dx,dy,dz,reach)
         for(let t=.15;t<=clear;t+=.12){

@@ -1,11 +1,12 @@
 import {icon} from './icons'
+import {memoryNote,stageName,cue as bellCue} from './night-ui'
 import {findPin} from './places'
 import {stories} from './stories'
 import {routeTitle,stops,type SnowBell} from './route'
 import {line,isInk} from './verse'
 
 const descriptions=[
-  '王子猷到门前为何不叩门？读罢访戴，在渡口登舟。',
+  '登舟找一盏灯。行了一夜水路，到了门前你会怎么做？',
   '停舟桥边。听钟或静看声波，替张继的诗补一个字。',
   '转入京华，试试谢家咏雪的两种比喻，给眼前的雪题一句。'
 ]
@@ -37,7 +38,7 @@ function anthology(book:SnowBell){
 export function routeSheet(book:SnowBell,flat:boolean){
   const complete=book.phase==='finished'
   const intro=!book.phase
-  const action=intro?'启程 · 去乌篷渡':guidance[book.phase!]
+  const action=book.night?stageName(book.night):intro?'启程 · 去乌篷渡':guidance[book.phase!]
   const status=book.paused?'暂歇':complete?'三站已收齐':intro?'跨境主题旅程':'正在跟游'
   return `<article class="route-page" data-step="${book.phase||'intro'}">
     <header>
@@ -59,6 +60,7 @@ export function routeSheet(book:SnowBell,flat:boolean){
           </li>`
         }).join('')}
       </ol>
+      ${book.echo?memoryNote(book.echo):''}
       ${complete?anthology(book):''}
       ${flat?'<p class="guide-support">本次为游览图与文字体验，未进行三维取景。</p>':''}
       ${!book.local?'<p class="guide-support" role="status">暂时无法保存，离开本页会失去本次跟游进度。</p>':''}
@@ -86,6 +88,7 @@ export function storyStep(sheet:HTMLDialogElement,book:SnowBell,id:string,answer
   if(!answer){
     tale.querySelector('[data-choice="2"]')?.remove()
     if(id!=='bell')return
+    if(book.echo)tale.querySelector('.story-text .prose')?.insertAdjacentHTML('afterend',`<p class="night-link">${bellCue(book.echo)}</p>`)
     const listen=tale.querySelector<HTMLElement>('.listen')!
     listen.insertAdjacentHTML('afterend',`<div class="listen-quiet">
         <button data-do="resonance">${icon('mute')} 静看声波</button>

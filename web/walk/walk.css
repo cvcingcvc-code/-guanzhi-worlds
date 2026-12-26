@@ -1606,3 +1606,75 @@ details a svg{width:15px}
 .report-sample small:first-of-type{margin-top:6px}
 .device-report .story-bottom{flex-wrap:wrap}
 #save-result:not(:empty){font-size:14px;color:#2b4f41;padding-top:12px}
+
+/* Snow-night encounter. The view remains live until the visitor
+   chooses to open the compact decision panel at the door. */
+.night-invitation{display:flex;align-items:center;gap:13px;width:100%;min-height:66px;margin:13px 0 17px;border:1px solid #ffcd7761;border-radius:9px;background:linear-gradient(111deg,#193a38,#234c45);color:#fff3d6;text-align:left;padding:10px 15px}
+.night-invitation span{flex:1}
+.night-invitation small{display:block;margin-top:4px;font-size:13px;color:#f3debb;line-height:1.55}
+.night-invitation b{font:600 18px/1.4 var(--serif)}
+.night-invitation svg{color:#efc386;flex-shrink:0}
+.night-invitation svg:last-child{width:17px;transform:rotate(-90deg)}
+.night-invitation:active{background:#3c6259}
+#night-hint{position:absolute;top:calc(var(--top) + 64px);left:50%;transform:translateX(-50%);color:#fff1cd;text-align:center;background:linear-gradient(103deg,#102628e6,#0c1a21c9);width:max-content;max-width:min(89vw,440px);font:500 16px/1.62 var(--serif);border-block:1px solid #ffe1a955;padding:8px 16px;pointer-events:none;text-wrap:balance}
+#game[data-night] #voyage,#game[data-night] #tips{display:none}
+#door-light{position:absolute;transform:translate(-50%,-50%);width:51px;height:51px;border-radius:50%;border:1px solid #fbe5a697;color:#fff1ba;background:#8a4b18a8;box-shadow:0 0 18px 6px #ff9a1c47}
+#door-light span{border-radius:50%;width:39px;height:39px;display:grid;place-items:center;border:1px solid #ffecba;background:#492c16af}
+#door-light svg{width:20px;height:20px}
+#game[data-passage] :is(#door-light,#night-hint),#game[data-camera] :is(#door-light,#night-hint),#game[data-dialog]:not([data-dialog=""]) :is(#door-light,#night-hint),.unframed :is(#door-light,#night-hint){display:none}
+#game[data-view=map] #night-hint{top:calc(var(--top) + 52px);max-width:90vw;font-size:14px}
+#sheet.sheet-night{margin:auto auto max(20px,env(safe-area-inset-bottom));max-width:calc(100vw - 22px);width:min(535px,calc(100vw - 28px));background:linear-gradient(145deg,#faf3e3,#f0e4cb)}
+#sheet.sheet-night::backdrop{background:linear-gradient(transparent,#10292d24 35%,#020f16a1);backdrop-filter:none}
+.lamp-mark{display:none;pointer-events:none}
+#game[data-night] .lamp-mark{display:block}
+#game[data-night][data-turn=wait] .lamp-mark circle{fill:#ffeeca}
+.night-question{padding:21px clamp(17px,5.5cqw,31px) 15px}
+.night-question>span{font-size:13px;color:#854424}
+#sheet .night-question h2{font-size:clamp(20px,5.71cqw,27px);letter-spacing:.04em;margin:7px 0 13px}
+.night-question>div,.thought-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.night-question button{display:grid;align-content:center;justify-items:start;justify-content:start;text-align:left;gap:3px;min-height:71px;border-radius:8px;border:1px solid #a88958a8;padding:8px clamp(8px,3cqw,14px);background:#fffdf04f}
+.night-question button:active,.night-question button:focus-visible{background:#e6dec3}
+.night-question button b{font:600 19px/1.33 var(--serif);color:#164739}
+.night-question button small{font-size:13px;line-height:1.4;color:#695a43}
+.night-question p{margin:12px 0 0;color:#645338;font-size:13px;line-height:1.45}
+.night-comparison p,.night-imprint p,.night-link{font-size:16px;line-height:1.8;margin:5px 0 12px;overflow-wrap:anywhere}
+.personal-turn,.night-imprint,.night-link{border-left:2px solid #b06a36;background:#af824319;padding:10px 16px}
+.night-imprint{margin:10px 0}
+.night-imprint b,.personal-turn b{font-weight:600;color:#245348}
+.night-imprint small,.personal-turn small{color:#725535;display:block;font-size:14px}
+.night-imprint p{margin:4px 0}
+.night-comparison blockquote{margin:12px 0;border-left:2px solid #617b65;padding:7px 13px;background:#2841300c;font:600 18px/1.8 var(--serif)}
+.night-comparison cite{display:block;font:400 14px/1.55 var(--serif)}
+.night-comparison details:not([open])>:not(summary){display:none}
+.night-comparison details[open] a{display:inline-flex;align-items:center;min-height:44px;color:#1a5146;text-decoration:underline;text-underline-offset:4px}
+.night-comparison summary{cursor:pointer;font-size:15px;min-height:44px;line-height:44px}
+.night-comparison input{width:100%;display:block;margin:7px 0;padding:11px 12px;min-height:46px;font:16px/1.55 var(--serif);border:1px solid #90693977;border-radius:7px;background:#fffdf1;color:#20342d}
+.night-comparison label,.night-comparison #thought-status{font-size:14px;color:#77582d}
+.thought-options{margin:12px 0 16px}
+.thought-options .secondary{min-height:48px;height:auto;text-wrap:balance;font-size:15px;line-height:1.55;padding:7px}
+@media(max-height:540px){
+  #night-hint{top:calc(var(--top) + 51px);min-width:190px;font-size:14px;padding:5px 11px;max-width:min(86vw,410px)}
+  #game[data-view=map][data-night] #lead{display:flex;max-width:140px}
+  #sheet.sheet-night{width:min(43%,375px);margin:auto max(12px,env(safe-area-inset-right)) auto auto}
+  .night-question{padding:14px 12px}
+  .night-question>span{display:block;max-width:calc(100% - 45px)}
+  .night-question button{min-height:65px;padding:6px 8px}
+  .night-question button b{font-size:17px}
+  .night-question button small{font-size:12px}
+  #sheet .night-question h2{font-size:18px;margin:8px 0 10px}
+}
+
+@media(max-height:359px){
+  .night-question{padding:10px 12px}
+  .night-question p{margin-top:5px;font-size:12px}
+  .night-question button{min-height:57px;padding:5px 7px;gap:1px}
+  #sheet .night-question h2{margin:5px 0 8px}
+}
+@media(max-width:499px){
+  #sheet .night-comparison h3{margin:8px 0 3px;line-height:1.57}
+  .night-comparison p{margin:3px 0 6px;line-height:1.61}
+  .night-comparison blockquote{margin:7px 0 0;line-height:1.63}
+  .night-comparison .thought-options{margin:8px 0 12px}
+  .personal-turn{padding:7px 12px}
+  #thought-status:empty{display:none}
+}

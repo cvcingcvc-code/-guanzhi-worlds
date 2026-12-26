@@ -99,6 +99,14 @@ export class CourtyardSound {
     const tune=what==='stamp'?[392,587.33,784]:what==='arrive'?[523,659]:[349.2,523.25]
     tune.forEach((v,i)=>{this.note(v,1.9,.235,i*.164);this.note(v*2.006,.7,.065,i*.164)})
   }
+  knock(){
+    if(!this.active||!this.ctx)return
+    for(const gap of [.18,.7,1.22]){
+      this.note(139,.189,.32,gap,.01)
+      this.note(324,.105,.25,gap,.003)
+      this.note(1138,.21,.053,gap,.008)
+    }
+  }
   private stroke(now:number,v:Skiff){
     const side=Math.sign(Math.cos(v.phase))
     const previous=this.lastStroke

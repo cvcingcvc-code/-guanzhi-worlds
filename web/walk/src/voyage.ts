@@ -33,7 +33,7 @@ export function toggleVoyage(v:Skiff,progress:Progress,guided=false){
   const ahead=(v.z+.05)*(goal==='canal'?1:-1)
   v.sail(!progress.has('bell')&&ahead>.11?'bell':goal)
 }
-export function waterHUD(v:Skiff,progress:Progress,nodes:HTMLButtonElement[],view?:View,guided=false){
+export function waterHUD(v:Skiff,progress:Progress,nodes:HTMLButtonElement[],view?:View,guided=false,visiting=false){
   if(bar.hidden){
     game.classList.add('sailing');bar.hidden=false;board.hidden=false
     stick.setAttribute('aria-label','摇杆前后划行，左右掌舵')
@@ -52,7 +52,7 @@ export function waterHUD(v:Skiff,progress:Progress,nodes:HTMLButtonElement[],vie
     eye.setAttribute('aria-pressed',String(v.eyes))
     eye.setAttribute('aria-label',v.eyes?'切回船上跟随视角':'切换船上第一人称')
   }
-  if(act.dataset.label!==actionName){
+  if(!visiting&&act.dataset.label!==actionName){
     act.innerHTML=icon(actionName==='听钟'?'star':actionName==='上岸'?'home':actionName==='停舟'?'close':'boat')+
       `<span>${actionName}</span><kbd>E</kbd>`
     act.dataset.label=actionName
@@ -67,7 +67,7 @@ export function waterHUD(v:Skiff,progress:Progress,nodes:HTMLButtonElement[],vie
   if(v.auto&&route.dataset.leg!==caption){
     route.dataset.leg=caption;route.innerHTML=icon('boat')+caption+icon('close')
   }
-  const near=v.bell&&!v.auto
+  const near=v.bell&&!v.auto&&!visiting
   if(game.dataset.near!==(near?'bell':''))game.dataset.near=near?'bell':''
   for(const el of nodes){
     const hidden=el.dataset.pin!=='bell'||!near

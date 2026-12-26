@@ -12,6 +12,7 @@ import {icon} from './icons'
 import {isStudy,studied,studyNames} from './practice'
 import {atlas} from './atlas'
 import {type Skiff} from './boat'
+import {memoryNote} from './night-ui'
 
 const cover=(land:Land)=>land==='river'?'stern':'axis'
 const describe=(land:Land)=>land==='river'?'乌篷穿水巷，听雨过石桥。':'沿御道踏雪，至红墙寻梅。'
@@ -74,6 +75,7 @@ export function journal(land:Land,p:Progress,book:SnowBell){
       <button class="album-link" data-do="album">${icon('picture')}我的留影${icon('down')}</button>
     </div>
     <div class="tabs">${(['river','snow'] as const).map(l=>`<button data-journal="${l}" aria-pressed="${l===land}">${lands[l].label} <small>${p.total(l)}/5</small></button>`).join('')}</div>
+    ${land==='river'&&book.echo?memoryNote(book.echo):''}
     <div class="collection">
       ${landmarks[land].map(s=>{
         const yes=p.has(s.id)
@@ -160,7 +162,7 @@ export function options(w:Walker,p:Progress,flat:boolean,sound:boolean,fullscree
     </div>`}
     <div class="manual">
       <p>${icon('route')}<span><b>走一走</b>${flat?'点图上道路行走，选印记自动前往。':'拖摇杆行走，拖空白处环看。双指或滚轮调整远近，点地面前往。'}选游览图里的地标可以自动寻路。</span></p>
-      <p>${icon('star')}<span><b>读旧事</b>走近金标，点它或按探索。选一个答案，看看古书怎么记。不论选哪一项，都能获得印章。</span></p>
+      <p>${icon('star')}<span><b>读旧事</b>走近金标，点它或按探索。乌篷渡可以登舟夜访。也可猜古人怎么做，再对照书中记载。</span></p>
       <p>${icon('boat')}<span><b>登舟看雪</b>在乌篷渡或水驿碑旁登舟。前推行舟，后拉倒划，左右调整航线。试试在听雨桥下停舟听钟。离开本境会回到岸上。</span></p>
       <p>${icon('tea')}<span><b>动手试试</b>在临水茶寮试火候，到东廊击缶记事，去照雪梅拂风题句。读完故事即可体验，行记里还能重玩。</span></p>
       ${flat?'':`<p>${icon('camera')}<span><b>取景留影</b>点相机即可暂停取景。拖动画面，双指变焦。拍下后，可选本境已集印故事的原句题在画上。</span></p>`}

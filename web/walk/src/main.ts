@@ -28,6 +28,8 @@ import type {LocalMeasurement} from './measure'
 import {loadModel} from './assets'
 import {prime} from './context'
 import {SnowBell,routeId,journeyKey} from './route'
+import {threshold,closeToLight,recordWake,driftwood,thoughts,isThought,isTurn,type Turn} from './night'
+import {inviteNight,chooseNight,compareNight,nightHUD} from './night-ui'
 import {routeSheet,resonance,storyStep} from './route-ui'
 
 const get=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T
@@ -240,6 +242,104 @@ function panel(name:string){
     case 'reset':display(name,screen.reset);break
   }
 }
+const lamplight=nightHUD()
+// Receiving a checkpoint must not put a second tab into the first
+// tab's boat. Only an explicit resume takes the helm.
+let nightElsewhere=false
+function visiting(){return !nightElsewhere&&walker.land==='river'&&journey.active?journey.night:undefined}
+function nightMark(turn?:Turn):Landmark{
+  if(turn==='return')return {...threshold,pos:slip('canal'),marker:{x:3.34,z:-16.28},id:'back-to-boat',name:'乌篷船'}
+  if(turn==='roam')return {...threshold,pos:{x:6.28,z:-12.15},marker:{x:.33,z:-5.15},id:'snow-bank',name:'沿岸赏景'}
+  return threshold
+}
+function rememberBoat(){
+  if(trip&&!trip.passage&&visiting()?.stage==='sailing')journey.anchor(recordWake(trip))
+}
+function pauseVisit(){
+  if(!visiting())return
+  rememberBoat()
+  journey.pause()
+  walker.cancel();trip?.stop()
+  afterDock=resumePin=approaching=undefined
+  lamplight.clear()
+  resetVoyage()
+  needsDraw=true;lastLabel=lastProximity=lastGuide=''
+}
+function resumeVisit(){
+  const note=visiting()
+  if(!note)return
+  if(note.stage==='sailing'&&!trip){
+    trip=driftwood(note.wake)
+    lastPier=trip.landed;heardBell=false
+    initHUD()
+  }else if(note.stage==='casting'&&!trip&&nearPin('river',walker)?.id==='boat'){
+    boardAction();return
+  }
+  if(note.stage==='read'&&note.turn){
+    display('compare',compareNight(note.turn,note.paper))
+  }
+  needsDraw=true;updateHUD()
+}
+function startNight(){
+  if(knownDialog!=='story'||active?.id!=='boat'||trip||nearPin('river',walker)?.id!=='boat')return
+  if(journey.night){follow();return}
+  if(!journey.embark(flat))return
+  nightElsewhere=false
+  closeSheet()
+  boardAction()
+}
+function visitNext(){
+  const note=visiting()
+  if(!note||sheet.open||trip?.passage)return
+  if(trip?.auto||walker.route.length){
+    trip?.stop();walker.cancel()
+    afterDock=approaching=undefined
+  }else if(note.stage==='casting'){
+    if(nearPin('river',walker)?.id==='boat')boardAction()
+    else guide(findPin('boat')!)
+  }else if(note.stage==='sailing'){
+    if(!trip)resumeVisit()
+    else if(trip.landed==='canal')disembark()
+    else trip.sail('canal')
+  }else if(note.stage==='ashore'){
+    if(!closeToLight(walker))guide(threshold)
+    else{
+      display('night',chooseNight(note.paper))
+    }
+  }else if(note.turn){
+    if(note.stage==='chosen'){
+      const fresh=progress.award('boat')
+      if(!journey.compare())return
+      markPins()
+      if(fresh)audio.chime('stamp')
+      notify({type:'stamp',...details(),id:'boat'})
+      if(progress.total('river')===5)notify({type:'complete',...details()})
+    }
+    display('compare',compareNight(note.turn,note.paper))
+  }
+  needsDraw=true;updateHUD()
+}
+function decideNight(turn:Turn){
+  if(knownDialog!=='night'||!visiting()||!closeToLight(walker)||!journey.choose(turn))return
+  closeSheet()
+  if(turn==='knock')audio.knock()
+  if(turn==='return'||turn==='roam'){
+    guide(nightMark(turn))
+  }
+  needsDraw=true;updateHUD()
+}
+function writeNight(value:string){
+  if(knownDialog!=='compare'||!visiting())return
+  if(!isThought(value)){
+    get('thought-status').textContent='请选择一句，或用 1 至 24 个字写下想法。请用文字和常用标点。'
+    get('thought').focus();return
+  }
+  if(!journey.reflect(value))return
+  closeSheet()
+  lamplight.clear();resetVoyage()
+  initHUD();updateHUD()
+  boardAt('canal')
+}
 const wantsBell=()=>journey.active&&journey.phase==='bell'
 const atBridge=()=>!!trip?.bell&&!trip.auto
 function inStory(id:string){
@@ -260,6 +360,11 @@ function openTale(pin:Landmark,review=false){
   if(pair)pairedReading(sheet,pair)
   else if(!review&&inStory(pin.id))storyStep(sheet,journey,pin.id,false)
   if(!wantsBell()||pin.id!=='bell')audio.chime(pin.id==='bell'?'bell':pin.id==='drum'?'drum':'open')
+  if(!review&&!pair&&pin.id==='boat'&&!trip&&(!journey.phase||journey.phase==='boat'||journey.phase==='finished')){
+    sheet.querySelector('.story-text .prose')?.insertAdjacentHTML('afterend',inviteNight(flat,journey.night))
+    const alternate=sheet.querySelector('.story-text h3')
+    if(alternate)alternate.textContent='也可猜一猜，书里的王子猷怎么做？'
+  }
   if(!review)notify({type:'visit',...details(),id:pin.id})
 }
 function reveal(value:number){
@@ -313,10 +418,16 @@ function atPier(pier:Pier,onFoot=false){
   progress.setPier(pier);persist()
 }
 function ashore(pier:Pier,crossed=false){
+  const landed=visiting()?.stage==='sailing'&&pier==='canal'&&journey.alight()
   atPier(pier,crossed)
+  if(landed&&!crossed){
+    walker.face=walker.yaw=ashoreHeading('canal');walker.pitch=.044
+    persist()
+  }
   trip=undefined;lastPier=undefined
   initHUD();updateHUD()
   audio.chime('arrive')
+  if(landed){afterDock=undefined;return}
   if(afterDock){const target=afterDock;afterDock=undefined;guide(target)}
   else message('已在'+pierNames[pier]+'上岸')
 }
@@ -336,7 +447,8 @@ function settlePassage(){
   if(!cross)return
   setPassage()
   if(cross.aboard){
-    journey.board(cross.port)
+    if(visiting()?.stage==='casting')journey.launch()
+    else journey.board(cross.port)
     initHUD();updateHUD()
   }else ashore(cross.port,true)
   game.focus({preventScroll:true})
@@ -352,6 +464,7 @@ function takeBoat(pier:Pier,animated:boolean){
   atPier(pier,animated);trip=new Skiff(pier)
   lastPier=pier;heardBell=false
   if(animated)setPassage(new Passage(pier,true,face))
+  else if(visiting()?.stage==='casting')journey.launch()
   else journey.board(pier)
   initHUD();updateHUD();audio.chime('open')
   game.focus({preventScroll:true})
@@ -366,8 +479,12 @@ function boardAction(){
   }
   const pier=nearPin(walker.land,walker)?.id
   if(pier!=='boat'&&pier!=='canal')return
+  boardAt(pier)
+}
+function boardAt(pier:Pier){
+  if(trip||walker.land!=='river')return
   closeSheet();input.reset()
-  if(flat||reduced.matches){takeBoat(pier,false);return}
+  if((flat||reduced.matches)&&nearPin('river',walker)?.id===pier){takeBoat(pier,false);return}
   const end=slip(pier)
   if(distance(walker,end)<.035){takeBoat(pier,true);return}
   if(!walker.go(end)){message('靠近渡口的跳板再试一次');return}
@@ -381,13 +498,15 @@ function sailStep(delta:number,lateral:number,forward:number,sprint:boolean){
   if(!trip)return
   if(lateral||forward){afterDock=undefined;hideTips()}
   trip.update(delta,lateral,forward,sprint,reduced.matches)
-  if(trip.bell&&!heardBell){heardBell=true;if(!wantsBell())audio.chime('bell')}
+  if(trip.bell&&!heardBell){heardBell=true;if(!wantsBell()&&!visiting())audio.chime('bell')}
   if(!trip.bell)heardBell=false
   if(trip.landed!==lastPier){
     lastPier=trip.landed
     if(lastPier){
       if(afterDock){disembark();return}
-      audio.chime('arrive');message(pierNames[lastPier]+'已到，点上岸继续步行')
+      audio.chime('arrive')
+      if(visiting())journey.anchor(recordWake(trip))
+      else message(pierNames[lastPier]+'已到，点上岸继续步行')
     }
   }
 }
@@ -399,6 +518,7 @@ function guide(pin:Landmark){
   if(!loading)updateHUD()
 }
 function walkTo(pin:Landmark,read=false,editorial?:Pair){
+  pauseVisit()
   taleOnArrival=read?pin:undefined
   closeSheet()
   pair=editorial
@@ -422,8 +542,18 @@ function arrivedForReading(){
   openTale(pin)
 }
 function follow(){
+  const resuming=journey.paused||nightElsewhere
+  nightElsewhere=false
   if(!journey.active)journey.start()
   closeSheet()
+  if(journey.night){
+    if(walker.land!=='river'){void enter('river');return}
+    if(trip&&(journey.night.stage!=='sailing'||resuming)){
+      trip=undefined;lastPier=undefined;initHUD()
+    }
+    resumeVisit()
+    return
+  }
   const site=nearPin(walker.land,walker)?.id
   const target=journey.target
   // A deliberately started or resumed guide can offer to walk, but it
@@ -433,7 +563,8 @@ function follow(){
     afterDock=undefined;trip.sail('bell');needsDraw=true;updateHUD()
     return
   }
-  const pin=findPin(target==='catkin'?'catkin':'boat')!
+  if(target==='bell'&&journey.echo&&walker.land==='river'&&site==='canal'){boardAction();return}
+  const pin=findPin(target==='catkin'?'catkin':target==='bell'&&journey.echo?'canal':'boat')!
   if(trip||walker.land!==pin.land||walker.route.length||pin.id!==site){walkTo(pin);return}
   if(journey.phase==='board'||target==='bell'){boardAction();return}
   if(journey.phase==='verse'){openStudy('catkin');return}
@@ -445,7 +576,7 @@ function updateLead(){
   const home=!journey.phase&&!trip&&nearby?.id==='boat'&&!progress.has('boat')&&!resumePin
   const complete=journey.phase==='finished'&&nearby?.id==='catkin'
   if(!walker.route.length&&!trip?.auto&&(home||journey.active||complete)){
-    const label=home?'跟游三站 · 访戴听钟':complete?'看三站行记':journey.phase==='boat'?'一 · 乌篷渡读故事':
+    const label=home?'跟游三站 · 访戴听钟':complete?'看三站行记':journey.night?'接续雪夜访戴':journey.phase==='boat'?'一 · 乌篷渡读故事':
       journey.phase==='board'?'一 · 登舟看雪':wantsBell()?trip?atBridge()?'二 · 停舟听钟':'二 · 划向听雨桥':'二 · 回渡口登舟':
       journey.phase==='verse'?'三 · 拂絮题句':'三 · 照雪梅读咏雪'
     if(lead.dataset.label!==label){
@@ -509,8 +640,10 @@ function updateHUD(){
   const framed=w.framed&&!w.turning&&!w.route.length&&!view?.settling()&&!trip?w.arrived?.id||'':''
   if(game.dataset.composed!==framed)game.dataset.composed=framed
   if(trip){
-    nearby=waterHUD(trip,progress,pinNodes,view,wantsBell())
-    updateLead()
+    const night=visiting()
+    nearby=waterHUD(trip,progress,pinNodes,view,wantsBell(),!!night)
+    if(night)lamplight.draw(night,w,trip,view)
+    else{lamplight.clear();updateLead()}
     if(flat)mapPosition(flatStage,w,trip)
     return
   }
@@ -518,6 +651,19 @@ function updateHUD(){
     lastArrival=w.arrived;audio.chime('arrive');persist()
   }
   nearby=w.route.length?undefined:nearPin(w.land,w)
+  const night=visiting()
+  if(night){
+    const destination=w.destination
+    route.hidden=!destination
+    if(destination){
+      const title='前往'+(w.target?.name||'目标')+' · '+Math.max(1,walkingMetres(w,w.route))+' m'
+      if(lastGuide!==title){route.innerHTML=icon('route')+title+icon('close');lastGuide=title}
+    }
+    lamplight.draw(night,w,undefined,view)
+    if(flat)mapPosition(flatStage,w)
+    return
+  }
+  lamplight.clear()
   updateLead()
   updateBoard(nearby,progress.data.pier)
   const task=nearby?.id
@@ -574,7 +720,8 @@ function updateHUD(){
 }
 
 async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
-  if(!loading&&!home)persist()
+  if(!loading&&!home){rememberBoat();persist()}
+  if(home||land!=='river')pauseVisit()
   if(!restore.hidden)quiet(false)
   lensScale.hidden=true
   approaching=undefined
@@ -594,6 +741,16 @@ async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
   skipTimer=window.setTimeout(()=>{if(loading)get('skip').hidden=false},2500)
   toast.hidden=true;lastArrival=undefined;nearby=undefined
   walker=new Walker(land,home?undefined:progress.data.saved[land])
+  if(visiting()&&progress.data.saved[land]?.framed){
+    const target=nightMark(visiting()?.turn)
+    if(distance(walker,target.pos)<.02){
+      walker.arrived=target;walker.framed=true;walker.turning=true
+    }
+  }
+  if(visiting()?.stage==='sailing'&&!trip){
+    trip=driftwood(visiting()?.wake)
+    lastPier=trip.landed
+  }
   view?.dispose();view=undefined
   let canvas=get<HTMLCanvasElement>('vista')
   // Reuse a live surface, never a lost context. Changing to paper or
@@ -627,7 +784,7 @@ async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
           void enter(land,undefined,true).then(()=>message('三维画面中断，已转为游览图。设置中可重试。',4600))
         }
       },{signal})
-      view.draw(walker,0,true,trip,progress.data.pier)
+      view.draw(walker,0,true,trip,progress.data.pier,false,visiting())
     }catch{
       warm?.release()
       if(signal.aborted)return
@@ -670,7 +827,7 @@ function setPaused(state:boolean){
   game.inert=sheet.inert=state
   studio?.pause(paused||!visible||document.hidden)
   camera?.pause(paused||!visible||document.hidden)
-  if(state){input.reset();persist()}
+  if(state){input.reset();rememberBoat();persist()}
   lastTime=lastDraw=0
   void audio.pause(paused||!visible||document.hidden).catch(()=>{})
 }
@@ -697,6 +854,7 @@ function command(cmd:Command){
 }
 const notify=connect(command)
 function interact(){
+  if(visiting()){visitNext();return}
   if(trip){
     if(trip.landed&&trip.landed!==trip.start){disembark();return}
     if(!trip.auto&&trip.bell&&(wantsBell()||!progress.has('bell'))){openTale(findPin('bell')!);return}
@@ -725,6 +883,17 @@ async function act(name:string){
     if(name==='cancel')return
   }
   switch(name){
+    case 'night-cast':startNight();break
+    case 'night-next':visitNext();break
+    case 'night-pause':if(visiting())panel('journey');break
+    case 'night-bind':if(knownDialog==='compare')writeNight(get<HTMLInputElement>('thought').value.trim());break
+    case 'night-again':
+      if(knownDialog==='compare'&&visiting()&&journey.reconsider()){
+        closeSheet()
+        if(closeToLight(walker))visitNext()
+        else guide(threshold)
+      }
+      break
     case 'measurement':if(monitor)display('options',monitor.html());break
     case 'save-measure':
       if(monitor&&get('save-result')){
@@ -745,7 +914,7 @@ async function act(name:string){
       break
     case 'follow':follow();break
     case 'roam':
-      journey.pause()
+      pauseVisit();journey.pause()
       if(walker.route.length)walker.cancel()
       if(trip?.auto)trip.stop()
       afterDock=undefined;closeSheet()
@@ -773,7 +942,7 @@ async function act(name:string){
       break
     case 'collect':await collectPhoto();break
     case 'retake':if(camera&&knownDialog==='photo')closeSheet(true);break
-    case 'board':boardAction();break
+    case 'board':if(visiting())visitNext();else boardAction();break
     case 'interact':interact();break
     case 'next':{
       if(trip){closeSheet();trip.sail(trip.goal);hideTips();break}
@@ -877,6 +1046,8 @@ game.addEventListener('click',event=>{
   if(!btn||btn.disabled)return
   const d=btn.dataset
   if(d.do){void act(d.do);return}
+  if(isTurn(d.turn)){decideNight(d.turn);return}
+  if(d.thought!==undefined){writeNight(thoughts[Number(d.thought)]||'');return}
   if(loading)return
   if(knownDialog==='themes'){
     if(d.theme&&getTheme(d.theme)){display('themes',themePage(d.theme,progress,false,journey.active));return}
@@ -968,14 +1139,15 @@ sheet.addEventListener('click',e=>{
 document.addEventListener('fullscreenchange',()=>{if(knownDialog==='options')panel('options');needsDraw=true})
 window.addEventListener('resize',()=>{needsDraw=true})
 reduced.addEventListener('change',()=>{if(reduced.matches)settlePassage();needsDraw=true})
-window.addEventListener('pagehide',()=>{persist(true);input.reset()})
+window.addEventListener('pagehide',()=>{rememberBoat();persist(true);input.reset()})
 function otherTab(){
   const change=progress.sync(),guideChanged=journey.sync()
   const reset=change==='reset'||journalEpoch!==progress.data.epoch
+  if(guideChanged||reset)nightElsewhere=!!journey.night
   journalEpoch=progress.data.epoch
   if(loading||!reset&&!guideChanged&&(!change||change==='location'))return
   if(reset){
-    printLine=undefined
+    lamplight.clear();printLine=undefined
     if(sheet.open&&knownDialog!=='album'&&!(knownDialog==='photo'&&sheet.querySelector('#album-entry')))closeSheet()
     message('另一页已清空行记，留影仍在本机相册中。',3700)
   }else if(knownDialog==='journey'&&guideChanged||knownDialog==='journal'&&change==='collection'){
@@ -988,7 +1160,7 @@ function otherTab(){
 }
 window.addEventListener('storage',e=>{if(e.key===null||e.key===journalKey||e.key===journeyKey)otherTab()})
 window.addEventListener('pageshow',e=>{if(e.persisted)otherTab()})
-document.addEventListener('visibilitychange',()=>setPaused(paused))
+document.addEventListener('visibilitychange',()=>{if(document.hidden)rememberBoat();setPaused(paused)})
 if(window.parent!==window&&typeof IntersectionObserver!=='undefined'){
   const watch=new IntersectionObserver(rows=>{
     visible=rows[0].isIntersecting
@@ -1050,12 +1222,12 @@ function loop(){
     const reframing=view?.settling()
     renderingMotion=active
     if(monitor&&device&&view)monitor.frame(walker.land,quality,device,active,
-      ()=>view!.draw(walker,frameTime,false,trip,progress.data.pier,active))
-    else view?.draw(walker,frameTime,false,trip,progress.data.pier,active)
+      ()=>view!.draw(walker,frameTime,false,trip,progress.data.pier,active,visiting()))
+    else view?.draw(walker,frameTime,false,trip,progress.data.pier,active,visiting())
     if(moving||settled||needsDraw||reframing)updateHUD()
     needsDraw=false
     if(settled||ms-lastSave>1800&&(moving||Math.abs((progress.data.saved[walker.land]?.yaw??-10)-walker.yaw)>.01)){
-      persist();lastSave=ms
+      rememberBoat();persist();lastSave=ms
     }
   }
 }
