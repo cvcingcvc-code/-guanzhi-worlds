@@ -145,9 +145,10 @@ export function qualityNote(q:Quality){
 export function lightNote(hour:Hour){
   return {scene:'随游境光色，登舟时进入雪夜。',dawn:'晨光照过屋檐，远处有薄雾。',dusk:'斜阳穿过檐角，留意石面上的暖光。',night:'月色与灯火。登舟时会有落雪。'}[hour]
 }
-export function options(w:Walker,p:Progress,flat:boolean,sound:boolean,fullscreen:boolean,canFull:boolean,sailing=false,quality:Quality='auto',hour:Hour='scene'){
+export function options(w:Walker,p:Progress,flat:boolean,sound:boolean,fullscreen:boolean,canFull:boolean,sailing=false,quality:Quality='auto',hour:Hour='scene',monitor=false){
   return `<div class="pad">
     ${prefix('观止 · 山河行记')}${heading('玩法与设置')}
+    ${monitor?'<button class="secondary view-report" data-do="measurement">本机测量 · 查看与导出</button>':''}
     ${flat?'':`<div class="look-actions">${secondary('静赏 · 隐藏界面','quiet','landscape')}${secondary('恢复镜头距离','zoom-reset','replay')}</div>`}
     ${flat?'':`<div class="quality">
       <div role="group" aria-label="画质"><b>画质</b>${(Object.keys(qualityLabels) as Quality[]).map(q=>

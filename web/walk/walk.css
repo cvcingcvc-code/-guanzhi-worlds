@@ -1595,3 +1595,14 @@ details a svg{width:15px}
   .sheet-atlas .map-row{min-height:44px;padding-block:1px}
   .sheet-atlas .stop-list .caption{font-size:12px;line-height:1.27;margin:0}
 }
+
+/* Only the explicitly opened diagnostic session shows a report. */
+.view-report{margin-top:15px;width:100%}
+.device-report p{font-size:15px;line-height:1.75;margin:15px 0}
+.device-report small{display:block;color:#655740;line-height:1.7;font-size:14px}
+.report-sample{padding:11px 0;border-block-start:1px solid #75562d40}
+.report-sample strong{color:#21473d;margin-left:12px}
+.report-sample b{font:600 18px var(--serif)}
+.report-sample small:first-of-type{margin-top:6px}
+.device-report .story-bottom{flex-wrap:wrap}
+#save-result:not(:empty){font-size:14px;color:#2b4f41;padding-top:12px}

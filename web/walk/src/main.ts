@@ -24,6 +24,7 @@ import {openObject} from './folio'
 import {getHour,knownHour,saveHour,type Hour} from './hour'
 import {knownQuality,preference,remember,type Quality} from './quality'
 import type {Device,View} from './renderer'
+import type {LocalMeasurement} from './measure'
 import {loadModel} from './assets'
 import {prime} from './context'
 import {SnowBell,routeId,journeyKey} from './route'
@@ -64,6 +65,7 @@ let heardBell=false
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const crossingButton=get<HTMLButtonElement>('passage')
 let approaching:{pier:Pier;route:Walker['route']}|undefined
+let monitor:LocalMeasurement|undefined
 let device:Device|undefined
 let view:View|undefined,build:AbortController|undefined,pendingPin:Landmark|undefined
 const restore=get<HTMLButtonElement>('restore'),lensScale=get('lens-scale')
@@ -211,6 +213,7 @@ function display(type:string,html:string){
   input.reset()
   toast.hidden=true
   if(!sheet.open)previousFocus=document.activeElement as HTMLElement
+  monitor?.rest()
   knownDialog=game.dataset.dialog=type
   sheet.toggleAttribute('data-calm',view?.calm()??false)
   sheet.className='sheet-'+type
@@ -233,7 +236,7 @@ function panel(name:string){
       display('album',album);void listPrints(get('prints'),flat);break
     case 'journal':display(name,screen.journal(walker.land,progress,journey));break
     case 'options':display(name,screen.options(walker,progress,flat,audio.active,
-      !!document.fullscreenElement,document.fullscreenEnabled,!!trip,quality,hour));break
+      !!document.fullscreenElement,document.fullscreenEnabled,!!trip,quality,hour,!!monitor));break
     case 'reset':display(name,screen.reset);break
   }
 }
@@ -577,6 +580,7 @@ async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
   approaching=undefined
   if(trip?.passage)settlePassage()
   pendingPin=pin
+  monitor?.open()
   leaveFinder();disposeStudio();input.reset();sheet.close();active=undefined;knownDialog='';game.dataset.dialog=''
   build?.abort()
   if(land!=='river'||home){trip=undefined;afterDock=undefined;lastPier=undefined}
@@ -646,6 +650,7 @@ async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
   pendingPin=undefined
   updateHUD()
   loading=false;splash.hidden=true;lastTime=lastDraw=performance.now();needsDraw=false
+  monitor?.ready(land,quality,flat?undefined:device)
   game.focus({preventScroll:true})
   if(warning)message(warning,5000)
   else if(progress.damaged||journey.damaged)message('本机旧记录无法读取，已保留原件。本次进度可能无法保存。',5200)
@@ -660,6 +665,7 @@ async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
   }
 }
 function setPaused(state:boolean){
+  monitor?.rest()
   paused=state;game.classList.toggle('paused',paused)
   game.inert=sheet.inert=state
   studio?.pause(paused||!visible||document.hidden)
@@ -719,6 +725,24 @@ async function act(name:string){
     if(name==='cancel')return
   }
   switch(name){
+    case 'measurement':if(monitor)display('options',monitor.html());break
+    case 'save-measure':
+      if(monitor&&get('save-result')){
+        try{monitor.download();get('save-result').textContent='已请求保存，请检查浏览器的下载列表。'}
+        catch{get('save-result').textContent='此浏览器无法保存，可以直接截屏。'}
+      }
+      break
+    case 'end-measure':
+      if(monitor){
+        monitor.stop();monitor=undefined
+        try{
+          const address=new URL(location.href)
+          address.searchParams.delete('measure')
+          history.replaceState(history.state,'',address)
+        }catch{/* URL changes can be disabled in a sandbox. */}
+        panel('options')
+      }
+      break
     case 'follow':follow();break
     case 'roam':
       journey.pause()
@@ -1025,7 +1049,9 @@ function loop(){
     lastDraw=ms
     const reframing=view?.settling()
     renderingMotion=active
-    view?.draw(walker,frameTime,false,trip,progress.data.pier,active)
+    if(monitor&&device&&view)monitor.frame(walker.land,quality,device,active,
+      ()=>view!.draw(walker,frameTime,false,trip,progress.data.pier,active))
+    else view?.draw(walker,frameTime,false,trip,progress.data.pier,active)
     if(moving||settled||needsDraw||reframing)updateHUD()
     needsDraw=false
     if(settled||ms-lastSave>1800&&(moving||Math.abs((progress.data.saved[walker.land]?.yaw??-10)-walker.yaw)>.01)){
@@ -1033,5 +1059,14 @@ function loop(){
     }
   }
 }
-void enter(initial,stop)
-requestAnimationFrame(loop)
+function launch(){
+  void enter(initial,stop)
+  requestAnimationFrame(loop)
+}
+const measureChoice=params.get('measure')
+// No instrumentation, object counts or additional download for normal
+// sessions or embeds. Diagnostics are never required to enter the world.
+if(measureChoice&&window.top===window&&['local','ios','android','desktop','simulation'].includes(measureChoice)){
+  void import('./measure').then(({measure})=>{monitor=measure(measureChoice)})
+    .catch(()=>message('测量模块未能载入，仍可正常游玩。')).finally(launch)
+}else launch()

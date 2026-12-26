@@ -14,7 +14,7 @@ for(const name of ['river/arch','river/stern','river/tea','snow/axis','snow/gall
   await copyFile('assets/'+name+'.webp',out+'/art/'+name.split('/')[1]+'.webp')
 }
 await copyFile('THIRD_PARTY.md',out+'/NOTICE.md')
-for(const file of ['index.html','walk.css','host.css','seal.svg','embed.html']){
+for(const file of ['index.html','walk.css','host.css','seal.svg','embed.html','diagnostics.html','diagnostics.css']){
   await copyFile('walk/'+file,out+'/'+file)
 }
 const {metafile}=await build({metafile:true,
