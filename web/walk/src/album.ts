@@ -153,3 +153,33 @@ export function removePrompt(id:number){
     <div class="story-bottom"><button class="secondary" data-photo="${id}">保留</button>
     <button class="primary warn" data-erase="${id}">确认移除</button></div></div>`
 }
+
+// Five-stamp proofs are derived from an existing, local journal. Keep just
+// one PNG per land, outside the numbered photographs and their index.
+// Opening a new print must never evict or replace a personal photograph.
+const proofKey=(land:Land)=>'five/v1/'+land
+export function cardArchive(land:Land,token:string,stillCurrent:()=>boolean,png?:string,damaged?:string){
+  return transaction<string|undefined>(png!==undefined,(_,images,finish)=>{
+    const request=images.get(proofKey(land))
+    request.onsuccess=()=>{
+      if(!stillCurrent()){finish(undefined);return}
+      const prior=request.result
+      const src=prior?.src
+      const safe=prior?.token===token&&typeof src==='string'&&src.length<7500000&&
+        src.startsWith('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA+gAAAU')&&
+        /^[A-Za-z0-9+/]+=*$/.test(src.slice(22))
+      // Use the winner if two tabs paint at once.
+      if(!png||(safe&&damaged!==src)){
+        finish(safe?src:undefined)
+      }else{
+        if(png.length>=7500000){finish(undefined);return}
+        images.put({token,src:png},proofKey(land));finish(png)
+      }
+    }
+  })
+}
+export function clearCardArchive(){
+  return transaction(true,(_,images,finish)=>{
+    images.delete(proofKey('snow'));images.delete(proofKey('river'));finish(true)
+  })
+}

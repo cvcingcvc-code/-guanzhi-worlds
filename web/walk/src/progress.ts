@@ -121,3 +121,12 @@ export class Progress {
     this.commit()
   }
 }
+
+// Read-only guard for a deferred image write. An old tab cannot recreate
+// a snapshot after another tab has reset the journal or changed its order.
+export function matchesPrint(land:Land,epoch:string|undefined,ids:string){
+  try{
+    const disk=unpack(localStorage.getItem(journalKey))
+    return disk.epoch===epoch&&disk.found.filter(id=>findPin(id)?.land===land).join('/')===ids
+  }catch{return false}
+}

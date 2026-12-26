@@ -188,4 +188,4 @@ export function options(w:Walker,p:Progress,flat:boolean,sound:boolean,fullscree
     </div>
   </div>`
 }
-export const reset=`<div class="pad">${heading('清空两境行记？')}<p class="confirm">此浏览器中两处游境的印章、跟游进度与题句、体验记录和所在位置都会清除，留影单独保存在本机相册中。此操作无法撤销。</p><div class="story-bottom">${secondary('保留行记','options','journal')}<button class="primary warn" data-do="confirm">确认清空</button></div></div>`
+export const reset=`<div class="pad">${heading('清空两境行记？')}<p class="confirm">此浏览器中两处游境的印章与五印笺、跟游进度与题句、体验记录和所在位置都会清除，留影单独保存在本机相册中。此操作无法撤销。</p><div class="story-bottom">${secondary('保留行记','options','journal')}<button class="primary warn" data-do="confirm">确认清空</button></div></div>`

@@ -1,12 +1,12 @@
 // User-level route: no mutating the game from test code, no privileged testing URL.
 import {fileURLToPath} from 'node:url'
 import {launch,local,diagnostics} from '../../tests/serve.mjs'
-import {mkdir} from 'node:fs/promises'
+import {mkdir,writeFile} from 'node:fs/promises'
 import {resolve} from 'node:path'
 import assert from 'node:assert/strict'
 const out=resolve(process.env.OUT||'.artifacts/walk/journey')
 const map=process.env.PLAY==='map'
-const server=await local({directory:fileURLToPath(new URL('../../walk-dist',import.meta.url))})
+const server=await local({directory:process.env.BUILD||fileURLToPath(new URL('../../walk-dist',import.meta.url))})
 const browser=await launch()
 try{
   await mkdir(out,{recursive:true})
@@ -88,7 +88,13 @@ try{
     assert.equal(await page.locator('#sheet [data-review]').count(),5)
     await screenshot(land+'-completed')
     await tap('#sheet [data-card="'+land+'"]')
-    assert(await readCard()===cards.get(land),land+' stamp order or contents changed on reload')
+    const copy=await readCard()
+    if(copy!==cards.get(land)||process.env.CARD_FILES){
+      for(const [key,src] of [['first',cards.get(land)],['repeat',copy]]){
+        await writeFile(out+'/'+land+'-'+key+'.png',Buffer.from(src.split(',')[1],'base64'))
+      }
+    }
+    assert(copy===cards.get(land),land+' stamp order or contents changed on reload')
     await screenshot(land+'-reopened')
     await tap('#sheet [data-journal="'+land+'"]')
     log(land,'reopened identical 1000 × 1280 PNG')

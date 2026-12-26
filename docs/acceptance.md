@@ -17,7 +17,7 @@
 | 9 文化情境 | 部分。实做掌橹、听钟、煮水、击缶、风雪比喻、木构和取梅，[雪夜四种决定](../evidence/walk/90-choice.jpg)及原典对读已测，另两线待做 |
 | 10 选择留痕 | 部分。题句、印章、相册可重开，已分开记录[玩家决定和书中记载](../evidence/walk/90-compare.jpg)，[桥下呼应](../evidence/walk/90-echo.jpg)，[纪念笺](../evidence/walk/91-photo.jpg)可保留或隐去个人随想 |
 | 11 可追溯 | 部分。十篇、画论及[天一阁 15 处录文](cultural-audit.md)有版本、位置与摘句。核过 7 份天一阁相关电子文本的文件摘要。影本、史实、权属和译文仍需专家审校 |
-| 12 保存 | 已测。`test:walk`、`snow-bell.mjs`，重开图像按字节比对，[相册回读](../evidence/walk/89-journey.jpg)。清除网站数据或浏览器回收不在保障内 |
+| 12 保存 | 已测。`test:walk`、`snow-bell.mjs` 与 `reprint:walk`。[五印笺原图](../evidence/walk/99-proof.json)在跨像素比及并发窗口重开校验，原始失败和保存策略见[决策记录](decisions.md)。[相册回读](../evidence/walk/89-journey.jpg)。清除网站数据或浏览器回收不在保障内 |
 | 13 异常恢复 | 部分。[入口脚本或样式丢失后可手动重试](../evidence/walk/92-weak.jpg)，保留原来场景。模型坏包、跳过与[中断转图](../evidence/walk/89-fallback.jpg)可重试，平台差异待验 |
 | 14 三维与游览图 | 已测。`preload:walk`、`runtime:walk`。游览图不加载 WebGL，不能替代真实取景 |
 | 15 嵌入权限 | 已测。`host:walk`、`embedded:walk`，默认无进度回传，只在同源授权下开启 |

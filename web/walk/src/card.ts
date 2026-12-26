@@ -1,6 +1,7 @@
 import {type Land,lands,landmarks} from './places'
 import {stories} from './stories'
-import {type Progress} from './progress'
+import {type Progress,matchesPrint} from './progress'
+import {cardArchive} from './album'
 import {icon} from './icons'
 export function souvenir(land:Land){
   const other=land==='river'?'snow':'river'
@@ -11,10 +12,46 @@ export function souvenir(land:Land){
       <button class="primary" data-land="${other}">去${lands[other].label}</button>
     </div></div>`
 }
+// A blocked database must not strand the player in a loading state.
+async function within<T>(request:Promise<T>){
+  let timer:number|undefined
+  const timeout=new Promise<undefined>(done=>{timer=window.setTimeout(done,440)})
+  try{return await Promise.race([request,timeout])}
+  catch{return undefined}
+  finally{clearTimeout(timer)}
+}
+function show(box:HTMLElement,land:Land,pic:HTMLImageElement,saved:boolean){
+  if(!box.isConnected)return
+  pic.alt=lands[land].label+'五印纪念笺，按你的游历顺序排列'
+  box.replaceChildren(pic)
+  const hint=document.createElement('p');hint.className='caption'
+  hint.textContent=saved?'依发现顺序落印。原图已存本机行记，可长按另存。':'本次按印章重绘。暂未确认原图已存本机，请长按另存。'
+  box.append(hint)
+}
 /** Render a keepsake locally, in the order this player found the objects. */
 export async function paintCard(land:Land,p:Progress,box:HTMLElement){
   const pins=p.data.found.flatMap(id=>landmarks[land].filter(pin=>pin.id===id))
   if(pins.length!==5)return
+  const ids=pins.map(pin=>pin.id).join('/'),epoch=p.data.epoch
+  const current=()=>p.local&&p.data.epoch===epoch&&matchesPrint(land,epoch,ids)
+  const token=JSON.stringify([epoch,land,ids,'five-1',stories[pins[0].id].quote,stories[pins[0].id].book])
+  let damaged:string|undefined
+  if(current()){
+    const old=await within(cardArchive(land,token,current))
+    if(!box.isConnected)return
+    if(old){
+      const pic=new Image()
+      pic.src=old
+      try{
+        await pic.decode()
+        if(pic.naturalWidth===1000&&pic.naturalHeight===1280&&current()){
+          show(box,land,pic,true)
+          return
+        }
+      }catch{ /* Rebuild a damaged PNG from the local stamp order. */ }
+      damaged=old
+    }
+  }
   const winter=land==='snow'
   const img=new Image()
   img.src=winter?'./art/axis.webp':'./art/arch.webp'
@@ -22,7 +59,7 @@ export async function paintCard(land:Land,p:Progress,box:HTMLElement){
     await img.decode()
     if(!box.isConnected)return
     const c=document.createElement('canvas');c.width=1000;c.height=1280
-    const ctx=c.getContext('2d')!
+    const ctx=c.getContext('2d',{willReadFrequently:true})!
     ctx.fillStyle='#f6eedc';ctx.fillRect(0,0,1000,1280)
     const dark='#21342e',gold='#ebd398',red='#a13a28',light='#fff3d4'
     const serif='"Noto Serif CJK SC","Songti SC","STSong",serif'
@@ -53,12 +90,11 @@ export async function paintCard(land:Land,p:Progress,box:HTMLElement){
     ctx.fillText(stories[pins[0].id].quote,500,1158,823)
     ctx.font='500 22px '+serif;ctx.fillStyle='#775635'
     ctx.fillText(stories[pins[0].id].book,500,1206)
-    const pic=new Image();pic.alt=lands[land].label+'五印纪念笺，按你的游历顺序排列'
+    const pic=new Image()
     pic.src=c.toDataURL('image/png')
-    box.replaceChildren(pic)
-    const hint=document.createElement('p');hint.className='caption'
-    hint.textContent='印章依你发现的顺序排列。长按图片即可保存。'
-    box.append(hint)
+    const saved=current()&&await within(cardArchive(land,token,current,pic.src,damaged))
+    if(saved&&saved!==pic.src)pic.src=saved
+    show(box,land,pic,!!saved)
   }catch{
     box.innerHTML='<p class="caption">纪念笺暂时无法绘制。印章已保留，可从行记中重试。</p>'
   }

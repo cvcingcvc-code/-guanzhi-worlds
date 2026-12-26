@@ -121,6 +121,7 @@
     "runtime:walk": "node walk/tests/runtime.mjs",
     "helm:walk": "node walk/tests/helm.mjs",
     "crossing:walk": "node walk/tests/crossing.mjs",
+    "reprint:walk": "node walk/tests/reprint.mjs && node walk/tests/card-storage.mjs",
     "journey:walk": "node walk/tests/journey.mjs",
     "inspect:walk": "node walk/tests/inspect.mjs",
     "preview:walk": "node walk/tools/serve.mjs"

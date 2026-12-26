@@ -14,7 +14,7 @@ import {CourtyardSound} from './sound'
 import {atlas,mapPosition,mapPoint} from './atlas'
 import * as screen from './screens'
 import {paintCard,souvenir} from './card'
-import {album,albumEntry,listPrints,showPrint,removePrompt,deletePhoto,storePrint} from './album'
+import {album,albumEntry,clearCardArchive,listPrints,showPrint,removePrompt,deletePhoto,storePrint} from './album'
 import {finder} from './finder'
 import {expose,proof,develop,type Exposure} from './postcard'
 import {controls} from './input'
@@ -1078,7 +1078,7 @@ async function act(name:string){
       await enter(walker.land,loading?pendingPin:walker.target,paperOnly);break
     case 'home':await enter(walker.land,undefined,flat,true);persist();break
     case 'confirm':
-      if(knownDialog==='reset'){progress.clear();journey.clear();printEntry=undefined;journalEpoch=progress.data.epoch;await enter('river',undefined,flat,true);message('已回到江南渡口')}
+      if(knownDialog==='reset'){progress.clear();journey.clear();void clearCardArchive().catch(()=>{});printEntry=undefined;journalEpoch=progress.data.epoch;await enter('river',undefined,flat,true);message('已回到江南渡口')}
       break
     default:panel(name)
   }
