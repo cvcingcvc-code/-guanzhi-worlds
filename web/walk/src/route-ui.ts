@@ -3,7 +3,8 @@ import {icon} from './icons'
 import {memoryNote,stageName,cue as bellCue} from './night-ui'
 import {findPin} from './places'
 import {stories} from './stories'
-import {routeTitle,stops,type SnowBell} from './route'
+import {stops,type SnowBell} from './route'
+import type {PathMemory} from './path-memory'
 import {line,isInk} from './verse'
 
 const descriptions=[
@@ -21,8 +22,8 @@ const guidance={
 }
 
 export function routeLink(book:SnowBell){
-  const text=book.phase==='finished'?'三站行记':book.phase?'继续三站':'三站跟游'
-  return `<button class="route-link" data-do="journey" aria-label="${text} · ${routeTitle}">${icon('route')}${text}</button>`
+  const text=book.phase==='finished'?'旅程行记':book.phase?'旅程进度':'选旅程'
+  return `<button class="route-link" data-do="journey" aria-label="${text} · 雪夜、记史、家书">${icon('route')}${text}</button>`
 }
 
 export function previewImprint(root:HTMLElement,book:SnowBell,index:number){
@@ -42,18 +43,58 @@ function anthology(book:SnowBell){
   </div>`
 }
 
-export function routeSheet(book:SnowBell,flat:boolean){
+function progressLabel(path:PathMemory,unit:string,start:string){
+  if(path.damaged)return '旧稿待检查'
+  if(path.complete)return '待落款'
+  if(path.pending!==undefined)return '第'+'一二三'[path.index]+'站待对读'
+  if(path.draft)return '续 · 第'+'一二三'[path.index]+'站'
+  if(path.works.length)return '已存 '+path.works.length+' '+unit
+  return start
+}
+
+const question=(flat:boolean)=>`href="./guide.html${flat?'?mode=map':''}" ${typeof window!=='undefined'&&window.self!==window.top?'target="_blank" rel="noopener noreferrer"':''}`
+
+function volumes(book:SnowBell,flat:boolean,history:PathMemory,family:PathMemory){
+  const paths=[
+    ['follow','诗','一场雪，一声钟，','一句自己的诗',flat?'观声波，给雪题诗':'掌橹听钟，给雪题诗',book.editions.length?'已存 '+book.editions.length+' 篇':'去乌篷渡'],
+    ['history','史','如果由你来','记录历史',flat?'对读史料，试写手记':'击缶展简，写三站手记',progressLabel(history,'份','看京华')],
+    ['family','家','一个家族，','究竟应该传承什么','开匣理书，写封家书',progressLabel(family,'封','读天一阁')]
+  ]
+  return `<article class="route-page volumes" data-step="intro">
+    <div class="shelf-title">
+      <h2 id="heading">选一段旅程</h2>
+      <p class="route-note">每程三站 · 随时可停${flat?' · 轻量图文':''}</p>
+    </div>
+    <div class="route-actions">
+    ${paths.map(([key,seal,line,end,action,label],i)=>`<button class="volume${!i?' primary':''}" data-do="${key}">
+      <span class="shelf-art" aria-hidden="true"><i>${seal}</i></span>
+      <span class="shelf-about">
+        <b>${line}<br>${end}</b>
+        <span>${action}</span>
+        <strong>${label} ${icon('down')}</strong>
+      </span>
+    </button>`).join('')}
+    </div>
+    <nav class="more-routes" aria-label="其他出发方式">
+      <a ${question(flat)}>${icon('route')} 问境 · 从问题出发 ${icon('down')}</a>
+      <button data-do="close">自由漫游</button>
+    </nav>
+    <p class="shelf-foot">各站均为虚构借景。${!book.local||!history.local||!family.local?'部分存档暂时不可用，请留意提示。':'从行记续游，进度仅存本机。'}</p>
+  </article>`
+}
+
+export function routeSheet(book:SnowBell,flat:boolean,history:PathMemory,family:PathMemory){
+  if(!book.phase)return volumes(book,flat,history,family)
   const complete=book.phase==='finished'
-  const intro=!book.phase
-  const action=book.night?stageName(book.night):intro?'启程 · 去乌篷渡':guidance[book.phase!]
-  const status=book.paused?'暂歇':complete?'三站已收齐':intro?'跨境主题旅程':'正在跟游'
-  return `<article class="route-page" data-step="${book.phase||'intro'}">
+  const action=book.night?stageName(book.night):guidance[book.phase!]
+  const status=book.paused?'暂歇':complete?'三站已收齐':'正在跟游'
+  return `<article class="route-page" data-step="${book.phase}">
     <header>
       <p>${icon('route')} ${status}　·　江南至京华</p>
       <h2 id="heading">一场雪，一声钟，<br>一句自己的诗</h2>
     </header>
     <div class="route-body">
-      <nav class="more-routes" aria-label="选择旅程"><button data-do="history">${icon('journal')} 如果由你来记录历史 ${icon('down')}</button><button data-do="family">${icon('tea')} 家族，传承什么？ ${icon('down')}</button><a href="./guide.html${flat?'?mode=map':''}" ${typeof window!=='undefined'&&window.self!==window.top?'target="_blank" rel="noopener noreferrer"':''}>问境 · 从问题出发 ${icon('down')}</a></nav>
+      <nav class="more-routes" aria-label="选择旅程"><button data-do="history">${icon('journal')} 如果由你来记录历史 ${icon('down')}</button><button data-do="family">${icon('tea')} 家族，传承什么？ ${icon('down')}</button><a ${question(flat)}>问境 · 从问题出发 ${icon('down')}</a></nav>
       <p class="route-note">从一时兴起，到听见远方，再到自己题诗。借两处虚构景致，串起不同时地的东晋轶事与唐诗。</p>
       <ol class="route-stops">
         ${stops.map((id,i)=>{

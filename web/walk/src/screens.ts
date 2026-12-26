@@ -27,7 +27,7 @@ const activities={
 } as const
 export function worlds(w:Walker,p:Progress,book:SnowBell){
   return `<div class="pad">
-    ${prefix('观止 · 山河行记')}${heading('择一境，入山河')}
+    ${prefix('问境 · 观止山河')}${heading('择一境，入山河')}
     <div class="places">${(['river','snow'] as const).map(l=>`
       <div class="land-card"><button class="destination" data-land="${l}" aria-label="进入${lands[l].label}">
         <img src="./art/${cover(l)}.webp" alt="">
@@ -152,7 +152,7 @@ export function lightNote(hour:Hour){
 }
 export function options(w:Walker,p:Progress,flat:boolean,sound:boolean,fullscreen:boolean,canFull:boolean,sailing=false,quality:Quality='auto',hour:Hour='scene',monitor=false){
   return `<div class="pad">
-    ${prefix('观止 · 山河行记')}${heading('玩法与设置')}
+    ${prefix('问境 · 观止山河')}${heading('玩法与设置')}
     ${monitor?'<button class="secondary view-report" data-do="measurement">本机测量 · 查看与导出</button>':''}
     ${flat?'':`<div class="look-actions">${secondary('静赏 · 隐藏界面','quiet','landscape')}${secondary('恢复镜头距离','zoom-reset','replay')}</div>`}
     ${flat?'':`<div class="quality">

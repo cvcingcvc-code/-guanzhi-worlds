@@ -254,7 +254,9 @@ function panel(name:string){
     case 'unavailable':display('themes',themePage('',progress,true));break
     case 'atlas':display(name,screen.itinerary(walker,progress,trip,!trip&&!visiting()?flat?'paper':'street':undefined));break
     case 'worlds':display(name,screen.worlds(walker,progress,journey));break
-    case 'journey':journey.sync();display(name,routeSheet(journey,flat));break
+    case 'journey':
+      journey.sync();records.sync();family.sync()
+      display(name,routeSheet(journey,flat,records,family));break
     case 'album':
       if(camera)leaveFinder()
       display('album',album);void listPrints(get('prints'),flat);break
@@ -741,7 +743,7 @@ function updateLead(){
   const home=!journey.phase&&!trip&&nearby?.id==='boat'&&!progress.has('boat')&&!resumePin
   const complete=journey.phase==='finished'&&nearby?.id==='catkin'
   if(!walker.route.length&&!trip?.auto&&(home||journey.active||complete)){
-    const label=home?'选旅程 · 访戴听钟':complete?'看三站行记':journey.night?'接续雪夜访戴':journey.phase==='boat'?'一 · 乌篷渡读故事':
+    const label=home?'问境 · 选旅程':complete?'看三站行记':journey.night?'接续雪夜访戴':journey.phase==='boat'?'一 · 乌篷渡读故事':
       journey.phase==='board'?'一 · 登舟看雪':wantsBell()?trip?atBridge()?'二 · 停舟听钟':'二 · 划向听雨桥':'二 · 回渡口登舟':
       journey.phase==='verse'?'三 · 拂絮题句':'三 · 照雪梅读咏雪'
     if(lead.dataset.label!==label){
@@ -1351,7 +1353,7 @@ function otherTab(){
     lamplight.clear();printEntry=undefined
     if(sheet.open&&knownDialog!=='album'&&!(knownDialog==='photo'&&sheet.querySelector('#album-entry')))closeSheet()
     message('另一页已清空行记，留影仍在本机相册中。',3700)
-  }else if(knownDialog==='journey'&&guideChanged||knownDialog==='journal'&&change==='collection'){
+  }else if(knownDialog==='journey'&&(guideChanged||recordChanged)||knownDialog==='journal'&&change==='collection'){
     // Refresh only a summary. Do not interrupt a reading, a draft or a camera.
     const tab=sheet.querySelector<HTMLElement>('[data-journal][aria-pressed=true]')?.dataset.journal
     if(tab==='river'||tab==='snow')display('journal',screen.journal(tab,progress,journey))

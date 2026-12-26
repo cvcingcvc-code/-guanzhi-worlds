@@ -787,3 +787,14 @@
 - [暂停与重开](../evidence/walk/104-continue.jpg)、[换题前确认](../evidence/walk/104-switch.jpg)。家书与普通印章、历史手记和雪夜题句分存。[接班](../evidence/walk/104-note.jpg)与[各自选择](../evidence/walk/104-cross.jpg)两份成品为实际导出转图，心愿为合成样例。封面避开缇萦上书的内容。无相应地点画面时明确印文字版。
 - 加入触控相交断言，保留[首次结果](../evidence/walk/104-obstructed.json)、[小横屏](../evidence/walk/104-touch-old.jpg)与[题目选择旧图](../evidence/walk/104-land-old.jpg)。[横屏修后](../evidence/walk/104-land.jpg)与[轻量 11 尺寸](../evidence/walk/104-windows.json)。[二次失败](../evidence/walk/104-still.json)发现导出[收起区重叠](../evidence/walk/104-before-ex.jpg)。图片解码完才[滚到独立操作区](../evidence/walk/104-now-ex.jpg)。`family-state.mjs` 穷举 5 × 27 种家书、坏档与多页冲突，简化包围体 1,650 姿态检查，非实机。触摸模拟[接班](../evidence/walk/104-play.json)、[不强求](../evidence/walk/104-freedom.json)、[前人付出](../evidence/walk/104-land.json)保留步骤。
 - **模拟复核**　游客与新手容易碰到邻签，亲子可共同读原页。文化公司、文旅与合作方可对照两封成品，编辑与研究者核“吾闻”及碑目范围。模拟评委追问「是否只是换个标题」「替范钦作了决定吗」「刷新后可否改主意」。用不同站序和缺项、转述标签、旧稿复验回答。
+
+
+## 第 105 轮 · F　第一次进来，怎么选
+
+- [旧入口](../evidence/walk/105-old.jpg)把另外两条路线放进了访戴详情，底部行动需滚动。比起增加第四条线或多一个常驻键，先让用户分清三种体验。[渡口入口](../evidence/walk/105-boat.jpg)打开[三条线](../evidence/walk/105-choose.jpg)，同层保留自由漫游和提问。从行记也可来。读过访戴的来宾仍按原路线续游，另两卷有独立入口。没有提前透露访戴的结局。
+- [第一版小横屏](../evidence/walk/105-early.jpg)要多滚 44 像素。缩短副文、减少图高、按语意分行，[同尺寸](../evidence/walk/105-small.jpg)一屏呈现。检查[横屏](../evidence/walk/105-rotate.jpg)、[电脑](../evidence/walk/105-wide.jpg)、[轻量](../evidence/walk/105-paper.jpg)、[三倍像素与大字](../evidence/walk/105-big.jpg)。`volumes:walk` 覆盖行记、关闭、键盘、双页更新[待对读](../evidence/walk/105-resume.jpg)，选择页不显示原问题、心愿或个人选择。[11 组触屏尺寸](../evidence/walk/105-gl.json)和[图文版](../evidence/walk/105-map.json)均含三组额外大字检查，另有[高像素比](../evidence/walk/105-dpr.json)。非真机。
+- **模拟复核**　游客与手机新手能区分进三站还是直接读故事。亲子对照图文和动手。文化公司、文旅与合作方需要三条线同等清晰。编辑与研究者要求写清借景。模拟评委追问「是否只有预设问题」「旧进度会盖掉吗」「临时换横屏能点吗」。入口内可自由提问，双页状态分离，实测横竖切换和单手触区。
+
+### 101–105 整体复盘
+
+记录历史、慢帧修正、追问、家书与选路补齐了玩家从问题到作品的路径。图谱、读本与虚构借景各有用途。接下来的主要缺口是外部网页缺少可协商的目标和回传边界、内容团队无法独立编排新故事、尚无普通用户和实体 GPU 反馈。优先做前两项，实机与人测保留独立验收，不把脚本耗时当作首次上手游客成绩。
