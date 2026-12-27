@@ -7,6 +7,7 @@ import {fileURLToPath} from 'node:url'
 import {mkdir,writeFile} from 'node:fs/promises'
 import {resolve} from 'node:path'
 import assert from 'node:assert/strict'
+import {checks} from './paint-work.mjs'
 const out=resolve(process.env.OUT||'.artifacts/walk/passes')
 const [width,height]=(process.env.SIZE||'390x844').split('x').map(Number)
 const runs=Number(process.env.SAMPLES||6)
@@ -17,6 +18,20 @@ import {loadModel} from './assets'
 import {Walker} from './navigation'
 import {Skiff} from './boat'
 import {ShaderMaterial,DoubleSide,NoBlending} from 'three'
+import {checks,fragment} from '../tests/paint-work.mjs'
+const paints=new Map()
+function paintControl(original,kind){
+  const id=original.id+'/'+kind
+  if(!paints.has(id)){
+    const m=new ShaderMaterial({vertexShader:original.vertexShader,uniforms:original.uniforms,
+      fragmentShader:fragment(original.fragmentShader,kind),side:original.side,defines:{...original.defines}})
+    paints.set(id,m)
+  }
+  return paints.get(id)
+}
+function clearPaints(){
+  paints.forEach(m=>m.dispose());paints.clear()
+}
 const canvas=document.querySelector('#vista'),device=createDevice(canvas),gl=device.context,renderer=device.renderer
 const signal=new AbortController().signal
 const pixel=new Uint8Array(4)
@@ -37,6 +52,8 @@ renderer.renderBufferDirect=(c,s,g,m,o,group)=>{
     if(!prepass.has(m))prepass.set(m,new ShaderMaterial({vertexShader:m.vertexShader,fragmentShader:m.side===DoubleSide?preShader:solidShader,
       uniforms:m.uniforms,side:m.side,blending:NoBlending,colorWrite:false}))
     m=prepass.get(m)
+  }else if(checks.includes(mode)&&g.attributes.ink&&m.uniforms?.reflectionPass){
+    m=paintControl(m,mode)
   }else if(mode==='colour'&&g.attributes.ink&&m.uniforms?.reflectionPass){
     if(!materials.has(m))materials.set(m,new ShaderMaterial({vertexShader:m.vertexShader,fragmentShader:cheap,uniforms:m.uniforms,side:m.side}))
     m=materials.get(m)
@@ -46,6 +63,7 @@ renderer.renderBufferDirect=(c,s,g,m,o,group)=>{
 }
 const read=()=>gl.readPixels(gl.drawingBufferWidth>>1,gl.drawingBufferHeight>>1,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel)
 window.make=async (name,moving)=>{
+  clearPaints()
   materials.forEach(m=>m.dispose());materials.clear()
   prepass.forEach(m=>m.dispose());prepass.clear()
   stage?.dispose()
@@ -87,7 +105,7 @@ window.frame=(kind,verify=false)=>{
   const frame=verify?canvas.toDataURL('image/png'):undefined
   return {kind,calls,triangles,first,extraTriangles,submit:draw-t,ms:end-t,pixel:[...pixel],err:gl.getError(),buffer:[canvas.width,canvas.height],frame}
 }
-window.done=()=>{prepass.forEach(m=>m.dispose());materials.forEach(m=>m.dispose());stage.dispose();device.close()}`
+window.done=()=>{clearPaints();prepass.forEach(m=>m.dispose());materials.forEach(m=>m.dispose());stage.dispose();device.close()}`
 const script=await build({stdin:{contents:source,resolveDir:fileURLToPath(new URL('../src/',import.meta.url))},format:'esm',bundle:true,write:false})
 const files=new Map([['/demo.js',script.outputFiles[0].contents],['/demo.html','<!doctype html><html lang=zh><meta name="viewport" content="width=device-width,initial-scale=1"><link rel=icon href="data:,"><style>*{margin:0}#vista{display:block;width:100vw;height:100vh}</style><canvas id="vista"></canvas><script type=module src="./demo.js"></script></html>']])
 const server=await local({directory:process.env.BUILD||fileURLToPath(new URL('../../walk-dist',import.meta.url)),files})
@@ -103,6 +121,11 @@ try{
     const frames=[],modes=['normal','colour','pixel','ink']
     if(name!=='hall')modes.push('dry')
     // Optional, extra diagnostics only. Compare the full image outside the timed samples.
+    if(process.env.PIGMENT==='1'){
+      modes.push(...checks.filter(k=>k!=='tracking'||name==='hall'))
+      const reference=await page.evaluate(()=>window.frame('normal',true).frame)
+      assert(await page.evaluate(ref=>window.frame('control',true).frame===ref,reference),'control shader changed the image at '+name)
+    }
     if(process.env.PREFILL==='1'){
       modes.push('structure','pre')
       const reference=await page.evaluate(()=>window.frame('normal',true).frame)
@@ -132,6 +155,11 @@ try{
     for(const row of frames){
       if(['normal','colour','pixel'].includes(row.kind))assert.equal(row.triangles,normal.triangles)
       assert.deepEqual(row.buffer,normal.buffer)
+      if(checks.includes(row.kind)){
+        assert.equal(row.calls,normal.calls)
+        assert.equal(row.triangles,normal.triangles)
+        if(row.kind==='control')assert.deepEqual(row.pixel,base)
+      }
       if(['structure','pre'].includes(row.kind)){
         assert.deepEqual(row.pixel,base)
         assert.equal(row.calls,normal.calls)
