@@ -27,7 +27,7 @@ export const adjust=(s:string)=>{
   return s.split(/[ ,.!?]+/).every(word=>!word||englishChange.has(word))
 }
 const skipConcern=/^(?:我|我们|先|还)?不(?:求|说|聊|提|需要|讨论)/
-const replace=/改为|改看|换成|换个|改聊|改成|而是|只(想|看|问|要)|(?:^|[,，])(?:更想|重选|换一条)/
+const replace=/改为|改看|改去|改听|改读|改问|换成|换个|改聊|改成|而是|只(想|看|问|要)|(?:^|[,，])(?:更想|重选|换一条)/
 const add=/^还想|^也想|^另外|^还有|^顺便|^接着/
 const offMap=/故宫|博物院|莫高窟|埃及|金字塔|东京|北京天安门|罗马|三星堆|长城|兵马俑|西湖|颐和园|拙政园|敦煌|巴黎|埃菲尔|大英博物馆|长安城复原/
 export function advance(previous:Intent,utterance:string):Intent{
@@ -77,7 +77,7 @@ export function advance(previous:Intent,utterance:string):Intent{
   // into a new tour merely because someone mentions moving away.
   const relative=/(?:^|,)(?:他|她|孩子|儿子|女儿|家人|小孩|我家)/.test(s)
   const leaving=/(?:离开|回到|离开了|远离|留在|不想回|不愿回|远离了)(?:自己的)?(?:老家|家乡|故乡|家里|家)/.test(s)
-  const change=replace.test(s)||/改去|更想|带我|换到|想谈|想说|想聊|想听|想读|思念|思乡|想念|想家|想回家|想起|乡愁|钟声|张继|枫桥|也想/.test(s)
+  const change=replace.test(s)||/更想|带我|换到|想谈|想说|想聊|想听|想读|思念|思乡|想念|想家|想回家|想起|乡愁|钟声|张继|枫桥|也想/.test(s)
   if(!outside&&!denied&&relative&&leaving&&!change&&retained[0]?.subject==='legacy'&&
     goals.length===1&&goals[0].subject==='longing'){
     goals.length=0

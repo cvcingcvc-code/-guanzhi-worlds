@@ -37,7 +37,7 @@ export function context(s:string,old:Context):Context{
   const guest=/外国|外宾|外籍|国际团|国际游客|入境|老外|海外|境外|\b(overseas|international|guests?|visitors?|tourists?)\b/.test(s)
   const curator=/旅行社|文旅|策展|文化公司|产品经理|组团社/.test(s)
   const school=/研学|学校|老师|班级|学生|年级|小学|初中|高中|课堂|同学|师生|\b(classroom|pupils|students?|school)\b/.test(s.replace(/(?:老|小学|中学|大学|一个)同学/g,''))
-  const parent=/亲子|小朋友|(?:孩子|儿子|女儿|小孩|娃).{0,4}(?:跟[着我来]|同行|也来|一同|一起|同去)|\b(?:my|our) (?:children|son|child|daughter|kids?)\b|带.{0,6}(小孩|娃|儿女|闺女|孩子|儿子|女儿)|[跟同和陪].{0,4}(闺女|娃|女儿|孩子|小孩|儿子)|孩子.{0,3}(爱看书|读书|看书)|\b(with my (son|daughter|child)|kids|children)\b/.test(s)
+  const parent=/亲子|小朋友|(?:孩子|儿子|女儿|小孩|娃).{0,4}(?:想知道|想[读听学看做试]|问我|好奇|想了解|跟[着我来]|同行|也来|一同|一起|同去)|\b(?:my|our) (?:children|son|child|daughter|kids?)\b|带.{0,6}(小孩|娃|儿女|闺女|孩子|儿子|女儿)|[跟同和陪].{0,4}(闺女|娃|女儿|孩子|小孩|儿子)|孩子.{0,3}(爱看书|读书|看书)|\b(with my (son|daughter|child)|kids|children)\b/.test(s)
   const audience=guest?'guest':curator?'curator':school?'school':parent?'parent':
     (english||foreign)&&old.audience==='public'?'guest':/独自|普通游客|成年人|自己一个人/.test(s)?'public':old.audience
   return {audience,lang,chosenLanguage}
@@ -66,10 +66,10 @@ const cues:Cue[]=[
   [/池塘|防火|凿池|挖池|水池|[一有个]池水|池子|阁前.{0,7}池|以水制火|阁式/,'architecture','fan.pool'],
   [/文[渊源]阁|仿建/,'architecture','fan.wenyuan'],
   [/露台|筑台|盖楼|建楼|盖房|建台|百金|十户|承霁殿|工匠|斗[拱栱]|檐|老[房屋]|木[头构作建]|古建|建筑|楼阁|屋顶|屋面|梁柱|榫卯|屋瓦|瓦当|木结构|屋脊|柱础|斗供|\b(wooden brackets?|bracket sets?|dougong|roofs?|eaves|timber|architecture|buildings?)\b/,'architecture','terrace'],
-  [/谢[安朗]|谢道韫|谢家.{0,6}诗|作诗|写诗|题诗|仿写|咏雪|照雪梅|盐粒|撒盐|柳絮|白雪|雪.{0,4}(比|像|喻|盐|花)|打比方|比喻|写雪|\b(simile|snow|metaphor)\b/,'language','catkin'],
+  [/谢[安朗]|谢道韫|谢家.{0,6}诗|作诗|写诗|题诗|仿写|(?:吟|咏|描写|形容).{0,8}雪|照雪梅|盐粒|撒盐|柳絮|白雪|雪.{0,4}(比|像|喻|盐|花)|打比方|比喻|写雪|\b(simile|snow|metaphor)\b/,'language','catkin'],
   [/陆羽|茶|汤花|候汤|鱼目.{0,5}连珠|烧水|三沸|煮水|沏水|\b(tea|kettle|brewing|lu yu)\b/,'craft','tea'],
   [/家乡|想.{0,2}(爸妈|妈妈|家人|家乡|亲人|家里|故乡|家了)|思念|故[乡土里]|异乡|想家|乡愁|离别|告别|离家|思乡|游子|乡音|乡情|听.{0,3}钟|钟声|张继|枫桥|寒山寺|听雨桥|夜泊|\b(bells?|homesick(ness)?|hometown|farewell|longing)\b/,'longing','bell'],
-  [/乌篷|访戴|王子猷|王徽之|戴安道|行舟|掌[舵橹]|[划坐乘摇小一]船|坐.{0,2}船|泛舟|坐.{0,2}舟|船上|摇橹|渡口|半途|达到目的|终点|目的地.{0,5}意义|没.{0,4}走到|白走|无功而返|放弃|坚持.{0,4}(吗|么|去|算)|前进|去留|止步|乘兴|兴尽|值得.{0,2}走|\b(boats?|sail\w*|journey|wang ziyou)\b/,'journey','boat'],
+  [/乌篷|访戴|王子猷|王徽之|戴安道|(?:雪夜|风雪|大雪|雪天|雪中|雪后|乘船|乘兴).{0,6}(?:访|探|拜|寻)|(?:拜访|探望|访友|寻访).{0,8}(?:风雪|雪夜|雪天|雪中)|行舟|掌[舵橹]|[划坐乘摇小一]船|坐.{0,2}船|泛舟|坐.{0,2}舟|船上|摇橹|渡口|半途|达到目的|终点|目的地.{0,5}意义|没.{0,4}走到|白走|无功而返|放弃|坚持.{0,4}(吗|么|去|算)|前进|去留|止步|乘兴|兴尽|值得.{0,2}走|\b(boats?|sail\w*|journey|wang ziyou)\b/,'journey','boat'],
   [/运河|通济渠|挖渠|开渠|漕运|纤夫|板渚|隋炀帝|劳作|工程|徭役|挖河|渠工|\bcanals?\b/,'labor','canal'],
   [/漂母|韩信|一饭|滴水之恩|漂洗.{0,9}(妇|母).{0,9}(饭|食)|一餐之恩|感恩|报答|感激|报恩|恩惠|雪中送炭|还.{0,5}人情|感念|感谢|回报|\b(gratitude|kindness)\b/,'gratitude','rice'],
   [/编目|目录|拓片|碑目|碑帖|拓本|题签|钱大昕|著录|整理.{0,4}(书|资料)|书目/,'library','fan.sort'],
@@ -93,8 +93,8 @@ export function refused(s:string){
   if(pressure(s))return false
   // Disliking the role of successor describes the situation. Refusing the
   // topic itself is a request to take that theme off the itinerary.
-  if(/(?:不想|不愿|不肯|不乐意|不要|不爱|不原意|不打算)(?:意|再|让.{0,4}|来|回去|继续|以后|给我|以后再|现在|将来|去|做|当|来我家){0,3}(?:继承|接手|接.{0,2}班|接管|做.{0,3}生意|管.{0,5}公司|当.{0,4}继承人|接.{0,6}家业)/.test(s))return false
-  return /^(?!.*(?:没.{0,5}走到|没人|无人|不知道|没熬|没做成|没能|没到|没达))(?:(?:我|我们|今天|这次|现在|这回|咱|请|先|暂时|并|其实|暂且|还是|也|就|可以|咱们|希望|暂|已经|倒是|真的|不如|再|最好|你|麻烦|可){0,5})(?:不要|不需要|不再|不想|不考虑|不谈|不关心|不愿|不去|不听|不看|不用|不讲|不聊|不读|不打算|不讨论|别|拒绝|无需|跳过|略过|避开|排除|不感兴趣|不是|比起|除了|stop |no |not |skip |without |(?:i|we)(?: am| are|['’]m|['’]re)? (?:don['’]t|do not|would rather not|not) )|不[要能]跟我谈|不要提|不再谈|放一边|放下不谈|先[搁放]着|就免了|暂时算了|不要了|别讲了|不必了|没兴趣|先不谈/.test(s)
+  if(/(?:不想|不愿|不肯|不乐意|不要|不爱|不原意|不打算|不准备|没打算|没准备|不计划)(?:回来|意|再|让.{0,4}|来|回去|继续|以后|给我|以后再|现在|将来|去|做|当|来我家){0,3}(?:继承|接手|接.{0,2}班|接管|做.{0,3}生意|管.{0,5}公司|当.{0,4}继承人|接.{0,6}家业)/.test(s))return false
+  return /^(?!.*(?:没.{0,5}走到|没人|无人|不知道|没熬|没做成|没能|没到|没达))(?:(?:我|我们|今天|这次|现在|这回|咱|请|先|暂时|并|其实|暂且|还是|也|就|可以|咱们|希望|暂|已经|倒是|真的|不如|再|最好|你|麻烦|可){0,5})(?:不要|不需要|不再|不想|不考虑|不谈|不关心|不愿|不去|不听|不看|不用|不讲|不聊|不读|不打算|不准备|没打算|没准备|不计划|不讨论|别|拒绝|无需|跳过|略过|避开|排除|不感兴趣|不是|比起|除了|stop |no |not |skip |without |(?:i|we)(?: am| are|['’]m|['’]re)? (?:don['’]t|do not|would rather not|not) )|不[要能]跟我谈|不要提|不再谈|放一边|放下不谈|先[搁放]着|就免了|暂时算了|不要了|别讲了|不必了|没兴趣|先不谈/.test(s)
 }
 export function parts(s:string){
   return s.replace(/(?:而是|只想|只要|就想|更想|其实想|另外|还有一个|还想|顺便|顺带|不过|但是|然后|改成|改为|换成|接下来|再去|先不谈|暂不|只问|改看|只看|就看|不必|再说|以及|之后|回头再|我想|也想|希望能|第一步|第二步|[，。；,.;!！?？\n、])/g,m=>{

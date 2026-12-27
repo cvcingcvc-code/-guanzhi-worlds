@@ -208,3 +208,14 @@
 | 小横屏、画卷 | [早期试转](../evidence/walk/140-turn.jpg) | [568 宽](../evidence/walk/140-short.jpg) · [画卷实图](../evidence/walk/140-paper.jpg)。画卷沿用方位和文字，无三维肢体 |
 
 首轮试转角度过大，伞面出画且只能看背影。试转图与小横屏窗口不同，仅供过程复核。收窄到 1.36 弧度，分两次抬脚，移回视线。近处仍能看见两位居民共用的圆厚领巾，遮住了交领的折线。后续看不同天气、服饰与人物身份的区分度。
+
+### 第 141 轮 · 解释访客在问什么
+
+| 场景 | 修改前 | 修改后 |
+|---|---|---|
+| 说完接班问题，补充孩子要离开家乡 | [误判为乡愁](../evidence/walk/141-legacy.jpg) | [优先问是否给孩子选择空间](../evidence/walk/141-choose.jpg)，保留另外四种读法 |
+| 英文问寄存 | [推荐藏书](../evidence/walk/141-luggage.jpg) | [说明信息范围和核实渠道](../evidence/walk/141-visit.jpg)。有故事和订票两个需求时[只引向有出处的部分](../evidence/walk/141-ticket.jpg) |
+| 已到门前又折返 | [资料外](../evidence/walk/141-depart.jpg) | [先问去留](../evidence/walk/141-arrive.jpg)，自己确认再看出处 |
+| 书店倒闭后重新出发 | [桌面泛问](../evidence/walk/141-oldpc.jpg) | [同机位给出类比并说明局限](../evidence/walk/141-restart.jpg) |
+
+[两项要求](../evidence/walk/141-dual.jpg)中，主线进入雪夜，另一个明确点过的主题标成「你也提到」。[换英文仍是家庭同行](../evidence/walk/141-parent.jpg)。[改问茶事](../evidence/walk/141-switch.jpg)后已排除方向从备选中消失。

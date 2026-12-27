@@ -26,6 +26,11 @@ export const pressure=(s:string)=>/不(?:想|会|愿意?|要|该|能).{0,7}(?:�
 // Separate intergenerational stakes from merely mentioning a relative.
 // A child accompanying the player to a poem, or homework handed in,
 // should not create a family journey.
+function relativeTakingOver(s:string){
+  // A named relative returning to take responsibility is a common
+  // ellipsis for succession. Passing a concrete object is not.
+  return family.test(s)&&/(?:不愿意?|不肯|没打算|不打算|不准备|想|拒绝|不想|没能).{0,4}(?:回来|回家|回乡|回去|返乡)(?:接手|接管|掌管)(?:了|吗|啊|呢|吧|的事|$|[,.!?])/.test(s)
+}
 function legacyGift(s:string){
   if(!family.test(s))return false
   // The relative is the recipient. Do not mistake a child's memory or
@@ -38,7 +43,8 @@ function legacyGift(s:string){
   return generation.test(s)&&(/礼物|留(?:点|些|下).{0,3}(什么|哪些|哪样)/.test(s))
 }
 export function familyConcern(s:string){
-  if(inherit.test(s)||handover.test(s)||passToFamily.test(s)||legacyGift(s))return true
+  if(inherit.test(s)||handover.test(s)||passToFamily.test(s)||legacyGift(s)||relativeTakingOver(s))return true
+  if(livelihood.test(s)&&/(?:钥匙|招牌|印章|账本|衣钵|摊子|担子).{0,6}(?:谁来接|交给谁|交到谁|无人接|没人接|没处交|没地方交|交不出去|没人管)/.test(s))return true
   if(business.test(s)&&choice.test(s)||(family.test(s)||/家里/.test(s))&&livelihood.test(s)&&conflict.test(s))return true
   if(family.test(s)&&effort.test(s)&&(generation.test(s)||awareness.test(s)))return true
   return kin.test(s)&&(trade.test(s)||/\b(?:appreciate|understand|recognize|remember)\b/.test(s)&&effort.test(s))

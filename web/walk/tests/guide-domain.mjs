@@ -37,6 +37,13 @@ for(const [subject,[name,place]] of Object.entries(fixture)){
   }
 }
 for(const [topic,...turns] of [
+  ['legacy','这间老铺的招牌还能交给谁'],
+  ['legacy','孙子说他没打算回乡接管'],
+  ['legacy','我不准备回来接班了'],
+  ['craft','不计划看藏书，改读茶经'],
+  ['architecture','今天没打算逛天一阁，想看大殿的柱础'],
+  ['language','我们不准备去饮茶了，改去咏漫天大雪'],
+  ['journey','雪后访友，先听说书人的那一段'],
   ['legacy','我父亲的事业谁来接班','他离开了家乡'],
   ['longing','父亲没找到接班人','现在只想说离开家乡的思念'],
   ['longing','女儿不想接班','她在外地想念母亲'],
@@ -56,6 +63,9 @@ for(const [topic,...turns] of [
 ]){
   const s=interpret(turns)
   rows.push({name:turns.join(' / '),ok:s.topic===topic,expect:topic,actual:s.topic})
+}
+for(const s of ['孩子不想回来接手这项作业','母亲把家里的钥匙落在门口','老师想让女儿回家接手拍摄任务','寒山寺寄存行李','我忘带公司钥匙了']){
+  rows.push({name:s,ok:interpret([s]).topic!=='legacy'})
 }
 for(const word of ['一点','些','短','briefly ','一点点','请给我','给我','一','改用']){
   const full=('短'+word.repeat(240)).slice(0,238)+'茶'
