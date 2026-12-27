@@ -63,6 +63,7 @@
     "tea-lens:walk": "node walk/tests/tea-lens.mjs",
     "tea-note:walk": "node walk/tests/tea-save.mjs && node walk/tests/tea-note.mjs",
     "tea-table:walk": "node walk/tests/tea-table.mjs",
+    "footer:walk": "node walk/tests/footer-touch.mjs",
     "touch:walk": "node walk/tests/after-pan.mjs && node walk/tests/hud-gesture.mjs",
     "canopy:walk": "node walk/tests/umbrella-ray.mjs && node walk/tests/pair-proof.mjs && node walk/tests/umbrella-view.mjs",
     "table-page:walk": "node walk/tests/meal-page.mjs",

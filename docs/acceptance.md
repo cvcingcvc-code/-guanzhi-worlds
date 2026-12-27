@@ -357,3 +357,9 @@
 - [制笺资源第一次 503](../evidence/walk/150-late.json)能[回行记](../evidence/walk/150-small-table.jpg)再试，[桌面物件资源 503](../evidence/walk/150-fallback.json)或[在京华查看](../evidence/walk/150-snow.json)走标注的平面图。[另一页改了摆法](../evidence/walk/150-tabs.json)自动返回更新的行记。保留两个预期 503 记录。七组制笺检查共 121 帧，无操作区越界或遮挡。复查用 `cd web && ALL=1 npm run table-page:walk`。
 
 最终 10 组通过。另三组由空行记实际摆碗、去茶寮、分茶、回读和替换，再生成与另存英文笺。[390 触屏](../evidence/walk/150-phone.json)的[实际制笺](../evidence/walk/150-real.jpg)、[1280 桌面](../evidence/walk/150-desk.json)的[实际制笺](../evidence/walk/150-wide.jpg)、[360 禁存](../evidence/walk/150-session.json)。这三组没有预填选择。浏览器保存下载成功不表示所有手机都能直接写入相册。复查用 `cd web && EXPORT=1 node walk/tests/one-table.mjs`。
+
+## 第 151 轮 · 矮窗口与最小手机底栏
+
+3、5、6、18、19。首个新脚本误把上船处当成水驿碑，在乌篷渡等待错误的靠岸状态而超时。按船当前真实码头修正，再复现[轻量电脑模式 4 次断行](../evidence/walk/151-old.json)和[三维手机模式 2 次按钮偏小](../evidence/walk/151-small.json)。第一次修订四组通过，但没有检查到贴边，增加相邻操作区间距断言后再测。
+
+最后 6/6 组。轻量[鼠标](../evidence/walk/151-bdesk.json)和[触屏](../evidence/walk/151-btap.json) 58 帧，三维[鼠标](../evidence/walk/151-bwide.json)和[触屏](../evidence/walk/151-bnear.json) 22 帧。实际开故事、关故事、登舟、启航和停舟。三维另外切步行和舟中视角。80 帧无操作区越界、重叠、文字换行或目标不足 44 像素。另查顶栏 [6 次拖动后触摸](../evidence/walk/151-touch.json)与滑出、长按等负例。复跑见 `cd web && npm run footer:walk`。均为 Chromium。

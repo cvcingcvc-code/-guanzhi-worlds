@@ -359,7 +359,6 @@ details a svg{width:15px}
 @media(max-width:342px){
   .world-select img,#head nav #book i,.world-select small{display:none}
   #book{min-width:43px}
-  .quick .circle{width:41px;height:41px}
   .toggles{grid-template-columns:1fr}
 }
 @media(max-height:540px){
@@ -368,7 +367,7 @@ details a svg{width:15px}
   #tips,.flat-content p,.flat-content small{display:none}
   #stick{width:91px}
   .quick{margin-bottom:0}
-  .quick #act{width:69px;height:69px}
+  @media(max-width:876px),(pointer:coarse){.quick #act{width:69px;height:69px}}
   .beacon.near .stalk{height:15px}
   .beacon.near .stalk:after{transform:translate(-2px,13px) rotate(45deg)}
   .beacon.near .flag{padding-block:4px;line-height:1.25;gap:6px;margin-bottom:5px}
@@ -416,7 +415,7 @@ details a svg{width:15px}
   #game.sailing[data-view=map] .flat-content small,#game.sailing[data-view=map] .flat-content p{visibility:hidden}
 }
 @media(max-width:390px){:is(#board,#perform){width:50px;height:50px}.quick{gap:8px}}
-@media(max-width:359px){:is(#board,#perform){position:absolute;right:4px;bottom:85px}}
+@media(max-width:359px){:is(#board,#perform){position:absolute;right:4px;bottom:91px}}
 @media(max-height:540px){
   #voyage{top:calc(var(--top) + 53px)}
   .sailing #route{top:calc(var(--top) + 54px);height:38px}
