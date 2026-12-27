@@ -146,6 +146,8 @@
     "reprint:walk": "node walk/tests/reprint.mjs && node walk/tests/card-storage.mjs",
     "journey:walk": "node walk/tests/journey.mjs",
     "inspect:walk": "node walk/tests/inspect.mjs",
+    "audit:walk": "node walk/tools/attest.mjs",
+    "test:audit": "node walk/tests/attest.mjs",
     "test:kit": "node walk/tests/kit.mjs",
     "kit:walk": "npm run build:walk && node walk/tools/kit.mjs",
     "preview:walk": "node walk/tools/serve.mjs"
