@@ -483,3 +483,7 @@
 [原站位](../evidence/walk/180-before.jpg)的竹篙穿过脸，招呼落在手上。临柳的第二个位置又挡住视线。从两种宽度的十五张近岸视图选在船尾斜前方停步。[移步后](../evidence/walk/180-after.jpg)能同时看见手、竹篓、船板。标记锚定于船夫，先给笠沿和手让位。相机在谈话时给纸面留空间，不移动脚下存档。核过[窄手机](../evidence/walk/180-small.jpg)、[平板](../evidence/walk/180-rotate.jpg)、[大屏](../evidence/walk/180-wide.jpg)。
 
 横持 568×320 从[挤住手](../evidence/walk/180-brim.jpg)换成[左右分开](../evidence/walk/180-side.jpg)。440×320 [展开时盖住画面](../evidence/walk/180-low-before.jpg)，现让[中段单独滚动](../evidence/walk/180-low.jpg)，保留姓名、身份、语言、道别和去茶寮。极窄横屏阅读仍须滚动。另看[中文](../evidence/walk/180-source.jpg)、[英文](../evidence/walk/180-desk.jpg)和[画外已无故事选择时的招呼](../evidence/walk/180-call.jpg)。
+
+### 第 181 轮 · 横过来，再转回去
+
+同一帧的轮廓、伞骨和瓦垄都要对得上。[江南之前](../evidence/walk/181-before.jpg)与[之后](../evidence/walk/181-after.jpg)、[京华之前](../evidence/walk/181-palace-before.jpg)与[之后](../evidence/walk/181-palace.jpg)原始画布摘要一致。再看[手机横向](../evidence/walk/181-side.jpg)、[平板](../evidence/walk/181-tablet.jpg)、[转回竖向](../evidence/walk/181-return.jpg)、[高像素密度](../evidence/walk/181-high.jpg)。缩小后的 JPEG 仅供查构图。专测固定 2D 字纹写入方式，另在普通发布构建试提环、看船夫、短屏靠近和三档画质，未见闪回上一个尺寸或裁掉操作位。

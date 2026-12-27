@@ -59,6 +59,8 @@
     "weather:walk": "node walk/tests/weather.mjs",
     "relight:walk": "node walk/tests/relight.mjs",
     "hour:walk": "node walk/tests/hour.mjs",
+    "surface:walk": "node walk/tests/surface.mjs",
+    "first-turn:walk": "node walk/tests/first-turn.mjs",
     "quality:walk": "node walk/tests/quality.mjs",
     "stream:walk": "node walk/tests/model-stream.mjs && node walk/tests/stream.mjs",
     "keeper:walk": "node walk/tests/keeper.mjs",

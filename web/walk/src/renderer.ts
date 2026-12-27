@@ -269,21 +269,28 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       hour=h;lastMirror=-1;frozenMirror=''
     }
     setQuality(quality)
+    let needsSize=true
     function resolution(full=false){
+      needsSize=false
       currentPixel=motionPixels(quality,small,width,height,devicePixelRatio,full?1:ratio,!full&&overloaded)
-      if(renderer.getPixelRatio()!==currentPixel)renderer.setPixelRatio(currentPixel)
-      if(canvas.width!==Math.floor(width*currentPixel)||canvas.height!==Math.floor(height*currentPixel))
-        renderer.setSize(width,height,false)
+      // A pixel-ratio change also resizes the surface. When the logical
+      // size changes too, never allocate the previous orientation at the
+      // new scale in between the two sizes.
+      if(renderer.getPixelRatio()!==currentPixel||canvas.width!==Math.floor(width*currentPixel)||canvas.height!==Math.floor(height*currentPixel))
+        renderer.setDrawingBufferSize(width,height,currentPixel)
       flakes.material.uniforms.scale.value=height*currentPixel/680
     }
-    function resize(){
-      frozenMirror=''
+    function sizeCamera(){
+      needsSize=true;frozenMirror=''
       width=Math.max(1,canvas.clientWidth);height=Math.max(1,canvas.clientHeight)
       camera.aspect=width/height;camera.fov=width/height<.78?67:59
-      camera.updateProjectionMatrix();resolution()
+      camera.updateProjectionMatrix()
       lastMirror=-1;restored=false
     }
-    resize()
+    function resize(){sizeCamera();resolution()}
+    // Select the real first pass (standing, walking or a restored
+    // composition) before allocating the canvas, including after rotation.
+    sizeCamera()
     let lamp:ReturnType<typeof doorway>|undefined
     const draw=(w:Walker,dt:number,still=false,v?:Skiff,pier:Pier='boat',movement:boolean|'hold'=false,episode?:PassageNote,conversation:boolean|'punt'=false,gesture?:Gesture)=>{
       release()
@@ -293,7 +300,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       // Reuse the active pass until the regular render loop resumes.
       const hold=movement==='hold',moving=hold?wasMoving:movement
       const started=still?performance.now():0
-      if(width!==canvas.clientWidth||height!==canvas.clientHeight)resize()
+      if(width!==canvas.clientWidth||height!==canvas.clientHeight)sizeCamera()
       // In landscape the reply is at the right. Shift the projection,
       // keeping both feet and the same camera position in the world.
       const sideReply=conversation&&width>=960&&height>520&&width>=1.25*height
@@ -329,22 +336,22 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
           // Require consecutive slow movement frames. Loading a new
           // world or standing still in a heavy view cannot trigger this.
           ratio=Math.min(ratio,quality==='smooth'?.5:.575)
-          overloaded=low=true
-          resolution()
+          overloaded=low=needsSize=true
         }
         if(++frame%55===0){
-          if(slow>22&&ratio>.54){ratio=Math.max(.53,ratio-.16);resolution()}
-          else if(fast>47&&ratio<1){overloaded=false;ratio=Math.min(1,ratio+.07);resolution()}
+          if(slow>22&&ratio>.54){ratio=Math.max(.53,ratio-.16);needsSize=true}
+          else if(fast>47&&ratio<1){overloaded=false;ratio=Math.min(1,ratio+.07);needsSize=true}
           low=ratio<.74||quality==='smooth';fast=slow=0
         }
       }
       // Movement may temporarily lower resolution on slower devices. Never leave a
       // settled composition at the walking resolution just because snow is falling.
       idle=hold||moving?0:idle+dt
-      if(moving&&(restored||!wasMoving&&ratio<1)){restored=false;resolution()}
+      if(moving&&(restored||!wasMoving&&ratio<1)){restored=false;needsSize=true}
       if(!hold&&!moving&&!restored&&ratio<1&&(reduced.matches||idle>=.64||w.arrived?.id==='street-call')){
-        restored=true;resolution(true);lastMirror=-1
+        restored=needsSize=true;lastMirror=-1
       }
+      if(needsSize)resolution(restored)
       wasMoving=moving
       const scale0=lensScale
       lensScale=reduced.matches||!dt?targetScale:blend(lensScale,targetScale,15,dt)
@@ -740,7 +747,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       const hinge=doorHinge
       let refresh=true
       function aim(top:number,bottom:number){
-        if(width!==canvas.clientWidth||height!==canvas.clientHeight)resize()
+        if(width!==canvas.clientWidth||height!==canvas.clientHeight)sizeCamera()
         resolution(true);restored=true;refresh=true
         const available=Math.max(74,height-top-bottom)
         const span=Math.min(available*.78,width*.96)
@@ -788,7 +795,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       lens.table.visible=false;stage.add(lens.table)
       let refresh=true,last=''
       function aim(above:number,below:number){
-        if(width!==canvas.clientWidth||height!==canvas.clientHeight)resize()
+        if(width!==canvas.clientWidth||height!==canvas.clientHeight)sizeCamera()
         const framing=[width,height,above,below].join('/')
         if(framing!==last){refresh=true;last=framing;resolution(true);restored=true}
         return lens.aim(width,height,above,below)
