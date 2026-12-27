@@ -26,6 +26,7 @@ const normalized=t=>t.replace(/<pb:[^>]+>/g,'').normalize('NFKC').replace(/[^\p{
   .replace(/產/g,'产').replace(/宮/g,'宫').replace(/恥/g,'耻').replace(/臺/g,'台').replace(/雖/g,'虽')
   .replace(/復/g,'复').replace(/過/g,'过').replace(/無/g,'无').replace(/鹽/g,'盐').replace(/擬/g,'拟').replace(/栁/g,'柳').replace(/風/g,'风').replace(/騰/g,'腾').replace(/華/g,'华')
   .replace(/齊/g,'齐').replace(/稱/g,'称').replace(/當/g,'当').replace(/傷/g,'伤').replace(/屬/g,'属')
+  .replace(/諸/g,'诸').replace(/盌/g,'碗').replace(/餑/g,'饽').replace(/湯/g,'汤')
   .replace(/願/g,'愿').replace(/沒/g,'没').replace(/贖/g,'赎')
 let lines=0
 assert(!stories.catkin.links.includes(mountainReading.passage))

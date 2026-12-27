@@ -1,5 +1,6 @@
 import {icon} from './icons'
 import {studyNames,studyQuotes,type ObjectStudy,type ModelViewer,type Brew} from './practice'
+import {pourTea} from './pour-tea'
 import {paperView} from './paper'
 
 export function workshop(id:ObjectStudy){
@@ -23,7 +24,7 @@ export function workshop(id:ObjectStudy){
         </div>`}
       <div class="result" role="status" aria-live="polite"></div>
       <div class="hands">
-        ${tea?tool('scoop',icon('tea')+'<span>舀一瓢水</span>',true):
+        ${tea?tool('scoop',icon('tea')+'<span>舀一瓢水</span>',true)+tool('divide','分三盏',true):
           tool('hit',icon('audio')+'<span>击一次缶</span>',true)+
           tool('zhao','赵王')+tool('qin','秦王')}
       </div>
@@ -48,6 +49,7 @@ export function practise(parent:HTMLElement,id:ObjectStudy,flat:boolean,cb:Callb
   const result=get('.result'),line=get('.inscription')
   const tea=id==='tea'
   let paused=false,viewer:ModelViewer|undefined,level=1,complete=false,hit=false,first='',wrong=false
+  let table:ReturnType<typeof pourTea>|undefined
   let contact=0,brew:Brew='water'
   const touch=matchMedia('(pointer:coarse)')
   const label=()=>{
@@ -84,6 +86,8 @@ export function practise(parent:HTMLElement,id:ObjectStudy,flat:boolean,cb:Callb
     board.dataset.level=String(level)
     board.dataset.brew=brew
     const finish=get('.studio-nav [data-do]')
+    tool('divide').hidden=brew!=='froth'
+    tool('scoop').className=brew==='froth'?'secondary':'primary'
     const serve=brew==='froth'&&!flat&&cb.atCounter()
     finish.dataset.do=serve?'tea-host':'close'
     finish.textContent=serve?'近看奉茶':'回到游境'
@@ -168,13 +172,21 @@ export function practise(parent:HTMLElement,id:ObjectStudy,flat:boolean,cb:Callb
       tell('轮到赵国御史记事。先敲一下陶缶。')
     }
   }
-  const act=()=>{if(!paused)(tea?scoop:strike)()}
+  function divide(){
+    if(brew!=='froth'||!tea||table)return
+    table=pourTea({
+      board,signal,getView:()=>viewer,atCounter:()=>!flat&&cb.atCounter(),
+      back:()=>{table=undefined;paintWater();label()}
+    })
+  }
+  const act=()=>{if(!paused&&!table)(tea?scoop:strike)()}
   board.addEventListener('click',e=>{
-    if(paused||!(e.target instanceof Element))return
+    if(paused||table||!(e.target instanceof Element))return
     const item=e.target.closest<HTMLButtonElement>('[data-tool]')
     if(!item||item.disabled)return
     const k=item.dataset.tool
-    if(k==='again')reset()
+    if(k==='divide')divide()
+    else if(k==='again')reset()
     else if(k==='scoop'||k==='hit')act()
     else if(k==='heat'||k==='cool')heat(k==='heat'?1:-1)
     else if(k==='qin'||k==='zhao')choose(k)
@@ -183,13 +195,13 @@ export function practise(parent:HTMLElement,id:ObjectStudy,flat:boolean,cb:Callb
   // assistive clicks (detail 0) remain available even immediately after a drag.
   let drag:{pointer:number;x:number;y:number}|undefined,moved=false
   surface.addEventListener('pointerdown',e=>{
-    if(paused||e.button!==0||drag)return
+    if(paused||table||e.button!==0||drag)return
     drag={pointer:e.pointerId,x:e.clientX,y:e.clientY}
     moved=false
     surface.setPointerCapture(e.pointerId)
   },{signal})
   surface.addEventListener('pointermove',e=>{
-    if(paused||drag?.pointer!==e.pointerId)return
+    if(paused||table||drag?.pointer!==e.pointerId)return
     const dx=e.clientX-drag.x,dy=e.clientY-drag.y
     if(!moved&&Math.hypot(dx,dy)<6)return
     moved=true
@@ -200,7 +212,7 @@ export function practise(parent:HTMLElement,id:ObjectStudy,flat:boolean,cb:Callb
   for(const type of ['pointerup','pointercancel','lostpointercapture'] as const)surface.addEventListener(type,release,{signal})
   surface.addEventListener('click',e=>{if(!moved||e.detail===0)act()},{signal})
   surface.addEventListener('keydown',e=>{
-    if(paused||!viewer||!e.key.startsWith('Arrow'))return
+    if(paused||table||!viewer||!e.key.startsWith('Arrow'))return
     e.preventDefault()
     viewer.aim(e.key==='ArrowLeft'?-.2:e.key==='ArrowRight'?.2:0,e.key==='ArrowUp'?.11:e.key==='ArrowDown'?-.11:0)
   },{signal})
@@ -209,6 +221,7 @@ export function practise(parent:HTMLElement,id:ObjectStudy,flat:boolean,cb:Callb
     viewer?.dispose();viewer=undefined
     board.dataset.mode='paper'
     canvas.hidden=true;paper.hidden=false
+    if(table){table.redraw();return}
     paper.innerHTML=paperView(id,level,brew)
     label()
   }
@@ -220,13 +233,15 @@ export function practise(parent:HTMLElement,id:ObjectStudy,flat:boolean,cb:Callb
     if(tea)viewer.phase(level,brew)
     if(paused)viewer.pause(true)
     board.dataset.mode='3d'
-    label()
+    if(table)table.redraw()
+    else label()
   }).catch(fallback)
   return {
     dispose(){ctrl.abort()},
     pause(value:boolean){
       paused=value
       if(paused){drag=undefined;moved=true}
+      table?.pause(value)
       viewer?.pause(value)
     }
   }

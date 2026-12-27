@@ -8,6 +8,7 @@ import {
 } from 'three'
 import type {ObjectStudy, ModelViewer} from './practice'
 import {clamp, TAU} from './places'
+import {teaService} from './tea-service'
 import {seeded} from './kit'
 
 type XYZ=[number,number,number]
@@ -368,6 +369,7 @@ export function specimen(canvas:HTMLCanvasElement,id:ObjectStudy,signal:AbortSig
   }
   try{
     const update=tea?cauldron(g):vessel(g)
+    let service:ReturnType<typeof teaService>|undefined,flowing=false
     function size(){
       const x=Math.max(1,canvas.clientWidth),y=Math.max(1,canvas.clientHeight)
       if(x===w&&y===h)return
@@ -376,9 +378,14 @@ export function specimen(canvas:HTMLCanvasElement,id:ObjectStudy,signal:AbortSig
       renderer.setPixelRatio(px);renderer.setSize(x,y,false)
       camera.aspect=x/y;camera.updateProjectionMatrix()
     }
-    function paint(){
+    function paint(dt=0){
       if(dead||signal.aborted)return
       size()
+      if(service?.root.visible){
+        flowing=service.paint(camera,dt,reduced.matches)
+        renderer.render(scene,camera)
+        return
+      }
       const distance=Math.max(tea?4.41:4.15,(tea?5.41:5.03)/camera.aspect)
       camera.position.set(0,distance*Math.sin(pitch),distance*Math.cos(pitch))
       camera.lookAt(0,tea?.021:-.013,0)
@@ -402,8 +409,8 @@ export function specimen(canvas:HTMLCanvasElement,id:ObjectStudy,signal:AbortSig
       const dt=last?Math.min(.22,(ms-last)*.001):.016
       last=ms
       if(!reduced.matches){time+=dt;action+=dt}
-      try{paint()}catch{interrupted();return}
-      if(!reduced.matches&&(tea||action<1.83))again()
+      try{paint(dt)}catch{interrupted();return}
+      if(!reduced.matches&&(service?.root.visible?flowing:tea||action<1.83))again()
     }
     const refresh=()=>{last=0;again()}
     canvas.addEventListener('webglcontextlost',interrupted,{signal})
@@ -413,6 +420,18 @@ export function specimen(canvas:HTMLCanvasElement,id:ObjectStudy,signal:AbortSig
     paint();again()
     return {
       dispose,
+      table(frame){
+        if(!tea||dead)return
+        try{
+          if(frame){
+            if(!service){service=teaService();scene.add(service.root)}
+            service.set(frame)
+          }
+          g.visible=!frame
+          if(service)service.root.visible=!!frame
+          refresh()
+        }catch{interrupted()}
+      },
       phase(v,brew){
         level=v;stage=brew==='froth'?2:brew==='tea'?1:0
         action=9;pour=false

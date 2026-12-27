@@ -1963,3 +1963,45 @@ details a svg{width:15px}
   #ear header small{font-size:12px}
   #ear h2{font-size:16px}
 }
+
+/* Six scoops on the same tray. Controls remain usable with the model hidden. */
+.studio[data-brew=froth] .hands .primary{flex:1.25}
+.studio[data-brew=froth] .hands .secondary{padding-inline:9px}
+.studio[data-serving] .artifact,.studio[data-serving] .artifact:active{cursor:pointer}
+.studio[data-serving=pour] .artifact:active{cursor:grabbing}
+.serving .practice-head{margin:0}
+.serving .practice-head h2{margin-right:auto!important}
+.serving .again{min-width:44px;min-height:44px;padding:0 5px}
+.serving .studio-nav button.plain{min-height:44px}
+.tea-turn{margin:6px 0 12px;color:#72421e;font-size:16px;line-height:1.55}
+.cup-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.cup-list button{padding:10px 0 8px;display:grid;align-content:center;gap:2px;border:1px solid #c7ac7c;border-radius:7px;background:#fbf6e9;color:#183d36;line-height:1.33}
+.cup-list b{font:700 18px/1.4 var(--serif);letter-spacing:.1em}
+.cup-list span,.cup-list small{font-size:14px;color:#78512d}
+.cup-list [data-full=true]{background:#e5ddcc}
+.cup-list [aria-pressed=true]{background:#17453c;color:#fff7e4}
+.cup-list [aria-pressed=true] :is(span,small){color:#f9dca9}
+.tea-reading{margin-top:12px;font-size:16px;line-height:1.64;color:#173d34;min-height:3.28em}
+.tea-reading p{display:inline}
+.tea-reading a{font-size:14px;color:#793814;text-decoration:underline;text-underline-offset:3px}
+.serving .explain{margin:6px 0 10px}
+.serving .studio-nav{padding-top:8px;margin:0}
+@media(max-width:374px){
+  .cup-list{gap:6px}
+  .cup-list b,.tea-turn{font-size:16px}
+  .tea-reading{font-size:15px}
+  .serving .practice-head{gap:5px}
+}
+@media(max-height:785px){
+  .tea-turn,.tea-reading{font-size:15px;margin:3px 0 7px}
+  .cup-list button{padding-block:5px;gap:0}
+  .serving .explain{margin:5px 0 7px}
+}
+@media(max-height:550px) and (min-width:610px){
+  .serving{padding-block:5px}
+  .serving .studio-nav{padding-top:4px}
+  .serving .again{padding:0}
+  .tea-reading,.tea-turn{font-size:14px;margin:3px 0}
+  .cup-list b{font-size:17px}
+  .serving .explain{font-size:12px;margin:3px 0}
+}

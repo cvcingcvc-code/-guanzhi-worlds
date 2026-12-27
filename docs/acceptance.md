@@ -156,3 +156,9 @@
 构建、232 帧[人物与家具间距](../evidence/walk/121-fit.json)、九机位、茶寮寻路与重读、第一视角切换、三维与轻量的茶和缶、入口六组、七机位着色切换和程序释放通过。触屏模拟 360×740、390×844、844×390 和鼠标 1280×800，均实操至上茶、放大、切回、重读、步行。[位置](../evidence/walk/121-touch.json)按实际行记检查。京华重读和游览图不出现现场奉茶。开杯情节没有改动旧章数和二沸研习条件。移动端均为 Chromium 模拟。
 
 复查时在 `web` 下运行 `npm run keeper:walk`、`SAMPLES=7 npm run tea-lens:walk`、`REVIEW=1 npm run serve-tea:walk`。横持可加 `SIZE=844x390 MOTION=1`。此前标签回看时移位 7 px 和切换视角后读屏值未更新，均由脚本发现并改回同坐标及有效状态。室内着色第一稿误绑定场景切换参数，已限定为实际使用的灯区、光色、深度和纹理，沿用原七机位检查。
+
+### R122 · 分盏
+
+- [先分再读](../evidence/walk/122-uneven.jpg)与[另一种分法](../evidence/walk/122-even.jpg)可复做。枚举 729 种六次投向，合法完成 90 种、19 种汤花分布，其中 12 种次序可分匀。没有按先给谁评分。固定原文核对 10 篇、12 个出处定位、201 行，含 9 段研习引句。[新增校勘](cultural-audit.md)。
+- 触屏模拟与鼠标测试，从炉边完成添火、舀水、下茶、止沸，试拖动、取消、键盘、换盏、拒绝溢满、退一勺、重分、先敬三人、回锅边和奉茶。[十尺寸和三种附加尺寸](../evidence/walk/122-layout.json)连续变换后六勺保留，复查 [844 横屏](../evidence/walk/122-cancel.json)和 390 高像素比，桌面第三勺时强制[器物图形中断](../evidence/walk/122-recovery.json)，切换为轻量图后分完。游戏构建和类型检查、旧三维及轻量器物、跨境回读、六组入口回归通过。[重复操作计数与首绘限制](performance.md)。
+- 复跑 `npm run tea-table:walk`、`MOTION=1 npm run share-tea:walk` 和 `LOSS=1 SIZE=1280x800 npm run share-tea:walk`。此轮只在当前操作呈现首盏选择，持久保存另行验证。

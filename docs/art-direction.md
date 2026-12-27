@@ -57,3 +57,9 @@
 - [初稿](../evidence/walk/121-early.jpg)手部悬空、领口截断。以同一只碗为手腕目标，肘部折向两侧，领带顺着胸前曲面走，在碗里补映光与汤花。[近看](../evidence/walk/121-face.jpg) / [门外](../evidence/walk/121-far.jpg) / [侧夜景](../evidence/walk/121-lights.jpg)。双手为风格化指形，没有逐指抓握模拟。
 - [横屏标签挡脸](../evidence/walk/121-label.jpg)后，将头部投影作为标牌避让区。[修正后](../evidence/walk/121-open.jpg)再校准读前和读后宽度。保留实际碰撞、行走目标和脚下位置。
 - 以前煮完[回到游境](../evidence/walk/121-back.jpg)。现在可以选近看奉茶，切到本人眼高后仍可控制方向和[放大](../evidence/walk/121-zoom.jpg)。[360](../evidence/walk/121-small.jpg) / [390](../evidence/walk/121-serve.jpg) / [横持](../evidence/walk/121-land.jpg) / [电脑](../evidence/walk/121-desk.jpg)。仍保留关闭和重煮。从京华[回看](../evidence/walk/121-replay.jpg)时不跳场景。
+
+## 第 122 轮 · 看得见汤与沫
+
+[旧锅边](../evidence/walk/122-old.jpg) / [分盏入口](../evidence/walk/122-pot.jpg)。茶勺移向玩家选择的茶盏，再倾斜送出茶汤。[斟入](../evidence/walk/122-ladle.jpg)时液面随勺数上升，漆盘、足圈、不同釉色让三席易辨。第一稿的[白点](../evidence/walk/122-early.jpg)像颗粒，端盏后还与桌上其余两只[几乎平齐](../evidence/walk/122-prev.jpg)。将汤花改为沿碗边聚散的纹理和小泡，单独调低茶汤高光。[三勺](../evidence/walk/122-half.jpg) / [先给过客](../evidence/walk/122-guest.jpg)。勺、液面、汤花是实时几何和程序纹理，流线是动画近似。
+
+[1920](../evidence/walk/122-desktop.jpg) / [平板](../evidence/walk/122-tablet.jpg) / [844 横屏](../evidence/walk/122-wide.jpg) / [667 小横屏](../evidence/walk/122-low.jpg) / [360 轻量](../evidence/walk/122-small.jpg)。底部保留锅边和游境入口，遇到设备不支持时以带份数的平面图继续。

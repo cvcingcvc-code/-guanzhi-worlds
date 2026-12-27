@@ -60,6 +60,8 @@
     "stream:walk": "node walk/tests/model-stream.mjs && node walk/tests/stream.mjs",
     "keeper:walk": "node walk/tests/keeper.mjs",
     "tea-lens:walk": "node walk/tests/tea-lens.mjs",
+    "tea-table:walk": "node walk/tests/tea-table.mjs",
+    "share-tea:walk": "node walk/tests/share-tea.mjs",
     "serve-tea:walk": "node walk/tests/serve-tea.mjs",
     "tone:walk": "node walk/tests/shade-passes.mjs && node walk/tests/tone.mjs",
     "shade-passes:walk": "node walk/tests/shade-passes.mjs",
