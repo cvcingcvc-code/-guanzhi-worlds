@@ -363,3 +363,9 @@
 3、5、6、18、19。首个新脚本误把上船处当成水驿碑，在乌篷渡等待错误的靠岸状态而超时。按船当前真实码头修正，再复现[轻量电脑模式 4 次断行](../evidence/walk/151-old.json)和[三维手机模式 2 次按钮偏小](../evidence/walk/151-small.json)。第一次修订四组通过，但没有检查到贴边，增加相邻操作区间距断言后再测。
 
 最后 6/6 组。轻量[鼠标](../evidence/walk/151-bdesk.json)和[触屏](../evidence/walk/151-btap.json) 58 帧，三维[鼠标](../evidence/walk/151-bwide.json)和[触屏](../evidence/walk/151-bnear.json) 22 帧。实际开故事、关故事、登舟、启航和停舟。三维另外切步行和舟中视角。80 帧无操作区越界、重叠、文字换行或目标不足 44 像素。另查顶栏 [6 次拖动后触摸](../evidence/walk/151-touch.json)与滑出、长按等负例。复跑见 `cd web && npm run footer:walk`。均为 Chromium。
+
+## 第 152 轮 · 离线答辩台与可复核的四条路径
+
+31–33、36–38、40 部分。Chromium 策略拦截直接打开本地文件，本轮未验证双击。走本机静态模式查无实操入口，并测试返回时仍为静态。第一次运行检出[桌面辅助标题所在容器太窄](../evidence/walk/152-first.json)，共 12 次。保留越界检查并更正容器。
+
+[四图试走](../evidence/walk/152-checked.json)含 12 种尺寸与 123 段矢量文字。检查无越界、文字相交、目标不足 44 像素。四个按钮分别进入实际页面，导览例句输入后核对结果与路线参数。禁用脚本可读 24 步，打印为 4 页。损坏一张图时校验拒绝启动。[演练台](../evidence/walk/152-kit.json)另跑 36 个布局、5 稿、各操作入口，走本机 HTTP，全程无外部请求。两次产物字节相同，游戏本体 106 文件，完整压缩包 4,305,125 字节。复跑 `cd web && npm run build:walk && NOFILE=1 npm run test:figures && NOFILE=1 npm run test:kit`。若浏览器允许直接打开本地文件，再去掉两项 NOFILE 另验。

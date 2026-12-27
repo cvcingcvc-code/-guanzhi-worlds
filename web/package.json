@@ -175,6 +175,7 @@
     "inspect:walk": "node walk/tests/inspect.mjs",
     "audit:walk": "node walk/tools/attest.mjs",
     "test:audit": "node walk/tests/attest.mjs",
+    "test:figures": "node walk/tests/explain.mjs",
     "test:kit": "node walk/tests/kit.mjs",
     "kit:walk": "npm run build:walk && node walk/tools/kit.mjs",
     "preview:walk": "node walk/tools/serve.mjs"

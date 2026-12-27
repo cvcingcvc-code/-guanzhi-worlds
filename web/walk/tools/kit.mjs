@@ -5,6 +5,7 @@ import {join,resolve,dirname,extname} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {createHash} from 'node:crypto'
 import {notes} from '../field/handout.mjs'
+import {pages,plate,explain} from '../field/explain.mjs'
 import {zipSync,unzipSync} from 'fflate'
 import assert from 'node:assert/strict'
 const web=fileURLToPath(new URL('../../',import.meta.url)),stage=join(web,'walk','field')
@@ -58,11 +59,19 @@ for(const [key,length] of Object.entries(durations)){
     files.set('frames/'+name,bytes)
   }
 }
-for(const [path,origin=path] of [['index.html'],['desk.css'],['desk.js'],['run.mjs','start.mjs'],['START.txt']]){
+for(const [path,origin=path] of [['index.html'],['desk.css'],['desk.js'],['explain.css'],['explain.js'],['run.mjs','start.mjs'],['START.txt']]){
   const content=(await sourceText(origin)).replaceAll('__BUILD__',token).replace('__POINTS__',()=>JSON.stringify(data))
   files.set(path,Buffer.from(content))
 }
 files.set('notes.html',Buffer.from(notes(data,token)))
+files.set('explain.html',Buffer.from(explain(token)))
+for(const [i,page] of pages.entries()){
+  assert(/^[a-z]+$/.test(page.id)&&/^(?:[a-z]+\.html|\?route=[a-z-]+)$/.test(page.href))
+  if(page.href.endsWith('html'))exists(page.href)
+  const name='diagram-'+page.id+'.svg'
+  assert(!files.has(name))
+  files.set(name,Buffer.from(plate(page,i)))
+}
 const inventory={format:1,build:identity,game:bundle.length,files:describe()}
 files.set('inventory.json',Buffer.from(JSON.stringify(inventory,null,2)+'\n'))
 const pack=Object.fromEntries([...files].sort(([a],[b])=>a<b?-1:a>b?1:0))

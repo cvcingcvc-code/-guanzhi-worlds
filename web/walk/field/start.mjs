@@ -33,7 +33,7 @@ async function check(){
     const type=media[extname(p)]
     if(type)records.set('/'+item.path,{body,type})
   }
-  for(const path of ['index.html','desk.js','desk.css','app/index.html','app/main.js','app/NOTICE.md','app/art/boat.bin','app/art/bay.bin','run.mjs','START.txt']){
+  for(const path of ['index.html','desk.js','desk.css','explain.html','explain.css','explain.js','diagram-system.svg','diagram-guide.svg','diagram-play.svg','diagram-publish.svg','app/index.html','app/main.js','app/NOTICE.md','app/art/boat.bin','app/art/bay.bin','run.mjs','START.txt']){
     if(!seen.has(path))throw Error('缺少 '+path)
   }
   console.log('文件一致',seen.size,'项 | 构建',list.build.slice(0,12))

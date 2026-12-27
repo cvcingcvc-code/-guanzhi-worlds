@@ -92,6 +92,7 @@
   }
   el('help').onclick=()=>el('manual').showModal()
   document.querySelectorAll('[data-dismiss]').forEach(b=>b.onclick=()=>b.closest('dialog').close())
+  if(!live)el('figures').href='./explain.html?still'
   if(live){
     el('flag').textContent='本机实操'
     el('ways').hidden=false

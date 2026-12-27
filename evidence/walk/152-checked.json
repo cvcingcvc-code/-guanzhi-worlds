@@ -1,0 +1,105 @@
+{
+    "id": "440fb063145f4563dd0920bbd465473b8777979a96f47a8ceae60cd8fb9b0ceb",
+    "game": 106,
+    "files": 140,
+    "gameBytes": 3222029,
+    "staticVia": "loopback static",
+    "checks": [
+        "refuse incomplete guide diagram",
+        "all 24 steps and no dead buttons when scripts are off",
+        "four pages for printing"
+    ],
+    "views": [
+        {
+            "size": "1920x1080",
+            "name": "system",
+            "open": false
+        },
+        {
+            "size": "1440x900",
+            "name": "guide",
+            "open": false
+        },
+        {
+            "size": "1280x800",
+            "name": "play",
+            "open": false
+        },
+        {
+            "size": "768x1024",
+            "name": "publish",
+            "open": true
+        },
+        {
+            "size": "430x932",
+            "name": "system",
+            "open": true
+        },
+        {
+            "size": "393x852",
+            "name": "guide",
+            "open": true
+        },
+        {
+            "size": "390x844",
+            "name": "play",
+            "open": true
+        },
+        {
+            "size": "375x812",
+            "name": "publish",
+            "open": true
+        },
+        {
+            "size": "360x740",
+            "name": "system",
+            "open": true
+        },
+        {
+            "size": "844x390",
+            "name": "guide",
+            "open": true
+        },
+        {
+            "size": "568x320",
+            "name": "play",
+            "open": true
+        },
+        {
+            "size": "320x568",
+            "name": "publish",
+            "open": true
+        }
+    ],
+    "vectors": [
+        {
+            "name": "system",
+            "count": 30,
+            "wrong": []
+        },
+        {
+            "name": "guide",
+            "count": 31,
+            "wrong": []
+        },
+        {
+            "name": "play",
+            "count": 31,
+            "wrong": []
+        },
+        {
+            "name": "publish",
+            "count": 31,
+            "wrong": []
+        }
+    ],
+    "loaded": [
+        "system",
+        "guide",
+        "play",
+        "publish"
+    ],
+    "errors": [],
+    "forbidden": [],
+    "issues": []
+}
