@@ -1,49 +1,50 @@
 import {icon} from './icons'
-import {studyNames,studyQuotes,type ObjectStudy,type ModelViewer,type Brew} from './practice'
+import type {ObjectStudy,ModelViewer,Brew} from './practice'
+import type {PracticeWords} from './practice-language'
 import type {TeaNote,TeaBook} from './tea-table'
 import {pourTea} from './pour-tea'
 import {paperView} from './paper'
 
-export function workshop(id:ObjectStudy){
+export function workshop(id:ObjectStudy,w:PracticeWords){
   const tea=id==='tea'
   const tool=(key:string,text:string,main=false)=>`<button class="${main?'primary':'secondary'}" data-tool="${key}">${text}</button>`
-  return `<div class="studio" data-object="${id}" data-mode="loading">
+  return `<div class="studio toolroom" lang="${w.lang}" data-object="${id}" data-mode="loading">
     <div class="tray">
-      <div class="provenance">${tea?'临水茶寮　·　《茶经》':'东廊陶缶　·　《史记》'}</div>
-      <button class="artifact" type="button" aria-label="${tea?'煮水器，点按舀一瓢':'陶缶，点按击缶，模拟音效'}" aria-describedby="manipulate">
+      <div class="provenance">${w.provenance[id]}</div>
+      <button class="artifact" type="button" aria-label="${w.describe(id,tea?w.actions.scoop:w.actions.hit)}" aria-describedby="manipulate">
         <canvas aria-hidden="true"></canvas><span hidden></span>
       </button>
-      <div id="manipulate" aria-live="polite">正取出器物…</div>
+      <div id="manipulate" aria-live="polite">${w.ready}</div>
     </div>
-    <div class="bench">
-      <div class="practice-head"><h2 id="heading">${studyNames[id]}</h2>
-        <p class="credited" hidden></p><button data-tool="again" class="again">${icon('replay')}重来</button></div>
-      ${tea?`<div class="knobs">${tool('cool','收火')}<div class="heats" aria-hidden="true"><i></i><i></i><i></i></div>${tool('heat','添火')}</div>
+    <div class="bench"><div class="lesson">
+      <div class="practice-head"><h2 id="heading">${w.heading[id]}</h2>
+        <p class="credited" hidden></p><button data-tool="again" class="again">${icon('replay')}${w.repeat}</button></div>
+      ${tea?`<div class="knobs">${tool('cool',w.cool)}<div class="heats" aria-hidden="true"><i></i><i></i><i></i></div>${tool('heat',w.heat)}</div>
         <div class="inscription" aria-live="polite"></div>`:`<div class="rubbing">
-          <p>秦方已记　“${studyQuotes.drum[0]}”</p>
+          <p>${w.first}</p>
           <div class="inscription" aria-live="polite"></div>
         </div>`}
       <div class="result" role="status" aria-live="polite"></div>
       <div class="hands">
-        ${tea?tool('scoop',icon('tea')+'<span>舀一瓢水</span>',true)+tool('divide','分三盏',true):
-          tool('hit',icon('audio')+'<span>击一次缶</span>',true)+
-          tool('zhao','赵王')+tool('qin','秦王')}
+        ${tea?tool('scoop',icon('tea')+'<span>'+w.scoop+'</span>',true)+tool('divide',w.divide,true):
+          tool('hit',icon('audio')+'<span>'+w.hit+'</span>',true)+
+          tool('zhao',w.zhao)+tool('qin',w.qin)}
       </div>
-      <p class="explain">${tea?'器物为今人想象，三档演示水势变化。':'陶缶形制与音色均为模拟。'}</p>
+      <p class="explain">${w.explain[id]}</p></div>
       <div class="studio-nav">
-        <button class="plain" data-review="${id}">${icon('journal')}回看故事</button>
-        <button class="secondary" data-do="close">回到游境</button>
+        <button class="plain" data-review="${id}">${icon('journal')}${w.story}</button>
+        <button class="secondary" data-do="close">${w.exit}</button>
       </div>
     </div>
   </div>`
 }
 
-const boiling=['','水中央，几颗小泡初起','器壁边，小泡连成一圈','满锅水翻滚起浪']
 type Callbacks={strike:(delay:number)=>Promise<void>;record:()=>boolean;atCounter:()=>boolean;book:TeaBook}
 type Session={refresh?:()=>void;dispose:()=>void;pause:(value:boolean)=>void;selection?:()=>TeaNote|undefined}
-export function practise(parent:HTMLElement,id:ObjectStudy,flat:boolean,cb:Callbacks):Session{
+export function practise(parent:HTMLElement,id:ObjectStudy,flat:boolean,cb:Callbacks,w:PracticeWords):Session{
   const ctrl=new AbortController(),{signal}=ctrl
   const board=parent.querySelector<HTMLElement>('.studio')!
+  parent.querySelector('.close')?.setAttribute('aria-label',w.close)
   const get=(selector:string)=>board.querySelector<HTMLElement>(selector)!
   const tool=(k:string)=>get('[data-tool='+k+']') as HTMLButtonElement
   const surface=get('.artifact'),paper=get('.artifact span'),hint=get('#manipulate')
@@ -55,11 +56,11 @@ export function practise(parent:HTMLElement,id:ObjectStudy,flat:boolean,cb:Callb
   let contact=0,brew:Brew='water'
   const touch=matchMedia('(pointer:coarse)')
   const label=()=>{
-    const name=!tea?'击缶':!complete?'舀水':brew==='water'?'下茶':brew==='tea'?'止沸':'重煮'
-    const label=(tea?'煮水器':'陶缶')+'，点按'+name+(tea?'':'，模拟音效')
-    surface.setAttribute('aria-label',label)
-    if(board.dataset.mode==='paper')hint.textContent='轻量示意图 · 点按'+name
-    else if(board.dataset.mode==='3d')hint.innerHTML=icon('orbit')+(touch.matches?'拖动旋转':'拖动或按方向键旋转')+' · 点按'+name
+    const k=!tea?'hit':!complete?'scoop':brew==='water'?'add':brew==='tea'?'pour':'again'
+    const name=w.actions[k]
+    surface.setAttribute('aria-label',w.describe(id,name))
+    if(board.dataset.mode==='paper')hint.textContent=w.diagram(name)
+    else if(board.dataset.mode==='3d')hint.innerHTML=icon('orbit')+w.rotate(touch.matches,name)
   }
   function tell(message:string){
     result.textContent=message
@@ -71,20 +72,20 @@ export function practise(parent:HTMLElement,id:ObjectStudy,flat:boolean,cb:Callb
     const saved=cb.record()
     const stamp=get('.credited')
     stamp.hidden=false
-    stamp.textContent=saved?'已记入行记':'仅本页有效'
+    stamp.textContent=saved?w.saved:w.temporary
     if(tea){
       paintWater()
-      get('[data-tool=scoop] span').textContent='下茶，接着煮'
-      tell('“'+studyQuotes.tea[0]+'” 这瓢水先留着，等会儿还有用。')
+      get('[data-tool=scoop] span').textContent=w.add
+      tell(w.keep)
       label()
-    }else tell('“'+studyQuotes.drum[1]+'” 两行并读，谁还会只记得赵王鼓瑟？')
+    }else tell(w.compare)
   }
   function paintWater(){
     const heat=get('.heats')
     Array.from(heat.children).forEach((bar,i)=>bar.classList.toggle('lit',i<level))
     tool('cool').disabled=complete||level===1
     tool('heat').disabled=complete||level===3
-    line.textContent=brew==='water'?boiling[level]:brew==='tea'?'茶汤翻涌，溅起细沫':'水势平了，浮沫未散'
+    line.textContent=brew==='water'?w.boiling[level]:brew==='tea'?w.waves:w.foam
     board.dataset.level=String(level)
     board.dataset.brew=brew
     const finish=get('.studio-nav [data-do]')
@@ -92,9 +93,8 @@ export function practise(parent:HTMLElement,id:ObjectStudy,flat:boolean,cb:Callb
     tool('scoop').className=brew==='froth'?'secondary':'primary'
     const serve=brew==='froth'&&!flat&&cb.atCounter()
     finish.dataset.do=serve?'tea-host':'close'
-    finish.textContent=serve?'近看奉茶':'回到游境'
-    if(serve)get('.explain').textContent='茶寮主人与奉茶动作为游戏创作。'
-    else get('.explain').textContent='器物为今人想象，三档演示水势变化。'
+    finish.textContent=serve?w.serve:w.exit
+    get('.explain').textContent=serve?w.host:w.explain.tea
     viewer?.phase(level,brew)
     if(board.dataset.mode==='paper')paper.innerHTML=paperView(id,level,brew)
   }
@@ -102,7 +102,7 @@ export function practise(parent:HTMLElement,id:ObjectStudy,flat:boolean,cb:Callb
     level=Math.max(1,Math.min(3,level+amount))
     wrong=false
     paintWater()
-    tell('按陆羽的煮茶法，此时该舀水了吗？')
+    tell(w.when)
   }
   function scoop(){
     if(complete){
@@ -110,28 +110,28 @@ export function practise(parent:HTMLElement,id:ObjectStudy,flat:boolean,cb:Callb
       const add=brew==='water'
       brew=add?'tea':'froth'
       level=add?3:1
-      get('[data-tool=scoop] span').textContent=add?'倒回一瓢水止沸':'再煮一次'
+      get('[data-tool=scoop] span').textContent=add?w.pour:w.restart
       paintWater()
       if(!add)viewer?.act(true)
-      tell(add?'茶下锅，汤面像奔涌的浪。还记得刚才留的那瓢水吗？':'“'+studyQuotes.tea[2]+'” 陆羽把茶汤上的沫饽称作“华”。')
+      tell(add?w.rolling:w.settle)
       label();return
     }
     viewer?.act()
     if(level===2){success();return}
     wrong=true
-    tell(level===1?'还早。泡如鱼眼，这是“一沸”。添火再看。':'迟了。“'+studyQuotes.tea[1]+'” 收火看看前一刻。')
+    tell(level===1?w.early:w.late)
   }
   function drawText(){
-    const person=first==='qin'?'秦王':first==='zhao'?'赵王':'谁'
-    const guest=first?(first==='qin'?'赵王':'秦王'):'谁'
-    line.innerHTML=`<span class="${first?'filled':''}">${person}</span>为<span class="${complete||wrong?'filled':''}">${complete||wrong?guest:'谁'}</span>击缶`
+    const person=first==='qin'?w.qin:first==='zhao'?w.zhao:w.who
+    const guest=first?(first==='qin'?w.zhao:w.qin):w.who
+    line.innerHTML=`<span class="${first?'filled':''}">${person}</span>${w.for}<span class="${complete||wrong?'filled':''}">${complete||wrong?guest:w.who}</span>${w.strike}`
     board.classList.toggle('writing',hit&&!complete)
     tool('hit').className=hit&&!complete?'secondary':'primary'
     for(const option of ['qin','zhao'])tool(option).className='primary'
     tool('qin').hidden=tool('zhao').hidden=!hit||complete
     tool('qin').disabled=first==='qin'&&!wrong
     tool('zhao').disabled=first==='zhao'&&!wrong
-    get('[data-tool=hit] span').textContent=hit?'再击一次':'击一次缶'
+    get('[data-tool=hit] span').textContent=hit?w.again:w.hit
   }
   function strike(){
     if(performance.now()<contact)return
@@ -139,24 +139,24 @@ export function practise(parent:HTMLElement,id:ObjectStudy,flat:boolean,cb:Callb
     viewer?.act()
     const delay=viewer&&!matchMedia('(prefers-reduced-motion: reduce)').matches?.2:0
     void cb.strike(delay).catch(()=>{
-      if(!signal.aborted)get('.explain').textContent='声音不可用，可继续记事。器形为模拟。'
+      if(!signal.aborted)get('.explain').textContent=w.silent
     })
     if(!hit){
       hit=true
       drawText()
-      tell('替赵国御史落笔。先选击缶的人。')
+      tell(w.subject)
     }
   }
   function choose(name:string){
     if(complete||!hit)return
     if(wrong||!first){
       wrong=false;first=name
-      tell('这一声缶响，是为谁而奏？')
+      tell(w.guest)
     }else if(first!==name){
       if(first==='qin')success()
       else{
         wrong=true
-        tell('两王的位置颠倒了。赵王鼓瑟，谁击缶？重新选一次。')
+        tell(w.reverse)
       }
     }
     drawText()
@@ -166,18 +166,18 @@ export function practise(parent:HTMLElement,id:ObjectStudy,flat:boolean,cb:Callb
     get('.credited').hidden=true
     brew='water';label()
     if(tea){
-      get('[data-tool=scoop] span').textContent='舀一瓢水'
+      get('[data-tool=scoop] span').textContent=w.scoop
       heat(-3)
     }
     else{
       drawText()
-      tell('轮到赵国御史记事。先敲一下陶缶。')
+      tell(w.start)
     }
   }
   function divide(){
     if(brew!=='froth'||!tea||table)return
     table=pourTea({
-      board,signal,book:cb.book,getView:()=>viewer,atCounter:()=>!flat&&cb.atCounter(),
+      board,signal,w,book:cb.book,getView:()=>viewer,atCounter:()=>!flat&&cb.atCounter(),
       back:()=>{table=undefined;paintWater();label()}
     })
   }

@@ -93,7 +93,7 @@ function plan(subject:Subject){
   const shortName=a.leaf?t('去圈读原文','Read the passage'):t('去现场体验','Visit the scene')
   const go=to&&!short?journey:direct(lead)
   const context=focus?(short?t('分家一事据传闻记述，读时留意开头二字。','The account of the family division is hearsay. Look at the first two characters.'):text(reasons.legacy)):''
-  const languages=isEn()&&(to||!a.leaf||list.some(r=>!r.item.leaf))?'<p class="note">Read individual stories in English. The rest of the game is in Chinese.</p>':''
+  const languages=isEn()&&(to||!a.leaf||list.some(r=>!r.item.leaf))?'<p class="note">Read individual stories, make tea or strike the jar in English. The rest of the game is in Chinese.</p>':''
   const head=to&&!short?routeName:shortName
   const angle=trail?(trail==='step'?t('再出发','Setting out again'):t('何为抵达','What counts as arriving?')):''
   const alternative=short?routeName:focus?t('先读原文','Read first'):t('只看这一篇','Only this story')

@@ -143,3 +143,11 @@
 | ![试版里活动入口盖住了标题](../evidence/walk/134-old.jpg) | ![改版后标题完整，右侧正文可独立滚动](../evidence/walk/134-new.jpg) |
 
 [直屏进故事](../evidence/walk/134-ask.jpg) · [568 宽击缶](../evidence/walk/134-short.jpg) · [切回中文](../evidence/walk/134-words.jpg) · [桌面选另一项](../evidence/walk/134-desk.jpg) · [缺少英文资源](../evidence/walk/134-retry.jpg)。小横屏把入口留在图上，右侧保留原文、书目和选择。取消遮住下方文字的悬浮条，印章右侧留出倾斜后的真实宽度。缩略图为本地浏览器实拍。
+
+### 第 135 轮 · 小横屏的器物和双语操作
+
+| 568 × 320 旧版排法配上英文稿 | 同样的茶席、器物与分法 |
+|---|---|
+| ![只能看见碗和问题，分盏操作在屏幕以下](../evidence/walk/135-old.jpg) | ![图和提示在左，碗与问题在右，底部可选是否保存](../evidence/walk/135-new.jpg) |
+
+[三沸后](../evidence/walk/135-fire.jpg) · [汤花不匀](../evidence/walk/135-quote.jpg) · [确认覆盖](../evidence/walk/135-change.jpg) · [六勺回读](../evidence/walk/135-note.jpg) · [初次击缶](../evidence/walk/135-wrong.jpg) · [完成记事](../evidence/walk/135-drum.jpg)。以上是轻量模式的可操作示意图。器物继续独立接收拖动，小屏上的提示和动作跟着人读的方向排列。英文回顾分两排，每排三勺，避免人名挤断。

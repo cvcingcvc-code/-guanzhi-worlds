@@ -14,7 +14,6 @@ import type {PathActivity,PathPage,PathControls,Presenter} from './path-screen'
 import type {Lens} from './guide/signals'
 import {isStudy,studyNames,type Study} from './practice'
 import {playSnow,pavilion} from './poetry'
-import {seats} from './tea-table'
 import {practise,workshop} from './studio'
 import {CourtyardSound} from './sound'
 import {atlas,mapPosition,mapPoint} from './atlas'
@@ -93,7 +92,7 @@ let requestedPanel=params.has('route')?params.get('route')===heritage.id?'family
   params.has('story')&&!linkedStory||!params.has('story')&&params.has('stop')&&!findPin(params.get('stop')||'')?'unavailable':''
 const stop=requestedPanel?undefined:linkedStory||findPin(params.get('stop')||'')
 let taleOnArrival=requestedPanel?undefined:linkedStory
-const readTale=storyReader(!!taleOnArrival&&params.getAll('lang').length===1&&params.get('lang')==='en')
+const {readTale,practiceWords}=storyReader(!!taleOnArrival&&params.getAll('lang').length===1&&params.get('lang')==='en')
 let pair:Pair|undefined
 const initial=stop?.land||(requestedPanel==='family'?findPin(heritage.orders[family.draft?.lens||givenLens||'succession'][family.index]||'tea')!.land:requestedPanel==='history'?'snow':selected==='river'||selected==='snow'?selected:requestedPanel==='journey'&&!journey.phase?'river':progress.data.land)
 let walker=new Walker(initial)
@@ -456,7 +455,7 @@ function openTale(pin:Landmark,review=false,fromBoat=false){
     if(alternate)alternate.textContent='也可猜一猜，书里的王子猷怎么做？'
   }
   if(!rehearsal&&!pair&&!trip&&(review||!inStory(pin.id)))readTale(sheet,{
-    id:pin.id,review,total:progress.total(pin.land),resume:!!journey.night
+    id:pin.id,review,total:progress.total(pin.land),resume:!!journey.night,tea:progress.data.tea
   })
   if(!review&&!fromBoat)notify({type:'visit',...details(),id:pin.id})
 }
@@ -471,7 +470,7 @@ function reveal(value:number){
   else if(guided)storyStep(sheet,journey,active.id,true)
   if(!pair&&active.id==='bell')heardHere(sheet,guided?journey.reach:progress.data.reach,true,progress.local&&(!guided||journey.local))
   if(!rehearsal&&!pair&&!trip&&!guided)readTale(sheet,{
-    id:active.id,choice:value,review:false,total:progress.total(active.land),resume:!!journey.night
+    id:active.id,choice:value,review:false,total:progress.total(active.land),resume:!!journey.night,tea:progress.data.tea
   })
   markPins()
   if(fresh)audio.chime('stamp')
@@ -500,7 +499,8 @@ function openStudy(id:Study){
       picture:!flat&&walker.land==='snow'?()=>{closeSheet();takePhoto()}:undefined
     })
   }else{
-    display('practice',workshop(id))
+    const words=practiceWords(sheet)
+    display('practice',workshop(id,words))
     const edition=progress.data.epoch
     studio=practise(sheet,id,flat,{
       strike:delay=>audio.listen('drum',delay),record,
@@ -510,7 +510,7 @@ function openStudy(id:Study){
         local:()=>progress.local&&!progress.temporary
       },
       atCounter:()=>!!view?.keeper&&!trip&&nearPin(walker.land,walker)?.id==='tea'
-    })
+    },words)
   }
 }
 function card(land:Land){
@@ -1290,11 +1290,11 @@ async function act(name:string){
       if(sheet.open)closeSheet()
       zoom(0);break
     case 'tea-host':{
-      const host=view?.keeper
+      const host=view?.keeper,words=practiceWords(sheet)
       if(knownDialog!=='practice'||!sheet.querySelector('.studio[data-brew=froth]'))return
       if(!host||flat||trip||nearPin(walker.land,walker)?.id!=='tea'){
         closeSheet()
-        message('已回到游境。三维茶寮内可近看奉茶。')
+        message(words.noHost)
         return
       }
       // A deliberate look from the current spot. Leave walking, turning,
@@ -1309,7 +1309,7 @@ async function act(name:string){
       view?.dolly(0)
       closeSheet()
       needsDraw=true
-      message(cup?'茶寮主人奉茶 · 先给'+seats[cup.guest]:'茶寮主人奉茶 · 拖动环看',2600)
+      message(words.offered(cup?.guest),2600)
       break
     }
     case 'close':closeSheet();break

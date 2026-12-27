@@ -157,7 +157,7 @@ function reading(){
       ${en?'':`<p>${entry.action}</p>`}
       <p class="reflection">${en?entry.en.today:entry.reflect}</p>
     </div>
-    ${en?`<p class="language-note">${entry.leaf?'The reader includes English notes. ':''}You can read stories in English. Walking and activities use Chinese controls.</p>`:''}
+    ${en?`<p class="language-note">${entry.leaf?'The reader includes English notes. ':''}Read stories, make tea or strike the jar in English. Walking and other activities use Chinese controls.</p>`:''}
     <div class="action">${go(entry)}${query}</div>
     <details lang="zh-Hans"><summary lang="${t('zh-Hans','en')}">${en?'Editorial record (Chinese)':'编审信息'}</summary>
       <p>${entry.id} · ${entry.review} · ${entry.audience.join(' / ')}</p>

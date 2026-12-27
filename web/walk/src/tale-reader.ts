@@ -1,4 +1,7 @@
-export type Reading={id:string;choice?:number;review:boolean;total:number;resume:boolean}
+import type {TeaNote} from './tea-table'
+import {practiceZh} from './practice-language'
+
+export type Reading={id:string;choice?:number;review:boolean;total:number;resume:boolean;tea?:TeaNote}
 
 const sounds={
   initial:['模拟音效','Simulated'],
@@ -22,7 +25,7 @@ export function storyReader(initial:boolean){
   }
   // A rejected optional request must not block the original Chinese game.
   if(english)void load().catch(()=>{})
-  return (sheet:HTMLDialogElement,step:Reading)=>{
+  function readTale(sheet:HTMLDialogElement,step:Reading){
     const root=sheet.querySelector<HTMLElement>('.tale')
     const place=root?.querySelector('.art-place')
     if(!root||!place)return
@@ -68,4 +71,11 @@ export function storyReader(initial:boolean){
     button.addEventListener('click',()=>{english=!english;show()})
     show()
   }
+  // Use the language that is actually visible. A queued or failed request
+  // must never change the language after a player has started practising.
+  function practiceWords(sheet:HTMLDialogElement){
+    const translated=sheet.open&&sheet.querySelector('.tale[lang=en]:not([hidden]),.studio[lang=en]')
+    return translated&&bundle?bundle.practiceEn:practiceZh
+  }
+  return {readTale,practiceWords}
 }

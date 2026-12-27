@@ -2157,3 +2157,85 @@ details a svg{width:15px}
   #sheet .tale:has(.story-tools) .choices{gap:7px}
   #sheet .tale:has(.story-tools) .choices button{padding:9px 10px}
 }
+
+/* Object lessons. Keep the tray and the active instructions side by side
+   on short screens. The review controls sit below the tray. */
+#sheet.sheet-practice:has(.toolroom) .close{width:44px;height:44px}
+.toolroom .lesson{display:contents}
+.toolroom .practice-head{gap:7px}
+#sheet .toolroom .bench button{min-height:46px;min-width:46px}
+.toolroom .tea-reading:has(a:not([hidden])){display:flex;gap:10px;align-items:center}
+.toolroom .tea-reading a{display:inline-flex;align-items:center;min-width:77px;max-width:120px;min-height:44px;line-height:1.4;text-wrap:balance}
+#sheet .toolroom[lang=en] :is(button,h2,.inscription,.rubbing p,.provenance,.cup-list b,#manipulate){letter-spacing:0}
+#sheet .toolroom[lang=en] :is(h2,.inscription,.rubbing p,.provenance,.cup-list b){font-family:Georgia,Charter,"Liberation Serif",var(--serif)}
+#sheet .toolroom[lang=en] .provenance{font-size:16px;line-height:1.3}
+#sheet .toolroom[lang=en] .practice-head h2{line-height:1.16}
+.toolroom[lang=en] .inscription{line-height:1.32}
+.toolroom[lang=en] .result{line-height:1.5;min-height:3em}
+.toolroom[lang=en] .rubbing p{line-height:1.4}
+.toolroom #manipulate{text-align:center;line-height:1.4}
+.toolroom #manipulate svg{flex:none}
+.toolroom .tea-reading p{min-width:0}
+.toolroom .studio-nav button{line-height:1.25}
+.toolroom .studio-nav svg{flex:none}
+#sheet .tale[lang=en] .tea-line{grid-template-columns:repeat(3,minmax(0,1fr))}
+#sheet .tale[lang=en] .tea-line span{display:flex;justify-content:center;gap:5px}
+@media(max-width:909px) and (min-height:551px),(max-width:519px){
+  .toolroom .tray .provenance{margin:0 62px 0 18px;padding:13px 0 0;display:flex;align-items:center;min-height:59px}
+  #sheet.sheet-practice .toolroom .artifact{height:clamp(153px,calc(91dvh - 503px),268px)}
+  #sheet .toolroom[lang=en] .practice-head h2{font-size:clamp(21px,6.25cqw,27px)}
+  .toolroom .studio-nav{gap:4px}
+  .toolroom .studio-nav :is(.primary,.secondary){padding-inline:11px}
+}
+@media(max-width:419px) and (max-height:785px){
+  #sheet.sheet-practice .toolroom .bench{padding-block:8px 12px}
+  #sheet.sheet-practice .toolroom .knobs{margin:5px 0}
+  .toolroom .explain{margin:5px 0 6px}
+  .toolroom .studio-nav{padding-top:7px}
+  .toolroom .result{margin:3px 0 7px}
+  .toolroom[lang=en] .rubbing{padding:6px 11px}
+  #sheet .toolroom[lang=en] .rubbing p{line-height:1.38}
+}
+@media(min-width:520px) and (max-height:550px){
+  #sheet.sheet-practice:has(.toolroom){width:min(970px,calc(100vw - 20px))}
+  .toolroom{
+    display:grid;grid-template-columns:40% minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;
+    height:min(94dvh,400px,calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)))
+  }
+  .toolroom .bench:not([hidden]){display:contents}
+  .toolroom .tray{grid-area:1/1/2/2;height:100%}
+  .toolroom .tray .provenance{padding:10px 8px 0;font-size:14px;text-align:center;line-height:1.35}
+  #sheet .toolroom[lang=en] .provenance{font-size:14px}
+  #sheet.sheet-practice .toolroom .artifact{flex:1;height:1px;min-height:44px}
+  .toolroom #manipulate{padding:4px 7px 8px;font-size:12px;letter-spacing:0}
+  .toolroom .lesson{
+    display:block;grid-area:1/2/3/3;padding:7px 13px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
+    border-left:1px solid var(--line);min-width:0
+  }
+  .toolroom .practice-head{padding-right:52px;gap:5px}
+  #sheet .toolroom .practice-head h2{font-size:19px}
+  .toolroom .practice-head .again{padding-inline:2px;gap:3px}
+  .toolroom .studio-nav{grid-area:2/1/3/2;padding:4px 8px;margin:0;gap:4px;justify-content:space-around}
+  #sheet .toolroom .studio-nav button{padding:3px 7px;font-size:14px;white-space:normal}
+  .toolroom .studio-nav svg{display:none}
+  .toolroom .knobs{margin:2px 0 6px}
+  .toolroom .knobs button,.toolroom .hands button{padding:6px 9px;font-size:14px}
+  .toolroom .result{font-size:14px;line-height:1.41;margin:4px 0 7px;min-height:2.82em}
+  .toolroom .inscription{font-size:17px;line-height:1.31}
+  .toolroom .rubbing{padding:6px 10px;margin:4px 0}
+  .toolroom .rubbing .inscription{margin-top:4px}
+  .toolroom .explain{font-size:13px;margin:5px 0}
+  .toolroom .tea-turn,.toolroom .tea-reading{font-size:14px;line-height:1.43;margin:4px 0;min-height:0}
+  .toolroom .cup-list b{font-size:16px}
+  .toolroom .tea-reading a{font-size:13px}
+}
+@media(min-width:520px) and (max-width:740px) and (max-height:550px){
+  .toolroom .credited{font-size:12px}
+  .toolroom .practice-head .again svg{display:none}
+  .toolroom .practice-head .again{font-size:13px;padding-inline:1px}
+  .toolroom .studio-nav{gap:3px;padding-inline:5px}
+  #sheet .toolroom .studio-nav button{padding-inline:3px;font-size:13px}
+  .toolroom .heats{gap:5px;min-width:23%}
+  .toolroom .heats i{width:14px;height:14px}
+  .toolroom .inscription span{font-size:16px}
+}

@@ -1,3 +1,6 @@
+import {practiceEn} from './archive/practice-english'
+import {even,mixLine} from './tea-table'
+export {practiceEn}
 import {questions} from './archive/story-questions'
 import {gameTexts,type GameKey} from './archive/game-texts'
 import {englishStops} from './archive/stops'
@@ -25,7 +28,7 @@ export function view(root:HTMLElement,sheet:HTMLDialogElement,step:Reading){
   const chinesePlace=stop.textContent
   const original=root.querySelector('blockquote')
   if(original)original.lang='zh'
-  for(const e of root.querySelectorAll<HTMLElement>('.seal,.tea-leaf'))e.lang='zh-Hans'
+  for(const e of root.querySelectorAll<HTMLElement>('.seal,.tea-source'))e.lang='zh-Hans'
   label('.tag',a.time+' · '+a.kind)
   label('#heading',g.title)
   label('.listen span',id==='bell'?'Hear the bell':'Strike the jar')
@@ -46,18 +49,28 @@ export function view(root:HTMLElement,sheet:HTMLDialogElement,step:Reading){
     label('.story-text details summary','About the source and setting')
     label('.story-text details p',g.point)
     label('.story-text details p + p','The Chinese excerpt follows Kanripo with simplified characters and editorial punctuation. The English notes are modern readings awaiting review.')
-    const refs=root.querySelectorAll('.story-text details a')
+    const refs=root.querySelectorAll('.story-text details:not(.tea-leaf) a')
     refs.forEach((link,index)=>{
       const zh=link.textContent
       edits.push(on=>link.textContent=on?'Source'+(refs.length===1?'':' '+(index+1))+' ↗':zh)
     })
+    if(id==='tea'&&step.tea){
+      const {order,guest}=step.tea
+      const first=practiceEn.offering(guest)
+      label('.tea-leaf summary',first+' · '+(even(order)?'Even froth':'Uneven froth'))
+      label('.tea-leaf p','Six scoops in order. Each number shows the froth in one scoop.')
+      order.forEach((seat,i)=>label('.tea-line span:nth-child('+(i+1)+')',practiceEn.seats[seat]))
+      label('.tea-line + p','Family, traveler and me each received two scoops. Froth totals in that order · '+mixLine(order)+'. This was my choice in the game.')
+      label('.tea-source + p',practiceEn.reflection[guest])
+      label('.tea-leaf a',practiceEn.source)
+    }
     label('.observation span',a.object)
     label('.observation small','Look closer · Chinese notes')
     label('.stamp-line',(total===5?'Keepsake unlocked':'Journal')+' · '+total+' / 5 stamps')
     label('.boarding[data-do="board"] b','Go by boat')
     label('.boarding[data-do="board"] small','Row past the bridge · Chinese controls')
     label('.study-entry b',id==='tea'?'Try the three boils':id==='drum'?'Strike and record':'Salt or willow fluff?')
-    label('.study-entry small','Chinese controls')
+    label('.study-entry small',id==='tea'?'Heat, pour and serve':id==='drum'?'Write the second record':'Chinese controls')
     label('.story-bottom [data-journal]','Journal')
     label('.story-bottom [data-go]','Return to the scene')
     label('.story-bottom [data-do=close]','Keep exploring')
