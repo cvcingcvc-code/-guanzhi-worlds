@@ -190,5 +190,12 @@ document.addEventListener('click',event=>{
   }else if(d.sample&&samples[Number(d.sample)])submit(text(samples[Number(d.sample)]))
 })
 window.addEventListener('pagehide',()=>{clear();show(false)})
-window.addEventListener('pageshow',()=>{note.value='';limitInput()})
+// A visitor may have already started typing while a script or image is
+// still loading. Never erase that draft on the initial pageshow. A cached
+// page returning from history belongs to a fresh session.
+window.addEventListener('pageshow',event=>{
+  if(event.persisted){clear();show(false)}
+  else limitInput()
+})
+get<HTMLButtonElement>('lang').disabled=false
 show(false)

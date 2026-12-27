@@ -113,3 +113,7 @@
 同一条水路，原先从两个不同问题进来，[三个动作和标题完全相同](../evidence/walk/129-identical.jpg)。现在可以在[再出发](../evidence/walk/129-step.jpg)和[何为抵达](../evidence/walk/129-distance.jpg)间切换，观察顺序也会换。原问不放在游戏标题上。首稿还[提前露出猜题选项](../evidence/walk/129-spoiler.jpg)，换成[先登舟](../evidence/walk/129-play.jpg)，也可[自己展开](../evidence/walk/129-optional.jpg)。旧入口保持原状。
 
 同样在水上留下钟声，从船边来，玩家在[拉开距离](../evidence/walk/129-echo.jpg)，从桥外来，玩家在[靠近船身](../evidence/walk/129-meaning.jpg)。[对读](../evidence/walk/129-compare.jpg)与[下一步的回望](../evidence/walk/129-resume.jpg)都是当代提问。以上为本轮轻量模式截图。水纹用于比拟诗意，不代表声学测量。
+
+## 第 130 轮　提问时页面还在载入
+
+见[键入](../evidence/walk/130-writing.jpg)、[旧版载完变空](../evidence/walk/130-blank.jpg)、[成稿保留输入](../evidence/walk/130-kept.jpg)。桌面端脚本未到时[标题曾落在浅色底上](../evidence/walk/130-loading-old.jpg)。以样式表指定默认渡口背景，等待提示改放在示例位置，[读本就绪前](../evidence/walk/130-loading.jpg)能先写下问题。保留[加载失败后的双语重试](../evidence/walk/130-retry.jpg)及清空提醒。离开再[返回本页](../evidence/walk/130-back.jpg)，旧提问不留。

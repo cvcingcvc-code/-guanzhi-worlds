@@ -1,7 +1,7 @@
 :root{background:#f5f1e5}
 body{background:linear-gradient(111deg,#dedacb 0,#f5f1e5 65%)}
 main{display:grid;grid-template-columns:48% 52%;max-width:1540px;margin:auto;background:var(--paper);min-height:calc(100svh - 77px)}
-#scene{position:sticky;top:0;height:100svh;max-height:calc(100svh - 77px);display:flex;flex-direction:column;justify-content:space-between;
+#scene{--photo:url("./art/stern.webp");position:sticky;top:0;height:100svh;max-height:calc(100svh - 77px);display:flex;flex-direction:column;justify-content:space-between;
  background:linear-gradient(160deg,#071f21cf,transparent 58%),linear-gradient(0deg,#0a2222d4,transparent 26%),var(--photo) center center/cover,#173633;color:#fff9dc;padding:clamp(38px,5.5vw,84px)}
 h1{font:500 clamp(36px,4vw,62px)/1.48 var(--serif);letter-spacing:.1em;text-shadow:0 1px 13px #061e21}
 h1:before{content:"";display:block;width:45px;background:#edcc86;height:2px;margin-bottom:27px}
@@ -19,6 +19,9 @@ textarea::placeholder{color:#797564}
 #length,#local,.note,.meta,.source p,.where{color:var(--muted);font-size:.9rem;line-height:1.72}
 #local{margin-top:12px}
 #tail{margin-top:31px}
+#tail .opening{color:var(--ink);font:1rem/1.6 var(--sans);min-height:13rem}
+.opening a{display:inline-flex;gap:.7em;align-items:center;min-height:44px;color:var(--rust)}
+.opening small{display:block;font-size:.9rem;color:var(--muted)}
 #tail>p,.cue{font-weight:600;letter-spacing:.07em;color:var(--rust);font-size:.95rem;margin-bottom:10px}
 #tail>button,.replies button,.linked{display:flex;align-items:center;width:100%;line-height:1.62;padding:15px 0;text-align:left;border-block-start:1px solid var(--line);font-family:var(--serif);font-size:1.08rem;text-decoration:none;gap:11px}
 #tail>button:after,.replies button:after{content:"";height:7px;width:7px;transform:rotate(-45deg);border:solid #a87149;border-width:0 1.5px 1.5px 0;margin-left:auto;margin-right:5px;flex:none}
@@ -27,10 +30,10 @@ textarea::placeholder{color:#797564}
 h2{font:600 clamp(25px,2.65vw,35px)/1.48 var(--serif);letter-spacing:.03em;margin-bottom:14px;outline:none}
 .my{margin:12px 0 28px;padding:8px 15px;border-left:2px solid #c5a472;color:#655a46;line-height:1.78;white-space:pre-line}
 .tools button,.source a,.direct{display:inline-flex;align-items:center;font-size:.93rem;color:#733725}
-body:not([data-page=intro]) #desk{align-self:start;padding-top:25px}
-body:not([data-page=intro]) #compose{margin-top:24px}
-body:not([data-page=intro]) #compose label{font:500 1rem/1.65 var(--sans);margin-bottom:8px}
-body:not([data-page=intro]) textarea{min-height:60px;height:61px}
+body[data-page]:not([data-page=intro]) #desk{align-self:start;padding-top:25px}
+body[data-page]:not([data-page=intro]) #compose{margin-top:24px}
+body[data-page]:not([data-page=intro]) #compose label{font:500 1rem/1.65 var(--sans);margin-bottom:8px}
+body[data-page]:not([data-page=intro]) textarea{min-height:60px;height:61px}
 .topics{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .topics button,.meta select{color:var(--green);border:1px solid #bcb091;border-radius:5px;font:inherit;line-height:1.55;padding:8px 14px;min-height:46px;text-align:left;background:#fffdf780}
 .topics-more{font-size:1rem}
@@ -64,9 +67,9 @@ summary{cursor:pointer;padding:12px 0}
  h1{font-size:clamp(26px,6.8vw,37px);line-height:1.43}
  h1:before{display:none}
  #scene p{font-size:.81rem}
- #desk,body:not([data-page=intro]) #desk{padding:24px max(5.6%,env(safe-area-inset-left)) max(38px,env(safe-area-inset-bottom))}
- body:not([data-page=intro]) #scene{display:none}
- body:not([data-page=intro]) #desk{padding-top:8px}
+ #desk,body[data-page]:not([data-page=intro]) #desk{padding:24px max(5.6%,env(safe-area-inset-left)) max(38px,env(safe-area-inset-bottom))}
+ body[data-page]:not([data-page=intro]) #scene{display:none}
+ body[data-page]:not([data-page=intro]) #desk{padding-top:8px}
  #compose label{font-size:1.4rem;margin-bottom:13px}
  .write{padding:15px 14px 11px}
  textarea{font-size:1.04rem;min-height:71px;line-height:1.61}

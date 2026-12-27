@@ -200,3 +200,9 @@
 - 进入游戏的[两条旧链接](../evidence/walk/129-original.json)曾指向同一份任务。新读法完成[两组各 13 档轮转](../evidence/walk/129-trails.json)，检查按钮和读法选择的位置、44 像素、中心命中与水平溢出。重复参数、无效片段、同页换链接、另一页暂停、禁存和保留猜读均已测。早期测试发现同一页面只换网址片段时未再清理标记，修正后复测通过。
 - [390 轻量，静候后从船边听到水上](../evidence/walk/129-step-map.json)及[1280 轻量，赏景后从桥外听到水上](../evidence/walk/129-distance-map.json)两次完整路径都从首页自由输入测试句开始。核对不同随想、听位、回看和出笺，隐去随想后检查下载，重开相册核对图片字节。换读法不跳站，不修改已有旅程。三维全线另测，实体机待测。
 - `npm --prefix web run build:walk` 之后运行 `npm --prefix web run trail:walk`。从 web 目录可用 `PLAY=map TRAIL=step ECHO=1 FULL=1 PATHS=wait REFRESH=1 node walk/tests/night.mjs` 复走。替换成 `TRAIL=distance` 测另一条读法，去掉 `PLAY=map` 使用三维环境。
+
+## 第 130 轮　3、13、15、18、22
+
+在诗旅重录时，问境发送按钮等候 50 秒后仍未启用。保留这次超时。通过[本地服务器测试](../web/walk/tests/guide-load.mjs)分别暂停问境模块和页眉图标，在加载前填写用例，再恢复响应。旧构建 390×844、1280×800 均丢输入。原因是首次 `pageshow` 无条件清空草稿。
+
+[逐次记录](../evidence/walk/130-load.json)中，改前 0/4，修复后每轮 4/4，连续三轮。同时验证提问、确认、到图谱、回退、刷新与草稿不进入网络、网址和本机网页存储。360×740、1280×800 分别令脚本首次返回 503，点击「重新载入」后成功恢复原轻量参数和英文导读，输入依提示清空。三轮各 2/2。重复试验不代表独立用户样本。真实手机的网页缓存回退仍待验证。运行 `npm --prefix web run build:walk` 及 `npm --prefix web run guide:walk` 可复查。

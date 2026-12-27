@@ -119,7 +119,7 @@
     "recovery:walk": "node walk/tests/build-safe.mjs && node walk/tests/recovery.mjs",
     "eval:walk": "node walk/tests/guide-eval.mjs && node walk/tests/guide-variants.mjs",
     "facets:walk": "node walk/tests/guide-facets.mjs && node walk/tests/guide-contrasts.mjs",
-    "guide:walk": "npm run eval:walk && npm run facets:walk && node walk/tests/guide.mjs && node walk/tests/guide-focus.mjs",
+    "guide:walk": "npm run eval:walk && npm run facets:walk && node walk/tests/guide.mjs && node walk/tests/guide-focus.mjs && node walk/tests/guide-load.mjs",
     "packet:walk": "node walk/tests/packet.mjs",
     "solids:walk": "node walk/tests/solids.mjs",
     "coverage:walk": "node walk/tests/coverage.mjs",
