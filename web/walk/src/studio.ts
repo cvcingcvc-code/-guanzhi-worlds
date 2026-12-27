@@ -1,5 +1,6 @@
 import {icon} from './icons'
 import {studyNames,studyQuotes,type ObjectStudy,type ModelViewer,type Brew} from './practice'
+import type {TeaNote,TeaBook} from './tea-table'
 import {pourTea} from './pour-tea'
 import {paperView} from './paper'
 
@@ -38,8 +39,9 @@ export function workshop(id:ObjectStudy){
 }
 
 const boiling=['','水中央，几颗小泡初起','器壁边，小泡连成一圈','满锅水翻滚起浪']
-type Callbacks={strike:(delay:number)=>Promise<void>;record:()=>boolean;atCounter:()=>boolean}
-export function practise(parent:HTMLElement,id:ObjectStudy,flat:boolean,cb:Callbacks){
+type Callbacks={strike:(delay:number)=>Promise<void>;record:()=>boolean;atCounter:()=>boolean;book:TeaBook}
+type Session={refresh?:()=>void;dispose:()=>void;pause:(value:boolean)=>void;selection?:()=>TeaNote|undefined}
+export function practise(parent:HTMLElement,id:ObjectStudy,flat:boolean,cb:Callbacks):Session{
   const ctrl=new AbortController(),{signal}=ctrl
   const board=parent.querySelector<HTMLElement>('.studio')!
   const get=(selector:string)=>board.querySelector<HTMLElement>(selector)!
@@ -175,7 +177,7 @@ export function practise(parent:HTMLElement,id:ObjectStudy,flat:boolean,cb:Callb
   function divide(){
     if(brew!=='froth'||!tea||table)return
     table=pourTea({
-      board,signal,getView:()=>viewer,atCounter:()=>!flat&&cb.atCounter(),
+      board,signal,book:cb.book,getView:()=>viewer,atCounter:()=>!flat&&cb.atCounter(),
       back:()=>{table=undefined;paintWater();label()}
     })
   }
@@ -238,6 +240,8 @@ export function practise(parent:HTMLElement,id:ObjectStudy,flat:boolean,cb:Callb
   }).catch(fallback)
   return {
     dispose(){ctrl.abort()},
+    selection:()=>table?.selection(),
+    refresh:()=>table?.refresh(),
     pause(value:boolean){
       paused=value
       if(paused){drag=undefined;moved=true}

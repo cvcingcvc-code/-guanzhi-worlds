@@ -1,7 +1,7 @@
 import {icon} from './icons'
 import {studyQuotes,type ModelViewer} from './practice'
 import {stories} from './stories'
-import {addScoop,even,foam,isSeat,portion,positions,ready,reflection,seats,type Draw,type Seat,type TableFrame} from './tea-table'
+import {teaKey,type TeaBook,type TeaNote,addScoop,even,foam,isSeat,portion,positions,ready,reflection,seats,type Draw,type Seat,type TableFrame} from './tea-table'
 
 function illustration({order,offer,focus}:TableFrame){
   const bowls=seats.map((_,i)=>{
@@ -28,8 +28,8 @@ function illustration({order,offer,focus}:TableFrame){
   return `<svg viewBox="0 0 450 252" aria-hidden="true"><rect x="13" y="102" width="424" height="127" rx="60" fill="#5d2b1f" stroke="#d89a42" stroke-width="3"/>${bowls}${spoon}</svg>`
 }
 
-type Options={board:HTMLElement;getView:()=>ModelViewer|undefined;atCounter:()=>boolean;signal:AbortSignal;back:()=>void}
-export function pourTea({board,getView,atCounter,signal:owner,back}:Options){
+type Options={book:TeaBook;board:HTMLElement;getView:()=>ModelViewer|undefined;atCounter:()=>boolean;signal:AbortSignal;back:()=>void}
+export function pourTea({book,board,getView,atCounter,signal:owner,back}:Options){
   const ctrl=new AbortController(),{signal}=ctrl
   const abort=()=>ctrl.abort()
   owner.addEventListener('abort',abort,{once:true})
@@ -40,6 +40,8 @@ export function pourTea({board,getView,atCounter,signal:owner,back}:Options){
   const title=fire.querySelector('h2')!
   const room=board.closest('dialog')
   let order:Draw=[],offer:Seat|null=null,focus:Seat|null=null,paused=false
+  const selection=():TeaNote|undefined=>offer===null?undefined:{order,guest:offer}
+  let known=teaKey(book.current()),confirm=''
   const panel=document.createElement('div')
   title.id='fire-heading';fire.hidden=true
   panel.className='bench serving'
@@ -54,12 +56,16 @@ export function pourTea({board,getView,atCounter,signal:owner,back}:Options){
       <p aria-live="polite"></p>
       <a target="_blank" rel="noopener noreferrer" href="${stories.tea.links[0]}">《茶经》五之煮 ↗</a>
     </div>
-    <p class="explain">三盏、六勺、汤花份数及席上人物为游戏设定。</p>
+    <p class="explain" aria-live="polite">三盏、六勺、汤花份数及席上人物为游戏设定。</p>
     <div class="studio-nav"><button data-cup="back" class="plain">${icon('tea')}回到锅边</button>
+      <button class="primary" data-cup="save" hidden>记入行记</button>
       <button class="secondary" data-do="close">回到游境</button></div>`
   board.append(panel)
   const undo=panel.querySelector<HTMLButtonElement>('[data-cup=undo]')!
   const clear=panel.querySelector<HTMLButtonElement>('[data-cup=clear]')!
+  const save=panel.querySelector<HTMLButtonElement>('[data-cup=save]')!
+  const noteLine=panel.querySelector<HTMLElement>('.explain')!
+  const explanation=noteLine.textContent
   const exit=panel.querySelector<HTMLButtonElement>('[data-do]')!
   const buttons=Array.from(panel.querySelectorAll<HTMLButtonElement>('[data-seat]'))
   const step=panel.querySelector<HTMLElement>('.tea-turn')!
@@ -74,6 +80,43 @@ export function pourTea({board,getView,atCounter,signal:owner,back}:Options){
     surface.setAttribute('aria-keyshortcuts','ArrowLeft ArrowRight Enter Space')
     const map=board.dataset.mode==='paper'
     hint.textContent=(map?'轻量图 · ':'')+(offer!==null?'再点一盏可改选，或放回重分':ready(order)?'点一盏，选先递给谁':matchMedia('(pointer:coarse)').matches?'轻点茶盏，或把茶勺拖到盏上':'点茶盏或拖勺入盏 · 方向键选，回车倒')
+  }
+  function saveLine(){
+    const note=selection()
+    save.hidden=!note
+    confirm=''
+    const exists=!!note&&teaKey(note)===teaKey(book.current())
+    save.disabled=exists&&book.local()
+    save.textContent=save.disabled?'已记下':exists?'再试保存':known?'更新茶记':'记入行记'
+    noteLine.textContent=!note?explanation:exists?
+      book.local()?'本机行记已保存分盏次序和首盏去向。':'仅本页有效，关闭后可能丢失。':
+      known?'可更新本机茶记。按下后需确认替换。':'自愿记下本次分盏与首盏去向，仅存本机。'
+  }
+  function refresh(){
+    // A storage event may arrive before the player sees the other tea
+    // note. Don't disturb the ladle, replace a draft, or confirm for them.
+    if(known===teaKey(book.current()))return
+    saveLine()
+    if(selection())noteLine.textContent='另一页更新了茶记。本席尚未写入。'
+  }
+  function remember(){
+    const note=selection()
+    if(!note)return
+    const stamp=teaKey(note)
+    if(known&&confirm!==stamp){
+      confirm=stamp;save.textContent='确认替换'
+      noteLine.textContent='行记只保留最近一席。再按一次替换旧记。'
+      return
+    }
+    const state=book.write(note,known)
+    known=teaKey(book.current())
+    saveLine()
+    if(state==='changed'){
+      noteLine.textContent='另一页更新了茶记，已保留新记录。'
+    }else if(state==='invalid'){
+      save.disabled=true;save.textContent='暂未保存'
+      noteLine.textContent='行记已变更。请回到游境，重新走到茶寮。'
+    }
   }
   function paint(note=''){
     const done=ready(order)
@@ -104,6 +147,7 @@ export function pourTea({board,getView,atCounter,signal:owner,back}:Options){
     const host=offer!==null&&atCounter()
     exit.dataset.do=host?'tea-host':'close'
     exit.textContent=host?'近看奉茶':'回到游境'
+    saveLine()
     draw()
   }
   function pick(i:Seat){
@@ -138,6 +182,7 @@ export function pourTea({board,getView,atCounter,signal:owner,back}:Options){
     if(!b||b.disabled)return
     const seat=Number(b.dataset.seat)
     if(isSeat(seat))pick(seat)
+    else if(b.dataset.cup==='save')remember()
     else if(b.dataset.cup==='back')leave()
     else if(b.dataset.cup==='undo'||b.dataset.cup==='clear'){
       if(b.dataset.cup==='clear')order=[]
@@ -192,5 +237,5 @@ export function pourTea({board,getView,atCounter,signal:owner,back}:Options){
   paint()
   if(room)room.scrollTop=0
   surface.focus({preventScroll:true})
-  return {pause(value:boolean){paused=value;if(value)cancel()},redraw:draw}
+  return {selection,refresh,pause(value:boolean){paused=value;if(value)cancel()},redraw:draw}
 }

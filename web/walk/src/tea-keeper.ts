@@ -1,6 +1,7 @@
 import {Group,Vector3,type Material,type PerspectiveCamera} from 'three'
 import {bank,blend,clamp,distance,type Point,TAU} from './places'
 import {type Kit,type V,glaze,wet,wood,robe,complexion,copper,tint} from './kit'
+import {portion,type TeaNote,type Seat} from './tea-table'
 import {puppet} from './puppet'
 import {visage} from './countenance'
 
@@ -9,6 +10,7 @@ import {visage} from './countenance'
 export const counter={x:-13.748,z:3.571}
 const skin=0xc89671,dark=0x27212a,ink=0x163135,pine=0x3a605c
 const brown=0x784324,cloth=0xd2a467,band=0x923521,jade=0x72b3a5
+const porcelain=[jade,0xe9dfbe,0x326681] as const
 const down=new Vector3(0,-1,0)
 function headdress(k:Kit,detail:boolean){
   const n=detail?24:10
@@ -121,11 +123,13 @@ function costume(material:Material,detail:boolean){
   const cup=joint(rig,[0,0,0],k=>bowl(k,detail))
   const tea=joint(cup,[0,0,0],k=>{
     k.pole(0,.102,0,.003,.102,0xb96025,wet,detail?24:10)
-    if(detail)for(let i=0;i<29;i++){
-      const a=i*.29,r=.071+.016*Math.sin(3*a)+.008*Math.sin(15*a)
+  })
+  const patches=detail?Array.from({length:6},(_,i)=>joint(tea,[0,0,0],k=>{
+    for(let j=0;j<5;j++){
+      const a=i*2.4+j*.167,r=.076+.009*Math.sin(3*a)+.008*Math.sin(15*a)
       k.ball(r*Math.sin(a),.105,r*Math.cos(a),.009,.003,.008,0xf9deb0,glaze,5,3)
     }
-  })
+  })):[]
   function sleeve(s:number){
     const n=detail?13:7
     const socket=joint(body,[s*.207,1.352,0])
@@ -165,7 +169,22 @@ function costume(material:Material,detail:boolean){
   }
   const left=sleeve(-1),right=sleeve(1)
   const {mesh,sync}=bind()
-  function pose(t:number,gaze:number,watch:number,give:number){
+  // Keep the cup in the same draw as the rest of the figure. Change
+  // the glaze only on a new handoff, even if the camera switches LOD.
+  const colours=mesh.geometry.attributes.ink
+  const shell:number[]=[]
+  for(let i=0;i<colours.count;i++){
+    const j=i*4,b=colours.array
+    if(b[j+3]===glaze&&((b[j]<<16)|(b[j+1]<<8)|b[j+2])===jade)shell.push(i)
+  }
+  let glazeId:Seat=0
+  function pose(t:number,gaze:number,watch:number,give:number,who:Seat,flowers:number){
+    if(who!==glazeId){
+      const c=porcelain[who]
+      for(const i of shell)colours.setXYZ(i,(c>>16)/255,((c>>8)&255)/255,(c&255)/255)
+      colours.needsUpdate=true;glazeId=who
+    }
+    for(let i=0;i<patches.length;i++)patches[i].position.y=i<flowers?0:-.032
     const breath=Math.sin(t*1.78),work=1-give
     const sway=Math.sin(t*1.13)
     torso.rotation.set(-.063-.123*give+.012*breath,-.135*gaze,.019*sway*work)
@@ -189,11 +208,12 @@ export function teaKeeper(material:Material){
   group.visible=false
   const aim=new Vector3(),forward=new Vector3()
   let near:ReturnType<typeof costume>|undefined,far:ReturnType<typeof costume>|undefined
+  let who:Seat=0,flowers=4
   let detail=false,watch=0,yaw=0,time=0,offer=false,lift=0
   const state={span:0,pose:'away',tier:0,triangles:0}
   function show(eye:PerspectiveCamera,player:Point,enabled:boolean,dt:number,reduced:boolean){
     const d=distance(player,counter)
-    if(!enabled||d>6.9)offer=false
+    if(!enabled||d>6.9){offer=false;who=0;flowers=4}
     const offset=aim.set(counter.x,bank+1.29,counter.z).sub(eye.position)
     const r=offset.length(),range=r/eye.zoom
     const sight=eye.getWorldDirection(forward).dot(offset)
@@ -220,11 +240,18 @@ export function teaKeeper(material:Material){
     yaw=reduced||!dt?look:blend(yaw,look,4,step)
     lift=reduced?+offer:blend(lift,+offer,3.37,step)
     if(Math.abs(lift-Number(offer))<.002)lift=Number(offer)
-    state.span=figure.pose(reduced?0:time,yaw,watch,lift)
+    state.span=figure.pose(reduced?0:time,yaw,watch,lift,who,flowers)
     state.pose=offer?'offer':attentive?'welcome':'work'
     state.tier=detail?2:1
     state.triangles=figure.mesh.geometry.index!.count/3
     return state
   }
-  return {group,show,counter,get offering(){return offer},offer(){offer=true;lift=0},get serving(){return offer&&lift<1&&group.visible}}
+  return {group,show,counter,get offering(){return offer},
+    offer(note?:TeaNote){
+      offer=true;lift=0
+      who=note?.guest??0
+      flowers=note?portion(note.order,who).flower:4
+    },
+    get serving(){return offer&&lift<1&&group.visible}
+  }
 }

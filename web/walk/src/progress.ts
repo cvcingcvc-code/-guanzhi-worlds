@@ -2,11 +2,12 @@ import {type Land,landmarks,findPin} from './places'
 import {type Pose} from './navigation'
 import {type Pier} from './boat'
 import {isLine} from './verse'
+import {readNote,teaKey,type TeaNote,type TeaStatus} from './tea-table'
 import {isStudy,type Study} from './practice'
 
 import {isReach,type Reach} from './echo-bank'
 
-type Save={reach?:Reach;land:Land; pier:Pier; found:string[]; studied:Study[]; verse?:string; saved:Partial<Record<Land,Pose>>; epoch?:string}
+type Save={reach?:Reach;tea?:TeaNote;land:Land; pier:Pier; found:string[]; studied:Study[]; verse?:string; saved:Partial<Record<Land,Pose>>; epoch?:string}
 export const journalKey='guanzhi.walk.v1'
 const blank=():Save=>({land:'river',pier:'boat',found:[],studied:[],saved:{}})
 
@@ -26,6 +27,10 @@ function unpack(raw:string|null):Save{
   if(Array.isArray(info.studied)){
     data.studied=data.found.filter(isStudy).filter(id=>info.studied.includes(id)&&(id!=='catkin'||isLine(info.verse)))
     if(data.studied.includes('catkin'))data.verse=info.verse
+    if(data.studied.includes('tea')){
+      const tea=readNote(info.tea)
+      if(tea)data.tea=tea
+    }
   }
   for(const key of ['river','snow'] as const){
     const p=info?.saved?.[key]
@@ -85,9 +90,10 @@ export class Progress {
     const added=found.length!==disk.found.length||studied.length!==disk.studied.length
     disk.found=found;disk.studied=studied
     disk.verse??=mine.verse
+    disk.tea??=mine.tea
     for(const land of ['river','snow'] as const)disk.saved[land]??=mine.saved[land]
     if(added)this.commit()
-    if(mine.reach!==disk.reach||mine.pier!==disk.pier||mine.verse!==disk.verse||mine.found.length!==found.length||
+    if(teaKey(mine.tea)!==teaKey(disk.tea)||mine.reach!==disk.reach||mine.pier!==disk.pier||mine.verse!==disk.verse||mine.found.length!==found.length||
       mine.studied.length!==studied.length)return 'collection'
     return 'location'
   }
@@ -103,6 +109,17 @@ export class Progress {
   setPier(pier:Pier){
     if(this.sync()==='reset'||this.data.pier===pier)return
     this.data.pier=pier;this.commit()
+  }
+  // Write only on an explicit request. A table opened before a reset or
+  // a different choice in a second tab cannot silently replace that entry.
+  keepTea(input:TeaNote,expected:string,epoch:string|undefined):TeaStatus{
+    const note=readNote(input)
+    if(this.sync()==='reset'||this.data.epoch!==epoch||!note||!this.data.studied.includes('tea'))return 'invalid'
+    const prior=teaKey(this.data.tea)
+    if(prior!==expected&&prior!==teaKey(note))return 'changed'
+    this.data.tea=note
+    this.commit()
+    return this.local&&!this.temporary?'saved':'session'
   }
   keepSound(reach:Reach){
     if(this.sync()==='reset'||!isReach(reach))return false

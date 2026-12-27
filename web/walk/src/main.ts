@@ -13,6 +13,7 @@ import type {PathActivity,PathPage,PathControls,Presenter} from './path-screen'
 import type {Lens} from './guide/signals'
 import {isStudy,studyNames,type Study} from './practice'
 import {playSnow,pavilion} from './poetry'
+import {seats} from './tea-table'
 import {practise,workshop} from './studio'
 import {CourtyardSound} from './sound'
 import {atlas,mapPosition,mapPoint} from './atlas'
@@ -479,8 +480,14 @@ function openStudy(id:Study){
     })
   }else{
     display('practice',workshop(id))
+    const edition=progress.data.epoch
     studio=practise(sheet,id,flat,{
       strike:delay=>audio.listen('drum',delay),record,
+      book:{
+        current:()=>progress.data.tea,
+        write:(note,key)=>progress.keepTea(note,key,edition),
+        local:()=>progress.local&&!progress.temporary
+      },
       atCounter:()=>!!view?.keeper&&!trip&&nearPin(walker.land,walker)?.id==='tea'
     })
   }
@@ -1261,7 +1268,8 @@ async function act(name:string){
       }
       // A deliberate look from the current spot. Leave walking, turning,
       // first-person toggle and photography live throughout the gesture.
-      host.offer()
+      const cup=studio?.selection?.()
+      host.offer(cup)
       const d=distance(walker,host.counter)
       walker.cancel()
       walker.eyes=true
@@ -1270,7 +1278,7 @@ async function act(name:string){
       view?.dolly(0)
       closeSheet()
       needsDraw=true
-      message('茶寮主人奉茶 · 拖动环看',2600)
+      message(cup?'茶寮主人奉茶 · 先给'+seats[cup.guest]:'茶寮主人奉茶 · 拖动环看',2600)
       break
     }
     case 'close':closeSheet();break
@@ -1514,6 +1522,7 @@ function otherTab(){
   if(guideChanged||reset||change==='collection')otherHearing++
   journalEpoch=progress.data.epoch
   if(loading)return
+  if(!reset&&change==='collection'&&knownDialog==='practice')studio?.refresh?.()
   if(!reset&&visiblePathChanged&&knownDialog==='records'){pathConflict();return}
   if(!recordChanged&&!reset&&!guideChanged&&(!change||change==='location'))return
   if(reset){

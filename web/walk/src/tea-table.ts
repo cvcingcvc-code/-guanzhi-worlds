@@ -36,3 +36,19 @@ export const reflection=[
   '如果只同路一小段，你会问这位过客什么？',
   '平常忙着照顾别人，你会给自己留一盏热茶吗？'
 ] as const
+
+export type TeaNote={order:Draw;guest:Seat}
+export type TeaStatus='saved'|'session'|'changed'|'invalid'
+export type TeaBook={
+  current:()=>TeaNote|undefined
+  write:(note:TeaNote,expected:string)=>TeaStatus
+  local:()=>boolean
+}
+export const teaKey=(note?:TeaNote)=>note?note.order.join('')+'/'+note.guest:''
+export function readNote(value:unknown):TeaNote|undefined{
+  if(!value||typeof value!=='object'||Array.isArray(value))return
+  const raw=value as Record<string,unknown>
+  const order=readDraw(raw.order)
+  if(order&&isSeat(raw.guest))return {order,guest:raw.guest}
+}
+export const servingLine=(note:TeaNote)=>'先给'+seats[note.guest]+' · '+(even(note.order)?'汤花匀':'汤花各异')

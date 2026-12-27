@@ -11,7 +11,8 @@ import {stories} from './stories'
 import {line} from './verse'
 import {reachText} from './echo-bank'
 import {icon} from './icons'
-import {isStudy,studied,studyNames} from './practice'
+import {seats,foam,reflection,servingLine,mixLine,type TeaNote} from './tea-table'
+import {isStudy,studied,studyNames,studyQuotes} from './practice'
 import {atlas} from './atlas'
 import {type Skiff} from './boat'
 import {memoryNote} from './night-ui'
@@ -71,6 +72,17 @@ export function itinerary(w:Walker,p:Progress,trip?:Skiff,meet?:'street'|'paper'
     <div class="foot-actions">${secondary('切换游境','worlds','map')}${secondary('返回游境','close','eye')}</div>
   </div>`
 }
+function teaLeaf(note:TeaNote){
+  const order=note.order.map((s,i)=>`<span>${seats[s]}<b>${foam[i]}</b></span>`).join('')
+  return `<details class="tea-leaf"><summary>我的分盏 · ${servingLine(note)}</summary>
+    <p>从第一勺到第六勺，数字是这一勺的汤花份数。</p>
+    <div class="tea-line">${order}</div>
+    <p>家人、过客、自己各两勺，汤花分别为 ${mixLine(note.order)} 份。这是我的游戏选择。</p>
+    <p class="tea-source">“${studyQuotes.tea[3]}”<br>${stories.tea.book}</p>
+    <p>${reflection[note.guest]}</p>
+    <a href="${stories.tea.links[0]}" target="_blank" rel="noopener noreferrer">查核酌茶原文 ↗</a>
+  </details>`
+}
 export function journal(land:Land,p:Progress,book:SnowBell){
   const got=p.total(land),both=p.data.found.length===10
   return `<div class="pad">
@@ -80,6 +92,7 @@ export function journal(land:Land,p:Progress,book:SnowBell){
     </div>
     <div class="tabs">${(['river','snow'] as const).map(l=>`<button data-journal="${l}" aria-pressed="${l===land}">${lands[l].label} <small>${p.total(l)}/5</small></button>`).join('')}</div>
     ${land==='river'&&book.echo?memoryNote(book.echo):''}
+    ${land==='river'&&p.data.tea?teaLeaf(p.data.tea):''}
     <div class="collection">
       ${landmarks[land].map(s=>{
         const yes=p.has(s.id)
@@ -127,6 +140,7 @@ export function story(pin:Landmark,p:Progress,choice?:number,review=false,fresh=
           <p>${s.note}</p><p>古籍据 Kanripo 电子本，字形转简，标点为编者所加。讲述与提问为今人改写。</p>
           <div>${s.links.map((l,i)=>`<a target="_blank" rel="noopener noreferrer" href="${l}">查古籍原文${s.links.length>1?' '+(i+1):''}</a>`).join('')}</div>
         </details>
+        ${pin.id==='tea'&&p.data.tea?teaLeaf(p.data.tea):''}
         ${invitation(pin.id)}
         <p class="stamp-line">${fresh?'已收入行记':'已集此印'} · ${lands[pin.land].label}　${count}/5 印${complete?'　纪念笺已解锁':''}</p>
         ${!review&&pier&&!sailing?`<button class="boarding" data-do="board">

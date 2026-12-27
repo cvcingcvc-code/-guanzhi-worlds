@@ -63,3 +63,9 @@
 [旧锅边](../evidence/walk/122-old.jpg) / [分盏入口](../evidence/walk/122-pot.jpg)。茶勺移向玩家选择的茶盏，再倾斜送出茶汤。[斟入](../evidence/walk/122-ladle.jpg)时液面随勺数上升，漆盘、足圈、不同釉色让三席易辨。第一稿的[白点](../evidence/walk/122-early.jpg)像颗粒，端盏后还与桌上其余两只[几乎平齐](../evidence/walk/122-prev.jpg)。将汤花改为沿碗边聚散的纹理和小泡，单独调低茶汤高光。[三勺](../evidence/walk/122-half.jpg) / [先给过客](../evidence/walk/122-guest.jpg)。勺、液面、汤花是实时几何和程序纹理，流线是动画近似。
 
 [1920](../evidence/walk/122-desktop.jpg) / [平板](../evidence/walk/122-tablet.jpg) / [844 横屏](../evidence/walk/122-wide.jpg) / [667 小横屏](../evidence/walk/122-low.jpg) / [360 轻量](../evidence/walk/122-small.jpg)。底部保留锅边和游境入口，遇到设备不支持时以带份数的平面图继续。
+
+## 第 123 轮 · 哪一盏先递出
+
+[原来统一的青盏](../evidence/walk/121-zoom.jpg)变成玩家刚才选中的一盏。[家人](../evidence/walk/123-cup0.jpg) / [过客](../evidence/walk/123-cup1.jpg) / [自己](../evidence/walk/123-cup2.jpg)分别对应青、白、蓝三种釉色。三处为 390×844 同机位近看，操作员统一分成 5、2、5 份汤花。高精度网格的泡沫按首盏的份数疏密排列。颜色并非古代礼制含义，远景只保留釉色和汤面。用同一网格中的材质颜色和现有骨架承接选择，不为每个客人再建一个人物。
+
+选择页的[原底栏](../evidence/walk/122-guest.jpg)与[现底栏](../evidence/walk/123-offer.jpg)。进入奉茶、保存和返回锅边是分开的三个操作。[手机茶记](../evidence/walk/123-phone.jpg)可展开看六勺顺序，[桌面回读](../evidence/walk/123-desk.jpg)同时给出人物选择、原典和当代问题。

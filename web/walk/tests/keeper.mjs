@@ -78,6 +78,27 @@ aim(-7,16)
 assert.equal(pose().tier,0)
 for(let x=-13.7;x< -11.8;x+=.015)for(let z=1.55;z<=5.24;z+=.015)
   if(walkable('river',x,z))stats.minGuest=Math.min(stats.minGuest,Math.hypot(x-counter.x,z-counter.z))
+// Verify that switching guest changes the actual pottery vertices.
+for(const [x,tier] of [[-11.08,2],[-1,1],[-11.08,2]]){
+  guest.x=-11.08;guest.z=3.31
+  aim(x)
+  let expected=0
+  for(const guestId of [0,2,1,0]){
+    model.offer({guest:guestId,order:[0,1,2,0,1,2]})
+    const r=model.show(camera,guest,true,1/24,true)
+    assert.equal(r.tier,tier)
+    const a=model.group.children.find(m=>m.visible).geometry.attributes.ink.array
+    const counts=[0,0,0]
+    for(let i=0;i<a.length;i+=4){
+      const slot=[0x72b3a5,0xe9dfbe,0x326681].indexOf((a[i]<<16)|(a[i+1]<<8)|a[i+2])
+      if(a[i+3]===13&&slot!==-1)counts[slot]++
+    }
+    if(!expected)expected=counts[guestId]
+    assert(expected>64)
+    assert.equal(counts[guestId],expected)
+    assert.equal(counts.reduce((a,b)=>a+b,0),expected)
+  }
+}
 console.log(stats)
 await writeFile(out+'/keeper.json',JSON.stringify(stats,null,2)+'\n')
 assert(stats.span<=.5721&&stats.span>.42)

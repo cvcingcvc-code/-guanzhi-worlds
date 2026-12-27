@@ -2005,3 +2005,19 @@ details a svg{width:15px}
   .cup-list b{font-size:17px}
   .serving .explain{font-size:12px;margin:3px 0}
 }
+
+[data-serving=offer] .serving .studio-nav{gap:5px}
+[data-serving=offer] .serving .studio-nav button{padding-inline:10px;white-space:nowrap;min-width:0}
+.serving [data-cup=save]:disabled{opacity:1;background:#dfdfcb;color:#305449}
+@media(max-width:420px),(max-height:550px){
+  [data-serving=offer] .serving .studio-nav button{padding-inline:7px;font-size:14px}
+  [data-serving=offer] .serving [data-cup=back] svg{display:none}
+}
+.tea-leaf{margin:13px 0;border-block:1px solid #ad8c4a66;color:#224b40;font-size:15px;line-height:1.65}
+.tea-leaf summary{min-height:48px;padding:11px 0;font:600 16px/1.55 var(--serif);cursor:pointer}
+.tea-leaf p{margin:0 0 6px}
+.tea-leaf .tea-source{font:600 16px/1.65 var(--serif);padding:5px 0 5px 11px;border-left:2px solid #b2894a;color:#714021}
+.tea-leaf a{color:#803617;display:inline-flex;align-items:center;min-height:44px}
+.tea-line{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:6px 0;gap:4px}
+.tea-line span{padding:5px 0;text-align:center;font:600 14px/1.45 var(--serif);background:#e3c9983b;border:1px solid #c3995c8c;border-radius:3px}
+.tea-line b{display:block;color:#823621}

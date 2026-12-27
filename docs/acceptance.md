@@ -162,3 +162,9 @@
 - [先分再读](../evidence/walk/122-uneven.jpg)与[另一种分法](../evidence/walk/122-even.jpg)可复做。枚举 729 种六次投向，合法完成 90 种、19 种汤花分布，其中 12 种次序可分匀。没有按先给谁评分。固定原文核对 10 篇、12 个出处定位、201 行，含 9 段研习引句。[新增校勘](cultural-audit.md)。
 - 触屏模拟与鼠标测试，从炉边完成添火、舀水、下茶、止沸，试拖动、取消、键盘、换盏、拒绝溢满、退一勺、重分、先敬三人、回锅边和奉茶。[十尺寸和三种附加尺寸](../evidence/walk/122-layout.json)连续变换后六勺保留，复查 [844 横屏](../evidence/walk/122-cancel.json)和 390 高像素比，桌面第三勺时强制[器物图形中断](../evidence/walk/122-recovery.json)，切换为轻量图后分完。游戏构建和类型检查、旧三维及轻量器物、跨境回读、六组入口回归通过。[重复操作计数与首绘限制](performance.md)。
 - 复跑 `npm run tea-table:walk`、`MOTION=1 npm run share-tea:walk` 和 `LOSS=1 SIZE=1280x800 npm run share-tea:walk`。此轮只在当前操作呈现首盏选择，持久保存另行验证。
+
+### R123 · 主动记下哪盏先递出
+
+- 每席的釉色、个人问题和泡沫数量由本局选择得到。完成三种真实三维操作，[近、远、再近](../evidence/walk/123-geometry.json)时断言对应颜色的釉面顶点数一致，原 232 帧间距检查仍通过。[12 种尺寸切换](../evidence/walk/123-orientation.json)含横屏、端盏与新保存键。
+- 390×844 三种首盏与 1280×800 回读均通过。[选中尚未保存](../evidence/walk/123-offer.jpg)、[主动保存](../evidence/walk/123-saved.jpg)、[行记重开](../evidence/walk/123-reopen.jpg)、[故事内重读](../evidence/walk/123-read.jpg)。[360 双页](../evidence/walk/123-tabs.json)检查异页提示、保留新记、修改草稿后原确认失效、再次确认才替换。[拒绝存储](../evidence/walk/123-temporary.json)只在本页可见，重载消失。旧档、坏数据、写入失败重试和重置另用内存测试。读档转到茶寮仍保留原章数。
+- 构建、类型检查、九机位、六组入口、存档与相册、嵌入暂停恢复、事件和卸载回归通过。复验 `npm run tea-note:walk`，双页可加 `PLAY=map PAIR=1 SIZE=360x740`，不允许存储可加 `DENY=1`。存储与并发边界见[决策](decisions.md)。
