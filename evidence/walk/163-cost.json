@@ -1,0 +1,349 @@
+{
+  "conditions": "Node 24.22.3, walk/tests/costume.mjs, ms elapsed in pose and CPU buffer preparation. Shared CPU. A at 727871d, B with raised parasol.",
+  "runs": [
+    {
+      "variant": "A",
+      "runtime": "24.22.3",
+      "units": "ms, Node CPU pose and buffer preparation only",
+      "timings": [
+        {
+          "dist": 32,
+          "lod": 0,
+          "faces": 0,
+          "batches": 0,
+          "dirtyBytes": 0,
+          "first": 0.1214,
+          "samples": 540,
+          "p50": 0.00119,
+          "p95": 0.00165
+        },
+        {
+          "dist": 14,
+          "lod": 1,
+          "faces": 1576,
+          "batches": 2,
+          "dirtyBytes": 72324,
+          "first": 4.7869,
+          "samples": 540,
+          "p50": 0.03452,
+          "p95": 0.09406
+        },
+        {
+          "dist": 3,
+          "lod": 2,
+          "faces": 9762,
+          "batches": 2,
+          "dirtyBytes": 385716,
+          "first": 90.0726,
+          "samples": 540,
+          "p50": 0.15195,
+          "p95": 5.27414
+        },
+        {
+          "dist": 8,
+          "lod": 2,
+          "faces": 9762,
+          "batches": 2,
+          "dirtyBytes": 385716,
+          "first": 0.2357,
+          "samples": 540,
+          "p50": 0.14865,
+          "p95": 0.83457
+        },
+        {
+          "dist": 11,
+          "lod": 1,
+          "faces": 1576,
+          "batches": 2,
+          "dirtyBytes": 72324,
+          "first": 0.1238,
+          "samples": 540,
+          "p50": 0.03356,
+          "p95": 0.05223
+        },
+        {
+          "dist": 8,
+          "lod": 1,
+          "faces": 1576,
+          "batches": 2,
+          "dirtyBytes": 72324,
+          "first": 0.1376,
+          "samples": 540,
+          "p50": 0.0339,
+          "p95": 0.07887
+        },
+        {
+          "dist": 3,
+          "lod": 2,
+          "faces": 9762,
+          "batches": 2,
+          "dirtyBytes": 385716,
+          "first": 0.2006,
+          "samples": 540,
+          "p50": 0.14715,
+          "p95": 0.77367
+        }
+      ],
+      "land": "river",
+      "setup": 78.48936600000002
+    },
+    {
+      "variant": "B",
+      "runtime": "24.22.3",
+      "units": "ms, Node CPU pose and buffer preparation only",
+      "timings": [
+        {
+          "dist": 32,
+          "lod": 0,
+          "faces": 0,
+          "batches": 0,
+          "dirtyBytes": 0,
+          "first": 0.1385,
+          "samples": 540,
+          "p50": 0.00103,
+          "p95": 0.00265
+        },
+        {
+          "dist": 14,
+          "lod": 1,
+          "faces": 1576,
+          "batches": 2,
+          "dirtyBytes": 72324,
+          "first": 34.7822,
+          "samples": 540,
+          "p50": 0.0349,
+          "p95": 0.12122
+        },
+        {
+          "dist": 3,
+          "lod": 2,
+          "faces": 9762,
+          "batches": 2,
+          "dirtyBytes": 385716,
+          "first": 101.2654,
+          "samples": 540,
+          "p50": 0.15376,
+          "p95": 3.17349
+        },
+        {
+          "dist": 8,
+          "lod": 2,
+          "faces": 9762,
+          "batches": 2,
+          "dirtyBytes": 385716,
+          "first": 0.2381,
+          "samples": 540,
+          "p50": 0.15067,
+          "p95": 6.00142
+        },
+        {
+          "dist": 11,
+          "lod": 1,
+          "faces": 1576,
+          "batches": 2,
+          "dirtyBytes": 72324,
+          "first": 0.1194,
+          "samples": 540,
+          "p50": 0.07322,
+          "p95": 0.10686
+        },
+        {
+          "dist": 8,
+          "lod": 1,
+          "faces": 1576,
+          "batches": 2,
+          "dirtyBytes": 72324,
+          "first": 0.1024,
+          "samples": 540,
+          "p50": 0.06631,
+          "p95": 0.10877
+        },
+        {
+          "dist": 3,
+          "lod": 2,
+          "faces": 9762,
+          "batches": 2,
+          "dirtyBytes": 385716,
+          "first": 0.3443,
+          "samples": 540,
+          "p50": 0.30607,
+          "p95": 6.45201
+        }
+      ],
+      "land": "river",
+      "setup": 28.036530999999968
+    },
+    {
+      "variant": "B",
+      "runtime": "24.22.3",
+      "units": "ms, Node CPU pose and buffer preparation only",
+      "timings": [
+        {
+          "dist": 32,
+          "lod": 0,
+          "faces": 0,
+          "batches": 0,
+          "dirtyBytes": 0,
+          "first": 0.1976,
+          "samples": 540,
+          "p50": 0.0014,
+          "p95": 0.00284
+        },
+        {
+          "dist": 14,
+          "lod": 1,
+          "faces": 1576,
+          "batches": 2,
+          "dirtyBytes": 72324,
+          "first": 29.5772,
+          "samples": 540,
+          "p50": 0.06492,
+          "p95": 0.22892
+        },
+        {
+          "dist": 3,
+          "lod": 2,
+          "faces": 9762,
+          "batches": 2,
+          "dirtyBytes": 385716,
+          "first": 123.3753,
+          "samples": 540,
+          "p50": 0.36129,
+          "p95": 9.684
+        },
+        {
+          "dist": 8,
+          "lod": 2,
+          "faces": 9762,
+          "batches": 2,
+          "dirtyBytes": 385716,
+          "first": 0.3742,
+          "samples": 540,
+          "p50": 0.3416,
+          "p95": 7.02226
+        },
+        {
+          "dist": 11,
+          "lod": 1,
+          "faces": 1576,
+          "batches": 2,
+          "dirtyBytes": 72324,
+          "first": 0.1809,
+          "samples": 540,
+          "p50": 0.07147,
+          "p95": 0.19561
+        },
+        {
+          "dist": 8,
+          "lod": 1,
+          "faces": 1576,
+          "batches": 2,
+          "dirtyBytes": 72324,
+          "first": 0.0856,
+          "samples": 540,
+          "p50": 0.07444,
+          "p95": 0.20535
+        },
+        {
+          "dist": 3,
+          "lod": 2,
+          "faces": 9762,
+          "batches": 2,
+          "dirtyBytes": 385716,
+          "first": 0.3874,
+          "samples": 540,
+          "p50": 0.36016,
+          "p95": 3.19091
+        }
+      ],
+      "land": "river",
+      "setup": 48.545083000000204
+    },
+    {
+      "variant": "A",
+      "runtime": "24.22.3",
+      "units": "ms, Node CPU pose and buffer preparation only",
+      "timings": [
+        {
+          "dist": 32,
+          "lod": 0,
+          "faces": 0,
+          "batches": 0,
+          "dirtyBytes": 0,
+          "first": 0.2271,
+          "samples": 540,
+          "p50": 0.00091,
+          "p95": 0.00241
+        },
+        {
+          "dist": 14,
+          "lod": 1,
+          "faces": 1576,
+          "batches": 2,
+          "dirtyBytes": 72324,
+          "first": 14.4705,
+          "samples": 540,
+          "p50": 0.09374,
+          "p95": 0.96843
+        },
+        {
+          "dist": 3,
+          "lod": 2,
+          "faces": 9762,
+          "batches": 2,
+          "dirtyBytes": 385716,
+          "first": 115.1642,
+          "samples": 540,
+          "p50": 0.33044,
+          "p95": 2.22212
+        },
+        {
+          "dist": 8,
+          "lod": 2,
+          "faces": 9762,
+          "batches": 2,
+          "dirtyBytes": 385716,
+          "first": 0.2958,
+          "samples": 540,
+          "p50": 0.31598,
+          "p95": 2.65506
+        },
+        {
+          "dist": 11,
+          "lod": 1,
+          "faces": 1576,
+          "batches": 2,
+          "dirtyBytes": 72324,
+          "first": 0.2381,
+          "samples": 540,
+          "p50": 0.06117,
+          "p95": 0.16394
+        },
+        {
+          "dist": 8,
+          "lod": 1,
+          "faces": 1576,
+          "batches": 2,
+          "dirtyBytes": 72324,
+          "first": 0.0894,
+          "samples": 540,
+          "p50": 0.06391,
+          "p95": 0.22194
+        },
+        {
+          "dist": 3,
+          "lod": 2,
+          "faces": 9762,
+          "batches": 2,
+          "dirtyBytes": 385716,
+          "first": 2.9634,
+          "samples": 540,
+          "p50": 0.34297,
+          "p95": 14.85321
+        }
+      ],
+      "land": "river",
+      "setup": 44.17969300000004
+    }
+  ]
+}

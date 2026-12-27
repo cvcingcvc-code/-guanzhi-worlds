@@ -139,6 +139,7 @@
     "traces:walk": "node walk/tests/imprints.mjs && node walk/tests/traces.mjs && node walk/tests/tracks-game.mjs",
     "sweep:walk": "node walk/tests/broom.mjs && LAND=snow node walk/tests/greeting.mjs && LAND=snow node walk/tests/people.mjs && LAND=snow node walk/tests/meet.mjs",
     "meet:walk": "node walk/tests/speaker.mjs && node walk/tests/directions.mjs && node walk/tests/greeting.mjs && node walk/tests/meet.mjs",
+    "courtesy:walk": "node walk/tests/canopy-profile.mjs && node walk/tests/hand-lift.mjs && node walk/tests/lens-body.mjs && node walk/tests/side-view.mjs",
     "resident:walk": "node walk/tests/resident.mjs && node walk/tests/people.mjs",
     "normals:walk": "node walk/tests/mesh-frame.mjs",
     "costs:walk": "node walk/tests/costs.mjs",

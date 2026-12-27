@@ -1,5 +1,5 @@
 import {Group,Matrix4,type Material,type PerspectiveCamera,Vector3} from 'three'
-import {type Land,type Point,TAU} from './places'
+import {type Land,type Point,clamp,TAU} from './places'
 import {Kit,complexion,copper,robe,wood,tint,type V} from './kit'
 import {jacket} from './mantle'
 import {visage} from './countenance'
@@ -7,7 +7,7 @@ import {puppet,footShade} from './puppet'
 import {Resident} from './resident'
 import {indication,type Indication,type Gesture} from './directions'
 import {stance,showWay} from './indicate'
-import {parasol} from './parasol'
+import {parasol,canopyProfile} from './parasol'
 import {caretaker,broomShaft,broomHead,sweepPose} from './sweeper'
 import {bend,stride,type Foot} from './gait'
 
@@ -192,7 +192,7 @@ function costume(material:Material,near:boolean,winter:boolean){
   const sweep=winter?sweepPose(free,carry,cane,joint(rig,[0,0,0],k=>broomHead(k,near))):undefined
   const {mesh,sync}=bind()
   let point:ReturnType<typeof showWay>|undefined
-  function pose(c:Resident,gait:Pose,sign?:Indication){
+  function pose(c:Resident,gait:Pose,sign?:Indication,lift=0,ahead=0){
     const t=c.clock,breath=Math.sin(2.12*t)
     const {swing,weight}=gait,work=c.working,offer=.5+.5*Math.sin(2.42*t)
     const limit=(p:Foot)=>p.y+.105*Math.cos(p.pitch)+Math.sqrt(Math.max(.14,.825**2-(p.z+.105*Math.sin(p.pitch))**2))
@@ -218,11 +218,16 @@ function costume(material:Material,near:boolean,winter:boolean){
     if(sign){torso.rotation.y-=sign.torso;neck.rotation.y-=sign.look}
     free.upper.rotation.set(.039+.32*swing+.49*work,0,-.229-.03*breath)
     free.lower.rotation.set(.194+work*(1.125+.518*offer),0,0)
-    carry.upper.rotation.set(.137-.076*swing+.162*work,0,.21+.033*swing)
-    carry.lower.rotation.set(1.68+.042*swing-.12*work*offer,0,0)
+    // Lift from shoulder and elbow while passing. Counter-rotate the wrist
+    // so the fingers stay on the shaft as the forearm comes up.
+    lift*=1-(sign&&sign.side>0?sign.arm:0)
+    const raise=.81*lift
+    carry.hand.rotation.x=-raise
+    carry.upper.rotation.set(.137+raise*.56-.076*swing+.162*work,0,.21+.033*swing)
+    carry.lower.rotation.set(1.68+raise*.44+.042*swing-.12*work*offer,0,0)
     if(sign)point!(sign)
     carry.hand.getWorldPosition(cane.position)
-    cane.rotation.set(-.067+.032*swing-.062*work,.087*breath+.56*work*offer,.071+.034*weight-.097*work)
+    cane.rotation.set(-.067+.205*lift*ahead+.032*swing-.062*work,.087*breath+.56*work*offer,.071+.034*weight-.097*work-.112*lift)
     if(sign&&sign.side>0){
       cane.rotation.z-=.143*sign.arm*Math.sin(sign.aim)
       cane.rotation.x-=.143*sign.arm*Math.cos(sign.aim)
@@ -234,21 +239,14 @@ function costume(material:Material,near:boolean,winter:boolean){
 
 // A person can be behind the lens while the paper and ribs are still
 // between the lens and the traveller. Intersect the sight segment with
-// a short cylinder in the moving handle's own coordinates. A sphere
+// the canopy profile in the moving handle's coordinates. A sphere
 // at the chest would miss the paper and hide the resident at eye level.
 function canopyGuard(){
   const inverse=new Matrix4(),a=new Vector3(),v=new Vector3()
   let held=false
-  return (figure:ReturnType<typeof costume>,eye:Vector3,target:Vector3)=>{
-    const margin=held?.14:.082
-    held=false
-    figure.mesh.updateMatrix()
-    // The skeleton is detached from the single dynamic mesh.
-    inverse.multiplyMatrices(figure.mesh.matrix,figure.cane.matrixWorld).invert()
-    a.copy(eye).applyMatrix4(inverse)
-    v.copy(target).applyMatrix4(inverse).sub(a)
+  function span(lo:number,hi:number,r:number,margin:number){
     let begin=0,end=1
-    const bottom=.91-margin,top=1.361+margin
+    const bottom=lo-margin,top=hi+margin
     if(Math.abs(v.y)<1e-6){
       if(a.y<bottom||a.y>top)return false
     }else{
@@ -259,7 +257,24 @@ function canopyGuard(){
     }
     const nearest=-(a.x*v.x+a.z*v.z)/Math.max(1e-9,v.x*v.x+v.z*v.z)
     const u=Math.max(begin,Math.min(end,nearest))
-    held=(a.x+v.x*u)**2+(a.z+v.z*u)**2<(.698+margin)**2
+    return (a.x+v.x*u)**2+(a.z+v.z*u)**2<(r+margin)**2
+  }
+  function hit(target:Vector3,above:number,margin:number){
+    v.copy(target)
+    v.y+=above
+    v.applyMatrix4(inverse).sub(a)
+    for(const [lo,hi,r] of canopyProfile)if(span(lo,hi,r,margin))return true
+    return false
+  }
+  return (figure:ReturnType<typeof costume>,eye:Vector3,target:Vector3)=>{
+    const margin=held?.14:.082
+    figure.mesh.updateMatrix()
+    // The skeleton is detached from the single dynamic mesh.
+    inverse.multiplyMatrices(figure.mesh.matrix,figure.cane.matrixWorld).invert()
+    a.copy(eye).applyMatrix4(inverse)
+    // On stairs the head and hat can project above the chest guard.
+    // A first-person lens has no traveller to protect.
+    held=hit(target,0,margin)||(eye.distanceToSquared(target)>2&&hit(target,.354,margin))
     return held
   }
 }
@@ -296,7 +311,12 @@ export function neighbour(material:Material,land:Land){
     const gait=sign?stance(actor,sign):stride(actor)
     const face=actor.face+(sign?.turn??0)
     figure.mesh.position.set(x,y,z);figure.mesh.rotation.y=-face
-    figure.pose(actor,gait,sign)
+    // Make room for a passing visitor, especially on the bridge slope.
+    // This is in the resident's frame so looking around cannot move the arm.
+    const gap=cover?Math.hypot(x-w.x,z-w.z):Infinity
+    const proximity=clamp((3.22-gap)/2.01,0,1)
+    const ahead=proximity?clamp(((w.x-x)*Math.sin(face)-(w.z-z)*Math.cos(face))/.94,0,1):0
+    figure.pose(actor,gait,sign,proximity*proximity*(3-2*proximity),ahead)
     if(cover&&d<line.length()+2&&cover(figure,eye.position,target)){
       group.visible=false;level=0;return
     }

@@ -2,6 +2,15 @@ import {Kit,wood,copper,inkPaper,robe,tint,type V} from './kit'
 import {TAU} from './places'
 
 const cane=0x945226,red=0xac3021,rim=0x6a2920,thread=0xf0bd68
+// Occlusion envelope for the top of the parasol in grip space. Each row
+// is [bottom, top, radius] in metres. Keep the empty space above the
+// rim free for sight lines instead of filling it up to the ferrule.
+export const canopyProfile=[
+  [.904,1.17,.698],
+  [1.164,1.282,.386],
+  [.87,1.367,.066]
+] as const
+
 // The origin is the centre of the grip. Each sector of the paper rests on
 // a curved bamboo rib. The sliding runner and stays meet the actual hub.
 export function parasol(k:Kit,near:boolean){

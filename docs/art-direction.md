@@ -382,3 +382,14 @@
 ## 162 · 水道成本下降以后，柳条还要倒映在水里
 
 先看江南夜间窄巷[之前](../evidence/walk/162-wide-before.jpg)和[之后](../evidence/walk/162-wide.jpg)，再看雨中西岸[之前](../evidence/walk/162-bank-before.jpg)和[之后](../evidence/walk/162-bank.jpg)。两侧没有换机位、调暗水面或收窄波动幅度。灯柱下的光线、瓦口贴着岸边的暗部、柳丝后面的街景均保留。另核对了[听雨桥下的月影和桨纹](../evidence/walk/162-arch.jpg)。压缩图供阅读，像素对照使用两张倒影纹理切换后在主画布实际读回的同一帧。夜景左缘可见近身人物，另查正常擦肩和遮挡的边界。
+
+## 163 · 借过
+
+在[桥坡窄处](../evidence/walk/163-before.jpg)，两顶帽子原来挤进同一条轮廓。让送伞人察觉迎面走来的旅人，略微举肘，向身侧斜伞。绕到身后只收肩，走远再放下。方向取自两个人的站位，转镜头不会引起他来回摆手。抬伞时手腕跟着转，手指仍然握在伞柄上。没有给人物另编史实或身份。
+
+| 取景 | 第一版 | 抬伞后 |
+|---|---|---|
+| 390 × 844 | [伞缘和帽缘重叠](../evidence/walk/163-before.jpg) | [侧身让出天光](../evidence/walk/163-bridge.jpg) |
+| 1280 × 800 | [台阶挡住伞下的人](../evidence/walk/163-beforepc.jpg) | [抬起的前臂与斗笠](../evidence/walk/163-shade.jpg) |
+
+补看[傍晚](../evidence/walk/163-slope.jpg)、[夜色](../evidence/walk/163-night.jpg)、[仰视伞骨](../evidence/walk/163-glance.jpg)、[握柄](../evidence/walk/163-hand.jpg)、[指路](../evidence/walk/163-tell.jpg)和[换个去处](../evidence/walk/163-tea.jpg)。近景允许视野边缘出现伞柄和手。对准头部的光路与贴近眼睛的距离另用三维几何检查。
