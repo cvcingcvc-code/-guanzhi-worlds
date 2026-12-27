@@ -2,6 +2,7 @@ import type {Tour} from './curation/tour'
 import {storyReader,soundCaption} from './tale-reader'
 import {type Land,type Landmark,lands,landmarks,findPin,nearPin,wrap,floor,distance,heading,TAU} from './places'
 import {meet,placeCall,streetTalk,callName} from './encounter'
+import {directions as describeWay,type Directions,type Gesture} from './directions'
 import {placeBeacon} from './beacons'
 import {Walker,walkingMetres} from './navigation'
 import {Passage,slip,ashoreHeading} from './landing'
@@ -231,7 +232,7 @@ async function collectPhoto(){
 function closeSheet(retake=false){
   setVisitor()
   const reading=sheet.open&&!camera&&!retake
-  if(knownDialog==='chat')needsDraw=true
+  if(knownDialog==='chat'){needsDraw=true;resetGesture()}
   pair=undefined
   if(!retake&&camera)leaveFinder()
   disposeStudio()
@@ -249,6 +250,7 @@ function closeSheet(retake=false){
   if(retake){exposure=undefined;camera?.refresh()}
 }
 function display(type:string,html:string){
+  if(knownDialog==='chat'&&type!=='chat')resetGesture()
   if(type!=='story'&&type!=='practice')setVisitor()
   taleOnArrival=undefined
   disposeStudio()
@@ -644,8 +646,43 @@ function greet(){
     encounter={pin,route:walker.route}
   }
 }
+let gesture:Gesture|undefined,answer:Directions|undefined
+let lastGesture=0
+function resetGesture(){
+  gesture=answer=undefined
+  lastGesture=0
+  delete game.dataset.pointing
+}
 function paintTalk(){
-  if(view&&!flat&&!loading)view.draw(walker,0,false,undefined,progress.data.pier,false,undefined,true)
+  if(!view||flat||loading)return
+  view.draw(walker,0,false,undefined,progress.data.pier,false,undefined,true,gesture)
+  if(gesture?.amount===1)game.dataset.pointing=gesture.way.id
+  else delete game.dataset.pointing
+}
+function reply(question=''){
+  delete game.dataset.pointing
+  answer=describeWay(walker,question)
+  display('chat',streetTalk(walker.land,flat,progress,question,answer))
+  lastGesture=performance.now()
+}
+// The conversation pauses both walkers. Spend frames only on a short
+// indication, without enqueuing animation behind a busy graphics device.
+function talkFrame(){
+  if(!view||flat||loading||paused||!visible||document.hidden)return
+  if(gesture?.way===answer&&(!gesture||gesture.amount===1))return
+  const ms=performance.now()
+  if(!reduced.matches&&(ms-lastGesture<42||view.busy(ms,false)))return
+  const dt=Math.min(ms-lastGesture,420)
+  lastGesture=ms
+  if(reduced.matches)gesture=answer?{way:answer,amount:1}:undefined
+  else if(gesture&&gesture.way!==answer){
+    gesture.amount=Math.max(0,gesture.amount-dt/650)
+    if(gesture.amount===0)gesture=undefined
+  }else if(answer){
+    gesture??={way:answer,amount:0}
+    gesture.amount=Math.min(1,gesture.amount+dt/1020)
+  }
+  paintTalk()
 }
 function tryChat(){
   const actor=view?.resident?.actor
@@ -1029,6 +1066,19 @@ function updateHUD(){
       const p=resident.actor
       const shown=resident.group.visible&&!p.invited&&distance(w,p)<4.68
       placeCall(streetButton,shown?view?.project(p,p.y+(p.land==='river'?2.57:2.04))??null:null,bounds,used)
+      if(shown&&streetButton.hidden&&w.eyes){
+        // In first person the parasol tip may be outside the frustum.
+        // Use a visible face, leave its silhouette clear and respect every pin.
+        const face=view?.project(p,p.y+1.57)
+        if(!face||face.x<bounds.left||face.x>bounds.right||face.y<bounds.top||face.y>bounds.bottom)return
+        const pad=Math.max(30,h*.091)
+        const keep=[...used,{left:face.x-pad,right:face.x+pad,top:face.y-pad,bottom:face.y+pad}]
+        placeCall(streetButton,{x:face.x,y:face.y-pad-6},bounds,keep)
+        if(streetButton.hidden){
+          const x=face.x+(face.x>wid*.5?-1:1)*(pad+53)
+          placeCall(streetButton,{x,y:face.y+18},bounds,keep)
+        }
+      }
     }
     reproject()
   }
@@ -1045,7 +1095,7 @@ async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
   if(trip?.passage)settlePassage()
   pendingPin=pin
   monitor?.open()
-  leaveFinder();disposeStudio();input.reset();sheet.close();active=undefined;knownDialog='';game.dataset.dialog=''
+  leaveFinder();disposeStudio();input.reset();resetGesture();sheet.close();active=undefined;knownDialog='';game.dataset.dialog=''
   build?.abort()
   if(land!=='river'||home){trip=undefined;afterDock=undefined;lastPier=undefined}
   if(home&&land==='river')progress.setPier('boat')
@@ -1261,7 +1311,7 @@ async function act(name:string){
   switch(name){
     case 'record-next':recordStep();break
     case 'greet':greet();break
-    case 'chat':if(knownDialog==='chat')display('chat',streetTalk(walker.land,flat,progress));break
+    case 'chat':if(knownDialog==='chat')reply();break
     case 'night-cast':chronicle.pause();startNight();break
     case 'night-next':visitNext();break
     case 'night-pause':if(visiting())panel('journey');break
@@ -1462,7 +1512,7 @@ game.addEventListener('click',event=>{
     if(exhibit&&!loading&&!sheet.open&&(d.pin||d.go)===exhibit.pin.id)exhibit.activate()
     return
   }
-  if(d.ask&&knownDialog==='chat'){display('chat',streetTalk(walker.land,flat,progress,d.ask));return}
+  if(d.ask&&knownDialog==='chat'){reply(d.ask);return}
   if(isTurn(d.turn)){decideNight(d.turn);return}
   if(d.thought!==undefined){writeNight(ideas(journey.trail)[Number(d.thought)]||'');return}
   if(loading)return
@@ -1648,7 +1698,11 @@ function step(ms:number){
 }
 function loop(){
   requestAnimationFrame(loop)
-  if(!enabled()){lastTime=0;return}
+  if(!enabled()){
+    lastTime=0
+    if(knownDialog==='chat'&&sheet.open)talkFrame()
+    return
+  }
   if(encounter){tryChat();if(!enabled())return}
   if(taleOnArrival){arrivedForReading();if(!enabled())return}
   const ms=performance.now(),moving=step(ms)

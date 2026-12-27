@@ -1,0 +1,210 @@
+{
+  "test": "web/walk/tests/meet.mjs",
+  "mode": "Chromium, local. C before first-person placement fix. D after. The map fallback sets PLAY=map.",
+  "visibleRectChecks": 136,
+  "missed": 0,
+  "small": 0,
+  "horizontalOverflow": 0,
+  "cases": [
+    {
+      "build": "C",
+      "environment": "DEFER=1 SIZE=390x844 REPEAT=1 SWEEP='1920x1080 1440x900 1280x800 768x1024 430x932 393x852 390x844 375x812 360x740 844x390 568x320'",
+      "checked": 19,
+      "last": "08-story",
+      "panels": [
+        "panel-1920x1080",
+        "panel-1440x900",
+        "panel-1280x800",
+        "panel-768x1024",
+        "panel-430x932",
+        "panel-393x852",
+        "panel-390x844",
+        "panel-375x812",
+        "panel-360x740",
+        "panel-844x390",
+        "panel-568x320"
+      ],
+      "messages": [
+        "先向北 · 全程约 18 米",
+        "先向西北 · 全程约 8 米"
+      ],
+      "result": "PASS"
+    },
+    {
+      "build": "C",
+      "environment": "DEFER=1 SIZE=844x390 REPEAT=1 DEST=drum LAND=snow",
+      "checked": 8,
+      "last": "08-story",
+      "panels": [],
+      "messages": [
+        "先向东 · 全程约 12 米",
+        "先向西南 · 全程约 12 米"
+      ],
+      "result": "PASS"
+    },
+    {
+      "build": "C",
+      "environment": "ANIMATE=1 SIZE=1280x800 LAND=snow REPEAT=1 SWEEP='960x768 1024x768 1366x768 1920x1080 390x844'",
+      "checked": 13,
+      "last": "08-story",
+      "panels": [
+        "panel-960x768",
+        "panel-1024x768",
+        "panel-1366x768",
+        "panel-1920x1080",
+        "panel-390x844"
+      ],
+      "messages": [
+        "先向东 · 全程约 12 米",
+        "先向西南 · 全程约 12 米"
+      ],
+      "result": "PASS"
+    },
+    {
+      "build": "C",
+      "environment": "SIZE=360x740 FIRST=1 REPEAT=1 CANCEL=1 DEST=bell",
+      "checked": 5,
+      "last": "05-tea",
+      "panels": [],
+      "messages": [
+        "先向北 · 全程约 18 米",
+        "先向西北 · 全程约 8 米"
+      ],
+      "result": "FAIL (close after second question, hidden #street-call timeout)"
+    },
+    {
+      "build": "C",
+      "environment": "SIZE=430x932 FIRST=1 LAND=snow REPEAT=1",
+      "checked": 8,
+      "last": "08-story",
+      "panels": [],
+      "messages": [
+        "先向东 · 全程约 12 米",
+        "先向西南 · 全程约 12 米"
+      ],
+      "result": "PASS"
+    },
+    {
+      "build": "C",
+      "environment": "SIZE=360x740 ANIMATE=1 REPEAT=1 DEST=bell",
+      "checked": 8,
+      "last": "08-story",
+      "panels": [],
+      "messages": [
+        "先向北 · 全程约 18 米",
+        "先向西北 · 全程约 8 米"
+      ],
+      "result": "PASS"
+    },
+    {
+      "build": "C",
+      "environment": "CHROMIUM=<chromium --disable-gpu> PLAY=map SIZE=1280x800 SWEEP='390x844 567x320'",
+      "checked": 9,
+      "last": "08-story",
+      "panels": [
+        "panel-390x844",
+        "panel-567x320"
+      ],
+      "messages": [
+        "先向北 · 全程约 22 米",
+        "先向北 · 全程约 11 米"
+      ],
+      "result": "PASS"
+    },
+    {
+      "build": "C",
+      "environment": "CHROMIUM=<chromium --disable-gpu> PLAY=map SIZE=360x740 LAND=snow SWEEP='390x844 568x320 1280x800'",
+      "checked": 10,
+      "last": "08-story",
+      "panels": [
+        "panel-390x844",
+        "panel-568x320",
+        "panel-1280x800"
+      ],
+      "messages": [
+        "先向东北 · 全程约 16 米",
+        "先向西 · 全程约 10 米"
+      ],
+      "result": "PASS"
+    },
+    {
+      "build": "D",
+      "environment": "SIZE=360x740 FIRST=1 REPEAT=1 CANCEL=1 DEST=bell RECALL='390x844 375x812 393x852 430x932 768x1024 844x390 568x320 1280x800 1440x900 1920x1080 360x740'",
+      "checked": 19,
+      "last": "08-story",
+      "panels": [
+        "call-390x844",
+        "call-375x812",
+        "call-393x852",
+        "call-430x932",
+        "call-768x1024",
+        "call-844x390",
+        "call-568x320",
+        "call-1280x800",
+        "call-1440x900",
+        "call-1920x1080",
+        "call-360x740"
+      ],
+      "messages": [
+        "先向北 · 全程约 18 米",
+        "先向西北 · 全程约 8 米"
+      ],
+      "result": "PASS"
+    },
+    {
+      "build": "D",
+      "environment": "SIZE=430x932 FIRST=1 REPEAT=1 LAND=snow RECALL='844x390 568x320 390x844 360x740 1280x800 430x932'",
+      "checked": 14,
+      "last": "08-story",
+      "panels": [
+        "call-844x390",
+        "call-568x320",
+        "call-390x844",
+        "call-360x740",
+        "call-1280x800",
+        "call-430x932"
+      ],
+      "messages": [
+        "先向东 · 全程约 12 米",
+        "先向西南 · 全程约 12 米"
+      ],
+      "result": "PASS"
+    },
+    {
+      "build": "D",
+      "environment": "SIZE=390x844 DEFER=1 REPEAT=1",
+      "checked": 8,
+      "last": "08-story",
+      "panels": [],
+      "messages": [
+        "先向北 · 全程约 18 米",
+        "先向西北 · 全程约 8 米"
+      ],
+      "result": "PASS"
+    },
+    {
+      "build": "D",
+      "environment": "SIZE=1280x800 LAND=snow REPEAT=1 ANIMATE=1 DEST=drum",
+      "checked": 8,
+      "last": "08-story",
+      "panels": [],
+      "messages": [
+        "先向东 · 全程约 12 米",
+        "先向西南 · 全程约 12 米"
+      ],
+      "result": "PASS"
+    },
+    {
+      "build": "D",
+      "environment": "CHROMIUM=<chromium --disable-gpu> PLAY=map SIZE=390x844",
+      "checked": 7,
+      "last": "08-story",
+      "panels": [],
+      "messages": [
+        "先向北 · 全程约 22 米",
+        "先向北 · 全程约 11 米"
+      ],
+      "result": "PASS"
+    }
+  ]
+}

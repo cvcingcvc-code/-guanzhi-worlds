@@ -1742,9 +1742,15 @@ details a svg{width:15px}
 .meet-guide small{font-weight:400;font-size:12px;color:#6b604b}
 #sheet.sheet-chat{width:min(524px,calc(100vw - 26px));margin:auto auto max(22px,env(safe-area-inset-bottom));border-radius:13px}
 #sheet.sheet-chat::backdrop{backdrop-filter:none;background:linear-gradient(#1322240a 40%,#131d2166 94%)}
+@media(min-width:960px) and (min-height:521px) and (min-aspect-ratio:5/4){
+  #sheet.sheet-chat:has(.encounter:not(.on-paper)){margin:auto clamp(30px,6vw,144px) auto auto;width:min(422px,36vw)}
+  #sheet.sheet-chat:has(.encounter:not(.on-paper))::backdrop{background:linear-gradient(90deg,transparent 45%,#081c26a3)}
+}
 #sheet.sheet-chat .pad{padding:20px 24px}
 #sheet.sheet-chat .close{width:44px;height:44px}
 .encounter h2{font-size:24px;line-height:1.55}
+#sheet .encounter h2:has(.first-leg){display:flex;align-items:baseline;flex-wrap:wrap;gap:0 15px;margin:6px 0}
+#sheet .encounter .first-leg{font:500 14px/1.5 system-ui,sans-serif;letter-spacing:0;color:#805535}
 .said{font:500 17px/1.8 var(--serif);margin:7px 0 16px}
 .talk-actions{display:flex;gap:9px;flex-wrap:wrap}
 .talk-actions button{flex:1;min-height:48px;white-space:nowrap;padding:7px 11px}

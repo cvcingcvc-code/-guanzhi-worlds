@@ -3,6 +3,7 @@ import {direct,path,type Walker} from './navigation'
 import type {Resident} from './resident'
 import type {Progress} from './progress'
 import {icon} from './icons'
+import type {Directions} from './directions'
 
 export const callName=(land:Land)=>land==='river'?'送伞人':'扫雪人'
 
@@ -28,7 +29,7 @@ export function meet(w:Walker,p:Resident):Landmark|undefined{
   if(dest&&path(land,w,dest).length)return mark(dest)
 }
 
-export function streetTalk(land:Land,flat:boolean,p:Progress,question=''){
+export function streetTalk(land:Land,flat:boolean,p:Progress,question='',way?:Directions){
   const past=p.has('tea'),met=p.has('bell')
   const winter=land==='snow'
   const intro=winter?'我把路上的雪扫开，你倒可以慢一点。想看雪落在哪儿，还是听一听廊下的声音？':'送完这把伞，我还要过桥。你是想歇一歇，还是在等人？'
@@ -40,9 +41,9 @@ export function streetTalk(land:Land,flat:boolean,p:Progress,question=''){
     {ask:'我在等一个人',id:'bell',go:'上桥听钟',reply:met?'这次换个位置，在桥上朝来路听。人还没到，什么声音会先到呢？':'要是等得心焦，去听雨桥吧。把眼睛从来路上挪开一会儿，听听有多远的声音能过水。'}
   ]
   const answer=replies.find(r=>r.id===question)
-  return `<div class="pad encounter">
+  return `<div class="pad encounter${flat?' on-paper':''}">
     <p class="eyebrow"><span></span>${flat?'纸上相逢':winter?'雪中相逢':'巷陌相逢'} · 虚构人物</p>
-    <h2 id="heading">${callName(land)}</h2>
+    <h2 id="heading">${callName(land)}${answer&&way&&answer.id===way.id?`<small class="first-leg">${way.metres>1?`先向${way.first} · 全程约 ${way.metres} 米`:'就在近旁'}</small>`:''}</h2>
     <p class="said">${answer?.reply??intro}</p>
     <div class="talk-actions">${answer?`<button data-do="chat" class="secondary">再问一句</button>
       <button class="primary" data-go="${answer.id}">${icon('route')}${answer.go}</button>`:

@@ -5,6 +5,8 @@ import {jacket} from './mantle'
 import {visage} from './countenance'
 import {puppet,footShade} from './puppet'
 import {Resident} from './resident'
+import {indication,type Indication,type Gesture} from './directions'
+import {stance,showWay} from './indicate'
 import {parasol} from './parasol'
 import {caretaker,broomShaft,broomHead,sweepPose} from './sweeper'
 import {bend,stride,type Foot} from './gait'
@@ -110,13 +112,13 @@ function costume(material:Material,near:boolean,winter:boolean){
       k.lathe(0,0,-.043,[[.03,.075],[.083,.074],[.119,.059],[.143,0]],boot,robe,n,1.91)
       if(near)k.bar([-.045,.079,-.15],[.045,.079,-.15],.008,0xa06c4f,robe)
     })
-    return (p:Foot,hips:number)=>{
+    return (p:Foot,hips:number,angle=0)=>{
       const knee=bend(hips,p,.413)
       thigh.position.set(p.x,hips,0)
       thigh.rotation.x=knee.thigh
       shin.position.set(p.x,hips-knee.length*Math.cos(knee.thigh),-knee.length*Math.sin(knee.thigh))
       shin.rotation.x=knee.calf
-      shoe.position.set(p.x,p.y,p.z);shoe.rotation.x=p.pitch
+      shoe.position.set(p.x,p.y,p.z);shoe.rotation.set(p.pitch,-angle,0,'YXZ')
     }
   }
   const left=leg(),right=leg()
@@ -156,7 +158,8 @@ function costume(material:Material,near:boolean,winter:boolean){
   const cane=joint(rig,[0,0,0],k=>winter?broomShaft(k,near):parasol(k,near))
   const sweep=winter?sweepPose(free,carry,cane,joint(rig,[0,0,0],k=>broomHead(k,near))):undefined
   const {mesh,sync}=bind()
-  function pose(c:Resident,gait:Pose){
+  let point:ReturnType<typeof showWay>|undefined
+  function pose(c:Resident,gait:Pose,sign?:Indication){
     const t=c.clock,breath=Math.sin(2.12*t)
     const {swing,weight}=gait,work=c.working,offer=.5+.5*Math.sin(2.42*t)
     const limit=(p:Foot)=>p.y+.105*Math.cos(p.pitch)+Math.sqrt(Math.max(.14,.825**2-(p.z+.105*Math.sin(p.pitch))**2))
@@ -164,22 +167,33 @@ function costume(material:Material,near:boolean,winter:boolean){
     torso.position.set(.018*weight,hips+.006*breath,0)
     torso.rotation.set(.021+gait.grade*.19+work*.093,-.069*swing,.014*weight)
     neck.rotation.set(-.039-.024*breath+.09*work,-c.glance+.033*swing,.036*breath)
-    left(gait.left,hips);right(gait.right,hips)
+    left(gait.left,hips,sign?.left);right(gait.right,hips,sign?.right)
+    if(sign)point??=showWay(free,carry,winter)
     if(sweep){
       const wave=Math.sin(t*3.08)
       torso.rotation.set(-.017-.177*work,-.094*swing-.134*work*wave,.018*weight+.039*work*wave)
       torso.position.x+=.043*work*wave
       neck.rotation.set(-.046-.21*work,-c.glance+.176*wave*work,.024*breath)
-      sweep(t,work,swing)
+      if(sign){torso.rotation.y-=sign.torso;neck.rotation.y-=sign.look}
+      // Rest the brush in conversation, lifting it only to change stance.
+      const step=sign?Math.min(1,(sign.upFront+sign.upBack)*8):0
+      sweep(t,work,swing,c.activity==='talk'?(1-work)*(1-step):0)
+      if(sign)point!(sign)
       sync()
       return
     }
+    if(sign){torso.rotation.y-=sign.torso;neck.rotation.y-=sign.look}
     free.upper.rotation.set(.039+.32*swing+.49*work,0,-.229-.03*breath)
-    free.lower.rotation.x=.194+work*(1.125+.518*offer)
+    free.lower.rotation.set(.194+work*(1.125+.518*offer),0,0)
     carry.upper.rotation.set(.137-.076*swing+.162*work,0,.21+.033*swing)
-    carry.lower.rotation.x=1.68+.042*swing-.12*work*offer
+    carry.lower.rotation.set(1.68+.042*swing-.12*work*offer,0,0)
+    if(sign)point!(sign)
     carry.hand.getWorldPosition(cane.position)
     cane.rotation.set(-.067+.032*swing-.062*work,.087*breath+.56*work*offer,.071+.034*weight-.097*work)
+    if(sign&&sign.side>0){
+      cane.rotation.z-=.143*sign.arm*Math.sin(sign.aim)
+      cane.rotation.x-=.143*sign.arm*Math.cos(sign.aim)
+    }
     sync()
   }
   return {mesh,pose}
@@ -193,7 +207,7 @@ export function neighbour(material:Material,land:Land){
   group.name='street-resident'
   group.add(far.mesh,shadow.mesh)
   let level=0
-  function show(eye:PerspectiveCamera,w:Point&{y:number},enabled:boolean){
+  function show(eye:PerspectiveCamera,w:Point&{y:number},enabled:boolean,gesture?:Gesture){
     actor.settle(w)
     const {x,y,z}=actor
     offset.set(x,y+1.29,z).sub(eye.position)
@@ -212,10 +226,12 @@ export function neighbour(material:Material,land:Land){
     const figure=detail?near!:far
     if(near)near.mesh.visible=detail
     far.mesh.visible=!detail
-    const gait=stride(actor)
-    figure.mesh.position.set(x,y,z);figure.mesh.rotation.y=-actor.face
-    figure.pose(actor,gait)
-    shadow.place(land,x,z,actor.face,gait.left,gait.right)
+    const sign=gesture&&indication(actor.face,gesture)
+    const gait=sign?stance(actor,sign):stride(actor)
+    const face=actor.face+(sign?.turn??0)
+    figure.mesh.position.set(x,y,z);figure.mesh.rotation.y=-face
+    figure.pose(actor,gait,sign)
+    shadow.place(land,x,z,face,gait.left,gait.right)
   }
   return {actor,group,show,level:()=>level}
 }

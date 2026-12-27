@@ -9,6 +9,7 @@ import {egret} from './egret'
 import type {listeningLens} from './echo-lens'
 import type {Ripple} from './echo-bank'
 import {neighbour} from './neighbour'
+import type {Gesture} from './directions'
 import {doorway} from './doorway'
 import type {PassageNote} from './night'
 import {weather} from './weather'
@@ -222,6 +223,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
     const reflected=(eye:PerspectiveCamera)=>focus(eye,detail(),true,true)
     const waterView=(eye:PerspectiveCamera)=>focus(eye,detail(),true)
     let skips=0,lastEconomy=false,frozenMirror=''
+    let farewell:Gesture|undefined
     // The browser may accept multiple frames before presenting the first one.
     // One outstanding frame is enough under pressure. Test without ever
     // waiting on a GPU fence from the input handler.
@@ -274,15 +276,23 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
     }
     resize()
     let lamp:ReturnType<typeof doorway>|undefined
-    const draw=(w:Walker,dt:number,still=false,v?:Skiff,pier:Pier='boat',moving=false,episode?:PassageNote,conversation=false)=>{
+    const draw=(w:Walker,dt:number,still=false,v?:Skiff,pier:Pier='boat',moving=false,episode?:PassageNote,conversation=false,gesture?:Gesture)=>{
       release()
       frozenMirror=''
       const started=still?performance.now():0
       if(width!==canvas.clientWidth||height!==canvas.clientHeight)resize()
       // In landscape the reply is at the right. Shift the projection,
       // keeping both feet and the same camera position in the world.
-      if(conversation&&height<=520&&width>=540){
+      const sideReply=conversation&&width>=960&&height>520&&width>=1.25*height
+      if(sideReply){
+        camera.setViewOffset(width,height,width*.177,0,width,height)
+        lastMirror=-1
+      }else if(conversation&&height<=520&&width>=540){
         camera.setViewOffset(width,height,width*.223,0,width,height)
+        lastMirror=-1
+      }else if(conversation&&width<height*.8&&!w.eyes){
+        // Leave room for the lifted umbrella and the beginning of the path.
+        camera.setViewOffset(width,height,width*.027,-height*.014,width*1.13,height*1.13)
         lastMirror=-1
       }else if(camera.view?.enabled){
         camera.clearViewOffset()
@@ -410,7 +420,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
         const tea=w.arrived?.id==='tea'
         const bell=w.arrived?.id==='bell'
         const gate=w.arrived?.id==='lamplight'
-        const framingDistance=gate?2.92:tea?3.34:bell?3.56:3.94
+        const framingDistance=sideReply?3.18:gate?2.92:tea?3.34:bell?3.56:3.94
         const reach=(follow+(framingDistance-follow)*frameBlend)/push
         const fwdX=Math.sin(yaw),fwdZ=-Math.cos(yaw)
         const dx=-fwdX*Math.cos(pitch),dy=Math.sin(pitch),dz=-fwdZ*Math.cos(pitch)
@@ -446,7 +456,13 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       else u.carried.value.set(.12,.77,-.12)
       settling=settling||scale0!==lensScale||targetScale!==lensScale
       camera.updateMatrixWorld()
-      resident.show(camera,w,!visit)
+      if(conversation||reduced.matches||visit||v){
+        farewell=conversation&&gesture&&!reduced.matches?{...gesture}:undefined
+      }else if(farewell){
+        farewell.amount-=Math.max(0,dt)/.68
+        if(farewell.amount<=0)farewell=undefined
+      }
+      resident.show(camera,w,!visit,conversation?gesture:farewell)
       if(keeper){
         const label=keeper.show(camera,w,!visit&&!v,dt,reduced.matches).pose
         if(canvas.dataset.keeper!==label)canvas.dataset.keeper=label
@@ -480,7 +496,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
         }
       }
       focus(camera,detail())
-      if(!v)guide.follow(w,w.route,time)
+      if(!v)guide.follow(w,gesture?.way.route??w.route,time)
       renderer.render(stage,camera)
       if(quality!=='fine'&&(!moving||low)){
         ambient=!moving
@@ -676,7 +692,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
     // Only decorative animation may wait. A zoom, a view change, steering
     // and the resting redraw at full resolution bypass the idle delay.
     function ambientDue(ms:number,elapsed:number){
-      if(settling||keeper?.serving||wader&&(wader.bird.flying||canvas.dataset.egret==='air'))return true
+      if(farewell||settling||keeper?.serving||wader&&(wader.bird.flying||canvas.dataset.egret==='air'))return true
       if(!restored&&ratio<1)return elapsed>50
       if(reduced.matches)return false
       return pace.ready(ms)&&elapsed>(low?124:50)

@@ -117,7 +117,7 @@
     "library:walk": "node walk/tests/fan-texts.mjs && node walk/tests/library.mjs && node walk/tests/witness.mjs",
     "traces:walk": "node walk/tests/imprints.mjs && node walk/tests/traces.mjs && node walk/tests/tracks-game.mjs",
     "sweep:walk": "node walk/tests/broom.mjs && LAND=snow node walk/tests/greeting.mjs && LAND=snow node walk/tests/people.mjs && LAND=snow node walk/tests/meet.mjs",
-    "meet:walk": "node walk/tests/greeting.mjs && node walk/tests/meet.mjs",
+    "meet:walk": "node walk/tests/directions.mjs && node walk/tests/greeting.mjs && node walk/tests/meet.mjs",
     "resident:walk": "node walk/tests/resident.mjs && node walk/tests/people.mjs",
     "normals:walk": "node walk/tests/mesh-frame.mjs",
     "costs:walk": "node walk/tests/costs.mjs",

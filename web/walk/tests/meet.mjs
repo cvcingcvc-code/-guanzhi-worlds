@@ -53,6 +53,15 @@ try{
     assert.deepEqual(result.small,[])
     assert(result.over<=1)
   }
+  const gesture=async id=>{
+    const note=await page.locator('.first-leg').textContent()
+    assert.match(note,/^(先向[东西南北]{1,2} · 全程约 [1-9]\d* 米|就在近旁)$/)
+    if(mode==='3d')await wait('#game[data-pointing='+id+']')
+    else assert.equal(await page.getAttribute('#game','data-pointing'),null)
+    assert.equal(await page.locator('#route').isVisible(),false)
+    assert.equal(await page.getAttribute('.talk-actions .primary','data-go'),id)
+    report.push({key:'directions-'+id,note})
+  }
   const locate=async()=>{
     await tap('#head [data-do=atlas]');await wait('.meet-guide')
     await page.locator('.meet-guide').scrollIntoViewIfNeeded()
@@ -62,6 +71,10 @@ try{
     await wait('#game[data-view="'+mode+'"]')
     if(process.env.STOP)await wait('#game[data-near="'+process.env.STOP+'"]')
     await hidden('#route')
+    if(process.env.FIRST){
+      await tap('[data-do=eyes]')
+      await wait('[data-do=eyes][aria-pressed=true]')
+    }
     await check('01-start')
     if(mode==='3d'&&process.env.CANCEL){
       await locate()
@@ -89,6 +102,7 @@ try{
     if(mode==='map')assert(title.includes('纸上相逢'))
     await check('03-talk')
     await tap('[data-ask='+first+']')
+    await gesture(first)
     await check('04-'+first)
     assert((await page.locator('.said').textContent()).includes(snow?'渑池':'桥'))
     if(process.env.SWEEP){
@@ -101,12 +115,28 @@ try{
     }
     await tap('[data-do=chat]')
     await tap('[data-ask='+second+']')
+    await gesture(second)
     await check('05-'+second)
     assert((await page.locator('.said').textContent()).includes(snow?'梅':'水'))
     if(mode==='3d'&&process.env.REPEAT){
       await tap('dialog[open] .close')
       await wait('#street-call')
+      assert.equal(await page.getAttribute('#game','data-pointing'),null)
       await check('06-street')
+      if(process.env.RECALL)for(const size of process.env.RECALL.split(' ')){
+        const [w,h]=size.split('x').map(Number)
+        await page.setViewportSize({width:w,height:h})
+        await wait('#street-call')
+        await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))
+        await check('call-'+size)
+        const action=page.locator('#street-call')
+        assert(await action.isVisible())
+        assert(await action.evaluate(button=>{
+          const r=button.getBoundingClientRect()
+          return button.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))
+        }),'ask again '+size)
+      }
+      await page.setViewportSize({width,height})
       await tap('#street-call')
       await wait('.sheet-chat[open]')
       await wait('#game[data-composed=street-call]')
@@ -119,6 +149,7 @@ try{
     await hidden('#route')
     await wait('#game[data-near='+target+']')
     if(mode==='3d')await wait('#game[data-composed='+target+']')
+    assert.equal(await page.getAttribute('#game','data-pointing'),null)
     await check('07-arrive')
     await tap('#act')
     await wait('.sheet-story[open]')

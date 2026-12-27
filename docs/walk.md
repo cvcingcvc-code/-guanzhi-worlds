@@ -214,3 +214,7 @@ window.addEventListener('pagehide', () => player.setCompletionReporting(false))
 - 书页和纪念笺用仓库已有的六幅 `web/assets/{river,snow}/*.webp`。代码构建复用锁定的 Three.js 与 meshoptimizer，[随附许可](../web/THIRD_PARTY.md)进入静态目录。游戏音乐、音效、图标和 UI 在本次制作。未调用外部付费服务。未更改原作许可，商业使用或再次分发仍需核对权属。
 - 在已核实的 Codex Cloud 上用 Chromium 软件 WebGL 2 测试。`npm --prefix web run test:walk` 运行路径、交互与嵌入回归。`npm --prefix web run journey:walk` 从游戏界面逐站走完，设置 `PLAY=map` 测轻量版，`MOBILE=0` 测桌面。`npm --prefix web run inspect:walk` 拍页面存到 `web/.artifacts/walk`。`npm --prefix web run framing:walk` 在同一路线上复拍抵达茶寮和取景稳定两个时刻。单测夜航用 `npm --prefix web run crossing:walk`。`npm --prefix web run helm:walk` 通过真实摇杆和键盘划行，从游览图读回坐标，检查调头、横移、转向、打断、切换和击缶。参数 `PLAY=map` 可单测轻量游览图。`npm --prefix web run runtime:walk` 使用启用动态效果的模拟触屏，检查模型损坏、显卡上下文中断与重试。新加的 `practice:walk` 单独测试两件器物和存档，`MOTION=1 DPR=1.5` 可开启动画，`PLAY=map` 使用轻量版。`objects:walk` 以固定角度和动作时刻复拍器物，`benches:walk` 在运行中横竖屏切换。测试使用仓库已有的 `web/tests/serve.mjs` 和 Playwright，浏览器路径可用 `CHROMIUM` 指定。实际结果见[早期记录](walk-review.md)和[长期迭代](walk-iterations.md)。
 - 新增 `wayfinding:walk`、`clarity:walk` 分别检查接管路线与停步清晰度。`lens:walk`、`photos:walk`、`saves:walk` 覆盖构图、相册与双标签页存储。`wind:walk`、`poetry:walk`、`activities:walk` 分别检查月窗、题句和四项领路。`DENIED=1` 用于相册禁用场景，`LOSS=1` 用于咏雪近景图形中断。`embedded:walk` 在七组窗口检查嵌入页，另有示例模拟载入时连续选点、暂停与回报体验完成。`insets:walk` 模拟横竖屏缺口和系统手势边距，需要支持 `Emulation.setSafeAreaInsetsOverride` 的 Chromium。
+
+### 在街上问方向
+
+在江南走近送伞人，或在京华走近扫雪人，点「问路」。选一个去处，先看手势、地上指引、方位与估计路程。再问一句可以换目的地。只有按下前往才开始带路，关掉仍站在原处。第一人称也能问路。若镜头正对别处，先转向说话人。画卷给出文字方向。两位路人是虚构角色，距离按场景单位换算，不适用于实地导航。

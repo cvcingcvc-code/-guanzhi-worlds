@@ -196,3 +196,15 @@
 | ![纵向排列](../evidence/walk/139-short.jpg) | ![并排显示](../evidence/walk/139-landscape.jpg) |
 
 [展开详情](../evidence/walk/139-details.jpg)可以在左侧单独滚读。把“浏览器模拟”和“首次内容绘制”各自留在整行。退出后不再显示工具。
+
+### 第 140 轮 · 伞下能问路
+
+| 现场 | 早先的实图 | 现有行为 |
+|---|---|---|
+| 江南同一人，去桥或喝茶 | [去桥](../evidence/walk/140-old.jpg) · [茶寮](../evidence/walk/140-oldtea.jpg) | [指北](../evidence/walk/140-now.jpg) · [转向西北](../evidence/walk/140-tea.jpg)。手、袖、脚跟和伞一起动，停稳时回望来人 |
+| 扫雪人，横向空间 | [原先](../evidence/walk/140-oldice.jpg) | [东廊](../evidence/walk/140-day.jpg) · [梅下](../evidence/walk/140-plum.jpg)。腾出靠近去处的一只手，另一只手扶住扫帚 |
+| 桌面 | [回复遮脚](../evidence/walk/140-oldpc.jpg) | [让开双脚](../evidence/walk/140-pc.jpg) · [另一境](../evidence/walk/140-icepc.jpg)。回复靠右，镜头向左留位，避开近处的白鹭 |
+| 第一人称 | [伞太高，关掉后无法再问](../evidence/walk/140-cant.jpg) | [脸旁可点](../evidence/walk/140-call.jpg) · [对答](../evidence/walk/140-eye.jpg) · [扫雪人](../evidence/walk/140-reply.jpg)。先找伞顶，画外再找脸，仍尊重遮挡 |
+| 小横屏、画卷 | [早期试转](../evidence/walk/140-turn.jpg) | [568 宽](../evidence/walk/140-short.jpg) · [画卷实图](../evidence/walk/140-paper.jpg)。画卷沿用方位和文字，无三维肢体 |
+
+首轮试转角度过大，伞面出画且只能看背影。试转图与小横屏窗口不同，仅供过程复核。收窄到 1.36 弧度，分两次抬脚，移回视线。近处仍能看见两位居民共用的圆厚领巾，遮住了交领的折线。后续看不同天气、服饰与人物身份的区分度。

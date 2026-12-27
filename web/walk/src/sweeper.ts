@@ -60,7 +60,7 @@ const up=new Vector3(0,1,0),down=new Vector3(0,-1,0)
 const upper=.307,lower=.284
 // Elbow pole in rig coordinates, not in screen coordinates. Resolve the
 // two elbows independently to fixed grips along the same rigid handle.
-function fit(s:Sleeve,side:number){
+export function fit(s:Sleeve,side:number){
   const base=new Vector3(),axis=new Vector3(),out=new Vector3()
   const parent=new Quaternion()
   function aim(joint:Group,direction:Vector3){
@@ -91,11 +91,12 @@ export function bristles(clock:number,amount:number,swing:number){
 export function sweepPose(left:Sleeve,right:Sleeve,shaft:Group,brush:Group){
   const setLeft=fit(left,-1),setRight=fit(right,1)
   const low=new Vector3(),high=new Vector3(),axis=new Vector3()
-  return (clock:number,amount:number,swing:number)=>{
+  return (clock:number,amount:number,swing:number,rest=0)=>{
     const t=clock*3.08,a=Math.sin(t),b=Math.cos(t)
     // The back stroke lifts the bundle from the ground. While walking
     // carry it clear of the boots, with only a small counter-swing.
-    const {x,y:lift,z,angle}=bristles(clock,amount,swing)
+    const {x,y,z,angle}=bristles(clock,amount,swing)
+    const lift=y*(1-rest)
     brush.position.set(x,lift,z)
     brush.rotation.y=angle
     shaft.position.copy(brush.position);shaft.position.y+=.302
