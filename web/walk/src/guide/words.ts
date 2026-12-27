@@ -40,7 +40,7 @@ export const roleTasks:Record<Audience,Pair>={
   public:['先不看别人的答案，给自己留一句话。','Write your own line before comparing views.'],
   parent:['两个人各选一样最想保留的细节，再交换理由。也可以彼此保留不同意见。','Pick one detail each and swap reasons. It is fine to disagree.'],
   school:['两人一组。一人指出文中的字句，另一人指出现场的创作，再交换角色。','Work in pairs. One points to a phrase in the text, the other to an invented detail. Swap roles.'],
-  guest:['先说出眼前的一样东西，再用自己的语言向同伴解释它和古文的关系。','Name an object, then explain to a companion how it relates to the text. The game interface is in Chinese.'],
+  guest:['先说出眼前的一样东西，再用自己的语言向同伴解释它和古文的关系。','Name an object, then explain to a companion how it relates to the text.'],
   curator:['请听众先指出证据，再给出你的讲解。标清哪句话是自己的理解。','Ask for evidence before giving a reading. Identify your own interpretation.']
 }
 

@@ -1,0 +1,523 @@
+{
+  "method": "Deterministic offline tests only. Additional tests are targeted, used in development and not independent. Frozen sets reused for regression. Each test counted separately.",
+  "model": "not run",
+  "before": "9f19800",
+  "source": "R128",
+  "digests": {
+    "prompts/facets.json": "b7ebf670c3a8c7d881f0924873bb2d993b5ffa26088f3060595d9b083ec38d8d",
+    "guide-contrasts.mjs": "36654b3c5662cc139b9663ce9a91c3881b863861ba31f5b692221d691a79c6d4",
+    "guide-focus.mjs": "b98a270356559cdf2e5fe50e0480915f084a292816df67dd070dfa76026a2194"
+  },
+  "probes": {
+    "before": {
+      "countsPerFacet": 10,
+      "facets": {
+        "succession": 4,
+        "effort": 8,
+        "gift": 5,
+        "practice": 8,
+        "freedom": 2,
+        "turns": 4,
+        "contrast": 8
+      },
+      "facetPass": 39,
+      "facetTotal": 70,
+      "contrastsPass": 14,
+      "contrastsTotal": 32,
+      "failedFacets": [
+        [
+          "succession",
+          0
+        ],
+        [
+          "succession",
+          1
+        ],
+        [
+          "succession",
+          3
+        ],
+        [
+          "succession",
+          7
+        ],
+        [
+          "succession",
+          8
+        ],
+        [
+          "succession",
+          9
+        ],
+        [
+          "effort",
+          8
+        ],
+        [
+          "effort",
+          9
+        ],
+        [
+          "gift",
+          1
+        ],
+        [
+          "gift",
+          5
+        ],
+        [
+          "gift",
+          7
+        ],
+        [
+          "gift",
+          8
+        ],
+        [
+          "gift",
+          9
+        ],
+        [
+          "practice",
+          8
+        ],
+        [
+          "practice",
+          9
+        ],
+        [
+          "freedom",
+          0
+        ],
+        [
+          "freedom",
+          2
+        ],
+        [
+          "freedom",
+          3
+        ],
+        [
+          "freedom",
+          4
+        ],
+        [
+          "freedom",
+          5
+        ],
+        [
+          "freedom",
+          6
+        ],
+        [
+          "freedom",
+          8
+        ],
+        [
+          "freedom",
+          9
+        ],
+        [
+          "turns",
+          0
+        ],
+        [
+          "turns",
+          2
+        ],
+        [
+          "turns",
+          4
+        ],
+        [
+          "turns",
+          5
+        ],
+        [
+          "turns",
+          7
+        ],
+        [
+          "turns",
+          9
+        ],
+        [
+          "contrast",
+          0
+        ],
+        [
+          "contrast",
+          2
+        ]
+      ],
+      "failedContrasts": [
+        0,
+        2,
+        3,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        17,
+        18,
+        20,
+        22,
+        25,
+        26
+      ]
+    },
+    "handover": {
+      "countsPerFacet": 10,
+      "facets": {
+        "succession": 9,
+        "effort": 10,
+        "gift": 10,
+        "practice": 10,
+        "freedom": 10,
+        "turns": 9,
+        "contrast": 10
+      },
+      "facetPass": 68,
+      "facetTotal": 70,
+      "contrastsPass": 15,
+      "contrastsTotal": 32,
+      "failedFacets": [
+        [
+          "succession",
+          7
+        ],
+        [
+          "turns",
+          2
+        ]
+      ],
+      "failedContrasts": [
+        0,
+        2,
+        3,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        17,
+        18,
+        20,
+        22,
+        23,
+        25
+      ]
+    },
+    "tightened": {
+      "countsPerFacet": 10,
+      "facets": {
+        "succession": 10,
+        "effort": 10,
+        "gift": 10,
+        "practice": 10,
+        "freedom": 10,
+        "turns": 10,
+        "contrast": 10
+      },
+      "facetPass": 70,
+      "facetTotal": 70,
+      "contrastsPass": 32,
+      "contrastsTotal": 32,
+      "failedFacets": [],
+      "failedContrasts": []
+    },
+    "final": {
+      "countsPerFacet": 10,
+      "facets": {
+        "succession": 10,
+        "effort": 10,
+        "gift": 10,
+        "practice": 10,
+        "freedom": 10,
+        "turns": 10,
+        "contrast": 10
+      },
+      "facetPass": 70,
+      "facetTotal": 70,
+      "contrastsPass": 32,
+      "contrastsTotal": 32,
+      "failedFacets": [],
+      "failedContrasts": []
+    }
+  },
+  "firstFrozenRerun": {
+    "dev": {
+      "digest": "5245c750bdd8dd168fecf62dcc23ad7c36337a736f0756a3a98bf4fabea431a7",
+      "metrics": {
+        "known": {
+          "hits": 89,
+          "total": 89
+        },
+        "all": {
+          "hits": 112,
+          "total": 112
+        },
+        "complete": {
+          "hits": 112,
+          "total": 112
+        },
+        "outside": {
+          "hits": 15,
+          "total": 15
+        },
+        "ask": {
+          "hits": 8,
+          "total": 8
+        },
+        "multi": {
+          "hits": 8,
+          "total": 8
+        },
+        "negative": {
+          "hits": 16,
+          "total": 16
+        }
+      }
+    },
+    "holdout": {
+      "digest": "af14b9aa4d663c0cb059695067e420cefa892cdde815c063d71e3160071e6e09",
+      "metrics": {
+        "known": {
+          "hits": 43,
+          "total": 45
+        },
+        "all": {
+          "hits": 54,
+          "total": 56
+        },
+        "complete": {
+          "hits": 54,
+          "total": 56
+        },
+        "outside": {
+          "hits": 8,
+          "total": 8
+        },
+        "ask": {
+          "hits": 3,
+          "total": 3
+        },
+        "multi": {
+          "hits": 3,
+          "total": 4
+        },
+        "negative": {
+          "hits": 8,
+          "total": 8
+        }
+      }
+    }
+  },
+  "regression": {
+    "dev": {
+      "digest": "5245c750bdd8dd168fecf62dcc23ad7c36337a736f0756a3a98bf4fabea431a7",
+      "metrics": {
+        "known": {
+          "hits": 89,
+          "total": 89
+        },
+        "all": {
+          "hits": 112,
+          "total": 112
+        },
+        "complete": {
+          "hits": 112,
+          "total": 112
+        },
+        "outside": {
+          "hits": 15,
+          "total": 15
+        },
+        "ask": {
+          "hits": 8,
+          "total": 8
+        },
+        "multi": {
+          "hits": 8,
+          "total": 8
+        },
+        "negative": {
+          "hits": 16,
+          "total": 16
+        }
+      }
+    },
+    "holdout": {
+      "digest": "af14b9aa4d663c0cb059695067e420cefa892cdde815c063d71e3160071e6e09",
+      "metrics": {
+        "known": {
+          "hits": 45,
+          "total": 45
+        },
+        "all": {
+          "hits": 56,
+          "total": 56
+        },
+        "complete": {
+          "hits": 56,
+          "total": 56
+        },
+        "outside": {
+          "hits": 8,
+          "total": 8
+        },
+        "ask": {
+          "hits": 3,
+          "total": 3
+        },
+        "multi": {
+          "hits": 4,
+          "total": 4
+        },
+        "negative": {
+          "hits": 8,
+          "total": 8
+        }
+      }
+    }
+  },
+  "ui": {
+    "p128om": {
+      "baseline": true,
+      "size": [
+        390,
+        844
+      ],
+      "observed": {
+        "pick": "gift",
+        "mode": "question",
+        "lang": "en"
+      },
+      "screens": [
+        "follow",
+        "initial",
+        "change"
+      ],
+      "issues": []
+    },
+    "p128od": {
+      "baseline": true,
+      "size": [
+        1280,
+        800
+      ],
+      "observed": {
+        "pick": "gift",
+        "mode": "question",
+        "lang": "en"
+      },
+      "screens": [
+        "follow",
+        "initial",
+        "change"
+      ],
+      "issues": []
+    },
+    "p128focusm": {
+      "baseline": false,
+      "size": [
+        390,
+        844
+      ],
+      "observed": {
+        "pick": "succession",
+        "mode": "result",
+        "lang": "en"
+      },
+      "screens": [
+        "follow",
+        "initial",
+        "change",
+        "long"
+      ],
+      "issues": []
+    },
+    "p128focusd": {
+      "baseline": false,
+      "size": [
+        1280,
+        800
+      ],
+      "observed": {
+        "pick": "succession",
+        "mode": "result",
+        "lang": "en"
+      },
+      "screens": [
+        "follow",
+        "initial",
+        "change",
+        "long"
+      ],
+      "issues": []
+    },
+    "p128small": {
+      "baseline": false,
+      "size": [
+        360,
+        740
+      ],
+      "observed": {
+        "pick": "succession",
+        "mode": "result",
+        "lang": "en"
+      },
+      "screens": [
+        "follow",
+        "initial",
+        "change",
+        "long"
+      ],
+      "issues": []
+    },
+    "p128focusWide": {
+      "baseline": false,
+      "size": [
+        844,
+        390
+      ],
+      "observed": {
+        "pick": "succession",
+        "mode": "result",
+        "lang": "en"
+      },
+      "screens": [
+        "follow",
+        "initial",
+        "change",
+        "long"
+      ],
+      "issues": []
+    }
+  },
+  "originalGuideChecks": {
+    "checks": 69,
+    "widths": [
+      360,
+      375,
+      390,
+      393,
+      430,
+      568,
+      768,
+      844,
+      1280,
+      1440,
+      1920
+    ],
+    "issues": []
+  }
+}

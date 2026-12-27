@@ -1,10 +1,11 @@
+import {familyConcern,pressure} from './concern'
+export {lens,type Lens} from './concern'
 import type {RefCode} from '../archive/knowledge'
 
 export const topics=['legacy','restart','journey','longing','history','justice','craft','language','labor','gratitude','architecture','library'] as const
 export type Subject=typeof topics[number]
 export type Topic=Subject|'clarify'|'outside'
 export type Goal={subject:Subject;anchor?:RefCode}
-export type Lens='succession'|'effort'|'gift'|'practice'|'freedom'
 export type Audience='public'|'parent'|'school'|'guest'|'curator'
 export type Lang='zh'|'en'
 export type Context={audience:Audience;lang:Lang}
@@ -25,7 +26,7 @@ export function normalize(value:string){
 
 export function context(s:string,old:Context):Context{
   const foreign=/英文|英语|双语|中英|外语|\benglish\b/.test(s)
-  const domestic=/只.{0,2}中文|普通话|汉语|用中文|中文就好|不要英|不用英|中文讲/.test(s)
+  const domestic=/只.{0,2}中文|普通话|汉语|用中文|中文就好|不要英|不用英|中文讲|(?:换成|改成|改为|用|换回)中文/.test(s)
   const english=/[a-z]{3}/.test(s)&&!/\p{Script=Han}/u.test(s)
   const lang=domestic?'zh':foreign||english?'en':old.lang
   const guest=/外国|外宾|外籍|国际团|国际游客|入境|老外|海外|境外|\b(overseas|international|guests?|visitors?|tourists?)\b/.test(s)
@@ -42,22 +43,10 @@ export function unsupported(s:string){
   return /法语|德语|日文|日语|法文|西班牙语|俄语|韩语|粤语语音|宣传片|推广文案|广告词|营销方案|代写|论文查重|影视剪辑|合同模板|门票|闭馆|开放时间|营业时间|票价|订票|买票|预约|预订|订房|酒店|停车|地铁几号|几路公交|时刻表|下雨吗|天气|气温|导航到|多少钱|好吃|好喝|美食|餐(?:厅|馆)|奶茶|打卡|机位|摄影攻略|拍照|实景复原|测绘图|卫星图|导游电话|景点电话|接送机|身份证|手机号|代码|编程|python|javascript|\bjava\b|函数|子类|父类|算法|接班表|班次|班表|工时|白班|晚班|早班|交班|排班|轮班|夜班|换班|值班|考勤|退款|订单|刷金币|税[款务]|诊断|处方|症状|法律咨询|买什么股票|理财|融资方案|商业计划书|投资建议|遗产税|遗嘱|股权转让|遗产分配|门诊|彩票|算命|\b(book a|prices?|tickets?|open hours|restaurants?|photos?|parking|weather)\b/.test(s)
 }
 
-const interest=/传承|延续|传下|留(?:点|给|下)|交给|交到|付出|辛苦|努力|心血|辛劳|理解|懂得|明白|记得|失传|留住|守住|继承|传给/
-const family=/子女|孩子|下一代|后代|后人|晚辈|闺女|女儿|儿子|娃|父母|父辈|祖辈|爸妈|上一[代辈]|老一辈|两代|这[一辈]*代|亲人|小孩|家人|长辈|子孙|父亲|母亲|后辈|孙子|孙女/
-const business=/事业|生意|公司|家业|家族|厂[子里]?|小店|作坊|摊子|铺子|家里|祖业|企业|品牌/
-const choice=/不(肯|想|愿|乐意)|没人|无人|不愿意|另有|冲突|分歧|接手|接管|来接|交给|接着|谁来|意见不一|不感兴趣/
 const failure=/倒闭|黄了|破产|做砸|失败|不下去|没熬|没挺|撑不住|亏|赔|关(店|门)|散伙|挫败|失利|受挫|被迫.{0,3}停|没做成/
 const startup=/创业|开厂|开店|开.{0,4}店|买卖|公司|做生意|生意|品牌|项目|合伙|办厂|小店|门店|店铺|自立门户|企业|事业|商铺/
-export function lens(s:string):Lens|undefined{
-  if(/让我.{0,7}(接班|继承|接手)|父母.{0,10}(逼|让我|叫我|坚持)|不想走.{0,5}路|我自己.{0,4}(自由|选择)|自由选择|不同的路|另有志向|自己的(梦想|想法|打算|追求|方向|事业|路)|另有打算/.test(s))return 'freedom'
-  if(/辛苦|付出|理解|看见|懂得|努力|心血|来路|记得|明白|辛劳/.test(s))return 'effort'
-  if(/手艺|手工|失传|技艺|家传|传统|老规矩|非遗|秘方|本事/.test(s))return 'practice'
-  if(/留给|留下|交给|传什么|礼物|传下/.test(s))return 'gift'
-  if(/接班|家业|接手|接管|继承|子承父业|家族|不肯接|接.{0,4}公司/.test(s))return 'succession'
-}
 export function situational(s:string){
-  const legacy=/接班|继承人|子承父业|家业|家风|祖业|家族.{0,5}(继|分|交|管)|继承.{0,4}(事业|企业)|传承|传下去|失传|家传|传统.{0,4}(延续|传)|\b(inherit\w*|legacy|succession|take over|family (tradition\w*|business)|pass (something )?(on|down))\b/.test(s)||
-    family.test(s)&&interest.test(s)||business.test(s)&&choice.test(s)
+  const legacy=familyConcern(s)
   const restart=failure.test(s)&&startup.test(s)||/东山再起|重整旗鼓|创业.{0,6}重新|创业.{0,6}从头|business failed|failed (startup|business)/.test(s)
   return {legacy,restart}
 }
@@ -86,13 +75,14 @@ const cues:Cue[]=[
 export function signal(s:string,whole=s):Goal|undefined{
   const {restart,legacy}=situational(s)
   // A shift handover can span a comma. Only suppress the ambiguous token.
-  const shift=/交班|接岗|接班人员|夜班|白班|早班|晚班|当班|下班|排班|值班|轮班|班次|工时|考勤|班表|换班|班车|班组|班长|替班/.test(whole)
+  const shift=/交班|接岗|接班人员|夜班|白班|早班|晚班|当班|下班|排班|值班|轮班|班次|工时|考勤|班表|换班|班车|班组|班长|司机|交接岗|替班/.test(whole)
   if(shift&&/接班/.test(s)&&!situational(s.replaceAll('接班','')).legacy)return
   if(restart)return {subject:'restart',anchor:'boat'}
   if(legacy)return {subject:'legacy',anchor:'fan.gossip'}
   for(const [pattern,subject,anchor] of cues)if(pattern.test(s))return {subject,anchor}
 }
 export function refused(s:string){
+  if(pressure(s))return false
   // Disliking the role of successor describes the situation. Refusing the
   // topic itself is a request to take that theme off the itinerary.
   if(/(?:不想|不愿|不肯|不乐意|不要|不爱|不原意|不打算)(?:意|再|让.{0,4}|来|回去|继续|以后|给我|以后再|现在|将来|去|做|当|来我家){0,3}(?:继承|接手|接.{0,2}班|接管|做.{0,3}生意|管.{0,5}公司|当.{0,4}继承人|接.{0,6}家业)/.test(s))return false

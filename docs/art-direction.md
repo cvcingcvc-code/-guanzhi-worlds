@@ -103,3 +103,7 @@
 | 记史 | [上书](../evidence/walk/125-short2.jpg) | [展读](../evidence/walk/127-letter.jpg) · [写下改过的追问](../evidence/walk/127-scroll.jpg) |
 
 左侧器物与关闭键固定，拇指可以转动、点题签。上下来回读右侧的文字时，器物保持在同一高度。初稿的「虚构借景」[最后一字挤到下一行](../evidence/walk/127-bad.jpg)，现独立成行，动作提示也优先保留词组。模拟屏幕两侧各 36、底部 18 像素不可用，文字再放大 25%，对照[理书](../evidence/walk/127-cards.jpg)、[选段](../evidence/walk/127-read.jpg)、[滚到最下](../evidence/walk/127-decision.jpg)与[轻量十户](../evidence/walk/127-ink.jpg)。较长的题目仍需滚动。普通[竖屏](../evidence/walk/127-family.jpg)和[电脑](../evidence/walk/127-1280.jpg)保留原来的布局。
+
+## 第 128 轮　把读者的决定留在答案里
+
+同一条交接顾虑的[旧排序](../evidence/walk/128-start-before.jpg)和[新排序](../evidence/walk/128-start.jpg)。取舍在于让「或许」只表示推荐，不替来访者选。改成英文短读后，原来[回到了选题](../evidence/walk/128-lost.jpg)，现在[保留原问题和学生任务](../evidence/walk/128-kept.jpg)，先读原字或进入[家书三站](../evidence/walk/128-begin.jpg)。[桌面](../evidence/walk/128-desk.jpg)借景也随选择保持。截图采用测试语句，无真实用户提问。
