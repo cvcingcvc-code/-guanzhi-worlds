@@ -28,6 +28,50 @@ function hairpin(k:Kit){
     k.ball(.112*s,1.531,-.014,.006,.014,.007,linen,robe)
   }
 }
+// The travelling coat has an inner layer, cut low at the front. Continue
+// both lapel edges up the shoulder slope to the nape. The opening near
+// the throat follows the neck instead of stretching across the shoulders.
+function spring(k:Kit,ink:number,linen:number){
+  const pine=0x22605e,thread=0xad7046
+  // [front height, front depth, side height, side radius, back radius, dye]
+  const lining=[
+    [1.266,.152,1.422,.127,.105,ink],[1.292,.171,1.436,.124,.12,ink],
+    [1.317,.179,1.442,.116,.117,pine],[1.343,.177,1.449,.112,.112,pine],
+    [1.362,.17,1.452,.101,.102,ink],[1.368,.171,1.454,.097,.098,thread],
+    [1.379,.167,1.46,.09,.092,linen],[1.422,.142,1.468,.079,.083,0xe1cc9e],
+    [1.448,.106,1.465,.069,.079,linen],[1.464,.051,1.44,.055,.051,0x844332]
+  ]
+  k.rings(16,lining.length,robe,(j,i)=>{
+    const a=i*TAU/16,c=Math.cos(a),s=Math.sin(a)
+    const [y,depth,h,r,back,dye]=lining[j]
+    const v=Math.max(0,1-Math.abs(s)*1.11)*Math.max(0,c)
+    const fold=.0037*Math.sin(2*a+j*.35)
+    return [[r*s,h+(y-h)*v+.0045*s+fold,-(c>0?depth:back)*c],tint(dye,.97+.075*Math.sin(4*a+.37*j))]
+  })
+}
+
+// Woven winter cloth overlaps from one shoulder to the other. The upper
+// turn overlaps the rolled edge below. Cut the back short under the hat.
+export function winterWrap(k:Kit){
+  const trim=0xd4ac69,smoke=0x353540,deep=0x192434
+  const turn=[
+    [1.316,.137,.152,deep],[1.318,.178,.197,deep],[1.325,.18,.202,0x593328],
+    [1.333,.181,.205,trim],[1.339,.181,.202,smoke],[1.353,.176,.199,0x595261],
+    [1.365,.163,.192,deep],[1.379,.156,.191,smoke],[1.392,.144,.184,0x515567],
+    [1.404,.14,.173,deep],[1.411,.131,.174,0x6e655b],[1.441,.109,.14,smoke],
+    [1.468,.088,.109,0x545064],[1.478,.079,.082,deep],[1.459,.055,.059,deep]
+  ]
+  k.rings(18,turn.length,robe,(j,i)=>{
+    const [y,r,d,dye]=turn[j]
+    const a=i*TAU/18,c=Math.cos(a),s=Math.sin(a),t=j/14
+    const crossed=(.04-.068*t)*s*Math.max(0,c)-.042*Math.max(c,0)**4*(1-t)
+    const fold=.0038*Math.sin(a*5+j*.54)
+    const shoulder=1.444+.038*t
+    const h=shoulder+(y-shoulder)*(c>0?c**3.4:.33*c**4)
+    return [[(r+fold)*s,h+crossed+fold,-(d*(c>0?1:.81)+fold)*c],tint(dye,.96+.14*Math.cos(a*3+j*.7)+.046*Math.cos(12*a+j*.41))]
+  })
+}
+
 // A short, belted, cross-collar jacket. The skirt ends above the knees.
 // The head, two sleeves, wrists, legs and carried object have their own pivots.
 function costume(material:Material,near:boolean,winter:boolean){
@@ -36,7 +80,7 @@ function costume(material:Material,near:boolean,winter:boolean){
   const {rig,joint,bind}=puppet(material)
   const torso=joint(rig,[0,.863,0])
   const body=joint(torso,[0,-.863,0],k=>{
-    if(near)jacket(k,cloth,ink,linen)
+    if(near)jacket(k,cloth,ink,linen,!winter)
     else{
       k.lathe(0,0,0,[[.973,.181],[1.124,.191],[1.326,.249],[1.461,.079]],cloth,robe,8,.69)
       k.pole(0,.989,0,.073,.192,ink,robe,8)
@@ -49,19 +93,8 @@ function costume(material:Material,near:boolean,winter:boolean){
       return [[r*Math.sin(a),y,-.88*r*Math.cos(a)-.049*(1-j/7)],tint(j===2?ochre:j<4?ink:cloth,1+.076*Math.sin(7*a))]
     })
     if(near){
-      // Close the lapel where it meets the folded shawl.
-      const folds=[
-        [1.337,.176,.15,ink],[1.348,.192,.183,0x926332],
-        [1.355,.203,.202,ochre],[1.364,.214,.213,linen],
-        [1.398,.211,.208,0xe4c79f],[1.411,.193,.193,0xae8352],
-        [1.413,.184,.187,0xc6a580],[1.439,.143,.135,linen],[1.472,.073,.074,ochre]
-      ]
-      k.rings(32,folds.length,robe,(j,i)=>{
-        const a=i*TAU/32,c=Math.cos(a),s=Math.sin(a)
-        const [y,rx,rz,col]=folds[j]
-        const h=(.022*s+.048*s*s-.04*c+.009*Math.sin(3*a+1.7))*(1-j/8)
-        return [[rx*s,y+h,-rz*c],tint(col,.94+.081*Math.cos(a*3+j*.4))]
-      })
+      if(winter)winterWrap(k)
+      else spring(k,ink,linen)
       if(winter){
         // A heavier double belt, brass rings and tabs in place of a parcel.
         k.lathe(0,0,0,[[.942,.218],[.959,.22],[.975,.205]],0x3e2e29,wood,20,.87)

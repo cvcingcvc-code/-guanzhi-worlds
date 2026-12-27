@@ -301,3 +301,7 @@
 
 - [内嵌小横屏](../evidence/walk/138-3d.json)及[桌面](../evidence/walk/138-3d-pc.json)在真实三维构建上检查 22 和 16 个状态。含窄内页舀水、分盏、转屏、击缶与退出。另查四个窗口的茶与缶操作，40 个状态、未报布局错误。对照[舀水](../evidence/walk/138-inner.jpg)、[转屏保留选座](../evidence/walk/138-rotate.jpg)、[桌面击缶](../evidence/walk/138-host-pc.jpg)。模拟屏幕上的长文字仍可按需滚读。
 - [预写深度和三档短时实测](performance.md)已记录。绘制没有加速，两种预写均未上线。四次软件渲染均未到 30 FPS。
+
+### 第 142 轮 · 3、4、6、18、19、34
+
+[近景缺口与修复](art-direction.md) · [43 组同机位和成本](performance.md)。第四版构建 13 组通过，含 4 组固定视图、行人和两境各 384 个可靠近位置、扫帚、转身与换手、4 组实际问路和前往。另保留[江南手机](../evidence/walk/142-ask.jpg)、[京华桌面](../evidence/walk/142-turn.jpg)。[近身第一人称](../evidence/walk/142-broom.jpg)能见人和文字，但伸出的手会越过竖屏边缘。取景需要继续复测。

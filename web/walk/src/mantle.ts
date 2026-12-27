@@ -12,7 +12,7 @@ const chest=(y:number)=>{
   return a+(b-a)*(y-floor)/(ceiling-floor)
 }
 
-export function jacket(k:Kit,cloth:number,deep:number,linen:number){
+export function jacket(k:Kit,cloth:number,deep:number,linen:number,openCollar=false){
   k.rings(24,cut.length,robe,(j,i)=>{
     const [y,w]=cut[j],a=TAU*i/24
     const gather=Math.sin(7*a+y*7.3)*Math.max(0,1-Math.abs(y-1.026)/.317)
@@ -26,12 +26,30 @@ export function jacket(k:Kit,cloth:number,deep:number,linen:number){
       const y=1.37-(outside?.338:.177)*u+.014*d
       const fall=outside?clamp((1.123-y)/.082,0,1):0
       const roll=.006*(1-d*d)+.005*Math.sin(u*3.2)
-      const pad=((outside?.022:.012)+roll)*clamp((1.366-y)/.066,-.7,1)
+      const pad=((outside?.022:.012)+roll)*(openCollar?1:clamp((1.366-y)/.066,-.7,1))
       const z=-.7*Math.sqrt(Math.max(.007,chest(y)**2-x*x))-pad*(1-.77*fall)
       return [x,y,z]
     }
     const bands=[-1,-.74,-.63,-.43,.84,1]
     const palette=[deep,0xc29551,deep,linen,0xbe945b]
+    if(openCollar){
+      // Eight cross-sections including the first row of the existing
+      // lapel. Join at the centre of the back and turn both edges under.
+      const arc=[
+        [.104,1.399,-.157,.022,.014,.001],[.11,1.425,-.121,.021,.013,.003],
+        [.113,1.446,-.07,.021,.011,.006],[.11,1.457,-.013,.02,.011,.001],
+        [.098,1.459,.041,.019,.01,-.004],[.059,1.459,.087,.012,.009,-.013],
+        [0,1.458,.102,0,.008,-.017]
+      ]
+      const dyes=[deep,deep,0xd1ac60,linen,linen,0xbe945b,deep,deep]
+      k.rings(8,8,robe,(j,i)=>{
+        const index=outside?7-i:i,d=bands[index]??(index===6?.99:-.98)
+        const [x,y,z,dx,dy,dz]=arc[Math.max(0,j-1)]
+        const p:V=j?[(outside?-1:1)*(x-d*dx),y+d*dy,z+d*dz-.003*(1-d*d)]:fold(0,d)
+        if(index>5){p[1]-=.006;p[2]+=.006*Math.cos(j*Math.PI/7)}
+        return [p,dyes[index]]
+      })
+    }
     for(let i=0;i<11;i++)for(let a=1;a<bands.length;a++){
       const l=bands[a-1],r=bands[a],bottom=i/11,top=(i+1)/11
       k.quad(fold(bottom,l),fold(top,l),fold(top,r),fold(bottom,r),palette[a-1],robe)

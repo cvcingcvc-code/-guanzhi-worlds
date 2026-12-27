@@ -2,9 +2,9 @@ import {build} from 'esbuild'
 import {fileURLToPath} from 'node:url'
 import assert from 'node:assert/strict'
 import {Group,Vector3} from 'three'
-const source="export * from './sweeper';export * from './places';export * from './resident'"
+const source="export * from './sweeper';export * from './places';export * from './resident';export {winterWrap} from './neighbour'"
 const bundle=await build({stdin:{contents:source,resolveDir:fileURLToPath(new URL('../src/',import.meta.url))},write:false,bundle:true,format:'esm'})
-const {sweepPose,Resident,TAU,walkable,distance}=await import('data:text/javascript;base64,'+Buffer.from(bundle.outputFiles[0].contents).toString('base64'))
+const {sweepPose,Resident,TAU,walkable,distance,winterWrap}=await import('data:text/javascript;base64,'+Buffer.from(bundle.outputFiles[0].contents).toString('base64'))
 const root=new Group(),torso=new Group(),body=new Group(),shaft=new Group(),brush=new Group()
 root.add(torso,shaft,brush)
 torso.add(body);body.position.y=-.863
@@ -16,6 +16,19 @@ function sleeve(s){
 }
 const l=sleeve(-1),r=sleeve(1),pose=sweepPose(l,r,shaft,brush)
 const v=new Vector3(),centre=new Vector3()
+// Enclose the actual draped vertices, not just the previous round collar.
+let bound=0,nodes=0
+winterWrap({rings(count,levels,kind,point){
+  assert.equal(count*levels,270)
+  for(let j=0;j<levels;j++)for(let i=0;i<count;i++){
+    const [[x,y,z]]=point(j,i)
+    assert([x,y,z].every(Number.isFinite))
+    bound=Math.max(bound,Math.hypot(x,y-1.39,z))
+    nodes++
+  }
+}})
+assert.equal(nodes,270)
+assert(bound>.2&&bound<.26)
 let shawl=Infinity,cap=Infinity
 let max=0,rest=0,stroke=0,highPoint=0,tipClear=Infinity,tests=0
 for(let i=0;i<180;i++){
@@ -37,7 +50,7 @@ for(let i=0;i<180;i++){
       centre.y-=Math.max(0,Math.min(1.531,centre.y))
       return centre.length()-radius-.024
     }
-    shawl=Math.min(shawl,gap(1.39,0,.215))
+    shawl=Math.min(shawl,gap(1.39,0,Math.max(bound,.215)))
     cap=Math.min(cap,gap(1.636,.02,.18))
     assert(lift>=0)
     if(work===1){
@@ -50,7 +63,7 @@ for(let i=0;i<180;i++){
   }
 }
 console.log('Hand error in mm, grip spacing error, sweep contacts, upstroke, walking clearance',{tests,max:max*1000,rest,stroke,highPoint,tipClear})
-console.log('Clearance of the two bounding spheres (m)',{shawl,cap})
+console.log('Clearance of the two bounding spheres (m)',{shawl,cap,bound,nodes})
 assert(shawl>0&&cap>0)
 assert(max<.002&&rest<.00001&&stroke>=85&&highPoint>.09&&tipClear>.12)
 for(const p of new Resident('snow').stops){

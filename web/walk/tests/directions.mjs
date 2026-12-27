@@ -138,6 +138,11 @@ for(const land of ['river','snow']){
       mesh(undefined,near)
       assert.deepEqual(samples.array,points)
     }
+    // Include held tools, exclude the existing foot shadow.
+    const [pointBudget,faceBudget]=land==='snow'?
+      near?[12202,7968]:[2860,1424]:
+      near?[15942,9600]:[2884,1414]
+    assert(samples.count<=pointBudget&&index.count/3<=faceBudget)
     assert.equal(changed,2)
     assert.equal(JSON.stringify(actor.actor),fixed)
     meshChecks.push({land,near,count,changed,vertices:samples.count,triangles:index.count/3})
