@@ -98,7 +98,10 @@ html{background:#142420;color:#f7efdd}
     </svg>
     <div class="splash-text"><img src="./seal.svg" alt="" width="45" height="45"><h1>山河行记</h1>
     <p id="entry">正入烟雨江南</p><div class="silk"></div></div>
-    <button id="skip" data-do="flat" hidden>以游览图进入</button>
+    <div id="slower" hidden>
+      <p id="received" aria-live="off"></p>
+      <button id="skip" aria-describedby="received" data-do="flat" hidden>先用游览图进入 <span aria-hidden="true">→</span></button>
+    </div>
     <noscript>请开启 JavaScript 以进入游境。</noscript>
   </div>
   <dialog id="sheet" aria-labelledby="heading"></dialog>

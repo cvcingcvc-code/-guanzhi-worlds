@@ -35,6 +35,10 @@ export async function local(options={}) {
       body=Buffer.from(body)
       const size=body.length
       requests.push({path,size,cross:!!cross})
+      // Optional test fixture for a response held open mid-body. The
+      // ordinary page, routing and MIME-type checks above still apply.
+      const stream=options.streams?.get(path)
+      if(stream){stream(body,res,type);return}
       res.setHeader('Content-Type',mime[type])
       res.setHeader('Cache-Control',path.startsWith('/assets/')?'public, max-age=3600':'no-cache')
       res.setHeader('Accept-Ranges','bytes')

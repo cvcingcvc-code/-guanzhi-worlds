@@ -987,8 +987,24 @@ async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
   loading=true;game.dataset.scene=land;game.dataset.view='loading'
   splash.hidden=false
   get('entry').textContent='正入'+lands[land].label
-  clearTimeout(skipTimer);get('skip').hidden=true
-  skipTimer=window.setTimeout(()=>{if(loading)get('skip').hidden=false},2500)
+  const skip=get('skip'),slower=get('slower'),status=get('received')
+  clearTimeout(skipTimer)
+  slower.hidden=skip.hidden=true
+  const item=land==='river'?'乌篷船':'殿宇'
+  let received=0,total:number|undefined,ready=false
+  const amount=(n:number)=>n<1000?n+' B':(n/1000).toFixed(1)+' KB'
+  const update=()=>{
+    if(signal.aborted||slower.hidden)return
+    const text=ready?'模型就绪 · 正在准备三维画面':received===0?'正在载入'+item+'模型':
+      item+'模型 · '+(total?amount(received)+' / '+amount(total):'已收 '+amount(received))
+    if(text!==status.textContent)status.textContent=text
+  }
+  skipTimer=window.setTimeout(()=>{
+    if(loading&&!signal.aborted){
+      slower.hidden=skip.hidden=false
+      update()
+    }
+  },900)
   toast.hidden=true;lastArrival=undefined;nearby=undefined
   walker=new Walker(land,home?undefined:progress.data.saved[land])
   if(visiting()&&progress.data.saved[land]?.framed){
@@ -1019,8 +1035,15 @@ async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
     const links=document.querySelector<HTMLTemplateElement>('#engine-files')
     if(links){document.head.append(links.content);links.remove()}
     const warm=device?undefined:prime(canvas,signal)
+    // If importing the engine fails, end the pending response as well.
+    // Keep the visit alive so its paper view can still accept input.
+    const transfer=new AbortController(),cancel=()=>transfer.abort()
+    signal.addEventListener('abort',cancel,{once:true})
     try{
-      const [{createView,createDevice},source]=await Promise.all([import('./renderer'),loadModel(land,signal)])
+      const engine=import('./renderer')
+      const study=loadModel(land,transfer.signal,(n,size)=>{received=n;total=size;update()})
+        .then(model=>{ready=true;update();return model})
+      const [{createView,createDevice},source]=await Promise.all([engine,study])
       if(signal.aborted)return
       canvas.hidden=false
       canvas.dataset.active='true'
@@ -1046,11 +1069,14 @@ async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
       delete retry.dataset.active
       canvas.replaceWith(retry);canvas=retry
       warning='三维画面暂不可用，已转为游览图。设置中可重试。'
+    }finally{
+      signal.removeEventListener('abort',cancel)
+      cancel()
     }
   }
   if(signal.aborted)return
   clearTimeout(skipTimer)
-  flatStage.hidden=!flat;canvas.hidden=flat;get('skip').hidden=true
+  flatStage.hidden=!flat;canvas.hidden=flat;slower.hidden=skip.hidden=true
   if(!flat)flatStage.replaceChildren()
   initHUD()
   if(pin&&pin.land===land)guide(pin)

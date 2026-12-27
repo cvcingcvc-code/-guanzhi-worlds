@@ -1,6 +1,6 @@
 // A study model is well below 1 MiB uncompressed. Bound both the
 // declared length and the actual stream before constructing a geometry.
-const maxStudy=2*1024*1024
+export const maxStudy=2*1024*1024
 
 function check(signal:AbortSignal){
   if(signal.aborted)throw new DOMException('Cancelled study','AbortError')

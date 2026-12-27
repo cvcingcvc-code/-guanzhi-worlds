@@ -25,7 +25,7 @@ export async function assemble(out,quick=false){
   const {metafile}=await build({metafile:true,preserveSymlinks:true,
     entryPoints:['walk/src/main.ts','walk/src/embed.ts','walk/src/example.ts','walk/src/library.ts','walk/src/graph.ts','walk/src/guide.ts','walk/src/curate.ts','walk/src/packet.ts','walk/src/observe.ts'],
     format:'esm',bundle:true,splitting:true,chunkNames:'chunk-[hash]',
-    target:['es2022','safari16'],outdir:out,minify:true,legalComments:'eof',logLevel:'info'
+    target:['es2022','safari16'],outdir:out,charset:'utf8',minify:true,legalComments:'eof',logLevel:'info'
   })
   // Only preload static dependencies of the entry. Paper mode must stay free
   // of the 3-D engine and neither stage should download the other stage's art.
@@ -46,7 +46,11 @@ export async function assemble(out,quick=false){
   // other renderer imports before the loader fetches and parses its entry.
   const engine=[...seen].filter(path=>!eager.has(path)).map(link).join('\n')
   const page=await readFile('walk/index.html','utf8')
+  // Browsers can fetch the icon independently of the image cache. Keep
+  // the tiny mark in the document and reuse its original path for the UI.
+  const seal=(await readFile('walk/seal.svg')).toString('base64')
   await writeFile(out+'/index.html',page
+    .replace('rel="icon" href="./seal.svg"','rel="icon" href="data:image/svg+xml;base64,'+seal+'"')
     .replace('</head>',[...eager].map(link).join('\n')+'\n</head>')
     .replace('<body>','<body>\n<template id="engine-files">'+engine+'</template>'))
   return metafile

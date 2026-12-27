@@ -58,7 +58,7 @@ async function inspect(temp){
       }
       assert(output.imports.every(x=>!x.external&&inventory.includes(x.path.slice(temp.length+1))),'External module '+path)
     }else if(path==='NOTICE.md')inputs=['THIRD_PARTY.md']
-    else if(path==='index.html')inputs=['walk/index.html','walk/tools/assemble.mjs']
+    else if(path==='index.html')inputs=['walk/index.html','walk/seal.svg','walk/tools/assemble.mjs']
     else if(path.startsWith('art/')){
       const item=art.find(m=>m.target===path)
       assert(item,'Art without source '+path)
