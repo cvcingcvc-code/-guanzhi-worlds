@@ -1,4 +1,5 @@
 import type {Tour} from './curation/tour'
+import {setting} from './rice-place'
 import {atTea,placeInBook,type Prompt} from './rice-note'
 import {storyReader,soundCaption} from './tale-reader'
 import {type Land,type Landmark,lands,landmarks,findPin,nearPin,wrap,floor,distance,heading,TAU} from './places'
@@ -238,7 +239,7 @@ function closeSheet(retake=false){
   if(!retake&&camera)leaveFinder()
   disposeStudio()
   if(sheet.open)sheet.close()
-  if(knownDialog==='photo'||knownDialog==='album')sheet.replaceChildren()
+  if(knownDialog==='photo'||knownDialog==='album'||sheet.querySelector('#meal-copy'))sheet.replaceChildren()
   game.dataset.dialog=''
   knownDialog=''
   active=undefined
@@ -427,6 +428,38 @@ function listenByBoat(){
     sheet.querySelector('.listen-way')?.insertAdjacentHTML('beforebegin',
       '<p role="status">暂时无法看水纹，仍可读诗或直接听钟。</p>')
   })
+}
+function fromTable(){
+  display('journal',screen.journal('river',progress,journey))
+  const leaf=sheet.querySelector<HTMLDetailsElement>('.meal-leaf')
+  if(!leaf)return
+  leaf.open=true
+  const next=sheet.querySelector<HTMLElement>('.one-table')||leaf.querySelector<HTMLElement>('summary')
+  next?.focus({preventScroll:true})
+  next?.scrollIntoView({block:'center'})
+}
+async function copyTable(){
+  if(rehearsal||!sheet.open||!sheet.querySelector('.meal-leaf[open] + .one-table'))return
+  const change=progress.sync()
+  const {tea,meal}=progress.data
+  if(change==='reset'||change==='collection'||!tea||meal===undefined){fromTable();return}
+  display('print',`<div id="meal-copy" class="pad"><h2 id="heading">一茶一饭</h2>
+    <div id="print"><p class="caption" role="status">整理两次选择…</p></div>
+    <div class="story-bottom"><button data-do="meal-book" class="secondary">回行记</button></div></div>`)
+  const root=get('meal-copy')
+  try{
+    const {pressTable}=await import('./meal-print')
+    if(!root.isConnected)return
+    const shot=!flat&&walker.land==='river'&&view?async()=>{
+      const {setOut}=await import('./rice-table')
+      if(!root.isConnected||!view)throw Error('Page changed')
+      needsDraw=true
+      return view.mealPicture(setOut,{u:meal,rest:setting(meal)})
+    }:undefined
+    await pressTable(root,meal,tea,shot)
+  }catch{
+    if(root.isConnected)root.querySelector('.caption')!.textContent='制笺暂时不可用。两次选择仍可在行记查看，请回行记重试。'
+  }
 }
 function openMeal(){
   const pin=active
@@ -1366,6 +1399,8 @@ async function act(name:string){
   }
   switch(name){
     case 'record-next':recordStep();break
+    case 'meal-print':void copyTable();break
+    case 'meal-book':if(sheet.querySelector('#meal-copy'))fromTable();break
     case 'greet':greet();break
     case 'chat':if(knownDialog==='chat')reply();break
     case 'night-cast':chronicle.pause();startNight();break
@@ -1694,6 +1729,8 @@ function otherTab(){
     givenTrail=undefined;lamplight.clear();printEntry=undefined
     if(sheet.open&&knownDialog!=='album'&&!(knownDialog==='photo'&&sheet.querySelector('#album-entry')))closeSheet()
     message('另一页已清空行记，留影仍在本机相册中。',3700)
+  }else if(knownDialog==='print'&&sheet.querySelector('#meal-copy')&&change==='collection'){
+    fromTable()
   }else if(knownDialog==='journey'&&(guideChanged||recordChanged)||knownDialog==='journal'&&change==='collection'){
     // Refresh only a summary. Do not interrupt a reading, a draft or a camera.
     const tab=sheet.querySelector<HTMLElement>('[data-journal][aria-pressed=true]')?.dataset.journal

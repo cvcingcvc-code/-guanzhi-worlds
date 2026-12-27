@@ -744,6 +744,28 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       }
       return {aim,render,dispose(){release();lens.dispose()}}
     }
+    // A fresh view of the player's chosen setting, never a screenshot
+    // or a change to their walking position. Submit before restoring.
+    function mealPicture(make:typeof setOut,frame:Placement){
+      if(!river||signal.aborted||gl.isContextLost())throw Error('River unavailable')
+      const lens=make(sun.surface)
+      const u=sun.uniforms,person=u.hero.value.clone()
+      const hero=char.root.visible,path=guide.strip.visible,air=flakes.visible
+      try{
+        char.root.visible=guide.strip.visible=flakes.visible=false
+        u.hero.value.set(300,0,300)
+        lens.aim(1080,464,0,0)
+        lens.place(frame)
+        river.draw(renderer,stage,lens.camera,reflected)
+        focus(lens.camera,1.48,false,true)
+        stage.add(lens.table)
+        return plate(lens.camera,1080,464)
+      }finally{
+        lens.dispose()
+        char.root.visible=hero;guide.strip.visible=path;flakes.visible=air
+        u.hero.value.copy(person);lastMirror=-1;frozenMirror=''
+      }
+    }
     function project(p:Point,altitude:number){
       vector.set(p.x,altitude,p.z).project(camera)
       if(vector.z>1||vector.z< -1||!unobstructed(land,camera.position,p,altitude))return null
@@ -761,7 +783,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       if(reduced.matches)return false
       return pace.ready(ms)&&elapsed>(low?124:50)
     }
-    return {setQuality,setHour,keeper,dolly,draw,soundView,mealView,busy,resume,resident,egret:wader?.bird,
+    return {setQuality,setHour,keeper,dolly,draw,soundView,mealView,mealPicture,busy,resume,resident,egret:wader?.bird,
       lensScale:(factor:number)=>{canvas.style.scale=factor>1?String(factor):''},ambientDue,project,detailView,studyPoint,ground,
       intent:()=>pace.intent(performance.now()),calm:()=>pace.calm,blossoms:kit.blossoms,dispose:()=>{release();dispose()},resize,photograph,figureVisible:()=>char.root.visible,settling:()=>settling}
   }catch(err){dispose();throw err}

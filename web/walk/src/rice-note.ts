@@ -2,13 +2,12 @@ import type {Progress} from './progress'
 import {setting,type Setting} from './rice-place'
 import {seats,type Seat} from './tea-table'
 
-
 export const acts={
   beside:['递到手边','Offer it'],
   between:['摆在两人之间','Sit together'],
   apart:['留在另一端','Give space']
 }
-const notes={
+export const notes={
   beside:['我把饭推到空碗旁，问他愿不愿意接。','I slid the rice up to the empty bowl and asked if he wanted it.'],
   between:['我把饭摆在中间，添了一双筷子，邀他同坐。','I set the rice between us with two pairs of chopsticks and invited him to sit.'],
   apart:['我给饭碗加了盖，招呼他一声，留他独坐。','I covered the rice, let him know it was there and gave him room.']
@@ -69,7 +68,7 @@ export function mealLeaf(u:number,seat?:Seat){
     ${seat===undefined?`<button class="secondary" data-go="tea">去茶寮 · 再分一盏</button>`:
     `<span>临水茶寮 · 第一盏给${seats[seat]}</span>
       <p>${together(u,seat)[0]}</p>`}
-  </details>`
+  </details>${seat===undefined?'':`<button data-do="meal-print" class="secondary one-table">制成一页 · 中英对读笺</button>`}`
 }
 export type Prompt={u:number;expected:number|undefined;epoch:string|undefined}
 export function placeInBook(sheet:HTMLDialogElement,p:Progress,answer?:Prompt){
