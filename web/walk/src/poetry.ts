@@ -1,6 +1,6 @@
 import {Breeze} from './breeze'
 import {windpaper} from './windpaper'
-import {beginnings,endings,line,isLine,isInk,isPair,authorship,creditFor} from './verse'
+import {beginnings,endings,palette,type JourneyWords,line,isLine,isInk,isPair,authorship,creditFor} from './verse'
 import {studyQuotes} from './practice'
 import {icon} from './icons'
 
@@ -49,7 +49,7 @@ export const pavilion=`<div class="studio poetry" data-object="catkin" data-mode
   </div>
 </div>`
 
-type Hooks={record:(key:string)=>boolean;picture?:()=>void;verse?:string;journey?:()=>void}
+type Hooks={words?:JourneyWords;record:(key:string)=>boolean;picture?:()=>void;verse?:string;journey?:()=>void}
 export function playSnow(parent:HTMLElement,flat:boolean,hooks:Hooks){
   const controller=new AbortController(),{signal}=controller
   const panel=parent.querySelector<HTMLElement>('.poetry')!
@@ -63,6 +63,10 @@ export function playSnow(parent:HTMLElement,flat:boolean,hooks:Hooks){
   const seen=new Set<'salt'|'tuft'>()
   let view:ReturnType<typeof windpaper>|undefined
   let pause=false,last=0,raf=0,current:'salt'|'tuft'|undefined
+  const classic=palette()
+  const trip=palette(hooks.words,hooks.verse)
+  const hasJourney=trip!==classic
+  let words=trip,alternate=['','']
   let parts=['',''],moved=false,drag:number|undefined,origin=0,ax=0,ay=0
   function tick(t:number){
     raf=0
@@ -90,7 +94,25 @@ export function playSnow(parent:HTMLElement,flat:boolean,hooks:Hooks){
     get('.finished').hidden=name!=='finished'
     draw()
   }
-  const phrase=()=>writing?'ink:'+ink.value.trim():'line'+parts.join('')
+  const phrase=()=>writing?'ink:'+ink.value.trim():words.id+parts.join('')
+  const attribution=get('.compose .explain')
+  const swap=document.createElement('button')
+  swap.type='button';swap.dataset.wind='words'
+  const wordsNote=document.createElement('span')
+  function pickWords(){
+    for(const button of panel.querySelectorAll<HTMLElement>('[data-piece]')){
+      const [i,j]=button.dataset.piece!
+      button.textContent=(i==='0'?words.beginnings:words.endings)[+j]
+    }
+    attribution.classList.toggle('from-trip',hasJourney&&!writing)
+    if(writing){
+      attribution.textContent='玩家自题 · 当代拟句，请勿填写个人信息。'
+    }else if(hasJourney){
+      wordsNote.textContent=(words===trip?'左列记下'+trip.origin+'。\n':'')+'每行选一词，写当代拟句。'
+      swap.textContent=words===trip?'换咏雪词':'用沿途词'
+      attribution.replaceChildren(wordsNote,swap)
+    }else attribution.textContent='每行选一处。'+authorship+'，不属古籍原文。'
+  }
   function entry(hand:boolean,focus:boolean){
     writing=hand
     panel.dataset.entry=hand?'hand':'pair'
@@ -99,7 +121,7 @@ export function playSnow(parent:HTMLElement,flat:boolean,hooks:Hooks){
     action('hand').setAttribute('aria-pressed',String(hand))
     get('.compose .words').hidden=get('.compose .line').hidden=hand
     get('.manuscript').hidden=!hand
-    get('.compose .explain').textContent=hand?'玩家自题 · 当代拟句，请勿填写个人信息。':'每行选一处。'+authorship+'，不属古籍原文。'
+    pickWords()
     select()
     if(focus)(hand?ink:get('[data-piece]')).focus({preventScroll:true})
   }
@@ -115,8 +137,8 @@ export function playSnow(parent:HTMLElement,flat:boolean,hooks:Hooks){
           length?'请用五个或七个汉字，不加标点。':'不用标点。落笔后只保存在本机。')
       return
     }
-    get('.compose .line').textContent=(beginnings[+parts[0]]&&parts[0]!==''?beginnings[+parts[0]]:'□□□□')+
-      (endings[+parts[1]]&&parts[1]!==''?endings[+parts[1]]:'□□□')
+    get('.compose .line').textContent=(words.beginnings[+parts[0]]&&parts[0]!==''?words.beginnings[+parts[0]]:'□□□□')+
+      (words.endings[+parts[1]]&&parts[1]!==''?words.endings[+parts[1]]:'□□□')
     for(const b of panel.querySelectorAll<HTMLElement>('[data-piece]')){
       const [i,j]=b.dataset.piece!
       b.setAttribute('aria-pressed',String(parts[+i]===j))
@@ -160,7 +182,7 @@ export function playSnow(parent:HTMLElement,flat:boolean,hooks:Hooks){
     draw()
   }
   function reset(){
-    parts=['',''];ink.value='';writing=composing=false;seen.clear();current=undefined;model.clear()
+    alternate=['',''];words=trip;parts=['',''];ink.value='';writing=composing=false;seen.clear();current=undefined;model.clear()
     get('#wind-title').textContent='纷纷白雪，像什么？'
     status.textContent='撒一把盐，再扬起柳絮。看一看，同一阵风会把它们带到哪里。'
     for(const kind of ['salt','tuft'])action(kind).setAttribute('aria-pressed','false')
@@ -210,12 +232,22 @@ export function playSnow(parent:HTMLElement,flat:boolean,hooks:Hooks){
     if(key==='reset'){reset();return}
     if((key==='write'&&panel.dataset.verse==='observe'||key==='change'&&panel.dataset.verse==='finished')&&seen.size===2){
       if(key==='write'){
-        if(isPair(hooks.verse))parts=hooks.verse.slice(-2).split('')
+        if(isPair(hooks.verse)){
+          words=hooks.verse.startsWith('line')?classic:trip
+          parts=hooks.verse.slice(-2).split('')
+        }
         if(isInk(hooks.verse)){ink.value=line(hooks.verse);writing=true}
       }
       page('compose');entry(writing,true)
     }
     if(key==='hand'&&panel.dataset.verse==='compose')entry(!writing,true)
+    if(key==='words'&&hasJourney&&!writing&&panel.dataset.verse==='compose'){
+      const previous=parts
+      parts=alternate;alternate=previous
+      words=words===trip?classic:trip
+      pickWords();select()
+      swap.focus({preventScroll:true})
+    }
     const text=phrase()
     if(key==='save'&&panel.dataset.verse==='compose'&&!composing&&seen.size===2&&isLine(text)){
       hooks.verse=text

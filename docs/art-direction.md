@@ -117,3 +117,15 @@
 ## 第 130 轮　提问时页面还在载入
 
 见[键入](../evidence/walk/130-writing.jpg)、[旧版载完变空](../evidence/walk/130-blank.jpg)、[成稿保留输入](../evidence/walk/130-kept.jpg)。桌面端脚本未到时[标题曾落在浅色底上](../evidence/walk/130-loading-old.jpg)。以样式表指定默认渡口背景，等待提示改放在示例位置，[读本就绪前](../evidence/walk/130-loading.jpg)能先写下问题。保留[加载失败后的双语重试](../evidence/walk/130-retry.jpg)及清空提醒。离开再[返回本页](../evidence/walk/130-back.jpg)，旧提问不留。
+
+## 第 131 轮 · 让门前的灯光出现在窗下
+
+同一次静候，在听雨桥选了水上。过去到了照雪梅，只有梨花、白蝶和碎玉，读不出前两站的人与声。现在把相应的两枚候选词放在左列，留给玩家决定是否合用。题句下方点明来处，右侧可以换回咏雪词。自行题写仍可独立进行。它们都与古籍分开署名。
+
+| 重走条件 | 之前 | 本轮观察 |
+|---|---|---|
+| 再出发，静候，水上，390 × 844 | [满天碎玉落满阶](../evidence/walk/131-old.jpg) | [灯下微雪落清波](../evidence/walk/131-new.jpg)，[自行题写](../evidence/walk/131-draft.jpg)，[重开笺页](../evidence/walk/131-out.jpg) |
+| 何为抵达，赏景，水上，1280 × 800 | [相同词库](../evidence/walk/131-look.jpg) | [岸边轻雪落清波](../evidence/walk/131-desk.jpg)。打样时发现「桥头落雪」和「落清波」重字，重新检查所有上下半句 |
+| 568 × 320，轻量画面 | [试版只看见窗景](../evidence/walk/131-overflow.jpg) | [左右并置](../evidence/walk/131-wide.jpg)，窗下放返回按钮，右半保留六个词与落笔。辅助文字仍可辨读，触控大小见[测量](../evidence/walk/131-layout.json) |
+
+这些页面来自 Chromium 轻量浏览。器物窗口有独立画面，图中背景不作现场三维摄影证据。应用内的横竖版笺图均在导出画布内逐字核对。

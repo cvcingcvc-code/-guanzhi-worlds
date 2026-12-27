@@ -1,3 +1,4 @@
+import {writeJourney} from './journey-words.mjs'
 import {trail,origin,fromQuestion,checkReading} from './trail-checks.mjs'
 import {launch,local,diagnostics} from '../../tests/serve.mjs'
 import {fileURLToPath} from 'node:url'
@@ -19,8 +20,11 @@ try{
     const proto=CanvasRenderingContext2D.prototype
     const draw=proto.fillText
     globalThis.printed=[]
+    globalThis.typeset=[]
     proto.fillText=function(...args){
-      if(this.canvas.width===1080&&this.canvas.height===1536)globalThis.printed.push(args[0])
+      if(this.canvas.width===1080&&this.canvas.height===1536){
+        globalThis.printed.push(args[0]);globalThis.typeset.push(args.slice(0,3))
+      }
       return draw.apply(this,args)
     }
   })
@@ -267,11 +271,16 @@ try{
       await wait('.poetry:not([data-mode=loading])')
       await tap('[data-wind=salt]');assert(await page.isDisabled('[data-wind=write]'))
       await tap('[data-wind=tuft]');await tap('[data-wind=write]')
-      await tap('[data-piece="02"]');await tap('[data-piece="11"]')
+      let written
+      if(trail)written=await writeJourney(page,tap,capture,out,paths.at(-1))
+      else{await tap('[data-piece="02"]');await tap('[data-piece="11"]')}
       await tap('[data-wind=save]');await wait('.finished')
       await tap('[data-wind=picture]');await wait('.route-page[data-step=finished]')
       assert.equal((await night()).works[0].memory.turn,paths.at(-1))
-      assert.equal((await night()).works[0].verse,'line21')
+      if(written){
+        assert.equal((await night()).works[0].verse,written.id)
+        assert((await page.innerText('.own-line')).includes(written.text))
+      }else assert.equal((await night()).works[0].verse,'line21')
       assert.equal(await page.locator('.route-page .passed').count(),3)
       if(trail){
         const work=(await night()).works[0]
@@ -285,6 +294,21 @@ try{
       const expected=(await night()).works[0].memory
       await tap('[data-do=edition]');await wait('#edition img')
       const printed=await page.evaluate(()=>globalThis.printed.join(''))
+      if(written){
+        const layout=await page.evaluate(()=>globalThis.typeset)
+        const row=y=>layout.find(([,x,v])=>x===540&&v===y)?.[0]
+        const column=x=>layout.filter(([,u])=>u===x).sort((a,b)=>a[2]-b[2]).map(r=>r[0]).join('')
+        const credit=(process.env.PICK==='ink'?'玩家自题':'玩家选配')+' · 当代拟句'
+        if(row(836)){
+          assert.equal(row(836),Array.from(written.text).join(' '))
+          assert.equal(row(905),credit)
+        }else{
+          assert.equal(column(904),written.text)
+          assert.equal(column(793),credit.replace(' · ',''))
+        }
+        assert((await page.getAttribute('#edition img','alt')).includes(written.text))
+        assert(printed.includes(process.env.PICK==='ink'?'玩家自题':'玩家选配'))
+      }
       for(const phrase of [expected.thought,'我选了'+names[expected.turn],'吾本乘兴而行，兴尽而返，何必见戴？','《世说新语·任诞》','乌篷渡','听雨桥','照雪梅','当代拟句'])
         assert(printed.includes(phrase),phrase)
       if(process.env.ECHO){
@@ -328,6 +352,7 @@ try{
       await tap('#sheet[open] [data-do=edition]')
       await wait('#edition img')
       assert((await page.getAttribute('#edition img','alt')).includes(expected.thought))
+      if(written)assert((await page.getAttribute('#edition img','alt')).includes(written.text))
       await capture('17-previous')
       if(trail){
         assert.equal((await night()).trail,undefined)

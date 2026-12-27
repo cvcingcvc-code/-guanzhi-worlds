@@ -80,7 +80,7 @@
     "touch-verse:walk": "node walk/tests/touch-verse.mjs",
     "insets:walk": "node walk/tests/insets.mjs",
     "wind:walk": "node walk/tests/wind.mjs",
-    "poetry:walk": "node walk/tests/poetry.mjs",
+    "poetry:walk": "node walk/tests/words-state.mjs && node walk/tests/poetry.mjs",
     "activities:walk": "node walk/tests/activities.mjs",
     "saves:walk": "node walk/tests/saves.mjs",
     "wayfinding:walk": "node walk/tests/wayfinding.mjs",

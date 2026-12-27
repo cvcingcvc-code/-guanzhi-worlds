@@ -487,6 +487,7 @@ function openStudy(id:Study){
   if(id==='catkin'){
     display('practice',pavilion)
     studio=playSnow(sheet,flat,{
+      words:writing&&journey.trail?{trail:journey.trail,turn:journey.echo?.turn,reach:journey.reach}:undefined,
       verse:writing?undefined:progress.data.verse,record,journey:writing?()=>panel('journey'):undefined,
       picture:!flat&&walker.land==='snow'?()=>{closeSheet();takePhoto()}:undefined
     })
