@@ -1,3 +1,4 @@
+import {headerTaps} from './head-touch'
 import {clamp} from './places'
 
 type Actions={
@@ -10,6 +11,8 @@ const shortcuts:Record<string,string>={
 }
 const moves=['KeyW','KeyA','KeyS','KeyD','ArrowLeft','ArrowRight','ArrowUp','ArrowDown']
 export function controls(game:HTMLElement,actions:Actions){
+  const head=game.querySelector<HTMLElement>('#head')
+  if(head)headerTaps(head,actions.allowed)
   const buttons=new Set<string>()
   const stick=game.querySelector<HTMLElement>('#stick')!,nub=game.querySelector<HTMLElement>('#nub')!,
     stage=game.querySelector<HTMLElement>('#stage')!

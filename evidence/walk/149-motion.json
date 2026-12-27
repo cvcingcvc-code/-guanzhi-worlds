@@ -1,0 +1,666 @@
+{
+    "tries": 5,
+    "frames": [
+        {
+            "size": "390x844",
+            "controls": [
+                {
+                    "id": "worlds",
+                    "x": 71.90625,
+                    "y": 40,
+                    "w": 114.3125,
+                    "h": 44,
+                    "inside": true,
+                    "hit": true
+                },
+                {
+                    "id": "sound",
+                    "x": 155.0625,
+                    "y": 40,
+                    "w": 44,
+                    "h": 44,
+                    "inside": true,
+                    "hit": true
+                },
+                {
+                    "id": "camera",
+                    "x": 200.859375,
+                    "y": 40,
+                    "w": 44,
+                    "h": 44,
+                    "inside": true,
+                    "hit": true
+                },
+                {
+                    "id": "atlas",
+                    "x": 246.65625,
+                    "y": 40,
+                    "w": 44,
+                    "h": 44,
+                    "inside": true,
+                    "hit": true
+                },
+                {
+                    "id": "journal",
+                    "x": 299.953125,
+                    "y": 40,
+                    "w": 59,
+                    "h": 44,
+                    "inside": true,
+                    "hit": true
+                },
+                {
+                    "id": "options",
+                    "x": 353.25,
+                    "y": 40,
+                    "w": 44,
+                    "h": 44,
+                    "inside": true,
+                    "hit": true
+                }
+            ]
+        },
+        {
+            "size": "320x568",
+            "controls": [
+                {
+                    "id": "worlds",
+                    "x": 43.40625,
+                    "y": 40,
+                    "w": 74.8125,
+                    "h": 44,
+                    "inside": true,
+                    "hit": true
+                },
+                {
+                    "id": "sound",
+                    "x": 116,
+                    "y": 40,
+                    "w": 44,
+                    "h": 44,
+                    "inside": true,
+                    "hit": true
+                },
+                {
+                    "id": "camera",
+                    "x": 160,
+                    "y": 40,
+                    "w": 44,
+                    "h": 44,
+                    "inside": true,
+                    "hit": true
+                },
+                {
+                    "id": "atlas",
+                    "x": 204,
+                    "y": 40,
+                    "w": 44,
+                    "h": 44,
+                    "inside": true,
+                    "hit": true
+                },
+                {
+                    "id": "journal",
+                    "x": 248,
+                    "y": 40,
+                    "w": 44,
+                    "h": 44,
+                    "inside": true,
+                    "hit": true
+                },
+                {
+                    "id": "options",
+                    "x": 292,
+                    "y": 40,
+                    "w": 44,
+                    "h": 44,
+                    "inside": true,
+                    "hit": true
+                }
+            ]
+        },
+        {
+            "size": "568x320",
+            "controls": [
+                {
+                    "id": "worlds",
+                    "x": 90.1953125,
+                    "y": 31,
+                    "w": 146.390625,
+                    "h": 44,
+                    "inside": true,
+                    "hit": true
+                },
+                {
+                    "id": "sound",
+                    "x": 293.1875,
+                    "y": 31,
+                    "w": 44,
+                    "h": 44,
+                    "inside": true,
+                    "hit": true
+                },
+                {
+                    "id": "camera",
+                    "x": 345.1875,
+                    "y": 31,
+                    "w": 44,
+                    "h": 44,
+                    "inside": true,
+                    "hit": true
+                },
+                {
+                    "id": "atlas",
+                    "x": 397.1875,
+                    "y": 31,
+                    "w": 44,
+                    "h": 44,
+                    "inside": true,
+                    "hit": true
+                },
+                {
+                    "id": "journal",
+                    "x": 463.09375,
+                    "y": 31,
+                    "w": 71.8125,
+                    "h": 44,
+                    "inside": true,
+                    "hit": true
+                },
+                {
+                    "id": "options",
+                    "x": 529,
+                    "y": 31,
+                    "w": 44,
+                    "h": 44,
+                    "inside": true,
+                    "hit": true
+                }
+            ]
+        }
+    ],
+    "log": [
+        {
+            "size": "390x844",
+            "i": 0,
+            "time": 304,
+            "events": [
+                [
+                    "pointerdown",
+                    "worlds",
+                    8398,
+                    true
+                ],
+                [
+                    "pointerup",
+                    "worlds",
+                    8398,
+                    true
+                ],
+                [
+                    "touchend",
+                    "worlds",
+                    8398,
+                    true
+                ],
+                [
+                    "click",
+                    "worlds",
+                    8406,
+                    true
+                ]
+            ],
+            "menu": true
+        },
+        {
+            "size": "390x844",
+            "i": 1,
+            "time": 114,
+            "events": [
+                [
+                    "pointerdown",
+                    "worlds",
+                    9226,
+                    true
+                ],
+                [
+                    "pointerup",
+                    "worlds",
+                    9226,
+                    true
+                ],
+                [
+                    "touchend",
+                    "worlds",
+                    9226,
+                    true
+                ],
+                [
+                    "click",
+                    "worlds",
+                    9306,
+                    false
+                ]
+            ],
+            "menu": true
+        },
+        {
+            "size": "390x844",
+            "i": 2,
+            "time": 76,
+            "events": [
+                [
+                    "pointerdown",
+                    "worlds",
+                    10042,
+                    true
+                ],
+                [
+                    "pointerup",
+                    "worlds",
+                    10042,
+                    true
+                ],
+                [
+                    "touchend",
+                    "worlds",
+                    10042,
+                    true
+                ],
+                [
+                    "click",
+                    "worlds",
+                    10044,
+                    true
+                ]
+            ],
+            "menu": true
+        },
+        {
+            "size": "390x844",
+            "i": 3,
+            "time": 68,
+            "events": [
+                [
+                    "pointerdown",
+                    "worlds",
+                    10743,
+                    true
+                ],
+                [
+                    "pointerup",
+                    "worlds",
+                    10745,
+                    true
+                ],
+                [
+                    "touchend",
+                    "worlds",
+                    10745,
+                    true
+                ],
+                [
+                    "click",
+                    "worlds",
+                    10748,
+                    true
+                ]
+            ],
+            "menu": true
+        },
+        {
+            "size": "390x844",
+            "i": 4,
+            "time": 81,
+            "events": [
+                [
+                    "pointerdown",
+                    "worlds",
+                    11492,
+                    true
+                ],
+                [
+                    "pointerup",
+                    "worlds",
+                    11497,
+                    true
+                ],
+                [
+                    "touchend",
+                    "worlds",
+                    11498,
+                    true
+                ],
+                [
+                    "click",
+                    "worlds",
+                    11501,
+                    true
+                ]
+            ],
+            "menu": true
+        },
+        {
+            "size": "320x568",
+            "i": 0,
+            "time": 163,
+            "events": [
+                [
+                    "pointerdown",
+                    "worlds",
+                    12109,
+                    true
+                ],
+                [
+                    "pointerup",
+                    "worlds",
+                    12110,
+                    true
+                ],
+                [
+                    "touchend",
+                    "worlds",
+                    12110,
+                    true
+                ],
+                [
+                    "click",
+                    "worlds",
+                    12191,
+                    false
+                ]
+            ],
+            "menu": true
+        },
+        {
+            "size": "320x568",
+            "i": 1,
+            "time": 203,
+            "events": [
+                [
+                    "pointerdown",
+                    "worlds",
+                    12742,
+                    true
+                ],
+                [
+                    "pointerup",
+                    "worlds",
+                    12743,
+                    true
+                ],
+                [
+                    "touchend",
+                    "worlds",
+                    12743,
+                    true
+                ],
+                [
+                    "click",
+                    "worlds",
+                    12823,
+                    false
+                ]
+            ],
+            "menu": true
+        },
+        {
+            "size": "320x568",
+            "i": 2,
+            "time": 41,
+            "events": [
+                [
+                    "pointerdown",
+                    "worlds",
+                    13133,
+                    true
+                ],
+                [
+                    "pointerup",
+                    "worlds",
+                    13133,
+                    true
+                ],
+                [
+                    "touchend",
+                    "worlds",
+                    13133,
+                    true
+                ],
+                [
+                    "click",
+                    "worlds",
+                    13135,
+                    true
+                ]
+            ],
+            "menu": true
+        },
+        {
+            "size": "320x568",
+            "i": 3,
+            "time": 150,
+            "events": [
+                [
+                    "pointerdown",
+                    "worlds",
+                    13356,
+                    true
+                ],
+                [
+                    "pointerup",
+                    "worlds",
+                    13357,
+                    true
+                ],
+                [
+                    "touchend",
+                    "worlds",
+                    13357,
+                    true
+                ],
+                [
+                    "click",
+                    "worlds",
+                    13437,
+                    false
+                ]
+            ],
+            "menu": true
+        },
+        {
+            "size": "320x568",
+            "i": 4,
+            "time": 90,
+            "events": [
+                [
+                    "pointerdown",
+                    "worlds",
+                    13856,
+                    true
+                ],
+                [
+                    "pointerup",
+                    "worlds",
+                    13856,
+                    true
+                ],
+                [
+                    "touchend",
+                    "worlds",
+                    13856,
+                    true
+                ],
+                [
+                    "click",
+                    "worlds",
+                    13862,
+                    true
+                ]
+            ],
+            "menu": true
+        },
+        {
+            "size": "568x320",
+            "i": 0,
+            "time": 79,
+            "events": [
+                [
+                    "pointerdown",
+                    "worlds",
+                    14975,
+                    true
+                ],
+                [
+                    "pointerup",
+                    "worlds",
+                    14975,
+                    true
+                ],
+                [
+                    "touchend",
+                    "worlds",
+                    14975,
+                    true
+                ],
+                [
+                    "click",
+                    "worlds",
+                    14979,
+                    true
+                ]
+            ],
+            "menu": true
+        },
+        {
+            "size": "568x320",
+            "i": 1,
+            "time": 450,
+            "events": [
+                [
+                    "pointerdown",
+                    "worlds",
+                    15658,
+                    true
+                ],
+                [
+                    "pointerup",
+                    "worlds",
+                    15658,
+                    true
+                ],
+                [
+                    "touchend",
+                    "worlds",
+                    15659,
+                    true
+                ],
+                [
+                    "click",
+                    "worlds",
+                    15739,
+                    false
+                ]
+            ],
+            "menu": true
+        },
+        {
+            "size": "568x320",
+            "i": 2,
+            "time": 37,
+            "events": [
+                [
+                    "pointerdown",
+                    "worlds",
+                    16077,
+                    true
+                ],
+                [
+                    "pointerup",
+                    "worlds",
+                    16077,
+                    true
+                ],
+                [
+                    "touchend",
+                    "worlds",
+                    16077,
+                    true
+                ],
+                [
+                    "click",
+                    "worlds",
+                    16079,
+                    true
+                ]
+            ],
+            "menu": true
+        },
+        {
+            "size": "568x320",
+            "i": 3,
+            "time": 34,
+            "events": [
+                [
+                    "pointerdown",
+                    "worlds",
+                    16408,
+                    true
+                ],
+                [
+                    "pointerup",
+                    "worlds",
+                    16408,
+                    true
+                ],
+                [
+                    "touchend",
+                    "worlds",
+                    16408,
+                    true
+                ],
+                [
+                    "click",
+                    "worlds",
+                    16411,
+                    true
+                ]
+            ],
+            "menu": true
+        },
+        {
+            "size": "568x320",
+            "i": 4,
+            "time": 239,
+            "events": [
+                [
+                    "pointerdown",
+                    "worlds",
+                    16969,
+                    true
+                ],
+                [
+                    "pointerup",
+                    "worlds",
+                    16969,
+                    true
+                ],
+                [
+                    "touchend",
+                    "worlds",
+                    16969,
+                    true
+                ],
+                [
+                    "click",
+                    "worlds",
+                    16974,
+                    true
+                ]
+            ],
+            "menu": true
+        }
+    ],
+    "failures": [],
+    "errors": []
+}

@@ -2446,3 +2446,28 @@ details a svg{width:15px}
 @media(max-height:500px) and (min-width:540px){
   .sheet-journal .meal-leaf{grid-column:1/-1;margin:0}
 }
+
+/* Stable hit rectangles for the six actions after a pan. Keep the
+   circular rims separate even when a narrow phone leaves no flex gap. */
+#head button>*{pointer-events:none}
+#head button{min-width:44px;min-height:44px}
+#head button:active{transform:none}
+#head button:active>*{opacity:.73}
+#head .world-select{touch-action:none}
+@media(max-width:500px){
+  #head{gap:4px;left:max(env(safe-area-inset-left),clamp(6px,12.5vw - 34px,18px));right:max(env(safe-area-inset-right),clamp(6px,12.5vw - 34px,18px))}
+  #head .world-select{white-space:nowrap}
+  #head nav{gap:clamp(0px,2vw - 6px,4px)}
+  #head nav button{isolation:isolate;box-shadow:none;background:transparent;border:0;flex:none}
+  #head nav button:before{content:"";position:absolute;inset:2px;z-index:-1;border-radius:24px;
+    background:linear-gradient(135deg,#102622c9,#121f20b8);border:1px solid #f0d9a459;
+    box-shadow:inset 0 0 17px #ffc05e0a,0 3px 11px #10232223}
+  #head nav button[aria-pressed=true]:before{border-color:#efbe72}
+  #head nav button:active:before{border-color:#ffe0a0;background:#193f39}
+}
+@media(max-width:348px){
+  #head nav{gap:0}
+  #head .world-select{gap:3px}
+  #head .world-select i{margin-left:-1px}
+  #head .world-select svg{width:11px}
+}
