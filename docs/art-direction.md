@@ -346,3 +346,7 @@
 | 390×844 走向乌篷渡 | [松手却进了故事](../evidence/walk/156-before-story.jpg) | [停在柳下，等我决定要不要读](../evidence/walk/156-stopped.jpg) |
 
 按住时暂停本段自动行走，松在原处才取消。关掉误触后仍可[移出按钮继续走向路人](../evidence/walk/156-mouse.jpg)。问路到达后还需转身，顶栏此时改为“取消”，不再显示虚假的距离。保护只作用在步行途中。图像内的视角变化由能否迈完最后一步造成。
+
+## 157 · 不动排版，减小首次进入的样式
+
+[原样式](../evidence/walk/157-before.jpg) · [构建后](../evidence/walk/157-after.jpg) · [568 横屏](../evidence/walk/157-compact.jpg) · [宽屏地图](../evidence/walk/157-atlas.jpg)。河岸、游览图、御道故事与纸上桥景各拍一对 PNG，11 种尺寸。实际比对用 PNG 文件摘要和页面元素位置，链接为缩图。首测 [42/44](../evidence/walk/157-initial.json)，1920 的两个背景各有 1 个像素绿色相差 1。两边换成同一份压缩 CSS，仅一侧用请求拦截，仍有 [17 与 1 个像素相差 1](../evidence/walk/157-control.json)。独立对照不能据此判为样式差异。改为两边都走同一个 HTTP 服务与缓存策略，保留整图一致断言，[44 对复测](../evidence/walk/157-styles.json)完全相同。

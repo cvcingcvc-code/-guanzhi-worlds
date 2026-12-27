@@ -1,4 +1,4 @@
-import {build} from 'esbuild'
+import {build,transform} from 'esbuild'
 import {mkdir,copyFile,stat,readFile,writeFile} from 'node:fs/promises'
 import {cook} from './models.mjs'
 
@@ -16,7 +16,14 @@ export async function assemble(out,quick=false){
     await copyFile('assets/'+name+'.webp',out+'/art/'+name.split('/')[1]+'.webp')
   }
   await copyFile('THIRD_PARTY.md',out+'/NOTICE.md')
-  for(const file of ['walk.css','curate.css','curate.html','exhibit.css','packet.html','packet.css','observe.html','observe.css','host.css','paths.css','reading.css','graph.css','graph.html','guide.html','guide.css','folios.svg','library.html','library.css','seal.svg','embed.html','diagnostics.html','diagnostics.css']){
+  // Only the game's blocking stylesheet. Whitespace compression leaves
+  // the order and values of its rules intact, checked by styles.mjs.
+  const sheet=await transform(await readFile('walk/walk.css','utf8'),{
+    loader:'css',charset:'utf8',minifyWhitespace:true,legalComments:'eof',sourcefile:'walk/walk.css'
+  })
+  if(sheet.warnings.length)throw Error(sheet.warnings.map(w=>w.text).join('\n'))
+  await writeFile(out+'/walk.css',sheet.code)
+  for(const file of ['curate.css','curate.html','exhibit.css','packet.html','packet.css','observe.html','observe.css','host.css','paths.css','reading.css','graph.css','graph.html','guide.html','guide.css','folios.svg','library.html','library.css','seal.svg','embed.html','diagnostics.html','diagnostics.css']){
     await copyFile('walk/'+file,out+'/'+file)
   }
   // Keep canonical module paths when the dependency directory is linked

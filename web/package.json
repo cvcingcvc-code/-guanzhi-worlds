@@ -67,6 +67,7 @@
     "touch:walk": "node walk/tests/after-pan.mjs && node walk/tests/hud-gesture.mjs",
     "canopy:walk": "node walk/tests/umbrella-ray.mjs && node walk/tests/pair-proof.mjs && node walk/tests/umbrella-view.mjs",
     "table-page:walk": "node walk/tests/meal-page.mjs",
+    "styles:walk": "node walk/tests/styles.mjs",
     "meet-stop:walk": "node walk/tests/meet-stop.mjs",
     "law:walk": "node walk/tests/law-save.mjs && node walk/tests/law.mjs && node walk/tests/law-load.mjs",
     "meal:walk": "node walk/tests/meal-save.mjs && node walk/tests/one-table.mjs",

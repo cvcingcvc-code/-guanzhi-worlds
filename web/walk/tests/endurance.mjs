@@ -19,6 +19,43 @@ const mobile=width<=900
 const data={version:2,engine:browser.version(),width,height,duration,cycles,notes:'Real elapsed time. GL allocations count objects, not driver bytes. JS after explicit GC. Not a timing benchmark.',samples:[],complete:false}
 const save=()=>writeFile(out+'/endurance.json',JSON.stringify(data,null,2)+'\n')
 const tenth=v=>Math.round(v*10)/10
+// Extra diagnostic only. Snapshots can include private application data.
+// Only sums by VM category and fixed label leave the local test process.
+// Timing and memory curves with this enabled must be reported separately.
+async function sampleHeap(cdp,i){
+  const chunks=[]
+  const take=({chunk})=>chunks.push(chunk)
+  cdp.on('HeapProfiler.addHeapSnapshotChunk',take)
+  try{await cdp.send('HeapProfiler.takeHeapSnapshot',{captureNumericValue:false})}
+  finally{cdp.off('HeapProfiler.addHeapSnapshotChunk',take)}
+  const {snapshot:{meta},nodes,strings}=JSON.parse(chunks.join(''))
+  chunks.length=0
+  const ix=k=>meta.node_fields.indexOf(k)
+  const ti=ix('type'),labels=meta.node_types[ti],ni=ix('name'),si=ix('self_size')
+  const totals=Object.create(null),groups=Object.create(null)
+  function add(target,k,b){
+    const row=target[k]??={n:0,bytes:0}
+    row.n++;row.bytes+=b
+  }
+  for(let n=0;n<nodes.length;n+=meta.node_fields.length){
+    const kind=labels[nodes[n+ti]],name=strings[nodes[n+ni]],size=nodes[n+si]
+    add(totals,kind,size)
+    let tag
+    if(kind==='native'&&/ArrayBuffer/.test(name))tag='backing'
+    if(kind==='native'&&/^(Node|HTML|SVG|CSS|Detached)/.test(name))tag='dom'
+    if(kind==='native'&&/WebGL/.test(name))tag='gpu'
+    if(kind==='native'&&/EventListener/.test(name))tag='events'
+    if(kind==='object'&&/^(Uint|Int|Float|ArrayBuffer)/.test(name))tag='typed'
+    if(kind==='object'&&/^(Set|WeakSet|Map|WeakMap)$/.test(name))tag='sets'
+    if(kind==='object'&&/Context/.test(name))tag='state'
+    if(kind==='code'){
+      tag=/bytecode|compiled/i.test(name)?'bytecode':/feedback/i.test(name)?'feedback':
+        /instruction|code |code$|code\)|^\(code/i.test(name)?'compiled':/scope/i.test(name)?'scope':'other-code'
+    }
+    if(tag)add(groups,tag,size)
+  }
+  await writeFile(out+'/totals-'+i+'.json',JSON.stringify({i,totals,groups}))
+}
 try{
   const page=await browser.newPage({viewport:{width,height},isMobile:mobile,hasTouch:mobile,reducedMotion:'no-preference'})
   page.setDefaultTimeout(90000)
@@ -118,6 +155,7 @@ try{
     const sample={index:i,land,...dom,embedderMiB:tenth(heap.embedderHeapUsedSize/1048576),elapsed:tenth((performance.now()-started)/1000),jsMiB:tenth(heap.usedSize/1048576),buffersMiB:tenth(heap.backingStorageSize/1048576),...entry}
     data.samples.push(sample)
     console.log('visit',i,land,sample.elapsed,sample.jsMiB,sample.buffersMiB,sample.frames,sample.nodes,sample.oldMaps,JSON.stringify(sample.live))
+    if(process.env.HEAP_TOTALS==='1'&&[2,8,16,24,32,40,cycles].includes(i))await sampleHeap(cdp,i)
     await save()
     assert.equal(sample.contexts,1)
     assert.equal(sample.oldMaps,0,'a dismissed atlas is still retained')
