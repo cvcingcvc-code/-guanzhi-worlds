@@ -37,3 +37,15 @@
 ### 115 · 舷灯、水纹和视线
 
 [笼罩船头的旧构图](../evidence/walk/115-hull.jpg)挡住了近水，灯与船篷移到[右缘](../evidence/walk/115-river.jpg)，中部留给三个距离的水纹。波纹受真实深度遮挡，点击目标单独计算，短横屏压缩连线，保留 45 像素高的控制。无三维时以[金线图示](../evidence/walk/115-paper.jpg)标出桥、舟和水路，不用静帧假扮实船。
+
+### 第 120 轮 · 走动与停稳时的光
+
+从测试里的同一位置看，移动时殿前大块冷色积雪偏黄，茶寮桌面发橙，夜船人物轮廓压暗。改为按时段统一日光、环境光、灯区高度和薄雾颜色。水面倒影单独绘制，运动中的衣衫、积雪、湿石仍在一份表面程序内。保留近看与取景的完整着色。
+
+|机位|旧运动|新运动|停稳参照|
+|---|---|---|---|
+|承霁殿前|[初](../evidence/walk/120-court-old.jpg)|[今](../evidence/walk/120-court-new.jpg)|[停](../evidence/walk/120-court-rest.jpg)|
+|临水茶寮|[初](../evidence/walk/120-tea-old.jpg)|[今](../evidence/walk/120-tea-new.jpg)|[停](../evidence/walk/120-tea-rest.jpg)|
+|桥下夜船|[初](../evidence/walk/120-bridge-old.jpg)|[今](../evidence/walk/120-bridge-new.jpg)|[停](../evidence/walk/120-bridge-rest.jpg)|
+
+[小屏横持前](../evidence/walk/120-wide-old.jpg) / [后](../evidence/walk/120-wide.jpg)，[夜梅前](../evidence/walk/120-plum-old.jpg) / [后](../evidence/walk/120-plum-new.jpg)。近看树干、木纹与叶片边缘仍会随动态分辨率和距离变化，站定后纹理较丰富。转向速度和可复查口径见[性能](performance.md)。

@@ -58,6 +58,7 @@
     "hour:walk": "node walk/tests/hour.mjs",
     "quality:walk": "node walk/tests/quality.mjs",
     "stream:walk": "node walk/tests/model-stream.mjs && node walk/tests/stream.mjs",
+    "tone:walk": "node walk/tests/shade-passes.mjs && node walk/tests/tone.mjs",
     "shade-passes:walk": "node walk/tests/shade-passes.mjs",
     "passes:walk": "node walk/tests/passes.mjs",
     "cold:walk": "node walk/tests/cold.mjs",

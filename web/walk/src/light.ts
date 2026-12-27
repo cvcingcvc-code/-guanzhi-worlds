@@ -132,6 +132,7 @@ uniform vec3 carried;
 uniform vec4 shoes;
 uniform vec4 pressure;
 uniform float reflectionPass;
+uniform vec3 motionSun,motionLamps,motionSky;
 uniform sampler2D field;
 #ifdef WINTER_TRACKS
 uniform sampler2D snowMask;
@@ -188,7 +189,7 @@ void main(){
   vec3 cold=night*actor*(vec3(.098,.146,.175)+vec3(.042,.089,.118)*(1.-abs(dot(n,view))));
   // A moving reflection retains silhouettes, lamps, mist and one shadow tap.
   // Grain, paper fibres, wet-stone highlights and foot contact are subpixel here.
-  #ifdef QUICK_COLOUR
+  #ifdef MIRROR_PASS
     vec3 q=(sunlight*vec4(wp+n*.021,1.)).xyz*.5+.5;
     float lit=texture(shade,vec3(q.xy,q.z-.0006));
     if(max(abs(q.x-.5),abs(q.y-.5))>.494)lit=1.;
@@ -198,23 +199,52 @@ void main(){
     vec3 bounce=vec3(.355,.451,.493)*(.94+.18*n.y)*(1.-.29*night);
     vec3 paint=c*(bounce+cold+vec3(.706,.541,.309)*sunTerm+vec3(.95,.471,.184)*(lamps+self*(.71+.58*night)));
     paint+=cold*.21;
-    if(reflectionPass>1.5){
-      float alt=wp.y-mix(.68,.25+1.68*clamp((-wp.z-8.)/4.8,0.,1.),winter);
-      float foot=1.-.51*(1.-smoothstep(.06,.53,length(hero.xz-wp.xz)))*step(wp.y,hero.y+.13);
-      float ao=1.-pools.r*.515*(1.-smoothstep(.05,1.17,alt));
-      vec2 uv=abs(n.y)>.64?wp.xz:vec2(abs(n.z)>.67?wp.x:wp.z,wp.y);
-      paint=paint*foot*ao*(.87+texture2D(grain,uv*.43).r*.29);
-      if(abs(surface-3.)<.5)paint=mix(paint,vec3(.78,.847,.91),.2);
-      #ifdef WINTER_TRACKS
-        paint=impressed(paint,wp,surface);
-      #endif
-      #ifdef DOUBLE_SIDED
-        if(abs(surface-4.)<.5&&dist<4.1&&hash(gl_FragCoord.xy)>smoothstep(1.2,4.1,dist))discard;
-      #endif
-    }
     if(abs(surface-2.)<.5||abs(surface-12.)<.5)paint=c+vec3(.092,.057,.021);
     vec3 fog=mix(haze,vec3(.137,.246,.342),night);
     gl_FragColor=vec4(mix(paint,fog,air(dist)),1.);
+  #elif defined(QUICK_COLOUR)
+    // One grain sample and a single shadow comparison. Follow the main
+    // view's exposure and local lights, without the full specular pass.
+    float mat=floor(surface+.5);
+    #ifdef DOUBLE_SIDED
+      if(mat==4.&&dist<4.1&&hash(gl_FragCoord.xy)>smoothstep(1.2,4.1,dist))discard;
+    #endif
+    vec3 q=(sunlight*vec4(wp+n*.021,1.)).xyz*.5+.5;
+    float lit=texture(shade,vec3(q.xy,q.z-.0006));
+    if(max(abs(q.x-.5),abs(q.y-.5))>.494)lit=1.;
+    vec2 uv=abs(n.y)>.64?wp.xz:vec2(abs(n.z)>.67?wp.x:wp.z,wp.y);
+    vec4 g=texture2D(grain,uv*.225);
+    float diffuse=dot(n,sun);
+    float up=.57+.43*n.y;
+    if(mat==4.){diffuse=.51+.49*abs(diffuse);up=max(.56,up);}
+    if(mat==5.)up=max(.52,up);
+    vec3 paint=c;
+    vec3 key=motionSun*(.34+.66*max(0.,diffuse));
+    vec3 sky=motionSky*(.714+.46*up)+vec3(.066,.038,.026)*(1.-up);
+    if(mat==5.)sky+=vec3(.034,.042,.044);
+    if(mat==16.)sky+=vec3(.078,.054,.041);
+    if(mat==3.){
+      paint=mix(paint,vec3(.81,.898,.977),.23);
+      key=motionSun*vec3(.413,.467,.568);
+    }
+    if(mat==9.)paint*=1.-.25*smoothstep(.41,.66,g.r+.1*(g.g-.5));
+    #ifdef WINTER_TRACKS
+      paint=impressed(paint,wp,surface);
+    #endif
+    vec4 pools=texture2D(field,(wp.xz+.12*n.xz)/64.+.5);
+    float alt=max(0.,wp.y-mix(.68,.25+1.68*clamp((-wp.z-8.)/4.8,0.,1.),winter));
+    float lamps=mix(mix(pools.g,pools.b,smoothstep(0.,1.78,alt)),pools.a,smoothstep(1.78,4.23,alt));
+    lamps*=1.-smoothstep(4.6,7.4,alt);
+    float foot=1.-.51*(1.-smoothstep(.06,.53,length(hero.xz-wp.xz)))*step(wp.y,hero.y+.13);
+    float ao=1.-pools.r*.596*(1.-smoothstep(.12,1.38,alt));
+    vec3 warm=motionLamps*(.74*lamps+self*(.68+.34*night));
+    paint*=max(vec3(.06),sky+cold+key*lit+warm)*foot*ao*(.89+.14*g.r+.08*g.g);
+    paint+=cold*.19;
+    paint*=.9454+.1716*paint;
+    paint+=vec3(.029,.05,.061)*max(0.,1.-dot(paint,vec3(.68)));
+    if(mat==2.||mat==12.)paint=c+vec3(.092,.057,.021);
+    vec3 fog=mix(haze+vec3(.095,.063,.025)*smoothstep(1.,13.,wp.y),vec3(.137,.246,.342),night);
+    gl_FragColor=vec4(mix(paint,fog,air(dist)*(1.-.117*night+.151*morning)),1.);
   #else
   vec3 an=abs(n);
   vec2 uv=an.y>.64?wp.xz:vec2(an.z>.67?wp.x:wp.z,wp.y);
@@ -416,6 +446,7 @@ export function lighting(land:Land,small:boolean){
   const field=illumination(land),traces=winter?snowTraces():undefined
   const uniforms={
     snowMask:{value:traces?.map},traceCentre:{value:traces?.centre},
+    motionSun:{value:new Vector3()},motionLamps:{value:new Vector3()},motionSky:{value:new Vector3()},
     reflectionPass:{value:0},evening:{value:0},morning:{value:0},night:{value:0},way:{value:1},shower:{value:0},snowfall:{value:0},ferry:{value:new Vector3(-3.38,11.62,0)},rowing:{value:0},stroke:{value:0},
     grain:{value:grain},clock:{value:0},winter:{value:+winter},
     sun:{value:sun},haze:{value:winter?new Vector3(.67,.763,.842):new Vector3(.586,.699,.711)},
@@ -431,11 +462,29 @@ export function lighting(land:Land,small:boolean){
   // shader can make mobile and software drivers evaluate the full material
   // even when the whole draw uses the small reflection/motion pass.
   const quickDefines={...paint.defines,QUICK_COLOUR:1}
+  const mirrorDefines={...quickDefines,MIRROR_PASS:1}
+  // The sun, lamp and sky tints are constant across a frame. Do this
+  // once even when twilight changes gradually during boarding.
+  function palette(){
+    const {night:{value:n},morning:{value:m},evening:{value:e}}=uniforms
+    uniforms.motionSun.value.set(
+      .703*(1-.16*m+.231*e)*(1-.768*n),
+      .542*(1+.064*m-.159*e)*(1-.671*n),
+      .331*(1+.29*m-.341*e)*(1-.498*n)
+    )
+    uniforms.motionSky.value.set(
+      (winter?.409:.372)*(1-.059*m-.056*e)*(1-.394*n),
+      (winter?.512:.483)*(1+.05*m-.126*e)*(1-.312*n),
+      (winter?.683:.568)*(1+.068*m-.13*e)*(1-.201*n)
+    )
+    uniforms.motionLamps.value.set(1,.435,.123).multiplyScalar((1-.184*m+.18*e)*(1+.38*n))
+  }
   function pass(phase:0|1|2){
+    if(phase===2)palette()
     const previous=uniforms.reflectionPass.value
     uniforms.reflectionPass.value=phase
-    if(!!phase===!!previous)return
-    closed.defines=surface.defines=phase?quickDefines:paint.defines
+    if(phase===previous)return
+    closed.defines=surface.defines=phase===1?mirrorDefines:phase===2?quickDefines:paint.defines
     closed.needsUpdate=surface.needsUpdate=true
   }
   function hour(value:Hour){

@@ -172,3 +172,10 @@ SECONDS_RUN=1800 SWITCHES=20 npm --prefix web run endurance:walk
 [原纹理旧](../evidence/walk/119-map-a.json) / [原纹理新](../evidence/walk/119-map-b.json)。复验增加 `SOFTWARE_INK=1`，两端仅给绘制字牌等平面画布的 2D 上下文加 `willReadFrequently`，不动 WebGL。独立运行[旧版](../evidence/walk/119-ink-a.json)和[新版](../evidence/walk/119-ink-b.json)，11 张纹理和 42 帧的摘要全同。程序只记录观察到的字牌，没有把旧纹理或像素写回新版。此项用于隔离文字绘制差异，产品仍使用原浏览器默认画布。
 
 [打开行记八次](../evidence/walk/119-latency.json)，`DPR=1 SWITCHES=4 npm --prefix web run latency:walk`。排队 16–33、业务处理 4–15、到两个动画帧 46–62、Event Timing 点击 112–264 ms。最后一项含呈现延迟，不能用第二项代替。DPR 3 实测流畅、自动、精致分别为 408 × 886、668 × 1448、825 × 1789。另一次[两次快门](../evidence/walk/119-shutter.json)出图 1774 / 1435 ms，图像 1080 × 1540，取景与成片配准通过。
+
+### R120 · 移动时的光色连续性
+
+在 web 目录运行 `SOFTWARE_INK=1 npm run tone:walk`，第二组传入首组 tone.json 的绝对路径 `REFERENCE=…`。另以 `SIZE=844x390` 复跑一对。[前](../evidence/walk/120-colour-old.json) / [后](../evidence/walk/120-colour.json) 390 × 844，各帧缩到 72 × 156。每像素算运动和停稳图三个 8 位通道绝对差的平均值，再取各场均值和各场 P95 的算术平均。跨七机位均差 13.71 → 5.87，P95 平均 29.29 → 21.05。横屏[前](../evidence/walk/120-land-old.json) / [后](../evidence/walk/120-land.json)分别 14.42 → 6.03、31.24 → 21.95。含 LOD 和降采样，不等于人眼色差。[新程序帧](../evidence/walk/120-screen.json)的 28 张非运动图仍与[参照](../evidence/walk/119-ink-b.json)完全相同。两朝向各看过画面，[图例](art-direction.md)。
+
+- 试验用 48 帧、每次 2 次切境。直接复用[完整光照](../evidence/walk/120-colour-full.json)平均 5.27，但[江南转向](../evidence/walk/120-motion-a.json)降到 9.3 FPS。[预计算时段颜色](../evidence/walk/120-motion-b.json)回到 13.2 FPS。另试[固定纹理级别](../evidence/walk/120-colour-lod.json)均差回升 6.09，[江南仍为 13.2](../evidence/walk/120-motion-c.json)，无明确收益，退回预计算版本。
+- 保留版复核沿用上一轮 `metrics:walk` 的 64 帧与 3 次切境，同顺序[旧](../evidence/walk/120-turn-0.json) / [新](../evidence/walk/120-turn-1.json) / [新](../evidence/walk/120-turn-2.json) / [旧](../evidence/walk/120-turn-3.json)。江南 FPS 13.3 / 14.2 / 13.9 / 11.5，京华 16.7 / 19.1 / 16.5 / 16.2。P50 各自稳定在 66.7、50 ms，末次旧京华 2 帧为初始全分辨率。软件渲染结果未显示持续速度损失，不能证明提速。首批响应多 2023 B，新版冷开 3542 / 3568 ms，切境最高 1410.2 ms。
