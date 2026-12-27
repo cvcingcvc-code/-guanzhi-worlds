@@ -401,3 +401,7 @@
 ### 第 168 轮 · 书页与两只手
 
 横屏时右页只放可滚动的原文和注释，左页依次放标题、练习和离开动作。对照同一雪景、同一尺寸、同一章的[裁切](../evidence/walk/168-before.jpg)和[分栏](../evidence/walk/168-after.jpg)。先试右栏底部固定，竖屏留下贴边按钮。绝对定位改左栏，又在英文长标题和练习键间造成[重叠](../evidence/walk/168-crowd.jpg)。现在用网格按内容高度分配，[568 宽击缶](../evidence/walk/168-compact.jpg)、[模拟放大文字时核对来源](../evidence/walk/168-source.jpg)，另看[竖屏](../evidence/walk/168-inset.jpg)和[桌面](../evidence/walk/168-desktop.jpg)。仅带双语工具和练习的答案页启用。
+
+### 第 169 轮 · 看得见五个地点，也看得见返回
+
+收下第一枚印后，[390 宽原画面](../evidence/walk/169-before.jpg)下方的世界切换和返回只有半截。将问路与两项操作放在同一行，保留“虚构人物”，地图不挤进按钮行。[同尺寸复测](../evidence/walk/169-after.jpg)，小竖屏将图例排在地图右侧，见[360 宽上下均有系统留白](../evidence/walk/169-narrow.jpg)与[京华 393 宽](../evidence/walk/169-notched.jpg)。横屏把三项操作都带到标题栏，原[短横屏裁切](../evidence/walk/169-crop.jpg)改为[首屏可达](../evidence/walk/169-short.jpg)。另核[侧边缺口](../evidence/walk/169-landscape.jpg)、[教室投影](../evidence/walk/169-class.jpg)、[桌面](../evidence/walk/169-desktop.jpg)。

@@ -68,11 +68,13 @@ export function itinerary(w:Walker,p:Progress,trip?:Skiff,meet?:'street'|'paper'
           <span><b>${s.name}</b><small>${s.hint}</small></span>
           <small>${journeyLabel(w,s,trip)}</small>
         </button>`).join('')}
-        ${meet?`<button class="meet-guide" data-do="greet">${icon('chat')}
-          ${meet==='paper'?'纸上问路':'找'+callName(land)+'问路'}<small>虚构人物</small>${icon('route')}</button>`:''}
       </div>
     </div>
-    <div class="foot-actions">${secondary('切换游境','worlds','map')}${secondary('返回游境','close','eye')}</div>
+    <div class="foot-actions">
+      ${meet?`<button class="meet-guide" data-do="greet">${icon('chat')}
+        <span>${meet==='paper'?'纸上问路':'找'+callName(land)+'问路'}</span><small>虚构人物</small></button>`:''}
+      ${secondary('切换游境','worlds','map')}${secondary('返回游境','close','eye')}
+    </div>
   </div>`
 }
 function teaLeaf(note:TeaNote){
