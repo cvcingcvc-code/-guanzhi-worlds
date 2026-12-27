@@ -473,3 +473,7 @@
 ### 第 178 轮 · 拖延的画面会让人误以为没有按下
 
 相同按住操作，动画回调延迟。[桌面原来](../evidence/walk/178-before.jpg)还在看桥，现在能看到[视角右转](../evidence/walk/178-after.jpg)，[松手后](../evidence/walk/178-rest.jpg)恢复常规绘制。[手机原来](../evidence/walk/178-phone-before.jpg)与[现在](../evidence/walk/178-phone.jpg)比较脚步和木桩位置。[打断](../evidence/walk/178-stop.jpg)也能打开地图。此组模拟同一操作，截图按浏览器实际时刻获取，不用于逐像素比对。
+
+## 第 179 轮 · 保住船沿、倒影和奉茶手势
+
+同源 PNG 逐对核对，再导成 JPEG 供浏览。先观察[篙下的手与竹篓](../evidence/walk/179-before.jpg)和[更新后](../evidence/walk/179-after.jpg)，再看[桌面茶寮](../evidence/walk/179-guest-before.jpg)与[改后杯口](../evidence/walk/179-guest.jpg)。两尺寸各看 15 组，共 30 组，镜面与衣缘未见差异。另看正常运行[走近看船](../evidence/walk/179-walk.jpg)与[横屏递茶](../evidence/walk/179-serve.jpg)。这次收益在[少传顶点](performance.md)，不重复计视觉提升。

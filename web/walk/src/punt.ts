@@ -10,9 +10,9 @@ import {wood,robe} from './kit'
 const up=new Vector3(0,1,0)
 const center=new Vector3(berth.x,1.2,berth.z)
 export function vessel(material:Material,near:boolean){
-  const {rig,joint,bind}=puppet(material)
-  joint(rig,[0,0,footing],k=>flatboat(k,near))
-  joint(rig,[0,0,0],k=>stance(k,near))
+  const {rig,joint,mount,bind}=puppet(material)
+  mount([0,0,footing],k=>flatboat(k,near))
+  mount([0,0,0],k=>stance(k,near))
   const spine=joint(rig,[0,.958,0])
   const chest=joint(spine,[0,-.958,0],k=>jacket(k,near))
   const neck=joint(chest,[0,1.456,0])

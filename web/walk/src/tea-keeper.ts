@@ -104,8 +104,8 @@ function bowl(k:Kit,detail:boolean){
 // Two-bone reach with a free elbow pole. Both wrists follow anchor
 // points on the bowl instead of rotating independently of the pottery.
 function costume(material:Material,detail:boolean){
-  const {rig,joint,bind}=puppet(material)
-  joint(rig,[0,0,0],k=>apron(k,detail))
+  const {rig,joint,mount,bind}=puppet(material)
+  mount([0,0,0],k=>apron(k,detail))
   const torso=joint(rig,[0,.97,0])
   const body=joint(torso,[0,-.97,0],k=>{
     coat(k,detail)

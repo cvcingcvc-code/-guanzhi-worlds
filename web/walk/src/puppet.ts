@@ -27,6 +27,15 @@ export function puppet(material:Material){
     }
     return bone
   }
+  // A boat can rock as a whole without the planks moving inside
+  // its rig. Only parts explicitly fastened to the root are static.
+  // Their vertices occupy a single prefix, before the moving joints.
+  let fixed=0
+  function mount(origin:V,build:(k:Kit)=>void){
+    if(points!==fixed)throw Error('Mount fixed pieces before posing a joint')
+    joint(rig,origin,build)
+    fixed=points
+  }
   function bind(){
     const g=new BufferGeometry(),pos=new Float32Array(points*3),norm=new Float32Array(points*3)
     const ink=new Uint8Array(points*4)
@@ -38,15 +47,24 @@ export function puppet(material:Material){
       for(let i=0;i<ids.length;i++)order[cursor++]=first+ids[i]
     }
     const stream=(x:Float32Array)=>new BufferAttribute(x,3).setUsage(DynamicDrawUsage)
-    g.setAttribute('position',stream(pos))
-    g.setAttribute('normal',stream(norm))
+    const coordinates=stream(pos),normals=stream(norm)
+    g.setAttribute('position',coordinates)
+    g.setAttribute('normal',normals)
     g.setAttribute('ink',new BufferAttribute(ink,4,true))
     g.setIndex(new BufferAttribute(order,1))
     g.boundingSphere=new Sphere(new Vector3(0,1.22,0),1.93)
     const mesh=new Mesh(g,material)
+    let built=false
+    function commit(a:BufferAttribute){
+      // A culled mesh may be posed several times before being drawn.
+      // One suffix is sufficient, even if Three hasn't consumed it yet.
+      if(fixed&&built&&!a.updateRanges.length)a.addUpdateRange(fixed*3,(points-fixed)*3)
+      a.needsUpdate=true
+    }
     function sync(){
       rig.updateMatrixWorld()
       for(const {g:rest,joint,first} of parts){
+        if(built&&first<fixed)continue
         const p=rest.attributes.position.array,n=rest.attributes.normal.array,m=joint.matrixWorld.elements
         for(let i=0,j=first*3;i<p.length;i+=3,j+=3){
           const x=p[i],y=p[i+1],z=p[i+2]
@@ -59,11 +77,12 @@ export function puppet(material:Material){
           norm[j+2]=m[2]*a+m[6]*b+m[10]*c
         }
       }
-      g.attributes.position.needsUpdate=g.attributes.normal.needsUpdate=true
+      commit(coordinates);commit(normals)
+      built=true
     }
     return {mesh,sync}
   }
-  return {rig,joint,bind}
+  return {rig,joint,mount,bind}
 }
 
 // Feathered contact at the sole, not a second per-frame shadow map. Sample
