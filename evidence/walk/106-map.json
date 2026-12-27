@@ -1,0 +1,189 @@
+{
+    "mode": "map",
+    "features": {
+        "contract": "guanzhi.walk/1.1",
+        "sameOrigin": true,
+        "reportByDefault": false,
+        "commands": [
+            "open",
+            "walk",
+            "story",
+            "theme",
+            "route",
+            "pause",
+            "resume",
+            "present"
+        ],
+        "scenes": [
+            "river",
+            "snow"
+        ],
+        "places": [
+            "boat",
+            "tea",
+            "bell",
+            "canal",
+            "rice",
+            "law",
+            "drum",
+            "terrace",
+            "letter",
+            "catkin"
+        ],
+        "stories": [
+            "boat",
+            "tea",
+            "bell",
+            "canal",
+            "rice",
+            "law",
+            "drum",
+            "terrace",
+            "letter",
+            "catkin"
+        ],
+        "themes": [
+            "choice",
+            "listening",
+            "attention",
+            "care",
+            "common"
+        ],
+        "routes": [
+            "snow-bell",
+            "history",
+            "family"
+        ],
+        "lenses": [
+            "succession",
+            "effort",
+            "practice",
+            "gift",
+            "freedom"
+        ],
+        "briefLanguages": [
+            "zh",
+            "en"
+        ],
+        "gameLanguages": [
+            "zh"
+        ],
+        "audiences": [
+            "public",
+            "parent",
+            "school",
+            "guest",
+            "curator"
+        ],
+        "reporting": [
+            "off",
+            "completion",
+            "session"
+        ]
+    },
+    "payload": [
+        {
+            "ns": "guanzhi.walk.v1",
+            "type": "available"
+        },
+        {
+            "ns": "guanzhi.walk.v1",
+            "type": "capabilities",
+            "contract": "guanzhi.walk/1.1"
+        },
+        {
+            "ns": "guanzhi.walk.v1",
+            "type": "available"
+        },
+        {
+            "ns": "guanzhi.walk.v1",
+            "type": "finished",
+            "id": "family"
+        },
+        {
+            "ns": "guanzhi.walk.v1",
+            "type": "available"
+        }
+    ],
+    "samples": [
+        {
+            "w": 1920,
+            "h": 1080,
+            "over": 0,
+            "scroll": 0,
+            "bad": []
+        },
+        {
+            "w": 1440,
+            "h": 900,
+            "over": 0,
+            "scroll": 0,
+            "bad": []
+        },
+        {
+            "w": 1280,
+            "h": 800,
+            "over": 0,
+            "scroll": 0,
+            "bad": []
+        },
+        {
+            "w": 768,
+            "h": 1024,
+            "over": 0,
+            "scroll": 0,
+            "bad": []
+        },
+        {
+            "w": 430,
+            "h": 932,
+            "over": 0,
+            "scroll": 0,
+            "bad": []
+        },
+        {
+            "w": 393,
+            "h": 852,
+            "over": 0,
+            "scroll": 0,
+            "bad": []
+        },
+        {
+            "w": 390,
+            "h": 844,
+            "over": 0,
+            "scroll": 0,
+            "bad": []
+        },
+        {
+            "w": 375,
+            "h": 812,
+            "over": 0,
+            "scroll": 0,
+            "bad": []
+        },
+        {
+            "w": 360,
+            "h": 740,
+            "over": 0,
+            "scroll": 0,
+            "bad": []
+        },
+        {
+            "w": 844,
+            "h": 390,
+            "over": 0,
+            "scroll": 0,
+            "bad": []
+        },
+        {
+            "w": 568,
+            "h": 320,
+            "over": 0,
+            "scroll": 0,
+            "bad": []
+        }
+    ],
+    "failures": [],
+    "errors": []
+}

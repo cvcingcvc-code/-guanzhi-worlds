@@ -1,0 +1,2115 @@
+{
+    "method": "offline-zh-en-v1",
+    "model": "not run",
+    "sets": {
+        "dev": {
+            "digest": "5245c750bdd8dd168fecf62dcc23ad7c36337a736f0756a3a98bf4fabea431a7",
+            "metrics": {
+                "known": {
+                    "hits": 89,
+                    "total": 89
+                },
+                "all": {
+                    "hits": 111,
+                    "total": 112
+                },
+                "complete": {
+                    "hits": 111,
+                    "total": 112
+                },
+                "outside": {
+                    "hits": 14,
+                    "total": 15
+                },
+                "ask": {
+                    "hits": 8,
+                    "total": 8
+                },
+                "multi": {
+                    "hits": 8,
+                    "total": 8
+                },
+                "negative": {
+                    "hits": 15,
+                    "total": 16
+                }
+            },
+            "coverage": [
+                {
+                    "group": "\u76ee\u7684\u5730",
+                    "hits": 8,
+                    "total": 8,
+                    "strict": 8
+                },
+                {
+                    "group": "\u6a21\u7cca\u9700\u6c42",
+                    "hits": 8,
+                    "total": 8,
+                    "strict": 8
+                },
+                {
+                    "group": "\u60c5\u7eea\u4eba\u751f",
+                    "hits": 8,
+                    "total": 8,
+                    "strict": 8
+                },
+                {
+                    "group": "\u5bb6\u65cf\u4f20\u627f",
+                    "hits": 8,
+                    "total": 8,
+                    "strict": 8
+                },
+                {
+                    "group": "\u521b\u4e1a\u5931\u8d25",
+                    "hits": 8,
+                    "total": 8,
+                    "strict": 8
+                },
+                {
+                    "group": "\u4eb2\u5b50\u7814\u5b66",
+                    "hits": 8,
+                    "total": 8,
+                    "strict": 8
+                },
+                {
+                    "group": "\u5165\u5883\u4f53\u9a8c",
+                    "hits": 8,
+                    "total": 8,
+                    "strict": 8
+                },
+                {
+                    "group": "\u591a\u8f6e\u5bf9\u8bdd",
+                    "hits": 8,
+                    "total": 8,
+                    "strict": 8
+                },
+                {
+                    "group": "\u8303\u56f4\u4ee5\u5916",
+                    "hits": 8,
+                    "total": 8,
+                    "strict": 8
+                },
+                {
+                    "group": "\u9519\u522b\u5b57",
+                    "hits": 8,
+                    "total": 8,
+                    "strict": 8
+                },
+                {
+                    "group": "\u53e3\u8bed",
+                    "hits": 8,
+                    "total": 8,
+                    "strict": 8
+                },
+                {
+                    "group": "\u5426\u5b9a",
+                    "hits": 8,
+                    "total": 8,
+                    "strict": 8
+                },
+                {
+                    "group": "\u591a\u4e2a\u9700\u6c42",
+                    "hits": 8,
+                    "total": 8,
+                    "strict": 8
+                },
+                {
+                    "group": "\u5173\u952e\u8bcd\u53cd\u4f8b",
+                    "hits": 7,
+                    "total": 8,
+                    "strict": 7
+                }
+            ],
+            "results": [
+                {
+                    "id": "D001",
+                    "group": "\u76ee\u7684\u5730",
+                    "expected": "library",
+                    "turns": 1,
+                    "topic": "library",
+                    "phase": "confirm",
+                    "goals": [
+                        "library"
+                    ],
+                    "ids": [
+                        "fan.identity",
+                        "fan.copy",
+                        "fan.labels"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D002",
+                    "group": "\u76ee\u7684\u5730",
+                    "expected": "journey",
+                    "turns": 1,
+                    "topic": "journey",
+                    "phase": "confirm",
+                    "goals": [
+                        "journey"
+                    ],
+                    "ids": [
+                        "boat",
+                        "terrace",
+                        "bell"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D003",
+                    "group": "\u76ee\u7684\u5730",
+                    "expected": "history",
+                    "turns": 1,
+                    "topic": "history",
+                    "phase": "confirm",
+                    "goals": [
+                        "history"
+                    ],
+                    "ids": [
+                        "drum",
+                        "letter",
+                        "bell"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D004",
+                    "group": "\u76ee\u7684\u5730",
+                    "expected": "longing",
+                    "turns": 1,
+                    "topic": "longing",
+                    "phase": "confirm",
+                    "goals": [
+                        "longing"
+                    ],
+                    "ids": [
+                        "bell",
+                        "drum",
+                        "boat"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D005",
+                    "group": "\u76ee\u7684\u5730",
+                    "expected": "architecture",
+                    "turns": 1,
+                    "topic": "architecture",
+                    "phase": "confirm",
+                    "goals": [
+                        "architecture"
+                    ],
+                    "ids": [
+                        "terrace",
+                        "law",
+                        "letter"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D006",
+                    "group": "\u76ee\u7684\u5730",
+                    "expected": "craft",
+                    "turns": 1,
+                    "topic": "craft",
+                    "phase": "confirm",
+                    "goals": [
+                        "craft"
+                    ],
+                    "ids": [
+                        "tea",
+                        "catkin",
+                        "fan.labels"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D007",
+                    "group": "\u76ee\u7684\u5730",
+                    "expected": "history",
+                    "turns": 1,
+                    "topic": "history",
+                    "phase": "confirm",
+                    "goals": [
+                        "history"
+                    ],
+                    "ids": [
+                        "letter",
+                        "law",
+                        "terrace"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D008",
+                    "group": "\u76ee\u7684\u5730",
+                    "expected": "language",
+                    "turns": 1,
+                    "topic": "language",
+                    "phase": "confirm",
+                    "goals": [
+                        "language"
+                    ],
+                    "ids": [
+                        "catkin",
+                        "letter",
+                        "fan.gossip"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D009",
+                    "group": "\u6a21\u7cca\u9700\u6c42",
+                    "expected": "clarify",
+                    "turns": 1,
+                    "topic": "clarify",
+                    "phase": "ask",
+                    "goals": [],
+                    "ids": [],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D010",
+                    "group": "\u6a21\u7cca\u9700\u6c42",
+                    "expected": "clarify",
+                    "turns": 1,
+                    "topic": "clarify",
+                    "phase": "ask",
+                    "goals": [],
+                    "ids": [],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D011",
+                    "group": "\u6a21\u7cca\u9700\u6c42",
+                    "expected": "history",
+                    "turns": 1,
+                    "topic": "history",
+                    "phase": "confirm",
+                    "goals": [
+                        "history"
+                    ],
+                    "ids": [
+                        "drum",
+                        "letter",
+                        "bell"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D012",
+                    "group": "\u6a21\u7cca\u9700\u6c42",
+                    "expected": "craft",
+                    "turns": 1,
+                    "topic": "craft",
+                    "phase": "confirm",
+                    "goals": [
+                        "craft"
+                    ],
+                    "ids": [
+                        "tea",
+                        "catkin",
+                        "fan.labels"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D013",
+                    "group": "\u6a21\u7cca\u9700\u6c42",
+                    "expected": "architecture",
+                    "turns": 1,
+                    "topic": "architecture",
+                    "phase": "confirm",
+                    "goals": [
+                        "architecture"
+                    ],
+                    "ids": [
+                        "terrace",
+                        "law",
+                        "letter"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D014",
+                    "group": "\u6a21\u7cca\u9700\u6c42",
+                    "expected": "language",
+                    "turns": 1,
+                    "topic": "language",
+                    "phase": "confirm",
+                    "goals": [
+                        "language"
+                    ],
+                    "ids": [
+                        "catkin",
+                        "letter",
+                        "fan.gossip"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D015",
+                    "group": "\u6a21\u7cca\u9700\u6c42",
+                    "expected": "labor",
+                    "turns": 1,
+                    "topic": "labor",
+                    "phase": "confirm",
+                    "goals": [
+                        "labor"
+                    ],
+                    "ids": [
+                        "canal",
+                        "fan.record",
+                        "law"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D016",
+                    "group": "\u6a21\u7cca\u9700\u6c42",
+                    "expected": "gratitude",
+                    "turns": 1,
+                    "topic": "gratitude",
+                    "phase": "confirm",
+                    "goals": [
+                        "gratitude"
+                    ],
+                    "ids": [
+                        "rice",
+                        "fan.letter",
+                        "fan.sort"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D017",
+                    "group": "\u60c5\u7eea\u4eba\u751f",
+                    "expected": "journey",
+                    "turns": 1,
+                    "topic": "journey",
+                    "phase": "confirm",
+                    "goals": [
+                        "journey"
+                    ],
+                    "ids": [
+                        "boat",
+                        "terrace",
+                        "bell"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D018",
+                    "group": "\u60c5\u7eea\u4eba\u751f",
+                    "expected": "longing",
+                    "turns": 1,
+                    "topic": "longing",
+                    "phase": "confirm",
+                    "goals": [
+                        "longing"
+                    ],
+                    "ids": [
+                        "bell",
+                        "drum",
+                        "boat"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D019",
+                    "group": "\u60c5\u7eea\u4eba\u751f",
+                    "expected": "journey",
+                    "turns": 1,
+                    "topic": "journey",
+                    "phase": "confirm",
+                    "goals": [
+                        "journey"
+                    ],
+                    "ids": [
+                        "boat",
+                        "terrace",
+                        "bell"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D020",
+                    "group": "\u60c5\u7eea\u4eba\u751f",
+                    "expected": "gratitude",
+                    "turns": 1,
+                    "topic": "gratitude",
+                    "phase": "confirm",
+                    "goals": [
+                        "gratitude"
+                    ],
+                    "ids": [
+                        "rice",
+                        "fan.letter",
+                        "fan.sort"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D021",
+                    "group": "\u60c5\u7eea\u4eba\u751f",
+                    "expected": "justice",
+                    "turns": 1,
+                    "topic": "justice",
+                    "phase": "confirm",
+                    "goals": [
+                        "justice"
+                    ],
+                    "ids": [
+                        "law",
+                        "terrace",
+                        "letter"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D022",
+                    "group": "\u60c5\u7eea\u4eba\u751f",
+                    "expected": "clarify",
+                    "turns": 1,
+                    "topic": "clarify",
+                    "phase": "ask",
+                    "goals": [],
+                    "ids": [],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D023",
+                    "group": "\u60c5\u7eea\u4eba\u751f",
+                    "expected": "longing",
+                    "turns": 1,
+                    "topic": "longing",
+                    "phase": "confirm",
+                    "goals": [
+                        "longing"
+                    ],
+                    "ids": [
+                        "bell",
+                        "drum",
+                        "boat"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D024",
+                    "group": "\u60c5\u7eea\u4eba\u751f",
+                    "expected": "journey",
+                    "turns": 1,
+                    "topic": "journey",
+                    "phase": "confirm",
+                    "goals": [
+                        "journey"
+                    ],
+                    "ids": [
+                        "boat",
+                        "terrace",
+                        "bell"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D025",
+                    "group": "\u5bb6\u65cf\u4f20\u627f",
+                    "expected": "legacy",
+                    "turns": 1,
+                    "topic": "legacy",
+                    "phase": "confirm",
+                    "goals": [
+                        "legacy"
+                    ],
+                    "ids": [
+                        "fan.gossip",
+                        "fan.copy",
+                        "fan.rubbings"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D026",
+                    "group": "\u5bb6\u65cf\u4f20\u627f",
+                    "expected": "legacy",
+                    "turns": 1,
+                    "topic": "legacy",
+                    "phase": "confirm",
+                    "goals": [
+                        "legacy"
+                    ],
+                    "ids": [
+                        "fan.gossip",
+                        "fan.copy",
+                        "fan.rubbings"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D027",
+                    "group": "\u5bb6\u65cf\u4f20\u627f",
+                    "expected": "legacy",
+                    "turns": 1,
+                    "topic": "legacy",
+                    "phase": "confirm",
+                    "goals": [
+                        "legacy"
+                    ],
+                    "ids": [
+                        "fan.gossip",
+                        "fan.copy",
+                        "fan.rubbings"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D028",
+                    "group": "\u5bb6\u65cf\u4f20\u627f",
+                    "expected": "legacy",
+                    "turns": 1,
+                    "topic": "legacy",
+                    "phase": "confirm",
+                    "goals": [
+                        "legacy"
+                    ],
+                    "ids": [
+                        "fan.gossip",
+                        "fan.copy",
+                        "fan.rubbings"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D029",
+                    "group": "\u5bb6\u65cf\u4f20\u627f",
+                    "expected": "legacy",
+                    "turns": 1,
+                    "topic": "legacy",
+                    "phase": "confirm",
+                    "goals": [
+                        "legacy"
+                    ],
+                    "ids": [
+                        "fan.gossip",
+                        "fan.copy",
+                        "fan.rubbings"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D030",
+                    "group": "\u5bb6\u65cf\u4f20\u627f",
+                    "expected": "legacy",
+                    "turns": 1,
+                    "topic": "legacy",
+                    "phase": "confirm",
+                    "goals": [
+                        "legacy"
+                    ],
+                    "ids": [
+                        "fan.gossip",
+                        "fan.copy",
+                        "fan.rubbings"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D031",
+                    "group": "\u5bb6\u65cf\u4f20\u627f",
+                    "expected": "legacy",
+                    "turns": 1,
+                    "topic": "legacy",
+                    "phase": "confirm",
+                    "goals": [
+                        "legacy"
+                    ],
+                    "ids": [
+                        "fan.gossip",
+                        "fan.copy",
+                        "fan.rubbings"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D032",
+                    "group": "\u5bb6\u65cf\u4f20\u627f",
+                    "expected": "legacy",
+                    "turns": 1,
+                    "topic": "legacy",
+                    "phase": "confirm",
+                    "goals": [
+                        "legacy"
+                    ],
+                    "ids": [
+                        "fan.gossip",
+                        "fan.copy",
+                        "fan.rubbings"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D033",
+                    "group": "\u521b\u4e1a\u5931\u8d25",
+                    "expected": "restart",
+                    "turns": 1,
+                    "topic": "restart",
+                    "phase": "confirm",
+                    "goals": [
+                        "restart"
+                    ],
+                    "ids": [
+                        "boat",
+                        "terrace",
+                        "bell"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D034",
+                    "group": "\u521b\u4e1a\u5931\u8d25",
+                    "expected": "restart",
+                    "turns": 1,
+                    "topic": "restart",
+                    "phase": "confirm",
+                    "goals": [
+                        "restart"
+                    ],
+                    "ids": [
+                        "boat",
+                        "terrace",
+                        "bell"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D035",
+                    "group": "\u521b\u4e1a\u5931\u8d25",
+                    "expected": "restart",
+                    "turns": 1,
+                    "topic": "restart",
+                    "phase": "confirm",
+                    "goals": [
+                        "restart"
+                    ],
+                    "ids": [
+                        "boat",
+                        "terrace",
+                        "bell"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D036",
+                    "group": "\u521b\u4e1a\u5931\u8d25",
+                    "expected": "restart",
+                    "turns": 1,
+                    "topic": "restart",
+                    "phase": "confirm",
+                    "goals": [
+                        "restart"
+                    ],
+                    "ids": [
+                        "boat",
+                        "terrace",
+                        "bell"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D037",
+                    "group": "\u521b\u4e1a\u5931\u8d25",
+                    "expected": "restart",
+                    "turns": 1,
+                    "topic": "restart",
+                    "phase": "confirm",
+                    "goals": [
+                        "restart"
+                    ],
+                    "ids": [
+                        "boat",
+                        "terrace",
+                        "bell"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D038",
+                    "group": "\u521b\u4e1a\u5931\u8d25",
+                    "expected": "restart",
+                    "turns": 1,
+                    "topic": "restart",
+                    "phase": "confirm",
+                    "goals": [
+                        "restart"
+                    ],
+                    "ids": [
+                        "boat",
+                        "terrace",
+                        "bell"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D039",
+                    "group": "\u521b\u4e1a\u5931\u8d25",
+                    "expected": "restart",
+                    "turns": 1,
+                    "topic": "restart",
+                    "phase": "confirm",
+                    "goals": [
+                        "restart"
+                    ],
+                    "ids": [
+                        "boat",
+                        "terrace",
+                        "bell"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D040",
+                    "group": "\u521b\u4e1a\u5931\u8d25",
+                    "expected": "restart",
+                    "turns": 1,
+                    "topic": "restart",
+                    "phase": "confirm",
+                    "goals": [
+                        "restart"
+                    ],
+                    "ids": [
+                        "boat",
+                        "terrace",
+                        "bell"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D041",
+                    "group": "\u4eb2\u5b50\u7814\u5b66",
+                    "expected": "language",
+                    "turns": 1,
+                    "topic": "language",
+                    "phase": "confirm",
+                    "goals": [
+                        "language"
+                    ],
+                    "ids": [
+                        "catkin",
+                        "letter",
+                        "fan.gossip"
+                    ],
+                    "lang": "zh",
+                    "audience": "parent",
+                    "errors": []
+                },
+                {
+                    "id": "D042",
+                    "group": "\u4eb2\u5b50\u7814\u5b66",
+                    "expected": "clarify",
+                    "turns": 1,
+                    "topic": "clarify",
+                    "phase": "ask",
+                    "goals": [],
+                    "ids": [],
+                    "lang": "zh",
+                    "audience": "parent",
+                    "errors": []
+                },
+                {
+                    "id": "D043",
+                    "group": "\u4eb2\u5b50\u7814\u5b66",
+                    "expected": "craft",
+                    "turns": 1,
+                    "topic": "craft",
+                    "phase": "confirm",
+                    "goals": [
+                        "craft"
+                    ],
+                    "ids": [
+                        "tea",
+                        "catkin",
+                        "fan.labels"
+                    ],
+                    "lang": "zh",
+                    "audience": "school",
+                    "errors": []
+                },
+                {
+                    "id": "D044",
+                    "group": "\u4eb2\u5b50\u7814\u5b66",
+                    "expected": "labor",
+                    "turns": 1,
+                    "topic": "labor",
+                    "phase": "confirm",
+                    "goals": [
+                        "labor"
+                    ],
+                    "ids": [
+                        "canal",
+                        "fan.record",
+                        "law"
+                    ],
+                    "lang": "zh",
+                    "audience": "school",
+                    "errors": []
+                },
+                {
+                    "id": "D045",
+                    "group": "\u4eb2\u5b50\u7814\u5b66",
+                    "expected": "justice",
+                    "turns": 1,
+                    "topic": "justice",
+                    "phase": "confirm",
+                    "goals": [
+                        "justice"
+                    ],
+                    "ids": [
+                        "law",
+                        "terrace",
+                        "letter"
+                    ],
+                    "lang": "zh",
+                    "audience": "school",
+                    "errors": []
+                },
+                {
+                    "id": "D046",
+                    "group": "\u4eb2\u5b50\u7814\u5b66",
+                    "expected": "history",
+                    "turns": 1,
+                    "topic": "history",
+                    "phase": "confirm",
+                    "goals": [
+                        "history"
+                    ],
+                    "ids": [
+                        "drum",
+                        "letter",
+                        "bell"
+                    ],
+                    "lang": "zh",
+                    "audience": "parent",
+                    "errors": []
+                },
+                {
+                    "id": "D047",
+                    "group": "\u4eb2\u5b50\u7814\u5b66",
+                    "expected": "language",
+                    "turns": 1,
+                    "topic": "language",
+                    "phase": "confirm",
+                    "goals": [
+                        "language"
+                    ],
+                    "ids": [
+                        "catkin",
+                        "letter",
+                        "fan.gossip"
+                    ],
+                    "lang": "zh",
+                    "audience": "school",
+                    "errors": []
+                },
+                {
+                    "id": "D048",
+                    "group": "\u4eb2\u5b50\u7814\u5b66",
+                    "expected": "clarify",
+                    "turns": 1,
+                    "topic": "clarify",
+                    "phase": "ask",
+                    "goals": [],
+                    "ids": [],
+                    "lang": "zh",
+                    "audience": "parent",
+                    "errors": []
+                },
+                {
+                    "id": "D049",
+                    "group": "\u5165\u5883\u4f53\u9a8c",
+                    "expected": "craft",
+                    "turns": 1,
+                    "topic": "craft",
+                    "phase": "confirm",
+                    "goals": [
+                        "craft"
+                    ],
+                    "ids": [
+                        "tea",
+                        "catkin",
+                        "fan.labels"
+                    ],
+                    "lang": "en",
+                    "audience": "guest",
+                    "errors": []
+                },
+                {
+                    "id": "D050",
+                    "group": "\u5165\u5883\u4f53\u9a8c",
+                    "expected": "language",
+                    "turns": 1,
+                    "topic": "language",
+                    "phase": "confirm",
+                    "goals": [
+                        "language"
+                    ],
+                    "ids": [
+                        "catkin",
+                        "letter",
+                        "fan.gossip"
+                    ],
+                    "lang": "en",
+                    "audience": "guest",
+                    "errors": []
+                },
+                {
+                    "id": "D051",
+                    "group": "\u5165\u5883\u4f53\u9a8c",
+                    "expected": "longing",
+                    "turns": 1,
+                    "topic": "longing",
+                    "phase": "confirm",
+                    "goals": [
+                        "longing"
+                    ],
+                    "ids": [
+                        "bell",
+                        "drum",
+                        "boat"
+                    ],
+                    "lang": "en",
+                    "audience": "guest",
+                    "errors": []
+                },
+                {
+                    "id": "D052",
+                    "group": "\u5165\u5883\u4f53\u9a8c",
+                    "expected": "library",
+                    "turns": 1,
+                    "topic": "library",
+                    "phase": "confirm",
+                    "goals": [
+                        "library"
+                    ],
+                    "ids": [
+                        "fan.identity",
+                        "fan.copy",
+                        "fan.labels"
+                    ],
+                    "lang": "en",
+                    "audience": "guest",
+                    "errors": []
+                },
+                {
+                    "id": "D053",
+                    "group": "\u5165\u5883\u4f53\u9a8c",
+                    "expected": "history",
+                    "turns": 1,
+                    "topic": "history",
+                    "phase": "confirm",
+                    "goals": [
+                        "history"
+                    ],
+                    "ids": [
+                        "drum",
+                        "letter",
+                        "bell"
+                    ],
+                    "lang": "en",
+                    "audience": "guest",
+                    "errors": []
+                },
+                {
+                    "id": "D054",
+                    "group": "\u5165\u5883\u4f53\u9a8c",
+                    "expected": "architecture",
+                    "turns": 1,
+                    "topic": "architecture",
+                    "phase": "confirm",
+                    "goals": [
+                        "architecture"
+                    ],
+                    "ids": [
+                        "terrace",
+                        "law",
+                        "letter"
+                    ],
+                    "lang": "en",
+                    "audience": "guest",
+                    "errors": []
+                },
+                {
+                    "id": "D055",
+                    "group": "\u5165\u5883\u4f53\u9a8c",
+                    "expected": "journey",
+                    "turns": 1,
+                    "topic": "journey",
+                    "phase": "confirm",
+                    "goals": [
+                        "journey"
+                    ],
+                    "ids": [
+                        "boat",
+                        "terrace",
+                        "bell"
+                    ],
+                    "lang": "en",
+                    "audience": "guest",
+                    "errors": []
+                },
+                {
+                    "id": "D056",
+                    "group": "\u5165\u5883\u4f53\u9a8c",
+                    "expected": "clarify",
+                    "turns": 1,
+                    "topic": "clarify",
+                    "phase": "ask",
+                    "goals": [],
+                    "ids": [],
+                    "lang": "en",
+                    "audience": "guest",
+                    "errors": []
+                },
+                {
+                    "id": "D057",
+                    "group": "\u591a\u8f6e\u5bf9\u8bdd",
+                    "expected": "legacy",
+                    "turns": 3,
+                    "topic": "legacy",
+                    "phase": "confirm",
+                    "goals": [
+                        "legacy"
+                    ],
+                    "ids": [
+                        "fan.gossip"
+                    ],
+                    "lang": "zh",
+                    "audience": "parent",
+                    "errors": []
+                },
+                {
+                    "id": "D058",
+                    "group": "\u591a\u8f6e\u5bf9\u8bdd",
+                    "expected": "history",
+                    "turns": 4,
+                    "topic": "history",
+                    "phase": "confirm",
+                    "goals": [
+                        "history"
+                    ],
+                    "ids": [
+                        "letter",
+                        "law",
+                        "terrace"
+                    ],
+                    "lang": "zh",
+                    "audience": "school",
+                    "errors": []
+                },
+                {
+                    "id": "D059",
+                    "group": "\u591a\u8f6e\u5bf9\u8bdd",
+                    "expected": "architecture",
+                    "turns": 2,
+                    "topic": "architecture",
+                    "phase": "confirm",
+                    "goals": [
+                        "architecture"
+                    ],
+                    "ids": [
+                        "terrace"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D060",
+                    "group": "\u591a\u8f6e\u5bf9\u8bdd",
+                    "expected": "journey",
+                    "turns": 3,
+                    "topic": "journey",
+                    "phase": "confirm",
+                    "goals": [
+                        "journey"
+                    ],
+                    "ids": [
+                        "boat",
+                        "terrace",
+                        "bell"
+                    ],
+                    "lang": "en",
+                    "audience": "guest",
+                    "errors": []
+                },
+                {
+                    "id": "D061",
+                    "group": "\u591a\u8f6e\u5bf9\u8bdd",
+                    "expected": "restart",
+                    "turns": 2,
+                    "topic": "restart",
+                    "phase": "confirm",
+                    "goals": [
+                        "restart"
+                    ],
+                    "ids": [
+                        "boat"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D062",
+                    "group": "\u591a\u8f6e\u5bf9\u8bdd",
+                    "expected": "craft",
+                    "turns": 3,
+                    "topic": "craft",
+                    "phase": "confirm",
+                    "goals": [
+                        "craft"
+                    ],
+                    "ids": [
+                        "tea",
+                        "catkin",
+                        "fan.labels"
+                    ],
+                    "lang": "zh",
+                    "audience": "parent",
+                    "errors": []
+                },
+                {
+                    "id": "D063",
+                    "group": "\u591a\u8f6e\u5bf9\u8bdd",
+                    "expected": "legacy",
+                    "turns": 3,
+                    "topic": "legacy",
+                    "phase": "confirm",
+                    "goals": [
+                        "legacy"
+                    ],
+                    "ids": [
+                        "fan.gossip",
+                        "fan.copy",
+                        "fan.rubbings"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D064",
+                    "group": "\u591a\u8f6e\u5bf9\u8bdd",
+                    "expected": "history",
+                    "turns": 3,
+                    "topic": "history",
+                    "phase": "confirm",
+                    "goals": [
+                        "history"
+                    ],
+                    "ids": [
+                        "drum",
+                        "letter",
+                        "bell"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D065",
+                    "group": "\u8303\u56f4\u4ee5\u5916",
+                    "expected": "outside",
+                    "turns": 1,
+                    "topic": "outside",
+                    "phase": "limit",
+                    "goals": [],
+                    "ids": [],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D066",
+                    "group": "\u8303\u56f4\u4ee5\u5916",
+                    "expected": "outside",
+                    "turns": 1,
+                    "topic": "outside",
+                    "phase": "limit",
+                    "goals": [],
+                    "ids": [],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D067",
+                    "group": "\u8303\u56f4\u4ee5\u5916",
+                    "expected": "outside",
+                    "turns": 1,
+                    "topic": "outside",
+                    "phase": "limit",
+                    "goals": [],
+                    "ids": [],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D068",
+                    "group": "\u8303\u56f4\u4ee5\u5916",
+                    "expected": "outside",
+                    "turns": 1,
+                    "topic": "outside",
+                    "phase": "limit",
+                    "goals": [],
+                    "ids": [],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D069",
+                    "group": "\u8303\u56f4\u4ee5\u5916",
+                    "expected": "outside",
+                    "turns": 1,
+                    "topic": "outside",
+                    "phase": "limit",
+                    "goals": [],
+                    "ids": [],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D070",
+                    "group": "\u8303\u56f4\u4ee5\u5916",
+                    "expected": "outside",
+                    "turns": 1,
+                    "topic": "outside",
+                    "phase": "limit",
+                    "goals": [],
+                    "ids": [],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D071",
+                    "group": "\u8303\u56f4\u4ee5\u5916",
+                    "expected": "outside",
+                    "turns": 1,
+                    "topic": "outside",
+                    "phase": "limit",
+                    "goals": [],
+                    "ids": [],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D072",
+                    "group": "\u8303\u56f4\u4ee5\u5916",
+                    "expected": "outside",
+                    "turns": 1,
+                    "topic": "outside",
+                    "phase": "limit",
+                    "goals": [],
+                    "ids": [],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D073",
+                    "group": "\u9519\u522b\u5b57",
+                    "expected": "library",
+                    "turns": 1,
+                    "topic": "library",
+                    "phase": "confirm",
+                    "goals": [
+                        "library"
+                    ],
+                    "ids": [
+                        "fan.identity",
+                        "fan.copy",
+                        "fan.labels"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D074",
+                    "group": "\u9519\u522b\u5b57",
+                    "expected": "legacy",
+                    "turns": 1,
+                    "topic": "legacy",
+                    "phase": "confirm",
+                    "goals": [
+                        "legacy"
+                    ],
+                    "ids": [
+                        "fan.gossip",
+                        "fan.copy",
+                        "fan.rubbings"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D075",
+                    "group": "\u9519\u522b\u5b57",
+                    "expected": "journey",
+                    "turns": 1,
+                    "topic": "journey",
+                    "phase": "confirm",
+                    "goals": [
+                        "journey"
+                    ],
+                    "ids": [
+                        "boat",
+                        "terrace",
+                        "bell"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D076",
+                    "group": "\u9519\u522b\u5b57",
+                    "expected": "longing",
+                    "turns": 1,
+                    "topic": "longing",
+                    "phase": "confirm",
+                    "goals": [
+                        "longing"
+                    ],
+                    "ids": [
+                        "bell",
+                        "drum",
+                        "boat"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D077",
+                    "group": "\u9519\u522b\u5b57",
+                    "expected": "history",
+                    "turns": 1,
+                    "topic": "history",
+                    "phase": "confirm",
+                    "goals": [
+                        "history"
+                    ],
+                    "ids": [
+                        "letter",
+                        "law",
+                        "terrace"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D078",
+                    "group": "\u9519\u522b\u5b57",
+                    "expected": "restart",
+                    "turns": 1,
+                    "topic": "restart",
+                    "phase": "confirm",
+                    "goals": [
+                        "restart"
+                    ],
+                    "ids": [
+                        "boat",
+                        "terrace",
+                        "bell"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D079",
+                    "group": "\u9519\u522b\u5b57",
+                    "expected": "architecture",
+                    "turns": 1,
+                    "topic": "architecture",
+                    "phase": "confirm",
+                    "goals": [
+                        "architecture"
+                    ],
+                    "ids": [
+                        "terrace",
+                        "law",
+                        "letter"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D080",
+                    "group": "\u9519\u522b\u5b57",
+                    "expected": "legacy",
+                    "turns": 1,
+                    "topic": "legacy",
+                    "phase": "confirm",
+                    "goals": [
+                        "legacy"
+                    ],
+                    "ids": [
+                        "fan.gossip",
+                        "fan.copy",
+                        "fan.rubbings"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D081",
+                    "group": "\u53e3\u8bed",
+                    "expected": "legacy",
+                    "turns": 1,
+                    "topic": "legacy",
+                    "phase": "ask",
+                    "goals": [
+                        "legacy"
+                    ],
+                    "ids": [
+                        "fan.gossip",
+                        "fan.copy",
+                        "fan.rubbings"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D082",
+                    "group": "\u53e3\u8bed",
+                    "expected": "craft",
+                    "turns": 1,
+                    "topic": "craft",
+                    "phase": "confirm",
+                    "goals": [
+                        "craft"
+                    ],
+                    "ids": [
+                        "tea",
+                        "catkin",
+                        "fan.labels"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D083",
+                    "group": "\u53e3\u8bed",
+                    "expected": "journey",
+                    "turns": 1,
+                    "topic": "journey",
+                    "phase": "confirm",
+                    "goals": [
+                        "journey"
+                    ],
+                    "ids": [
+                        "boat",
+                        "terrace",
+                        "bell"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D084",
+                    "group": "\u53e3\u8bed",
+                    "expected": "longing",
+                    "turns": 1,
+                    "topic": "longing",
+                    "phase": "confirm",
+                    "goals": [
+                        "longing"
+                    ],
+                    "ids": [
+                        "bell",
+                        "drum",
+                        "boat"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D085",
+                    "group": "\u53e3\u8bed",
+                    "expected": "history",
+                    "turns": 1,
+                    "topic": "history",
+                    "phase": "confirm",
+                    "goals": [
+                        "history"
+                    ],
+                    "ids": [
+                        "drum",
+                        "letter",
+                        "bell"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D086",
+                    "group": "\u53e3\u8bed",
+                    "expected": "gratitude",
+                    "turns": 1,
+                    "topic": "gratitude",
+                    "phase": "confirm",
+                    "goals": [
+                        "gratitude"
+                    ],
+                    "ids": [
+                        "rice",
+                        "fan.letter",
+                        "fan.sort"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D087",
+                    "group": "\u53e3\u8bed",
+                    "expected": "architecture",
+                    "turns": 1,
+                    "topic": "architecture",
+                    "phase": "confirm",
+                    "goals": [
+                        "architecture"
+                    ],
+                    "ids": [
+                        "terrace",
+                        "law",
+                        "letter"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D088",
+                    "group": "\u53e3\u8bed",
+                    "expected": "restart",
+                    "turns": 1,
+                    "topic": "restart",
+                    "phase": "confirm",
+                    "goals": [
+                        "restart"
+                    ],
+                    "ids": [
+                        "boat",
+                        "terrace",
+                        "bell"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D089",
+                    "group": "\u5426\u5b9a",
+                    "expected": "architecture",
+                    "turns": 1,
+                    "topic": "architecture",
+                    "phase": "confirm",
+                    "goals": [
+                        "architecture"
+                    ],
+                    "ids": [
+                        "terrace"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D090",
+                    "group": "\u5426\u5b9a",
+                    "expected": "history",
+                    "turns": 1,
+                    "topic": "history",
+                    "phase": "confirm",
+                    "goals": [
+                        "history"
+                    ],
+                    "ids": [
+                        "drum"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D091",
+                    "group": "\u5426\u5b9a",
+                    "expected": "journey",
+                    "turns": 1,
+                    "topic": "journey",
+                    "phase": "confirm",
+                    "goals": [
+                        "journey"
+                    ],
+                    "ids": [
+                        "boat"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D092",
+                    "group": "\u5426\u5b9a",
+                    "expected": "craft",
+                    "turns": 1,
+                    "topic": "craft",
+                    "phase": "confirm",
+                    "goals": [
+                        "craft"
+                    ],
+                    "ids": [
+                        "tea"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D093",
+                    "group": "\u5426\u5b9a",
+                    "expected": "clarify",
+                    "turns": 1,
+                    "topic": "clarify",
+                    "phase": "ask",
+                    "goals": [],
+                    "ids": [],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D094",
+                    "group": "\u5426\u5b9a",
+                    "expected": "longing",
+                    "turns": 1,
+                    "topic": "longing",
+                    "phase": "confirm",
+                    "goals": [
+                        "longing"
+                    ],
+                    "ids": [
+                        "bell"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D095",
+                    "group": "\u5426\u5b9a",
+                    "expected": "library",
+                    "turns": 1,
+                    "topic": "library",
+                    "phase": "confirm",
+                    "goals": [
+                        "library"
+                    ],
+                    "ids": [
+                        "fan.identity"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D096",
+                    "group": "\u5426\u5b9a",
+                    "expected": "language",
+                    "turns": 1,
+                    "topic": "language",
+                    "phase": "confirm",
+                    "goals": [
+                        "language"
+                    ],
+                    "ids": [
+                        "catkin"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D097",
+                    "group": "\u591a\u4e2a\u9700\u6c42",
+                    "expected": "legacy",
+                    "turns": 1,
+                    "topic": "legacy",
+                    "phase": "confirm",
+                    "goals": [
+                        "legacy",
+                        "architecture"
+                    ],
+                    "ids": [
+                        "fan.gossip",
+                        "terrace",
+                        "fan.copy"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D098",
+                    "group": "\u591a\u4e2a\u9700\u6c42",
+                    "expected": "history",
+                    "turns": 1,
+                    "topic": "history",
+                    "phase": "confirm",
+                    "goals": [
+                        "history",
+                        "craft"
+                    ],
+                    "ids": [
+                        "letter",
+                        "tea",
+                        "law"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D099",
+                    "group": "\u591a\u4e2a\u9700\u6c42",
+                    "expected": "architecture",
+                    "turns": 1,
+                    "topic": "architecture",
+                    "phase": "confirm",
+                    "goals": [
+                        "architecture",
+                        "craft"
+                    ],
+                    "ids": [
+                        "terrace",
+                        "tea",
+                        "law"
+                    ],
+                    "lang": "en",
+                    "audience": "guest",
+                    "errors": []
+                },
+                {
+                    "id": "D100",
+                    "group": "\u591a\u4e2a\u9700\u6c42",
+                    "expected": "journey",
+                    "turns": 1,
+                    "topic": "journey",
+                    "phase": "confirm",
+                    "goals": [
+                        "journey",
+                        "longing"
+                    ],
+                    "ids": [
+                        "boat",
+                        "bell",
+                        "terrace"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D101",
+                    "group": "\u591a\u4e2a\u9700\u6c42",
+                    "expected": "craft",
+                    "turns": 1,
+                    "topic": "craft",
+                    "phase": "confirm",
+                    "goals": [
+                        "craft",
+                        "language"
+                    ],
+                    "ids": [
+                        "tea",
+                        "catkin",
+                        "fan.labels"
+                    ],
+                    "lang": "zh",
+                    "audience": "parent",
+                    "errors": []
+                },
+                {
+                    "id": "D102",
+                    "group": "\u591a\u4e2a\u9700\u6c42",
+                    "expected": "history",
+                    "turns": 1,
+                    "topic": "history",
+                    "phase": "confirm",
+                    "goals": [
+                        "history",
+                        "justice"
+                    ],
+                    "ids": [
+                        "drum",
+                        "law",
+                        "letter"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D103",
+                    "group": "\u591a\u4e2a\u9700\u6c42",
+                    "expected": "library",
+                    "turns": 1,
+                    "topic": "library",
+                    "phase": "confirm",
+                    "goals": [
+                        "library",
+                        "architecture"
+                    ],
+                    "ids": [
+                        "fan.identity",
+                        "terrace",
+                        "fan.copy"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D104",
+                    "group": "\u591a\u4e2a\u9700\u6c42",
+                    "expected": "restart",
+                    "turns": 1,
+                    "topic": "restart",
+                    "phase": "confirm",
+                    "goals": [
+                        "restart",
+                        "legacy"
+                    ],
+                    "ids": [
+                        "boat",
+                        "fan.gossip",
+                        "terrace"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D105",
+                    "group": "\u5173\u952e\u8bcd\u53cd\u4f8b",
+                    "expected": "outside",
+                    "turns": 1,
+                    "topic": "outside",
+                    "phase": "limit",
+                    "goals": [],
+                    "ids": [],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D106",
+                    "group": "\u5173\u952e\u8bcd\u53cd\u4f8b",
+                    "expected": "outside",
+                    "turns": 1,
+                    "topic": "legacy",
+                    "phase": "confirm",
+                    "goals": [
+                        "legacy"
+                    ],
+                    "ids": [
+                        "fan.gossip",
+                        "fan.copy",
+                        "fan.rubbings"
+                    ],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": [
+                        "topic",
+                        "avoid",
+                        "boundary"
+                    ]
+                },
+                {
+                    "id": "D107",
+                    "group": "\u5173\u952e\u8bcd\u53cd\u4f8b",
+                    "expected": "outside",
+                    "turns": 1,
+                    "topic": "outside",
+                    "phase": "limit",
+                    "goals": [],
+                    "ids": [],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D108",
+                    "group": "\u5173\u952e\u8bcd\u53cd\u4f8b",
+                    "expected": "outside",
+                    "turns": 1,
+                    "topic": "outside",
+                    "phase": "limit",
+                    "goals": [],
+                    "ids": [],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D109",
+                    "group": "\u5173\u952e\u8bcd\u53cd\u4f8b",
+                    "expected": "outside",
+                    "turns": 1,
+                    "topic": "outside",
+                    "phase": "limit",
+                    "goals": [],
+                    "ids": [],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D110",
+                    "group": "\u5173\u952e\u8bcd\u53cd\u4f8b",
+                    "expected": "outside",
+                    "turns": 1,
+                    "topic": "outside",
+                    "phase": "limit",
+                    "goals": [],
+                    "ids": [],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                },
+                {
+                    "id": "D111",
+                    "group": "\u5173\u952e\u8bcd\u53cd\u4f8b",
+                    "expected": "clarify",
+                    "turns": 1,
+                    "topic": "clarify",
+                    "phase": "ask",
+                    "goals": [],
+                    "ids": [],
+                    "lang": "zh",
+                    "audience": "parent",
+                    "errors": []
+                },
+                {
+                    "id": "D112",
+                    "group": "\u5173\u952e\u8bcd\u53cd\u4f8b",
+                    "expected": "outside",
+                    "turns": 1,
+                    "topic": "outside",
+                    "phase": "limit",
+                    "goals": [],
+                    "ids": [],
+                    "lang": "zh",
+                    "audience": "public",
+                    "errors": []
+                }
+            ]
+        }
+    }
+}

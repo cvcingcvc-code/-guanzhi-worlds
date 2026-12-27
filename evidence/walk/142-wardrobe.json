@@ -1,0 +1,392 @@
+{
+  "test": "web/walk/tests/people.mjs, directions.mjs, broom.mjs",
+  "camera": "Chromium, SwiftShader, 960x674 and 390x844. Fixed view, frame and resident. The shadow is included in the browser poses and excluded from meshChecks.",
+  "contact": "Bounding sphere to pole incl. 24mm radius, m. 180 cycle positions x 11 poses.",
+  "clearance": {
+    "shawl": 0.08535175667699041,
+    "cap": 0.07576249141345551,
+    "bound": 0.22738613657880893,
+    "nodes": 270.0
+  },
+  "browser": {
+    "river": {
+      "arrival": {
+        "level": 1,
+        "drawsPerVisiblePass": 2,
+        "old": 1576,
+        "new": 1576,
+        "same_jpeg": true
+      },
+      "road": {
+        "level": 1,
+        "drawsPerVisiblePass": 2,
+        "old": 1576,
+        "new": 1576,
+        "same_jpeg": true
+      },
+      "parcel": {
+        "level": 2,
+        "drawsPerVisiblePass": 2,
+        "old": 9762,
+        "new": 9762,
+        "same_jpeg": false
+      },
+      "portrait": {
+        "level": 2,
+        "drawsPerVisiblePass": 2,
+        "old": 9762,
+        "new": 9762,
+        "same_jpeg": false
+      },
+      "work": {
+        "level": 2,
+        "drawsPerVisiblePass": 2,
+        "old": 9762,
+        "new": 9762,
+        "same_jpeg": false
+      },
+      "whole": {
+        "level": 2,
+        "drawsPerVisiblePass": 2,
+        "old": 9762,
+        "new": 9762,
+        "same_jpeg": false
+      },
+      "profile": {
+        "level": 2,
+        "drawsPerVisiblePass": 2,
+        "old": 9762,
+        "new": 9762,
+        "same_jpeg": false
+      },
+      "canopy": {
+        "level": 2,
+        "drawsPerVisiblePass": 2,
+        "old": 9762,
+        "new": 9762,
+        "same_jpeg": true
+      },
+      "climb": {
+        "level": 2,
+        "drawsPerVisiblePass": 2,
+        "old": 9762,
+        "new": 9762,
+        "same_jpeg": false
+      },
+      "lookout": {
+        "level": 2,
+        "drawsPerVisiblePass": 2,
+        "old": 9762,
+        "new": 9762,
+        "same_jpeg": false
+      },
+      "toes": {
+        "level": 2,
+        "drawsPerVisiblePass": 2,
+        "old": 9762,
+        "new": 9762,
+        "same_jpeg": false
+      },
+      "bank": {
+        "level": 2,
+        "drawsPerVisiblePass": 2,
+        "old": 9762,
+        "new": 9762,
+        "same_jpeg": false
+      },
+      "across": {
+        "level": 2,
+        "drawsPerVisiblePass": 2,
+        "old": 9762,
+        "new": 9762,
+        "same_jpeg": false
+      },
+      "fromWest": {
+        "level": 1,
+        "drawsPerVisiblePass": 2,
+        "old": 1576,
+        "new": 1576,
+        "same_jpeg": true
+      },
+      "behind": {
+        "level": 0,
+        "drawsPerVisiblePass": 0,
+        "old": 0,
+        "new": 0,
+        "same_jpeg": true
+      },
+      "far": {
+        "level": 1,
+        "drawsPerVisiblePass": 2,
+        "old": 1576,
+        "new": 1576,
+        "same_jpeg": true
+      },
+      "distant": {
+        "level": 0,
+        "drawsPerVisiblePass": 0,
+        "old": 0,
+        "new": 0,
+        "same_jpeg": true
+      }
+    },
+    "snow": {
+      "arrival": {
+        "level": 1,
+        "drawsPerVisiblePass": 2,
+        "old": 1586,
+        "new": 1586,
+        "same_jpeg": true
+      },
+      "whole": {
+        "level": 2,
+        "drawsPerVisiblePass": 2,
+        "old": 8130,
+        "new": 8122,
+        "same_jpeg": false
+      },
+      "portrait": {
+        "level": 2,
+        "drawsPerVisiblePass": 2,
+        "old": 8130,
+        "new": 8122,
+        "same_jpeg": false
+      },
+      "profile": {
+        "level": 2,
+        "drawsPerVisiblePass": 2,
+        "old": 8130,
+        "new": 8122,
+        "same_jpeg": false
+      },
+      "hands": {
+        "level": 2,
+        "drawsPerVisiblePass": 2,
+        "old": 8130,
+        "new": 8122,
+        "same_jpeg": false
+      },
+      "ground": {
+        "level": 2,
+        "drawsPerVisiblePass": 2,
+        "old": 8130,
+        "new": 8122,
+        "same_jpeg": true
+      },
+      "reverse": {
+        "level": 2,
+        "drawsPerVisiblePass": 2,
+        "old": 8130,
+        "new": 8122,
+        "same_jpeg": true
+      },
+      "behind": {
+        "level": 0,
+        "drawsPerVisiblePass": 0,
+        "old": 0,
+        "new": 0,
+        "same_jpeg": true
+      },
+      "far": {
+        "level": 1,
+        "drawsPerVisiblePass": 2,
+        "old": 1586,
+        "new": 1586,
+        "same_jpeg": true
+      },
+      "distant": {
+        "level": 0,
+        "drawsPerVisiblePass": 0,
+        "old": 0,
+        "new": 0,
+        "same_jpeg": true
+      },
+      "working": {
+        "level": 2,
+        "drawsPerVisiblePass": 2,
+        "old": 8130,
+        "new": 8122,
+        "same_jpeg": false
+      },
+      "walking": {
+        "level": 2,
+        "drawsPerVisiblePass": 2,
+        "old": 8130,
+        "new": 8122,
+        "same_jpeg": false
+      },
+      "resting": {
+        "level": 2,
+        "drawsPerVisiblePass": 2,
+        "old": 8130,
+        "new": 8122,
+        "same_jpeg": false
+      },
+      "back": {
+        "level": 2,
+        "drawsPerVisiblePass": 2,
+        "old": 8130,
+        "new": 8122,
+        "same_jpeg": false
+      }
+    },
+    "rphone": {
+      "portrait": {
+        "level": 2,
+        "drawsPerVisiblePass": 2,
+        "old": 9762,
+        "new": 9762,
+        "same_jpeg": false
+      },
+      "work": {
+        "level": 2,
+        "drawsPerVisiblePass": 2,
+        "old": 9762,
+        "new": 9762,
+        "same_jpeg": false
+      },
+      "whole": {
+        "level": 2,
+        "drawsPerVisiblePass": 2,
+        "old": 9762,
+        "new": 9762,
+        "same_jpeg": false
+      },
+      "parcel": {
+        "level": 2,
+        "drawsPerVisiblePass": 2,
+        "old": 9762,
+        "new": 9762,
+        "same_jpeg": false
+      },
+      "climb": {
+        "level": 2,
+        "drawsPerVisiblePass": 2,
+        "old": 9762,
+        "new": 9762,
+        "same_jpeg": false
+      },
+      "far": {
+        "level": 1,
+        "drawsPerVisiblePass": 2,
+        "old": 1576,
+        "new": 1576,
+        "same_jpeg": true
+      }
+    },
+    "sphone": {
+      "portrait": {
+        "level": 2,
+        "drawsPerVisiblePass": 2,
+        "old": 8130,
+        "new": 8122,
+        "same_jpeg": false
+      },
+      "working": {
+        "level": 2,
+        "drawsPerVisiblePass": 2,
+        "old": 8130,
+        "new": 8122,
+        "same_jpeg": false
+      },
+      "whole": {
+        "level": 2,
+        "drawsPerVisiblePass": 2,
+        "old": 8130,
+        "new": 8122,
+        "same_jpeg": false
+      },
+      "resting": {
+        "level": 2,
+        "drawsPerVisiblePass": 2,
+        "old": 8130,
+        "new": 8122,
+        "same_jpeg": false
+      },
+      "walking": {
+        "level": 2,
+        "drawsPerVisiblePass": 2,
+        "old": 8130,
+        "new": 8122,
+        "same_jpeg": false
+      },
+      "far": {
+        "level": 1,
+        "drawsPerVisiblePass": 2,
+        "old": 1586,
+        "new": 1586,
+        "same_jpeg": true
+      }
+    }
+  },
+  "meshChecks": {
+    "before": [
+      {
+        "land": "river",
+        "near": true,
+        "count": 50,
+        "changed": 2,
+        "vertices": 15942,
+        "triangles": 9600
+      },
+      {
+        "land": "river",
+        "near": false,
+        "count": 50,
+        "changed": 2,
+        "vertices": 2884,
+        "triangles": 1414
+      },
+      {
+        "land": "snow",
+        "near": true,
+        "count": 50,
+        "changed": 2,
+        "vertices": 12202,
+        "triangles": 7968
+      },
+      {
+        "land": "snow",
+        "near": false,
+        "count": 50,
+        "changed": 2,
+        "vertices": 2860,
+        "triangles": 1424
+      }
+    ],
+    "after": [
+      {
+        "land": "river",
+        "near": true,
+        "count": 50,
+        "changed": 2,
+        "vertices": 15942,
+        "triangles": 9600
+      },
+      {
+        "land": "river",
+        "near": false,
+        "count": 50,
+        "changed": 2,
+        "vertices": 2884,
+        "triangles": 1414
+      },
+      {
+        "land": "snow",
+        "near": true,
+        "count": 50,
+        "changed": 2,
+        "vertices": 12184,
+        "triangles": 7960
+      },
+      {
+        "land": "snow",
+        "near": false,
+        "count": 50,
+        "changed": 2,
+        "vertices": 2860,
+        "triangles": 1424
+      }
+    ]
+  }
+}

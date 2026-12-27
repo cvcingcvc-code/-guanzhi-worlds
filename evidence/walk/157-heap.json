@@ -1,0 +1,624 @@
+{
+    "instrumented": true,
+    "test": "Local V8 aggregates, self_size, no raw strings or snapshots.",
+    "samples": [
+        {
+            "i": 2,
+            "totals": {
+                "synthetic": {
+                    "n": 32,
+                    "bytes": 0
+                },
+                "native": {
+                    "n": 42171,
+                    "bytes": 25668396
+                },
+                "string": {
+                    "n": 41126,
+                    "bytes": 1283476
+                },
+                "object shape": {
+                    "n": 8974,
+                    "bytes": 525400
+                },
+                "code": {
+                    "n": 44015,
+                    "bytes": 4904036
+                },
+                "array": {
+                    "n": 5754,
+                    "bytes": 707272
+                },
+                "number": {
+                    "n": 26786,
+                    "bytes": 180492
+                },
+                "symbol": {
+                    "n": 65,
+                    "bytes": 160
+                },
+                "object": {
+                    "n": 23266,
+                    "bytes": 674192
+                },
+                "closure": {
+                    "n": 8374,
+                    "bytes": 245620
+                },
+                "concatenated string": {
+                    "n": 646,
+                    "bytes": 12920
+                },
+                "regexp": {
+                    "n": 7,
+                    "bytes": 168
+                }
+            },
+            "groups": {
+                "scope": {
+                    "n": 1800,
+                    "bytes": 102160
+                },
+                "other-code": {
+                    "n": 24507,
+                    "bytes": 1205912
+                },
+                "feedback": {
+                    "n": 7048,
+                    "bytes": 342040
+                },
+                "compiled": {
+                    "n": 5074,
+                    "bytes": 2688200
+                },
+                "bytecode": {
+                    "n": 5586,
+                    "bytes": 565724
+                },
+                "gpu": {
+                    "n": 1196,
+                    "bytes": 106984
+                },
+                "dom": {
+                    "n": 446,
+                    "bytes": 43168
+                },
+                "typed": {
+                    "n": 1002,
+                    "bytes": 55104
+                },
+                "state": {
+                    "n": 704,
+                    "bytes": 27172
+                },
+                "backing": {
+                    "n": 1196,
+                    "bytes": 20555376
+                },
+                "sets": {
+                    "n": 161,
+                    "bytes": 2720
+                },
+                "events": {
+                    "n": 273,
+                    "bytes": 8544
+                }
+            }
+        },
+        {
+            "i": 8,
+            "totals": {
+                "synthetic": {
+                    "n": 32,
+                    "bytes": 0
+                },
+                "native": {
+                    "n": 43136,
+                    "bytes": 25704420
+                },
+                "string": {
+                    "n": 41346,
+                    "bytes": 1283528
+                },
+                "object shape": {
+                    "n": 9038,
+                    "bytes": 528244
+                },
+                "code": {
+                    "n": 46567,
+                    "bytes": 5718136
+                },
+                "array": {
+                    "n": 6223,
+                    "bytes": 792664
+                },
+                "number": {
+                    "n": 27006,
+                    "bytes": 181992
+                },
+                "symbol": {
+                    "n": 65,
+                    "bytes": 160
+                },
+                "object": {
+                    "n": 24237,
+                    "bytes": 693492
+                },
+                "closure": {
+                    "n": 8374,
+                    "bytes": 245620
+                },
+                "concatenated string": {
+                    "n": 646,
+                    "bytes": 12920
+                },
+                "regexp": {
+                    "n": 7,
+                    "bytes": 168
+                }
+            },
+            "groups": {
+                "scope": {
+                    "n": 1805,
+                    "bytes": 102388
+                },
+                "other-code": {
+                    "n": 26438,
+                    "bytes": 1421988
+                },
+                "feedback": {
+                    "n": 7198,
+                    "bytes": 362848
+                },
+                "compiled": {
+                    "n": 5534,
+                    "bytes": 3263864
+                },
+                "bytecode": {
+                    "n": 5592,
+                    "bytes": 567048
+                },
+                "typed": {
+                    "n": 970,
+                    "bytes": 53312
+                },
+                "state": {
+                    "n": 704,
+                    "bytes": 27172
+                },
+                "backing": {
+                    "n": 1228,
+                    "bytes": 20557792
+                },
+                "gpu": {
+                    "n": 1263,
+                    "bytes": 113056
+                },
+                "sets": {
+                    "n": 181,
+                    "bytes": 3040
+                },
+                "dom": {
+                    "n": 446,
+                    "bytes": 43168
+                },
+                "events": {
+                    "n": 273,
+                    "bytes": 8544
+                }
+            }
+        },
+        {
+            "i": 16,
+            "totals": {
+                "synthetic": {
+                    "n": 32,
+                    "bytes": 0
+                },
+                "native": {
+                    "n": 43559,
+                    "bytes": 25712756
+                },
+                "string": {
+                    "n": 41339,
+                    "bytes": 1283560
+                },
+                "object shape": {
+                    "n": 9083,
+                    "bytes": 529820
+                },
+                "code": {
+                    "n": 47657,
+                    "bytes": 6038696
+                },
+                "array": {
+                    "n": 6150,
+                    "bytes": 819236
+                },
+                "number": {
+                    "n": 26999,
+                    "bytes": 181656
+                },
+                "symbol": {
+                    "n": 65,
+                    "bytes": 160
+                },
+                "object": {
+                    "n": 23770,
+                    "bytes": 681992
+                },
+                "closure": {
+                    "n": 8374,
+                    "bytes": 245620
+                },
+                "concatenated string": {
+                    "n": 646,
+                    "bytes": 12920
+                },
+                "regexp": {
+                    "n": 7,
+                    "bytes": 168
+                }
+            },
+            "groups": {
+                "scope": {
+                    "n": 1805,
+                    "bytes": 102388
+                },
+                "other-code": {
+                    "n": 27307,
+                    "bytes": 1506348
+                },
+                "feedback": {
+                    "n": 7243,
+                    "bytes": 368392
+                },
+                "compiled": {
+                    "n": 5710,
+                    "bytes": 3494520
+                },
+                "bytecode": {
+                    "n": 5592,
+                    "bytes": 567048
+                },
+                "state": {
+                    "n": 704,
+                    "bytes": 27172
+                },
+                "gpu": {
+                    "n": 1189,
+                    "bytes": 106400
+                },
+                "typed": {
+                    "n": 1010,
+                    "bytes": 55552
+                },
+                "backing": {
+                    "n": 1188,
+                    "bytes": 20554772
+                },
+                "sets": {
+                    "n": 159,
+                    "bytes": 2688
+                },
+                "dom": {
+                    "n": 446,
+                    "bytes": 43168
+                },
+                "events": {
+                    "n": 273,
+                    "bytes": 8544
+                }
+            }
+        },
+        {
+            "i": 24,
+            "totals": {
+                "synthetic": {
+                    "n": 32,
+                    "bytes": 0
+                },
+                "native": {
+                    "n": 44146,
+                    "bytes": 25544472
+                },
+                "string": {
+                    "n": 40929,
+                    "bytes": 1274340
+                },
+                "object shape": {
+                    "n": 9112,
+                    "bytes": 531296
+                },
+                "code": {
+                    "n": 48195,
+                    "bytes": 6422788
+                },
+                "array": {
+                    "n": 6129,
+                    "bytes": 888908
+                },
+                "number": {
+                    "n": 26631,
+                    "bytes": 178020
+                },
+                "symbol": {
+                    "n": 65,
+                    "bytes": 160
+                },
+                "object": {
+                    "n": 23425,
+                    "bytes": 665652
+                },
+                "closure": {
+                    "n": 8325,
+                    "bytes": 244060
+                },
+                "concatenated string": {
+                    "n": 639,
+                    "bytes": 12780
+                },
+                "regexp": {
+                    "n": 7,
+                    "bytes": 168
+                }
+            },
+            "groups": {
+                "scope": {
+                    "n": 1805,
+                    "bytes": 102388
+                },
+                "other-code": {
+                    "n": 27718,
+                    "bytes": 1618168
+                },
+                "feedback": {
+                    "n": 7252,
+                    "bytes": 369472
+                },
+                "compiled": {
+                    "n": 5828,
+                    "bytes": 3765712
+                },
+                "bytecode": {
+                    "n": 5592,
+                    "bytes": 567048
+                },
+                "typed": {
+                    "n": 874,
+                    "bytes": 47936
+                },
+                "sets": {
+                    "n": 185,
+                    "bytes": 3104
+                },
+                "dom": {
+                    "n": 446,
+                    "bytes": 43168
+                },
+                "state": {
+                    "n": 680,
+                    "bytes": 26376
+                },
+                "backing": {
+                    "n": 1180,
+                    "bytes": 20275456
+                },
+                "gpu": {
+                    "n": 1146,
+                    "bytes": 103576
+                },
+                "events": {
+                    "n": 273,
+                    "bytes": 8544
+                }
+            }
+        },
+        {
+            "i": 32,
+            "totals": {
+                "synthetic": {
+                    "n": 32,
+                    "bytes": 0
+                },
+                "native": {
+                    "n": 44134,
+                    "bytes": 25827689
+                },
+                "string": {
+                    "n": 41050,
+                    "bytes": 1276100
+                },
+                "object shape": {
+                    "n": 9116,
+                    "bytes": 531272
+                },
+                "code": {
+                    "n": 47546,
+                    "bytes": 6393724
+                },
+                "array": {
+                    "n": 5943,
+                    "bytes": 893984
+                },
+                "number": {
+                    "n": 26878,
+                    "bytes": 180264
+                },
+                "symbol": {
+                    "n": 65,
+                    "bytes": 160
+                },
+                "object": {
+                    "n": 22805,
+                    "bytes": 657320
+                },
+                "closure": {
+                    "n": 8374,
+                    "bytes": 245620
+                },
+                "concatenated string": {
+                    "n": 646,
+                    "bytes": 12920
+                },
+                "regexp": {
+                    "n": 7,
+                    "bytes": 168
+                }
+            },
+            "groups": {
+                "scope": {
+                    "n": 1791,
+                    "bytes": 101804
+                },
+                "other-code": {
+                    "n": 27380,
+                    "bytes": 1604732
+                },
+                "feedback": {
+                    "n": 7094,
+                    "bytes": 362564
+                },
+                "compiled": {
+                    "n": 5892,
+                    "bytes": 3796368
+                },
+                "bytecode": {
+                    "n": 5389,
+                    "bytes": 528256
+                },
+                "typed": {
+                    "n": 1050,
+                    "bytes": 57792
+                },
+                "sets": {
+                    "n": 135,
+                    "bytes": 2304
+                },
+                "dom": {
+                    "n": 446,
+                    "bytes": 43168
+                },
+                "state": {
+                    "n": 704,
+                    "bytes": 27172
+                },
+                "backing": {
+                    "n": 1144,
+                    "bytes": 20551612
+                },
+                "gpu": {
+                    "n": 1037,
+                    "bytes": 92272
+                },
+                "events": {
+                    "n": 273,
+                    "bytes": 8544
+                }
+            }
+        },
+        {
+            "i": 40,
+            "totals": {
+                "synthetic": {
+                    "n": 32,
+                    "bytes": 0
+                },
+                "native": {
+                    "n": 45251,
+                    "bytes": 25664861
+                },
+                "string": {
+                    "n": 40726,
+                    "bytes": 1274808
+                },
+                "object shape": {
+                    "n": 9112,
+                    "bytes": 531296
+                },
+                "code": {
+                    "n": 47960,
+                    "bytes": 6718112
+                },
+                "array": {
+                    "n": 6491,
+                    "bytes": 1047376
+                },
+                "number": {
+                    "n": 26578,
+                    "bytes": 178128
+                },
+                "symbol": {
+                    "n": 65,
+                    "bytes": 160
+                },
+                "object": {
+                    "n": 24438,
+                    "bytes": 690440
+                },
+                "closure": {
+                    "n": 8335,
+                    "bytes": 244380
+                },
+                "concatenated string": {
+                    "n": 647,
+                    "bytes": 12940
+                },
+                "regexp": {
+                    "n": 7,
+                    "bytes": 168
+                }
+            },
+            "groups": {
+                "scope": {
+                    "n": 1791,
+                    "bytes": 101804
+                },
+                "other-code": {
+                    "n": 27694,
+                    "bytes": 1710544
+                },
+                "feedback": {
+                    "n": 7094,
+                    "bytes": 362564
+                },
+                "compiled": {
+                    "n": 5992,
+                    "bytes": 4014944
+                },
+                "bytecode": {
+                    "n": 5389,
+                    "bytes": 528256
+                },
+                "typed": {
+                    "n": 858,
+                    "bytes": 47040
+                },
+                "state": {
+                    "n": 682,
+                    "bytes": 26504
+                },
+                "gpu": {
+                    "n": 1356,
+                    "bytes": 121816
+                },
+                "sets": {
+                    "n": 193,
+                    "bytes": 3232
+                },
+                "dom": {
+                    "n": 446,
+                    "bytes": 43168
+                },
+                "backing": {
+                    "n": 1196,
+                    "bytes": 20276664
+                },
+                "events": {
+                    "n": 273,
+                    "bytes": 8544
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,170 @@
+{
+  "platform": "Cloud Chromium, loopback, no real device. Four delays per run and two explicit HTTP 503 recoveries per fixed run. One fixture per scenario, repeated, not 18 independent user sessions.",
+  "original": "f990475",
+  "baseline": [
+    {
+      "width": 390,
+      "height": 844,
+      "resource": "/seal.svg",
+      "pass": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "resource": "/guide.js",
+      "pass": false
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "resource": "/seal.svg",
+      "pass": false
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "resource": "/guide.js",
+      "pass": false
+    }
+  ],
+  "final": [
+    [
+      {
+        "width": 390,
+        "height": 844,
+        "resource": "/seal.svg",
+        "pass": true
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "resource": "/guide.js",
+        "pass": true
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "resource": "/seal.svg",
+        "pass": true
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "resource": "/guide.js",
+        "pass": true
+      },
+      {
+        "width": 360,
+        "height": 740,
+        "resource": "guide.js",
+        "statuses": [
+          503,
+          200
+        ],
+        "pass": true
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "resource": "guide.js",
+        "statuses": [
+          503,
+          200
+        ],
+        "pass": true
+      }
+    ],
+    [
+      {
+        "width": 390,
+        "height": 844,
+        "resource": "/seal.svg",
+        "pass": true
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "resource": "/guide.js",
+        "pass": true
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "resource": "/seal.svg",
+        "pass": true
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "resource": "/guide.js",
+        "pass": true
+      },
+      {
+        "width": 360,
+        "height": 740,
+        "resource": "guide.js",
+        "statuses": [
+          503,
+          200
+        ],
+        "pass": true
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "resource": "guide.js",
+        "statuses": [
+          503,
+          200
+        ],
+        "pass": true
+      }
+    ],
+    [
+      {
+        "width": 390,
+        "height": 844,
+        "resource": "/seal.svg",
+        "pass": true
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "resource": "/guide.js",
+        "pass": true
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "resource": "/seal.svg",
+        "pass": true
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "resource": "/guide.js",
+        "pass": true
+      },
+      {
+        "width": 360,
+        "height": 740,
+        "resource": "guide.js",
+        "statuses": [
+          503,
+          200
+        ],
+        "pass": true
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "resource": "guide.js",
+        "statuses": [
+          503,
+          200
+        ],
+        "pass": true
+      }
+    ]
+  ]
+}

@@ -1,0 +1,102 @@
+{
+    "mode": "3d",
+    "features": {
+        "contract": "guanzhi.walk/1.1",
+        "sameOrigin": true,
+        "reportByDefault": false,
+        "commands": [
+            "open",
+            "walk",
+            "story",
+            "theme",
+            "route",
+            "pause",
+            "resume",
+            "present"
+        ],
+        "scenes": [
+            "river",
+            "snow"
+        ],
+        "places": [
+            "boat",
+            "tea",
+            "bell",
+            "canal",
+            "rice",
+            "law",
+            "drum",
+            "terrace",
+            "letter",
+            "catkin"
+        ],
+        "stories": [
+            "boat",
+            "tea",
+            "bell",
+            "canal",
+            "rice",
+            "law",
+            "drum",
+            "terrace",
+            "letter",
+            "catkin"
+        ],
+        "themes": [
+            "choice",
+            "listening",
+            "attention",
+            "care",
+            "common"
+        ],
+        "routes": [
+            "snow-bell",
+            "history",
+            "family"
+        ],
+        "lenses": [
+            "succession",
+            "effort",
+            "practice",
+            "gift",
+            "freedom"
+        ],
+        "briefLanguages": [
+            "zh",
+            "en"
+        ],
+        "gameLanguages": [
+            "zh"
+        ],
+        "audiences": [
+            "public",
+            "parent",
+            "school",
+            "guest",
+            "curator"
+        ],
+        "reporting": [
+            "off",
+            "completion",
+            "session"
+        ]
+    },
+    "payload": [
+        {
+            "ns": "guanzhi.walk.v1",
+            "type": "capabilities",
+            "contract": "guanzhi.walk/1.1"
+        },
+        {
+            "ns": "guanzhi.walk.v1",
+            "type": "available"
+        },
+        {
+            "ns": "guanzhi.walk.v1",
+            "type": "available"
+        }
+    ],
+    "samples": [],
+    "failures": [],
+    "errors": []
+}

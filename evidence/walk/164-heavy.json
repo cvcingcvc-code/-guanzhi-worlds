@@ -1,0 +1,151 @@
+{
+    "engine": "156.0.8078.79",
+    "method": "Local cold navigation, then preloaded introduction. Actual monotonic clock. Automated gestures. Two animation frames at milestones, not measured display latency. No speakers or participants.",
+    "track": "night",
+    "mode": "3d",
+    "touch": true,
+    "width": 390,
+    "height": 844,
+    "turn": "return",
+    "pace": false,
+    "capture": true,
+    "goal": 90,
+    "lines": [
+        {
+            "key": "aboard",
+            "section": "\u5148\u95ee\u81ea\u5df1",
+            "budget": 14,
+            "end": 22.393,
+            "spare": -8.393
+        },
+        {
+            "key": "door",
+            "section": "\u628a\u8239\u4ea4\u5230\u624b\u4e0a",
+            "budget": 33,
+            "end": 71.358,
+            "spare": -38.358
+        },
+        {
+            "key": "decision",
+            "section": "\u5230\u4e86\u95e8\u524d\uff0c\u505a\u4ec0\u4e48",
+            "budget": 51,
+            "end": 79.988,
+            "spare": -28.988
+        },
+        {
+            "key": "source",
+            "section": "\u628a\u4e66\u7ffb\u5f00",
+            "budget": 70,
+            "end": 96.269,
+            "spare": -26.269
+        },
+        {
+            "key": "bridge",
+            "section": "\u628a\u8bb0\u5fc6\u5e26\u5230\u4e0b\u4e00\u7ad9",
+            "budget": 90,
+            "end": 112.387,
+            "spare": -22.387
+        }
+    ],
+    "taps": [
+        {
+            "s": "#sheet [data-do=follow]",
+            "at": 0,
+            "accepted": 0.291
+        },
+        {
+            "s": "[data-do=night-cast]",
+            "at": 0.362,
+            "accepted": 2.296
+        },
+        {
+            "s": "#act",
+            "at": 29.764,
+            "accepted": 31.343
+        },
+        {
+            "s": "#act",
+            "at": 56.276,
+            "accepted": 58.668
+        },
+        {
+            "s": "#door-light",
+            "at": 62.203,
+            "accepted": 65.328
+        },
+        {
+            "s": "#act",
+            "at": 72.166,
+            "accepted": 72.871
+        },
+        {
+            "s": "button[data-turn=\"return\"]",
+            "at": 74.637,
+            "accepted": 74.783
+        },
+        {
+            "s": "#act",
+            "at": 81.681,
+            "accepted": 84.5
+        },
+        {
+            "s": ".night-comparison details summary",
+            "at": 84.586,
+            "accepted": 85.571
+        },
+        {
+            "s": "[data-thought=\"2\"]",
+            "at": 86.393,
+            "accepted": 86.532
+        },
+        {
+            "s": "#book",
+            "at": 88.94,
+            "accepted": 92.883
+        },
+        {
+            "s": ".journal-title .route-link",
+            "at": 92.883,
+            "accepted": 95.39
+        },
+        {
+            "s": "#sheet [data-do=follow]",
+            "at": 97.433,
+            "accepted": 97.556
+        },
+        {
+            "s": "#act",
+            "at": 108.18,
+            "accepted": 110.475
+        },
+        {
+            "s": "[data-do=audition]",
+            "at": 110.495,
+            "accepted": 111.347
+        }
+    ],
+    "pauses": [
+        {
+            "name": "rowing",
+            "start": 27.892,
+            "end": 28.739
+        },
+        {
+            "name": "choice",
+            "start": 73.735,
+            "end": 74.637
+        },
+        {
+            "name": "read",
+            "start": 85.642,
+            "end": 86.393
+        }
+    ],
+    "errors": [],
+    "load": 18.948,
+    "manual": {
+        "at": 25.358,
+        "end": 29.764
+    },
+    "within": false
+}

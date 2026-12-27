@@ -1,0 +1,571 @@
+{
+    "commit": "9623487eb4e833d2ad7adea89f74624c744305e0",
+    "environment": "Cloud Linux, Chromium SwiftShader, loopback, automated. Small-browser helper disables GPU where marked. Not human trials or real devices.",
+    "build": [
+        {
+            "command": "npm run check",
+            "exit": 0,
+            "log_sha256": "901aed77ea5e8f7f33f22356d6cbaab28a7080651ee9972e219a7ed03608df9c",
+            "end_utc": "2026-12-26T23:52:04+00:00"
+        },
+        {
+            "command": "npm run build",
+            "exit": 0,
+            "log_sha256": "a9eaf849c092a3009378a734235eee4e51302c3920b1ace1a9627cd391a1ceab",
+            "end_utc": "2026-12-26T23:52:08+00:00"
+        },
+        {
+            "command": "npm run build:walk",
+            "exit": 0,
+            "log_sha256": "bd336678a289f746a441792626f4781819af6e8327b70d881d621d87c0202f1e",
+            "end_utc": "2026-12-26T23:52:12+00:00"
+        }
+    ],
+    "regression": [
+        {
+            "command": "npm run test:walk",
+            "exit": 0,
+            "log_sha256": "f50fb8d51e3d476244d49b5128b7438924e1b19e643bb75ea51fd246e3c8c0cf",
+            "end_utc": "2026-12-26T23:57:00+00:00"
+        },
+        {
+            "command": "npm run test",
+            "exit": 0,
+            "log_sha256": "893a7769c1f86c8cc8c6c9b7eb299fab7085861a2ed64bf51e78de57a6be6d0f",
+            "end_utc": "2026-12-26T23:57:26+00:00"
+        }
+    ],
+    "cases": [
+        {
+            "command": "node walk/tests/mesh-frame.mjs",
+            "exit": 0,
+            "log_sha256": "e4c52dbbda7c21ecaa151def81056d6e18cb72316d0e0adcb904254fd76f62bb",
+            "end_utc": "2026-12-26T23:57:27+00:00"
+        },
+        {
+            "command": "node walk/tests/night-state.mjs",
+            "exit": 0,
+            "log_sha256": "f0df7c6d4490632ff3c3a95d419affffd20b06321be70783153471e53463cc9c",
+            "end_utc": "2026-12-26T23:57:28+00:00"
+        },
+        {
+            "command": "node walk/tests/route-state.mjs",
+            "exit": 0,
+            "log_sha256": "a3a2bf0d39cfa2d3712d6479608006866f81d1ea78d4ccdfba8b0b84d6e735f3",
+            "end_utc": "2026-12-26T23:57:28+00:00"
+        },
+        {
+            "command": "CHROMIUM=<chromium --disable-gpu> node walk/tests/recovery.mjs",
+            "exit": 0,
+            "log_sha256": "03dc3eb1f053d15f19a84a513d3b10375dbbe864f12e2d14d0ac0de8a04db3fd",
+            "end_utc": "2026-12-26T23:57:42+00:00"
+        },
+        {
+            "command": "SIZE=390x844 ANIMATE=1 FULL=1 CUSTOM=1 INTERRUPT=1 REFRESH=1 RETAKE=1 node walk/tests/night.mjs",
+            "exit": 0,
+            "log_sha256": "f9c93586d4653fc20378b28d8753f323d88f44db3fdae0566d80f0bf37205254",
+            "end_utc": "2026-12-26T23:59:06+00:00"
+        },
+        {
+            "command": "SIZE=1280x800 FULL=1 PATHS=return,roam node walk/tests/night.mjs",
+            "exit": 0,
+            "log_sha256": "689b58c36a4390ac7b4fd707e830ce5fcd614ba5bfb0d207086e9232d28b9c7b",
+            "end_utc": "2026-12-27T00:00:28+00:00"
+        },
+        {
+            "command": "CHROMIUM=<chromium --disable-gpu> SIZE=360x740 PLAY=map FULL=1 TABS=1 SWEEP='1920x1080 1440x900 1280x800 768x1024 430x932 393x852 390x844 375x812 360x740 844x390 568x320' node walk/tests/night.mjs",
+            "exit": 0,
+            "log_sha256": "c1df133224a3afab04add77bc9820e9befde337f7e1648a55988fe3f67916fff",
+            "end_utc": "2026-12-27T00:01:02+00:00"
+        },
+        {
+            "command": "node walk/tests/runtime.mjs",
+            "exit": 0,
+            "log_sha256": "7ee3725c1b45d4feb0716dd90b490a7963a4c12139383df40adefe433cd9d00d",
+            "end_utc": "2026-12-27T00:01:39+00:00"
+        },
+        {
+            "command": "PLAY=3d SIZES='390x844 1280x800' node walk/tests/host.mjs",
+            "exit": 0,
+            "log_sha256": "527879ae44f03130464c2ae9a230b785854f0e981911586fd26f403a9cdfa69b",
+            "end_utc": "2026-12-27T00:02:33+00:00"
+        },
+        {
+            "command": "SIZE=390x844 PRINT=1 RESUME=1 AUDIO=1 DEEP=1 node walk/tests/snow-bell.mjs",
+            "exit": 0,
+            "log_sha256": "3f1dd8a264dc89a47d9fed1fcaa89078172b2d70b3d231b0291d751548a04c7a",
+            "end_utc": "2026-12-27T00:03:05+00:00"
+        },
+        {
+            "command": "SIZE=390x844 node walk/tests/measure.mjs",
+            "exit": 0,
+            "log_sha256": "2da4628d28f474204ebf431eb45db158736923120ac7dd88d2b0dd86f5c93402",
+            "end_utc": "2026-12-27T00:03:25+00:00"
+        },
+        {
+            "command": "node walk/tests/explore.mjs",
+            "exit": 0,
+            "log_sha256": "505d8ac92d1f2d1a0baff8e5e585ca5fcf42e15ae6f8ddd649491cd7d2263605",
+            "end_utc": "2026-12-27T00:03:55+00:00"
+        },
+        {
+            "command": "node walk/tests/resident.mjs",
+            "exit": 0,
+            "log_sha256": "fdecb4863a9140fea4cce32a4a8efdcb4fc211dc32cb975bd21b6c928c0fe172",
+            "end_utc": "2026-12-27T00:03:56+00:00"
+        },
+        {
+            "command": "node walk/tests/greeting.mjs",
+            "exit": 0,
+            "log_sha256": "a727036bde5b5158c5650297a3ed5ca7d7a439ce408dff77d3ce3e2f03eaf335",
+            "end_utc": "2026-12-27T00:03:56+00:00"
+        },
+        {
+            "command": "LAND=snow node walk/tests/greeting.mjs",
+            "exit": 0,
+            "log_sha256": "9e45254b70c6b7891df28360c9e59cfbb35b63f46b488445f5bdb96272623a87",
+            "end_utc": "2026-12-27T00:03:57+00:00"
+        },
+        {
+            "command": "node walk/tests/broom.mjs",
+            "exit": 0,
+            "log_sha256": "4143b6686918b1d2da09d15eb5b813f75f1e6f3505064fca50b1cff3174542a4",
+            "end_utc": "2026-12-27T00:03:57+00:00"
+        },
+        {
+            "command": "node walk/tests/imprints.mjs",
+            "exit": 0,
+            "log_sha256": "7408adcaf95a1a7489fb58d94af96c7521c9423883ad46e6fd88aa95b5cee050",
+            "end_utc": "2026-12-27T00:04:03+00:00"
+        },
+        {
+            "command": "node walk/tests/tracks-game.mjs",
+            "exit": 0,
+            "log_sha256": "022e479c2aabe4bde1678df56ffb9abb4dec04244ed5564ade2f37aad9c63c85",
+            "end_utc": "2026-12-27T00:04:27+00:00"
+        },
+        {
+            "command": "SIZE=390x844 ANIMATE=1 REPEAT=1 DEST=bell node walk/tests/meet.mjs",
+            "exit": 0,
+            "log_sha256": "1f5a7b8d24c5efc747db76344d8ecf7e9ba1d8e6e159484ba1f6f404c260f47c",
+            "end_utc": "2026-12-27T00:04:49+00:00"
+        },
+        {
+            "command": "SIZE=1280x800 CANCEL=1 REPEAT=1 node walk/tests/meet.mjs",
+            "exit": 0,
+            "log_sha256": "c609bda78d54908b60a0dc9a2613fe62fd33eba3ba0ae6a6b3890a3365b16846",
+            "end_utc": "2026-12-27T00:05:14+00:00"
+        },
+        {
+            "command": "SIZE=390x844 LAND=snow REPEAT=1 node walk/tests/meet.mjs",
+            "exit": 0,
+            "log_sha256": "b1c13fa87ea9e248d98dfacbdc116bb7b36fdd956be325492faa8b5c0338a8f0",
+            "end_utc": "2026-12-27T00:05:28+00:00"
+        },
+        {
+            "command": "SIZE=844x390 LAND=snow REPEAT=1 DEST=drum node walk/tests/meet.mjs",
+            "exit": 0,
+            "log_sha256": "c461d04f4c216446ba439be6027a989dc46926360d90b25f848820b273009cd4",
+            "end_utc": "2026-12-27T00:05:42+00:00"
+        },
+        {
+            "command": "CHROMIUM=<chromium --disable-gpu> PLAY=map LAND=snow SIZE=360x740 node walk/tests/meet.mjs",
+            "exit": 0,
+            "log_sha256": "e051b79f32972212e6b1b37b0a9b2f3964f6770306196f9c72bdb5e7e6650269",
+            "end_utc": "2026-12-27T00:05:47+00:00"
+        },
+        {
+            "command": "HEAP_SWITCHES=20 node walk/tests/devices.mjs",
+            "exit": 0,
+            "log_sha256": "760f50f7891ef6386182e3eb49d77344bec756b6da2d7206e5b1bf7330320673",
+            "end_utc": "2026-12-27T00:06:32+00:00"
+        },
+        {
+            "command": "node walk/tests/journey.mjs",
+            "exit": 0,
+            "log_sha256": "4fbddbe2f75f325c3765a134586ce0dc0e1735be84792d8c11f03fc22bbba56f",
+            "end_utc": "2026-12-27T00:07:43+00:00"
+        },
+        {
+            "command": "FAMILY_TEXTS=<pinned texts> node walk/tests/fan-texts.mjs",
+            "exit": 0,
+            "log_sha256": "4a96b783a134d5ad2f30b5fa06132c94e5b5a73aeb856a03c2374ecba4cd3491",
+            "end_utc": "2026-12-27T00:07:43+00:00"
+        },
+        {
+            "command": "CHROMIUM=<chromium --disable-gpu> node walk/tests/witness.mjs",
+            "exit": 0,
+            "log_sha256": "69d8f867d0d023911a2dd92e524c45115f2b3f4a77721b8507fc2632bc4eea3a",
+            "end_utc": "2026-12-27T00:07:53+00:00"
+        },
+        {
+            "command": "CHROMIUM=<chromium --disable-gpu> node walk/tests/library.mjs",
+            "exit": 0,
+            "log_sha256": "4aea4193b5ff867069fb23634550f9f1ff4f8538819b2263f5e485c57ab53056",
+            "end_utc": "2026-12-27T00:08:18+00:00"
+        },
+        {
+            "command": "CHROMIUM=<chromium --disable-gpu> SIZES='393x852' DPR=3 node walk/tests/library.mjs",
+            "exit": 0,
+            "log_sha256": "280f86a86a6061a4e6e7f4497ccf12284abef9d0a9779ee1ea15154fb5634555",
+            "end_utc": "2026-12-27T00:08:22+00:00"
+        },
+        {
+            "command": "node walk/tests/knowledge.mjs",
+            "exit": 0,
+            "log_sha256": "8a9a12224118081bf745551edaa73f1af50606c71d1e55316b563db1ba14ef89",
+            "end_utc": "2026-12-27T00:08:22+00:00"
+        },
+        {
+            "command": "CHROMIUM=<chromium --disable-gpu> node walk/tests/graph.mjs",
+            "exit": 0,
+            "log_sha256": "b04268e481ca3ea1455fc1f0d824448ded554212e28e22720baa2d1a233c6282",
+            "end_utc": "2026-12-27T00:08:43+00:00"
+        },
+        {
+            "command": "CHROMIUM=<chromium --disable-gpu> SIZES='393x852' DPR=3 node walk/tests/graph.mjs",
+            "exit": 0,
+            "log_sha256": "29b3ebe1c7a94e2d6adb36f3fd5f0c993ecd675c5e6935431693017fa0a10ebc",
+            "end_utc": "2026-12-27T00:08:46+00:00"
+        },
+        {
+            "command": "CHROMIUM=<chromium --disable-gpu> node walk/tests/witness.mjs",
+            "exit": 0,
+            "log_sha256": "69d8f867d0d023911a2dd92e524c45115f2b3f4a77721b8507fc2632bc4eea3a",
+            "end_utc": "2026-12-27T00:08:51+00:00"
+        },
+        {
+            "command": "CHROMIUM=<chromium --disable-gpu> PLAY=map ALL=1 node walk/tests/graph-game.mjs",
+            "exit": 0,
+            "log_sha256": "08d4ae87a1a4907ba6027a728d131408e7977e03d4a8236c1a7ee028ea15dc3f",
+            "end_utc": "2026-12-27T00:09:42+00:00"
+        },
+        {
+            "command": "SIZE=390x844 node walk/tests/graph-game.mjs",
+            "exit": 0,
+            "log_sha256": "df577e64f95e465a71cc13d64a293408a12bbfda5c5b13df64ab7ba3d5ff360c",
+            "end_utc": "2026-12-27T00:10:05+00:00"
+        },
+        {
+            "command": "SIZE=1280x800 node walk/tests/graph-game.mjs",
+            "exit": 0,
+            "log_sha256": "df577e64f95e465a71cc13d64a293408a12bbfda5c5b13df64ab7ba3d5ff360c",
+            "end_utc": "2026-12-27T00:10:33+00:00"
+        },
+        {
+            "command": "node walk/tests/card-storage.mjs",
+            "exit": 0,
+            "log_sha256": "52e71c71a0e946be7ccc6602aaf1835b0c97490c2ae2a6948aaac92ac67afa3f",
+            "end_utc": "2026-12-27T00:10:38+00:00"
+        },
+        {
+            "command": "node walk/tests/reprint.mjs",
+            "exit": 0,
+            "log_sha256": "2ec1454f0fb57aeac81017976e1e9252e1489ac107394369ed39a7a5c1ff116e",
+            "end_utc": "2026-12-27T00:10:46+00:00"
+        },
+        {
+            "command": "DEFER=1 SIZE=390x844 REPEAT=1 node walk/tests/meet.mjs",
+            "exit": 0,
+            "log_sha256": "5061db0bdd09c19aa2b98142129da39ae3353f2a8a90936dfc4e6d2bf094319f",
+            "end_utc": "2026-12-27T00:11:00+00:00"
+        },
+        {
+            "command": "DEFER=1 SIZE=844x390 REPEAT=1 DEST=drum LAND=snow node walk/tests/meet.mjs",
+            "exit": 0,
+            "log_sha256": "244d7933f61c51d4c6aa4927aaa73aa4bb741349a7a3aacfd2fc383a710af663",
+            "end_utc": "2026-12-27T00:11:15+00:00"
+        },
+        {
+            "command": "node walk/tests/history-state.mjs",
+            "exit": 0,
+            "log_sha256": "b237a661e1442995fe84bb1a99b510f6612e74b183b8b87b8512477419c4cd0d",
+            "end_utc": "2026-12-27T00:11:15+00:00"
+        },
+        {
+            "command": "SIZE=390x844 FROM_HOME=1 RESUME=1 REWRITE=1 BEACON=1 ANIMATE=1 SKIP_MIDDLE=1 node walk/tests/history.mjs",
+            "exit": 0,
+            "log_sha256": "5a73464dc7397d0c52861ed78ae6305e4d4e1861f88aaef9f8984a0e746d1579",
+            "end_utc": "2026-12-27T00:12:00+00:00"
+        },
+        {
+            "command": "SIZE=1280x800 PICKS=022 node walk/tests/history.mjs",
+            "exit": 0,
+            "log_sha256": "9e63b20de8bcf01a4d063277fa368367e31a72c7a1a65a004b1b5ef5892b76ae",
+            "end_utc": "2026-12-27T00:12:45+00:00"
+        },
+        {
+            "command": "CHROMIUM=<chromium --disable-gpu> SIZE=360x740 PLAY=map RESUME=1 REWRITE=1 SWEEP=1 FROM_HOME=1 PICKS=122 node walk/tests/history.mjs",
+            "exit": 0,
+            "log_sha256": "dc61a9e4f16f6e64b8a2cc77f3522e1bc3700098ae0370babb66ed86ba4e39cc",
+            "end_utc": "2026-12-27T00:13:17+00:00"
+        },
+        {
+            "command": "node walk/tests/guide-eval.mjs",
+            "exit": 0,
+            "log_sha256": "ce40dabb7a53826a6398b86048f420d86d933fe845302ef23a4d127e8d7b41d9",
+            "end_utc": "2026-12-27T00:13:17+00:00"
+        },
+        {
+            "command": "node walk/tests/guide-variants.mjs",
+            "exit": 0,
+            "log_sha256": "88d20c9a9a1f2f6631b61feb2f943f6d4b9e5c47a442ca5ef109a064bc926730",
+            "end_utc": "2026-12-27T00:13:17+00:00"
+        },
+        {
+            "command": "CHROMIUM=<chromium --disable-gpu> FROM_HOME=1 SWEEP=1 node walk/tests/guide.mjs",
+            "exit": 0,
+            "log_sha256": "f7c8995fbd3d6dcda6fe5b6a2f08c0d47cc08628b52834800dcb7e9e3db9e794",
+            "end_utc": "2026-12-27T00:13:29+00:00"
+        },
+        {
+            "command": "GAME=1 node walk/tests/guide.mjs",
+            "exit": 0,
+            "log_sha256": "0f2945bd81dc28d20e6f2e4c8d99ed96711918ad290808ca2c9b4fcf4a793484",
+            "end_utc": "2026-12-27T00:13:43+00:00"
+        },
+        {
+            "command": "node walk/tests/family-state.mjs",
+            "exit": 0,
+            "log_sha256": "a78351f955380ce88634f8ee7ac7d682c5d537ed66929ba9f9944770a45dd5bc",
+            "end_utc": "2026-12-27T00:13:43+00:00"
+        },
+        {
+            "command": "QUESTION=1 LENS=succession HIT=1 ANIMATE=1 REWRITE=1 RESUME=1 node walk/tests/family.mjs",
+            "exit": 0,
+            "log_sha256": "28b9fb36173f3dd385903508c353db056afc458e6f4c57a1695d045dacd3ce1b",
+            "end_utc": "2026-12-27T00:14:36+00:00"
+        },
+        {
+            "command": "SIZE=1280x800 FROM_HOME=1 LENS=gift PICKS=022 node walk/tests/family.mjs",
+            "exit": 0,
+            "log_sha256": "67fe362cc3823498e30403da765268a7615e83e79462f690c2e954facd9a5ca8",
+            "end_utc": "2026-12-27T00:15:34+00:00"
+        },
+        {
+            "command": "CHROMIUM=<chromium --disable-gpu> SIZE=360x740 PLAY=map LENS=practice FROM_HOME=1 REWRITE=1 RESUME=1 SWEEP=1 node walk/tests/family.mjs",
+            "exit": 0,
+            "log_sha256": "c89286104afc6e1529f15f118e6aa9ae60e8dcc5a2a2df8c4706c24a40297b58",
+            "end_utc": "2026-12-27T00:16:04+00:00"
+        },
+        {
+            "command": "CHROMIUM=<chromium --disable-gpu> node walk/tests/volumes.mjs",
+            "exit": 0,
+            "log_sha256": "494494dcdfd4479f2202017065589ab4e6f47b600d6c2d563a9ef0dc1d3c0889",
+            "end_utc": "2026-12-27T00:16:13+00:00"
+        },
+        {
+            "command": "GAME=1 node walk/tests/volumes.mjs",
+            "exit": 0,
+            "log_sha256": "89c490a4f1484a861565cc1b575611e51fb6fe7c4673cc38b95d03e80070cf51",
+            "end_utc": "2026-12-27T00:16:23+00:00"
+        },
+        {
+            "command": "node walk/tests/contract.mjs",
+            "exit": 0,
+            "log_sha256": "e63307dba6e4c14804c493dad4cc0393c65e5b36868c07793a092c94b60aa18c",
+            "end_utc": "2026-12-27T00:16:24+00:00"
+        },
+        {
+            "command": "CHROMIUM=<chromium --disable-gpu> SWEEP=1 node walk/tests/handoff.mjs",
+            "exit": 0,
+            "log_sha256": "1eff08a66757919a0bd30c75615d981ffad048900fafd8c0cf545dfda8b4931d",
+            "end_utc": "2026-12-27T00:16:48+00:00"
+        },
+        {
+            "command": "HOLD_MODEL=1 PLAY=3d SIZE=1280x800 FAST=1 node walk/tests/handoff.mjs",
+            "exit": 0,
+            "log_sha256": "54501069bd3454b838dccb24f6ee7b6879768996cc3311ca6edf6e1c2a389253",
+            "end_utc": "2026-12-27T00:17:18+00:00"
+        },
+        {
+            "command": "PLAY=3d node walk/tests/handoff.mjs",
+            "exit": 0,
+            "log_sha256": "dbcfb0746d22f7f5124bc038b2d99f7ad605f460350b563d29904603529779ed",
+            "end_utc": "2026-12-27T00:17:58+00:00"
+        },
+        {
+            "command": "CHROMIUM=<chromium --disable-gpu> node walk/tests/host-plan.mjs",
+            "exit": 0,
+            "log_sha256": "7efde3c0c5c7ea4459fa3beba96c2ec6b5b7c30ebdbd52279940f5fb1074a13e",
+            "end_utc": "2026-12-27T00:18:05+00:00"
+        },
+        {
+            "command": "PLAY=3d node walk/tests/host-plan.mjs",
+            "exit": 0,
+            "log_sha256": "4c6040311cf1412ab5a62b4fef7f5562fe222348a432f401cbcd01d25a244f32",
+            "end_utc": "2026-12-27T00:18:23+00:00"
+        },
+        {
+            "command": "node walk/tests/curation.mjs",
+            "exit": 0,
+            "log_sha256": "79a8b357f1d37fe85e686f1728ecfe5b6bb9e716a7b357c20614808accda9303",
+            "end_utc": "2026-12-27T00:18:25+00:00"
+        },
+        {
+            "command": "CHROMIUM=<chromium --disable-gpu> node walk/tests/curate.mjs",
+            "exit": 0,
+            "log_sha256": "56440c982a98f09c159454c123a8be947faa60d306d208176dbe6d3fc72c6001",
+            "end_utc": "2026-12-27T00:18:40+00:00"
+        },
+        {
+            "command": "node walk/tests/itinerary.mjs",
+            "exit": 0,
+            "log_sha256": "c69a03252098b7418bee9d793123cea4accab7bd0f5d8dda72be9717b14e68ca",
+            "end_utc": "2026-12-27T00:18:41+00:00"
+        },
+        {
+            "command": "CROSS=1 MOTION=1 node walk/tests/exhibit.mjs",
+            "exit": 0,
+            "log_sha256": "c244bd5c5da84b86cbc6a2ea2ee2688f5f68ea4e3cf2988fa634406d33161d93",
+            "end_utc": "2026-12-27T00:19:33+00:00"
+        },
+        {
+            "command": "CHROMIUM=<chromium --disable-gpu> PLAY=map SIZE=360x740 CROSS=1 SWEEP=1 node walk/tests/exhibit.mjs",
+            "exit": 0,
+            "log_sha256": "18a28c3679f28ae2682c3489f2b85f95acdb158396c220251a8a1663593dfee6",
+            "end_utc": "2026-12-27T00:20:05+00:00"
+        },
+        {
+            "command": "SIZE=1280x800 node walk/tests/exhibit.mjs",
+            "exit": 0,
+            "log_sha256": "75eeb268c5e97d5fef398de85d64a8788bebffcaf37b700d2df48e5f4bbc0e57",
+            "end_utc": "2026-12-27T00:21:07+00:00"
+        },
+        {
+            "command": "node walk/tests/local-story.mjs",
+            "exit": 0,
+            "log_sha256": "2c74b92bff6b490a25f7e6fea1b7130ade832ca012c1b05edce6f44099dd2c6b",
+            "end_utc": "2026-12-27T00:21:40+00:00"
+        },
+        {
+            "command": "FULL=3d node walk/tests/packet.mjs",
+            "exit": 0,
+            "log_sha256": "7811612ba78f59737cae9699c3a7ff3585ce6d0ebec653ccb77781a26dacfd52",
+            "end_utc": "2026-12-27T00:22:12+00:00"
+        },
+        {
+            "command": "CHROMIUM=<chromium --disable-gpu> node walk/tests/observe.mjs",
+            "exit": 0,
+            "log_sha256": "ec469d9ff3a159b24dc779c979f774cd68252e397b2bdcab25eae3e22a97efe3",
+            "end_utc": "2026-12-27T00:22:19+00:00"
+        },
+        {
+            "command": "node walk/tests/solids.mjs",
+            "exit": 0,
+            "log_sha256": "73a8f6ac9db2a172b389af3644363614a1244eefbdb4088ee0de1e232c1965e8",
+            "end_utc": "2026-12-27T00:22:20+00:00"
+        },
+        {
+            "command": "node walk/tests/coverage.mjs",
+            "exit": 0,
+            "log_sha256": "0e944758b04b8f16ae8b7430d476f70ab70a0e68205c447280976ab88a5f58d9",
+            "end_utc": "2026-12-27T00:22:30+00:00"
+        },
+        {
+            "command": "node walk/tests/banks.mjs",
+            "exit": 0,
+            "log_sha256": "312d5e1ee16bd59b40242cdaf667bbe0ae746cee8c5a6b0ce10a37cf85e06845",
+            "end_utc": "2026-12-27T00:22:53+00:00"
+        },
+        {
+            "command": "node walk/tests/departure.mjs",
+            "exit": 0,
+            "log_sha256": "426a9f9c7556a745c3c9d45209089ab5c2cb46840533d08d2c4fbaaab10a549d",
+            "end_utc": "2026-12-27T00:23:08+00:00"
+        },
+        {
+            "command": "node walk/tests/wings.mjs",
+            "exit": 0,
+            "log_sha256": "cdbe57f46ab78057dc33ab5d9476eb6512700afe36a51f609acb322671a5d58d",
+            "end_utc": "2026-12-27T00:23:25+00:00"
+        },
+        {
+            "command": "node walk/tests/egret.mjs",
+            "exit": 0,
+            "log_sha256": "4b091c79847f2e526e39cb82e27262d2c529d33090cb43cca21e213ae5a591d2",
+            "end_utc": "2026-12-27T00:23:26+00:00"
+        },
+        {
+            "command": "node walk/tests/helm.mjs",
+            "exit": 0,
+            "log_sha256": "37ca678933701d2760ff24d251b79239a4fa9e2bd556d1813fb1a3f2107914b2",
+            "end_utc": "2026-12-27T00:24:34+00:00"
+        },
+        {
+            "command": "CHROMIUM=<chromium --disable-gpu> PLAY=map node walk/tests/helm.mjs",
+            "exit": 0,
+            "log_sha256": "414f5a003ab9c8034b0863312ce00a27d0a2eb56e0a0c9f307d16cdd58d82582",
+            "end_utc": "2026-12-27T00:25:00+00:00"
+        },
+        {
+            "command": "CHROMIUM=<chromium --disable-gpu> PLAY=map node walk/tests/tabs.mjs",
+            "exit": 0,
+            "log_sha256": "2c07cb3adfdbd6b2c480d436dab76fcc0467c7f4516e308b2cad3a29d31d7596",
+            "end_utc": "2026-12-27T00:25:27+00:00"
+        },
+        {
+            "command": "node walk/tests/echo-state.mjs",
+            "exit": 0,
+            "log_sha256": "0bfc5a58391216e1fbcd1bcf28dad438633f368532a9c2d5289ef17db56b3529",
+            "end_utc": "2026-12-27T00:25:27+00:00"
+        },
+        {
+            "command": "node walk/tests/echo-depth.mjs",
+            "exit": 0,
+            "log_sha256": "ed26228cea5a56747402cc4de9743bc7d775081ef53a245fa8805b8d7ec3053e",
+            "end_utc": "2026-12-27T00:26:31+00:00"
+        },
+        {
+            "command": "CHROMIUM=<chromium --disable-gpu> PLAY=map node walk/tests/echo-sound.mjs",
+            "exit": 0,
+            "log_sha256": "6bdc53debcc5f8551d5f4bb6a7334e2c56e213d93be4c25dec8cb672d5996a0c",
+            "end_utc": "2026-12-27T00:26:47+00:00"
+        },
+        {
+            "command": "AUDIO=1 GALLERY=1920x1080,1440x900,1366x768,1280x800,768x1024,430x932,393x852,390x844,375x812,360x740,844x390,568x320,320x568,390x844 node walk/tests/echo.mjs",
+            "exit": 0,
+            "log_sha256": "02d8f90a98f0c1e6a0501210b5007393f2695cd5f3a42db480f509e393c7c768",
+            "end_utc": "2026-12-27T00:27:24+00:00"
+        },
+        {
+            "command": "SIZE=1280x800 QUIET=1 node walk/tests/echo.mjs",
+            "exit": 0,
+            "log_sha256": "cd25ee7d9783ec247dc9623e8c427a849e0863e2feb5cd69933f60cb579cfef3",
+            "end_utc": "2026-12-27T00:27:52+00:00"
+        },
+        {
+            "command": "CHROMIUM=<chromium --disable-gpu> PLAY=map MUTE=1 SIZE=360x740 GALLERY=844x390,320x568,768x1024,390x844 node walk/tests/echo.mjs",
+            "exit": 0,
+            "log_sha256": "3d0784d045866c6d7f4702c541a94bc7be2c9be63f64a8a6be3798cf8565873e",
+            "end_utc": "2026-12-27T00:28:04+00:00"
+        },
+        {
+            "command": "SIZE=390x844 FULL=1 RETAKE=1 ECHO=1 CUSTOM=1 PATHS=roam node walk/tests/night.mjs",
+            "exit": 0,
+            "log_sha256": "9bb3a4b9f8a133f84bd842b2ef074c0bb06041e84d7e6d47416307256b262a9c",
+            "end_utc": "2026-12-27T00:29:03+00:00"
+        },
+        {
+            "command": "CHROMIUM=<chromium --disable-gpu> PLAY=map SIZE=844x390 FULL=1 ECHO=1 CUSTOM=1 PATHS=wait node walk/tests/night.mjs",
+            "exit": 0,
+            "log_sha256": "92923d9b42f408ef96788ec066dc3f781cbd3511a413d35524272c588861d631",
+            "end_utc": "2026-12-27T00:29:30+00:00"
+        },
+        {
+            "command": "SIZE=360x740 ECHO=1 AUDIO=1 PRINT=1 DEEP=1 node walk/tests/snow-bell.mjs",
+            "exit": 0,
+            "log_sha256": "ef87460fb25c9141bd334e62c90c5a853a574afd7d0b4aa80a3de7d077a1899b",
+            "end_utc": "2026-12-27T00:29:57+00:00"
+        },
+        {
+            "command": "CHROMIUM=<chromium --disable-gpu> PLAY=map SIZE=320x568 ECHO=1 BLOCK=1 DEEP=1 node walk/tests/snow-bell.mjs",
+            "exit": 0,
+            "log_sha256": "ff3390e1b2257dd4a44c99aa6ee5b5c73adc26108591675ce02692e14d5bc614",
+            "end_utc": "2026-12-27T00:30:06+00:00"
+        }
+    ],
+    "files": 95,
+    "bytes": 3142535,
+    "game": "2bfbbebac8d608f635ed95cac1e8ea9107561d362542abd4d3371d177039c9c6"
+}

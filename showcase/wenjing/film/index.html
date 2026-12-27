@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src 'self'; base-uri 'none'; form-action 'none'">
+<title>问境 · 观止山河　放映册</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#0d2121;--jade:#203d39;--type:#f8eed4;--soft:#b6c9bd;--line:#395451;--gold:#edc787;--scr:#ffeab9;--book:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif}
+html{min-height:100%;background:radial-gradient(ellipse at 18% -40%,#274641 0,transparent 61%),var(--ink);color:var(--type);font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
+body{max-width:1540px;width:calc(100% - 8vw);margin:0 auto;padding:max(16px,env(safe-area-inset-top)) max(0px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(0px,env(safe-area-inset-left))}
+button,a{min-height:45px;font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
+button{border:0;background:none;text-align:left;padding:0}
+a{display:inline-flex;align-items:center;text-underline-offset:4px;text-decoration-color:#798b7f}
+button:focus-visible,a:focus-visible,video:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+p,h1,h2{margin:0}
+header,header h1,footer,.playbar,nav,#steps button,#steps button span{display:flex;align-items:center}
+header,footer,.playbar{justify-content:space-between}
+header{padding:5px 0 19px;border-bottom:1px solid var(--line)}
+header h1{gap:15px;font:600 clamp(22px,2.3vw,34px)/1.3 var(--book);letter-spacing:.1em}
+header b{display:grid;place-items:center;background:#a73c28;color:#ffe6c1;border-radius:5px;padding:7px 3px 8px 6px;border:1px solid #d48258;box-shadow:inset 0 0 0 3px #a13c27,inset 0 0 0 4px #e4976e;writing-mode:vertical-rl;line-height:1.35;font-size:17px;letter-spacing:.16em}
+header small,footer,nav span,#steps time,.playbar small,#hint{color:var(--soft);font-size:14px}
+nav{gap:9px;margin:22px 0}
+nav button{display:flex;align-items:baseline;justify-content:center;gap:clamp(5px,.7vw,13px);min-height:54px;flex:1 1 0;border:1px solid var(--line);border-radius:7px;line-height:1.3;padding:14px 5px 11px}
+nav strong{font:600 clamp(16px,1.33vw,22px)/1.28 var(--book)}
+nav button[aria-pressed=true]{background:var(--type);color:#20332e;border-color:#f1dfb2}
+nav button[aria-pressed=true] span{color:#87462c}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(284px,23vw,334px);gap:clamp(18px,2.8vw,46px)}
+.screen{background:#061514;position:relative;box-shadow:0 18px 35px #03121039}
+video{display:block;width:100%;aspect-ratio:16/9;background:#071718;max-height:min(72vh,890px);object-fit:contain}
+#broken{padding:20px;display:grid;gap:7px;align-content:center;background:#192f2b;min-height:180px}
+#broken button{display:inline-flex;align-items:center;justify-content:center;padding:0 17px;background:var(--scr);color:var(--ink);border-radius:5px;justify-self:start}
+#reason{color:var(--soft);max-width:32em;overflow-wrap:anywhere}
+.playbar{padding:12px 0 0;gap:16px}
+#begin{border:1px solid var(--line);border-radius:5px;min-width:120px;text-align:center;color:var(--gold)}
+#begin::before{content:'↺';font:21px var(--book);margin-right:8px;color:var(--soft)}
+aside{min-width:0}
+#hint{display:block;margin-bottom:8px}
+h2{font:600 clamp(24px,2.08vw,31px)/1.44 var(--book);margin-bottom:10px;letter-spacing:.04em}
+#steps{border-bottom:1px solid var(--line)}
+#steps button{min-height:52px;width:100%;border-top:1px solid var(--line);gap:17px;padding:6px 5px;color:var(--type);font-size:16px}
+#steps time{font-variant-numeric:tabular-nums;font-size:14px}
+#steps button[aria-current]{color:var(--gold)}
+#steps button[aria-current] time{color:inherit}
+#steps button[aria-current]::after{content:'▶';font-size:11px;color:var(--gold);margin-left:auto}
+@media(hover:hover){button:hover{background-color:#ffffff0a}a:hover{color:var(--gold)}}
+footer{margin-top:20px;border-top:1px solid var(--line);padding-top:7px;gap:14px}
+footer div{display:flex;gap:24px;white-space:nowrap}
+footer p{max-width:41em}
+@media(max-width:1000px){
+ body{width:94%}main{grid-template-columns:minmax(0,1fr) 235px;gap:18px}
+ nav button{padding:14px 6px;gap:5px}#steps button{font-size:15px;min-height:47px;gap:11px}
+ footer{align-items:flex-start;flex-direction:column;gap:2px}
+}
+@media(max-width:880px){
+ main{display:block}body{max-width:720px}
+ aside{margin-top:14px}#steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+ nav{margin:14px 0}nav button{align-items:center;flex-direction:column;gap:4px;padding:10px 1px}header{padding:0 0 12px}
+ .playbar{padding-top:7px}#hint{margin:0 0 3px}h2{font-size:22px}
+}
+@media(max-width:610px){
+ body{width:92%}#steps{display:block}nav{gap:5px}nav span{font-size:13px}
+ header h1{gap:9px;font-size:21px}header b{font-size:14px}header small,.playbar small{font-size:12px}
+ header small{max-width:8em;text-align:right}nav strong{font-size:15px;white-space:normal}#steps button{min-height:49px}
+ .playbar{gap:4px}.playbar small{text-align:right}#begin{font-size:14px;min-width:107px}
+ footer{font-size:13px}footer div{gap:18px}
+}
+@media(max-width:920px) and (max-height:520px) and (orientation:landscape){
+ body{width:96%;max-width:none;padding-top:6px}
+ header{display:none}
+ nav{gap:5px;margin:0 0 8px}nav button{display:flex;flex-direction:row;align-items:center;padding:6px 2px;min-height:44px;gap:6px}
+ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,31%);gap:14px}
+ #steps{display:block;overflow:auto;max-height:calc(100dvh - 110px)}
+ #steps button{min-height:46px;padding:5px 0;gap:8px;font-size:14px}
+ aside{margin:0}h2{font-size:18px}#hint,.playbar small{display:none}
+ nav strong,nav span{font-size:14px}video{max-height:calc(100dvh - 62px)}
+}
+#quote{font:500 clamp(17px,1.55vw,27px)/1.65 var(--book);color:var(--scr);border-left:2px solid var(--gold);margin:14px 1px 0;padding:2px 0 2px 14px;min-height:3.6em;overflow-wrap:anywhere}
+#big{border-radius:4px;min-width:104px;padding:0 12px;text-align:center;color:var(--soft)}
+#big[aria-pressed=true]{background:#294540;color:var(--scr)}
+.playbar small{margin-right:auto}
+@media(max-width:740px){
+ .playbar small{display:none}#quote{font-family:inherit;font-size:16px;line-height:1.65;min-height:3.67em;padding-left:10px;margin-top:10px}
+ #big{font-size:14px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #quote{font-size:15px;margin:6px 0;min-height:3.5em}
+ video{max-height:calc(100dvh - 139px)}
+}
+</style>
+<header><h1><b>问境</b>观止山河</h1><small>演示放映册　·　离线版</small></header>
+<nav aria-label="选择影片">
+<button aria-pressed="false"><strong>速览</strong><span>30 秒</span></button>
+<button aria-pressed="true"><strong>核心玩法</strong><span>90 秒</span></button>
+<button aria-pressed="false"><strong>三条旅程</strong><span>3 分钟</span></button>
+<button aria-pressed="false"><strong>技术答辩</strong><span>5 分钟</span></button>
+</nav>
+<main>
+<div>
+  <div class="screen">
+    <video controls playsinline preload="auto" aria-label="核心玩法"></video>
+    <div id="broken" hidden>
+      <strong role="alert">未能打开这段影片</strong><p id="reason"></p><button type="button">重新读取</button>
+    </div>
+  </div>
+  <p id="quote" aria-label="同步大字" hidden></p>
+  <div class="playbar"><button id="begin">从头播放</button><small>游戏原声　·　中文字幕　·　无旁白</small><button id="big" aria-controls="quote" aria-pressed="false">大字字幕</button></div>
+</div>
+<aside>
+  <span id="hint">选一章，从这里开讲</span>
+  <h2 aria-live="polite"></h2>
+  <div id="steps" role="group" aria-label="章节"></div>
+</aside>
+</main>
+<footer>
+  <p>第 151 轮本地游戏实录，经剪辑和分段调时。提问与试走为模拟，性能另测。</p>
+  <div><a id="film" href="WenJing-090s.mp4">单独打开影片</a><a id="text" download href="WenJing-090s.srt">另存字幕</a></div>
+</footer>
+<noscript><p>启用脚本即可选择章节，也可直接用播放器打开同目录的四部影片。</p></noscript>
+<script>
+'use strict'
+const films=[
+  ['030','门前的一念',[[0,'出发去访友'],[9.2,'在门前做决定'],[17.84,'到桥边听钟'],[22.8,'雪中题句'],[27.6,'带走行记']]],
+  ['090','到了，何必见？',[[0,'从现实问题出发'],[14.6,'掌橹去访友'],[32.48,'静候，再读原文'],[46,'停舟听钟'],[65.12,'以盐与絮比雪'],[80.72,'做一张纪念笺']]],
+  ['180','三趟不同的追问',[[0,'从问境进入'],[7.84,'家业该留下什么'],[68.96,'怎样才算抵达'],[129.96,'如果由我记录历史'],[172.48,'带走这一页']]],
+  ['300','从一段文字到一个决定',[[0,'玩家与情境'],[54,'本地导览与预留题'],[90.4,'图谱与出处'],[111.8,'改稿和游戏内试走'],[192.72,'嵌入与控制权'],[219.64,'测试与性能取舍'],[262.24,'让玩家成为记录者']]]
+]
+const cues=/* SRT */[
+ [
+  [
+   0.0,
+   "一趟路，非得走到终点才有意义吗？"
+  ],
+  [
+   3.0,
+   "带着问题，走进《雪夜访戴》。"
+  ],
+  [
+   6.56,
+   "我在乌篷渡掌橹，循着灯火去访友。"
+  ],
+  [
+   9.2,
+   "到了门前。敲门、静候、回船，还是赏景？"
+  ],
+  [
+   12.08,
+   "我想再等一会儿。"
+  ],
+  [
+   14.6,
+   "《世说新语》里，王子猷却转身回去了。"
+  ],
+  [
+   17.84,
+   "带着这份不同，我回到桥边。"
+  ],
+  [
+   20.28,
+   "这声钟，我想留在水上。"
+  ],
+  [
+   22.8,
+   "风一吹，柳絮像不像落雪？"
+  ],
+  [
+   25.4,
+   "我写下「隔水一舟听暮钟」。"
+  ],
+  [
+   27.6,
+   "留影、选择和诗句，收进一张行记。"
+  ]
+ ],
+ [
+  [
+   0.0,
+   "一趟路，非得走到终点才有意义吗？"
+  ],
+  [
+   3.2,
+   "在问境，可以从自己的问题出发。"
+  ],
+  [
+   6.64,
+   "这一次，我想谈谈出发和抵达。"
+  ],
+  [
+   10.52,
+   "本地规则推荐《雪夜访戴》，我选了三站旅程。"
+  ],
+  [
+   14.6,
+   "先藏起书里的结局，让我自己走一次。"
+  ],
+  [
+   18.0,
+   "按住前进键，亲手把船划向桥洞。"
+  ],
+  [
+   20.64,
+   "也能交给引航，沿水路去寻灯。"
+  ],
+  [
+   24.76,
+   "这座水驿是游戏借景。我循着灯火走到门前。"
+  ],
+  [
+   28.48,
+   "敲门、静候、回船、赏景，你想做什么？"
+  ],
+  [
+   32.48,
+   "我先停下来，给对方一点时间。"
+  ],
+  [
+   35.0,
+   "《世说新语》写的却是王子猷到了门前，掉头而归。"
+  ],
+  [
+   39.08,
+   "「吾本乘兴而行，兴尽而返，何必见戴？」"
+  ],
+  [
+   42.64,
+   "我的回答是「把雪看完，也是抵达」。"
+  ],
+  [
+   46.0,
+   "翻开行记，我的选择和书中记载各有位置。"
+  ],
+  [
+   49.6,
+   "我又把船停在桥下，想听听远处。"
+  ],
+  [
+   53.6,
+   "先听桥外。"
+  ],
+  [
+   57.0,
+   "再听水上。哪一声离你更近？"
+  ],
+  [
+   60.6,
+   "「夜半钟声到客船。」张继的「到」，在我耳边响了一次。"
+  ],
+  [
+   65.12,
+   "下一站，从江南换到京华的雪里。"
+  ],
+  [
+   68.56,
+   "抓一把盐，直直地撒下来。"
+  ],
+  [
+   71.0,
+   "换成柳絮，看它怎样借风转弯。"
+  ],
+  [
+   73.6,
+   "我试着拼了一句，还是想写自己的。"
+  ],
+  [
+   77.0,
+   "「隔水一舟听暮钟。」这一句有了来处。"
+  ],
+  [
+   80.72,
+   "画面、原句、三枚印章，和我自己的题句。"
+  ],
+  [
+   84.12,
+   "想带走什么由我选。我把随想藏起来。"
+  ],
+  [
+   87.0,
+   "再拍一张。今天的路，就是我的行记。"
+  ]
+ ],
+ [
+  [
+   0.0,
+   "带着自己的问题，走进这片山河。"
+  ],
+  [
+   3.84,
+   "在江南和京华，我走了三趟。每次，想找的东西都不同。"
+  ],
+  [
+   7.84,
+   "第一趟，带上一个做父母的疑问。"
+  ],
+  [
+   11.68,
+   "「儿子不愿意接班。」最让我牵挂的，究竟是什么？"
+  ],
+  [
+   15.84,
+   "我选了「接手事业，还是接续一种责任？」"
+  ],
+  [
+   20.4,
+   "问境用本地规则找到天一阁的故事。三站都借游戏里的景。"
+  ],
+  [
+   24.84,
+   "我在茶寮打开书匣。家藏有三册，交给谁照看？"
+  ],
+  [
+   28.52,
+   "我选了分担照看的事，把书留在一起。"
+  ],
+  [
+   32.0,
+   "全祖望写下「吾闻」。我读到的是他的转述。"
+  ],
+  [
+   36.52,
+   "换到书案，两家各有一份书目，我替对方找出缺的那册。"
+  ],
+  [
+   40.32,
+   "既然要合力守书，我愿意再抄一份给他。"
+  ],
+  [
+   43.96,
+   "王世贞的回信谈到互通书目。哪些书真的借过，还得另查。"
+  ],
+  [
+   48.4,
+   "再把散开的三张题签，照年份排好。"
+  ],
+  [
+   52.64,
+   "我想记下，东西从哪里来到我手里。"
+  ],
+  [
+   55.92,
+   "钱大昕在序里，也说到了如何留线索给后来的人。"
+  ],
+  [
+   59.88,
+   "回到家，我想先约儿子一起整理旧照片。"
+  ],
+  [
+   64.04,
+   "三次选择，三段原句，收进一封能带走的家书。"
+  ],
+  [
+   68.96,
+   "第二趟，我想知道，非得到达目的地才算成功吗？"
+  ],
+  [
+   72.92,
+   "这次，我从乌篷渡出发，跟着灯火去访友。"
+  ],
+  [
+   76.44,
+   "按住前进键，自己掌橹穿过桥洞。"
+  ],
+  [
+   80.4,
+   "靠岸，抬头看一眼灯，再走到门前。"
+  ],
+  [
+   84.76,
+   "敲门、静候、回船，还是再看看雪？"
+  ],
+  [
+   88.56,
+   "我把脚步停在门外。"
+  ],
+  [
+   91.48,
+   "《世说新语》写王子猷到了门口，转身回去了。"
+  ],
+  [
+   95.68,
+   "读完「兴尽而返」，我写下了自己的答案。"
+  ],
+  [
+   99.56,
+   "留住不同的答案，回船找一声钟。"
+  ],
+  [
+   103.32,
+   "把船停在桥下。先听桥外的钟。"
+  ],
+  [
+   107.4,
+   "换个位置再听，哪一声像是到了船边？"
+  ],
+  [
+   111.52,
+   "「夜半钟声到客船。」我想再读一遍这个「到」。"
+  ],
+  [
+   115.12,
+   "京华落雪了。雪更像盐，还是柳絮？"
+  ],
+  [
+   118.24,
+   "手里的盐落得快，柳絮却能跟风走。"
+  ],
+  [
+   122.6,
+   "我借了桥下的一声钟，为自己题一句。"
+  ],
+  [
+   125.84,
+   "「隔水一舟听暮钟。」随想是否入笺，也由我决定。"
+  ],
+  [
+   129.96,
+   "第三趟，如果由我来记录历史，谁会被写进去？"
+  ],
+  [
+   134.08,
+   "在东廊敲响陶缶，读战国时的渑池之会。"
+  ],
+  [
+   137.68,
+   "我把鼓瑟与击缶并列，给两边各留一行。"
+  ],
+  [
+   141.2,
+   "《史记》记下的两行里，一个「令」字，分量落在谁身上？"
+  ],
+  [
+   145.04,
+   "再读西汉缇萦上书。这里把不同时地的故事放在了一条路上。"
+  ],
+  [
+   149.44,
+   "这回，我留下了她对改过出路的追问。"
+  ],
+  [
+   153.08,
+   "把她的请求，同史书里的诏令对照着读。"
+  ],
+  [
+   156.64,
+   "汉文帝想建一座露台。百金，在书里意味着什么？"
+  ],
+  [
+   160.6,
+   "我在天平上添到十户，看懂了书里的比方。"
+  ],
+  [
+   164.36,
+   "我想让人先看见十户人家的家产，再读那句「何以台为」。"
+  ],
+  [
+   168.4,
+   "三站之后，留给我的问题是「谁还没有开口？」"
+  ],
+  [
+   172.48,
+   "把这一页给同伴看，听听他会怎么写。"
+  ],
+  [
+   176.0,
+   "问境 · 观止山河　下一趟，想带什么问题来？"
+  ]
+ ],
+ [
+  [
+   0.0,
+   "问境 · 观止山河　如果把读到的故事，变成你要做的决定呢？"
+  ],
+  [
+   4.32,
+   "先走一段。方向与视线可以分开控制。"
+  ],
+  [
+   8.2,
+   "走到河边，切到第一人称看柳树，再回到身后。"
+  ],
+  [
+   12.0,
+   "以《雪夜访戴》为例。玩家靠岸，上岸，推近门前。"
+  ],
+  [
+   16.2,
+   "此刻隐去书中结局。敲门、静候、回船，或再看看雪。"
+  ],
+  [
+   20.36,
+   "我在门外静候。画面先回应我的动作。"
+  ],
+  [
+   24.0,
+   "再读《世说新语》。王子猷到了门前，却转头回去了。"
+  ],
+  [
+   28.4,
+   "原句和来源留在这里。门前的四个选项是今天的设计。"
+  ],
+  [
+   32.56,
+   "选择写入本机行记。下一次打开，还能和书里的决定比较。"
+  ],
+  [
+   36.68,
+   "到桥下，先听远处的钟，再换到水上。"
+  ],
+  [
+   41.08,
+   "张继写「夜半钟声到客船」。换个听位，体会那个「到」。"
+  ],
+  [
+   45.68,
+   "咏雪时，撒盐和柳絮用了两种运动。你可以都试一遍。"
+  ],
+  [
+   49.72,
+   "三站合成纪念笺。导出前，可以把自己的随想收起来。"
+  ],
+  [
+   54.0,
+   "第二条路从一句真切的困惑开始。这是我们输入的模拟问题。"
+  ],
+  [
+   58.64,
+   "「儿子不愿意接班」可能指向不同的需要。先让提问的人选。"
+  ],
+  [
+   63.2,
+   "选择传承，接着做三件事。守书、互通、留下查找线索。"
+  ],
+  [
+   67.44,
+   "游戏接收路线和角度。出发前核查，网址和网页存储里都没有原话。"
+  ],
+  [
+   71.52,
+   "翻一翻题签。谁写的，怎么找到，要给后来人留下哪条线索？"
+  ],
+  [
+   75.24,
+   "这条路由本地规则匹配。对话大模型没有接入本次演示。"
+  ],
+  [
+   79.68,
+   "第二组有六十八题。首次，五十六个已覆盖主题中识别出五十三个。"
+  ],
+  [
+   85.24,
+   "多轮八题首次只接住六题。右列是修正以后再做同一批题。"
+  ],
+  [
+   90.4,
+   "路线背后有一张关系网。从人物、器物、主题都能进去。"
+  ],
+  [
+   94.4,
+   "从汉文帝找到两处故事，再沿着御道读惊马案。"
+  ],
+  [
+   98.6,
+   "搜范钦，找到王世贞的回信。两家有意互补所缺。"
+  ],
+  [
+   102.84,
+   "沿「回信」找到清人钱大昕的读信记录，切到英文。"
+  ],
+  [
+   107.44,
+   "回到书页，讲述、提问和引文分栏核对。译文仍需审校。"
+  ],
+  [
+   111.8,
+   "文化公司怎样把已有讲稿做成能走的课？"
+  ],
+  [
+   115.64,
+   "我把第一站改成「壶边，先听还是先看」。右边马上能预览。"
+  ],
+  [
+   120.16,
+   "英语是独立稿件。改中文时还要回看英文，交给编辑核准。"
+  ],
+  [
+   124.32,
+   "先核对书名、卷次与原句，再判断讲述有没有越过材料。"
+  ],
+  [
+   128.72,
+   "给参观者一件现场能做的事，再配两种回应。"
+  ],
+  [
+   132.48,
+   "把内容放到地图上。站在哪里，朝哪儿看，都能调整。"
+  ],
+  [
+   136.52,
+   "现在尝试把稿子送审。漏了说明，检查没有放行。"
+  ],
+  [
+   140.48,
+   "补上「原句对读完成，英文待审」。这只是演示用的编辑意见。"
+  ],
+  [
+   144.8,
+   "应用后保存本机版本，还可以回看三站。"
+  ],
+  [
+   148.88,
+   "本机稿架能找回版本。另存交换文件，才便于换设备。"
+  ],
+  [
+   152.68,
+   "同一套内容，生成《在江南，三次读水》试点材料。"
+  ],
+  [
+   157.08,
+   "老师手里有原文、讲解提示和现场活动。"
+  ],
+  [
+   161.4,
+   "学生页先留一个空，让孩子记下自己看到的东西。"
+  ],
+  [
+   165.8,
+   "再核出处、授权范围与试走记录。仍待合作方和专家确认。"
+  ],
+  [
+   170.68,
+   "带着这个草稿去试走。第一站就在茶寮。"
+  ],
+  [
+   175.4,
+   "这里出现了刚改的题目。先观察，再选择。"
+  ],
+  [
+   179.72,
+   "走到桥上，听声音。备课时写的追问也跟着来了。"
+  ],
+  [
+   183.92,
+   "到水驿碑换一个角度，想想是谁留下这条水路。"
+  ],
+  [
+   188.0,
+   "三站都有回应。这里记录的是我们自己的测试。"
+  ],
+  [
+   192.72,
+   "宿主页把游戏放进独立的网页框架，默认关闭结果回传。"
+  ],
+  [
+   197.04,
+   "点暂停，游戏停止接收操作。返回时，继续刚才的游览。"
+  ],
+  [
+   201.6,
+   "宿主页准备一份导览。选客群和角度，再选语言。"
+  ],
+  [
+   205.96,
+   "这里选英语，保留让孩子自己选择的角度。"
+  ],
+  [
+   210.12,
+   "协议只交接约定字段，来源和允许的操作要分别检查。"
+  ],
+  [
+   215.0,
+   "游戏收到的是英文提案。是否按这份方案出发，留给玩家。"
+  ],
+  [
+   219.64,
+   "实录取自第 151 轮，经过剪辑和调时。速度要另测。"
+  ],
+  [
+   224.28,
+   "地图反复打开时，同一屋顶的许多瓦垄可以合并。"
+  ],
+  [
+   229.92,
+   "江南少建了二百五十九个元素。这里只计解析，不含整页绘制。"
+  ],
+  [
+   235.48,
+   "三维渲染更难。用相同视角，替换一项计算，再读回像素。"
+  ],
+  [
+   240.72,
+   "统一材质确实更快，却丢了表面差异。成品没有这样做。"
+  ],
+  [
+   246.28,
+   "再看另一组长测。四十次换境，经过三十五分钟。"
+  ],
+  [
+   251.4,
+   "回收后未见旧地图留存，脚本堆仍在涨。要继续查。"
+  ],
+  [
+   256.76,
+   "软件渲染不能证明手机流畅。首屏三秒和稳定三十帧仍待实机验证。"
+  ],
+  [
+   262.24,
+   "最后一条路，问题交给写历史的人。"
+  ],
+  [
+   266.56,
+   "渑池相会，我敲响陶缶，给两边各留一行。"
+  ],
+  [
+   270.96,
+   "再读《史记》，比较两边的史官怎样下笔。"
+  ],
+  [
+   275.4,
+   "缇萦上书，先读她的请求，再读诏令。"
+  ],
+  [
+   279.44,
+   "用十户中等人家的家产来比，才读出百金的分量。"
+  ],
+  [
+   283.92,
+   "走完了，再问自己「谁还没有开口？」"
+  ],
+  [
+   288.24,
+   "下一步，请真实参与者复述做过的选择，指出依据，分清演绎。"
+  ],
+  [
+   292.64,
+   "同一段文字，每个人都能有自己的回答。"
+  ],
+  [
+   296.52,
+   "问境 · 观止山河　到了这里，你会敲门吗？"
+  ]
+ ]
+]/* END SRT */
+const get=s=>document.querySelector(s)
+const player=get('video'),start=get('#begin'),steps=get('#steps'),broken=get('#broken')
+const nav=Array.from(document.querySelectorAll('nav button'))
+let current=1
+const quote=get('#quote'),big=get('#big')
+let enlarged=matchMedia('(max-width:880px)').matches
+function sync(t){
+  big.setAttribute('aria-pressed',String(enlarged))
+  quote.hidden=!enlarged||!broken.hidden
+  const line=cues[current].reduce((prev,[at,line])=>at<=t+0.015?line:prev,'')
+  if(quote.textContent!==line)quote.textContent=line
+}
+big.addEventListener('click',()=>{enlarged=!enlarged;sync(player.currentTime)})
+function clock(n){
+  return [Math.floor(n/60),Math.floor(n%60)].map(v=>String(v).padStart(2,'0')).join(':')
+}
+function mark(){
+  const t=player.currentTime||0
+  sync(t)
+  const chapter=films[current][2].reduce((a,b,i)=>b[0]<=t+0.015?i:a,0)
+  for(const [i,button] of [...steps.children].entries()){
+    if(i===chapter)button.setAttribute('aria-current','true')
+    else button.removeAttribute('aria-current')
+  }
+}
+function seek(t){
+  if(player.error){failure();return}
+  const frame=player.getBoundingClientRect()
+  if(frame.top<0||frame.bottom>innerHeight)player.scrollIntoView({block:'start',behavior:'instant'})
+  player.currentTime=t
+  player.play().catch(e=>{
+    if(e.name!=='AbortError'&&player.error)failure()
+  })
+  mark()
+}
+function failure(){
+  if(!player.error)return
+  get('#reason').textContent='请核对 '+get('#film').getAttribute('href')+' 是否与放映册放在一起。也可用本机播放器打开影片，或先选另一段。'
+  quote.hidden=big.hidden=player.hidden=start.hidden=true
+  broken.hidden=false
+}
+function select(i){
+  current=i
+  player.pause()
+  const [key,name,index]=films[i],stem='WenJing-'+key+'s'
+  nav.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+  get('h2').textContent=name
+  player.setAttribute('aria-label',name)
+  get('#film').href=stem+'.mp4'
+  get('#text').href=stem+'.srt'
+  big.hidden=player.hidden=start.hidden=false
+  broken.hidden=true
+  steps.replaceChildren()
+  for(const [t,chapter] of index){
+    const b=document.createElement('button')
+    b.innerHTML='<time></time><span></span>'
+    b.firstElementChild.textContent=clock(t)
+    b.lastElementChild.textContent=chapter
+    b.addEventListener('click',()=>seek(t))
+    steps.append(b)
+  }
+  player.src=stem+'.mp4'
+  player.load()
+  mark()
+}
+nav.forEach((b,i)=>b.addEventListener('click',()=>{if(i!==current||player.error)select(i)}))
+start.addEventListener('click',()=>seek(0))
+get('#broken button').addEventListener('click',()=>select(current))
+for(const e of ['timeupdate','seeking','seeked','loadedmetadata'])player.addEventListener(e,mark)
+player.addEventListener('error',failure)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)player.pause()})
+select(1)
+</script>
+</html>

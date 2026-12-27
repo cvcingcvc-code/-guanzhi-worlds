@@ -1,0 +1,2559 @@
+{
+    "browser": "Chromium software GL. Same renderer stage. Visitor and eyes use arrival composition. Inspect lensStats only for macro shots.",
+    "before": "lab based on round 168 (map changes in 169 do not alter this model)",
+    "retainedFailure": {
+        "viewport": [
+            393,
+            932
+        ],
+        "test": "door-detail.mjs",
+        "assertion": "both the light and left ring are in frame",
+        "try": "preceding wider view with 0.17 rad yaw bias"
+    },
+    "runs": [
+        "night-state ",
+        "night SIZE=390x844 DOOR_EYES=1 PATHS=knock,wait,roam,return FULL=1 ANIMATE=1 REFRESH=1 RETAKE=1",
+        "night SIZE=1280x800 DOOR_EYES=1 PATHS=knock,roam,return",
+        "night SIZE=844x390 DOOR_EYES=1 PATHS=knock",
+        "night no GPU map SIZE=360x740 PATHS=knock,roam",
+        "door-detail SIZE=390x844 SHOTS='eyes visitor warm lock'",
+        "door-detail SIZE=960x640 SHOTS='eyes visitor warm pair lock side raise'",
+        "door-detail SIZE=393x932 SHOTS=eyes",
+        "door-detail SIZE=844x390 SHOTS=eyes",
+        "door-detail SIZE=360x800 SHOTS=eyes",
+        "door-detail SIZE=1280x800 SHOTS=eyes",
+        "door-model ",
+        "door-detail SIZE=320x740 SHOTS=eyes",
+        "door-detail SIZE=768x1024 SHOTS=eyes"
+    ],
+    "samples": {
+        "oldPhone": {
+            "engine": "156.0.8078.79",
+            "width": 390,
+            "height": 844,
+            "shots": [
+                {
+                    "label": "eyes",
+                    "view": true,
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 110,
+                            "faces": 186926,
+                            "programs": 1,
+                            "textures": 2
+                        },
+                        {
+                            "screen": true,
+                            "draws": 17,
+                            "faces": 23224,
+                            "programs": 6,
+                            "textures": 5
+                        }
+                    ],
+                    "eye": [
+                        7.67,
+                        2.2760000000000002,
+                        -16.95212
+                    ],
+                    "yaw": 1.57006639991723,
+                    "pitch": -0.136,
+                    "lamp": [
+                        195,
+                        235
+                    ],
+                    "pivot": [
+                        429,
+                        735
+                    ],
+                    "base": [
+                        432,
+                        795
+                    ],
+                    "rim": [
+                        [
+                            390,
+                            734
+                        ],
+                        [
+                            467,
+                            734
+                        ],
+                        [
+                            432,
+                            810
+                        ]
+                    ]
+                },
+                {
+                    "label": "visitor",
+                    "view": true,
+                    "items": [
+                        {
+                            "screen": true,
+                            "draws": 39,
+                            "faces": 39098,
+                            "programs": 8,
+                            "textures": 6
+                        }
+                    ],
+                    "eye": [
+                        4.799714793608457,
+                        2.074279645221437,
+                        -16.14016420427163
+                    ],
+                    "yaw": 1.50106639991723,
+                    "pitch": 0.009,
+                    "lamp": [
+                        118,
+                        296
+                    ],
+                    "pivot": [
+                        222,
+                        475
+                    ],
+                    "base": [
+                        222,
+                        497
+                    ],
+                    "rim": [
+                        [
+                            207,
+                            475
+                        ],
+                        [
+                            236,
+                            475
+                        ],
+                        [
+                            222,
+                            502
+                        ]
+                    ]
+                },
+                {
+                    "label": "warm",
+                    "view": true,
+                    "items": [
+                        {
+                            "screen": true,
+                            "draws": 40,
+                            "faces": 39100,
+                            "programs": 9,
+                            "textures": 7
+                        }
+                    ],
+                    "eye": [
+                        4.799714793608457,
+                        2.074279645221437,
+                        -16.14016420427163
+                    ],
+                    "yaw": 1.50106639991723,
+                    "pitch": 0.009,
+                    "lamp": [
+                        118,
+                        296
+                    ],
+                    "pivot": [
+                        222,
+                        475
+                    ],
+                    "base": [
+                        222,
+                        497
+                    ],
+                    "rim": [
+                        [
+                            207,
+                            475
+                        ],
+                        [
+                            236,
+                            475
+                        ],
+                        [
+                            222,
+                            502
+                        ]
+                    ]
+                },
+                {
+                    "label": "lock",
+                    "view": false,
+                    "items": [
+                        {
+                            "screen": true,
+                            "draws": 39,
+                            "faces": 39098,
+                            "programs": 9,
+                            "textures": 7
+                        }
+                    ],
+                    "lensStats": {
+                        "screen": true,
+                        "draws": 18,
+                        "faces": 16048,
+                        "programs": 9,
+                        "textures": 7
+                    },
+                    "eye": [
+                        8.89,
+                        1.79,
+                        -16.47512
+                    ],
+                    "yaw": 1.50106639991723,
+                    "pitch": 0.009,
+                    "lamp": [
+                        3482,
+                        7579
+                    ],
+                    "pivot": [
+                        204,
+                        484
+                    ],
+                    "base": [
+                        204,
+                        693
+                    ],
+                    "rim": [
+                        [
+                            54,
+                            491
+                        ],
+                        [
+                            344,
+                            476
+                        ],
+                        [
+                            204,
+                            742
+                        ]
+                    ]
+                }
+            ]
+        },
+        "oldDesk": {
+            "engine": "156.0.8078.79",
+            "width": 960,
+            "height": 640,
+            "shots": [
+                {
+                    "label": "eyes",
+                    "view": true,
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 110,
+                            "faces": 186926,
+                            "programs": 1,
+                            "textures": 2
+                        },
+                        {
+                            "screen": true,
+                            "draws": 24,
+                            "faces": 34736,
+                            "programs": 8,
+                            "textures": 6
+                        }
+                    ],
+                    "eye": [
+                        7.67,
+                        2.2760000000000002,
+                        -16.95212
+                    ],
+                    "yaw": 1.57006639991723,
+                    "pitch": -0.136,
+                    "lamp": [
+                        480,
+                        154
+                    ],
+                    "pivot": [
+                        687,
+                        597
+                    ],
+                    "base": [
+                        690,
+                        651
+                    ],
+                    "rim": [
+                        [
+                            653,
+                            597
+                        ],
+                        [
+                            722,
+                            597
+                        ],
+                        [
+                            690,
+                            664
+                        ]
+                    ]
+                },
+                {
+                    "label": "visitor",
+                    "view": true,
+                    "items": [
+                        {
+                            "screen": true,
+                            "draws": 45,
+                            "faces": 49940,
+                            "programs": 8,
+                            "textures": 7
+                        }
+                    ],
+                    "eye": [
+                        4.821313557862229,
+                        2.074279645221437,
+                        -15.830917549669337
+                    ],
+                    "yaw": 1.50106639991723,
+                    "pitch": 0.009,
+                    "lamp": [
+                        370,
+                        208
+                    ],
+                    "pivot": [
+                        467,
+                        367
+                    ],
+                    "base": [
+                        467,
+                        386
+                    ],
+                    "rim": [
+                        [
+                            454,
+                            367
+                        ],
+                        [
+                            480,
+                            367
+                        ],
+                        [
+                            467,
+                            391
+                        ]
+                    ]
+                },
+                {
+                    "label": "warm",
+                    "view": true,
+                    "items": [
+                        {
+                            "screen": true,
+                            "draws": 46,
+                            "faces": 49942,
+                            "programs": 9,
+                            "textures": 8
+                        }
+                    ],
+                    "eye": [
+                        4.821313557862229,
+                        2.074279645221437,
+                        -15.830917549669337
+                    ],
+                    "yaw": 1.50106639991723,
+                    "pitch": 0.009,
+                    "lamp": [
+                        370,
+                        208
+                    ],
+                    "pivot": [
+                        467,
+                        367
+                    ],
+                    "base": [
+                        467,
+                        386
+                    ],
+                    "rim": [
+                        [
+                            454,
+                            367
+                        ],
+                        [
+                            480,
+                            367
+                        ],
+                        [
+                            467,
+                            391
+                        ]
+                    ]
+                },
+                {
+                    "label": "pair",
+                    "view": false,
+                    "items": [
+                        {
+                            "screen": true,
+                            "draws": 45,
+                            "faces": 49940,
+                            "programs": 9,
+                            "textures": 8
+                        }
+                    ],
+                    "lensStats": {
+                        "screen": true,
+                        "draws": 25,
+                        "faces": 31768,
+                        "programs": 9,
+                        "textures": 8
+                    },
+                    "eye": [
+                        8.33,
+                        1.87,
+                        -16.305120000000002
+                    ],
+                    "yaw": 1.50106639991723,
+                    "pitch": 0.009,
+                    "lamp": [
+                        -1349,
+                        -2131
+                    ],
+                    "pivot": [
+                        298,
+                        346
+                    ],
+                    "base": [
+                        302,
+                        441
+                    ],
+                    "rim": [
+                        [
+                            227,
+                            349
+                        ],
+                        [
+                            366,
+                            342
+                        ],
+                        [
+                            303,
+                            464
+                        ]
+                    ]
+                },
+                {
+                    "label": "lock",
+                    "view": false,
+                    "items": [
+                        {
+                            "screen": true,
+                            "draws": 45,
+                            "faces": 49940,
+                            "programs": 9,
+                            "textures": 8
+                        }
+                    ],
+                    "lensStats": {
+                        "screen": true,
+                        "draws": 24,
+                        "faces": 25758,
+                        "programs": 9,
+                        "textures": 8
+                    },
+                    "eye": [
+                        8.89,
+                        1.79,
+                        -16.47512
+                    ],
+                    "yaw": 1.50106639991723,
+                    "pitch": 0.009,
+                    "lamp": [
+                        2973,
+                        5747
+                    ],
+                    "pivot": [
+                        487,
+                        367
+                    ],
+                    "base": [
+                        487,
+                        526
+                    ],
+                    "rim": [
+                        [
+                            373,
+                            372
+                        ],
+                        [
+                            593,
+                            361
+                        ],
+                        [
+                            487,
+                            563
+                        ]
+                    ]
+                },
+                {
+                    "label": "side",
+                    "view": false,
+                    "items": [
+                        {
+                            "screen": true,
+                            "draws": 45,
+                            "faces": 49940,
+                            "programs": 9,
+                            "textures": 8
+                        }
+                    ],
+                    "lensStats": {
+                        "screen": true,
+                        "draws": 26,
+                        "faces": 27774,
+                        "programs": 9,
+                        "textures": 8
+                    },
+                    "eye": [
+                        9.186,
+                        1.68,
+                        -16.825120000000002
+                    ],
+                    "yaw": 1.50106639991723,
+                    "pitch": 0.009,
+                    "lamp": [
+                        386,
+                        2837
+                    ],
+                    "pivot": [
+                        505,
+                        264
+                    ],
+                    "base": [
+                        504,
+                        447
+                    ],
+                    "rim": [
+                        [
+                            413,
+                            271
+                        ],
+                        [
+                            577,
+                            256
+                        ],
+                        [
+                            504,
+                            489
+                        ]
+                    ]
+                },
+                {
+                    "label": "raise",
+                    "view": false,
+                    "items": [
+                        {
+                            "screen": true,
+                            "draws": 45,
+                            "faces": 49940,
+                            "programs": 9,
+                            "textures": 8
+                        }
+                    ],
+                    "lensStats": {
+                        "screen": true,
+                        "draws": 22,
+                        "faces": 25374,
+                        "programs": 9,
+                        "textures": 8
+                    },
+                    "eye": [
+                        9.038,
+                        1.671,
+                        -16.427120000000002
+                    ],
+                    "yaw": 1.50106639991723,
+                    "pitch": 0.009,
+                    "lamp": [
+                        1862,
+                        3523
+                    ],
+                    "pivot": [
+                        490,
+                        250
+                    ],
+                    "base": [
+                        489,
+                        478
+                    ],
+                    "rim": [
+                        [
+                            326,
+                            251
+                        ],
+                        [
+                            640,
+                            246
+                        ],
+                        [
+                            489,
+                            531
+                        ]
+                    ]
+                }
+            ]
+        },
+        "oldRotate": {
+            "engine": "156.0.8078.79",
+            "width": 844,
+            "height": 390,
+            "shots": [
+                {
+                    "label": "eyes",
+                    "view": true,
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 110,
+                            "faces": 186926,
+                            "programs": 1,
+                            "textures": 2
+                        },
+                        {
+                            "screen": true,
+                            "draws": 30,
+                            "faces": 39128,
+                            "programs": 8,
+                            "textures": 7
+                        }
+                    ],
+                    "eye": [
+                        7.67,
+                        2.2760000000000002,
+                        -16.95212
+                    ],
+                    "yaw": 1.57006639991723,
+                    "pitch": -0.136,
+                    "lamp": [
+                        422,
+                        94
+                    ],
+                    "pivot": [
+                        548,
+                        364
+                    ],
+                    "base": [
+                        550,
+                        397
+                    ],
+                    "rim": [
+                        [
+                            527,
+                            364
+                        ],
+                        [
+                            569,
+                            364
+                        ],
+                        [
+                            550,
+                            405
+                        ]
+                    ]
+                }
+            ]
+        },
+        "oldSlim": {
+            "engine": "156.0.8078.79",
+            "width": 393,
+            "height": 932,
+            "shots": [
+                {
+                    "label": "eyes",
+                    "view": true,
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 110,
+                            "faces": 186926,
+                            "programs": 1,
+                            "textures": 2
+                        },
+                        {
+                            "screen": true,
+                            "draws": 15,
+                            "faces": 19224,
+                            "programs": 6,
+                            "textures": 5
+                        }
+                    ],
+                    "eye": [
+                        7.67,
+                        2.2760000000000002,
+                        -16.95212
+                    ],
+                    "yaw": 1.57006639991723,
+                    "pitch": -0.136,
+                    "lamp": [
+                        196,
+                        260
+                    ],
+                    "pivot": [
+                        455,
+                        811
+                    ],
+                    "base": [
+                        458,
+                        878
+                    ],
+                    "rim": [
+                        [
+                            412,
+                            811
+                        ],
+                        [
+                            497,
+                            811
+                        ],
+                        [
+                            459,
+                            894
+                        ]
+                    ]
+                }
+            ]
+        },
+        "currentPhone": {
+            "engine": "156.0.8078.79",
+            "width": 390,
+            "height": 844,
+            "shots": [
+                {
+                    "label": "eyes",
+                    "view": true,
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 110,
+                            "faces": 186926,
+                            "programs": 1,
+                            "textures": 2
+                        },
+                        {
+                            "screen": false,
+                            "draws": 7,
+                            "faces": 3512,
+                            "programs": 4,
+                            "textures": 6
+                        },
+                        {
+                            "screen": true,
+                            "draws": 20,
+                            "faces": 22352,
+                            "programs": 11,
+                            "textures": 6
+                        }
+                    ],
+                    "eye": [
+                        7.67,
+                        2.2760000000000002,
+                        -16.95212
+                    ],
+                    "yaw": 1.6900663999172298,
+                    "pitch": -0.018,
+                    "lamp": [
+                        139,
+                        221
+                    ],
+                    "crown": [
+                        139,
+                        127
+                    ],
+                    "edge": [
+                        56,
+                        182
+                    ],
+                    "pivot": [
+                        297,
+                        582
+                    ],
+                    "base": [
+                        298,
+                        620
+                    ],
+                    "rim": [
+                        [
+                            272,
+                            582
+                        ],
+                        [
+                            323,
+                            580
+                        ],
+                        [
+                            298,
+                            630
+                        ]
+                    ]
+                },
+                {
+                    "label": "visitor",
+                    "view": true,
+                    "items": [
+                        {
+                            "screen": true,
+                            "draws": 38,
+                            "faces": 39054,
+                            "programs": 12,
+                            "textures": 7
+                        }
+                    ],
+                    "eye": [
+                        4.799714793608457,
+                        2.074279645221437,
+                        -16.14016420427163
+                    ],
+                    "yaw": 1.50106639991723,
+                    "pitch": 0.009,
+                    "lamp": [
+                        118,
+                        296
+                    ],
+                    "crown": [
+                        119,
+                        252
+                    ],
+                    "edge": [
+                        84,
+                        279
+                    ],
+                    "pivot": [
+                        222,
+                        475
+                    ],
+                    "base": [
+                        222,
+                        497
+                    ],
+                    "rim": [
+                        [
+                            207,
+                            475
+                        ],
+                        [
+                            236,
+                            475
+                        ],
+                        [
+                            222,
+                            502
+                        ]
+                    ]
+                },
+                {
+                    "label": "warm",
+                    "view": true,
+                    "items": [
+                        {
+                            "screen": true,
+                            "draws": 39,
+                            "faces": 39056,
+                            "programs": 13,
+                            "textures": 8
+                        }
+                    ],
+                    "eye": [
+                        4.799714793608457,
+                        2.074279645221437,
+                        -16.14016420427163
+                    ],
+                    "yaw": 1.50106639991723,
+                    "pitch": 0.009,
+                    "lamp": [
+                        118,
+                        296
+                    ],
+                    "crown": [
+                        119,
+                        252
+                    ],
+                    "edge": [
+                        84,
+                        279
+                    ],
+                    "pivot": [
+                        222,
+                        475
+                    ],
+                    "base": [
+                        222,
+                        497
+                    ],
+                    "rim": [
+                        [
+                            207,
+                            475
+                        ],
+                        [
+                            236,
+                            475
+                        ],
+                        [
+                            222,
+                            502
+                        ]
+                    ]
+                },
+                {
+                    "label": "lock",
+                    "view": false,
+                    "items": [
+                        {
+                            "screen": true,
+                            "draws": 38,
+                            "faces": 39054,
+                            "programs": 13,
+                            "textures": 8
+                        }
+                    ],
+                    "lensStats": {
+                        "screen": true,
+                        "draws": 17,
+                        "faces": 19022,
+                        "programs": 13,
+                        "textures": 8
+                    },
+                    "eye": [
+                        8.89,
+                        1.79,
+                        -16.47512
+                    ],
+                    "yaw": 1.50106639991723,
+                    "pitch": 0.009,
+                    "lamp": [
+                        3482,
+                        7579
+                    ],
+                    "crown": [
+                        3439,
+                        9282
+                    ],
+                    "edge": [
+                        4126,
+                        6792
+                    ],
+                    "pivot": [
+                        204,
+                        484
+                    ],
+                    "base": [
+                        204,
+                        693
+                    ],
+                    "rim": [
+                        [
+                            54,
+                            491
+                        ],
+                        [
+                            344,
+                            476
+                        ],
+                        [
+                            204,
+                            742
+                        ]
+                    ]
+                }
+            ]
+        },
+        "currentDesk": {
+            "engine": "156.0.8078.79",
+            "width": 960,
+            "height": 640,
+            "shots": [
+                {
+                    "label": "eyes",
+                    "view": true,
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 110,
+                            "faces": 186926,
+                            "programs": 1,
+                            "textures": 2
+                        },
+                        {
+                            "screen": false,
+                            "draws": 8,
+                            "faces": 4052,
+                            "programs": 4,
+                            "textures": 6
+                        },
+                        {
+                            "screen": true,
+                            "draws": 33,
+                            "faces": 43122,
+                            "programs": 12,
+                            "textures": 8
+                        }
+                    ],
+                    "eye": [
+                        7.67,
+                        2.2760000000000002,
+                        -16.95212
+                    ],
+                    "yaw": 1.6900663999172298,
+                    "pitch": -0.018,
+                    "lamp": [
+                        433,
+                        152
+                    ],
+                    "crown": [
+                        433,
+                        74
+                    ],
+                    "edge": [
+                        364,
+                        120
+                    ],
+                    "pivot": [
+                        565,
+                        453
+                    ],
+                    "base": [
+                        565,
+                        485
+                    ],
+                    "rim": [
+                        [
+                            544,
+                            454
+                        ],
+                        [
+                            586,
+                            452
+                        ],
+                        [
+                            566,
+                            493
+                        ]
+                    ]
+                },
+                {
+                    "label": "visitor",
+                    "view": true,
+                    "items": [
+                        {
+                            "screen": true,
+                            "draws": 44,
+                            "faces": 49896,
+                            "programs": 12,
+                            "textures": 8
+                        }
+                    ],
+                    "eye": [
+                        4.821313557862229,
+                        2.074279645221437,
+                        -15.830917549669337
+                    ],
+                    "yaw": 1.50106639991723,
+                    "pitch": 0.009,
+                    "lamp": [
+                        370,
+                        208
+                    ],
+                    "crown": [
+                        372,
+                        169
+                    ],
+                    "edge": [
+                        341,
+                        194
+                    ],
+                    "pivot": [
+                        467,
+                        367
+                    ],
+                    "base": [
+                        467,
+                        386
+                    ],
+                    "rim": [
+                        [
+                            454,
+                            367
+                        ],
+                        [
+                            480,
+                            367
+                        ],
+                        [
+                            467,
+                            391
+                        ]
+                    ]
+                },
+                {
+                    "label": "warm",
+                    "view": true,
+                    "items": [
+                        {
+                            "screen": true,
+                            "draws": 45,
+                            "faces": 49898,
+                            "programs": 13,
+                            "textures": 9
+                        }
+                    ],
+                    "eye": [
+                        4.821313557862229,
+                        2.074279645221437,
+                        -15.830917549669337
+                    ],
+                    "yaw": 1.50106639991723,
+                    "pitch": 0.009,
+                    "lamp": [
+                        370,
+                        208
+                    ],
+                    "crown": [
+                        372,
+                        169
+                    ],
+                    "edge": [
+                        341,
+                        194
+                    ],
+                    "pivot": [
+                        467,
+                        367
+                    ],
+                    "base": [
+                        467,
+                        386
+                    ],
+                    "rim": [
+                        [
+                            454,
+                            367
+                        ],
+                        [
+                            480,
+                            367
+                        ],
+                        [
+                            467,
+                            391
+                        ]
+                    ]
+                },
+                {
+                    "label": "pair",
+                    "view": false,
+                    "items": [
+                        {
+                            "screen": true,
+                            "draws": 44,
+                            "faces": 49896,
+                            "programs": 13,
+                            "textures": 9
+                        }
+                    ],
+                    "lensStats": {
+                        "screen": true,
+                        "draws": 23,
+                        "faces": 34406,
+                        "programs": 13,
+                        "textures": 9
+                    },
+                    "eye": [
+                        8.33,
+                        1.87,
+                        -16.305120000000002
+                    ],
+                    "yaw": 1.50106639991723,
+                    "pitch": 0.009,
+                    "lamp": [
+                        -1349,
+                        -2131
+                    ],
+                    "crown": [
+                        -1414,
+                        -2890
+                    ],
+                    "edge": [
+                        -2216,
+                        -2754
+                    ],
+                    "pivot": [
+                        298,
+                        346
+                    ],
+                    "base": [
+                        302,
+                        441
+                    ],
+                    "rim": [
+                        [
+                            227,
+                            349
+                        ],
+                        [
+                            366,
+                            342
+                        ],
+                        [
+                            303,
+                            464
+                        ]
+                    ]
+                },
+                {
+                    "label": "lock",
+                    "view": false,
+                    "items": [
+                        {
+                            "screen": true,
+                            "draws": 44,
+                            "faces": 49896,
+                            "programs": 13,
+                            "textures": 9
+                        }
+                    ],
+                    "lensStats": {
+                        "screen": true,
+                        "draws": 22,
+                        "faces": 28396,
+                        "programs": 13,
+                        "textures": 9
+                    },
+                    "eye": [
+                        8.89,
+                        1.79,
+                        -16.47512
+                    ],
+                    "yaw": 1.50106639991723,
+                    "pitch": 0.009,
+                    "lamp": [
+                        2973,
+                        5747
+                    ],
+                    "crown": [
+                        2940,
+                        7038
+                    ],
+                    "edge": [
+                        3461,
+                        5150
+                    ],
+                    "pivot": [
+                        487,
+                        367
+                    ],
+                    "base": [
+                        487,
+                        526
+                    ],
+                    "rim": [
+                        [
+                            373,
+                            372
+                        ],
+                        [
+                            593,
+                            361
+                        ],
+                        [
+                            487,
+                            563
+                        ]
+                    ]
+                },
+                {
+                    "label": "side",
+                    "view": false,
+                    "items": [
+                        {
+                            "screen": true,
+                            "draws": 44,
+                            "faces": 49896,
+                            "programs": 13,
+                            "textures": 9
+                        }
+                    ],
+                    "lensStats": {
+                        "screen": true,
+                        "draws": 24,
+                        "faces": 30412,
+                        "programs": 13,
+                        "textures": 9
+                    },
+                    "eye": [
+                        9.186,
+                        1.68,
+                        -16.825120000000002
+                    ],
+                    "yaw": 1.50106639991723,
+                    "pitch": 0.009,
+                    "lamp": [
+                        386,
+                        2837
+                    ],
+                    "crown": [
+                        455,
+                        3357
+                    ],
+                    "edge": [
+                        693,
+                        2192
+                    ],
+                    "pivot": [
+                        505,
+                        264
+                    ],
+                    "base": [
+                        504,
+                        447
+                    ],
+                    "rim": [
+                        [
+                            413,
+                            271
+                        ],
+                        [
+                            577,
+                            256
+                        ],
+                        [
+                            504,
+                            489
+                        ]
+                    ]
+                },
+                {
+                    "label": "raise",
+                    "view": false,
+                    "items": [
+                        {
+                            "screen": true,
+                            "draws": 44,
+                            "faces": 49896,
+                            "programs": 13,
+                            "textures": 9
+                        }
+                    ],
+                    "lensStats": {
+                        "screen": true,
+                        "draws": 21,
+                        "faces": 28348,
+                        "programs": 13,
+                        "textures": 9
+                    },
+                    "eye": [
+                        9.038,
+                        1.671,
+                        -16.427120000000002
+                    ],
+                    "yaw": 1.50106639991723,
+                    "pitch": 0.009,
+                    "lamp": [
+                        1862,
+                        3523
+                    ],
+                    "crown": [
+                        1865,
+                        4281
+                    ],
+                    "edge": [
+                        2321,
+                        3494
+                    ],
+                    "pivot": [
+                        490,
+                        250
+                    ],
+                    "base": [
+                        489,
+                        478
+                    ],
+                    "rim": [
+                        [
+                            326,
+                            251
+                        ],
+                        [
+                            640,
+                            246
+                        ],
+                        [
+                            489,
+                            531
+                        ]
+                    ]
+                }
+            ]
+        },
+        "currentRotate": {
+            "engine": "156.0.8078.79",
+            "width": 844,
+            "height": 390,
+            "shots": [
+                {
+                    "label": "eyes",
+                    "view": true,
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 110,
+                            "faces": 186926,
+                            "programs": 1,
+                            "textures": 2
+                        },
+                        {
+                            "screen": false,
+                            "draws": 10,
+                            "faces": 7132,
+                            "programs": 4,
+                            "textures": 6
+                        },
+                        {
+                            "screen": true,
+                            "draws": 38,
+                            "faces": 48922,
+                            "programs": 12,
+                            "textures": 8
+                        }
+                    ],
+                    "eye": [
+                        7.67,
+                        2.2760000000000002,
+                        -16.95212
+                    ],
+                    "yaw": 1.6900663999172298,
+                    "pitch": -0.018,
+                    "lamp": [
+                        394,
+                        93
+                    ],
+                    "crown": [
+                        394,
+                        45
+                    ],
+                    "edge": [
+                        352,
+                        73
+                    ],
+                    "pivot": [
+                        474,
+                        276
+                    ],
+                    "base": [
+                        474,
+                        296
+                    ],
+                    "rim": [
+                        [
+                            461,
+                            276
+                        ],
+                        [
+                            487,
+                            275
+                        ],
+                        [
+                            474,
+                            300
+                        ]
+                    ]
+                }
+            ]
+        },
+        "currentSlim": {
+            "engine": "156.0.8078.79",
+            "width": 393,
+            "height": 932,
+            "shots": [
+                {
+                    "label": "eyes",
+                    "view": true,
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 110,
+                            "faces": 186926,
+                            "programs": 1,
+                            "textures": 2
+                        },
+                        {
+                            "screen": false,
+                            "draws": 7,
+                            "faces": 3512,
+                            "programs": 4,
+                            "textures": 6
+                        },
+                        {
+                            "screen": true,
+                            "draws": 20,
+                            "faces": 22352,
+                            "programs": 11,
+                            "textures": 6
+                        }
+                    ],
+                    "eye": [
+                        7.67,
+                        2.2760000000000002,
+                        -16.95212
+                    ],
+                    "yaw": 1.6900663999172298,
+                    "pitch": -0.018,
+                    "lamp": [
+                        135,
+                        244
+                    ],
+                    "crown": [
+                        135,
+                        140
+                    ],
+                    "edge": [
+                        43,
+                        201
+                    ],
+                    "pivot": [
+                        310,
+                        642
+                    ],
+                    "base": [
+                        310,
+                        685
+                    ],
+                    "rim": [
+                        [
+                            282,
+                            643
+                        ],
+                        [
+                            337,
+                            641
+                        ],
+                        [
+                            310,
+                            695
+                        ]
+                    ]
+                }
+            ]
+        },
+        "currentTiny": {
+            "engine": "156.0.8078.79",
+            "width": 360,
+            "height": 800,
+            "shots": [
+                {
+                    "label": "eyes",
+                    "view": true,
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 110,
+                            "faces": 186926,
+                            "programs": 1,
+                            "textures": 2
+                        },
+                        {
+                            "screen": false,
+                            "draws": 7,
+                            "faces": 3512,
+                            "programs": 4,
+                            "textures": 6
+                        },
+                        {
+                            "screen": true,
+                            "draws": 20,
+                            "faces": 22352,
+                            "programs": 11,
+                            "textures": 6
+                        }
+                    ],
+                    "eye": [
+                        7.67,
+                        2.2760000000000002,
+                        -16.95212
+                    ],
+                    "yaw": 1.6900663999172298,
+                    "pitch": -0.018,
+                    "lamp": [
+                        127,
+                        209
+                    ],
+                    "crown": [
+                        127,
+                        120
+                    ],
+                    "edge": [
+                        48,
+                        172
+                    ],
+                    "pivot": [
+                        277,
+                        551
+                    ],
+                    "base": [
+                        277,
+                        588
+                    ],
+                    "rim": [
+                        [
+                            253,
+                            552
+                        ],
+                        [
+                            301,
+                            550
+                        ],
+                        [
+                            277,
+                            597
+                        ]
+                    ]
+                }
+            ]
+        },
+        "currentWide": {
+            "engine": "156.0.8078.79",
+            "width": 1280,
+            "height": 800,
+            "shots": [
+                {
+                    "label": "eyes",
+                    "view": true,
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 110,
+                            "faces": 186926,
+                            "programs": 1,
+                            "textures": 2
+                        },
+                        {
+                            "screen": false,
+                            "draws": 8,
+                            "faces": 4052,
+                            "programs": 4,
+                            "textures": 6
+                        },
+                        {
+                            "screen": true,
+                            "draws": 33,
+                            "faces": 43122,
+                            "programs": 12,
+                            "textures": 8
+                        }
+                    ],
+                    "eye": [
+                        7.67,
+                        2.2760000000000002,
+                        -16.95212
+                    ],
+                    "yaw": 1.6900663999172298,
+                    "pitch": -0.018,
+                    "lamp": [
+                        582,
+                        190
+                    ],
+                    "crown": [
+                        582,
+                        93
+                    ],
+                    "edge": [
+                        496,
+                        150
+                    ],
+                    "pivot": [
+                        747,
+                        566
+                    ],
+                    "base": [
+                        747,
+                        606
+                    ],
+                    "rim": [
+                        [
+                            720,
+                            567
+                        ],
+                        [
+                            773,
+                            565
+                        ],
+                        [
+                            747,
+                            616
+                        ]
+                    ]
+                }
+            ]
+        },
+        "currentShort": {
+            "engine": "156.0.8078.79",
+            "width": 320,
+            "height": 740,
+            "shots": [
+                {
+                    "label": "eyes",
+                    "view": true,
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 110,
+                            "faces": 186926,
+                            "programs": 1,
+                            "textures": 2
+                        },
+                        {
+                            "screen": false,
+                            "draws": 7,
+                            "faces": 3512,
+                            "programs": 4,
+                            "textures": 6
+                        },
+                        {
+                            "screen": true,
+                            "draws": 20,
+                            "faces": 22352,
+                            "programs": 11,
+                            "textures": 6
+                        }
+                    ],
+                    "eye": [
+                        7.67,
+                        2.2760000000000002,
+                        -16.95212
+                    ],
+                    "yaw": 1.6900663999172298,
+                    "pitch": -0.018,
+                    "lamp": [
+                        111,
+                        193
+                    ],
+                    "crown": [
+                        111,
+                        111
+                    ],
+                    "edge": [
+                        38,
+                        159
+                    ],
+                    "pivot": [
+                        250,
+                        510
+                    ],
+                    "base": [
+                        250,
+                        544
+                    ],
+                    "rim": [
+                        [
+                            228,
+                            511
+                        ],
+                        [
+                            272,
+                            509
+                        ],
+                        [
+                            250,
+                            552
+                        ]
+                    ]
+                }
+            ]
+        },
+        "currentMid": {
+            "engine": "156.0.8078.79",
+            "width": 768,
+            "height": 1024,
+            "shots": [
+                {
+                    "label": "eyes",
+                    "view": true,
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 110,
+                            "faces": 186926,
+                            "programs": 1,
+                            "textures": 2
+                        },
+                        {
+                            "screen": false,
+                            "draws": 7,
+                            "faces": 3512,
+                            "programs": 4,
+                            "textures": 6
+                        },
+                        {
+                            "screen": true,
+                            "draws": 22,
+                            "faces": 30754,
+                            "programs": 11,
+                            "textures": 6
+                        }
+                    ],
+                    "eye": [
+                        7.67,
+                        2.2760000000000002,
+                        -16.95212
+                    ],
+                    "yaw": 1.6900663999172298,
+                    "pitch": -0.018,
+                    "lamp": [
+                        316,
+                        268
+                    ],
+                    "crown": [
+                        316,
+                        154
+                    ],
+                    "edge": [
+                        216,
+                        220
+                    ],
+                    "pivot": [
+                        508,
+                        706
+                    ],
+                    "base": [
+                        509,
+                        752
+                    ],
+                    "rim": [
+                        [
+                            477,
+                            707
+                        ],
+                        [
+                            539,
+                            704
+                        ],
+                        [
+                            509,
+                            764
+                        ]
+                    ]
+                }
+            ]
+        },
+        "gamePhone": [
+            {
+                "key": "01-invite",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "02-boat",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "05-landed",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "06-shore",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "07-light-0",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "07-eyes",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "07-view",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "07-shoulder",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "08-choices",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "09-knock",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "09-reload",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "10-source",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 221,
+                "bad": []
+            },
+            {
+                "key": "10-knock",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 31,
+                "bad": []
+            },
+            {
+                "key": "09-wait",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "10-wait",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 31,
+                "bad": []
+            },
+            {
+                "key": "09-roam",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "10-roam",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 31,
+                "bad": []
+            },
+            {
+                "key": "07-light-1",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "09-return",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "10-return",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 31,
+                "bad": []
+            },
+            {
+                "key": "11-afloat",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "12-log",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 109,
+                "bad": []
+            },
+            {
+                "key": "13-bell",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "14-reopen",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 84,
+                "bad": []
+            },
+            {
+                "key": "15-finished",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 133,
+                "bad": []
+            },
+            {
+                "key": "16-hidden",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "16-retake",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "print-13-edition",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "print-14-finder",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "print-15-edition",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "print-16-album",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "print-17-reopened",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "17-previous",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            }
+        ],
+        "gameDesk": [
+            {
+                "key": "01-invite",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "02-boat",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "05-landed",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "06-shore",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "07-light-0",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "07-eyes",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "07-view",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "07-shoulder",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "08-choices",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "09-knock",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "10-source",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 319,
+                "bad": []
+            },
+            {
+                "key": "10-knock",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 164,
+                "bad": []
+            },
+            {
+                "key": "09-roam",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "10-roam",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 164,
+                "bad": []
+            },
+            {
+                "key": "07-light-1",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "09-return",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "10-return",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 164,
+                "bad": []
+            },
+            {
+                "key": "11-afloat",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "12-log",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "13-bell",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "14-reopen",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            }
+        ],
+        "gameWide": [
+            {
+                "key": "01-invite",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 186,
+                "bad": []
+            },
+            {
+                "key": "02-boat",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "05-landed",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "06-shore",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "07-light-0",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "07-eyes",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "07-view",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "07-shoulder",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "08-choices",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "09-knock",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "10-source",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 680,
+                "bad": []
+            },
+            {
+                "key": "10-knock",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 525,
+                "bad": []
+            },
+            {
+                "key": "11-afloat",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "12-log",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 181,
+                "bad": []
+            },
+            {
+                "key": "13-bell",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 260,
+                "bad": []
+            },
+            {
+                "key": "14-reopen",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 181,
+                "bad": []
+            }
+        ],
+        "gamePaper": [
+            {
+                "key": "01-invite",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "02-boat",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "05-landed",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "06-shore",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "07-light-0",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "08-choices",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "09-knock",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "10-source",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 321,
+                "bad": []
+            },
+            {
+                "key": "10-knock",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 131,
+                "bad": []
+            },
+            {
+                "key": "09-roam",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "10-roam",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 131,
+                "bad": []
+            },
+            {
+                "key": "11-afloat",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "12-log",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 170,
+                "bad": []
+            },
+            {
+                "key": "13-bell",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "14-reopen",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 147,
+                "bad": []
+            }
+        ],
+        "model": {
+            "models": [
+                {
+                    "id": 0,
+                    "vertices": 3328,
+                    "faces": 4088,
+                    "bytes": 117712,
+                    "mobile": 440,
+                    "stationary": 2888,
+                    "lowest": 0.32499998807907104,
+                    "farPlate": 0.32499998807907104,
+                    "closest": 0.32499998807907104,
+                    "deepest": 0.32499998807907104
+                },
+                {
+                    "id": 1,
+                    "vertices": 592,
+                    "faces": 852,
+                    "bytes": 21688,
+                    "mobile": 140,
+                    "stationary": 452,
+                    "lowest": 0.32499998807907104,
+                    "farPlate": 0.32499998807907104,
+                    "closest": 0.32499998807907104,
+                    "deepest": 0.32499998807907104
+                }
+            ],
+            "tolerance": 1e-05,
+            "poses": 121
+        }
+    }
+}

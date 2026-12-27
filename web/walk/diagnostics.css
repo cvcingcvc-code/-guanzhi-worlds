@@ -1,0 +1,46 @@
+*{box-sizing:border-box}
+:root{font:16px/1.65 system-ui,"PingFang SC",sans-serif;color:#263932;background:#f3eddd}
+body,fieldset,h1,p{margin:0}
+main{display:grid;grid-template-columns:46% 1fr;min-height:100vh;min-height:100svh}
+.vista{background:#34443d url(./art/arch.webp) 56% 48%/cover}
+section{width:min(100%,535px);margin:auto;padding:clamp(26px,4vw,55px) 32px}
+header{display:flex;align-items:center;gap:14px;letter-spacing:.18em;font:600 16px "Songti SC",serif}
+h1{font:600 clamp(34px,4vw,52px)/1.2 "Songti SC",serif;letter-spacing:.09em;margin:28px 0 14px}
+fieldset{border:0;padding:0;margin:25px 0 0}
+fieldset div{display:flex;gap:8px;margin:8px 0 13px}
+fieldset label,.kind{display:flex;align-items:center;gap:5px}
+fieldset label{justify-content:center;flex:1;min-height:46px;border-radius:7px;border:1px solid #c2baa6;cursor:pointer}
+fieldset label:has(input:checked){border-color:#345e4d;background:#e1e4d4}
+.kind{justify-content:space-between;gap:12px;flex-wrap:wrap}
+input{accent-color:#275c4d}
+select,button{font:inherit;color:inherit;border:1px solid #b9ac93;border-radius:7px;min-height:46px}
+select{background:#fffcf3;padding:6px 12px}
+button{cursor:pointer;background:#1b4940;color:#fff6df;width:100%;margin:20px auto 12px;padding:12px;font-weight:600;letter-spacing:.08em}
+.exit{font-size:15px}
+small{display:block;padding:14px 0;margin-top:16px;color:#5e5a4d;border-top:1px solid #76664340}
+a{display:inline-flex;align-items:center;min-height:44px;color:#235647;text-underline-offset:5px}
+@media(max-width:765px){
+  main{display:block}
+  .vista{height:clamp(96px,20svh,175px);background-position:50% 58%}
+  section{padding:23px max(21px,env(safe-area-inset-left)) max(24px,env(safe-area-inset-bottom))}
+  h1{margin:17px 0 10px}fieldset{margin:17px 0 0}
+}
+@media(max-height:500px){.vista{display:none}main{display:block}section{padding-top:20px}}
+
+@media(min-width:540px) and (max-height:500px){
+  section{width:min(100%,850px);display:grid;grid-template-columns:1fr minmax(254px,43%);column-gap:24px;grid-template-rows:auto auto 1fr auto auto;padding:16px max(16px,env(safe-area-inset-right)) 20px max(16px,env(safe-area-inset-left))}
+  header,section>p,h1{grid-column:1}
+  header{font-size:14px;gap:8px}
+  header img{width:25px;height:25px}
+  h1{font-size:28px;margin:10px 0}
+  section>p{font-size:14px}
+  .exit{margin-top:10px;font-size:14px}
+  form{grid-column:2;grid-row:1/5;align-self:center;font-size:14px}
+  fieldset{margin:0}
+  fieldset div{gap:4px}
+  fieldset label{gap:0;padding-right:5px}
+  button{margin-top:14px}
+  select{padding:6px}
+  small,a{grid-column:1/-1}
+  small{margin-top:10px}
+}

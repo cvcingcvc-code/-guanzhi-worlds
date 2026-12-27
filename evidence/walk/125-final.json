@@ -1,0 +1,1015 @@
+{
+  "conditions": "390x844 reduced motion, touch, local Chromium/SwiftShader. PANELS=1. New browser per 3-stop journey. A = R124 plus measurement, B = family props and history letter surface only. Same build twice per condition. Order by build A,B,B,A. Times in ms rounded to 0.1. No physical display timing.",
+  "observed": "end - sinceInput, first animation callback observing first batch fence success since WebGL getContext began",
+  "order": "ABBA",
+  "journeys": {
+    "family": {
+      "tea": {
+        "medianA": 1296.6,
+        "medianB": 529.2,
+        "samples": [
+          {
+            "from": "recent-click",
+            "page": "tea",
+            "surface": "h-object",
+            "sinceInput": 56.4,
+            "context": 84.4,
+            "programs": 3,
+            "draws": 98,
+            "uploads": [
+              [
+                1024,
+                512,
+                false
+              ],
+              [
+                638,
+                208,
+                false
+              ],
+              [
+                378,
+                540,
+                false
+              ],
+              [
+                378,
+                540,
+                false
+              ],
+              [
+                378,
+                540,
+                false
+              ],
+              [
+                128,
+                128,
+                false
+              ]
+            ],
+            "origin": 8074.10000000149,
+            "first": 213.3,
+            "sent": 305.7,
+            "failed": false,
+            "end": 1387.3,
+            "observed": 1330.9
+          },
+          {
+            "from": "recent-click",
+            "page": "tea",
+            "surface": "h-object",
+            "sinceInput": 68.8,
+            "context": 97,
+            "programs": 3,
+            "draws": 98,
+            "uploads": [
+              [
+                1024,
+                512,
+                true
+              ],
+              [
+                638,
+                208,
+                true
+              ],
+              [
+                378,
+                540,
+                true
+              ],
+              [
+                378,
+                540,
+                true
+              ],
+              [
+                378,
+                540,
+                true
+              ],
+              [
+                128,
+                128,
+                true
+              ]
+            ],
+            "origin": 7844.5,
+            "first": 268.2,
+            "sent": 326.8,
+            "failed": false,
+            "end": 570,
+            "observed": 501.2
+          },
+          {
+            "from": "recent-click",
+            "page": "tea",
+            "surface": "h-object",
+            "sinceInput": 52.9,
+            "context": 91.9,
+            "programs": 3,
+            "draws": 98,
+            "uploads": [
+              [
+                1024,
+                512,
+                true
+              ],
+              [
+                638,
+                208,
+                true
+              ],
+              [
+                378,
+                540,
+                true
+              ],
+              [
+                378,
+                540,
+                true
+              ],
+              [
+                378,
+                540,
+                true
+              ],
+              [
+                128,
+                128,
+                true
+              ]
+            ],
+            "origin": 7999.89999999851,
+            "first": 263.5,
+            "sent": 311.4,
+            "failed": false,
+            "end": 610.2,
+            "observed": 557.3
+          },
+          {
+            "from": "recent-click",
+            "page": "tea",
+            "surface": "h-object",
+            "sinceInput": 111.3,
+            "context": 95.1,
+            "programs": 3,
+            "draws": 98,
+            "uploads": [
+              [
+                1024,
+                512,
+                false
+              ],
+              [
+                638,
+                208,
+                false
+              ],
+              [
+                378,
+                540,
+                false
+              ],
+              [
+                378,
+                540,
+                false
+              ],
+              [
+                378,
+                540,
+                false
+              ],
+              [
+                128,
+                128,
+                false
+              ]
+            ],
+            "origin": 7924,
+            "first": 264.9,
+            "sent": 424.7,
+            "failed": false,
+            "end": 1373.6,
+            "observed": 1262.3
+          }
+        ]
+      },
+      "letter": {
+        "medianA": 736.7,
+        "medianB": 451.4,
+        "samples": [
+          {
+            "from": "recent-click",
+            "page": "letter",
+            "surface": "h-object",
+            "sinceInput": 70.3,
+            "context": 103.4,
+            "programs": 3,
+            "draws": 23,
+            "uploads": [
+              [
+                1024,
+                512,
+                false
+              ],
+              [
+                230,
+                426,
+                false
+              ],
+              [
+                328,
+                145,
+                false
+              ],
+              [
+                328,
+                145,
+                false
+              ],
+              [
+                328,
+                145,
+                false
+              ],
+              [
+                230,
+                426,
+                false
+              ],
+              [
+                328,
+                145,
+                false
+              ],
+              [
+                328,
+                145,
+                false
+              ],
+              [
+                328,
+                145,
+                false
+              ],
+              [
+                128,
+                128,
+                false
+              ]
+            ],
+            "origin": 16740.60000000149,
+            "first": 205.7,
+            "sent": 304,
+            "failed": false,
+            "end": 819.2,
+            "observed": 748.9
+          },
+          {
+            "from": "recent-click",
+            "page": "letter",
+            "surface": "h-object",
+            "sinceInput": 48.4,
+            "context": 118.6,
+            "programs": 3,
+            "draws": 23,
+            "uploads": [
+              [
+                1024,
+                512,
+                true
+              ],
+              [
+                230,
+                426,
+                true
+              ],
+              [
+                328,
+                145,
+                true
+              ],
+              [
+                328,
+                145,
+                true
+              ],
+              [
+                328,
+                145,
+                true
+              ],
+              [
+                230,
+                426,
+                true
+              ],
+              [
+                328,
+                145,
+                true
+              ],
+              [
+                328,
+                145,
+                true
+              ],
+              [
+                328,
+                145,
+                true
+              ],
+              [
+                128,
+                128,
+                true
+              ]
+            ],
+            "origin": 15380.599999997765,
+            "first": 241.7,
+            "sent": 292.8,
+            "failed": false,
+            "end": 521.3,
+            "observed": 472.9
+          },
+          {
+            "from": "recent-click",
+            "page": "letter",
+            "surface": "h-object",
+            "sinceInput": 35.7,
+            "context": 72.5,
+            "programs": 3,
+            "draws": 23,
+            "uploads": [
+              [
+                1024,
+                512,
+                true
+              ],
+              [
+                230,
+                426,
+                true
+              ],
+              [
+                328,
+                145,
+                true
+              ],
+              [
+                328,
+                145,
+                true
+              ],
+              [
+                328,
+                145,
+                true
+              ],
+              [
+                230,
+                426,
+                true
+              ],
+              [
+                328,
+                145,
+                true
+              ],
+              [
+                328,
+                145,
+                true
+              ],
+              [
+                328,
+                145,
+                true
+              ],
+              [
+                128,
+                128,
+                true
+              ]
+            ],
+            "origin": 15601.39999999851,
+            "first": 197.3,
+            "sent": 240.2,
+            "failed": false,
+            "end": 465.6,
+            "observed": 429.9
+          },
+          {
+            "from": "recent-click",
+            "page": "letter",
+            "surface": "h-object",
+            "sinceInput": 67,
+            "context": 103.4,
+            "programs": 3,
+            "draws": 23,
+            "uploads": [
+              [
+                1024,
+                512,
+                false
+              ],
+              [
+                230,
+                426,
+                false
+              ],
+              [
+                328,
+                145,
+                false
+              ],
+              [
+                328,
+                145,
+                false
+              ],
+              [
+                328,
+                145,
+                false
+              ],
+              [
+                230,
+                426,
+                false
+              ],
+              [
+                328,
+                145,
+                false
+              ],
+              [
+                328,
+                145,
+                false
+              ],
+              [
+                328,
+                145,
+                false
+              ],
+              [
+                128,
+                128,
+                false
+              ]
+            ],
+            "origin": 16355.79999999702,
+            "first": 200.9,
+            "sent": 290.2,
+            "failed": false,
+            "end": 791.5,
+            "observed": 724.5
+          }
+        ]
+      },
+      "terrace": {
+        "medianA": 1012.8,
+        "medianB": 439.2,
+        "samples": [
+          {
+            "from": "recent-click",
+            "page": "terrace",
+            "surface": "h-object",
+            "sinceInput": 139.5,
+            "context": 27.9,
+            "programs": 4,
+            "draws": 16,
+            "uploads": [
+              [
+                1024,
+                512,
+                false
+              ],
+              [
+                378,
+                540,
+                false
+              ],
+              [
+                378,
+                540,
+                false
+              ],
+              [
+                378,
+                540,
+                false
+              ],
+              [
+                128,
+                128,
+                false
+              ]
+            ],
+            "origin": 23067.60000000149,
+            "first": 198.5,
+            "sent": 350.2,
+            "failed": false,
+            "end": 1221.6,
+            "observed": 1082.1
+          },
+          {
+            "from": "recent-click",
+            "page": "terrace",
+            "surface": "h-object",
+            "sinceInput": 119.1,
+            "context": 27.9,
+            "programs": 4,
+            "draws": 16,
+            "uploads": [
+              [
+                1024,
+                512,
+                true
+              ],
+              [
+                378,
+                540,
+                true
+              ],
+              [
+                378,
+                540,
+                true
+              ],
+              [
+                378,
+                540,
+                true
+              ],
+              [
+                128,
+                128,
+                true
+              ]
+            ],
+            "origin": 21370.39999999851,
+            "first": 216.7,
+            "sent": 285.4,
+            "failed": false,
+            "end": 490.4,
+            "observed": 371.3
+          },
+          {
+            "from": "recent-click",
+            "page": "terrace",
+            "surface": "h-object",
+            "sinceInput": 75.4,
+            "context": 150.6,
+            "programs": 4,
+            "draws": 16,
+            "uploads": [
+              [
+                1024,
+                512,
+                true
+              ],
+              [
+                378,
+                540,
+                true
+              ],
+              [
+                378,
+                540,
+                true
+              ],
+              [
+                378,
+                540,
+                true
+              ],
+              [
+                128,
+                128,
+                true
+              ]
+            ],
+            "origin": 21581.89999999851,
+            "first": 308.9,
+            "sent": 371.1,
+            "failed": false,
+            "end": 582.6,
+            "observed": 507.2
+          },
+          {
+            "from": "recent-click",
+            "page": "terrace",
+            "surface": "h-object",
+            "sinceInput": 134,
+            "context": 32.5,
+            "programs": 4,
+            "draws": 16,
+            "uploads": [
+              [
+                1024,
+                512,
+                false
+              ],
+              [
+                378,
+                540,
+                false
+              ],
+              [
+                378,
+                540,
+                false
+              ],
+              [
+                378,
+                540,
+                false
+              ],
+              [
+                128,
+                128,
+                false
+              ]
+            ],
+            "origin": 22636,
+            "first": 197.3,
+            "sent": 356.2,
+            "failed": false,
+            "end": 1077.6,
+            "observed": 943.6
+          }
+        ]
+      }
+    },
+    "history": {
+      "drum": {
+        "medianA": 689.8,
+        "medianB": 700.6,
+        "samples": [
+          {
+            "from": "recent-click",
+            "page": "drum",
+            "surface": "h-object",
+            "sinceInput": 132.1,
+            "context": 113.9,
+            "programs": 4,
+            "draws": 22,
+            "uploads": [
+              [
+                512,
+                256,
+                false
+              ],
+              [
+                768,
+                96,
+                false
+              ]
+            ],
+            "origin": 8009.29999999702,
+            "first": 354.8,
+            "sent": 449.7,
+            "failed": false,
+            "end": 773.3,
+            "observed": 641.2
+          },
+          {
+            "from": "recent-click",
+            "page": "drum",
+            "surface": "h-object",
+            "sinceInput": 93.2,
+            "context": 121.9,
+            "programs": 4,
+            "draws": 22,
+            "uploads": [
+              [
+                512,
+                256,
+                false
+              ],
+              [
+                768,
+                96,
+                false
+              ]
+            ],
+            "origin": 7680,
+            "first": 324.6,
+            "sent": 402.2,
+            "failed": false,
+            "end": 783,
+            "observed": 689.8
+          },
+          {
+            "from": "recent-click",
+            "page": "drum",
+            "surface": "h-object",
+            "sinceInput": 63.4,
+            "context": 150.9,
+            "programs": 4,
+            "draws": 22,
+            "uploads": [
+              [
+                512,
+                256,
+                false
+              ],
+              [
+                768,
+                96,
+                false
+              ]
+            ],
+            "origin": 8294.599999997765,
+            "first": 321,
+            "sent": 401.8,
+            "failed": false,
+            "end": 774.8,
+            "observed": 711.4
+          },
+          {
+            "from": "recent-click",
+            "page": "drum",
+            "surface": "h-object",
+            "sinceInput": 85.6,
+            "context": 141.1,
+            "programs": 4,
+            "draws": 22,
+            "uploads": [
+              [
+                512,
+                256,
+                false
+              ],
+              [
+                768,
+                96,
+                false
+              ]
+            ],
+            "origin": 7772.60000000149,
+            "first": 380,
+            "sent": 459.5,
+            "failed": false,
+            "end": 823.9,
+            "observed": 738.3
+          }
+        ]
+      },
+      "letter": {
+        "medianA": 1484.7,
+        "medianB": 607.2,
+        "samples": [
+          {
+            "from": "recent-click",
+            "page": "letter",
+            "surface": "h-object",
+            "sinceInput": 53.9,
+            "context": 84.3,
+            "programs": 4,
+            "draws": 47,
+            "uploads": [
+              [
+                2436,
+                482,
+                false
+              ],
+              [
+                64,
+                2,
+                false
+              ],
+              [
+                64,
+                2,
+                false
+              ]
+            ],
+            "origin": 15793,
+            "first": 277,
+            "sent": 448.5,
+            "failed": false,
+            "end": 1468.4,
+            "observed": 1414.5
+          },
+          {
+            "from": "recent-click",
+            "page": "letter",
+            "surface": "h-object",
+            "sinceInput": 85,
+            "context": 120.4,
+            "programs": 4,
+            "draws": 47,
+            "uploads": [
+              [
+                2436,
+                482,
+                true
+              ],
+              [
+                64,
+                2,
+                false
+              ],
+              [
+                64,
+                2,
+                false
+              ]
+            ],
+            "origin": 15445.5,
+            "first": 328.1,
+            "sent": 453.6,
+            "failed": false,
+            "end": 664.6,
+            "observed": 579.6
+          },
+          {
+            "from": "recent-click",
+            "page": "letter",
+            "surface": "h-object",
+            "sinceInput": 89.2,
+            "context": 114.8,
+            "programs": 4,
+            "draws": 47,
+            "uploads": [
+              [
+                2436,
+                482,
+                true
+              ],
+              [
+                64,
+                2,
+                false
+              ],
+              [
+                64,
+                2,
+                false
+              ]
+            ],
+            "origin": 16023.099999997765,
+            "first": 297.9,
+            "sent": 434.3,
+            "failed": false,
+            "end": 724.1,
+            "observed": 634.9
+          },
+          {
+            "from": "recent-click",
+            "page": "letter",
+            "surface": "h-object",
+            "sinceInput": 92.4,
+            "context": 93.5,
+            "programs": 4,
+            "draws": 47,
+            "uploads": [
+              [
+                2436,
+                482,
+                false
+              ],
+              [
+                64,
+                2,
+                false
+              ],
+              [
+                64,
+                2,
+                false
+              ]
+            ],
+            "origin": 15573.20000000298,
+            "first": 324.4,
+            "sent": 500.4,
+            "failed": false,
+            "end": 1647.3,
+            "observed": 1554.9
+          }
+        ]
+      },
+      "terrace": {
+        "medianA": 327.9,
+        "medianB": 223.8,
+        "samples": [
+          {
+            "from": "recent-click",
+            "page": "terrace",
+            "surface": "h-object",
+            "sinceInput": 163.1,
+            "context": 78.6,
+            "programs": 2,
+            "draws": 61,
+            "uploads": [
+              [
+                256,
+                96,
+                false
+              ],
+              [
+                256,
+                96,
+                false
+              ]
+            ],
+            "origin": 22742.599999997765,
+            "first": 265.3,
+            "sent": 292.2,
+            "failed": false,
+            "end": 510.6,
+            "observed": 347.5
+          },
+          {
+            "from": "recent-click",
+            "page": "terrace",
+            "surface": "h-object",
+            "sinceInput": 141.2,
+            "context": 7.5,
+            "programs": 2,
+            "draws": 61,
+            "uploads": [
+              [
+                256,
+                96,
+                false
+              ],
+              [
+                256,
+                96,
+                false
+              ]
+            ],
+            "origin": 21498.5,
+            "first": 179,
+            "sent": 205.2,
+            "failed": false,
+            "end": 356.2,
+            "observed": 215.0
+          },
+          {
+            "from": "recent-click",
+            "page": "terrace",
+            "surface": "h-object",
+            "sinceInput": 83.9,
+            "context": 15.8,
+            "programs": 2,
+            "draws": 61,
+            "uploads": [
+              [
+                256,
+                96,
+                false
+              ],
+              [
+                256,
+                96,
+                false
+              ]
+            ],
+            "origin": 22136.599999997765,
+            "first": 119.6,
+            "sent": 148.2,
+            "failed": false,
+            "end": 316.6,
+            "observed": 232.7
+          },
+          {
+            "from": "recent-click",
+            "page": "terrace",
+            "surface": "h-object",
+            "sinceInput": 88.3,
+            "context": 128,
+            "programs": 2,
+            "draws": 61,
+            "uploads": [
+              [
+                256,
+                96,
+                false
+              ],
+              [
+                256,
+                96,
+                false
+              ]
+            ],
+            "origin": 22598.70000000298,
+            "first": 236.8,
+            "sent": 262.2,
+            "failed": false,
+            "end": 396.7,
+            "observed": 308.4
+          }
+        ]
+      }
+    }
+  }
+}

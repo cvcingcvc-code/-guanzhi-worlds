@@ -1,0 +1,124 @@
+{
+    "config": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1,
+        "mbps": 20,
+        "latency": 40,
+        "engine": "156.0.8078.79",
+        "build": "s96back-2"
+    },
+    "frames": [
+        {
+            "land": "river",
+            "n": 40,
+            "fps": 5.8,
+            "frameMs": {
+                "mean": 172.1,
+                "p50": 166.6,
+                "p95": 233.4
+            },
+            "calls": {
+                "mean": 55,
+                "p50": 46,
+                "p95": 134
+            },
+            "triangles": {
+                "mean": 76693.5,
+                "p50": 68374,
+                "p95": 141147
+            },
+            "buffers": {
+                "224x485": 40
+            }
+        },
+        {
+            "land": "snow",
+            "n": 40,
+            "fps": 8.6,
+            "frameMs": {
+                "mean": 115.8,
+                "p50": 100,
+                "p95": 266.7
+            },
+            "calls": {
+                "mean": 39.1,
+                "p50": 37,
+                "p95": 60
+            },
+            "triangles": {
+                "mean": 45084,
+                "p50": 41616,
+                "p95": 80566
+            },
+            "buffers": {
+                "390x844": 3,
+                "224x485": 37
+            }
+        }
+    ],
+    "switches": [
+        {
+            "land": "snow",
+            "ms": 1412.4
+        },
+        {
+            "land": "river",
+            "ms": 1474.6
+        },
+        {
+            "land": "snow",
+            "ms": 921.6
+        }
+    ],
+    "heap": [
+        {
+            "label": "river",
+            "jsMiB": 6.2,
+            "buffersMiB": 18.4
+        },
+        {
+            "label": "snow1",
+            "jsMiB": 7.3,
+            "buffersMiB": 18.7
+        },
+        {
+            "label": "river2",
+            "jsMiB": 7.8,
+            "buffersMiB": 19.9
+        },
+        {
+            "label": "snow3",
+            "jsMiB": 7.6,
+            "buffersMiB": 18.7
+        }
+    ],
+    "events": [
+        {
+            "label": "worlds",
+            "ms": 199.1
+        },
+        {
+            "label": "worlds",
+            "ms": 105
+        },
+        {
+            "label": "worlds",
+            "ms": 10.9
+        },
+        {
+            "label": "journal",
+            "ms": 43.2
+        }
+    ],
+    "first": {
+        "engine": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "uiMs": 3348,
+        "buffer": [
+            390,
+            844
+        ],
+        "bytes": 1241921
+    },
+    "totalBytes": 1881798
+}

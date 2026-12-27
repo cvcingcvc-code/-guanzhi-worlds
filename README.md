@@ -2,6 +2,8 @@
 
 AI 辅助的国风三维场景设计与交互展示。用六个镜头，走过《雪落京华》和《烟雨江南》。
 
+**新分支试玩 · [山河行记](docs/walk.md)**　戴斗笠的旅人可以自由步行、掌橹和停舟。在听雨桥下听钟补诗，在茶寮观水止沸，去东廊击缶记事。[三分钟演示](docs/walk-demo.md) · [源码与嵌入](web/walk/) · [对照实图](docs/walk-review.md)
+
 **[45 秒双景成片](showcase/films/reel/guanzhi.mp4)　·　[24 秒制作拆解](showcase/films/making/process.mp4)　·　[建模源码导读](scenes/README.md)　·　[作品集 PDF](showcase/portfolio/portfolio.pdf)**
 
 一队雁飞过雪后的皇城，镜头从重重宫门推向檐下的一盏灯。转到江南，焦点从茶壶移向窗外，一条挂着灯的乌篷船从桥洞里划出来。

@@ -1,0 +1,233 @@
+{
+    "width": 390,
+    "height": 844,
+    "dpr": 3,
+    "scene": "snow",
+    "chromium": "156.0.8078.79",
+    "rows": [
+        {
+            "id": "snap",
+            "time": 15348,
+            "queue": 14,
+            "notice": 15,
+            "handler": 1,
+            "twoFrames": 457,
+            "picture": 5205,
+            "shot": {
+                "width": 1080,
+                "height": 1540
+            },
+            "plain": [
+                993,
+                1324
+            ],
+            "colours": 209
+        },
+        {
+            "id": "snap",
+            "time": 31144,
+            "queue": 15,
+            "notice": 15,
+            "handler": 0,
+            "twoFrames": 45,
+            "picture": 2430,
+            "shot": {
+                "width": 1080,
+                "height": 1540
+            },
+            "plain": [
+                993,
+                1324
+            ],
+            "colours": 166
+        }
+    ],
+    "source": "local server, reduced motion, headless Chromium with SwiftShader",
+    "opening": {
+        "x": 14,
+        "y": 119.671875,
+        "width": 362,
+        "height": 482.65625
+    },
+    "pixels": [
+        663,
+        1434
+    ],
+    "events": [
+        {
+            "id": "plus",
+            "time": 11084,
+            "queue": 11,
+            "handler": 0,
+            "twoFrames": 44,
+            "presented": 880
+        },
+        {
+            "id": "plus",
+            "time": 11977,
+            "queue": 14,
+            "handler": 0,
+            "twoFrames": 48,
+            "presented": 848
+        },
+        {
+            "id": "plus",
+            "time": 12038,
+            "queue": 792,
+            "handler": 0,
+            "twoFrames": 816,
+            "presented": 1816
+        },
+        {
+            "id": "minus",
+            "time": 13863,
+            "queue": 12,
+            "handler": 1,
+            "twoFrames": 42,
+            "presented": 1024
+        },
+        {
+            "id": "snap",
+            "time": 15348,
+            "queue": 14,
+            "notice": 15,
+            "handler": 1,
+            "twoFrames": 457,
+            "picture": 5205,
+            "presented": 176
+        },
+        {
+            "id": "figure",
+            "time": 24649,
+            "queue": 11,
+            "handler": 1,
+            "twoFrames": 40,
+            "presented": 1240
+        },
+        {
+            "id": "plus",
+            "time": 24702,
+            "queue": 1212,
+            "handler": 0,
+            "twoFrames": 1237,
+            "presented": 2480
+        },
+        {
+            "id": "plus",
+            "time": 27218,
+            "queue": 7,
+            "handler": 0,
+            "twoFrames": 39,
+            "presented": 1048
+        },
+        {
+            "id": "plus",
+            "time": 27270,
+            "queue": 1004,
+            "handler": 0,
+            "twoFrames": 1038,
+            "presented": 2104
+        },
+        {
+            "id": "minus",
+            "time": 29392,
+            "queue": 15,
+            "handler": 0,
+            "twoFrames": 45,
+            "presented": 1280
+        },
+        {
+            "id": "snap",
+            "time": 31144,
+            "queue": 15,
+            "notice": 15,
+            "handler": 0,
+            "twoFrames": 45,
+            "picture": 2430,
+            "presented": 56
+        }
+    ],
+    "frames": [
+        [
+            789,
+            663,
+            1434
+        ]
+    ],
+    "shots": [
+        {
+            "id": "snap",
+            "time": 15348,
+            "queue": 14,
+            "notice": 15,
+            "handler": 1,
+            "twoFrames": 457,
+            "picture": 5205,
+            "presented": 176
+        },
+        {
+            "id": "snap",
+            "time": 31144,
+            "queue": 15,
+            "notice": 15,
+            "handler": 0,
+            "twoFrames": 45,
+            "picture": 2430,
+            "presented": 56
+        }
+    ],
+    "times": [
+        [
+            4965,
+            4080
+        ],
+        [
+            11084,
+            880
+        ],
+        [
+            11977,
+            848
+        ],
+        [
+            12038,
+            1816
+        ],
+        [
+            13863,
+            1024
+        ],
+        [
+            15348,
+            176
+        ],
+        [
+            22741,
+            1896
+        ],
+        [
+            24649,
+            1240
+        ],
+        [
+            24702,
+            2480
+        ],
+        [
+            27218,
+            1048
+        ],
+        [
+            27270,
+            2104
+        ],
+        [
+            29392,
+            1280
+        ],
+        [
+            31144,
+            56
+        ]
+    ]
+}

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="950" viewBox="0 0 1520 950" role="img" aria-labelledby="title desc">
+<title id="title">问境与网页怎样接入游戏</title><desc id="desc">01　问境导览，确认主题与受众，交给游戏一个已知入口。02　同源网页，查询能力并校验参数，提出路线、故事或地点。03　山河行记，读取入口，恢复本机进度，处理操控、寻路和文化触发。04　三维世界，Three.js 与 WebGL 2，按需载入江南或京华。05　本机行记，进度留在当前浏览器，相册使用 IndexedDB。06　轻量游览图，三维不可用时继续读故事，可以返回尝试三维。完成状态默认不回传。开启前先核对同源、窗口和消息类型，题句与照片不随完成事件发送。</desc>
+<defs>
+  <style>text{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}.title{font-family:"Noto Serif CJK SC","Songti SC",serif}</style>
+  <marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#123f38" stroke-width="1.5"/></marker><marker id="red" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#923923" stroke-width="1.5"/></marker>
+</defs>
+<rect width="1520" height="950" fill="#faf5e9"/>
+<path d="M76 49L123 49" stroke="#923923" stroke-width="5"/>
+<text x="144" y="57" font-size="23" fill="#923923" >问境 · 观止山河　 /　技术架构</text>
+<text x="1443" y="57" font-size="24" fill="#123f38" text-anchor="end">01    /    04</text>
+<text x="73" y="127" font-size="50" fill="#123f38" class="title" font-weight="700">问境与网页怎样接入游戏</text>
+<text x="77" y="178" font-size="25" fill="#3e554e" >浏览器在本机完成问路、渲染和记录。接入网页时，先核对双方可用的能力。</text>
+<path d="M481 325h69" stroke="#123f38" stroke-width="3" fill="none" marker-end="url(#green)"/><path d="M1038 325h-69" stroke="#123f38" stroke-width="3" fill="none" marker-end="url(#green)"/><path d="M760 435V528" stroke="#123f38" stroke-width="3" fill="none" marker-end="url(#green)"/><path d="M760 482H296Q276 482 276 502V528" stroke="#123f38" stroke-width="3" fill="none" marker-end="url(#green)"/><path d="M760 482H1224Q1244 482 1244 502V528" stroke="#123f38" stroke-width="3" fill="none" marker-end="url(#green)"/>
+<g transform="translate(76 222)">
+    <rect width="400" height="207" rx="3" fill="#efe8d7"/>
+    <path d="M0 0L400 0" stroke="#123f38" stroke-width="3"/>
+    <text x="26" y="53" font-size="23" fill="#923923" >01</text>
+    <text x="80" y="55" font-size="31" fill="#192e29" class="title" font-weight="700">问境导览</text>
+    <path d="M26 80L374 80" stroke="#cbbf9e" stroke-width="1"/>
+    <text x="26" y="127" font-size="24" fill="#3e554e" >确认主题与受众</text>
+    <text x="26" y="169" font-size="24" fill="#3e554e" >交给游戏一个已知入口</text>
+  </g>
+<g transform="translate(1044 222)">
+    <rect width="400" height="207" rx="3" fill="#efe8d7"/>
+    <path d="M0 0L400 0" stroke="#123f38" stroke-width="3"/>
+    <text x="26" y="53" font-size="23" fill="#923923" >02</text>
+    <text x="80" y="55" font-size="31" fill="#192e29" class="title" font-weight="700">同源网页</text>
+    <path d="M26 80L374 80" stroke="#cbbf9e" stroke-width="1"/>
+    <text x="26" y="127" font-size="24" fill="#3e554e" >查询能力并校验参数</text>
+    <text x="26" y="169" font-size="24" fill="#3e554e" >提出路线、故事或地点</text>
+  </g>
+<g transform="translate(560 222)">
+    <rect width="400" height="207" rx="3" fill="#123f38"/>
+    <path d="M0 0L400 0" stroke="#bc9354" stroke-width="3"/>
+    <text x="26" y="53" font-size="23" fill="#efd29a" >03</text>
+    <text x="80" y="55" font-size="31" fill="#faf5e9" class="title" font-weight="700">山河行记</text>
+    <path d="M26 80L374 80" stroke="#76958a" stroke-width="1"/>
+    <text x="26" y="127" font-size="24" fill="#fff2d2" >读取入口，恢复本机进度</text>
+    <text x="26" y="169" font-size="24" fill="#fff2d2" >处理操控、寻路和文化触发</text>
+  </g>
+<g transform="translate(76 533)">
+    <rect width="400" height="207" rx="3" fill="#efe8d7"/>
+    <path d="M0 0L400 0" stroke="#123f38" stroke-width="3"/>
+    <text x="26" y="53" font-size="23" fill="#923923" >04</text>
+    <text x="80" y="55" font-size="31" fill="#192e29" class="title" font-weight="700">三维世界</text>
+    <path d="M26 80L374 80" stroke="#cbbf9e" stroke-width="1"/>
+    <text x="26" y="127" font-size="24" fill="#3e554e" >Three.js 与 WebGL 2</text>
+    <text x="26" y="169" font-size="24" fill="#3e554e" >按需载入江南或京华</text>
+  </g>
+<g transform="translate(560 533)">
+    <rect width="400" height="207" rx="3" fill="#efe8d7"/>
+    <path d="M0 0L400 0" stroke="#123f38" stroke-width="3"/>
+    <text x="26" y="53" font-size="23" fill="#923923" >05</text>
+    <text x="80" y="55" font-size="31" fill="#192e29" class="title" font-weight="700">本机行记</text>
+    <path d="M26 80L374 80" stroke="#cbbf9e" stroke-width="1"/>
+    <text x="26" y="127" font-size="24" fill="#3e554e" >进度留在当前浏览器</text>
+    <text x="26" y="169" font-size="24" fill="#3e554e" >相册使用 IndexedDB</text>
+  </g>
+<g transform="translate(1044 533)">
+    <rect width="400" height="207" rx="3" fill="#efe8d7"/>
+    <path d="M0 0L400 0" stroke="#123f38" stroke-width="3"/>
+    <text x="26" y="53" font-size="23" fill="#923923" >06</text>
+    <text x="80" y="55" font-size="31" fill="#192e29" class="title" font-weight="700">轻量游览图</text>
+    <path d="M26 80L374 80" stroke="#cbbf9e" stroke-width="1"/>
+    <text x="26" y="127" font-size="24" fill="#3e554e" >三维不可用时继续读故事</text>
+    <text x="26" y="169" font-size="24" fill="#3e554e" >可以返回尝试三维</text>
+  </g>
+<path d="M76 787L1444 787" stroke="#bc9354" stroke-width="1"/>
+<text x="76" y="847" font-size="23" fill="#123f38" >完成状态默认不回传。开启前先核对同源、窗口和消息类型，题句与照片不随完成事件发送。</text>
+<text x="76" y="905" font-size="19" fill="#3e554e" >web/walk/src/   ·   contract.ts   ·   embed.ts   ·   renderer.ts   ·   progress.ts</text>
+</svg>

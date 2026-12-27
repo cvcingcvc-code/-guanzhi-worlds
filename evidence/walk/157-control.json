@@ -1,0 +1,76 @@
+{
+    "before": {
+        "bytes": 175261,
+        "gzip": 41627,
+        "sha256": "e33b9ecc96338807034718ff48b152001f1c2793a998f3bc6c76deaf7ea2d449"
+    },
+    "after": {
+        "bytes": 165385,
+        "gzip": 37659,
+        "sha256": "f3cd3b7f7856b8ce92ffde26cce1815bb1f4142ad13cb58f94bfb28d8cadb3f2"
+    },
+    "browser": "156.0.8078.79",
+    "rules": 1233,
+    "screens": [
+        {
+            "size": "1920x1080",
+            "key": "river",
+            "pixels": "b8138b75a9ac0e749422039ea03089460c394d3dcb3073a67a303f62968ed26c",
+            "layout": "57245a3b17ce5945068f5a3775660fc97fa1d49a9685b7e37e46486ebaf83531",
+            "boxes": 25
+        },
+        {
+            "size": "1920x1080",
+            "key": "atlas",
+            "pixels": "ec66a801fb4161c0d9049c831fb3f7cff6955eb5e839cf13be6d6796afa2a205",
+            "layout": "e6b98b553b48c85eb48025cd837c0eee92b68dbc1f1ee2418949048b642fd89a",
+            "boxes": 18
+        },
+        {
+            "size": "1920x1080",
+            "key": "tale",
+            "pixels": "5305fbc60b0fe46ec49bae8c35e83e06396619d1c55e47ce87e22164295bd9cf",
+            "layout": "76f9a19d4242fab0df7c918023b4655469f12138b3f3e8c45ea8a19069a30dcb",
+            "boxes": 8
+        },
+        {
+            "size": "1920x1080",
+            "key": "bridge",
+            "pixels": "526cc43428641fa4cb2e04f491ffe2f6d3e034fbdab01d96669152daaa739839",
+            "layout": "174e0c8dc3de8c21ee18935a7054877ad3c90ff80c6a14da162001d24276ed24",
+            "boxes": 15
+        }
+    ],
+    "notes": "Playwright, loopback, map mode, reduced motion. Gzip 6 per file, no transport estimate.",
+    "cssom": "f3f2945588851a64ac9153cf554d4eebfb3887d5c2f5304d91fbfae26017ff40",
+    "problems": [
+        {
+            "size": "1920x1080",
+            "key": "tale",
+            "expected": {
+                "pixels": "5f94073f42c67e7a9e5747aa7474a0a4d1c0e09fde4cd797845f0ecb9611a3ca",
+                "layout": "76f9a19d4242fab0df7c918023b4655469f12138b3f3e8c45ea8a19069a30dcb",
+                "boxes": 8
+            },
+            "sample": {
+                "pixels": "5305fbc60b0fe46ec49bae8c35e83e06396619d1c55e47ce87e22164295bd9cf",
+                "layout": "76f9a19d4242fab0df7c918023b4655469f12138b3f3e8c45ea8a19069a30dcb",
+                "boxes": 8
+            }
+        },
+        {
+            "size": "1920x1080",
+            "key": "bridge",
+            "expected": {
+                "pixels": "6be8f8d8439f1c45e1c8f811154dc52085b6be7c9603c3613100120320171a07",
+                "layout": "174e0c8dc3de8c21ee18935a7054877ad3c90ff80c6a14da162001d24276ed24",
+                "boxes": 15
+            },
+            "sample": {
+                "pixels": "526cc43428641fa4cb2e04f491ffe2f6d3e034fbdab01d96669152daaa739839",
+                "layout": "174e0c8dc3de8c21ee18935a7054877ad3c90ff80c6a14da162001d24276ed24",
+                "boxes": 15
+            }
+        }
+    ]
+}

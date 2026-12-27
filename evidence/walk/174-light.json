@@ -1,0 +1,2806 @@
+{
+    "before": "e707f9ff47f5b4a4923ce2f433f32466fc966aa8",
+    "environment": "Chromium SwiftShader emulation. Concurrent QA. Smaller is 390x844 phone emulation, desktop is 1280x800. External CPU and GL load vary. Count program events, do not infer hardware time. Same action list, matrices and exact PNG comparison.",
+    "samples": {
+        "before": {
+            "width": 390,
+            "height": 844,
+            "record": true,
+            "engine": "156.0.8078.79",
+            "method": "Same viewport, motion disabled. Depth-only pass calls. Draw through centre readPixels in ms. PNG encoding outside timing.",
+            "rows": [
+                {
+                    "land": "river",
+                    "hour": "scene",
+                    "actual": "scene",
+                    "ms": 5564.30000000447,
+                    "submit": 817.6000000014901,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 33.49999999254942,
+                            "elapsed": 133,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 1,
+                    "live": 0,
+                    "programCount": 14,
+                    "err": 0,
+                    "pixel": [
+                        34,
+                        30,
+                        32,
+                        255
+                    ],
+                    "sha": "a6ecc640c4fb3150c93fabf48e8e4a6eae018c2d49617c90911c49e94556486c"
+                },
+                {
+                    "land": "river",
+                    "hour": "dawn",
+                    "actual": "dawn",
+                    "ms": 1839.6999999955297,
+                    "submit": 171.10000000149012,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 75.59999999403954,
+                            "elapsed": 149.79999999701977,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 1,
+                    "live": 0,
+                    "programCount": 14,
+                    "err": 0,
+                    "pixel": [
+                        31,
+                        31,
+                        35,
+                        255
+                    ],
+                    "sha": "4f3bae9de27df037d667b15519f999493fd036f97ae72d9757d09a81d94cb9fe"
+                },
+                {
+                    "land": "river",
+                    "hour": "night",
+                    "actual": "night",
+                    "ms": 2191,
+                    "submit": 17.19999999552965,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 1,
+                            "elapsed": 4.5,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 1,
+                    "live": 0,
+                    "programCount": 14,
+                    "err": 0,
+                    "pixel": [
+                        32,
+                        34,
+                        41,
+                        255
+                    ],
+                    "sha": "76e584398a407473ae5c75641013b6e0506303aeb8469c4c22c9e4140da6534b"
+                },
+                {
+                    "land": "river",
+                    "hour": "dusk",
+                    "actual": "dusk",
+                    "ms": 1778.1000000014901,
+                    "submit": 49.29999999701977,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 2,
+                            "elapsed": 11.5,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 1,
+                    "live": 0,
+                    "programCount": 14,
+                    "err": 0,
+                    "pixel": [
+                        26,
+                        24,
+                        28,
+                        255
+                    ],
+                    "sha": "0eec1e946790fea6572309959bdd55ee4578105eeac3d37f901cfa9c91048b9f"
+                },
+                {
+                    "land": "river",
+                    "hour": "dusk",
+                    "actual": "dusk",
+                    "ms": 826.8999999985099,
+                    "submit": 24.599999994039536,
+                    "maps": [],
+                    "removed": 0,
+                    "live": 0,
+                    "programCount": 14,
+                    "err": 0,
+                    "pixel": [
+                        26,
+                        24,
+                        28,
+                        255
+                    ],
+                    "sha": "0eec1e946790fea6572309959bdd55ee4578105eeac3d37f901cfa9c91048b9f"
+                },
+                {
+                    "land": "river",
+                    "hour": "aboard",
+                    "actual": "night",
+                    "ms": 2171,
+                    "submit": 85.39999999850988,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 2.0999999940395355,
+                            "elapsed": 11,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 1,
+                    "live": 0,
+                    "programCount": 14,
+                    "err": 0,
+                    "pixel": [
+                        94,
+                        42,
+                        40,
+                        255
+                    ],
+                    "sha": "493d62a737439b085930b707b7d15c642e34a19465cd3199f650c695431ba301"
+                },
+                {
+                    "land": "river",
+                    "hour": "dusk",
+                    "actual": "dusk",
+                    "ms": 2629.7000000029802,
+                    "submit": 169.20000000298023,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 11.199999995529652,
+                            "elapsed": 48.79999999701977,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 1,
+                    "live": 0,
+                    "programCount": 14,
+                    "err": 0,
+                    "pixel": [
+                        26,
+                        24,
+                        28,
+                        255
+                    ],
+                    "sha": "76d6fd47eaf11d4423cb6d98e4c2f97fcb17eb01afe01cf6a4e322c4cd2a4bcf"
+                },
+                {
+                    "land": "river",
+                    "hour": "scene",
+                    "actual": "scene",
+                    "ms": 1397.9000000059605,
+                    "submit": 45.70000000298023,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 3.2999999970197678,
+                            "elapsed": 33.20000000298023,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 1,
+                    "live": 0,
+                    "programCount": 14,
+                    "err": 0,
+                    "pixel": [
+                        34,
+                        30,
+                        32,
+                        255
+                    ],
+                    "sha": "d7fdb4ad745a05e0c9a86109ec37a47d103746ae4d399e927096eb5f0414cad4"
+                },
+                {
+                    "land": "river",
+                    "hour": "night",
+                    "actual": "night",
+                    "ms": 1615.1000000014901,
+                    "submit": 120.20000000298023,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 4.600000001490116,
+                            "elapsed": 11.799999997019768,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 1,
+                    "live": 0,
+                    "programCount": 14,
+                    "err": 0,
+                    "pixel": [
+                        32,
+                        34,
+                        41,
+                        255
+                    ],
+                    "sha": "173aa9e98ec9d3c0bd2bc5f7c7f5797d31d2a753bd2d7c436d547dd4ae72f7fe"
+                },
+                {
+                    "land": "river",
+                    "hour": "dawn",
+                    "actual": "dawn",
+                    "ms": 2116.9000000059605,
+                    "submit": 15,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 2.1999999955296516,
+                            "elapsed": 6.799999997019768,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 1,
+                    "live": 0,
+                    "programCount": 14,
+                    "err": 0,
+                    "pixel": [
+                        31,
+                        31,
+                        35,
+                        255
+                    ],
+                    "sha": "2265159e433a9193ef235465eb00fb63c2453d19e4aa47420cf1cdc4c8274786"
+                },
+                {
+                    "land": "river",
+                    "hour": "dusk",
+                    "actual": "dusk",
+                    "ms": 3137.2000000029802,
+                    "submit": 30.30000000447035,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 8,
+                            "elapsed": 27.299999997019768,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 1,
+                    "live": 0,
+                    "programCount": 14,
+                    "err": 0,
+                    "pixel": [
+                        26,
+                        24,
+                        28,
+                        255
+                    ],
+                    "sha": "76d6fd47eaf11d4423cb6d98e4c2f97fcb17eb01afe01cf6a4e322c4cd2a4bcf"
+                },
+                {
+                    "land": "snow",
+                    "hour": "scene",
+                    "actual": "scene",
+                    "ms": 4587.5,
+                    "submit": 667,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 10.799999997019768,
+                            "elapsed": 64.60000000149012,
+                            "draws": 98,
+                            "triangles": 213147
+                        }
+                    ],
+                    "removed": 1,
+                    "live": 0,
+                    "programCount": 7,
+                    "err": 0,
+                    "pixel": [
+                        33,
+                        31,
+                        37,
+                        255
+                    ],
+                    "sha": "dbadecb53af6a438b6d3f3145e0f03d84f56e0af1cd77af11f2a4e0884b610c3"
+                },
+                {
+                    "land": "snow",
+                    "hour": "dawn",
+                    "actual": "dawn",
+                    "ms": 942.6999999955297,
+                    "submit": 8.299999997019768,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 1.3999999985098839,
+                            "elapsed": 6.200000002980232,
+                            "draws": 98,
+                            "triangles": 213147
+                        }
+                    ],
+                    "removed": 1,
+                    "live": 0,
+                    "programCount": 7,
+                    "err": 0,
+                    "pixel": [
+                        31,
+                        32,
+                        39,
+                        255
+                    ],
+                    "sha": "981d78ca83584699bc8619c75d4e980068c52a12034822083b302f45ad8f90b9"
+                },
+                {
+                    "land": "snow",
+                    "hour": "night",
+                    "actual": "night",
+                    "ms": 1016.7000000029802,
+                    "submit": 10.600000001490116,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 2.2000000029802322,
+                            "elapsed": 8.600000001490116,
+                            "draws": 98,
+                            "triangles": 213147
+                        }
+                    ],
+                    "removed": 1,
+                    "live": 0,
+                    "programCount": 7,
+                    "err": 0,
+                    "pixel": [
+                        27,
+                        32,
+                        43,
+                        255
+                    ],
+                    "sha": "f0fa82fa2e7a2321c9d18cf9b592f307bc0c78e7c145163dab8151232809b337"
+                },
+                {
+                    "land": "snow",
+                    "hour": "dusk",
+                    "actual": "dusk",
+                    "ms": 1108.1999999955297,
+                    "submit": 5.799999997019768,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 1.2000000029802322,
+                            "elapsed": 4.200000002980232,
+                            "draws": 98,
+                            "triangles": 213147
+                        }
+                    ],
+                    "removed": 1,
+                    "live": 0,
+                    "programCount": 7,
+                    "err": 0,
+                    "pixel": [
+                        35,
+                        28,
+                        33,
+                        255
+                    ],
+                    "sha": "b6fb688037898a07f56f34da7185f7e33427460e8d43763e233343048df3e96d"
+                },
+                {
+                    "land": "snow",
+                    "hour": "dusk",
+                    "actual": "dusk",
+                    "ms": 689,
+                    "submit": 1.5,
+                    "maps": [],
+                    "removed": 0,
+                    "live": 0,
+                    "programCount": 7,
+                    "err": 0,
+                    "pixel": [
+                        35,
+                        28,
+                        33,
+                        255
+                    ],
+                    "sha": "b6fb688037898a07f56f34da7185f7e33427460e8d43763e233343048df3e96d"
+                },
+                {
+                    "land": "snow",
+                    "hour": "scene",
+                    "actual": "scene",
+                    "ms": 1815.6000000014901,
+                    "submit": 6.100000001490116,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 1.6000000014901161,
+                            "elapsed": 4.399999998509884,
+                            "draws": 98,
+                            "triangles": 213147
+                        }
+                    ],
+                    "removed": 1,
+                    "live": 0,
+                    "programCount": 7,
+                    "err": 0,
+                    "pixel": [
+                        33,
+                        31,
+                        37,
+                        255
+                    ],
+                    "sha": "dbadecb53af6a438b6d3f3145e0f03d84f56e0af1cd77af11f2a4e0884b610c3"
+                },
+                {
+                    "land": "snow",
+                    "hour": "night",
+                    "actual": "night",
+                    "ms": 2113,
+                    "submit": 17.200000002980232,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 2.1999999955296516,
+                            "elapsed": 15.399999998509884,
+                            "draws": 98,
+                            "triangles": 213147
+                        }
+                    ],
+                    "removed": 1,
+                    "live": 0,
+                    "programCount": 7,
+                    "err": 0,
+                    "pixel": [
+                        27,
+                        32,
+                        43,
+                        255
+                    ],
+                    "sha": "f0fa82fa2e7a2321c9d18cf9b592f307bc0c78e7c145163dab8151232809b337"
+                },
+                {
+                    "land": "snow",
+                    "hour": "dawn",
+                    "actual": "dawn",
+                    "ms": 1527.1999999955297,
+                    "submit": 9.699999995529652,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 2,
+                            "elapsed": 8.100000001490116,
+                            "draws": 98,
+                            "triangles": 213147
+                        }
+                    ],
+                    "removed": 1,
+                    "live": 0,
+                    "programCount": 7,
+                    "err": 0,
+                    "pixel": [
+                        31,
+                        32,
+                        39,
+                        255
+                    ],
+                    "sha": "981d78ca83584699bc8619c75d4e980068c52a12034822083b302f45ad8f90b9"
+                },
+                {
+                    "land": "snow",
+                    "hour": "dusk",
+                    "actual": "dusk",
+                    "ms": 1438.3999999985099,
+                    "submit": 41.399999998509884,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 3,
+                            "elapsed": 30.80000000447035,
+                            "draws": 98,
+                            "triangles": 213147
+                        }
+                    ],
+                    "removed": 1,
+                    "live": 0,
+                    "programCount": 7,
+                    "err": 0,
+                    "pixel": [
+                        35,
+                        28,
+                        33,
+                        255
+                    ],
+                    "sha": "b6fb688037898a07f56f34da7185f7e33427460e8d43763e233343048df3e96d"
+                }
+            ],
+            "released": [
+                {
+                    "land": "river",
+                    "shadows": 0,
+                    "total": 0,
+                    "deleted": 0
+                },
+                {
+                    "land": "snow",
+                    "shadows": 0,
+                    "total": 0,
+                    "deleted": 0
+                }
+            ],
+            "totals": {
+                "compileShader": 36,
+                "linkProgram": 18,
+                "getProgramInfoLog": 18,
+                "getActiveAttrib": 18,
+                "getActiveUniform": 54
+            }
+        },
+        "after": {
+            "width": 390,
+            "height": 844,
+            "record": false,
+            "engine": "156.0.8078.79",
+            "method": "Same viewport, motion disabled. Depth-only pass calls. Draw through centre readPixels in ms. PNG encoding outside timing.",
+            "rows": [
+                {
+                    "land": "river",
+                    "hour": "scene",
+                    "actual": "scene",
+                    "ms": 4108.5999999940395,
+                    "submit": 1214.5,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 67.79999999701977,
+                            "elapsed": 309.8999999985099,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 15,
+                    "err": 0,
+                    "pixel": [
+                        34,
+                        30,
+                        32,
+                        255
+                    ],
+                    "sha": "a6ecc640c4fb3150c93fabf48e8e4a6eae018c2d49617c90911c49e94556486c"
+                },
+                {
+                    "land": "river",
+                    "hour": "dawn",
+                    "actual": "dawn",
+                    "ms": 1828.8999999985099,
+                    "submit": 44.80000000447035,
+                    "maps": [
+                        {
+                            "createProgram": 0,
+                            "linkProgram": 0,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 0,
+                            "getActiveUniform": 0,
+                            "getActiveAttrib": 0,
+                            "compileShader": 0,
+                            "glMs": 0,
+                            "elapsed": 1.6000000014901161,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 15,
+                    "err": 0,
+                    "pixel": [
+                        31,
+                        31,
+                        35,
+                        255
+                    ],
+                    "sha": "4f3bae9de27df037d667b15519f999493fd036f97ae72d9757d09a81d94cb9fe"
+                },
+                {
+                    "land": "river",
+                    "hour": "night",
+                    "actual": "night",
+                    "ms": 1926.3999999985099,
+                    "submit": 30.100000001490116,
+                    "maps": [
+                        {
+                            "createProgram": 0,
+                            "linkProgram": 0,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 0,
+                            "getActiveUniform": 0,
+                            "getActiveAttrib": 0,
+                            "compileShader": 0,
+                            "glMs": 0,
+                            "elapsed": 1.3999999985098839,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 15,
+                    "err": 0,
+                    "pixel": [
+                        32,
+                        34,
+                        41,
+                        255
+                    ],
+                    "sha": "76e584398a407473ae5c75641013b6e0506303aeb8469c4c22c9e4140da6534b"
+                },
+                {
+                    "land": "river",
+                    "hour": "dusk",
+                    "actual": "dusk",
+                    "ms": 1251.2999999970198,
+                    "submit": 38.19999999552965,
+                    "maps": [
+                        {
+                            "createProgram": 0,
+                            "linkProgram": 0,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 0,
+                            "getActiveUniform": 0,
+                            "getActiveAttrib": 0,
+                            "compileShader": 0,
+                            "glMs": 0,
+                            "elapsed": 0.8999999985098839,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 15,
+                    "err": 0,
+                    "pixel": [
+                        26,
+                        24,
+                        28,
+                        255
+                    ],
+                    "sha": "0eec1e946790fea6572309959bdd55ee4578105eeac3d37f901cfa9c91048b9f"
+                },
+                {
+                    "land": "river",
+                    "hour": "dusk",
+                    "actual": "dusk",
+                    "ms": 1151,
+                    "submit": 8.5,
+                    "maps": [],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 15,
+                    "err": 0,
+                    "pixel": [
+                        26,
+                        24,
+                        28,
+                        255
+                    ],
+                    "sha": "0eec1e946790fea6572309959bdd55ee4578105eeac3d37f901cfa9c91048b9f"
+                },
+                {
+                    "land": "river",
+                    "hour": "aboard",
+                    "actual": "night",
+                    "ms": 1691.8000000044703,
+                    "submit": 26.700000002980232,
+                    "maps": [
+                        {
+                            "createProgram": 0,
+                            "linkProgram": 0,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 0,
+                            "getActiveUniform": 0,
+                            "getActiveAttrib": 0,
+                            "compileShader": 0,
+                            "glMs": 0,
+                            "elapsed": 0.5,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 15,
+                    "err": 0,
+                    "pixel": [
+                        94,
+                        42,
+                        40,
+                        255
+                    ],
+                    "sha": "493d62a737439b085930b707b7d15c642e34a19465cd3199f650c695431ba301"
+                },
+                {
+                    "land": "river",
+                    "hour": "dusk",
+                    "actual": "dusk",
+                    "ms": 2039.6999999955297,
+                    "submit": 19.099999994039536,
+                    "maps": [
+                        {
+                            "createProgram": 0,
+                            "linkProgram": 0,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 0,
+                            "getActiveUniform": 0,
+                            "getActiveAttrib": 0,
+                            "compileShader": 0,
+                            "glMs": 0,
+                            "elapsed": 0.5,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 15,
+                    "err": 0,
+                    "pixel": [
+                        26,
+                        24,
+                        28,
+                        255
+                    ],
+                    "sha": "76d6fd47eaf11d4423cb6d98e4c2f97fcb17eb01afe01cf6a4e322c4cd2a4bcf"
+                },
+                {
+                    "land": "river",
+                    "hour": "scene",
+                    "actual": "scene",
+                    "ms": 1380.2999999970198,
+                    "submit": 4.399999998509884,
+                    "maps": [
+                        {
+                            "createProgram": 0,
+                            "linkProgram": 0,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 0,
+                            "getActiveUniform": 0,
+                            "getActiveAttrib": 0,
+                            "compileShader": 0,
+                            "glMs": 0,
+                            "elapsed": 0.5999999940395355,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 15,
+                    "err": 0,
+                    "pixel": [
+                        34,
+                        30,
+                        32,
+                        255
+                    ],
+                    "sha": "d7fdb4ad745a05e0c9a86109ec37a47d103746ae4d399e927096eb5f0414cad4"
+                },
+                {
+                    "land": "river",
+                    "hour": "night",
+                    "actual": "night",
+                    "ms": 1984.6999999955297,
+                    "submit": 18.69999999552965,
+                    "maps": [
+                        {
+                            "createProgram": 0,
+                            "linkProgram": 0,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 0,
+                            "getActiveUniform": 0,
+                            "getActiveAttrib": 0,
+                            "compileShader": 0,
+                            "glMs": 0,
+                            "elapsed": 0.6000000014901161,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 15,
+                    "err": 0,
+                    "pixel": [
+                        32,
+                        34,
+                        41,
+                        255
+                    ],
+                    "sha": "173aa9e98ec9d3c0bd2bc5f7c7f5797d31d2a753bd2d7c436d547dd4ae72f7fe"
+                },
+                {
+                    "land": "river",
+                    "hour": "dawn",
+                    "actual": "dawn",
+                    "ms": 2805.60000000149,
+                    "submit": 8.800000004470348,
+                    "maps": [
+                        {
+                            "createProgram": 0,
+                            "linkProgram": 0,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 0,
+                            "getActiveUniform": 0,
+                            "getActiveAttrib": 0,
+                            "compileShader": 0,
+                            "glMs": 0,
+                            "elapsed": 0.6000000014901161,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 15,
+                    "err": 0,
+                    "pixel": [
+                        31,
+                        31,
+                        35,
+                        255
+                    ],
+                    "sha": "2265159e433a9193ef235465eb00fb63c2453d19e4aa47420cf1cdc4c8274786"
+                },
+                {
+                    "land": "river",
+                    "hour": "dusk",
+                    "actual": "dusk",
+                    "ms": 1745.4000000059605,
+                    "submit": 15,
+                    "maps": [
+                        {
+                            "createProgram": 0,
+                            "linkProgram": 0,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 0,
+                            "getActiveUniform": 0,
+                            "getActiveAttrib": 0,
+                            "compileShader": 0,
+                            "glMs": 0,
+                            "elapsed": 0.7999999970197678,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 15,
+                    "err": 0,
+                    "pixel": [
+                        26,
+                        24,
+                        28,
+                        255
+                    ],
+                    "sha": "76d6fd47eaf11d4423cb6d98e4c2f97fcb17eb01afe01cf6a4e322c4cd2a4bcf"
+                },
+                {
+                    "land": "snow",
+                    "hour": "scene",
+                    "actual": "scene",
+                    "ms": 2577.7999999970198,
+                    "submit": 683.2000000029802,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 9.700000002980232,
+                            "elapsed": 47.100000001490116,
+                            "draws": 98,
+                            "triangles": 213147
+                        }
+                    ],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 8,
+                    "err": 0,
+                    "pixel": [
+                        33,
+                        31,
+                        37,
+                        255
+                    ],
+                    "sha": "dbadecb53af6a438b6d3f3145e0f03d84f56e0af1cd77af11f2a4e0884b610c3"
+                },
+                {
+                    "land": "snow",
+                    "hour": "dawn",
+                    "actual": "dawn",
+                    "ms": 2026,
+                    "submit": 7.799999997019768,
+                    "maps": [
+                        {
+                            "createProgram": 0,
+                            "linkProgram": 0,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 0,
+                            "getActiveUniform": 0,
+                            "getActiveAttrib": 0,
+                            "compileShader": 0,
+                            "glMs": 0,
+                            "elapsed": 0.5,
+                            "draws": 98,
+                            "triangles": 213147
+                        }
+                    ],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 8,
+                    "err": 0,
+                    "pixel": [
+                        31,
+                        32,
+                        39,
+                        255
+                    ],
+                    "sha": "981d78ca83584699bc8619c75d4e980068c52a12034822083b302f45ad8f90b9"
+                },
+                {
+                    "land": "snow",
+                    "hour": "night",
+                    "actual": "night",
+                    "ms": 1935.4000000059605,
+                    "submit": 2.4000000059604645,
+                    "maps": [
+                        {
+                            "createProgram": 0,
+                            "linkProgram": 0,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 0,
+                            "getActiveUniform": 0,
+                            "getActiveAttrib": 0,
+                            "compileShader": 0,
+                            "glMs": 0,
+                            "elapsed": 0.7000000029802322,
+                            "draws": 98,
+                            "triangles": 213147
+                        }
+                    ],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 8,
+                    "err": 0,
+                    "pixel": [
+                        27,
+                        32,
+                        43,
+                        255
+                    ],
+                    "sha": "f0fa82fa2e7a2321c9d18cf9b592f307bc0c78e7c145163dab8151232809b337"
+                },
+                {
+                    "land": "snow",
+                    "hour": "dusk",
+                    "actual": "dusk",
+                    "ms": 1245.1000000014901,
+                    "submit": 2.399999998509884,
+                    "maps": [
+                        {
+                            "createProgram": 0,
+                            "linkProgram": 0,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 0,
+                            "getActiveUniform": 0,
+                            "getActiveAttrib": 0,
+                            "compileShader": 0,
+                            "glMs": 0,
+                            "elapsed": 0.8999999985098839,
+                            "draws": 98,
+                            "triangles": 213147
+                        }
+                    ],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 8,
+                    "err": 0,
+                    "pixel": [
+                        35,
+                        28,
+                        33,
+                        255
+                    ],
+                    "sha": "b6fb688037898a07f56f34da7185f7e33427460e8d43763e233343048df3e96d"
+                },
+                {
+                    "land": "snow",
+                    "hour": "dusk",
+                    "actual": "dusk",
+                    "ms": 657.6000000014901,
+                    "submit": 1.8000000044703484,
+                    "maps": [],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 8,
+                    "err": 0,
+                    "pixel": [
+                        35,
+                        28,
+                        33,
+                        255
+                    ],
+                    "sha": "b6fb688037898a07f56f34da7185f7e33427460e8d43763e233343048df3e96d"
+                },
+                {
+                    "land": "snow",
+                    "hour": "scene",
+                    "actual": "scene",
+                    "ms": 1665.7000000029802,
+                    "submit": 2,
+                    "maps": [
+                        {
+                            "createProgram": 0,
+                            "linkProgram": 0,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 0,
+                            "getActiveUniform": 0,
+                            "getActiveAttrib": 0,
+                            "compileShader": 0,
+                            "glMs": 0,
+                            "elapsed": 0.6999999955296516,
+                            "draws": 98,
+                            "triangles": 213147
+                        }
+                    ],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 8,
+                    "err": 0,
+                    "pixel": [
+                        33,
+                        31,
+                        37,
+                        255
+                    ],
+                    "sha": "dbadecb53af6a438b6d3f3145e0f03d84f56e0af1cd77af11f2a4e0884b610c3"
+                },
+                {
+                    "land": "snow",
+                    "hour": "night",
+                    "actual": "night",
+                    "ms": 1453.8999999985099,
+                    "submit": 4.699999995529652,
+                    "maps": [
+                        {
+                            "createProgram": 0,
+                            "linkProgram": 0,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 0,
+                            "getActiveUniform": 0,
+                            "getActiveAttrib": 0,
+                            "compileShader": 0,
+                            "glMs": 0,
+                            "elapsed": 1.3000000044703484,
+                            "draws": 98,
+                            "triangles": 213147
+                        }
+                    ],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 8,
+                    "err": 0,
+                    "pixel": [
+                        27,
+                        32,
+                        43,
+                        255
+                    ],
+                    "sha": "f0fa82fa2e7a2321c9d18cf9b592f307bc0c78e7c145163dab8151232809b337"
+                },
+                {
+                    "land": "snow",
+                    "hour": "dawn",
+                    "actual": "dawn",
+                    "ms": 910.5,
+                    "submit": 2.1999999955296516,
+                    "maps": [
+                        {
+                            "createProgram": 0,
+                            "linkProgram": 0,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 0,
+                            "getActiveUniform": 0,
+                            "getActiveAttrib": 0,
+                            "compileShader": 0,
+                            "glMs": 0,
+                            "elapsed": 0.9000000059604645,
+                            "draws": 98,
+                            "triangles": 213147
+                        }
+                    ],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 8,
+                    "err": 0,
+                    "pixel": [
+                        31,
+                        32,
+                        39,
+                        255
+                    ],
+                    "sha": "981d78ca83584699bc8619c75d4e980068c52a12034822083b302f45ad8f90b9"
+                },
+                {
+                    "land": "snow",
+                    "hour": "dusk",
+                    "actual": "dusk",
+                    "ms": 1533.1999999955297,
+                    "submit": 5.699999995529652,
+                    "maps": [
+                        {
+                            "createProgram": 0,
+                            "linkProgram": 0,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 0,
+                            "getActiveUniform": 0,
+                            "getActiveAttrib": 0,
+                            "compileShader": 0,
+                            "glMs": 0,
+                            "elapsed": 2,
+                            "draws": 98,
+                            "triangles": 213147
+                        }
+                    ],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 8,
+                    "err": 0,
+                    "pixel": [
+                        35,
+                        28,
+                        33,
+                        255
+                    ],
+                    "sha": "b6fb688037898a07f56f34da7185f7e33427460e8d43763e233343048df3e96d"
+                }
+            ],
+            "released": [
+                {
+                    "land": "river",
+                    "shadows": 0,
+                    "total": 0,
+                    "deleted": 1
+                },
+                {
+                    "land": "snow",
+                    "shadows": 0,
+                    "total": 0,
+                    "deleted": 1
+                }
+            ],
+            "restored": true,
+            "totals": {
+                "compileShader": 4,
+                "linkProgram": 2,
+                "getProgramInfoLog": 2,
+                "getActiveAttrib": 2,
+                "getActiveUniform": 6
+            },
+            "matched": 20
+        },
+        "desktopBefore": {
+            "width": 1280,
+            "height": 800,
+            "record": true,
+            "engine": "156.0.8078.79",
+            "method": "Same viewport, motion disabled. Depth-only pass calls. Draw through centre readPixels in ms. PNG encoding outside timing.",
+            "rows": [
+                {
+                    "land": "river",
+                    "hour": "scene",
+                    "actual": "scene",
+                    "ms": 6768.10000000149,
+                    "submit": 1199.8999999985099,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 46.600000001490116,
+                            "elapsed": 103.79999999701977,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 1,
+                    "live": 0,
+                    "programCount": 14,
+                    "err": 0,
+                    "pixel": [
+                        34,
+                        31,
+                        33,
+                        255
+                    ],
+                    "sha": "21924e56a3d3784cb81913b585894e062a50033b849f9c972140694c51e7fbfc"
+                },
+                {
+                    "land": "river",
+                    "hour": "dawn",
+                    "actual": "dawn",
+                    "ms": 4600.0999999940395,
+                    "submit": 95.39999999850988,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 12.49999999254942,
+                            "elapsed": 30.100000001490116,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 1,
+                    "live": 0,
+                    "programCount": 14,
+                    "err": 0,
+                    "pixel": [
+                        32,
+                        32,
+                        35,
+                        255
+                    ],
+                    "sha": "0c3a33828db2b841eec95dcd4e3ba932b994ce46a66a059d3462313764948330"
+                },
+                {
+                    "land": "river",
+                    "hour": "night",
+                    "actual": "night",
+                    "ms": 4133.20000000298,
+                    "submit": 72.29999999701977,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 8,
+                            "elapsed": 27.5,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 1,
+                    "live": 0,
+                    "programCount": 14,
+                    "err": 0,
+                    "pixel": [
+                        32,
+                        34,
+                        41,
+                        255
+                    ],
+                    "sha": "522f1ed76fdb8bfc05b2bff858e2c0242a6ba93b7394a105dd0ce244fe29f219"
+                },
+                {
+                    "land": "river",
+                    "hour": "dusk",
+                    "actual": "dusk",
+                    "ms": 5383,
+                    "submit": 58.19999999552965,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 33.69999999552965,
+                            "elapsed": 43.70000000298023,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 1,
+                    "live": 0,
+                    "programCount": 14,
+                    "err": 0,
+                    "pixel": [
+                        26,
+                        25,
+                        28,
+                        255
+                    ],
+                    "sha": "f484ead660b577aa48b6bae99d35209e21c602976390a567e13274df1c450197"
+                },
+                {
+                    "land": "river",
+                    "hour": "dusk",
+                    "actual": "dusk",
+                    "ms": 3357.60000000149,
+                    "submit": 8.100000001490116,
+                    "maps": [],
+                    "removed": 0,
+                    "live": 0,
+                    "programCount": 14,
+                    "err": 0,
+                    "pixel": [
+                        26,
+                        25,
+                        28,
+                        255
+                    ],
+                    "sha": "f484ead660b577aa48b6bae99d35209e21c602976390a567e13274df1c450197"
+                },
+                {
+                    "land": "river",
+                    "hour": "aboard",
+                    "actual": "night",
+                    "ms": 4217.10000000149,
+                    "submit": 58.29999999701977,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 2.5,
+                            "elapsed": 22.100000001490116,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 1,
+                    "live": 0,
+                    "programCount": 14,
+                    "err": 0,
+                    "pixel": [
+                        108,
+                        53,
+                        42,
+                        255
+                    ],
+                    "sha": "5536bace7071dd8aebc134e3e169381fd16f6595c93468d4f31a2f737ad8ffd2"
+                },
+                {
+                    "land": "river",
+                    "hour": "dusk",
+                    "actual": "dusk",
+                    "ms": 4474.20000000298,
+                    "submit": 31,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 1.4000000059604645,
+                            "elapsed": 18.100000001490116,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 1,
+                    "live": 0,
+                    "programCount": 14,
+                    "err": 0,
+                    "pixel": [
+                        26,
+                        25,
+                        28,
+                        255
+                    ],
+                    "sha": "bdb6641e3fff30e772223cd9860656263ff70818f33ddf7bd9becdf2994c3e6c"
+                },
+                {
+                    "land": "river",
+                    "hour": "scene",
+                    "actual": "scene",
+                    "ms": 3752.4000000059605,
+                    "submit": 29.900000005960464,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 7.199999995529652,
+                            "elapsed": 17.100000001490116,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 1,
+                    "live": 0,
+                    "programCount": 14,
+                    "err": 0,
+                    "pixel": [
+                        34,
+                        31,
+                        33,
+                        255
+                    ],
+                    "sha": "6140ff2b78d7b718eed92539756273a001de6f8cdaaeed97c77619ede0215e0e"
+                },
+                {
+                    "land": "river",
+                    "hour": "night",
+                    "actual": "night",
+                    "ms": 5278.29999999702,
+                    "submit": 53.79999999701977,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 30.30000000447035,
+                            "elapsed": 36.100000001490116,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 1,
+                    "live": 0,
+                    "programCount": 14,
+                    "err": 0,
+                    "pixel": [
+                        32,
+                        34,
+                        41,
+                        255
+                    ],
+                    "sha": "579b621e939e3df074bc9a5da5f19616425e00a7b6eac022945dfa0af98c1f7e"
+                },
+                {
+                    "land": "river",
+                    "hour": "dawn",
+                    "actual": "dawn",
+                    "ms": 3225,
+                    "submit": 36.400000005960464,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 18.700000002980232,
+                            "elapsed": 28.100000001490116,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 1,
+                    "live": 0,
+                    "programCount": 14,
+                    "err": 0,
+                    "pixel": [
+                        31,
+                        32,
+                        35,
+                        255
+                    ],
+                    "sha": "4342f8fef893f6ec5b8228eb0998820dcdceffe05d21357895bb9730941667e8"
+                },
+                {
+                    "land": "river",
+                    "hour": "dusk",
+                    "actual": "dusk",
+                    "ms": 4602.29999999702,
+                    "submit": 24.899999998509884,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 2.3000000044703484,
+                            "elapsed": 9.700000002980232,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 1,
+                    "live": 0,
+                    "programCount": 14,
+                    "err": 0,
+                    "pixel": [
+                        26,
+                        25,
+                        28,
+                        255
+                    ],
+                    "sha": "bdb6641e3fff30e772223cd9860656263ff70818f33ddf7bd9becdf2994c3e6c"
+                },
+                {
+                    "land": "snow",
+                    "hour": "scene",
+                    "actual": "scene",
+                    "ms": 4151.79999999702,
+                    "submit": 444.29999999701977,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 33.30000000447035,
+                            "elapsed": 58.79999999701977,
+                            "draws": 98,
+                            "triangles": 213147
+                        }
+                    ],
+                    "removed": 1,
+                    "live": 0,
+                    "programCount": 7,
+                    "err": 0,
+                    "pixel": [
+                        34,
+                        31,
+                        37,
+                        255
+                    ],
+                    "sha": "ebcc316efaf48051ab617f93d5efdea21353d001a15a415c2fdb52e35f2f4f60"
+                },
+                {
+                    "land": "snow",
+                    "hour": "dawn",
+                    "actual": "dawn",
+                    "ms": 2573.10000000149,
+                    "submit": 17.5,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 3.600000001490116,
+                            "elapsed": 10,
+                            "draws": 98,
+                            "triangles": 213147
+                        }
+                    ],
+                    "removed": 1,
+                    "live": 0,
+                    "programCount": 7,
+                    "err": 0,
+                    "pixel": [
+                        31,
+                        33,
+                        40,
+                        255
+                    ],
+                    "sha": "4cbbd3af3ac44c9847d2c1f99d87a20fbf1752523246ef382032a952ae3cc0c4"
+                },
+                {
+                    "land": "snow",
+                    "hour": "night",
+                    "actual": "night",
+                    "ms": 2694.3000000044703,
+                    "submit": 14.900000005960464,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 0.8999999985098839,
+                            "elapsed": 11.799999997019768,
+                            "draws": 98,
+                            "triangles": 213147
+                        }
+                    ],
+                    "removed": 1,
+                    "live": 0,
+                    "programCount": 7,
+                    "err": 0,
+                    "pixel": [
+                        27,
+                        32,
+                        43,
+                        255
+                    ],
+                    "sha": "6a8ecb55ca52c169acbb1c67768b52c6794d359dcd6c948a7bac9057e36bbcde"
+                },
+                {
+                    "land": "snow",
+                    "hour": "dusk",
+                    "actual": "dusk",
+                    "ms": 2303,
+                    "submit": 6.600000001490116,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 1,
+                            "elapsed": 4.199999995529652,
+                            "draws": 98,
+                            "triangles": 213147
+                        }
+                    ],
+                    "removed": 1,
+                    "live": 0,
+                    "programCount": 7,
+                    "err": 0,
+                    "pixel": [
+                        35,
+                        29,
+                        33,
+                        255
+                    ],
+                    "sha": "e88c9e632deda287d6d8fb8d2deb30862702377d8a6e9eacf6d725699e8139f8"
+                },
+                {
+                    "land": "snow",
+                    "hour": "dusk",
+                    "actual": "dusk",
+                    "ms": 1052.6000000014901,
+                    "submit": 7.700000002980232,
+                    "maps": [],
+                    "removed": 0,
+                    "live": 0,
+                    "programCount": 7,
+                    "err": 0,
+                    "pixel": [
+                        35,
+                        29,
+                        33,
+                        255
+                    ],
+                    "sha": "e88c9e632deda287d6d8fb8d2deb30862702377d8a6e9eacf6d725699e8139f8"
+                },
+                {
+                    "land": "snow",
+                    "hour": "scene",
+                    "actual": "scene",
+                    "ms": 2192.9000000059605,
+                    "submit": 15.200000002980232,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 5.600000001490116,
+                            "elapsed": 8.5,
+                            "draws": 98,
+                            "triangles": 213147
+                        }
+                    ],
+                    "removed": 1,
+                    "live": 0,
+                    "programCount": 7,
+                    "err": 0,
+                    "pixel": [
+                        34,
+                        31,
+                        37,
+                        255
+                    ],
+                    "sha": "ebcc316efaf48051ab617f93d5efdea21353d001a15a415c2fdb52e35f2f4f60"
+                },
+                {
+                    "land": "snow",
+                    "hour": "night",
+                    "actual": "night",
+                    "ms": 3315.6999999955297,
+                    "submit": 11.5,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 1.6999999955296516,
+                            "elapsed": 4.700000002980232,
+                            "draws": 98,
+                            "triangles": 213147
+                        }
+                    ],
+                    "removed": 1,
+                    "live": 0,
+                    "programCount": 7,
+                    "err": 0,
+                    "pixel": [
+                        27,
+                        32,
+                        43,
+                        255
+                    ],
+                    "sha": "6a8ecb55ca52c169acbb1c67768b52c6794d359dcd6c948a7bac9057e36bbcde"
+                },
+                {
+                    "land": "snow",
+                    "hour": "dawn",
+                    "actual": "dawn",
+                    "ms": 1500.5999999940395,
+                    "submit": 11.199999995529652,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 1.3999999985098839,
+                            "elapsed": 9,
+                            "draws": 98,
+                            "triangles": 213147
+                        }
+                    ],
+                    "removed": 1,
+                    "live": 0,
+                    "programCount": 7,
+                    "err": 0,
+                    "pixel": [
+                        31,
+                        33,
+                        40,
+                        255
+                    ],
+                    "sha": "4cbbd3af3ac44c9847d2c1f99d87a20fbf1752523246ef382032a952ae3cc0c4"
+                },
+                {
+                    "land": "snow",
+                    "hour": "dusk",
+                    "actual": "dusk",
+                    "ms": 2645.39999999851,
+                    "submit": 16.69999999552965,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 10.600000001490116,
+                            "elapsed": 15.099999994039536,
+                            "draws": 98,
+                            "triangles": 213147
+                        }
+                    ],
+                    "removed": 1,
+                    "live": 0,
+                    "programCount": 7,
+                    "err": 0,
+                    "pixel": [
+                        35,
+                        29,
+                        33,
+                        255
+                    ],
+                    "sha": "e88c9e632deda287d6d8fb8d2deb30862702377d8a6e9eacf6d725699e8139f8"
+                }
+            ],
+            "released": [
+                {
+                    "land": "river",
+                    "shadows": 0,
+                    "total": 0,
+                    "deleted": 0
+                },
+                {
+                    "land": "snow",
+                    "shadows": 0,
+                    "total": 0,
+                    "deleted": 0
+                }
+            ],
+            "totals": {
+                "compileShader": 36,
+                "linkProgram": 18,
+                "getProgramInfoLog": 18,
+                "getActiveAttrib": 18,
+                "getActiveUniform": 54
+            }
+        },
+        "desktopAfter": {
+            "width": 1280,
+            "height": 800,
+            "record": false,
+            "engine": "156.0.8078.79",
+            "method": "Same viewport, motion disabled. Depth-only pass calls. Draw through centre readPixels in ms. PNG encoding outside timing.",
+            "rows": [
+                {
+                    "land": "river",
+                    "hour": "scene",
+                    "actual": "scene",
+                    "ms": 6350.60000000149,
+                    "submit": 1749.8999999985099,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 256.29999999701977,
+                            "elapsed": 483.3999999985099,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 15,
+                    "err": 0,
+                    "pixel": [
+                        34,
+                        31,
+                        33,
+                        255
+                    ],
+                    "sha": "21924e56a3d3784cb81913b585894e062a50033b849f9c972140694c51e7fbfc"
+                },
+                {
+                    "land": "river",
+                    "hour": "dawn",
+                    "actual": "dawn",
+                    "ms": 2872.8000000044703,
+                    "submit": 32,
+                    "maps": [
+                        {
+                            "createProgram": 0,
+                            "linkProgram": 0,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 0,
+                            "getActiveUniform": 0,
+                            "getActiveAttrib": 0,
+                            "compileShader": 0,
+                            "glMs": 0,
+                            "elapsed": 1.1000000014901161,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 15,
+                    "err": 0,
+                    "pixel": [
+                        32,
+                        32,
+                        35,
+                        255
+                    ],
+                    "sha": "0c3a33828db2b841eec95dcd4e3ba932b994ce46a66a059d3462313764948330"
+                },
+                {
+                    "land": "river",
+                    "hour": "night",
+                    "actual": "night",
+                    "ms": 3308.7000000029802,
+                    "submit": 12.200000002980232,
+                    "maps": [
+                        {
+                            "createProgram": 0,
+                            "linkProgram": 0,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 0,
+                            "getActiveUniform": 0,
+                            "getActiveAttrib": 0,
+                            "compileShader": 0,
+                            "glMs": 0,
+                            "elapsed": 1,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 15,
+                    "err": 0,
+                    "pixel": [
+                        32,
+                        34,
+                        41,
+                        255
+                    ],
+                    "sha": "522f1ed76fdb8bfc05b2bff858e2c0242a6ba93b7394a105dd0ce244fe29f219"
+                },
+                {
+                    "land": "river",
+                    "hour": "dusk",
+                    "actual": "dusk",
+                    "ms": 3041.7000000029802,
+                    "submit": 11.700000002980232,
+                    "maps": [
+                        {
+                            "createProgram": 0,
+                            "linkProgram": 0,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 0,
+                            "getActiveUniform": 0,
+                            "getActiveAttrib": 0,
+                            "compileShader": 0,
+                            "glMs": 0,
+                            "elapsed": 1.2999999970197678,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 15,
+                    "err": 0,
+                    "pixel": [
+                        26,
+                        25,
+                        28,
+                        255
+                    ],
+                    "sha": "f484ead660b577aa48b6bae99d35209e21c602976390a567e13274df1c450197"
+                },
+                {
+                    "land": "river",
+                    "hour": "dusk",
+                    "actual": "dusk",
+                    "ms": 3199.60000000149,
+                    "submit": 9.799999997019768,
+                    "maps": [],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 15,
+                    "err": 0,
+                    "pixel": [
+                        26,
+                        25,
+                        28,
+                        255
+                    ],
+                    "sha": "f484ead660b577aa48b6bae99d35209e21c602976390a567e13274df1c450197"
+                },
+                {
+                    "land": "river",
+                    "hour": "aboard",
+                    "actual": "night",
+                    "ms": 2917.5,
+                    "submit": 29.5,
+                    "maps": [
+                        {
+                            "createProgram": 0,
+                            "linkProgram": 0,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 0,
+                            "getActiveUniform": 0,
+                            "getActiveAttrib": 0,
+                            "compileShader": 0,
+                            "glMs": 0,
+                            "elapsed": 0.30000000447034836,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 15,
+                    "err": 0,
+                    "pixel": [
+                        108,
+                        53,
+                        42,
+                        255
+                    ],
+                    "sha": "5536bace7071dd8aebc134e3e169381fd16f6595c93468d4f31a2f737ad8ffd2"
+                },
+                {
+                    "land": "river",
+                    "hour": "dusk",
+                    "actual": "dusk",
+                    "ms": 4069.3000000044703,
+                    "submit": 9.899999998509884,
+                    "maps": [
+                        {
+                            "createProgram": 0,
+                            "linkProgram": 0,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 0,
+                            "getActiveUniform": 0,
+                            "getActiveAttrib": 0,
+                            "compileShader": 0,
+                            "glMs": 0,
+                            "elapsed": 0.5,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 15,
+                    "err": 0,
+                    "pixel": [
+                        26,
+                        25,
+                        28,
+                        255
+                    ],
+                    "sha": "bdb6641e3fff30e772223cd9860656263ff70818f33ddf7bd9becdf2994c3e6c"
+                },
+                {
+                    "land": "river",
+                    "hour": "scene",
+                    "actual": "scene",
+                    "ms": 3924.5,
+                    "submit": 14.199999995529652,
+                    "maps": [
+                        {
+                            "createProgram": 0,
+                            "linkProgram": 0,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 0,
+                            "getActiveUniform": 0,
+                            "getActiveAttrib": 0,
+                            "compileShader": 0,
+                            "glMs": 0,
+                            "elapsed": 0.5,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 15,
+                    "err": 0,
+                    "pixel": [
+                        34,
+                        31,
+                        33,
+                        255
+                    ],
+                    "sha": "6140ff2b78d7b718eed92539756273a001de6f8cdaaeed97c77619ede0215e0e"
+                },
+                {
+                    "land": "river",
+                    "hour": "night",
+                    "actual": "night",
+                    "ms": 3512.4000000059605,
+                    "submit": 17.200000002980232,
+                    "maps": [
+                        {
+                            "createProgram": 0,
+                            "linkProgram": 0,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 0,
+                            "getActiveUniform": 0,
+                            "getActiveAttrib": 0,
+                            "compileShader": 0,
+                            "glMs": 0,
+                            "elapsed": 0.5,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 15,
+                    "err": 0,
+                    "pixel": [
+                        32,
+                        34,
+                        41,
+                        255
+                    ],
+                    "sha": "579b621e939e3df074bc9a5da5f19616425e00a7b6eac022945dfa0af98c1f7e"
+                },
+                {
+                    "land": "river",
+                    "hour": "dawn",
+                    "actual": "dawn",
+                    "ms": 4540.5,
+                    "submit": 13.5,
+                    "maps": [
+                        {
+                            "createProgram": 0,
+                            "linkProgram": 0,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 0,
+                            "getActiveUniform": 0,
+                            "getActiveAttrib": 0,
+                            "compileShader": 0,
+                            "glMs": 0,
+                            "elapsed": 0.7000000029802322,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 15,
+                    "err": 0,
+                    "pixel": [
+                        31,
+                        32,
+                        35,
+                        255
+                    ],
+                    "sha": "4342f8fef893f6ec5b8228eb0998820dcdceffe05d21357895bb9730941667e8"
+                },
+                {
+                    "land": "river",
+                    "hour": "dusk",
+                    "actual": "dusk",
+                    "ms": 3626.60000000149,
+                    "submit": 15.899999998509884,
+                    "maps": [
+                        {
+                            "createProgram": 0,
+                            "linkProgram": 0,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 0,
+                            "getActiveUniform": 0,
+                            "getActiveAttrib": 0,
+                            "compileShader": 0,
+                            "glMs": 0,
+                            "elapsed": 0.6000000014901161,
+                            "draws": 110,
+                            "triangles": 186926
+                        }
+                    ],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 15,
+                    "err": 0,
+                    "pixel": [
+                        26,
+                        25,
+                        28,
+                        255
+                    ],
+                    "sha": "bdb6641e3fff30e772223cd9860656263ff70818f33ddf7bd9becdf2994c3e6c"
+                },
+                {
+                    "land": "snow",
+                    "hour": "scene",
+                    "actual": "scene",
+                    "ms": 4350.39999999851,
+                    "submit": 533.0999999940395,
+                    "maps": [
+                        {
+                            "createProgram": 1,
+                            "linkProgram": 1,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 1,
+                            "getActiveUniform": 3,
+                            "getActiveAttrib": 1,
+                            "compileShader": 2,
+                            "glMs": 19.00000000745058,
+                            "elapsed": 70.60000000149012,
+                            "draws": 98,
+                            "triangles": 213147
+                        }
+                    ],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 8,
+                    "err": 0,
+                    "pixel": [
+                        34,
+                        31,
+                        37,
+                        255
+                    ],
+                    "sha": "ebcc316efaf48051ab617f93d5efdea21353d001a15a415c2fdb52e35f2f4f60"
+                },
+                {
+                    "land": "snow",
+                    "hour": "dawn",
+                    "actual": "dawn",
+                    "ms": 2924.39999999851,
+                    "submit": 4.300000004470348,
+                    "maps": [
+                        {
+                            "createProgram": 0,
+                            "linkProgram": 0,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 0,
+                            "getActiveUniform": 0,
+                            "getActiveAttrib": 0,
+                            "compileShader": 0,
+                            "glMs": 0,
+                            "elapsed": 0.6000000014901161,
+                            "draws": 98,
+                            "triangles": 213147
+                        }
+                    ],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 8,
+                    "err": 0,
+                    "pixel": [
+                        31,
+                        33,
+                        40,
+                        255
+                    ],
+                    "sha": "4cbbd3af3ac44c9847d2c1f99d87a20fbf1752523246ef382032a952ae3cc0c4"
+                },
+                {
+                    "land": "snow",
+                    "hour": "night",
+                    "actual": "night",
+                    "ms": 3405.2000000029802,
+                    "submit": 11.700000002980232,
+                    "maps": [
+                        {
+                            "createProgram": 0,
+                            "linkProgram": 0,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 0,
+                            "getActiveUniform": 0,
+                            "getActiveAttrib": 0,
+                            "compileShader": 0,
+                            "glMs": 0,
+                            "elapsed": 1.0999999940395355,
+                            "draws": 98,
+                            "triangles": 213147
+                        }
+                    ],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 8,
+                    "err": 0,
+                    "pixel": [
+                        27,
+                        32,
+                        43,
+                        255
+                    ],
+                    "sha": "6a8ecb55ca52c169acbb1c67768b52c6794d359dcd6c948a7bac9057e36bbcde"
+                },
+                {
+                    "land": "snow",
+                    "hour": "dusk",
+                    "actual": "dusk",
+                    "ms": 2094.7999999970198,
+                    "submit": 2.0999999940395355,
+                    "maps": [
+                        {
+                            "createProgram": 0,
+                            "linkProgram": 0,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 0,
+                            "getActiveUniform": 0,
+                            "getActiveAttrib": 0,
+                            "compileShader": 0,
+                            "glMs": 0,
+                            "elapsed": 0.5,
+                            "draws": 98,
+                            "triangles": 213147
+                        }
+                    ],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 8,
+                    "err": 0,
+                    "pixel": [
+                        35,
+                        29,
+                        33,
+                        255
+                    ],
+                    "sha": "e88c9e632deda287d6d8fb8d2deb30862702377d8a6e9eacf6d725699e8139f8"
+                },
+                {
+                    "land": "snow",
+                    "hour": "dusk",
+                    "actual": "dusk",
+                    "ms": 2073.39999999851,
+                    "submit": 7,
+                    "maps": [],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 8,
+                    "err": 0,
+                    "pixel": [
+                        35,
+                        29,
+                        33,
+                        255
+                    ],
+                    "sha": "e88c9e632deda287d6d8fb8d2deb30862702377d8a6e9eacf6d725699e8139f8"
+                },
+                {
+                    "land": "snow",
+                    "hour": "scene",
+                    "actual": "scene",
+                    "ms": 3330.10000000149,
+                    "submit": 6,
+                    "maps": [
+                        {
+                            "createProgram": 0,
+                            "linkProgram": 0,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 0,
+                            "getActiveUniform": 0,
+                            "getActiveAttrib": 0,
+                            "compileShader": 0,
+                            "glMs": 0,
+                            "elapsed": 2.600000001490116,
+                            "draws": 98,
+                            "triangles": 213147
+                        }
+                    ],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 8,
+                    "err": 0,
+                    "pixel": [
+                        34,
+                        31,
+                        37,
+                        255
+                    ],
+                    "sha": "ebcc316efaf48051ab617f93d5efdea21353d001a15a415c2fdb52e35f2f4f60"
+                },
+                {
+                    "land": "snow",
+                    "hour": "night",
+                    "actual": "night",
+                    "ms": 3585.60000000149,
+                    "submit": 6.799999997019768,
+                    "maps": [
+                        {
+                            "createProgram": 0,
+                            "linkProgram": 0,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 0,
+                            "getActiveUniform": 0,
+                            "getActiveAttrib": 0,
+                            "compileShader": 0,
+                            "glMs": 0,
+                            "elapsed": 2.899999998509884,
+                            "draws": 98,
+                            "triangles": 213147
+                        }
+                    ],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 8,
+                    "err": 0,
+                    "pixel": [
+                        27,
+                        32,
+                        43,
+                        255
+                    ],
+                    "sha": "6a8ecb55ca52c169acbb1c67768b52c6794d359dcd6c948a7bac9057e36bbcde"
+                },
+                {
+                    "land": "snow",
+                    "hour": "dawn",
+                    "actual": "dawn",
+                    "ms": 3815.7000000029802,
+                    "submit": 7.399999998509884,
+                    "maps": [
+                        {
+                            "createProgram": 0,
+                            "linkProgram": 0,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 0,
+                            "getActiveUniform": 0,
+                            "getActiveAttrib": 0,
+                            "compileShader": 0,
+                            "glMs": 0,
+                            "elapsed": 1.0999999940395355,
+                            "draws": 98,
+                            "triangles": 213147
+                        }
+                    ],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 8,
+                    "err": 0,
+                    "pixel": [
+                        31,
+                        33,
+                        40,
+                        255
+                    ],
+                    "sha": "4cbbd3af3ac44c9847d2c1f99d87a20fbf1752523246ef382032a952ae3cc0c4"
+                },
+                {
+                    "land": "snow",
+                    "hour": "dusk",
+                    "actual": "dusk",
+                    "ms": 3826.6999999955297,
+                    "submit": 27.19999999552965,
+                    "maps": [
+                        {
+                            "createProgram": 0,
+                            "linkProgram": 0,
+                            "deleteProgram": 0,
+                            "getProgramInfoLog": 0,
+                            "getActiveUniform": 0,
+                            "getActiveAttrib": 0,
+                            "compileShader": 0,
+                            "glMs": 0,
+                            "elapsed": 0.5,
+                            "draws": 98,
+                            "triangles": 213147
+                        }
+                    ],
+                    "removed": 0,
+                    "live": 1,
+                    "programCount": 8,
+                    "err": 0,
+                    "pixel": [
+                        35,
+                        29,
+                        33,
+                        255
+                    ],
+                    "sha": "e88c9e632deda287d6d8fb8d2deb30862702377d8a6e9eacf6d725699e8139f8"
+                }
+            ],
+            "released": [
+                {
+                    "land": "river",
+                    "shadows": 0,
+                    "total": 0,
+                    "deleted": 1
+                },
+                {
+                    "land": "snow",
+                    "shadows": 0,
+                    "total": 0,
+                    "deleted": 1
+                }
+            ],
+            "restored": true,
+            "totals": {
+                "compileShader": 4,
+                "linkProgram": 2,
+                "getProgramInfoLog": 2,
+                "getActiveAttrib": 2,
+                "getActiveUniform": 6
+            },
+            "matched": 20
+        },
+        "settingsBefore": [
+            {
+                "scene": "river",
+                "phase": "dawn",
+                "width": 390,
+                "anchor": "transform: translate3d(284px, 365px, 0px) translate(-50%, -100%);"
+            },
+            {
+                "scene": "river",
+                "phase": "night",
+                "width": 390,
+                "anchor": "transform: translate3d(284px, 365px, 0px) translate(-50%, -100%);"
+            },
+            {
+                "scene": "river",
+                "phase": "dusk",
+                "width": 390,
+                "anchor": "transform: translate3d(284px, 365px, 0px) translate(-50%, -100%);"
+            },
+            {
+                "scene": "snow",
+                "phase": "dawn",
+                "width": 390,
+                "anchor": "transform: translate3d(72px, 366px, 0px) translate(-50%, -100%);"
+            },
+            {
+                "scene": "snow",
+                "phase": "night",
+                "width": 390,
+                "anchor": "transform: translate3d(72px, 366px, 0px) translate(-50%, -100%);"
+            },
+            {
+                "scene": "snow",
+                "phase": "scene",
+                "width": 390,
+                "anchor": "transform: translate3d(72px, 366px, 0px) translate(-50%, -100%);"
+            },
+            {
+                "scene": "river",
+                "phase": "dawn",
+                "width": 1280,
+                "anchor": "transform: translate3d(733px, 316px, 0px) translate(-50%, -100%);"
+            },
+            {
+                "scene": "river",
+                "phase": "night",
+                "width": 1280,
+                "anchor": "transform: translate3d(733px, 316px, 0px) translate(-50%, -100%);"
+            },
+            {
+                "scene": "river",
+                "phase": "dusk",
+                "width": 1280,
+                "anchor": "transform: translate3d(733px, 316px, 0px) translate(-50%, -100%);"
+            },
+            {
+                "scene": "snow",
+                "phase": "dawn",
+                "width": 1280,
+                "anchor": "transform: translate3d(512px, 342px, 0px) translate(-50%, -100%);"
+            },
+            {
+                "scene": "snow",
+                "phase": "night",
+                "width": 1280,
+                "anchor": "transform: translate3d(512px, 342px, 0px) translate(-50%, -100%);"
+            },
+            {
+                "scene": "snow",
+                "phase": "scene",
+                "width": 1280,
+                "anchor": "transform: translate3d(512px, 342px, 0px) translate(-50%, -100%);"
+            }
+        ],
+        "settingsAfter": [
+            {
+                "scene": "river",
+                "phase": "dawn",
+                "width": 390,
+                "anchor": "transform: translate3d(284px, 365px, 0px) translate(-50%, -100%);"
+            },
+            {
+                "scene": "river",
+                "phase": "night",
+                "width": 390,
+                "anchor": "transform: translate3d(284px, 365px, 0px) translate(-50%, -100%);"
+            },
+            {
+                "scene": "river",
+                "phase": "dusk",
+                "width": 390,
+                "anchor": "transform: translate3d(284px, 365px, 0px) translate(-50%, -100%);"
+            },
+            {
+                "scene": "snow",
+                "phase": "dawn",
+                "width": 390,
+                "anchor": "transform: translate3d(72px, 366px, 0px) translate(-50%, -100%);"
+            },
+            {
+                "scene": "snow",
+                "phase": "night",
+                "width": 390,
+                "anchor": "transform: translate3d(72px, 366px, 0px) translate(-50%, -100%);"
+            },
+            {
+                "scene": "snow",
+                "phase": "scene",
+                "width": 390,
+                "anchor": "transform: translate3d(72px, 366px, 0px) translate(-50%, -100%);"
+            },
+            {
+                "scene": "river",
+                "phase": "dawn",
+                "width": 1280,
+                "anchor": "transform: translate3d(733px, 316px, 0px) translate(-50%, -100%);"
+            },
+            {
+                "scene": "river",
+                "phase": "night",
+                "width": 1280,
+                "anchor": "transform: translate3d(733px, 316px, 0px) translate(-50%, -100%);"
+            },
+            {
+                "scene": "river",
+                "phase": "dusk",
+                "width": 1280,
+                "anchor": "transform: translate3d(733px, 316px, 0px) translate(-50%, -100%);"
+            },
+            {
+                "scene": "snow",
+                "phase": "dawn",
+                "width": 1280,
+                "anchor": "transform: translate3d(512px, 342px, 0px) translate(-50%, -100%);"
+            },
+            {
+                "scene": "snow",
+                "phase": "night",
+                "width": 1280,
+                "anchor": "transform: translate3d(512px, 342px, 0px) translate(-50%, -100%);"
+            },
+            {
+                "scene": "snow",
+                "phase": "scene",
+                "width": 1280,
+                "anchor": "transform: translate3d(512px, 342px, 0px) translate(-50%, -100%);"
+            }
+        ]
+    }
+}

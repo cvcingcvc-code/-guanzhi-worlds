@@ -1,0 +1,352 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1440,
+      "height": 810,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "25/1",
+      "duration": "30.000000",
+      "nb_frames": "750"
+    },
+    {
+      "codec_name": "aac",
+      "avg_frame_rate": "0/0",
+      "duration": "30.000000",
+      "nb_frames": "1408"
+    }
+  ],
+  "format": {
+    "duration": "30.000000",
+    "size": "20897614"
+  },
+  "sha256": "1a01d86b9185568e6a91e2fa50ee9340bc7f7e6672462a15d0957ee0f6362e74",
+  "source": [
+    {
+      "source": "night151",
+      "name": "canal",
+      "frames": 113,
+      "sha256": "52878e6ced15edd74fd2d425711b1455a10eefcebb6a4127c16afc14211551b1"
+    },
+    {
+      "source": "night151",
+      "name": "question",
+      "frames": 48,
+      "sha256": "93bda828396c56956aaa87cb5dcfc1d819e04108aba820ead5f981ea40a30ed5"
+    },
+    {
+      "source": "night151",
+      "name": "angle",
+      "frames": 4,
+      "sha256": "e1b8322fabe8f8aa7a27b6fd2cff41746b23cda3e92365000be36ee6230378ea"
+    },
+    {
+      "source": "night151",
+      "name": "answer",
+      "frames": 4,
+      "sha256": "5b4269fac3e8f1dae26b8351f5871b87358d24e0bfd0f78c7591089867e77ab5"
+    },
+    {
+      "source": "night151",
+      "name": "oar",
+      "frames": 66,
+      "sha256": "054f5e75a5ffe2375955634f1f610e04e0730848dc50300a482340232985a80a"
+    },
+    {
+      "source": "night151",
+      "name": "door",
+      "frames": 46,
+      "sha256": "3eb736384a4a4b00c2e5dc494a45165e3e2d06e6772147679bc601146eb28f58"
+    },
+    {
+      "source": "night151",
+      "name": "choices",
+      "frames": 4,
+      "sha256": "a3d9eb15054c9187d6475c38b429eee7971c722fe60164c148fac23bd4c647b2"
+    },
+    {
+      "source": "night151",
+      "name": "waiting",
+      "frames": 63,
+      "sha256": "2bce017ff4ab79cf4895bc004fd0f60c56d8ce10a4e00c9e280bbe16b6d3aa52"
+    },
+    {
+      "source": "night151",
+      "name": "ancient",
+      "frames": 5,
+      "sha256": "afb0be0a396499771f93c9fd2946d1f4a56dec7c793ea6ff459109b4e319f153"
+    },
+    {
+      "source": "night151",
+      "name": "approach",
+      "frames": 66,
+      "sha256": "a890c3168b293f52b876685c60bbc3a7ca01f7d9858edb86dedec32758dc16e7"
+    },
+    {
+      "source": "night151",
+      "name": "listen",
+      "frames": 63,
+      "sha256": "a1074b81d7bebf7edfe2042f6cafbdd35c39078f08e391531ef6fe8ce62dfdce"
+    },
+    {
+      "source": "night151",
+      "name": "willow",
+      "frames": 57,
+      "sha256": "eccbc5abadd277380f3e249894f905e32e4134c4c98a03c5b489afe54a7c501e"
+    },
+    {
+      "source": "night151",
+      "name": "line",
+      "frames": 21,
+      "sha256": "c0c39835f8888270dcd7945c02078f1e7eee8189ecd5395e99d8bc3536524568"
+    },
+    {
+      "source": "night151",
+      "name": "edition",
+      "frames": 3,
+      "sha256": "03c0f0a57ed99bd1328ec2cae5dd769bd25b0b6546a3bd1f563f8b2f0398772c"
+    }
+  ],
+  "spans": [
+    {
+      "start": 0,
+      "end": 75,
+      "part": "一",
+      "title": "出发",
+      "caption": "一趟路，非得走到终点才有意义吗？",
+      "shots": [
+        [
+          "canal",
+          75,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 75,
+      "end": 164,
+      "part": "一",
+      "title": "问境",
+      "caption": "带着问题，走进《雪夜访戴》。",
+      "shots": [
+        [
+          "question",
+          49,
+          0
+        ],
+        [
+          "angle",
+          18,
+          0
+        ],
+        [
+          "answer",
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 164,
+      "end": 230,
+      "part": "一",
+      "title": "掌橹",
+      "caption": "我在乌篷渡掌橹，循着灯火去访友。",
+      "shots": [
+        [
+          "oar",
+          66,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 230,
+      "end": 302,
+      "part": "一",
+      "title": "到门",
+      "caption": "到了门前。敲门、静候、回船，还是赏景？",
+      "shots": [
+        [
+          "door",
+          17,
+          -17
+        ],
+        [
+          "choices",
+          55,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 302,
+      "end": 365,
+      "part": "一",
+      "title": "静候",
+      "caption": "我想再等一会儿。",
+      "shots": [
+        [
+          "waiting",
+          63,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 365,
+      "end": 446,
+      "part": "一",
+      "title": "对读",
+      "caption": "《世说新语》里，王子猷却转身回去了。",
+      "shots": [
+        [
+          "ancient",
+          81,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 446,
+      "end": 507,
+      "part": "二",
+      "title": "听雨桥",
+      "caption": "带着这份不同，我回到桥边。",
+      "shots": [
+        [
+          "approach",
+          61,
+          -61
+        ]
+      ]
+    },
+    {
+      "start": 507,
+      "end": 570,
+      "part": "二",
+      "title": "辨声",
+      "caption": "这声钟，我想留在水上。",
+      "shots": [
+        [
+          "listen",
+          63,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 570,
+      "end": 635,
+      "part": "三",
+      "title": "照雪梅",
+      "caption": "风一吹，柳絮像不像落雪？",
+      "shots": [
+        [
+          "willow",
+          65,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 635,
+      "end": 690,
+      "part": "三",
+      "title": "题句",
+      "caption": "我写下「隔水一舟听暮钟」。",
+      "shots": [
+        [
+          "line",
+          55,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 690,
+      "end": 750,
+      "part": "三",
+      "title": "行记",
+      "caption": "留影、选择和诗句，收进一张行记。",
+      "shots": [
+        [
+          "edition",
+          60,
+          0
+        ]
+      ]
+    }
+  ],
+  "sound_source": "e112b77070f1c815869ddf9faa4bdaf5733f74e7d708feaed5f84e0c369d7a72",
+  "cues": [
+    [
+      0,
+      "river",
+      0.6,
+      16
+    ],
+    [
+      15.4,
+      "river",
+      0.6,
+      7.549999999999999
+    ],
+    [
+      22.6,
+      "snow",
+      0.7,
+      7.399999999999999
+    ],
+    [
+      0.23,
+      "oar",
+      1.55,
+      null
+    ],
+    [
+      1.61,
+      "oar",
+      1.55,
+      null
+    ],
+    [
+      6.69,
+      "oar",
+      1.55,
+      null
+    ],
+    [
+      7.94,
+      "oar",
+      1.55,
+      null
+    ],
+    [
+      18.08,
+      "oar",
+      1.55,
+      null
+    ],
+    [
+      19.29,
+      "oar",
+      1.55,
+      null
+    ],
+    [
+      20.14,
+      "crossing",
+      1.98,
+      null
+    ],
+    [
+      27.62,
+      "stamp",
+      0.58,
+      null
+    ]
+  ]
+}

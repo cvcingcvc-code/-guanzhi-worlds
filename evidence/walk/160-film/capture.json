@@ -1,0 +1,154 @@
+{
+  "build": "846890ed61da438af72d52c7d039fbfe089a52d2",
+  "scope": "Browser capture with controlled game clock, not measured frame rate. Includes other browser pages. Technical charts from evidence listed separately.",
+  "sessions": [
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "3d",
+      "dry": false,
+      "errors": [],
+      "name": "night",
+      "marks": 36,
+      "samples": 936
+    },
+    {
+      "size": [
+        390,
+        844
+      ],
+      "mode": "3d",
+      "dry": false,
+      "errors": [],
+      "name": "family",
+      "marks": 26,
+      "samples": 253
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "3d",
+      "dry": false,
+      "errors": [],
+      "name": "history",
+      "marks": 28,
+      "samples": 222
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "3d",
+      "dry": false,
+      "errors": [],
+      "name": "wander",
+      "marks": 5,
+      "samples": 118
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "3d",
+      "dry": false,
+      "errors": [],
+      "name": "host",
+      "marks": 8,
+      "samples": 35
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "3d",
+      "dry": false,
+      "errors": [],
+      "name": "present",
+      "marks": 35,
+      "samples": 197
+    }
+  ],
+  "package": {
+    "bytes": 166676394,
+    "sha256": "38089eef8a11af2c5f6e74a686480f45bf5dfbae99bfc3f7c6d1f93b15ca30b1"
+  },
+  "rejected_first_mix": {
+    "mp4_sha256": "3d6fc6830a6a4acdc708342b846a2feb3c2eb3bf91fee6f09a57170bad360a7d",
+    "reason": "Earlier 30 second sound cue log is not the final edit. Rejected by cut.py --audit.",
+    "prior_cues": [
+      [
+        0,
+        "river",
+        0.6,
+        16
+      ],
+      [
+        15.4,
+        "river",
+        0.6,
+        7.549999999999999
+      ],
+      [
+        22.6,
+        "snow",
+        0.7,
+        7.399999999999999
+      ],
+      [
+        0.23,
+        "oar",
+        2.15,
+        null
+      ],
+      [
+        1.61,
+        "oar",
+        2.15,
+        null
+      ],
+      [
+        6.69,
+        "oar",
+        2.15,
+        null
+      ],
+      [
+        7.94,
+        "oar",
+        2.15,
+        null
+      ],
+      [
+        18.08,
+        "oar",
+        2.15,
+        null
+      ],
+      [
+        19.29,
+        "oar",
+        2.15,
+        null
+      ],
+      [
+        20.14,
+        "crossing",
+        3.3,
+        null
+      ],
+      [
+        27.62,
+        "stamp",
+        1.03,
+        null
+      ]
+    ]
+  }
+}

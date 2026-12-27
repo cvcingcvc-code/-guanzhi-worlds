@@ -1,0 +1,13 @@
+{
+  "commit": "cd4589a171e6226649979a91e86c2c12bb67707d",
+  "command": "node walk/tests/tracks-game.mjs",
+  "case": 18,
+  "exit": 1,
+  "log_sha256": "0f02e01c2194b0bddb60e15ef4a8f1b4c3d83052d798166f012abd5fb31d1df9",
+  "detail": "after walking 390 { writes: 8, live: 1, low: 17, high: 205 }\nnode:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\npage.tap: Timeout 100000ms exceeded.\nCall log:\n  - waiting for locator('[data-land=river]')\n\n    at tap (walk/tests/tracks-game.mjs:41:54)\n    at switchTo (walk/tests/tracks-game.mjs:78:40)\n    at async file://walk/tests/tracks-game.mjs:81:16 {\n  log: [ \"  - waiting for locator('[data-land=river]')\" ],\n  name: 'TimeoutError'\n}\n\nNode.js v24.22.3\n",
+  "retry": {
+    "exit": 0,
+    "log_sha256": "180e7c803a24ef87085c77f786c1cf078abf7f72b56f82b28939d167a7e8819c",
+    "output": "after walking 390 { writes: 4, live: 1, low: 17, high: 205 }\nOK contact and release 390 { writes: 4, live: 0, low: 17, high: 205 } { writes: 5, live: 1, low: 17, high: 205 }\nafter walking 1280 { writes: 5, live: 1, low: 17, high: 203 }\nOK contact and release 1280 { writes: 5, live: 0, low: 17, high: 203 } { writes: 6, live: 1, low: 17, high: 203 }\n"
+  }
+}

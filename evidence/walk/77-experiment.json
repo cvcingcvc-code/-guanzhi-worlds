@@ -1,0 +1,273 @@
+{
+    "width": 1280,
+    "height": 800,
+    "dpr": 1,
+    "scene": "river",
+    "chromium": "156.0.8078.79",
+    "rows": [
+        {
+            "id": "snap",
+            "time": 14477,
+            "queue": 2,
+            "notice": 3,
+            "handler": 1,
+            "twoFrames": 2601,
+            "picture": 3203,
+            "shot": {
+                "width": 1440,
+                "height": 1103
+            },
+            "plain": [
+                1390,
+                927
+            ],
+            "colours": 163
+        },
+        {
+            "id": "snap",
+            "time": 21336,
+            "queue": 2,
+            "notice": 2,
+            "handler": 0,
+            "twoFrames": 32,
+            "picture": 3280,
+            "shot": {
+                "width": 1440,
+                "height": 1103
+            },
+            "plain": [
+                1390,
+                927
+            ],
+            "colours": 132
+        }
+    ],
+    "source": "local server, reduced motion, headless Chromium with SwiftShader",
+    "opening": {
+        "x": 193.109375,
+        "y": 88.15625,
+        "width": 893.765625,
+        "height": 595.84375
+    },
+    "pixels": [
+        1280,
+        800
+    ],
+    "events": [
+        {
+            "id": "plus",
+            "time": 10508,
+            "queue": 9,
+            "handler": 7,
+            "twoFrames": 24,
+            "presented": 104
+        },
+        {
+            "id": "plus",
+            "time": 10625,
+            "queue": 1,
+            "handler": 0,
+            "twoFrames": 21,
+            "presented": 56
+        },
+        {
+            "id": "plus",
+            "time": 10697,
+            "queue": 6,
+            "handler": 2,
+            "twoFrames": 35,
+            "presented": 88
+        },
+        {
+            "id": "minus",
+            "time": 10832,
+            "queue": 5,
+            "handler": 1,
+            "twoFrames": 33,
+            "presented": 40
+        },
+        {
+            "id": "snap",
+            "time": 14477,
+            "queue": 2,
+            "notice": 3,
+            "handler": 1,
+            "twoFrames": 2601,
+            "picture": 3203,
+            "presented": 2592
+        },
+        {
+            "id": "figure",
+            "time": 18986,
+            "queue": 2,
+            "handler": 0,
+            "twoFrames": 27,
+            "presented": 2256
+        },
+        {
+            "id": "plus",
+            "time": 19034,
+            "queue": 2,
+            "handler": 0,
+            "twoFrames": 29,
+            "presented": 2208
+        },
+        {
+            "id": "plus",
+            "time": 19067,
+            "queue": 2,
+            "handler": 0,
+            "twoFrames": 29,
+            "presented": 2176
+        },
+        {
+            "id": "plus",
+            "time": 19105,
+            "queue": 0,
+            "handler": 1,
+            "twoFrames": 24,
+            "presented": 2136
+        },
+        {
+            "id": "minus",
+            "time": 19137,
+            "queue": 3,
+            "handler": 0,
+            "twoFrames": 26,
+            "presented": 2104
+        },
+        {
+            "id": "snap",
+            "time": 21336,
+            "queue": 2,
+            "notice": 2,
+            "handler": 0,
+            "twoFrames": 32,
+            "picture": 3280,
+            "presented": 72
+        }
+    ],
+    "frames": [
+        [
+            1348,
+            1280,
+            800
+        ]
+    ],
+    "shots": [
+        {
+            "id": "snap",
+            "time": 14477,
+            "queue": 2,
+            "notice": 3,
+            "handler": 1,
+            "twoFrames": 2601,
+            "picture": 3203,
+            "presented": 2592
+        },
+        {
+            "id": "snap",
+            "time": 21336,
+            "queue": 2,
+            "notice": 2,
+            "handler": 0,
+            "twoFrames": 32,
+            "picture": 3280,
+            "presented": 72
+        }
+    ],
+    "times": [
+        [
+            10508,
+            104
+        ],
+        [
+            10625,
+            56
+        ],
+        [
+            10697,
+            88
+        ],
+        [
+            10832,
+            40
+        ],
+        [
+            14477,
+            2592
+        ],
+        [
+            18917,
+            24
+        ],
+        [
+            18986,
+            2256
+        ],
+        [
+            19034,
+            2208
+        ],
+        [
+            19067,
+            2176
+        ],
+        [
+            19105,
+            2136
+        ],
+        [
+            19137,
+            2104
+        ],
+        [
+            21336,
+            72
+        ]
+    ],
+    "draws": [
+        {
+            "time": 1387,
+            "count": 274,
+            "triangles": 439144,
+            "submitted": 1723
+        },
+        {
+            "time": 7360,
+            "count": 209,
+            "triangles": 291233,
+            "submitted": 7369
+        },
+        {
+            "time": 11101,
+            "count": 184,
+            "triangles": 271980,
+            "submitted": 11117
+        },
+        {
+            "time": 14507,
+            "count": 97,
+            "triangles": 159194,
+            "submitted": 17078
+        },
+        {
+            "time": 19398,
+            "count": 144,
+            "triangles": 240052,
+            "submitted": 19401
+        },
+        {
+            "time": 21367,
+            "count": 63,
+            "triangles": 134940,
+            "submitted": 21368
+        },
+        {
+            "time": 25103,
+            "count": 211,
+            "triangles": 252906,
+            "submitted": 25108
+        }
+    ]
+}

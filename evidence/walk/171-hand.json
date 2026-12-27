@@ -1,0 +1,3765 @@
+{
+    "environment": "Chromium SwiftShader. Home sessions separate from tests replaying two local saves from a real scripted trip. No user data.",
+    "passed": [
+        [
+            "ring-touch",
+            "p171cSlim",
+            "REPLAY=threshold.json ANIMATE=1 SIZE=393x932 LIGHT=1 EYES=1 ROTATE='430x932 393x852 375x812 360x740 320x568 568x320 640x360 738x320 844x390 393x932'"
+        ],
+        [
+            "ring-touch",
+            "p171cTurn",
+            "REPLAY=threshold.json SIZE=844x390 LIGHT=1 SINGLE=1 EYES=1"
+        ],
+        [
+            "ring-touch",
+            "p171cPad",
+            "REPLAY=threshold.json SIZE=768x1024 CANCEL=1"
+        ],
+        [
+            "ring-touch",
+            "p171cMouse",
+            "REPLAY=threshold.json SIZE=1440x900 CANCEL=1 ROTATE='1920x1080 1280x800 1440x900'"
+        ],
+        [
+            "night",
+            "p171cPrint",
+            "SIZE=390x844 PATHS=knock FULL=1 ANIMATE=1 REFRESH=1 RETAKE=1 RING=1"
+        ],
+        [
+            "ring-touch",
+            "p171cPhone",
+            "SIZE=390x844 SNAPSHOT=1 CANCEL=1 ROTATE='844x390 360x740 390x844'"
+        ],
+        [
+            "ring-touch",
+            "p171cDesk",
+            "SIZE=1280x800 SNAPSHOT=1 KEYS=1 LIGHT=1 EYES=1 REFRESH=1"
+        ],
+        [
+            "ring-touch",
+            "p171cMap",
+            "GPU_DISABLED=1 PLAY=map SIZE=360x740"
+        ],
+        [
+            "ring-grip",
+            "p171dGrip",
+            ""
+        ],
+        [
+            "ring-touch",
+            "p171dHold",
+            "REPLAY=threshold.json SIZE=390x844 INTERRUPT=1 CANCEL=1 ANIMATE=1 LIGHT=1 REFRESH=1"
+        ],
+        [
+            "ring-touch",
+            "p171dKey",
+            "REPLAY=threshold.json SIZE=1280x800 REPEAT=1 KEYS=1 INTERRUPT=1"
+        ],
+        [
+            "night-state",
+            "p171dState",
+            ""
+        ],
+        [
+            "trail-state",
+            "p171dTrail",
+            ""
+        ],
+        [
+            "ring-touch",
+            "p171fLost",
+            "REPLAY=threshold.json SIZE=390x844 LOSS=1"
+        ],
+        [
+            "ring-touch",
+            "p171fModule",
+            "REPLAY=threshold.json SIZE=360x740 MODULE=1"
+        ],
+        [
+            "ring-touch",
+            "p171fOther",
+            "REPLAY=threshold.json SIZE=1280x800 OTHER=1"
+        ]
+    ],
+    "initialFailures": {
+        "savedDoorway": {
+            "runs": 4,
+            "why": "Test requested missing seal.svg before copying scratch saves. Original home tests unaffected."
+        },
+        "interruptions": {
+            "runs": 2,
+            "why": "A Playwright page created outside an explicit context cannot open its sibling."
+        }
+    },
+    "preflight": "Ring motion 97 angles x 300 phases, unknown tokens, resume, separate editions and clear. Night state and trail checks.",
+    "samples": {
+        "cSlim": {
+            "mode": "3d",
+            "width": 393,
+            "height": 932,
+            "touch": true,
+            "motion": true,
+            "from": "saved doorway",
+            "checks": [
+                {
+                    "key": "01-arrived",
+                    "width": 393,
+                    "height": 932,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "night-hint",
+                            "area": [
+                                84,
+                                82,
+                                309,
+                                126
+                            ]
+                        },
+                        {
+                            "name": "door-ring",
+                            "area": [
+                                180,
+                                460,
+                                272,
+                                504
+                            ]
+                        },
+                        {
+                            "name": "lead",
+                            "area": [
+                                114,
+                                742,
+                                279,
+                                788
+                            ]
+                        },
+                        {
+                            "name": "stick",
+                            "area": [
+                                20,
+                                800,
+                                126,
+                                906
+                            ]
+                        },
+                        {
+                            "name": "eyes",
+                            "area": [
+                                241,
+                                855,
+                                286,
+                                900
+                            ]
+                        },
+                        {
+                            "name": "act",
+                            "area": [
+                                295,
+                                821,
+                                374,
+                                900
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "02-eyes",
+                    "width": 393,
+                    "height": 932,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "night-hint",
+                            "area": [
+                                220,
+                                82,
+                                381,
+                                146
+                            ]
+                        },
+                        {
+                            "name": "door-ring",
+                            "area": [
+                                264,
+                                587,
+                                356,
+                                631
+                            ]
+                        },
+                        {
+                            "name": "lead",
+                            "area": [
+                                114,
+                                742,
+                                279,
+                                788
+                            ]
+                        },
+                        {
+                            "name": "stick",
+                            "area": [
+                                20,
+                                800,
+                                126,
+                                906
+                            ]
+                        },
+                        {
+                            "name": "eyes",
+                            "area": [
+                                241,
+                                855,
+                                286,
+                                900
+                            ]
+                        },
+                        {
+                            "name": "act",
+                            "area": [
+                                295,
+                                821,
+                                374,
+                                900
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "03-close",
+                    "width": 393,
+                    "height": 932,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                333,
+                                14,
+                                379,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                47,
+                                354,
+                                346,
+                                629
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                14,
+                                861,
+                                192,
+                                910
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                202,
+                                861,
+                                379,
+                                910
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.000",
+                    "grip": "rest",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "04-430x932",
+                    "width": 430,
+                    "height": 932,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                370,
+                                14,
+                                416,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                52,
+                                347,
+                                378,
+                                648
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                14,
+                                861,
+                                210,
+                                910
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                220,
+                                861,
+                                416,
+                                910
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.000",
+                    "grip": "rest",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "04-393x852",
+                    "width": 393,
+                    "height": 852,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                333,
+                                14,
+                                379,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                47,
+                                314,
+                                346,
+                                589
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                14,
+                                781,
+                                192,
+                                830
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                202,
+                                781,
+                                379,
+                                830
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.000",
+                    "grip": "rest",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "04-375x812",
+                    "width": 375,
+                    "height": 812,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                315,
+                                14,
+                                361,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                45,
+                                297,
+                                330,
+                                560
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                14,
+                                741,
+                                183,
+                                790
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                193,
+                                741,
+                                361,
+                                790
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.000",
+                    "grip": "rest",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "04-360x740",
+                    "width": 360,
+                    "height": 740,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                300,
+                                14,
+                                346,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                43,
+                                264,
+                                317,
+                                516
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                14,
+                                669,
+                                175,
+                                718
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                185,
+                                669,
+                                346,
+                                718
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.000",
+                    "grip": "rest",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "04-320x568",
+                    "width": 320,
+                    "height": 568,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                260,
+                                14,
+                                306,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                52,
+                                194,
+                                268,
+                                394
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                14,
+                                497,
+                                155,
+                                546
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                165,
+                                497,
+                                306,
+                                546
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.000",
+                    "grip": "rest",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "04-568x320",
+                    "width": 568,
+                    "height": 320,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                508,
+                                14,
+                                554,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                229,
+                                120,
+                                339,
+                                221
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                52,
+                                268,
+                                279,
+                                312
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                289,
+                                268,
+                                516,
+                                312
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.000",
+                    "grip": "rest",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "04-640x360",
+                    "width": 640,
+                    "height": 360,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                580,
+                                14,
+                                626,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                253,
+                                133,
+                                387,
+                                256
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                88,
+                                308,
+                                315,
+                                352
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                325,
+                                308,
+                                552,
+                                352
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.000",
+                    "grip": "rest",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "04-738x320",
+                    "width": 738,
+                    "height": 320,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                678,
+                                14,
+                                724,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                314,
+                                120,
+                                424,
+                                221
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                137,
+                                268,
+                                364,
+                                312
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                374,
+                                268,
+                                601,
+                                312
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.000",
+                    "grip": "rest",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "04-844x390",
+                    "width": 844,
+                    "height": 390,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                784,
+                                14,
+                                830,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                346,
+                                142,
+                                498,
+                                283
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                190,
+                                338,
+                                417,
+                                382
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                427,
+                                338,
+                                654,
+                                382
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.000",
+                    "grip": "rest",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "04-393x932",
+                    "width": 393,
+                    "height": 932,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                333,
+                                14,
+                                379,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                47,
+                                354,
+                                346,
+                                629
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                14,
+                                861,
+                                192,
+                                910
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                202,
+                                861,
+                                379,
+                                910
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.000",
+                    "grip": "rest",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "06-held",
+                    "width": 393,
+                    "height": 932,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                333,
+                                14,
+                                379,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                47,
+                                354,
+                                346,
+                                629
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                14,
+                                861,
+                                192,
+                                910
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                202,
+                                861,
+                                379,
+                                910
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.465",
+                    "grip": "light",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "07-struck",
+                    "width": 393,
+                    "height": 932,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                333,
+                                14,
+                                379,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                14,
+                                861,
+                                192,
+                                910
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                202,
+                                861,
+                                379,
+                                910
+                            ]
+                        }
+                    ],
+                    "phase": "chosen",
+                    "lift": "0.000",
+                    "grip": "struck",
+                    "extra": 0,
+                    "over": 0
+                }
+            ],
+            "errors": [],
+            "missing": []
+        },
+        "cTurn": {
+            "mode": "3d",
+            "width": 844,
+            "height": 390,
+            "touch": true,
+            "motion": false,
+            "from": "saved doorway",
+            "checks": [
+                {
+                    "key": "01-arrived",
+                    "width": 844,
+                    "height": 390,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "night-hint",
+                            "area": [
+                                327,
+                                60,
+                                517,
+                                95
+                            ]
+                        },
+                        {
+                            "name": "door-ring",
+                            "area": [
+                                368,
+                                153,
+                                460,
+                                197
+                            ]
+                        },
+                        {
+                            "name": "lead",
+                            "area": [
+                                17,
+                                233,
+                                156,
+                                279
+                            ]
+                        },
+                        {
+                            "name": "stick",
+                            "area": [
+                                23,
+                                288,
+                                114,
+                                379
+                            ]
+                        },
+                        {
+                            "name": "eyes",
+                            "area": [
+                                699,
+                                334,
+                                744,
+                                379
+                            ]
+                        },
+                        {
+                            "name": "act",
+                            "area": [
+                                753,
+                                310,
+                                822,
+                                379
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "02-eyes",
+                    "width": 844,
+                    "height": 390,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "night-hint",
+                            "area": [
+                                644,
+                                60,
+                                832,
+                                97
+                            ]
+                        },
+                        {
+                            "name": "door-ring",
+                            "area": [
+                                428,
+                                206,
+                                520,
+                                250
+                            ]
+                        },
+                        {
+                            "name": "lead",
+                            "area": [
+                                17,
+                                233,
+                                156,
+                                279
+                            ]
+                        },
+                        {
+                            "name": "stick",
+                            "area": [
+                                23,
+                                288,
+                                114,
+                                379
+                            ]
+                        },
+                        {
+                            "name": "eyes",
+                            "area": [
+                                699,
+                                334,
+                                744,
+                                379
+                            ]
+                        },
+                        {
+                            "name": "act",
+                            "area": [
+                                753,
+                                310,
+                                822,
+                                379
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "03-close",
+                    "width": 844,
+                    "height": 390,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                784,
+                                14,
+                                830,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                346,
+                                142,
+                                498,
+                                283
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                190,
+                                338,
+                                417,
+                                382
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                427,
+                                338,
+                                654,
+                                382
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.000",
+                    "grip": "rest",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "07-struck",
+                    "width": 844,
+                    "height": 390,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                784,
+                                14,
+                                830,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                190,
+                                338,
+                                417,
+                                382
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                427,
+                                338,
+                                654,
+                                382
+                            ]
+                        }
+                    ],
+                    "phase": "chosen",
+                    "lift": "0.000",
+                    "grip": "struck",
+                    "extra": 0,
+                    "over": 0
+                }
+            ],
+            "errors": [],
+            "missing": []
+        },
+        "cPad": {
+            "mode": "3d",
+            "width": 768,
+            "height": 1024,
+            "touch": true,
+            "motion": false,
+            "from": "saved doorway",
+            "checks": [
+                {
+                    "key": "01-arrived",
+                    "width": 768,
+                    "height": 1024,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "night-hint",
+                            "area": [
+                                272,
+                                82,
+                                496,
+                                126
+                            ]
+                        },
+                        {
+                            "name": "door-ring",
+                            "area": [
+                                370,
+                                513,
+                                462,
+                                557
+                            ]
+                        },
+                        {
+                            "name": "lead",
+                            "area": [
+                                302,
+                                809,
+                                467,
+                                855
+                            ]
+                        },
+                        {
+                            "name": "stick",
+                            "area": [
+                                24,
+                                867,
+                                155,
+                                998
+                            ]
+                        },
+                        {
+                            "name": "eyes",
+                            "area": [
+                                612,
+                                947,
+                                657,
+                                992
+                            ]
+                        },
+                        {
+                            "name": "act",
+                            "area": [
+                                666,
+                                913,
+                                745,
+                                992
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "03-close",
+                    "width": 768,
+                    "height": 1024,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                708,
+                                14,
+                                754,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                133,
+                                359,
+                                635,
+                                822
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                123,
+                                953,
+                                379,
+                                1002
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                389,
+                                953,
+                                645,
+                                1002
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.000",
+                    "grip": "rest",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "05-high",
+                    "width": 768,
+                    "height": 1024,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                708,
+                                14,
+                                754,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                133,
+                                359,
+                                635,
+                                822
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                123,
+                                953,
+                                379,
+                                1002
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                389,
+                                953,
+                                645,
+                                1002
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.904",
+                    "grip": "full",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "06-held",
+                    "width": 768,
+                    "height": 1024,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                708,
+                                14,
+                                754,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                133,
+                                359,
+                                635,
+                                822
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                123,
+                                953,
+                                379,
+                                1002
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                389,
+                                953,
+                                645,
+                                1002
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.955",
+                    "grip": "full",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "07-struck",
+                    "width": 768,
+                    "height": 1024,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                708,
+                                14,
+                                754,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                123,
+                                953,
+                                379,
+                                1002
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                389,
+                                953,
+                                645,
+                                1002
+                            ]
+                        }
+                    ],
+                    "phase": "chosen",
+                    "lift": "0.000",
+                    "grip": "struck",
+                    "extra": 0,
+                    "over": 0
+                }
+            ],
+            "errors": [],
+            "missing": []
+        },
+        "cMouse": {
+            "mode": "3d",
+            "width": 1440,
+            "height": 900,
+            "touch": false,
+            "motion": false,
+            "from": "saved doorway",
+            "checks": [
+                {
+                    "key": "01-arrived",
+                    "width": 1440,
+                    "height": 900,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "night-hint",
+                            "area": [
+                                608,
+                                88,
+                                832,
+                                132
+                            ]
+                        },
+                        {
+                            "name": "door-ring",
+                            "area": [
+                                656,
+                                453,
+                                748,
+                                497
+                            ]
+                        },
+                        {
+                            "name": "lead",
+                            "area": [
+                                40,
+                                830,
+                                213,
+                                876
+                            ]
+                        },
+                        {
+                            "name": "eyes",
+                            "area": [
+                                1192,
+                                825,
+                                1238,
+                                871
+                            ]
+                        },
+                        {
+                            "name": "act",
+                            "area": [
+                                1253,
+                                822,
+                                1400,
+                                874
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "03-close",
+                    "width": 1440,
+                    "height": 900,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                1380,
+                                14,
+                                1426,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                508,
+                                319,
+                                932,
+                                712
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                459,
+                                829,
+                                715,
+                                878
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                725,
+                                829,
+                                981,
+                                878
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.000",
+                    "grip": "rest",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "04-1920x1080",
+                    "width": 1920,
+                    "height": 1080,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                1860,
+                                14,
+                                1906,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                692,
+                                377,
+                                1228,
+                                872
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                699,
+                                1009,
+                                955,
+                                1058
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                965,
+                                1009,
+                                1221,
+                                1058
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.000",
+                    "grip": "rest",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "04-1280x800",
+                    "width": 1280,
+                    "height": 800,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                1220,
+                                14,
+                                1266,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                458,
+                                287,
+                                822,
+                                623
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                379,
+                                729,
+                                635,
+                                778
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                645,
+                                729,
+                                901,
+                                778
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.000",
+                    "grip": "rest",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "04-1440x900",
+                    "width": 1440,
+                    "height": 900,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                1380,
+                                14,
+                                1426,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                508,
+                                319,
+                                932,
+                                712
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                459,
+                                829,
+                                715,
+                                878
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                725,
+                                829,
+                                981,
+                                878
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.000",
+                    "grip": "rest",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "05-high",
+                    "width": 1440,
+                    "height": 900,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                1380,
+                                14,
+                                1426,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                508,
+                                319,
+                                932,
+                                712
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                459,
+                                829,
+                                715,
+                                878
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                725,
+                                829,
+                                981,
+                                878
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.904",
+                    "grip": "full",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "06-held",
+                    "width": 1440,
+                    "height": 900,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                1380,
+                                14,
+                                1426,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                508,
+                                319,
+                                932,
+                                712
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                459,
+                                829,
+                                715,
+                                878
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                725,
+                                829,
+                                981,
+                                878
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.955",
+                    "grip": "full",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "07-struck",
+                    "width": 1440,
+                    "height": 900,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                1380,
+                                14,
+                                1426,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                459,
+                                829,
+                                715,
+                                878
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                725,
+                                829,
+                                981,
+                                878
+                            ]
+                        }
+                    ],
+                    "phase": "chosen",
+                    "lift": "0.000",
+                    "grip": "struck",
+                    "extra": 0,
+                    "over": 0
+                }
+            ],
+            "errors": [],
+            "missing": []
+        },
+        "cPrint": [
+            {
+                "key": "01-invite",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "02-boat",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "05-landed",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "06-shore",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "07-light-0",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "08-choices",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "09-knock",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "09-reload",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "10-source",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 221,
+                "bad": []
+            },
+            {
+                "key": "10-knock",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 31,
+                "bad": []
+            },
+            {
+                "key": "11-afloat",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "12-log",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 109,
+                "bad": []
+            },
+            {
+                "key": "13-bell",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "14-reopen",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 84,
+                "bad": []
+            },
+            {
+                "key": "15-finished",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 133,
+                "bad": []
+            },
+            {
+                "key": "16-hidden",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "16-retake",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "print-13-edition",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "print-14-finder",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "print-15-edition",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "print-16-album",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "print-17-reopened",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "17-previous",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            }
+        ],
+        "cPhone": {
+            "mode": "3d",
+            "width": 390,
+            "height": 844,
+            "touch": true,
+            "motion": false,
+            "from": "home",
+            "checks": [
+                {
+                    "key": "01-arrived",
+                    "width": 390,
+                    "height": 844,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "night-hint",
+                            "area": [
+                                83,
+                                82,
+                                307,
+                                126
+                            ]
+                        },
+                        {
+                            "name": "door-ring",
+                            "area": [
+                                176,
+                                409,
+                                268,
+                                453
+                            ]
+                        },
+                        {
+                            "name": "lead",
+                            "area": [
+                                113,
+                                654,
+                                278,
+                                700
+                            ]
+                        },
+                        {
+                            "name": "stick",
+                            "area": [
+                                20,
+                                712,
+                                126,
+                                818
+                            ]
+                        },
+                        {
+                            "name": "eyes",
+                            "area": [
+                                239,
+                                767,
+                                284,
+                                812
+                            ]
+                        },
+                        {
+                            "name": "act",
+                            "area": [
+                                292,
+                                733,
+                                371,
+                                812
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "03-close",
+                    "width": 390,
+                    "height": 844,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                330,
+                                14,
+                                376,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                47,
+                                310,
+                                343,
+                                583
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                14,
+                                773,
+                                190,
+                                822
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                200,
+                                773,
+                                376,
+                                822
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.000",
+                    "grip": "rest",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "04-844x390",
+                    "width": 844,
+                    "height": 390,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                784,
+                                14,
+                                830,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                346,
+                                142,
+                                498,
+                                283
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                190,
+                                338,
+                                417,
+                                382
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                427,
+                                338,
+                                654,
+                                382
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.000",
+                    "grip": "rest",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "04-360x740",
+                    "width": 360,
+                    "height": 740,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                300,
+                                14,
+                                346,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                43,
+                                264,
+                                317,
+                                516
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                14,
+                                669,
+                                175,
+                                718
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                185,
+                                669,
+                                346,
+                                718
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.000",
+                    "grip": "rest",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "04-390x844",
+                    "width": 390,
+                    "height": 844,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                330,
+                                14,
+                                376,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                47,
+                                310,
+                                343,
+                                583
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                14,
+                                773,
+                                190,
+                                822
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                200,
+                                773,
+                                376,
+                                822
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.000",
+                    "grip": "rest",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "05-high",
+                    "width": 390,
+                    "height": 844,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                330,
+                                14,
+                                376,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                47,
+                                310,
+                                343,
+                                583
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                14,
+                                773,
+                                190,
+                                822
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                200,
+                                773,
+                                376,
+                                822
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.904",
+                    "grip": "full",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "06-held",
+                    "width": 390,
+                    "height": 844,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                330,
+                                14,
+                                376,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                47,
+                                310,
+                                343,
+                                583
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                14,
+                                773,
+                                190,
+                                822
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                200,
+                                773,
+                                376,
+                                822
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.955",
+                    "grip": "full",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "07-struck",
+                    "width": 390,
+                    "height": 844,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                330,
+                                14,
+                                376,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                14,
+                                773,
+                                190,
+                                822
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                200,
+                                773,
+                                376,
+                                822
+                            ]
+                        }
+                    ],
+                    "phase": "chosen",
+                    "lift": "0.000",
+                    "grip": "struck",
+                    "extra": 0,
+                    "over": 0
+                }
+            ],
+            "errors": [],
+            "missing": []
+        },
+        "cDesk": {
+            "mode": "3d",
+            "width": 1280,
+            "height": 800,
+            "touch": false,
+            "motion": false,
+            "from": "home",
+            "checks": [
+                {
+                    "key": "01-arrived",
+                    "width": 1280,
+                    "height": 800,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "night-hint",
+                            "area": [
+                                528,
+                                88,
+                                752,
+                                132
+                            ]
+                        },
+                        {
+                            "name": "door-ring",
+                            "area": [
+                                578,
+                                394,
+                                670,
+                                438
+                            ]
+                        },
+                        {
+                            "name": "lead",
+                            "area": [
+                                36,
+                                730,
+                                208,
+                                776
+                            ]
+                        },
+                        {
+                            "name": "eyes",
+                            "area": [
+                                1036,
+                                725,
+                                1082,
+                                771
+                            ]
+                        },
+                        {
+                            "name": "act",
+                            "area": [
+                                1097,
+                                722,
+                                1244,
+                                774
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "02-eyes",
+                    "width": 1280,
+                    "height": 800,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "night-hint",
+                            "area": [
+                                1056,
+                                88,
+                                1268,
+                                128
+                            ]
+                        },
+                        {
+                            "name": "door-ring",
+                            "area": [
+                                701,
+                                510,
+                                793,
+                                554
+                            ]
+                        },
+                        {
+                            "name": "lead",
+                            "area": [
+                                36,
+                                730,
+                                208,
+                                776
+                            ]
+                        },
+                        {
+                            "name": "eyes",
+                            "area": [
+                                1036,
+                                725,
+                                1082,
+                                771
+                            ]
+                        },
+                        {
+                            "name": "act",
+                            "area": [
+                                1097,
+                                722,
+                                1244,
+                                774
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "03-close",
+                    "width": 1280,
+                    "height": 800,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                1220,
+                                14,
+                                1266,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                458,
+                                287,
+                                822,
+                                623
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                379,
+                                729,
+                                635,
+                                778
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                645,
+                                729,
+                                901,
+                                778
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.000",
+                    "grip": "rest",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "07-struck",
+                    "width": 1280,
+                    "height": 800,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                1220,
+                                14,
+                                1266,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                379,
+                                729,
+                                635,
+                                778
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                645,
+                                729,
+                                901,
+                                778
+                            ]
+                        }
+                    ],
+                    "phase": "chosen",
+                    "lift": "0.000",
+                    "grip": "struck",
+                    "extra": 0,
+                    "over": 0
+                }
+            ],
+            "errors": [],
+            "missing": []
+        },
+        "cMap": {
+            "mode": "map",
+            "width": 360,
+            "height": 740,
+            "touch": true,
+            "motion": false,
+            "from": "home",
+            "checks": [
+                {
+                    "key": "01-arrived",
+                    "width": 360,
+                    "height": 740,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "night-hint",
+                            "area": [
+                                80,
+                                70,
+                                280,
+                                111
+                            ]
+                        },
+                        {
+                            "name": "lead",
+                            "area": [
+                                98,
+                                550,
+                                263,
+                                596
+                            ]
+                        },
+                        {
+                            "name": "stick",
+                            "area": [
+                                17,
+                                608,
+                                123,
+                                714
+                            ]
+                        },
+                        {
+                            "name": "act",
+                            "area": [
+                                265,
+                                629,
+                                344,
+                                708
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "extra": 0,
+                    "over": 0
+                }
+            ],
+            "errors": [],
+            "missing": []
+        },
+        "dHold": {
+            "mode": "3d",
+            "width": 390,
+            "height": 844,
+            "touch": true,
+            "motion": true,
+            "from": "saved doorway",
+            "checks": [
+                {
+                    "key": "01-arrived",
+                    "width": 390,
+                    "height": 844,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "night-hint",
+                            "area": [
+                                83,
+                                82,
+                                307,
+                                126
+                            ]
+                        },
+                        {
+                            "name": "door-ring",
+                            "area": [
+                                176,
+                                409,
+                                268,
+                                453
+                            ]
+                        },
+                        {
+                            "name": "lead",
+                            "area": [
+                                113,
+                                654,
+                                278,
+                                700
+                            ]
+                        },
+                        {
+                            "name": "stick",
+                            "area": [
+                                20,
+                                712,
+                                126,
+                                818
+                            ]
+                        },
+                        {
+                            "name": "eyes",
+                            "area": [
+                                239,
+                                767,
+                                284,
+                                812
+                            ]
+                        },
+                        {
+                            "name": "act",
+                            "area": [
+                                292,
+                                733,
+                                371,
+                                812
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "03-close",
+                    "width": 390,
+                    "height": 844,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                330,
+                                14,
+                                376,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                47,
+                                310,
+                                343,
+                                583
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                14,
+                                773,
+                                190,
+                                822
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                200,
+                                773,
+                                376,
+                                822
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.000",
+                    "grip": "rest",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "05-interrupt-focus",
+                    "width": 390,
+                    "height": 844,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                330,
+                                14,
+                                376,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                47,
+                                310,
+                                343,
+                                583
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                14,
+                                773,
+                                190,
+                                822
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                200,
+                                773,
+                                376,
+                                822
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.000",
+                    "grip": "rest",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "05-interrupt-rotate",
+                    "width": 390,
+                    "height": 844,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                330,
+                                14,
+                                376,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                47,
+                                310,
+                                343,
+                                583
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                14,
+                                773,
+                                190,
+                                822
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                200,
+                                773,
+                                376,
+                                822
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.000",
+                    "grip": "rest",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "05-interrupt-close",
+                    "width": 390,
+                    "height": 844,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                330,
+                                14,
+                                376,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                47,
+                                310,
+                                343,
+                                583
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                14,
+                                773,
+                                190,
+                                822
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                200,
+                                773,
+                                376,
+                                822
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.000",
+                    "grip": "rest",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "05-high",
+                    "width": 390,
+                    "height": 844,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                330,
+                                14,
+                                376,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                47,
+                                310,
+                                343,
+                                583
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                14,
+                                773,
+                                190,
+                                822
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                200,
+                                773,
+                                376,
+                                822
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.904",
+                    "grip": "full",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "06-held",
+                    "width": 390,
+                    "height": 844,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                330,
+                                14,
+                                376,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                47,
+                                310,
+                                343,
+                                583
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                14,
+                                773,
+                                190,
+                                822
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                200,
+                                773,
+                                376,
+                                822
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.465",
+                    "grip": "light",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "07-struck",
+                    "width": 390,
+                    "height": 844,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                330,
+                                14,
+                                376,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                14,
+                                773,
+                                190,
+                                822
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                200,
+                                773,
+                                376,
+                                822
+                            ]
+                        }
+                    ],
+                    "phase": "chosen",
+                    "lift": "0.000",
+                    "grip": "struck",
+                    "extra": 0,
+                    "over": 0
+                }
+            ],
+            "errors": [],
+            "missing": []
+        },
+        "dKey": {
+            "mode": "3d",
+            "width": 1280,
+            "height": 800,
+            "touch": false,
+            "motion": false,
+            "from": "saved doorway",
+            "checks": [
+                {
+                    "key": "01-arrived",
+                    "width": 1280,
+                    "height": 800,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "night-hint",
+                            "area": [
+                                528,
+                                88,
+                                752,
+                                132
+                            ]
+                        },
+                        {
+                            "name": "door-ring",
+                            "area": [
+                                578,
+                                394,
+                                670,
+                                438
+                            ]
+                        },
+                        {
+                            "name": "lead",
+                            "area": [
+                                36,
+                                730,
+                                208,
+                                776
+                            ]
+                        },
+                        {
+                            "name": "eyes",
+                            "area": [
+                                1036,
+                                725,
+                                1082,
+                                771
+                            ]
+                        },
+                        {
+                            "name": "act",
+                            "area": [
+                                1097,
+                                722,
+                                1244,
+                                774
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "03-close",
+                    "width": 1280,
+                    "height": 800,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                1220,
+                                14,
+                                1266,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                458,
+                                287,
+                                822,
+                                623
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                379,
+                                729,
+                                635,
+                                778
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                645,
+                                729,
+                                901,
+                                778
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.000",
+                    "grip": "rest",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "05-interrupt-focus",
+                    "width": 1280,
+                    "height": 800,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                1220,
+                                14,
+                                1266,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                458,
+                                287,
+                                822,
+                                623
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                379,
+                                729,
+                                635,
+                                778
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                645,
+                                729,
+                                901,
+                                778
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.000",
+                    "grip": "rest",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "05-interrupt-rotate",
+                    "width": 1280,
+                    "height": 800,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                1220,
+                                14,
+                                1266,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                458,
+                                287,
+                                822,
+                                623
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                379,
+                                729,
+                                635,
+                                778
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                645,
+                                729,
+                                901,
+                                778
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.000",
+                    "grip": "rest",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "05-interrupt-close",
+                    "width": 1280,
+                    "height": 800,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                1220,
+                                14,
+                                1266,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                458,
+                                287,
+                                822,
+                                623
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                379,
+                                729,
+                                635,
+                                778
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                645,
+                                729,
+                                901,
+                                778
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.000",
+                    "grip": "rest",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "07-struck",
+                    "width": 1280,
+                    "height": 800,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                1220,
+                                14,
+                                1266,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                379,
+                                729,
+                                635,
+                                778
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                645,
+                                729,
+                                901,
+                                778
+                            ]
+                        }
+                    ],
+                    "phase": "chosen",
+                    "lift": "0.000",
+                    "grip": "struck",
+                    "extra": 0,
+                    "over": 0
+                }
+            ],
+            "errors": [],
+            "missing": []
+        },
+        "fLost": {
+            "mode": "3d",
+            "width": 390,
+            "height": 844,
+            "touch": true,
+            "motion": false,
+            "from": "saved doorway",
+            "checks": [
+                {
+                    "key": "01-arrived",
+                    "width": 390,
+                    "height": 844,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "night-hint",
+                            "area": [
+                                83,
+                                82,
+                                307,
+                                126
+                            ]
+                        },
+                        {
+                            "name": "door-ring",
+                            "area": [
+                                176,
+                                409,
+                                268,
+                                453
+                            ]
+                        },
+                        {
+                            "name": "lead",
+                            "area": [
+                                113,
+                                654,
+                                278,
+                                700
+                            ]
+                        },
+                        {
+                            "name": "stick",
+                            "area": [
+                                20,
+                                712,
+                                126,
+                                818
+                            ]
+                        },
+                        {
+                            "name": "eyes",
+                            "area": [
+                                239,
+                                767,
+                                284,
+                                812
+                            ]
+                        },
+                        {
+                            "name": "act",
+                            "area": [
+                                292,
+                                733,
+                                371,
+                                812
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "03-close",
+                    "width": 390,
+                    "height": 844,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                330,
+                                14,
+                                376,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                47,
+                                310,
+                                343,
+                                583
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                14,
+                                773,
+                                190,
+                                822
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                200,
+                                773,
+                                376,
+                                822
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.000",
+                    "grip": "rest",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "03-lost-context",
+                    "width": 390,
+                    "height": 844,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "night-hint",
+                            "area": [
+                                95,
+                                70,
+                                295,
+                                111
+                            ]
+                        },
+                        {
+                            "name": "stick",
+                            "area": [
+                                20,
+                                712,
+                                126,
+                                818
+                            ]
+                        },
+                        {
+                            "name": "act",
+                            "area": [
+                                292,
+                                733,
+                                371,
+                                812
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.854",
+                    "grip": "full",
+                    "extra": 0,
+                    "over": 0
+                }
+            ],
+            "errors": [],
+            "missing": []
+        },
+        "fModule": {
+            "mode": "3d",
+            "width": 360,
+            "height": 740,
+            "touch": true,
+            "motion": false,
+            "from": "saved doorway",
+            "checks": [
+                {
+                    "key": "01-arrived",
+                    "width": 360,
+                    "height": 740,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "night-hint",
+                            "area": [
+                                68,
+                                82,
+                                292,
+                                126
+                            ]
+                        },
+                        {
+                            "name": "door-ring",
+                            "area": [
+                                157,
+                                349,
+                                249,
+                                393
+                            ]
+                        },
+                        {
+                            "name": "lead",
+                            "area": [
+                                98,
+                                550,
+                                263,
+                                596
+                            ]
+                        },
+                        {
+                            "name": "stick",
+                            "area": [
+                                17,
+                                608,
+                                123,
+                                714
+                            ]
+                        },
+                        {
+                            "name": "eyes",
+                            "area": [
+                                212,
+                                663,
+                                257,
+                                708
+                            ]
+                        },
+                        {
+                            "name": "act",
+                            "area": [
+                                265,
+                                629,
+                                344,
+                                708
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "03-module",
+                    "width": 360,
+                    "height": 740,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "night-hint",
+                            "area": [
+                                68,
+                                82,
+                                292,
+                                126
+                            ]
+                        },
+                        {
+                            "name": "door-ring",
+                            "area": [
+                                157,
+                                349,
+                                249,
+                                393
+                            ]
+                        },
+                        {
+                            "name": "stick",
+                            "area": [
+                                17,
+                                608,
+                                123,
+                                714
+                            ]
+                        },
+                        {
+                            "name": "eyes",
+                            "area": [
+                                212,
+                                663,
+                                257,
+                                708
+                            ]
+                        },
+                        {
+                            "name": "act",
+                            "area": [
+                                265,
+                                629,
+                                344,
+                                708
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "extra": 0,
+                    "over": 0
+                }
+            ],
+            "errors": [],
+            "missing": []
+        },
+        "fOther": {
+            "mode": "3d",
+            "width": 1280,
+            "height": 800,
+            "touch": false,
+            "motion": false,
+            "from": "saved doorway",
+            "checks": [
+                {
+                    "key": "01-arrived",
+                    "width": 1280,
+                    "height": 800,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "night-hint",
+                            "area": [
+                                528,
+                                88,
+                                752,
+                                132
+                            ]
+                        },
+                        {
+                            "name": "door-ring",
+                            "area": [
+                                578,
+                                394,
+                                670,
+                                438
+                            ]
+                        },
+                        {
+                            "name": "lead",
+                            "area": [
+                                36,
+                                730,
+                                208,
+                                776
+                            ]
+                        },
+                        {
+                            "name": "eyes",
+                            "area": [
+                                1036,
+                                725,
+                                1082,
+                                771
+                            ]
+                        },
+                        {
+                            "name": "act",
+                            "area": [
+                                1097,
+                                722,
+                                1244,
+                                774
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "extra": 0,
+                    "over": 0
+                },
+                {
+                    "key": "03-close",
+                    "width": 1280,
+                    "height": 800,
+                    "bad": [],
+                    "rects": [
+                        {
+                            "name": "close",
+                            "area": [
+                                1220,
+                                14,
+                                1266,
+                                60
+                            ]
+                        },
+                        {
+                            "name": "lift-ring",
+                            "area": [
+                                458,
+                                287,
+                                822,
+                                623
+                            ]
+                        },
+                        {
+                            "name": "lower-ring",
+                            "area": [
+                                379,
+                                729,
+                                635,
+                                778
+                            ]
+                        },
+                        {
+                            "name": "tap-ring",
+                            "area": [
+                                645,
+                                729,
+                                901,
+                                778
+                            ]
+                        }
+                    ],
+                    "phase": "ashore",
+                    "lift": "0.000",
+                    "grip": "rest",
+                    "extra": 0,
+                    "over": 0
+                }
+            ],
+            "errors": [],
+            "missing": []
+        }
+    }
+}

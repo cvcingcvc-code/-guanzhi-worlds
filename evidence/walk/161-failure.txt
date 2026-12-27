@@ -1,0 +1,9 @@
+river batches 63
+river 1 false 192 41727 97972 15 41
+river 0.39 false 192 32461 74505 15 41
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: river 1 geometry
+    at web/walk/tests/visibility.mjs:44:5

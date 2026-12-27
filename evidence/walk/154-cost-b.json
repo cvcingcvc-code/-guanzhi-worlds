@@ -1,0 +1,343 @@
+{
+    "engine": "156.0.8078.79",
+    "reference": true,
+    "runs": 12,
+    "many": 20,
+    "scope": "Detached SVG only. One renderer. No layout, paint, input, travel or scene updates.",
+    "items": [
+        {
+            "land": "river",
+            "meta": {
+                "prior": {
+                    "nodes": 491,
+                    "bytes": 53114,
+                    "signature": "f9e36e7d3aac5581ede2a7d654c6e481054ec355de45a21ff5462679a225ed0a",
+                    "source": "d3169625b621bb440cc217d31fa607043f90fa94677d8899efdfa355bd138c24"
+                },
+                "current": {
+                    "nodes": 232,
+                    "bytes": 40339,
+                    "signature": "f9e36e7d3aac5581ede2a7d654c6e481054ec355de45a21ff5462679a225ed0a",
+                    "source": "3c871a8db7d878c69760eeb3446943cd4bd6b1505e88fc72d72fbe3de07a2fff"
+                }
+            },
+            "result": {
+                "prior": 2.1291249999999957,
+                "current": 1.2192250000000016
+            },
+            "samples": [
+                {
+                    "key": "prior",
+                    "round": 0,
+                    "threadMs": 2.120499999999997,
+                    "elapsedMs": 2.7150000002235175
+                },
+                {
+                    "key": "current",
+                    "round": 0,
+                    "threadMs": 1.3363499999999973,
+                    "elapsedMs": 1.6649999998509883
+                },
+                {
+                    "key": "current",
+                    "round": 1,
+                    "threadMs": 1.2826000000000004,
+                    "elapsedMs": 2.2899999998509886
+                },
+                {
+                    "key": "prior",
+                    "round": 1,
+                    "threadMs": 2.5036,
+                    "elapsedMs": 5.964999999850988
+                },
+                {
+                    "key": "prior",
+                    "round": 2,
+                    "threadMs": 2.1691000000000016,
+                    "elapsedMs": 6.714999999850988
+                },
+                {
+                    "key": "current",
+                    "round": 2,
+                    "threadMs": 2.1184499999999997,
+                    "elapsedMs": 7.35
+                },
+                {
+                    "key": "current",
+                    "round": 3,
+                    "threadMs": 1.3755500000000032,
+                    "elapsedMs": 2.860000000149012
+                },
+                {
+                    "key": "prior",
+                    "round": 3,
+                    "threadMs": 2.4173500000000017,
+                    "elapsedMs": 5.230000000074506
+                },
+                {
+                    "key": "prior",
+                    "round": 4,
+                    "threadMs": 2.1732499999999986,
+                    "elapsedMs": 3.9200000002980233
+                },
+                {
+                    "key": "current",
+                    "round": 4,
+                    "threadMs": 1.0912499999999992,
+                    "elapsedMs": 2.4
+                },
+                {
+                    "key": "current",
+                    "round": 5,
+                    "threadMs": 1.221249999999996,
+                    "elapsedMs": 1.5649999998509885
+                },
+                {
+                    "key": "prior",
+                    "round": 5,
+                    "threadMs": 2.058099999999996,
+                    "elapsedMs": 3.805000000074506
+                },
+                {
+                    "key": "prior",
+                    "round": 6,
+                    "threadMs": 2.137749999999994,
+                    "elapsedMs": 3.930000000074506
+                },
+                {
+                    "key": "current",
+                    "round": 6,
+                    "threadMs": 1.1725500000000055,
+                    "elapsedMs": 1.4900000002235174
+                },
+                {
+                    "key": "current",
+                    "round": 7,
+                    "threadMs": 1.2172000000000072,
+                    "elapsedMs": 2.1649999998509886
+                },
+                {
+                    "key": "prior",
+                    "round": 7,
+                    "threadMs": 2.765249999999997,
+                    "elapsedMs": 5.454999999701977
+                },
+                {
+                    "key": "prior",
+                    "round": 8,
+                    "threadMs": 1.8396500000000038,
+                    "elapsedMs": 2.75
+                },
+                {
+                    "key": "current",
+                    "round": 8,
+                    "threadMs": 1.1579000000000006,
+                    "elapsedMs": 1.5200000002980232
+                },
+                {
+                    "key": "current",
+                    "round": 9,
+                    "threadMs": 1.3203499999999924,
+                    "elapsedMs": 1.6700000002980233
+                },
+                {
+                    "key": "prior",
+                    "round": 9,
+                    "threadMs": 1.8247499999999974,
+                    "elapsedMs": 3.3949999999254943
+                },
+                {
+                    "key": "prior",
+                    "round": 10,
+                    "threadMs": 1.7040999999999973,
+                    "elapsedMs": 2.3699999999254944
+                },
+                {
+                    "key": "current",
+                    "round": 10,
+                    "threadMs": 1.0233500000000006,
+                    "elapsedMs": 1.0350000001490116
+                },
+                {
+                    "key": "current",
+                    "round": 11,
+                    "threadMs": 1.095950000000001,
+                    "elapsedMs": 2.4
+                },
+                {
+                    "key": "prior",
+                    "round": 11,
+                    "threadMs": 1.8406499999999995,
+                    "elapsedMs": 3.375
+                }
+            ]
+        },
+        {
+            "land": "snow",
+            "meta": {
+                "prior": {
+                    "nodes": 392,
+                    "bytes": 29186,
+                    "signature": "f1fe6b2ac3b1467b74fe096f303c9ca1b75ed20114df12343b0612020e4a2b96",
+                    "source": "48f7d28f8b064116cb5b2210d46cb0bccf1ed8eff1865bf179e91e089f8be57e"
+                },
+                "current": {
+                    "nodes": 130,
+                    "bytes": 16408,
+                    "signature": "f1fe6b2ac3b1467b74fe096f303c9ca1b75ed20114df12343b0612020e4a2b96",
+                    "source": "4c0c2d493dc139a77656bfc2a2e4d49c68cdc635b6931ad391bc8ba820806dba"
+                }
+            },
+            "result": {
+                "prior": 1.4663000000000008,
+                "current": 0.7432999999999995
+            },
+            "samples": [
+                {
+                    "key": "prior",
+                    "round": 0,
+                    "threadMs": 1.60285,
+                    "elapsedMs": 1.95
+                },
+                {
+                    "key": "current",
+                    "round": 0,
+                    "threadMs": 0.8747000000000005,
+                    "elapsedMs": 1.1600000001490116
+                },
+                {
+                    "key": "current",
+                    "round": 1,
+                    "threadMs": 0.7385999999999976,
+                    "elapsedMs": 1.7949999999254942
+                },
+                {
+                    "key": "prior",
+                    "round": 1,
+                    "threadMs": 1.6467999999999983,
+                    "elapsedMs": 5.025
+                },
+                {
+                    "key": "prior",
+                    "round": 2,
+                    "threadMs": 1.520100000000002,
+                    "elapsedMs": 4.130000000074506
+                },
+                {
+                    "key": "current",
+                    "round": 2,
+                    "threadMs": 0.7363499999999967,
+                    "elapsedMs": 3.75
+                },
+                {
+                    "key": "current",
+                    "round": 3,
+                    "threadMs": 0.8846000000000022,
+                    "elapsedMs": 1.3149999998509885
+                },
+                {
+                    "key": "prior",
+                    "round": 3,
+                    "threadMs": 1.5405000000000002,
+                    "elapsedMs": 5.85
+                },
+                {
+                    "key": "prior",
+                    "round": 4,
+                    "threadMs": 1.501849999999999,
+                    "elapsedMs": 5.210000000149011
+                },
+                {
+                    "key": "current",
+                    "round": 4,
+                    "threadMs": 0.7021999999999973,
+                    "elapsedMs": 2.6099999997764827
+                },
+                {
+                    "key": "current",
+                    "round": 5,
+                    "threadMs": 0.7463500000000012,
+                    "elapsedMs": 2.305000000074506
+                },
+                {
+                    "key": "prior",
+                    "round": 5,
+                    "threadMs": 1.812050000000004,
+                    "elapsedMs": 5.6
+                },
+                {
+                    "key": "prior",
+                    "round": 6,
+                    "threadMs": 1.3828000000000007,
+                    "elapsedMs": 3.8850000001490117
+                },
+                {
+                    "key": "current",
+                    "round": 6,
+                    "threadMs": 0.7070999999999994,
+                    "elapsedMs": 2.0400000002235172
+                },
+                {
+                    "key": "current",
+                    "round": 7,
+                    "threadMs": 0.6462999999999997,
+                    "elapsedMs": 0.7649999998509884
+                },
+                {
+                    "key": "prior",
+                    "round": 7,
+                    "threadMs": 1.4154999999999973,
+                    "elapsedMs": 1.3650000002235174
+                },
+                {
+                    "key": "prior",
+                    "round": 8,
+                    "threadMs": 1.3422999999999963,
+                    "elapsedMs": 1.75
+                },
+                {
+                    "key": "current",
+                    "round": 8,
+                    "threadMs": 1.124500000000006,
+                    "elapsedMs": 1.0349999997764825
+                },
+                {
+                    "key": "current",
+                    "round": 9,
+                    "threadMs": 0.7402499999999979,
+                    "elapsedMs": 0.7550000000745059
+                },
+                {
+                    "key": "prior",
+                    "round": 9,
+                    "threadMs": 1.3660000000000005,
+                    "elapsedMs": 2.425
+                },
+                {
+                    "key": "prior",
+                    "round": 10,
+                    "threadMs": 1.4307500000000029,
+                    "elapsedMs": 3.2449999999254944
+                },
+                {
+                    "key": "current",
+                    "round": 10,
+                    "threadMs": 0.7464499999999985,
+                    "elapsedMs": 0.8
+                },
+                {
+                    "key": "current",
+                    "round": 11,
+                    "threadMs": 0.7565999999999962,
+                    "elapsedMs": 2.220000000298023
+                },
+                {
+                    "key": "prior",
+                    "round": 11,
+                    "threadMs": 1.4259000000000022,
+                    "elapsedMs": 1.4949999999254941
+                }
+            ]
+        }
+    ]
+}

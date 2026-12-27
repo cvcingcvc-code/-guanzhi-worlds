@@ -1,0 +1,1112 @@
+{
+    "engine": "156.0.8078.79",
+    "note": "Automatic motion quality. Exact main pass with synthetic frame time. Columns compare each range to full geometry. Empty removes the bay. Notice means one or more RGB channels differed by at least 8. Synthetic interval forces the movement range. Optional PULSE alternates control order, 2 warmups per variant. Submit and render to one-pixel read, including contention, never game FPS.",
+    "samples": [
+        {
+            "id": "start",
+            "size": [
+                224,
+                485
+            ],
+            "view": [
+                -1.4896761219924184,
+                2.075976783815925,
+                16.961185861058702
+            ],
+            "distance": 36.10222837433846,
+            "range": {
+                "start": 96063,
+                "count": 23805
+            },
+            "active": "live",
+            "match": true,
+            "err": 0,
+            "stats": {
+                "near": {
+                    "diff": 0,
+                    "notice": 0,
+                    "abs": 0,
+                    "lost": 0,
+                    "added": 0,
+                    "rect": null,
+                    "calls": 86,
+                    "triangles": 84075
+                },
+                "live": {
+                    "diff": 362,
+                    "notice": 158,
+                    "abs": 11478,
+                    "lost": 11,
+                    "added": 0,
+                    "rect": [
+                        78,
+                        134,
+                        145,
+                        226
+                    ],
+                    "calls": 86,
+                    "triangles": 59989
+                },
+                "empty": {
+                    "diff": 3282,
+                    "notice": 2955,
+                    "abs": 390940,
+                    "lost": 2955,
+                    "added": 0,
+                    "rect": [
+                        78,
+                        133,
+                        145,
+                        228
+                    ],
+                    "calls": 86,
+                    "triangles": 52054
+                },
+                "prior": {
+                    "diff": 1689,
+                    "notice": 802,
+                    "abs": 60490,
+                    "lost": 185,
+                    "added": 0,
+                    "rect": [
+                        78,
+                        133,
+                        145,
+                        226
+                    ],
+                    "calls": 86,
+                    "triangles": 56558
+                }
+            },
+            "timing": [],
+            "viewport": "390x844"
+        },
+        {
+            "id": "walk",
+            "size": [
+                224,
+                485
+            ],
+            "view": [
+                0,
+                1.1465392530215093,
+                6.069905900608702
+            ],
+            "distance": 25.192091455565276,
+            "range": {
+                "start": 96063,
+                "count": 23805
+            },
+            "active": "live",
+            "match": true,
+            "err": 0,
+            "stats": {
+                "near": {
+                    "diff": 0,
+                    "notice": 0,
+                    "abs": 0,
+                    "lost": 0,
+                    "added": 0,
+                    "rect": null,
+                    "calls": 70,
+                    "triangles": 85603
+                },
+                "live": {
+                    "diff": 734,
+                    "notice": 414,
+                    "abs": 27245,
+                    "lost": 42,
+                    "added": 4,
+                    "rect": [
+                        65,
+                        148,
+                        158,
+                        277
+                    ],
+                    "calls": 70,
+                    "triangles": 61517
+                },
+                "empty": {
+                    "diff": 4270,
+                    "notice": 4061,
+                    "abs": 498194,
+                    "lost": 4061,
+                    "added": 0,
+                    "rect": [
+                        65,
+                        146,
+                        158,
+                        278
+                    ],
+                    "calls": 70,
+                    "triangles": 53582
+                },
+                "prior": {
+                    "diff": 2641,
+                    "notice": 1120,
+                    "abs": 108703,
+                    "lost": 386,
+                    "added": 0,
+                    "rect": [
+                        65,
+                        146,
+                        158,
+                        277
+                    ],
+                    "calls": 70,
+                    "triangles": 58086
+                }
+            },
+            "timing": [],
+            "viewport": "390x844"
+        },
+        {
+            "id": "base",
+            "size": [
+                224,
+                485
+            ],
+            "view": [
+                0,
+                1.846,
+                -6.3
+            ],
+            "distance": 12.810275406875528,
+            "range": {
+                "start": 96063,
+                "count": 23805
+            },
+            "active": "live",
+            "match": true,
+            "err": 0,
+            "stats": {
+                "near": {
+                    "diff": 0,
+                    "notice": 0,
+                    "abs": 0,
+                    "lost": 0,
+                    "added": 0,
+                    "rect": null,
+                    "calls": 31,
+                    "triangles": 58747
+                },
+                "live": {
+                    "diff": 4193,
+                    "notice": 2495,
+                    "abs": 171598,
+                    "lost": 251,
+                    "added": 7,
+                    "rect": [
+                        22,
+                        119,
+                        201,
+                        383
+                    ],
+                    "calls": 31,
+                    "triangles": 34661
+                },
+                "empty": {
+                    "diff": 28560,
+                    "notice": 25805,
+                    "abs": 3567114,
+                    "lost": 25805,
+                    "added": 0,
+                    "rect": [
+                        22,
+                        115,
+                        201,
+                        387
+                    ],
+                    "calls": 31,
+                    "triangles": 26726
+                },
+                "prior": {
+                    "diff": 16225,
+                    "notice": 8403,
+                    "abs": 785269,
+                    "lost": 2068,
+                    "added": 1,
+                    "rect": [
+                        22,
+                        116,
+                        201,
+                        383
+                    ],
+                    "calls": 31,
+                    "triangles": 31230
+                }
+            },
+            "timing": [],
+            "viewport": "390x844"
+        },
+        {
+            "id": "left",
+            "size": [
+                224,
+                485
+            ],
+            "view": [
+                -11.723947241170341,
+                0.9443685840597802,
+                -0.7627487359572465
+            ],
+            "distance": 21.79550497574563,
+            "range": {
+                "start": 96063,
+                "count": 23805
+            },
+            "active": "live",
+            "match": true,
+            "err": 0,
+            "stats": {
+                "near": {
+                    "diff": 0,
+                    "notice": 0,
+                    "abs": 0,
+                    "lost": 0,
+                    "added": 0,
+                    "rect": null,
+                    "calls": 67,
+                    "triangles": 91695
+                },
+                "live": {
+                    "diff": 617,
+                    "notice": 400,
+                    "abs": 24610,
+                    "lost": 104,
+                    "added": 9,
+                    "rect": [
+                        71,
+                        129,
+                        173,
+                        228
+                    ],
+                    "calls": 67,
+                    "triangles": 67609
+                },
+                "empty": {
+                    "diff": 2479,
+                    "notice": 2433,
+                    "abs": 228430,
+                    "lost": 2433,
+                    "added": 0,
+                    "rect": [
+                        71,
+                        125,
+                        175,
+                        246
+                    ],
+                    "calls": 67,
+                    "triangles": 59674
+                },
+                "prior": {
+                    "diff": 1881,
+                    "notice": 1215,
+                    "abs": 94589,
+                    "lost": 689,
+                    "added": 3,
+                    "rect": [
+                        72,
+                        126,
+                        175,
+                        246
+                    ],
+                    "calls": 67,
+                    "triangles": 64178
+                }
+            },
+            "timing": [],
+            "viewport": "390x844"
+        },
+        {
+            "id": "right",
+            "size": [
+                224,
+                485
+            ],
+            "view": [
+                11,
+                1.846,
+                -5
+            ],
+            "distance": 17.891315099790734,
+            "range": {
+                "start": 96063,
+                "count": 23805
+            },
+            "active": "live",
+            "match": true,
+            "err": 0,
+            "stats": {
+                "near": {
+                    "diff": 0,
+                    "notice": 0,
+                    "abs": 0,
+                    "lost": 0,
+                    "added": 0,
+                    "rect": null,
+                    "calls": 51,
+                    "triangles": 80419
+                },
+                "live": {
+                    "diff": 815,
+                    "notice": 559,
+                    "abs": 35314,
+                    "lost": 140,
+                    "added": 16,
+                    "rect": [
+                        37,
+                        143,
+                        157,
+                        284
+                    ],
+                    "calls": 51,
+                    "triangles": 56333
+                },
+                "empty": {
+                    "diff": 2912,
+                    "notice": 2882,
+                    "abs": 259986,
+                    "lost": 2882,
+                    "added": 0,
+                    "rect": [
+                        35,
+                        140,
+                        157,
+                        286
+                    ],
+                    "calls": 51,
+                    "triangles": 48398
+                },
+                "prior": {
+                    "diff": 2165,
+                    "notice": 1514,
+                    "abs": 114269,
+                    "lost": 835,
+                    "added": 6,
+                    "rect": [
+                        35,
+                        140,
+                        157,
+                        284
+                    ],
+                    "calls": 51,
+                    "triangles": 52902
+                }
+            },
+            "timing": [],
+            "viewport": "390x844"
+        },
+        {
+            "id": "wing",
+            "size": [
+                224,
+                485
+            ],
+            "view": [
+                12.8,
+                3.526,
+                -14
+            ],
+            "distance": 13.874412275840733,
+            "range": {
+                "start": 96063,
+                "count": 23805
+            },
+            "active": "live",
+            "match": true,
+            "err": 0,
+            "stats": {
+                "near": {
+                    "diff": 0,
+                    "notice": 0,
+                    "abs": 0,
+                    "lost": 0,
+                    "added": 0,
+                    "rect": null,
+                    "calls": 51,
+                    "triangles": 97225
+                },
+                "live": {
+                    "diff": 921,
+                    "notice": 537,
+                    "abs": 36083,
+                    "lost": 197,
+                    "added": 24,
+                    "rect": [
+                        30,
+                        147,
+                        152,
+                        406
+                    ],
+                    "calls": 51,
+                    "triangles": 73139
+                },
+                "empty": {
+                    "diff": 5351,
+                    "notice": 4588,
+                    "abs": 392690,
+                    "lost": 4588,
+                    "added": 0,
+                    "rect": [
+                        28,
+                        144,
+                        157,
+                        410
+                    ],
+                    "calls": 51,
+                    "triangles": 65204
+                },
+                "prior": {
+                    "diff": 4134,
+                    "notice": 1512,
+                    "abs": 142974,
+                    "lost": 973,
+                    "added": 6,
+                    "rect": [
+                        28,
+                        145,
+                        152,
+                        406
+                    ],
+                    "calls": 51,
+                    "triangles": 69708
+                }
+            },
+            "timing": [],
+            "viewport": "390x844"
+        },
+        {
+            "id": "up",
+            "size": [
+                224,
+                485
+            ],
+            "view": [
+                1.28,
+                3.526,
+                -13.4
+            ],
+            "distance": 6.065452662415229,
+            "range": {
+                "start": 0,
+                "count": 96063
+            },
+            "active": "near",
+            "match": true,
+            "err": 0,
+            "stats": {
+                "near": {
+                    "diff": 0,
+                    "notice": 0,
+                    "abs": 0,
+                    "lost": 0,
+                    "added": 0,
+                    "rect": null,
+                    "calls": 20,
+                    "triangles": 73073
+                },
+                "live": {
+                    "diff": 7797,
+                    "notice": 4990,
+                    "abs": 339753,
+                    "lost": 1215,
+                    "added": 48,
+                    "rect": [
+                        0,
+                        2,
+                        223,
+                        484
+                    ],
+                    "calls": 20,
+                    "triangles": 48987
+                },
+                "empty": {
+                    "diff": 51122,
+                    "notice": 50999,
+                    "abs": 10486030,
+                    "lost": 50999,
+                    "added": 0,
+                    "rect": [
+                        0,
+                        0,
+                        223,
+                        484
+                    ],
+                    "calls": 20,
+                    "triangles": 41052
+                },
+                "prior": {
+                    "diff": 25753,
+                    "notice": 19708,
+                    "abs": 2514871,
+                    "lost": 4939,
+                    "added": 5,
+                    "rect": [
+                        0,
+                        0,
+                        223,
+                        484
+                    ],
+                    "calls": 20,
+                    "triangles": 45556
+                }
+            },
+            "timing": [],
+            "viewport": "390x844"
+        },
+        {
+            "id": "start",
+            "size": [
+                736,
+                459
+            ],
+            "view": [
+                -1.5138380188626384,
+                2.1007494991384634,
+                17.550170169266636
+            ],
+            "distance": 36.691810227602524,
+            "range": {
+                "start": 96063,
+                "count": 23805
+            },
+            "active": "live",
+            "match": true,
+            "err": 0,
+            "stats": {
+                "near": {
+                    "diff": 0,
+                    "notice": 0,
+                    "abs": 0,
+                    "lost": 0,
+                    "added": 0,
+                    "rect": null,
+                    "calls": 128,
+                    "triangles": 124051
+                },
+                "live": {
+                    "diff": 446,
+                    "notice": 198,
+                    "abs": 13762,
+                    "lost": 9,
+                    "added": 0,
+                    "rect": [
+                        331,
+                        111,
+                        404,
+                        209
+                    ],
+                    "calls": 128,
+                    "triangles": 99965
+                },
+                "empty": {
+                    "diff": 3982,
+                    "notice": 3486,
+                    "abs": 435331,
+                    "lost": 3486,
+                    "added": 0,
+                    "rect": [
+                        331,
+                        110,
+                        404,
+                        213
+                    ],
+                    "calls": 128,
+                    "triangles": 92030
+                },
+                "prior": {
+                    "diff": 1975,
+                    "notice": 925,
+                    "abs": 75627,
+                    "lost": 193,
+                    "added": 0,
+                    "rect": [
+                        331,
+                        110,
+                        404,
+                        209
+                    ],
+                    "calls": 128,
+                    "triangles": 96534
+                }
+            },
+            "timing": [],
+            "viewport": "1280x800"
+        },
+        {
+            "id": "walk",
+            "size": [
+                736,
+                459
+            ],
+            "view": [
+                0,
+                1.0642088153814098,
+                6.654133338374158
+            ],
+            "distance": 25.77867647985222,
+            "range": {
+                "start": 96063,
+                "count": 23805
+            },
+            "active": "live",
+            "match": true,
+            "err": 0,
+            "stats": {
+                "near": {
+                    "diff": 0,
+                    "notice": 0,
+                    "abs": 0,
+                    "lost": 0,
+                    "added": 0,
+                    "rect": null,
+                    "calls": 97,
+                    "triangles": 104897
+                },
+                "live": {
+                    "diff": 788,
+                    "notice": 399,
+                    "abs": 31079,
+                    "lost": 46,
+                    "added": 0,
+                    "rect": [
+                        317,
+                        126,
+                        418,
+                        267
+                    ],
+                    "calls": 97,
+                    "triangles": 80811
+                },
+                "empty": {
+                    "diff": 5276,
+                    "notice": 4968,
+                    "abs": 637265,
+                    "lost": 4968,
+                    "added": 0,
+                    "rect": [
+                        317,
+                        125,
+                        418,
+                        267
+                    ],
+                    "calls": 97,
+                    "triangles": 72876
+                },
+                "prior": {
+                    "diff": 3092,
+                    "notice": 1346,
+                    "abs": 139360,
+                    "lost": 491,
+                    "added": 8,
+                    "rect": [
+                        317,
+                        125,
+                        418,
+                        267
+                    ],
+                    "calls": 97,
+                    "triangles": 77380
+                }
+            },
+            "timing": [],
+            "viewport": "1280x800"
+        },
+        {
+            "id": "base",
+            "size": [
+                736,
+                459
+            ],
+            "view": [
+                0,
+                1.846,
+                -6.3
+            ],
+            "distance": 12.810275406875528,
+            "range": {
+                "start": 96063,
+                "count": 23805
+            },
+            "active": "live",
+            "match": true,
+            "err": 0,
+            "stats": {
+                "near": {
+                    "diff": 0,
+                    "notice": 0,
+                    "abs": 0,
+                    "lost": 0,
+                    "added": 0,
+                    "rect": null,
+                    "calls": 55,
+                    "triangles": 77971
+                },
+                "live": {
+                    "diff": 4396,
+                    "notice": 2599,
+                    "abs": 192640,
+                    "lost": 254,
+                    "added": 6,
+                    "rect": [
+                        269,
+                        92,
+                        466,
+                        385
+                    ],
+                    "calls": 55,
+                    "triangles": 53885
+                },
+                "empty": {
+                    "diff": 34982,
+                    "notice": 31288,
+                    "abs": 4293388,
+                    "lost": 31288,
+                    "added": 0,
+                    "rect": [
+                        269,
+                        88,
+                        466,
+                        390
+                    ],
+                    "calls": 55,
+                    "triangles": 45950
+                },
+                "prior": {
+                    "diff": 19788,
+                    "notice": 10181,
+                    "abs": 945973,
+                    "lost": 2327,
+                    "added": 18,
+                    "rect": [
+                        269,
+                        88,
+                        466,
+                        385
+                    ],
+                    "calls": 55,
+                    "triangles": 50454
+                }
+            },
+            "timing": [],
+            "viewport": "1280x800"
+        },
+        {
+            "id": "left",
+            "size": [
+                736,
+                459
+            ],
+            "view": [
+                -12.03783959903958,
+                0.8387411357385439,
+                -0.2744717348273191
+            ],
+            "distance": 22.380293857524606,
+            "range": {
+                "start": 96063,
+                "count": 23805
+            },
+            "active": "live",
+            "match": true,
+            "err": 0,
+            "stats": {
+                "near": {
+                    "diff": 0,
+                    "notice": 0,
+                    "abs": 0,
+                    "lost": 0,
+                    "added": 0,
+                    "rect": null,
+                    "calls": 90,
+                    "triangles": 106277
+                },
+                "live": {
+                    "diff": 712,
+                    "notice": 450,
+                    "abs": 27709,
+                    "lost": 102,
+                    "added": 14,
+                    "rect": [
+                        323,
+                        107,
+                        434,
+                        209
+                    ],
+                    "calls": 90,
+                    "triangles": 82191
+                },
+                "empty": {
+                    "diff": 3000,
+                    "notice": 2944,
+                    "abs": 264942,
+                    "lost": 2944,
+                    "added": 0,
+                    "rect": [
+                        323,
+                        103,
+                        436,
+                        233
+                    ],
+                    "calls": 90,
+                    "triangles": 74256
+                },
+                "prior": {
+                    "diff": 2269,
+                    "notice": 1414,
+                    "abs": 119150,
+                    "lost": 790,
+                    "added": 2,
+                    "rect": [
+                        323,
+                        104,
+                        436,
+                        225
+                    ],
+                    "calls": 90,
+                    "triangles": 78760
+                }
+            },
+            "timing": [],
+            "viewport": "1280x800"
+        },
+        {
+            "id": "right",
+            "size": [
+                736,
+                459
+            ],
+            "view": [
+                11,
+                1.846,
+                -5
+            ],
+            "distance": 17.891315099790734,
+            "range": {
+                "start": 96063,
+                "count": 23805
+            },
+            "active": "live",
+            "match": true,
+            "err": 0,
+            "stats": {
+                "near": {
+                    "diff": 0,
+                    "notice": 0,
+                    "abs": 0,
+                    "lost": 0,
+                    "added": 0,
+                    "rect": null,
+                    "calls": 65,
+                    "triangles": 78977
+                },
+                "live": {
+                    "diff": 956,
+                    "notice": 660,
+                    "abs": 43068,
+                    "lost": 186,
+                    "added": 21,
+                    "rect": [
+                        285,
+                        118,
+                        418,
+                        273
+                    ],
+                    "calls": 65,
+                    "triangles": 54891
+                },
+                "empty": {
+                    "diff": 3572,
+                    "notice": 3529,
+                    "abs": 319829,
+                    "lost": 3529,
+                    "added": 0,
+                    "rect": [
+                        283,
+                        115,
+                        418,
+                        279
+                    ],
+                    "calls": 65,
+                    "triangles": 46956
+                },
+                "prior": {
+                    "diff": 2673,
+                    "notice": 1905,
+                    "abs": 159994,
+                    "lost": 1032,
+                    "added": 9,
+                    "rect": [
+                        283,
+                        116,
+                        418,
+                        278
+                    ],
+                    "calls": 65,
+                    "triangles": 51460
+                }
+            },
+            "timing": [],
+            "viewport": "1280x800"
+        },
+        {
+            "id": "wing",
+            "size": [
+                736,
+                459
+            ],
+            "view": [
+                12.8,
+                3.526,
+                -14
+            ],
+            "distance": 13.874412275840733,
+            "range": {
+                "start": 96063,
+                "count": 23805
+            },
+            "active": "live",
+            "match": true,
+            "err": 0,
+            "stats": {
+                "near": {
+                    "diff": 0,
+                    "notice": 0,
+                    "abs": 0,
+                    "lost": 0,
+                    "added": 0,
+                    "rect": null,
+                    "calls": 74,
+                    "triangles": 115635
+                },
+                "live": {
+                    "diff": 1104,
+                    "notice": 662,
+                    "abs": 43184,
+                    "lost": 227,
+                    "added": 29,
+                    "rect": [
+                        277,
+                        123,
+                        380,
+                        410
+                    ],
+                    "calls": 74,
+                    "triangles": 91549
+                },
+                "empty": {
+                    "diff": 6592,
+                    "notice": 5645,
+                    "abs": 486420,
+                    "lost": 5645,
+                    "added": 0,
+                    "rect": [
+                        275,
+                        120,
+                        418,
+                        415
+                    ],
+                    "calls": 74,
+                    "triangles": 83614
+                },
+                "prior": {
+                    "diff": 5095,
+                    "notice": 1917,
+                    "abs": 179910,
+                    "lost": 1223,
+                    "added": 8,
+                    "rect": [
+                        277,
+                        121,
+                        413,
+                        410
+                    ],
+                    "calls": 74,
+                    "triangles": 88118
+                }
+            },
+            "timing": [],
+            "viewport": "1280x800"
+        },
+        {
+            "id": "up",
+            "size": [
+                736,
+                459
+            ],
+            "view": [
+                1.28,
+                3.526,
+                -13.4
+            ],
+            "distance": 6.065452662415229,
+            "range": {
+                "start": 0,
+                "count": 96063
+            },
+            "active": "near",
+            "match": true,
+            "err": 0,
+            "stats": {
+                "near": {
+                    "diff": 0,
+                    "notice": 0,
+                    "abs": 0,
+                    "lost": 0,
+                    "added": 0,
+                    "rect": null,
+                    "calls": 28,
+                    "triangles": 81937
+                },
+                "live": {
+                    "diff": 9220,
+                    "notice": 6085,
+                    "abs": 430953,
+                    "lost": 1637,
+                    "added": 24,
+                    "rect": [
+                        179,
+                        0,
+                        541,
+                        458
+                    ],
+                    "calls": 28,
+                    "triangles": 57851
+                },
+                "empty": {
+                    "diff": 81926,
+                    "notice": 81909,
+                    "abs": 13604025,
+                    "lost": 81909,
+                    "added": 0,
+                    "rect": [
+                        172,
+                        0,
+                        623,
+                        458
+                    ],
+                    "calls": 28,
+                    "triangles": 49916
+                },
+                "prior": {
+                    "diff": 48314,
+                    "notice": 25275,
+                    "abs": 3012202,
+                    "lost": 7867,
+                    "added": 29,
+                    "rect": [
+                        178,
+                        0,
+                        623,
+                        458
+                    ],
+                    "calls": 28,
+                    "triangles": 54420
+                }
+            },
+            "timing": [],
+            "viewport": "1280x800"
+        }
+    ]
+}

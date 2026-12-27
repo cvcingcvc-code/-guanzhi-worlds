@@ -1,0 +1,4243 @@
+{
+    "note": "Before, diagnostic at 390x844 stopped at door. Coverage excludes sky and some effects. Unsettled run includes a 1280x800 counter difference at arc, 20 PNG pairs equal, followed by same-pose warmup with both paths tested on all 22. Coverage, paired images and ray tests use different scene probes. No timing claim.",
+    "samples": {
+        "initialDoor": {
+            "name": "door",
+            "land": "river",
+            "passes": [
+                {
+                    "name": "mirror",
+                    "w": 384,
+                    "h": 384,
+                    "all": {
+                        "covered": 0,
+                        "total": 0,
+                        "front": 0,
+                        "leaves": 0,
+                        "peak": 0,
+                        "perPixel": 0
+                    },
+                    "triangles": 1752,
+                    "calls": 3,
+                    "z": {
+                        "covered": 0,
+                        "total": 0,
+                        "front": 0,
+                        "leaves": 0,
+                        "peak": 0,
+                        "perPixel": 0
+                    }
+                },
+                {
+                    "name": "screen",
+                    "w": 390,
+                    "h": 844,
+                    "all": {
+                        "covered": 329160,
+                        "total": 886455,
+                        "front": 856803,
+                        "leaves": 593,
+                        "peak": 11,
+                        "perPixel": 2.693
+                    },
+                    "triangles": 19814,
+                    "calls": 12,
+                    "z": {
+                        "covered": 329160,
+                        "total": 609460,
+                        "front": 595577,
+                        "leaves": 544,
+                        "peak": 9,
+                        "perPixel": 1.852
+                    }
+                }
+            ],
+            "error": 0
+        },
+        "portrait": {
+            "width": 390,
+            "height": 844,
+            "engine": "156.0.8078.79",
+            "poses": [
+                {
+                    "name": "open",
+                    "land": "river",
+                    "passes": [
+                        {
+                            "name": "mirror",
+                            "w": 384,
+                            "h": 384,
+                            "all": {
+                                "covered": 85838,
+                                "total": 451788,
+                                "front": 288339,
+                                "leaves": 5896,
+                                "peak": 28,
+                                "perPixel": 3.064
+                            },
+                            "triangles": 67638,
+                            "calls": 64,
+                            "z": {
+                                "covered": 85838,
+                                "total": 121072,
+                                "front": 116050,
+                                "leaves": 342,
+                                "peak": 8,
+                                "perPixel": 0.821
+                            }
+                        },
+                        {
+                            "name": "screen",
+                            "w": 390,
+                            "h": 844,
+                            "all": {
+                                "covered": 238822,
+                                "total": 1195318,
+                                "front": 993751,
+                                "leaves": 32045,
+                                "peak": 39,
+                                "perPixel": 3.631
+                            },
+                            "triangles": 115838,
+                            "calls": 69,
+                            "z": {
+                                "covered": 238822,
+                                "total": 687064,
+                                "front": 628782,
+                                "leaves": 21667,
+                                "peak": 16,
+                                "perPixel": 2.087
+                            }
+                        }
+                    ],
+                    "error": 0
+                },
+                {
+                    "name": "boat",
+                    "land": "river",
+                    "passes": [
+                        {
+                            "name": "mirror",
+                            "w": 384,
+                            "h": 384,
+                            "all": {
+                                "covered": 72028,
+                                "total": 429530,
+                                "front": 275037,
+                                "leaves": 4997,
+                                "peak": 30,
+                                "perPixel": 2.913
+                            },
+                            "triangles": 69077,
+                            "calls": 51,
+                            "z": {
+                                "covered": 72028,
+                                "total": 155023,
+                                "front": 118792,
+                                "leaves": 2987,
+                                "peak": 10,
+                                "perPixel": 1.051
+                            }
+                        },
+                        {
+                            "name": "screen",
+                            "w": 390,
+                            "h": 844,
+                            "all": {
+                                "covered": 145854,
+                                "total": 1076039,
+                                "front": 700275,
+                                "leaves": 13084,
+                                "peak": 49,
+                                "perPixel": 3.269
+                            },
+                            "triangles": 91971,
+                            "calls": 46,
+                            "z": {
+                                "covered": 145854,
+                                "total": 378045,
+                                "front": 291065,
+                                "leaves": 1922,
+                                "peak": 17,
+                                "perPixel": 1.149
+                            }
+                        }
+                    ],
+                    "error": 0
+                },
+                {
+                    "name": "riverbend",
+                    "land": "river",
+                    "passes": [
+                        {
+                            "name": "mirror",
+                            "w": 384,
+                            "h": 384,
+                            "all": {
+                                "covered": 60910,
+                                "total": 284352,
+                                "front": 219875,
+                                "leaves": 1969,
+                                "peak": 20,
+                                "perPixel": 1.928
+                            },
+                            "triangles": 37611,
+                            "calls": 28,
+                            "z": {
+                                "covered": 60910,
+                                "total": 121765,
+                                "front": 113888,
+                                "leaves": 927,
+                                "peak": 8,
+                                "perPixel": 0.826
+                            }
+                        },
+                        {
+                            "name": "screen",
+                            "w": 390,
+                            "h": 844,
+                            "all": {
+                                "covered": 269950,
+                                "total": 1150032,
+                                "front": 795048,
+                                "leaves": 40266,
+                                "peak": 26,
+                                "perPixel": 3.494
+                            },
+                            "triangles": 47609,
+                            "calls": 28,
+                            "z": {
+                                "covered": 269950,
+                                "total": 545000,
+                                "front": 486634,
+                                "leaves": 22634,
+                                "peak": 10,
+                                "perPixel": 1.656
+                            }
+                        }
+                    ],
+                    "error": 0
+                },
+                {
+                    "name": "tea",
+                    "land": "river",
+                    "passes": [
+                        {
+                            "name": "screen",
+                            "w": 390,
+                            "h": 844,
+                            "all": {
+                                "covered": 329160,
+                                "total": 907813,
+                                "front": 838481,
+                                "leaves": 0,
+                                "peak": 10,
+                                "perPixel": 2.758
+                            },
+                            "triangles": 11802,
+                            "calls": 6,
+                            "z": {
+                                "covered": 329160,
+                                "total": 717134,
+                                "front": 684431,
+                                "leaves": 0,
+                                "peak": 8,
+                                "perPixel": 2.179
+                            }
+                        }
+                    ],
+                    "error": 0
+                },
+                {
+                    "name": "walk",
+                    "land": "river",
+                    "passes": [
+                        {
+                            "name": "mirror",
+                            "w": 384,
+                            "h": 384,
+                            "all": {
+                                "covered": 59582,
+                                "total": 312643,
+                                "front": 217378,
+                                "leaves": 2184,
+                                "peak": 18,
+                                "perPixel": 2.12
+                            },
+                            "triangles": 26646,
+                            "calls": 18,
+                            "z": {
+                                "covered": 59582,
+                                "total": 83879,
+                                "front": 76593,
+                                "leaves": 1264,
+                                "peak": 6,
+                                "perPixel": 0.569
+                            }
+                        },
+                        {
+                            "name": "screen",
+                            "w": 390,
+                            "h": 844,
+                            "all": {
+                                "covered": 236361,
+                                "total": 951604,
+                                "front": 730901,
+                                "leaves": 4266,
+                                "peak": 22,
+                                "perPixel": 2.891
+                            },
+                            "triangles": 37477,
+                            "calls": 18,
+                            "z": {
+                                "covered": 236361,
+                                "total": 622186,
+                                "front": 471379,
+                                "leaves": 2999,
+                                "peak": 9,
+                                "perPixel": 1.89
+                            }
+                        }
+                    ],
+                    "error": 0
+                },
+                {
+                    "name": "mooring",
+                    "land": "river",
+                    "passes": [
+                        {
+                            "name": "mirror",
+                            "w": 384,
+                            "h": 384,
+                            "all": {
+                                "covered": 55334,
+                                "total": 246880,
+                                "front": 185600,
+                                "leaves": 2806,
+                                "peak": 21,
+                                "perPixel": 1.674
+                            },
+                            "triangles": 37231,
+                            "calls": 37,
+                            "z": {
+                                "covered": 55334,
+                                "total": 113012,
+                                "front": 97104,
+                                "leaves": 1670,
+                                "peak": 10,
+                                "perPixel": 0.766
+                            }
+                        },
+                        {
+                            "name": "screen",
+                            "w": 390,
+                            "h": 844,
+                            "all": {
+                                "covered": 208548,
+                                "total": 1064958,
+                                "front": 795102,
+                                "leaves": 8382,
+                                "peak": 27,
+                                "perPixel": 3.235
+                            },
+                            "triangles": 76420,
+                            "calls": 39,
+                            "z": {
+                                "covered": 208548,
+                                "total": 458212,
+                                "front": 370920,
+                                "leaves": 3937,
+                                "peak": 14,
+                                "perPixel": 1.392
+                            }
+                        }
+                    ],
+                    "error": 0
+                },
+                {
+                    "name": "door",
+                    "land": "river",
+                    "passes": [
+                        {
+                            "name": "screen",
+                            "w": 390,
+                            "h": 844,
+                            "all": {
+                                "covered": 329160,
+                                "total": 886455,
+                                "front": 856803,
+                                "leaves": 593,
+                                "peak": 11,
+                                "perPixel": 2.693
+                            },
+                            "triangles": 19814,
+                            "calls": 12,
+                            "z": {
+                                "covered": 329160,
+                                "total": 609460,
+                                "front": 595577,
+                                "leaves": 544,
+                                "peak": 9,
+                                "perPixel": 1.852
+                            }
+                        }
+                    ],
+                    "error": 0
+                },
+                {
+                    "name": "court",
+                    "land": "snow",
+                    "passes": [
+                        {
+                            "name": "screen",
+                            "w": 390,
+                            "h": 844,
+                            "all": {
+                                "covered": 274448,
+                                "total": 1049165,
+                                "front": 815220,
+                                "leaves": 0,
+                                "peak": 31,
+                                "perPixel": 3.187
+                            },
+                            "triangles": 87367,
+                            "calls": 66,
+                            "z": {
+                                "covered": 274448,
+                                "total": 449517,
+                                "front": 412163,
+                                "leaves": 0,
+                                "peak": 9,
+                                "perPixel": 1.366
+                            }
+                        }
+                    ],
+                    "error": 0
+                },
+                {
+                    "name": "wall",
+                    "land": "snow",
+                    "passes": [
+                        {
+                            "name": "screen",
+                            "w": 390,
+                            "h": 844,
+                            "all": {
+                                "covered": 329160,
+                                "total": 1476223,
+                                "front": 1297573,
+                                "leaves": 0,
+                                "peak": 21,
+                                "perPixel": 4.485
+                            },
+                            "triangles": 74751,
+                            "calls": 27,
+                            "z": {
+                                "covered": 329160,
+                                "total": 683007,
+                                "front": 666294,
+                                "leaves": 0,
+                                "peak": 7,
+                                "perPixel": 2.075
+                            }
+                        }
+                    ],
+                    "error": 0
+                },
+                {
+                    "name": "stool",
+                    "land": "snow",
+                    "passes": [
+                        {
+                            "name": "screen",
+                            "w": 390,
+                            "h": 844,
+                            "all": {
+                                "covered": 329160,
+                                "total": 2261922,
+                                "front": 1553224,
+                                "leaves": 0,
+                                "peak": 20,
+                                "perPixel": 6.872
+                            },
+                            "triangles": 49653,
+                            "calls": 11,
+                            "z": {
+                                "covered": 329160,
+                                "total": 1035352,
+                                "front": 820770,
+                                "leaves": 0,
+                                "peak": 9,
+                                "perPixel": 3.145
+                            }
+                        }
+                    ],
+                    "error": 0
+                },
+                {
+                    "name": "spring",
+                    "land": "snow",
+                    "passes": [
+                        {
+                            "name": "screen",
+                            "w": 390,
+                            "h": 844,
+                            "all": {
+                                "covered": 329160,
+                                "total": 1969265,
+                                "front": 1479234,
+                                "leaves": 264396,
+                                "peak": 24,
+                                "perPixel": 5.983
+                            },
+                            "triangles": 30804,
+                            "calls": 18,
+                            "z": {
+                                "covered": 329160,
+                                "total": 774621,
+                                "front": 696010,
+                                "leaves": 436,
+                                "peak": 8,
+                                "perPixel": 2.353
+                            }
+                        }
+                    ],
+                    "error": 0
+                },
+                {
+                    "name": "roof",
+                    "land": "snow",
+                    "passes": [
+                        {
+                            "name": "screen",
+                            "w": 390,
+                            "h": 844,
+                            "all": {
+                                "covered": 328902,
+                                "total": 4534857,
+                                "front": 2740394,
+                                "leaves": 0,
+                                "peak": 37,
+                                "perPixel": 13.777
+                            },
+                            "triangles": 75841,
+                            "calls": 15,
+                            "z": {
+                                "covered": 328902,
+                                "total": 878772,
+                                "front": 802655,
+                                "leaves": 0,
+                                "peak": 10,
+                                "perPixel": 2.67
+                            }
+                        }
+                    ],
+                    "error": 0
+                }
+            ]
+        },
+        "wide": {
+            "width": 1280,
+            "height": 800,
+            "engine": "156.0.8078.79",
+            "poses": [
+                {
+                    "name": "open",
+                    "land": "river",
+                    "passes": [
+                        {
+                            "name": "mirror",
+                            "w": 704,
+                            "h": 416,
+                            "all": {
+                                "covered": 164499,
+                                "total": 1017282,
+                                "front": 755126,
+                                "leaves": 16683,
+                                "peak": 40,
+                                "perPixel": 3.474
+                            },
+                            "triangles": 94780,
+                            "calls": 98,
+                            "z": {
+                                "covered": 164499,
+                                "total": 272745,
+                                "front": 257719,
+                                "leaves": 1231,
+                                "peak": 10,
+                                "perPixel": 0.931
+                            }
+                        },
+                        {
+                            "name": "screen",
+                            "w": 1280,
+                            "h": 800,
+                            "all": {
+                                "covered": 837811,
+                                "total": 5569998,
+                                "front": 4764511,
+                                "leaves": 87225,
+                                "peak": 66,
+                                "perPixel": 5.439
+                            },
+                            "triangles": 165766,
+                            "calls": 104,
+                            "z": {
+                                "covered": 837811,
+                                "total": 2352733,
+                                "front": 2203382,
+                                "leaves": 39885,
+                                "peak": 17,
+                                "perPixel": 2.298
+                            }
+                        }
+                    ],
+                    "error": 0
+                },
+                {
+                    "name": "boat",
+                    "land": "river",
+                    "passes": [
+                        {
+                            "name": "mirror",
+                            "w": 704,
+                            "h": 416,
+                            "all": {
+                                "covered": 152847,
+                                "total": 998677,
+                                "front": 739097,
+                                "leaves": 16735,
+                                "peak": 31,
+                                "perPixel": 3.41
+                            },
+                            "triangles": 87755,
+                            "calls": 73,
+                            "z": {
+                                "covered": 152847,
+                                "total": 300393,
+                                "front": 262644,
+                                "leaves": 5890,
+                                "peak": 9,
+                                "perPixel": 1.026
+                            }
+                        },
+                        {
+                            "name": "screen",
+                            "w": 1280,
+                            "h": 800,
+                            "all": {
+                                "covered": 581801,
+                                "total": 3634752,
+                                "front": 2860277,
+                                "leaves": 135759,
+                                "peak": 48,
+                                "perPixel": 3.55
+                            },
+                            "triangles": 132240,
+                            "calls": 73,
+                            "z": {
+                                "covered": 581801,
+                                "total": 1492611,
+                                "front": 1304754,
+                                "leaves": 75271,
+                                "peak": 27,
+                                "perPixel": 1.458
+                            }
+                        }
+                    ],
+                    "error": 0
+                },
+                {
+                    "name": "riverbend",
+                    "land": "river",
+                    "passes": [
+                        {
+                            "name": "mirror",
+                            "w": 704,
+                            "h": 416,
+                            "all": {
+                                "covered": 119204,
+                                "total": 597820,
+                                "front": 489203,
+                                "leaves": 16531,
+                                "peak": 24,
+                                "perPixel": 2.041
+                            },
+                            "triangles": 56603,
+                            "calls": 47,
+                            "z": {
+                                "covered": 119204,
+                                "total": 242719,
+                                "front": 229200,
+                                "leaves": 6156,
+                                "peak": 11,
+                                "perPixel": 0.829
+                            }
+                        },
+                        {
+                            "name": "screen",
+                            "w": 1280,
+                            "h": 800,
+                            "all": {
+                                "covered": 726962,
+                                "total": 3651527,
+                                "front": 2723452,
+                                "leaves": 211146,
+                                "peak": 33,
+                                "perPixel": 3.566
+                            },
+                            "triangles": 73286,
+                            "calls": 47,
+                            "z": {
+                                "covered": 726962,
+                                "total": 1743651,
+                                "front": 1509464,
+                                "leaves": 109849,
+                                "peak": 12,
+                                "perPixel": 1.703
+                            }
+                        }
+                    ],
+                    "error": 0
+                },
+                {
+                    "name": "tea",
+                    "land": "river",
+                    "passes": [
+                        {
+                            "name": "screen",
+                            "w": 1280,
+                            "h": 800,
+                            "all": {
+                                "covered": 1024000,
+                                "total": 3099241,
+                                "front": 2941795,
+                                "leaves": 1856,
+                                "peak": 11,
+                                "perPixel": 3.027
+                            },
+                            "triangles": 23906,
+                            "calls": 12,
+                            "z": {
+                                "covered": 1024000,
+                                "total": 2319681,
+                                "front": 2236056,
+                                "leaves": 1741,
+                                "peak": 8,
+                                "perPixel": 2.265
+                            }
+                        }
+                    ],
+                    "error": 0
+                },
+                {
+                    "name": "walk",
+                    "land": "river",
+                    "passes": [
+                        {
+                            "name": "mirror",
+                            "w": 704,
+                            "h": 416,
+                            "all": {
+                                "covered": 135434,
+                                "total": 749879,
+                                "front": 584390,
+                                "leaves": 6795,
+                                "peak": 20,
+                                "perPixel": 2.561
+                            },
+                            "triangles": 44905,
+                            "calls": 37,
+                            "z": {
+                                "covered": 135434,
+                                "total": 212951,
+                                "front": 200169,
+                                "leaves": 4835,
+                                "peak": 10,
+                                "perPixel": 0.727
+                            }
+                        },
+                        {
+                            "name": "screen",
+                            "w": 1280,
+                            "h": 800,
+                            "all": {
+                                "covered": 884155,
+                                "total": 4729287,
+                                "front": 3654442,
+                                "leaves": 136896,
+                                "peak": 23,
+                                "perPixel": 4.618
+                            },
+                            "triangles": 62275,
+                            "calls": 35,
+                            "z": {
+                                "covered": 884155,
+                                "total": 2198306,
+                                "front": 1722128,
+                                "leaves": 41525,
+                                "peak": 12,
+                                "perPixel": 2.147
+                            }
+                        }
+                    ],
+                    "error": 0
+                },
+                {
+                    "name": "mooring",
+                    "land": "river",
+                    "passes": [
+                        {
+                            "name": "mirror",
+                            "w": 704,
+                            "h": 416,
+                            "all": {
+                                "covered": 136138,
+                                "total": 696953,
+                                "front": 526400,
+                                "leaves": 17418,
+                                "peak": 26,
+                                "perPixel": 2.38
+                            },
+                            "triangles": 75222,
+                            "calls": 61,
+                            "z": {
+                                "covered": 136138,
+                                "total": 266031,
+                                "front": 234642,
+                                "leaves": 7219,
+                                "peak": 10,
+                                "perPixel": 0.908
+                            }
+                        },
+                        {
+                            "name": "screen",
+                            "w": 1280,
+                            "h": 800,
+                            "all": {
+                                "covered": 669190,
+                                "total": 3290982,
+                                "front": 2538534,
+                                "leaves": 124149,
+                                "peak": 51,
+                                "perPixel": 3.214
+                            },
+                            "triangles": 123802,
+                            "calls": 63,
+                            "z": {
+                                "covered": 669190,
+                                "total": 1632857,
+                                "front": 1373873,
+                                "leaves": 84942,
+                                "peak": 17,
+                                "perPixel": 1.595
+                            }
+                        }
+                    ],
+                    "error": 0
+                },
+                {
+                    "name": "door",
+                    "land": "river",
+                    "passes": [
+                        {
+                            "name": "screen",
+                            "w": 1280,
+                            "h": 800,
+                            "all": {
+                                "covered": 1024000,
+                                "total": 3186085,
+                                "front": 3101153,
+                                "leaves": 728,
+                                "peak": 13,
+                                "perPixel": 3.111
+                            },
+                            "triangles": 32952,
+                            "calls": 18,
+                            "z": {
+                                "covered": 1024000,
+                                "total": 1971566,
+                                "front": 1935176,
+                                "leaves": 667,
+                                "peak": 8,
+                                "perPixel": 1.925
+                            }
+                        }
+                    ],
+                    "error": 0
+                },
+                {
+                    "name": "court",
+                    "land": "snow",
+                    "passes": [
+                        {
+                            "name": "screen",
+                            "w": 1280,
+                            "h": 800,
+                            "all": {
+                                "covered": 828891,
+                                "total": 3089328,
+                                "front": 2472016,
+                                "leaves": 219386,
+                                "peak": 35,
+                                "perPixel": 3.017
+                            },
+                            "triangles": 151617,
+                            "calls": 95,
+                            "z": {
+                                "covered": 828891,
+                                "total": 1285480,
+                                "front": 1192747,
+                                "leaves": 1137,
+                                "peak": 21,
+                                "perPixel": 1.255
+                            }
+                        }
+                    ],
+                    "error": 0
+                },
+                {
+                    "name": "wall",
+                    "land": "snow",
+                    "passes": [
+                        {
+                            "name": "screen",
+                            "w": 1280,
+                            "h": 800,
+                            "all": {
+                                "covered": 1024000,
+                                "total": 6985474,
+                                "front": 5496347,
+                                "leaves": 105872,
+                                "peak": 36,
+                                "perPixel": 6.822
+                            },
+                            "triangles": 103899,
+                            "calls": 37,
+                            "z": {
+                                "covered": 1024000,
+                                "total": 2504500,
+                                "front": 2335198,
+                                "leaves": 0,
+                                "peak": 16,
+                                "perPixel": 2.446
+                            }
+                        }
+                    ],
+                    "error": 0
+                },
+                {
+                    "name": "stool",
+                    "land": "snow",
+                    "passes": [
+                        {
+                            "name": "screen",
+                            "w": 1280,
+                            "h": 800,
+                            "all": {
+                                "covered": 1024000,
+                                "total": 6036891,
+                                "front": 4480070,
+                                "leaves": 0,
+                                "peak": 20,
+                                "perPixel": 5.895
+                            },
+                            "triangles": 49653,
+                            "calls": 11,
+                            "z": {
+                                "covered": 1024000,
+                                "total": 2642459,
+                                "front": 2316613,
+                                "leaves": 0,
+                                "peak": 9,
+                                "perPixel": 2.581
+                            }
+                        }
+                    ],
+                    "error": 0
+                },
+                {
+                    "name": "spring",
+                    "land": "snow",
+                    "passes": [
+                        {
+                            "name": "screen",
+                            "w": 1280,
+                            "h": 800,
+                            "all": {
+                                "covered": 1024000,
+                                "total": 5688967,
+                                "front": 4496827,
+                                "leaves": 1175230,
+                                "peak": 25,
+                                "perPixel": 5.556
+                            },
+                            "triangles": 46948,
+                            "calls": 22,
+                            "z": {
+                                "covered": 1024000,
+                                "total": 2160046,
+                                "front": 2029497,
+                                "leaves": 3263,
+                                "peak": 12,
+                                "perPixel": 2.109
+                            }
+                        }
+                    ],
+                    "error": 0
+                },
+                {
+                    "name": "roof",
+                    "land": "snow",
+                    "passes": [
+                        {
+                            "name": "screen",
+                            "w": 1280,
+                            "h": 800,
+                            "all": {
+                                "covered": 1023340,
+                                "total": 11471552,
+                                "front": 7587045,
+                                "leaves": 0,
+                                "peak": 38,
+                                "perPixel": 11.203
+                            },
+                            "triangles": 93269,
+                            "calls": 19,
+                            "z": {
+                                "covered": 1023340,
+                                "total": 2442999,
+                                "front": 2188895,
+                                "leaves": 0,
+                                "peak": 11,
+                                "perPixel": 2.386
+                            }
+                        }
+                    ],
+                    "error": 0
+                }
+            ]
+        },
+        "footprint": {
+            "rows": [
+                {
+                    "width": 390,
+                    "height": 844,
+                    "views": 2304,
+                    "rays": 80640,
+                    "hit": 1087,
+                    "old": 1898,
+                    "now": 1122,
+                    "removed": 776,
+                    "edges": 461
+                },
+                {
+                    "width": 1280,
+                    "height": 800,
+                    "views": 2304,
+                    "rays": 80640,
+                    "hit": 1299,
+                    "old": 1911,
+                    "now": 1330,
+                    "removed": 581,
+                    "edges": 461
+                },
+                {
+                    "width": 568,
+                    "height": 320,
+                    "views": 2304,
+                    "rays": 80640,
+                    "hit": 1286,
+                    "old": 1907,
+                    "now": 1323,
+                    "removed": 584,
+                    "edges": 461
+                },
+                {
+                    "width": 768,
+                    "height": 1024,
+                    "views": 2304,
+                    "rays": 80640,
+                    "hit": 1173,
+                    "old": 1904,
+                    "now": 1199,
+                    "removed": 705,
+                    "edges": 461
+                },
+                {
+                    "width": 320,
+                    "height": 568,
+                    "views": 2304,
+                    "rays": 80640,
+                    "hit": 1164,
+                    "old": 1895,
+                    "now": 1204,
+                    "removed": 691,
+                    "edges": 461
+                },
+                {
+                    "width": 1920,
+                    "height": 1080,
+                    "views": 2304,
+                    "rays": 80640,
+                    "hit": 1253,
+                    "old": 1886,
+                    "now": 1282,
+                    "removed": 604,
+                    "edges": 461
+                }
+            ]
+        },
+        "identical": {
+            "engine": "156.0.8078.79",
+            "rows": [
+                {
+                    "size": "1280x800",
+                    "key": "water",
+                    "settle": [
+                        {
+                            "mirror": true,
+                            "calls": 72,
+                            "triangles": 58570
+                        },
+                        {
+                            "mirror": false,
+                            "calls": 75,
+                            "triangles": 94474
+                        }
+                    ],
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 72,
+                                "triangles": 58570
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 75,
+                                "triangles": 94474
+                            }
+                        ],
+                        "sha": "899cb03c366896add5d1c56a5ddb4121079d0fc26070230c6cf6f1236993981c"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 72,
+                                "triangles": 58570
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 75,
+                                "triangles": 94474
+                            }
+                        ],
+                        "sha": "899cb03c366896add5d1c56a5ddb4121079d0fc26070230c6cf6f1236993981c"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "key": "door",
+                    "settle": [
+                        {
+                            "mirror": false,
+                            "calls": 28,
+                            "triangles": 42542
+                        }
+                    ],
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": false,
+                                "calls": 28,
+                                "triangles": 42542
+                            }
+                        ],
+                        "sha": "ed1a0ea250a2d9f8e7361a413942201e2b4819dcad889bae75da482f6c0bd94c"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": false,
+                                "calls": 28,
+                                "triangles": 42542
+                            }
+                        ],
+                        "sha": "ed1a0ea250a2d9f8e7361a413942201e2b4819dcad889bae75da482f6c0bd94c"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "key": "tilt",
+                    "settle": [
+                        {
+                            "mirror": false,
+                            "calls": 19,
+                            "triangles": 38209
+                        }
+                    ],
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": false,
+                                "calls": 19,
+                                "triangles": 38209
+                            }
+                        ],
+                        "sha": "318597520574505a5120cda7222504fc23d00b6b49f5e534a473c1f478521b51"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": false,
+                                "calls": 19,
+                                "triangles": 38209
+                            }
+                        ],
+                        "sha": "318597520574505a5120cda7222504fc23d00b6b49f5e534a473c1f478521b51"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "key": "lintel",
+                    "settle": [
+                        {
+                            "mirror": true,
+                            "calls": 21,
+                            "triangles": 24983
+                        },
+                        {
+                            "mirror": false,
+                            "calls": 46,
+                            "triangles": 61180
+                        }
+                    ],
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 21,
+                                "triangles": 24983
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 46,
+                                "triangles": 61180
+                            }
+                        ],
+                        "sha": "9b022e3b674bb738b6225f6d1f5f17331c33a3e77a8b6fdab6621133419cae47"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": false,
+                                "calls": 46,
+                                "triangles": 61180
+                            }
+                        ],
+                        "sha": "9b022e3b674bb738b6225f6d1f5f17331c33a3e77a8b6fdab6621133419cae47"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "key": "rain",
+                    "settle": [
+                        {
+                            "mirror": true,
+                            "calls": 77,
+                            "triangles": 69466
+                        },
+                        {
+                            "mirror": false,
+                            "calls": 83,
+                            "triangles": 85891
+                        }
+                    ],
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 77,
+                                "triangles": 69466
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 83,
+                                "triangles": 85891
+                            }
+                        ],
+                        "sha": "7561129fed04be4707a905c0e79ed24d1af5836f7cfe8aefb0ac9558d5db8585"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 77,
+                                "triangles": 69466
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 83,
+                                "triangles": 85891
+                            }
+                        ],
+                        "sha": "7561129fed04be4707a905c0e79ed24d1af5836f7cfe8aefb0ac9558d5db8585"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "key": "east",
+                    "settle": [
+                        {
+                            "mirror": true,
+                            "calls": 7,
+                            "triangles": 4432
+                        },
+                        {
+                            "mirror": false,
+                            "calls": 18,
+                            "triangles": 23034
+                        }
+                    ],
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 7,
+                                "triangles": 4432
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 18,
+                                "triangles": 23034
+                            }
+                        ],
+                        "sha": "519b8d71d580bb4a68296fd984e154313082e5503a483e90601d3e8f9e2e36c2"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": false,
+                                "calls": 18,
+                                "triangles": 23034
+                            }
+                        ],
+                        "sha": "519b8d71d580bb4a68296fd984e154313082e5503a483e90601d3e8f9e2e36c2"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "key": "west",
+                    "settle": [
+                        {
+                            "mirror": true,
+                            "calls": 74,
+                            "triangles": 63693
+                        },
+                        {
+                            "mirror": false,
+                            "calls": 82,
+                            "triangles": 120667
+                        }
+                    ],
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 74,
+                                "triangles": 63693
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 82,
+                                "triangles": 120667
+                            }
+                        ],
+                        "sha": "ab7512e383afcbab68d7dca07adcdfbcc0f9a414c24e25e54f42ad879cad65cd"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 74,
+                                "triangles": 63693
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 82,
+                                "triangles": 120667
+                            }
+                        ],
+                        "sha": "ab7512e383afcbab68d7dca07adcdfbcc0f9a414c24e25e54f42ad879cad65cd"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "key": "sky",
+                    "settle": [
+                        {
+                            "mirror": true,
+                            "calls": 5,
+                            "triangles": 2856
+                        },
+                        {
+                            "mirror": false,
+                            "calls": 10,
+                            "triangles": 14376
+                        }
+                    ],
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 5,
+                                "triangles": 2856
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 10,
+                                "triangles": 14376
+                            }
+                        ],
+                        "sha": "296deee23cc3d36f8844f6e8781f941e6ec0e00781841c990ba2aeed973d9b5b"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": false,
+                                "calls": 10,
+                                "triangles": 14376
+                            }
+                        ],
+                        "sha": "296deee23cc3d36f8844f6e8781f941e6ec0e00781841c990ba2aeed973d9b5b"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "key": "arc",
+                    "settle": [
+                        {
+                            "mirror": true,
+                            "calls": 37,
+                            "triangles": 32982
+                        },
+                        {
+                            "mirror": false,
+                            "calls": 31,
+                            "triangles": 44976
+                        }
+                    ],
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 37,
+                                "triangles": 35200
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 31,
+                                "triangles": 44976
+                            }
+                        ],
+                        "sha": "a0171b6c5a4bb247ca0fbee082e134c109500da2093ea70d3368e519f3e4ed3e"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 37,
+                                "triangles": 35200
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 31,
+                                "triangles": 44976
+                            }
+                        ],
+                        "sha": "a0171b6c5a4bb247ca0fbee082e134c109500da2093ea70d3368e519f3e4ed3e"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "key": "high",
+                    "settle": [
+                        {
+                            "mirror": false,
+                            "calls": 27,
+                            "triangles": 49409
+                        }
+                    ],
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": false,
+                                "calls": 27,
+                                "triangles": 49409
+                            }
+                        ],
+                        "sha": "0989cb69f62384b1b586875d13d1a37678d831a706ba481a1b4dfc9388557b70"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": false,
+                                "calls": 27,
+                                "triangles": 49409
+                            }
+                        ],
+                        "sha": "0989cb69f62384b1b586875d13d1a37678d831a706ba481a1b4dfc9388557b70"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "key": "back",
+                    "settle": [
+                        {
+                            "mirror": true,
+                            "calls": 128,
+                            "triangles": 107982
+                        },
+                        {
+                            "mirror": false,
+                            "calls": 131,
+                            "triangles": 151682
+                        }
+                    ],
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 128,
+                                "triangles": 107982
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 131,
+                                "triangles": 151682
+                            }
+                        ],
+                        "sha": "f85a36fddeb62e854405690befbffbb63e1b37a7d0f90a7790b74cad23bd6e79"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 128,
+                                "triangles": 107982
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 131,
+                                "triangles": 151682
+                            }
+                        ],
+                        "sha": "f85a36fddeb62e854405690befbffbb63e1b37a7d0f90a7790b74cad23bd6e79"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "key": "water",
+                    "settle": [
+                        {
+                            "mirror": true,
+                            "calls": 35,
+                            "triangles": 33652
+                        },
+                        {
+                            "mirror": false,
+                            "calls": 40,
+                            "triangles": 58058
+                        }
+                    ],
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 35,
+                                "triangles": 33652
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 40,
+                                "triangles": 58058
+                            }
+                        ],
+                        "sha": "411355431e4ff1e4d645060e1a2c14a11a07635ff3393171de80b42fd59e6f96"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 35,
+                                "triangles": 33652
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 40,
+                                "triangles": 58058
+                            }
+                        ],
+                        "sha": "411355431e4ff1e4d645060e1a2c14a11a07635ff3393171de80b42fd59e6f96"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "key": "door",
+                    "settle": [
+                        {
+                            "mirror": true,
+                            "calls": 7,
+                            "triangles": 11332
+                        },
+                        {
+                            "mirror": false,
+                            "calls": 21,
+                            "triangles": 29402
+                        }
+                    ],
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 7,
+                                "triangles": 11332
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 21,
+                                "triangles": 29402
+                            }
+                        ],
+                        "sha": "15c06a65a52314f4ae5f9dfa3440b3c68ef32724f68a2b56a153b8c450c37236"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": false,
+                                "calls": 21,
+                                "triangles": 29402
+                            }
+                        ],
+                        "sha": "15c06a65a52314f4ae5f9dfa3440b3c68ef32724f68a2b56a153b8c450c37236"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "key": "tilt",
+                    "settle": [
+                        {
+                            "mirror": false,
+                            "calls": 15,
+                            "triangles": 32693
+                        }
+                    ],
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": false,
+                                "calls": 15,
+                                "triangles": 32693
+                            }
+                        ],
+                        "sha": "b8999e68dbb134392c8bf281ab37c288e9f90bb8281bcc9a7d2200333c6ae0e4"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": false,
+                                "calls": 15,
+                                "triangles": 32693
+                            }
+                        ],
+                        "sha": "b8999e68dbb134392c8bf281ab37c288e9f90bb8281bcc9a7d2200333c6ae0e4"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "key": "lintel",
+                    "settle": [
+                        {
+                            "mirror": true,
+                            "calls": 13,
+                            "triangles": 16466
+                        },
+                        {
+                            "mirror": false,
+                            "calls": 25,
+                            "triangles": 35043
+                        }
+                    ],
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 13,
+                                "triangles": 16466
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 25,
+                                "triangles": 35043
+                            }
+                        ],
+                        "sha": "16eeaa4373b1e7be7ea2656b5f9ce5bafce3e693b0cdf647adf950952260c26b"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": false,
+                                "calls": 25,
+                                "triangles": 35043
+                            }
+                        ],
+                        "sha": "16eeaa4373b1e7be7ea2656b5f9ce5bafce3e693b0cdf647adf950952260c26b"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "key": "rain",
+                    "settle": [
+                        {
+                            "mirror": true,
+                            "calls": 47,
+                            "triangles": 45780
+                        },
+                        {
+                            "mirror": false,
+                            "calls": 53,
+                            "triangles": 71477
+                        }
+                    ],
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 47,
+                                "triangles": 45780
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 53,
+                                "triangles": 71477
+                            }
+                        ],
+                        "sha": "0a287f26c5ec71f4d8a5c4ad87a4b89b372234608fc1698dd8a96d71a78d614c"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 47,
+                                "triangles": 45780
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 53,
+                                "triangles": 71477
+                            }
+                        ],
+                        "sha": "0a287f26c5ec71f4d8a5c4ad87a4b89b372234608fc1698dd8a96d71a78d614c"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "key": "east",
+                    "settle": [
+                        {
+                            "mirror": true,
+                            "calls": 6,
+                            "triangles": 3892
+                        },
+                        {
+                            "mirror": false,
+                            "calls": 13,
+                            "triangles": 14204
+                        }
+                    ],
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 6,
+                                "triangles": 3892
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 13,
+                                "triangles": 14204
+                            }
+                        ],
+                        "sha": "43925d3cca5888a5a34246b8ba0bd7fde5b7a2a7bbf2a83cda2b6f1f44802259"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": false,
+                                "calls": 13,
+                                "triangles": 14204
+                            }
+                        ],
+                        "sha": "43925d3cca5888a5a34246b8ba0bd7fde5b7a2a7bbf2a83cda2b6f1f44802259"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "key": "west",
+                    "settle": [
+                        {
+                            "mirror": true,
+                            "calls": 44,
+                            "triangles": 45647
+                        },
+                        {
+                            "mirror": false,
+                            "calls": 50,
+                            "triangles": 67774
+                        }
+                    ],
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 44,
+                                "triangles": 45647
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 50,
+                                "triangles": 67774
+                            }
+                        ],
+                        "sha": "874d9fff1e053b729ae0666ba5d136a1df129b30ffed726f2a1727c10a8e7d86"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 44,
+                                "triangles": 45647
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 50,
+                                "triangles": 67774
+                            }
+                        ],
+                        "sha": "874d9fff1e053b729ae0666ba5d136a1df129b30ffed726f2a1727c10a8e7d86"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "key": "sky",
+                    "settle": [
+                        {
+                            "mirror": true,
+                            "calls": 5,
+                            "triangles": 2856
+                        },
+                        {
+                            "mirror": false,
+                            "calls": 12,
+                            "triangles": 20406
+                        }
+                    ],
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 5,
+                                "triangles": 2856
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 12,
+                                "triangles": 20406
+                            }
+                        ],
+                        "sha": "c752098e148dc4636124e78011854a220dea1ed493db6b5f5319dc4352f5d351"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": false,
+                                "calls": 12,
+                                "triangles": 20406
+                            }
+                        ],
+                        "sha": "c752098e148dc4636124e78011854a220dea1ed493db6b5f5319dc4352f5d351"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "key": "arc",
+                    "settle": [
+                        {
+                            "mirror": true,
+                            "calls": 29,
+                            "triangles": 29306
+                        },
+                        {
+                            "mirror": false,
+                            "calls": 26,
+                            "triangles": 40732
+                        }
+                    ],
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 29,
+                                "triangles": 29306
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 26,
+                                "triangles": 40732
+                            }
+                        ],
+                        "sha": "197ac2401811ce8bafd458e0e81dd05260c5a920eed3bf13e818cd653d0d9d15"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 29,
+                                "triangles": 29306
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 26,
+                                "triangles": 40732
+                            }
+                        ],
+                        "sha": "197ac2401811ce8bafd458e0e81dd05260c5a920eed3bf13e818cd653d0d9d15"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "key": "high",
+                    "settle": [
+                        {
+                            "mirror": false,
+                            "calls": 13,
+                            "triangles": 24455
+                        }
+                    ],
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": false,
+                                "calls": 13,
+                                "triangles": 24455
+                            }
+                        ],
+                        "sha": "4470122849c5e7e3e8858aa132edbd5e3adc69daff953fbc64af8bba6f3df176"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": false,
+                                "calls": 13,
+                                "triangles": 24455
+                            }
+                        ],
+                        "sha": "4470122849c5e7e3e8858aa132edbd5e3adc69daff953fbc64af8bba6f3df176"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "key": "back",
+                    "settle": [
+                        {
+                            "mirror": true,
+                            "calls": 95,
+                            "triangles": 78976
+                        },
+                        {
+                            "mirror": false,
+                            "calls": 94,
+                            "triangles": 123300
+                        }
+                    ],
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 95,
+                                "triangles": 78976
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 94,
+                                "triangles": 123300
+                            }
+                        ],
+                        "sha": "682a8bcf26ba75ff0500caf5241fb58849cc3211bde48704d8bcc562b2e47c8d"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 95,
+                                "triangles": 78976
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 94,
+                                "triangles": 123300
+                            }
+                        ],
+                        "sha": "682a8bcf26ba75ff0500caf5241fb58849cc3211bde48704d8bcc562b2e47c8d"
+                    }
+                }
+            ]
+        },
+        "reflectedBanks": {
+            "engine": "156.0.8078.79",
+            "note": "Same-frame RGBA and PNG comparison on loopback. Two render targets, alternating water texture only. Geometry counters are renderer.info for each mirror. No frame-time claims.",
+            "views": [
+                {
+                    "size": "390x844",
+                    "label": "dock",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 122937461,
+                    "err": 0,
+                    "w": 390,
+                    "h": 844,
+                    "fresh": true,
+                    "summary": {
+                        "before": {
+                            "calls": 86,
+                            "triangles": 69056
+                        },
+                        "after": {
+                            "calls": 86,
+                            "triangles": 69056
+                        },
+                        "omitted": 0,
+                        "width": 384,
+                        "height": 384,
+                        "pass": 1
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 93,
+                        "triangles": 117258,
+                        "sha256": "94f9a0c1b0f76890cfe659f4f5fec945e6615a322ae71d473891c16aeddbca33"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 93,
+                        "triangles": 117258,
+                        "sha256": "94f9a0c1b0f76890cfe659f4f5fec945e6615a322ae71d473891c16aeddbca33"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "label": "rain",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 82133138,
+                    "err": 0,
+                    "w": 390,
+                    "h": 844,
+                    "fresh": true,
+                    "summary": {
+                        "before": {
+                            "calls": 37,
+                            "triangles": 38292
+                        },
+                        "after": {
+                            "calls": 37,
+                            "triangles": 38292
+                        },
+                        "omitted": 0,
+                        "width": 384,
+                        "height": 384,
+                        "pass": 2
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 37,
+                        "triangles": 52450,
+                        "sha256": "2d7246b0e5cdb8feb14073b072354ade039451d06d73f8a1c725022cef2d5a03"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 37,
+                        "triangles": 52450,
+                        "sha256": "2d7246b0e5cdb8feb14073b072354ade039451d06d73f8a1c725022cef2d5a03"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "label": "step",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 131661815,
+                    "err": 0,
+                    "w": 390,
+                    "h": 844,
+                    "fresh": true,
+                    "summary": {
+                        "before": {
+                            "calls": 72,
+                            "triangles": 59095
+                        },
+                        "after": {
+                            "calls": 72,
+                            "triangles": 59095
+                        },
+                        "omitted": 0,
+                        "width": 384,
+                        "height": 384,
+                        "pass": 3
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 76,
+                        "triangles": 106661,
+                        "sha256": "f7f050596884b5c86560787e40d4779acbed82033bc2ece0ac070969d80dac26"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 76,
+                        "triangles": 106661,
+                        "sha256": "f7f050596884b5c86560787e40d4779acbed82033bc2ece0ac070969d80dac26"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "label": "shift",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 131406955,
+                    "err": 0,
+                    "w": 390,
+                    "h": 844,
+                    "fresh": false,
+                    "summary": {
+                        "before": {
+                            "calls": 72,
+                            "triangles": 59095
+                        },
+                        "after": {
+                            "calls": 72,
+                            "triangles": 59095
+                        },
+                        "omitted": 0,
+                        "width": 384,
+                        "height": 384,
+                        "pass": 3
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 76,
+                        "triangles": 106661,
+                        "sha256": "8fc955bb9a19012c199d2ac1858a320c2df01f5aa415ad0be31438a0127ac2b9"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 76,
+                        "triangles": 106661,
+                        "sha256": "8fc955bb9a19012c199d2ac1858a320c2df01f5aa415ad0be31438a0127ac2b9"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "label": "run",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 43294618,
+                    "err": 0,
+                    "w": 304,
+                    "h": 658,
+                    "fresh": true,
+                    "summary": {
+                        "before": {
+                            "calls": 38,
+                            "triangles": 44627
+                        },
+                        "after": {
+                            "calls": 38,
+                            "triangles": 44627
+                        },
+                        "omitted": 0,
+                        "width": 202,
+                        "height": 202,
+                        "pass": 4
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 42,
+                        "triangles": 52575,
+                        "sha256": "74f059f7ed3775eceb3c0610395f9e1c7576c2ba0be708fe5e8579304f0da4cd"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 42,
+                        "triangles": 52575,
+                        "sha256": "74f059f7ed3775eceb3c0610395f9e1c7576c2ba0be708fe5e8579304f0da4cd"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "label": "turn",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 43657887,
+                    "err": 0,
+                    "w": 304,
+                    "h": 658,
+                    "fresh": false,
+                    "summary": {
+                        "before": {
+                            "calls": 38,
+                            "triangles": 44627
+                        },
+                        "after": {
+                            "calls": 38,
+                            "triangles": 44627
+                        },
+                        "omitted": 0,
+                        "width": 202,
+                        "height": 202,
+                        "pass": 4
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 46,
+                        "triangles": 52743,
+                        "sha256": "8c72ef979057a2d80b1aaaae79c36b96eb4c09ad98a568a9bfd06ebd6f13f5f6"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 46,
+                        "triangles": 52743,
+                        "sha256": "8c72ef979057a2d80b1aaaae79c36b96eb4c09ad98a568a9bfd06ebd6f13f5f6"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "label": "follow",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 19397939,
+                    "err": 0,
+                    "w": 195,
+                    "h": 422,
+                    "fresh": false,
+                    "summary": {
+                        "before": {
+                            "calls": 38,
+                            "triangles": 44627
+                        },
+                        "after": {
+                            "calls": 38,
+                            "triangles": 44627
+                        },
+                        "omitted": 0,
+                        "width": 202,
+                        "height": 202,
+                        "pass": 4
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 47,
+                        "triangles": 58977,
+                        "sha256": "3619a22c1c451b907248f71c07a4b796e97b793d7254c42706b26219a4f1a388"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 47,
+                        "triangles": 58977,
+                        "sha256": "3619a22c1c451b907248f71c07a4b796e97b793d7254c42706b26219a4f1a388"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "label": "rush",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 19974069,
+                    "err": 0,
+                    "w": 195,
+                    "h": 422,
+                    "fresh": false,
+                    "summary": {
+                        "before": {
+                            "calls": 38,
+                            "triangles": 44627
+                        },
+                        "after": {
+                            "calls": 38,
+                            "triangles": 44627
+                        },
+                        "omitted": 0,
+                        "width": 202,
+                        "height": 202,
+                        "pass": 4
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 51,
+                        "triangles": 64976,
+                        "sha256": "6af681fb277799f13a84c1fd0a9943bf539535968a1f65e980d3893033a9729c"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 51,
+                        "triangles": 64976,
+                        "sha256": "6af681fb277799f13a84c1fd0a9943bf539535968a1f65e980d3893033a9729c"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "label": "porch",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 54860715,
+                    "err": 0,
+                    "w": 390,
+                    "h": 844,
+                    "fresh": true,
+                    "summary": {
+                        "before": {
+                            "calls": 36,
+                            "triangles": 40736
+                        },
+                        "after": {
+                            "calls": 36,
+                            "triangles": 40736
+                        },
+                        "omitted": 0,
+                        "width": 384,
+                        "height": 384,
+                        "pass": 5
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 38,
+                        "triangles": 52402,
+                        "sha256": "7acfc8b6b2072b935898d35f92007b9da7cf152c3b90019ece6bd8fe435ecf5e"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 38,
+                        "triangles": 52402,
+                        "sha256": "7acfc8b6b2072b935898d35f92007b9da7cf152c3b90019ece6bd8fe435ecf5e"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "label": "east",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 63640882,
+                    "err": 0,
+                    "w": 390,
+                    "h": 844,
+                    "fresh": true,
+                    "summary": {
+                        "before": {
+                            "calls": 40,
+                            "triangles": 40157
+                        },
+                        "after": {
+                            "calls": 40,
+                            "triangles": 40157
+                        },
+                        "omitted": 0,
+                        "width": 384,
+                        "height": 384,
+                        "pass": 6
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 41,
+                        "triangles": 56871,
+                        "sha256": "139549114c96d98cfa2805384fa723c4c0c6f84f0e0ba14d05cfc7acf45ded3b"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 41,
+                        "triangles": 56871,
+                        "sha256": "139549114c96d98cfa2805384fa723c4c0c6f84f0e0ba14d05cfc7acf45ded3b"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "label": "shallow",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 79235389,
+                    "err": 0,
+                    "w": 390,
+                    "h": 844,
+                    "fresh": true,
+                    "summary": {
+                        "before": {
+                            "calls": 22,
+                            "triangles": 27477
+                        },
+                        "after": {
+                            "calls": 20,
+                            "triangles": 22495
+                        },
+                        "omitted": 1,
+                        "width": 384,
+                        "height": 384,
+                        "pass": 7
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 24,
+                        "triangles": 31689,
+                        "sha256": "dadf2685f042b28f815f5af92010f3925c03bf194b803e92d66950cf4e1d2c32"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 24,
+                        "triangles": 31689,
+                        "sha256": "dadf2685f042b28f815f5af92010f3925c03bf194b803e92d66950cf4e1d2c32"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "label": "wide",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 50499233,
+                    "err": 0,
+                    "w": 304,
+                    "h": 658,
+                    "fresh": true,
+                    "summary": {
+                        "before": {
+                            "calls": 39,
+                            "triangles": 37238
+                        },
+                        "after": {
+                            "calls": 39,
+                            "triangles": 37238
+                        },
+                        "omitted": 0,
+                        "width": 202,
+                        "height": 202,
+                        "pass": 8
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 38,
+                        "triangles": 37781,
+                        "sha256": "0b76ce5cac51d31e0c61cd6abfabadcc42bed768c61cc40bc4f9e04ef74fdc26"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 38,
+                        "triangles": 37781,
+                        "sha256": "0b76ce5cac51d31e0c61cd6abfabadcc42bed768c61cc40bc4f9e04ef74fdc26"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "label": "west-rain",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 99472645,
+                    "err": 0,
+                    "w": 390,
+                    "h": 844,
+                    "fresh": true,
+                    "summary": {
+                        "before": {
+                            "calls": 55,
+                            "triangles": 55215
+                        },
+                        "after": {
+                            "calls": 51,
+                            "triangles": 44293
+                        },
+                        "omitted": 2,
+                        "width": 384,
+                        "height": 384,
+                        "pass": 9
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 58,
+                        "triangles": 115353,
+                        "sha256": "361533ccdfb7f3e5a431e55aac0c4f87a8ee50ae289b822909c5ea8209991282"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 58,
+                        "triangles": 115353,
+                        "sha256": "361533ccdfb7f3e5a431e55aac0c4f87a8ee50ae289b822909c5ea8209991282"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "label": "west-slow",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 99404193,
+                    "err": 0,
+                    "w": 390,
+                    "h": 844,
+                    "fresh": false,
+                    "summary": {
+                        "before": {
+                            "calls": 55,
+                            "triangles": 55215
+                        },
+                        "after": {
+                            "calls": 51,
+                            "triangles": 44293
+                        },
+                        "omitted": 2,
+                        "width": 384,
+                        "height": 384,
+                        "pass": 9
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 59,
+                        "triangles": 115611,
+                        "sha256": "e7890ec42391683880c6d392a506a8713ed959294356021e6d60969ea7f2203b"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 59,
+                        "triangles": 115611,
+                        "sha256": "e7890ec42391683880c6d392a506a8713ed959294356021e6d60969ea7f2203b"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "label": "turn-back",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 86553233,
+                    "err": 0,
+                    "w": 390,
+                    "h": 844,
+                    "fresh": true,
+                    "summary": {
+                        "before": {
+                            "calls": 50,
+                            "triangles": 45534
+                        },
+                        "after": {
+                            "calls": 50,
+                            "triangles": 45534
+                        },
+                        "omitted": 0,
+                        "width": 384,
+                        "height": 384,
+                        "pass": 10
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 52,
+                        "triangles": 92697,
+                        "sha256": "6fcfddcdc84093910643cd11218822f053d4b150a975d95fdb32567f8851fc9b"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 52,
+                        "triangles": 92697,
+                        "sha256": "6fcfddcdc84093910643cd11218822f053d4b150a975d95fdb32567f8851fc9b"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "label": "east-run",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 79795992,
+                    "err": 0,
+                    "w": 390,
+                    "h": 844,
+                    "fresh": true,
+                    "summary": {
+                        "before": {
+                            "calls": 24,
+                            "triangles": 18570
+                        },
+                        "after": {
+                            "calls": 20,
+                            "triangles": 13882
+                        },
+                        "omitted": 2,
+                        "width": 202,
+                        "height": 202,
+                        "pass": 11
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 25,
+                        "triangles": 27866,
+                        "sha256": "07748caf15bf564d02946d33215418addeebb66f895fa1050eb8926961c3cae0"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 25,
+                        "triangles": 27866,
+                        "sha256": "07748caf15bf564d02946d33215418addeebb66f895fa1050eb8926961c3cae0"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "label": "water-lane",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 65147394,
+                    "err": 0,
+                    "w": 390,
+                    "h": 844,
+                    "fresh": true,
+                    "summary": {
+                        "before": {
+                            "calls": 53,
+                            "triangles": 57939
+                        },
+                        "after": {
+                            "calls": 48,
+                            "triangles": 46989
+                        },
+                        "omitted": 3,
+                        "width": 384,
+                        "height": 384,
+                        "pass": 12
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 57,
+                        "triangles": 115179,
+                        "sha256": "a78682d9f3a142615e72c23aa5340373a74eb59baf563e5e4b9585fe1154d270"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 57,
+                        "triangles": 115179,
+                        "sha256": "a78682d9f3a142615e72c23aa5340373a74eb59baf563e5e4b9585fe1154d270"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "label": "near-bridge",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 68469187,
+                    "err": 0,
+                    "w": 390,
+                    "h": 844,
+                    "fresh": true,
+                    "summary": {
+                        "before": {
+                            "calls": 38,
+                            "triangles": 33021
+                        },
+                        "after": {
+                            "calls": 36,
+                            "triangles": 31345
+                        },
+                        "omitted": 1,
+                        "width": 384,
+                        "height": 384,
+                        "pass": 13
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 44,
+                        "triangles": 52537,
+                        "sha256": "ccaf9008915e0148d16655878fe9a260a1ac20f2b03a85dcaad5624dd12ef339"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 44,
+                        "triangles": 52537,
+                        "sha256": "ccaf9008915e0148d16655878fe9a260a1ac20f2b03a85dcaad5624dd12ef339"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "label": "high-bank",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 41988408,
+                    "err": 0,
+                    "w": 304,
+                    "h": 658,
+                    "fresh": false,
+                    "summary": {
+                        "before": {
+                            "calls": 38,
+                            "triangles": 33021
+                        },
+                        "after": {
+                            "calls": 36,
+                            "triangles": 31345
+                        },
+                        "omitted": 1,
+                        "width": 384,
+                        "height": 384,
+                        "pass": 13
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 48,
+                        "triangles": 44790,
+                        "sha256": "6fff6b0a075547eb0606a9cd8afa7d927f741c70bf0c71f4e245c2222d8227b0"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 48,
+                        "triangles": 44790,
+                        "sha256": "6fff6b0a075547eb0606a9cd8afa7d927f741c70bf0c71f4e245c2222d8227b0"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "label": "oar",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 76260731,
+                    "err": 0,
+                    "w": 390,
+                    "h": 844,
+                    "fresh": true,
+                    "summary": {
+                        "before": {
+                            "calls": 54,
+                            "triangles": 63909
+                        },
+                        "after": {
+                            "calls": 54,
+                            "triangles": 63909
+                        },
+                        "omitted": 0,
+                        "width": 384,
+                        "height": 384,
+                        "pass": 14
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 58,
+                        "triangles": 96535,
+                        "sha256": "ed1534603b4f72e6a84e6aa78042ac35aa5100c6317b6062c0c5b9cfa8ac7d70"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 58,
+                        "triangles": 96535,
+                        "sha256": "ed1534603b4f72e6a84e6aa78042ac35aa5100c6317b6062c0c5b9cfa8ac7d70"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "label": "arch",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 45881681,
+                    "err": 0,
+                    "w": 304,
+                    "h": 658,
+                    "fresh": true,
+                    "summary": {
+                        "before": {
+                            "calls": 54,
+                            "triangles": 59131
+                        },
+                        "after": {
+                            "calls": 54,
+                            "triangles": 59131
+                        },
+                        "omitted": 0,
+                        "width": 202,
+                        "height": 202,
+                        "pass": 15
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 58,
+                        "triangles": 60792,
+                        "sha256": "f843ee2becdb08f86d18e854e37cc40cd3ce2b7dfac62ff3ed9f394133612e1a"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 58,
+                        "triangles": 60792,
+                        "sha256": "f843ee2becdb08f86d18e854e37cc40cd3ce2b7dfac62ff3ed9f394133612e1a"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "label": "final",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 77302205,
+                    "err": 0,
+                    "w": 390,
+                    "h": 844,
+                    "fresh": true,
+                    "summary": {
+                        "before": {
+                            "calls": 54,
+                            "triangles": 90664
+                        },
+                        "after": {
+                            "calls": 54,
+                            "triangles": 90664
+                        },
+                        "omitted": 0,
+                        "width": 384,
+                        "height": 384,
+                        "pass": 16
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 58,
+                        "triangles": 100875,
+                        "sha256": "51e121cf96d88dc5136d145dc6a5b06ce111ad6d251979cb277c46e0b63539e0"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 58,
+                        "triangles": 100875,
+                        "sha256": "51e121cf96d88dc5136d145dc6a5b06ce111ad6d251979cb277c46e0b63539e0"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "label": "dock",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 300390992,
+                    "err": 0,
+                    "w": 1280,
+                    "h": 800,
+                    "fresh": true,
+                    "summary": {
+                        "before": {
+                            "calls": 140,
+                            "triangles": 96238
+                        },
+                        "after": {
+                            "calls": 140,
+                            "triangles": 96238
+                        },
+                        "omitted": 0,
+                        "width": 704,
+                        "height": 416,
+                        "pass": 1
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 150,
+                        "triangles": 167230,
+                        "sha256": "93918971ff22d5e7497b465b51a77074dca7bf61ac56342e0d555b57c6fd280e"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 150,
+                        "triangles": 167230,
+                        "sha256": "93918971ff22d5e7497b465b51a77074dca7bf61ac56342e0d555b57c6fd280e"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "label": "rain",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 226586086,
+                    "err": 0,
+                    "w": 1280,
+                    "h": 800,
+                    "fresh": true,
+                    "summary": {
+                        "before": {
+                            "calls": 69,
+                            "triangles": 92261
+                        },
+                        "after": {
+                            "calls": 69,
+                            "triangles": 92261
+                        },
+                        "omitted": 0,
+                        "width": 704,
+                        "height": 416,
+                        "pass": 2
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 69,
+                        "triangles": 108844,
+                        "sha256": "e3dbb7a40f11cc4ea0bd4e56984830f2a2c06b3b1774e1c1875b94045003e970"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 69,
+                        "triangles": 108844,
+                        "sha256": "e3dbb7a40f11cc4ea0bd4e56984830f2a2c06b3b1774e1c1875b94045003e970"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "label": "step",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 360115624,
+                    "err": 0,
+                    "w": 1280,
+                    "h": 800,
+                    "fresh": true,
+                    "summary": {
+                        "before": {
+                            "calls": 133,
+                            "triangles": 107490
+                        },
+                        "after": {
+                            "calls": 133,
+                            "triangles": 107490
+                        },
+                        "omitted": 0,
+                        "width": 704,
+                        "height": 416,
+                        "pass": 3
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 139,
+                        "triangles": 174399,
+                        "sha256": "cfd78ff1313f3da75b82bd24e6527b4b8b04e6f83fc081c5a09d1bcf48fb7c24"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 139,
+                        "triangles": 174399,
+                        "sha256": "cfd78ff1313f3da75b82bd24e6527b4b8b04e6f83fc081c5a09d1bcf48fb7c24"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "label": "shift",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 360361052,
+                    "err": 0,
+                    "w": 1280,
+                    "h": 800,
+                    "fresh": false,
+                    "summary": {
+                        "before": {
+                            "calls": 133,
+                            "triangles": 107490
+                        },
+                        "after": {
+                            "calls": 133,
+                            "triangles": 107490
+                        },
+                        "omitted": 0,
+                        "width": 704,
+                        "height": 416,
+                        "pass": 3
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 139,
+                        "triangles": 174399,
+                        "sha256": "e471c31fb298a387a80f3a6a448993004cad2716d95b9bfcdc6f7335a8250a12"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 139,
+                        "triangles": 174399,
+                        "sha256": "e471c31fb298a387a80f3a6a448993004cad2716d95b9bfcdc6f7335a8250a12"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "label": "run",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 140102628,
+                    "err": 0,
+                    "w": 998,
+                    "h": 624,
+                    "fresh": true,
+                    "summary": {
+                        "before": {
+                            "calls": 67,
+                            "triangles": 69067
+                        },
+                        "after": {
+                            "calls": 67,
+                            "triangles": 69067
+                        },
+                        "omitted": 0,
+                        "width": 312,
+                        "height": 202,
+                        "pass": 4
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 68,
+                        "triangles": 77458,
+                        "sha256": "94f012e975fe79548ae60c2a114f833eeea0aced5929dadc25025c51a538ee2a"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 68,
+                        "triangles": 77458,
+                        "sha256": "94f012e975fe79548ae60c2a114f833eeea0aced5929dadc25025c51a538ee2a"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "label": "turn",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 139326422,
+                    "err": 0,
+                    "w": 998,
+                    "h": 624,
+                    "fresh": false,
+                    "summary": {
+                        "before": {
+                            "calls": 67,
+                            "triangles": 69067
+                        },
+                        "after": {
+                            "calls": 67,
+                            "triangles": 69067
+                        },
+                        "omitted": 0,
+                        "width": 312,
+                        "height": 202,
+                        "pass": 4
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 68,
+                        "triangles": 74443,
+                        "sha256": "f77962204f2bae4e063034411055c8aae57496bb91fc1270f122411ed6ba724c"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 68,
+                        "triangles": 74443,
+                        "sha256": "f77962204f2bae4e063034411055c8aae57496bb91fc1270f122411ed6ba724c"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "label": "follow",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 44360113,
+                    "err": 0,
+                    "w": 567,
+                    "h": 354,
+                    "fresh": false,
+                    "summary": {
+                        "before": {
+                            "calls": 67,
+                            "triangles": 69067
+                        },
+                        "after": {
+                            "calls": 67,
+                            "triangles": 69067
+                        },
+                        "omitted": 0,
+                        "width": 312,
+                        "height": 202,
+                        "pass": 4
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 70,
+                        "triangles": 75868,
+                        "sha256": "7640815ce7872892f29b22eedb17e367c47d98cb9326fce5dc99aa0b50eee55f"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 70,
+                        "triangles": 75868,
+                        "sha256": "7640815ce7872892f29b22eedb17e367c47d98cb9326fce5dc99aa0b50eee55f"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "label": "rush",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 43809690,
+                    "err": 0,
+                    "w": 567,
+                    "h": 354,
+                    "fresh": false,
+                    "summary": {
+                        "before": {
+                            "calls": 67,
+                            "triangles": 69067
+                        },
+                        "after": {
+                            "calls": 67,
+                            "triangles": 69067
+                        },
+                        "omitted": 0,
+                        "width": 312,
+                        "height": 202,
+                        "pass": 4
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 71,
+                        "triangles": 77634,
+                        "sha256": "bf39f6e4efb76eee481c247367ca7580059c1cb0daf07468c3dc2866215eaea7"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 71,
+                        "triangles": 77634,
+                        "sha256": "bf39f6e4efb76eee481c247367ca7580059c1cb0daf07468c3dc2866215eaea7"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "label": "porch",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 176009809,
+                    "err": 0,
+                    "w": 1280,
+                    "h": 800,
+                    "fresh": true,
+                    "summary": {
+                        "before": {
+                            "calls": 83,
+                            "triangles": 80137
+                        },
+                        "after": {
+                            "calls": 83,
+                            "triangles": 80137
+                        },
+                        "omitted": 0,
+                        "width": 704,
+                        "height": 416,
+                        "pass": 5
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 94,
+                        "triangles": 135895,
+                        "sha256": "f997644a5d48ac2efd81ca18fb25121c1a4a1b899483dbf10f5b21f1a1947c41"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 94,
+                        "triangles": 135895,
+                        "sha256": "f997644a5d48ac2efd81ca18fb25121c1a4a1b899483dbf10f5b21f1a1947c41"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "label": "east",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 232991603,
+                    "err": 0,
+                    "w": 1280,
+                    "h": 800,
+                    "fresh": true,
+                    "summary": {
+                        "before": {
+                            "calls": 71,
+                            "triangles": 58641
+                        },
+                        "after": {
+                            "calls": 71,
+                            "triangles": 58641
+                        },
+                        "omitted": 0,
+                        "width": 704,
+                        "height": 416,
+                        "pass": 6
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 71,
+                        "triangles": 85004,
+                        "sha256": "0e67936951fa25b58f42aa61c2cc1cad4cd38bf9e515952b7fe6aa330289e391"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 71,
+                        "triangles": 85004,
+                        "sha256": "0e67936951fa25b58f42aa61c2cc1cad4cd38bf9e515952b7fe6aa330289e391"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "label": "shallow",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 276076809,
+                    "err": 0,
+                    "w": 1280,
+                    "h": 800,
+                    "fresh": true,
+                    "summary": {
+                        "before": {
+                            "calls": 36,
+                            "triangles": 38431
+                        },
+                        "after": {
+                            "calls": 36,
+                            "triangles": 38431
+                        },
+                        "omitted": 0,
+                        "width": 704,
+                        "height": 416,
+                        "pass": 7
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 42,
+                        "triangles": 54535,
+                        "sha256": "6119b43cd54f65adfcaa90c3df9937ee1084a7cbbdd2deac5f859eb6566a473b"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 42,
+                        "triangles": 54535,
+                        "sha256": "6119b43cd54f65adfcaa90c3df9937ee1084a7cbbdd2deac5f859eb6566a473b"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "label": "wide",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 162765292,
+                    "err": 0,
+                    "w": 998,
+                    "h": 624,
+                    "fresh": true,
+                    "summary": {
+                        "before": {
+                            "calls": 59,
+                            "triangles": 51296
+                        },
+                        "after": {
+                            "calls": 59,
+                            "triangles": 51296
+                        },
+                        "omitted": 0,
+                        "width": 312,
+                        "height": 202,
+                        "pass": 8
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 58,
+                        "triangles": 55266,
+                        "sha256": "08a59880e3dac9ec61dfe257998e4e7d3358ff702443d7793749ff13c5a23630"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 58,
+                        "triangles": 55266,
+                        "sha256": "08a59880e3dac9ec61dfe257998e4e7d3358ff702443d7793749ff13c5a23630"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "label": "west-rain",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 272453666,
+                    "err": 0,
+                    "w": 1280,
+                    "h": 800,
+                    "fresh": true,
+                    "summary": {
+                        "before": {
+                            "calls": 84,
+                            "triangles": 72919
+                        },
+                        "after": {
+                            "calls": 84,
+                            "triangles": 72919
+                        },
+                        "omitted": 0,
+                        "width": 704,
+                        "height": 416,
+                        "pass": 9
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 90,
+                        "triangles": 136496,
+                        "sha256": "7a1f749890941963383b6ef11045f64cf13d429dd17ebe56a3edba2f0ecf8d04"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 90,
+                        "triangles": 136496,
+                        "sha256": "7a1f749890941963383b6ef11045f64cf13d429dd17ebe56a3edba2f0ecf8d04"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "label": "west-slow",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 272456306,
+                    "err": 0,
+                    "w": 1280,
+                    "h": 800,
+                    "fresh": false,
+                    "summary": {
+                        "before": {
+                            "calls": 84,
+                            "triangles": 72919
+                        },
+                        "after": {
+                            "calls": 84,
+                            "triangles": 72919
+                        },
+                        "omitted": 0,
+                        "width": 704,
+                        "height": 416,
+                        "pass": 9
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 90,
+                        "triangles": 136496,
+                        "sha256": "cd80aabae99d1365768b556a6ce282fd74a6f4f3d42c44ab2ad0f2b1437a9278"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 90,
+                        "triangles": 136496,
+                        "sha256": "cd80aabae99d1365768b556a6ce282fd74a6f4f3d42c44ab2ad0f2b1437a9278"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "label": "turn-back",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 274198144,
+                    "err": 0,
+                    "w": 1280,
+                    "h": 800,
+                    "fresh": true,
+                    "summary": {
+                        "before": {
+                            "calls": 93,
+                            "triangles": 83107
+                        },
+                        "after": {
+                            "calls": 93,
+                            "triangles": 83107
+                        },
+                        "omitted": 0,
+                        "width": 704,
+                        "height": 416,
+                        "pass": 10
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 94,
+                        "triangles": 106765,
+                        "sha256": "b8adb66106c8f5e1830dbcdf22a7cef8fbb66b37373d12930e9e96b74815e0b1"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 94,
+                        "triangles": 106765,
+                        "sha256": "b8adb66106c8f5e1830dbcdf22a7cef8fbb66b37373d12930e9e96b74815e0b1"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "label": "east-run",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 222940803,
+                    "err": 0,
+                    "w": 1280,
+                    "h": 800,
+                    "fresh": true,
+                    "summary": {
+                        "before": {
+                            "calls": 30,
+                            "triangles": 25575
+                        },
+                        "after": {
+                            "calls": 29,
+                            "triangles": 25527
+                        },
+                        "omitted": 1,
+                        "width": 312,
+                        "height": 202,
+                        "pass": 11
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 33,
+                        "triangles": 34875,
+                        "sha256": "1feb16882e3ef97bda17dc9dfdcb48c8d54ee1873d58064304b20bafd9f5c429"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 33,
+                        "triangles": 34875,
+                        "sha256": "1feb16882e3ef97bda17dc9dfdcb48c8d54ee1873d58064304b20bafd9f5c429"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "label": "water-lane",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 201627302,
+                    "err": 0,
+                    "w": 1280,
+                    "h": 800,
+                    "fresh": true,
+                    "summary": {
+                        "before": {
+                            "calls": 87,
+                            "triangles": 82937
+                        },
+                        "after": {
+                            "calls": 85,
+                            "triangles": 81257
+                        },
+                        "omitted": 1,
+                        "width": 704,
+                        "height": 416,
+                        "pass": 12
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 89,
+                        "triangles": 143623,
+                        "sha256": "abc7ef04d12a91af7a59f0a9028d7555ab72f9c72fc9c69dda3111c32f016919"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 89,
+                        "triangles": 143623,
+                        "sha256": "abc7ef04d12a91af7a59f0a9028d7555ab72f9c72fc9c69dda3111c32f016919"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "label": "near-bridge",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 256801641,
+                    "err": 0,
+                    "w": 1280,
+                    "h": 800,
+                    "fresh": true,
+                    "summary": {
+                        "before": {
+                            "calls": 54,
+                            "triangles": 51840
+                        },
+                        "after": {
+                            "calls": 54,
+                            "triangles": 51840
+                        },
+                        "omitted": 0,
+                        "width": 704,
+                        "height": 416,
+                        "pass": 13
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 63,
+                        "triangles": 79424,
+                        "sha256": "4eeb0b77b68803e0651b90f258aa61c8db637858da4f6a5770da6cf04b0c5333"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 63,
+                        "triangles": 79424,
+                        "sha256": "4eeb0b77b68803e0651b90f258aa61c8db637858da4f6a5770da6cf04b0c5333"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "label": "high-bank",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 146766452,
+                    "err": 0,
+                    "w": 998,
+                    "h": 624,
+                    "fresh": true,
+                    "summary": {
+                        "before": {
+                            "calls": 74,
+                            "triangles": 53269
+                        },
+                        "after": {
+                            "calls": 74,
+                            "triangles": 53269
+                        },
+                        "omitted": 0,
+                        "width": 312,
+                        "height": 202,
+                        "pass": 14
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 78,
+                        "triangles": 66645,
+                        "sha256": "c7e7f5d5fae511f587f2db4da2802e4678be145977f3987b5045ee1d690dd7f5"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 78,
+                        "triangles": 66645,
+                        "sha256": "c7e7f5d5fae511f587f2db4da2802e4678be145977f3987b5045ee1d690dd7f5"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "label": "oar",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 169448113,
+                    "err": 0,
+                    "w": 1280,
+                    "h": 800,
+                    "fresh": true,
+                    "summary": {
+                        "before": {
+                            "calls": 96,
+                            "triangles": 83682
+                        },
+                        "after": {
+                            "calls": 96,
+                            "triangles": 83682
+                        },
+                        "omitted": 0,
+                        "width": 704,
+                        "height": 416,
+                        "pass": 15
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 100,
+                        "triangles": 135546,
+                        "sha256": "dcbdce1308fd64052d0d72747dc33331666283c36f299f44f87c145cc222d7c7"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 100,
+                        "triangles": 135546,
+                        "sha256": "dcbdce1308fd64052d0d72747dc33331666283c36f299f44f87c145cc222d7c7"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "label": "arch",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 102034299,
+                    "err": 0,
+                    "w": 998,
+                    "h": 624,
+                    "fresh": true,
+                    "summary": {
+                        "before": {
+                            "calls": 96,
+                            "triangles": 72550
+                        },
+                        "after": {
+                            "calls": 96,
+                            "triangles": 72550
+                        },
+                        "omitted": 0,
+                        "width": 312,
+                        "height": 202,
+                        "pass": 16
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 100,
+                        "triangles": 84150,
+                        "sha256": "8751b66416cf2683e75aaddcc846510f42bcabe7d8da7c39be49ca9d376049a6"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 100,
+                        "triangles": 84150,
+                        "sha256": "8751b66416cf2683e75aaddcc846510f42bcabe7d8da7c39be49ca9d376049a6"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "label": "final",
+                    "changed": 0,
+                    "max": 0,
+                    "light": 171478273,
+                    "err": 0,
+                    "w": 1280,
+                    "h": 800,
+                    "fresh": true,
+                    "summary": {
+                        "before": {
+                            "calls": 96,
+                            "triangles": 114031
+                        },
+                        "after": {
+                            "calls": 96,
+                            "triangles": 114031
+                        },
+                        "omitted": 0,
+                        "width": 704,
+                        "height": 416,
+                        "pass": 17
+                    },
+                    "old": {
+                        "raw": null,
+                        "calls": 100,
+                        "triangles": 143214,
+                        "sha256": "6fd6c68c0f4216423cd4376270e5df2a3a4e9625d08cafc8db163365f155acf8"
+                    },
+                    "live": {
+                        "raw": null,
+                        "calls": 100,
+                        "triangles": 143214,
+                        "sha256": "6fd6c68c0f4216423cd4376270e5df2a3a4e9625d08cafc8db163365f155acf8"
+                    }
+                }
+            ]
+        },
+        "unsettledDiagnostic": {
+            "engine": "156.0.8078.79",
+            "rows": [
+                {
+                    "size": "390x844",
+                    "key": "water",
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 35,
+                                "triangles": 33652
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 40,
+                                "triangles": 58058
+                            }
+                        ],
+                        "sha": "411355431e4ff1e4d645060e1a2c14a11a07635ff3393171de80b42fd59e6f96"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 35,
+                                "triangles": 33652
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 40,
+                                "triangles": 58058
+                            }
+                        ],
+                        "sha": "411355431e4ff1e4d645060e1a2c14a11a07635ff3393171de80b42fd59e6f96"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "key": "door",
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 7,
+                                "triangles": 11332
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 21,
+                                "triangles": 29402
+                            }
+                        ],
+                        "sha": "15c06a65a52314f4ae5f9dfa3440b3c68ef32724f68a2b56a153b8c450c37236"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": false,
+                                "calls": 21,
+                                "triangles": 29402
+                            }
+                        ],
+                        "sha": "15c06a65a52314f4ae5f9dfa3440b3c68ef32724f68a2b56a153b8c450c37236"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "key": "tilt",
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": false,
+                                "calls": 15,
+                                "triangles": 32693
+                            }
+                        ],
+                        "sha": "b8999e68dbb134392c8bf281ab37c288e9f90bb8281bcc9a7d2200333c6ae0e4"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": false,
+                                "calls": 15,
+                                "triangles": 32693
+                            }
+                        ],
+                        "sha": "b8999e68dbb134392c8bf281ab37c288e9f90bb8281bcc9a7d2200333c6ae0e4"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "key": "lintel",
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 13,
+                                "triangles": 16466
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 25,
+                                "triangles": 35043
+                            }
+                        ],
+                        "sha": "16eeaa4373b1e7be7ea2656b5f9ce5bafce3e693b0cdf647adf950952260c26b"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": false,
+                                "calls": 25,
+                                "triangles": 35043
+                            }
+                        ],
+                        "sha": "16eeaa4373b1e7be7ea2656b5f9ce5bafce3e693b0cdf647adf950952260c26b"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "key": "rain",
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 47,
+                                "triangles": 45780
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 53,
+                                "triangles": 71477
+                            }
+                        ],
+                        "sha": "0a287f26c5ec71f4d8a5c4ad87a4b89b372234608fc1698dd8a96d71a78d614c"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 47,
+                                "triangles": 45780
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 53,
+                                "triangles": 71477
+                            }
+                        ],
+                        "sha": "0a287f26c5ec71f4d8a5c4ad87a4b89b372234608fc1698dd8a96d71a78d614c"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "key": "east",
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 6,
+                                "triangles": 3892
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 13,
+                                "triangles": 14204
+                            }
+                        ],
+                        "sha": "43925d3cca5888a5a34246b8ba0bd7fde5b7a2a7bbf2a83cda2b6f1f44802259"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": false,
+                                "calls": 13,
+                                "triangles": 14204
+                            }
+                        ],
+                        "sha": "43925d3cca5888a5a34246b8ba0bd7fde5b7a2a7bbf2a83cda2b6f1f44802259"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "key": "west",
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 44,
+                                "triangles": 45647
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 50,
+                                "triangles": 67774
+                            }
+                        ],
+                        "sha": "874d9fff1e053b729ae0666ba5d136a1df129b30ffed726f2a1727c10a8e7d86"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 44,
+                                "triangles": 45647
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 50,
+                                "triangles": 67774
+                            }
+                        ],
+                        "sha": "874d9fff1e053b729ae0666ba5d136a1df129b30ffed726f2a1727c10a8e7d86"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "key": "sky",
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 5,
+                                "triangles": 2856
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 12,
+                                "triangles": 20406
+                            }
+                        ],
+                        "sha": "c752098e148dc4636124e78011854a220dea1ed493db6b5f5319dc4352f5d351"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": false,
+                                "calls": 12,
+                                "triangles": 20406
+                            }
+                        ],
+                        "sha": "c752098e148dc4636124e78011854a220dea1ed493db6b5f5319dc4352f5d351"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "key": "arc",
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 29,
+                                "triangles": 29306
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 26,
+                                "triangles": 40732
+                            }
+                        ],
+                        "sha": "197ac2401811ce8bafd458e0e81dd05260c5a920eed3bf13e818cd653d0d9d15"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 29,
+                                "triangles": 29306
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 26,
+                                "triangles": 40732
+                            }
+                        ],
+                        "sha": "197ac2401811ce8bafd458e0e81dd05260c5a920eed3bf13e818cd653d0d9d15"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "key": "high",
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": false,
+                                "calls": 13,
+                                "triangles": 24455
+                            }
+                        ],
+                        "sha": "4470122849c5e7e3e8858aa132edbd5e3adc69daff953fbc64af8bba6f3df176"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": false,
+                                "calls": 13,
+                                "triangles": 24455
+                            }
+                        ],
+                        "sha": "4470122849c5e7e3e8858aa132edbd5e3adc69daff953fbc64af8bba6f3df176"
+                    }
+                },
+                {
+                    "size": "390x844",
+                    "key": "back",
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 95,
+                                "triangles": 78976
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 94,
+                                "triangles": 123300
+                            }
+                        ],
+                        "sha": "682a8bcf26ba75ff0500caf5241fb58849cc3211bde48704d8bcc562b2e47c8d"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 95,
+                                "triangles": 78976
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 94,
+                                "triangles": 123300
+                            }
+                        ],
+                        "sha": "682a8bcf26ba75ff0500caf5241fb58849cc3211bde48704d8bcc562b2e47c8d"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "key": "water",
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 72,
+                                "triangles": 58570
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 75,
+                                "triangles": 94474
+                            }
+                        ],
+                        "sha": "899cb03c366896add5d1c56a5ddb4121079d0fc26070230c6cf6f1236993981c"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 72,
+                                "triangles": 58570
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 75,
+                                "triangles": 94474
+                            }
+                        ],
+                        "sha": "899cb03c366896add5d1c56a5ddb4121079d0fc26070230c6cf6f1236993981c"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "key": "door",
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": false,
+                                "calls": 28,
+                                "triangles": 42542
+                            }
+                        ],
+                        "sha": "ed1a0ea250a2d9f8e7361a413942201e2b4819dcad889bae75da482f6c0bd94c"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": false,
+                                "calls": 28,
+                                "triangles": 42542
+                            }
+                        ],
+                        "sha": "ed1a0ea250a2d9f8e7361a413942201e2b4819dcad889bae75da482f6c0bd94c"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "key": "tilt",
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": false,
+                                "calls": 19,
+                                "triangles": 38209
+                            }
+                        ],
+                        "sha": "318597520574505a5120cda7222504fc23d00b6b49f5e534a473c1f478521b51"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": false,
+                                "calls": 19,
+                                "triangles": 38209
+                            }
+                        ],
+                        "sha": "318597520574505a5120cda7222504fc23d00b6b49f5e534a473c1f478521b51"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "key": "lintel",
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 21,
+                                "triangles": 24983
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 46,
+                                "triangles": 61180
+                            }
+                        ],
+                        "sha": "9b022e3b674bb738b6225f6d1f5f17331c33a3e77a8b6fdab6621133419cae47"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": false,
+                                "calls": 46,
+                                "triangles": 61180
+                            }
+                        ],
+                        "sha": "9b022e3b674bb738b6225f6d1f5f17331c33a3e77a8b6fdab6621133419cae47"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "key": "rain",
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 77,
+                                "triangles": 69466
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 83,
+                                "triangles": 85891
+                            }
+                        ],
+                        "sha": "7561129fed04be4707a905c0e79ed24d1af5836f7cfe8aefb0ac9558d5db8585"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 77,
+                                "triangles": 69466
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 83,
+                                "triangles": 85891
+                            }
+                        ],
+                        "sha": "7561129fed04be4707a905c0e79ed24d1af5836f7cfe8aefb0ac9558d5db8585"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "key": "east",
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 7,
+                                "triangles": 4432
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 18,
+                                "triangles": 23034
+                            }
+                        ],
+                        "sha": "519b8d71d580bb4a68296fd984e154313082e5503a483e90601d3e8f9e2e36c2"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": false,
+                                "calls": 18,
+                                "triangles": 23034
+                            }
+                        ],
+                        "sha": "519b8d71d580bb4a68296fd984e154313082e5503a483e90601d3e8f9e2e36c2"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "key": "west",
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 74,
+                                "triangles": 63693
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 82,
+                                "triangles": 120667
+                            }
+                        ],
+                        "sha": "ab7512e383afcbab68d7dca07adcdfbcc0f9a414c24e25e54f42ad879cad65cd"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 74,
+                                "triangles": 63693
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 82,
+                                "triangles": 120667
+                            }
+                        ],
+                        "sha": "ab7512e383afcbab68d7dca07adcdfbcc0f9a414c24e25e54f42ad879cad65cd"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "key": "sky",
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 5,
+                                "triangles": 2856
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 10,
+                                "triangles": 14376
+                            }
+                        ],
+                        "sha": "296deee23cc3d36f8844f6e8781f941e6ec0e00781841c990ba2aeed973d9b5b"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": false,
+                                "calls": 10,
+                                "triangles": 14376
+                            }
+                        ],
+                        "sha": "296deee23cc3d36f8844f6e8781f941e6ec0e00781841c990ba2aeed973d9b5b"
+                    }
+                },
+                {
+                    "size": "1280x800",
+                    "key": "arc",
+                    "prior": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 37,
+                                "triangles": 32982
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 31,
+                                "triangles": 44976
+                            }
+                        ],
+                        "sha": "a0171b6c5a4bb247ca0fbee082e134c109500da2093ea70d3368e519f3e4ed3e"
+                    },
+                    "actual": {
+                        "cost": [
+                            {
+                                "mirror": true,
+                                "calls": 37,
+                                "triangles": 35200
+                            },
+                            {
+                                "mirror": false,
+                                "calls": 31,
+                                "triangles": 44976
+                            }
+                        ],
+                        "sha": "a0171b6c5a4bb247ca0fbee082e134c109500da2093ea70d3368e519f3e4ed3e"
+                    }
+                }
+            ]
+        }
+    }
+}

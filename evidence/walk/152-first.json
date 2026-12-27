@@ -1,0 +1,182 @@
+{
+    "id": "f1184b311bcf2c50bae67816d831d9ee01665a725d0f217c5c5d6bcb833b1926",
+    "game": 106,
+    "files": 140,
+    "gameBytes": 3222029,
+    "staticVia": "loopback static",
+    "views": [
+        {
+            "size": "1920x1080",
+            "name": "system",
+            "open": false
+        },
+        {
+            "size": "1440x900",
+            "name": "guide",
+            "open": false
+        },
+        {
+            "size": "1280x800",
+            "name": "play",
+            "open": false
+        },
+        {
+            "size": "768x1024",
+            "name": "publish",
+            "open": true
+        },
+        {
+            "size": "430x932",
+            "name": "system",
+            "open": false
+        },
+        {
+            "size": "393x852",
+            "name": "guide",
+            "open": false
+        },
+        {
+            "size": "390x844",
+            "name": "play",
+            "open": false
+        },
+        {
+            "size": "375x812",
+            "name": "publish",
+            "open": true
+        },
+        {
+            "size": "360x740",
+            "name": "system",
+            "open": false
+        },
+        {
+            "size": "844x390",
+            "name": "guide",
+            "open": false
+        },
+        {
+            "size": "568x320",
+            "name": "play",
+            "open": false
+        },
+        {
+            "size": "320x568",
+            "name": "publish",
+            "open": true
+        }
+    ],
+    "vectors": [
+        {
+            "name": "system",
+            "count": 30,
+            "wrong": []
+        },
+        {
+            "name": "guide",
+            "count": 31,
+            "wrong": []
+        },
+        {
+            "name": "play",
+            "count": 31,
+            "wrong": []
+        },
+        {
+            "name": "publish",
+            "count": 31,
+            "wrong": []
+        }
+    ],
+    "loaded": [
+        "system",
+        "guide",
+        "play",
+        "publish"
+    ],
+    "errors": [],
+    "forbidden": [],
+    "issues": [
+        {
+            "size": "1920x1080",
+            "errors": [
+                [
+                    "overflow",
+                    "H2",
+                    1
+                ],
+                [
+                    "overflow",
+                    "H2",
+                    1
+                ],
+                [
+                    "overflow",
+                    "H2",
+                    1
+                ],
+                [
+                    "overflow",
+                    "H2",
+                    1
+                ]
+            ],
+            "length": 4,
+            "viewport": 1920
+        },
+        {
+            "size": "1440x900",
+            "errors": [
+                [
+                    "overflow",
+                    "H2",
+                    1
+                ],
+                [
+                    "overflow",
+                    "H2",
+                    1
+                ],
+                [
+                    "overflow",
+                    "H2",
+                    1
+                ],
+                [
+                    "overflow",
+                    "H2",
+                    1
+                ]
+            ],
+            "length": 4,
+            "viewport": 1440
+        },
+        {
+            "size": "1280x800",
+            "errors": [
+                [
+                    "overflow",
+                    "H2",
+                    1
+                ],
+                [
+                    "overflow",
+                    "H2",
+                    1
+                ],
+                [
+                    "overflow",
+                    "H2",
+                    1
+                ],
+                [
+                    "overflow",
+                    "H2",
+                    1
+                ]
+            ],
+            "length": 4,
+            "viewport": 1280
+        }
+    ]
+}

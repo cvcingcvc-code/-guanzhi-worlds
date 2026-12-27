@@ -1,0 +1,505 @@
+{
+    "width": 390,
+    "height": 844,
+    "engine": "156.0.8078.79",
+    "poses": [
+        {
+            "name": "open",
+            "land": "river",
+            "passes": [
+                {
+                    "name": "mirror",
+                    "w": 384,
+                    "h": 384,
+                    "all": {
+                        "covered": 85838,
+                        "total": 644999,
+                        "front": 286643,
+                        "leaves": 5896,
+                        "peak": 38,
+                        "perPixel": 4.374
+                    },
+                    "triangles": 65824,
+                    "calls": 44,
+                    "z": {
+                        "covered": 85838,
+                        "total": 192672,
+                        "front": 116193,
+                        "leaves": 700,
+                        "peak": 9,
+                        "perPixel": 1.307
+                    }
+                },
+                {
+                    "name": "screen",
+                    "w": 390,
+                    "h": 844,
+                    "all": {
+                        "covered": 238752,
+                        "total": 1627082,
+                        "front": 989696,
+                        "leaves": 32045,
+                        "peak": 43,
+                        "perPixel": 4.943
+                    },
+                    "triangles": 114024,
+                    "calls": 48,
+                    "z": {
+                        "covered": 238752,
+                        "total": 741309,
+                        "front": 582411,
+                        "leaves": 21816,
+                        "peak": 16,
+                        "perPixel": 2.252
+                    }
+                }
+            ],
+            "error": 0
+        },
+        {
+            "name": "boat",
+            "land": "river",
+            "passes": [
+                {
+                    "name": "mirror",
+                    "w": 384,
+                    "h": 384,
+                    "all": {
+                        "covered": 72028,
+                        "total": 510263,
+                        "front": 275037,
+                        "leaves": 4997,
+                        "peak": 34,
+                        "perPixel": 3.46
+                    },
+                    "triangles": 68389,
+                    "calls": 37,
+                    "z": {
+                        "covered": 72028,
+                        "total": 153759,
+                        "front": 109887,
+                        "leaves": 2987,
+                        "peak": 9,
+                        "perPixel": 1.043
+                    }
+                },
+                {
+                    "name": "screen",
+                    "w": 390,
+                    "h": 844,
+                    "all": {
+                        "covered": 145854,
+                        "total": 1253338,
+                        "front": 700275,
+                        "leaves": 13084,
+                        "peak": 49,
+                        "perPixel": 3.808
+                    },
+                    "triangles": 91283,
+                    "calls": 35,
+                    "z": {
+                        "covered": 145854,
+                        "total": 370962,
+                        "front": 273243,
+                        "leaves": 1922,
+                        "peak": 17,
+                        "perPixel": 1.127
+                    }
+                }
+            ],
+            "error": 0
+        },
+        {
+            "name": "riverbend",
+            "land": "river",
+            "passes": [
+                {
+                    "name": "mirror",
+                    "w": 384,
+                    "h": 384,
+                    "all": {
+                        "covered": 60910,
+                        "total": 419783,
+                        "front": 219875,
+                        "leaves": 1969,
+                        "peak": 29,
+                        "perPixel": 2.847
+                    },
+                    "triangles": 36923,
+                    "calls": 16,
+                    "z": {
+                        "covered": 60910,
+                        "total": 100393,
+                        "front": 86712,
+                        "leaves": 980,
+                        "peak": 7,
+                        "perPixel": 0.681
+                    }
+                },
+                {
+                    "name": "screen",
+                    "w": 390,
+                    "h": 844,
+                    "all": {
+                        "covered": 269950,
+                        "total": 1447047,
+                        "front": 795048,
+                        "leaves": 40266,
+                        "peak": 31,
+                        "perPixel": 4.396
+                    },
+                    "triangles": 46921,
+                    "calls": 16,
+                    "z": {
+                        "covered": 269950,
+                        "total": 411150,
+                        "front": 346593,
+                        "leaves": 22756,
+                        "peak": 7,
+                        "perPixel": 1.249
+                    }
+                }
+            ],
+            "error": 0
+        },
+        {
+            "name": "tea",
+            "land": "river",
+            "passes": [
+                {
+                    "name": "screen",
+                    "w": 390,
+                    "h": 844,
+                    "all": {
+                        "covered": 329160,
+                        "total": 1355001,
+                        "front": 838481,
+                        "leaves": 0,
+                        "peak": 17,
+                        "perPixel": 4.117
+                    },
+                    "triangles": 11802,
+                    "calls": 4,
+                    "z": {
+                        "covered": 329160,
+                        "total": 826574,
+                        "front": 758887,
+                        "leaves": 0,
+                        "peak": 10,
+                        "perPixel": 2.511
+                    }
+                }
+            ],
+            "error": 0
+        },
+        {
+            "name": "walk",
+            "land": "river",
+            "passes": [
+                {
+                    "name": "mirror",
+                    "w": 384,
+                    "h": 384,
+                    "all": {
+                        "covered": 59582,
+                        "total": 448781,
+                        "front": 217378,
+                        "leaves": 2184,
+                        "peak": 25,
+                        "perPixel": 3.043
+                    },
+                    "triangles": 25958,
+                    "calls": 10,
+                    "z": {
+                        "covered": 59582,
+                        "total": 88147,
+                        "front": 62275,
+                        "leaves": 1266,
+                        "peak": 6,
+                        "perPixel": 0.598
+                    }
+                },
+                {
+                    "name": "screen",
+                    "w": 390,
+                    "h": 844,
+                    "all": {
+                        "covered": 236361,
+                        "total": 1259558,
+                        "front": 730901,
+                        "leaves": 4266,
+                        "peak": 30,
+                        "perPixel": 3.827
+                    },
+                    "triangles": 36789,
+                    "calls": 10,
+                    "z": {
+                        "covered": 236361,
+                        "total": 482044,
+                        "front": 334468,
+                        "leaves": 2999,
+                        "peak": 7,
+                        "perPixel": 1.464
+                    }
+                }
+            ],
+            "error": 0
+        },
+        {
+            "name": "mooring",
+            "land": "river",
+            "passes": [
+                {
+                    "name": "mirror",
+                    "w": 384,
+                    "h": 384,
+                    "all": {
+                        "covered": 55334,
+                        "total": 360486,
+                        "front": 185473,
+                        "leaves": 2806,
+                        "peak": 32,
+                        "perPixel": 2.445
+                    },
+                    "triangles": 36543,
+                    "calls": 23,
+                    "z": {
+                        "covered": 55334,
+                        "total": 125590,
+                        "front": 92533,
+                        "leaves": 1670,
+                        "peak": 8,
+                        "perPixel": 0.852
+                    }
+                },
+                {
+                    "name": "screen",
+                    "w": 390,
+                    "h": 844,
+                    "all": {
+                        "covered": 208548,
+                        "total": 1494455,
+                        "front": 794833,
+                        "leaves": 8382,
+                        "peak": 36,
+                        "perPixel": 4.54
+                    },
+                    "triangles": 75732,
+                    "calls": 24,
+                    "z": {
+                        "covered": 208548,
+                        "total": 529321,
+                        "front": 347655,
+                        "leaves": 3940,
+                        "peak": 15,
+                        "perPixel": 1.608
+                    }
+                }
+            ],
+            "error": 0
+        },
+        {
+            "name": "door",
+            "land": "river",
+            "passes": [
+                {
+                    "name": "mirror",
+                    "w": 384,
+                    "h": 384,
+                    "all": {
+                        "covered": 12770,
+                        "total": 59155,
+                        "front": 18615,
+                        "leaves": 0,
+                        "peak": 12,
+                        "perPixel": 0.401
+                    },
+                    "triangles": 17210,
+                    "calls": 5,
+                    "z": {
+                        "covered": 12770,
+                        "total": 33323,
+                        "front": 18196,
+                        "leaves": 0,
+                        "peak": 7,
+                        "perPixel": 0.226
+                    }
+                },
+                {
+                    "name": "screen",
+                    "w": 390,
+                    "h": 844,
+                    "all": {
+                        "covered": 329160,
+                        "total": 1428186,
+                        "front": 856803,
+                        "leaves": 593,
+                        "peak": 16,
+                        "perPixel": 4.339
+                    },
+                    "triangles": 18890,
+                    "calls": 6,
+                    "z": {
+                        "covered": 329160,
+                        "total": 738629,
+                        "front": 620154,
+                        "leaves": 544,
+                        "peak": 11,
+                        "perPixel": 2.244
+                    }
+                }
+            ],
+            "error": 0
+        },
+        {
+            "name": "court",
+            "land": "snow",
+            "passes": [
+                {
+                    "name": "screen",
+                    "w": 390,
+                    "h": 844,
+                    "all": {
+                        "covered": 274448,
+                        "total": 1266228,
+                        "front": 815220,
+                        "leaves": 0,
+                        "peak": 32,
+                        "perPixel": 3.847
+                    },
+                    "triangles": 87367,
+                    "calls": 43,
+                    "z": {
+                        "covered": 274448,
+                        "total": 465923,
+                        "front": 405611,
+                        "leaves": 0,
+                        "peak": 10,
+                        "perPixel": 1.415
+                    }
+                }
+            ],
+            "error": 0
+        },
+        {
+            "name": "wall",
+            "land": "snow",
+            "passes": [
+                {
+                    "name": "screen",
+                    "w": 390,
+                    "h": 844,
+                    "all": {
+                        "covered": 329160,
+                        "total": 2122800,
+                        "front": 1297573,
+                        "leaves": 0,
+                        "peak": 32,
+                        "perPixel": 6.449
+                    },
+                    "triangles": 74751,
+                    "calls": 14,
+                    "z": {
+                        "covered": 329160,
+                        "total": 763155,
+                        "front": 735792,
+                        "leaves": 0,
+                        "peak": 7,
+                        "perPixel": 2.318
+                    }
+                }
+            ],
+            "error": 0
+        },
+        {
+            "name": "stool",
+            "land": "snow",
+            "passes": [
+                {
+                    "name": "screen",
+                    "w": 390,
+                    "h": 844,
+                    "all": {
+                        "covered": 329160,
+                        "total": 2769669,
+                        "front": 1553224,
+                        "leaves": 0,
+                        "peak": 23,
+                        "perPixel": 8.414
+                    },
+                    "triangles": 49653,
+                    "calls": 6,
+                    "z": {
+                        "covered": 329160,
+                        "total": 865736,
+                        "front": 634394,
+                        "leaves": 0,
+                        "peak": 8,
+                        "perPixel": 2.63
+                    }
+                }
+            ],
+            "error": 0
+        },
+        {
+            "name": "spring",
+            "land": "snow",
+            "passes": [
+                {
+                    "name": "screen",
+                    "w": 390,
+                    "h": 844,
+                    "all": {
+                        "covered": 329160,
+                        "total": 2701351,
+                        "front": 1479234,
+                        "leaves": 264396,
+                        "peak": 28,
+                        "perPixel": 8.207
+                    },
+                    "triangles": 30804,
+                    "calls": 9,
+                    "z": {
+                        "covered": 329160,
+                        "total": 742252,
+                        "front": 637139,
+                        "leaves": 436,
+                        "peak": 11,
+                        "perPixel": 2.255
+                    }
+                }
+            ],
+            "error": 0
+        },
+        {
+            "name": "roof",
+            "land": "snow",
+            "passes": [
+                {
+                    "name": "screen",
+                    "w": 390,
+                    "h": 844,
+                    "all": {
+                        "covered": 328902,
+                        "total": 5474762,
+                        "front": 2740394,
+                        "leaves": 0,
+                        "peak": 46,
+                        "perPixel": 16.633
+                    },
+                    "triangles": 75841,
+                    "calls": 8,
+                    "z": {
+                        "covered": 328902,
+                        "total": 1017109,
+                        "front": 820176,
+                        "leaves": 0,
+                        "peak": 13,
+                        "perPixel": 3.09
+                    }
+                }
+            ],
+            "error": 0
+        }
+    ]
+}

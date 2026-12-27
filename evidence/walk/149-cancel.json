@@ -1,0 +1,206 @@
+{
+    "width": 390,
+    "height": 844,
+    "log": [
+        {
+            "name": "cancel",
+            "masked": true,
+            "buttons": [],
+            "pointer": 0,
+            "held": 0,
+            "open": 0
+        },
+        {
+            "name": "drag",
+            "masked": true,
+            "buttons": [],
+            "pointer": 1,
+            "held": 0,
+            "open": 0
+        },
+        {
+            "name": "outside",
+            "masked": true,
+            "buttons": [],
+            "pointer": 2,
+            "held": 0,
+            "open": 0
+        },
+        {
+            "name": "two",
+            "masked": true,
+            "buttons": [],
+            "pointer": 3,
+            "held": 0,
+            "open": 0
+        },
+        {
+            "name": "hold",
+            "masked": true,
+            "buttons": [],
+            "pointer": 4,
+            "held": 1,
+            "open": 0
+        },
+        {
+            "name": "no native click worlds",
+            "masked": true,
+            "buttons": [
+                [
+                    "worlds",
+                    false,
+                    1
+                ]
+            ],
+            "pointer": 5,
+            "held": 2,
+            "open": 1
+        },
+        {
+            "name": "no native click atlas",
+            "masked": true,
+            "buttons": [
+                [
+                    "worlds",
+                    false,
+                    1
+                ],
+                [
+                    "atlas",
+                    false,
+                    2
+                ]
+            ],
+            "pointer": 6,
+            "held": 3,
+            "open": 1
+        },
+        {
+            "name": "no native click journal",
+            "masked": true,
+            "buttons": [
+                [
+                    "worlds",
+                    false,
+                    1
+                ],
+                [
+                    "atlas",
+                    false,
+                    2
+                ],
+                [
+                    "journal",
+                    false,
+                    3
+                ]
+            ],
+            "pointer": 7,
+            "held": 4,
+            "open": 1
+        },
+        {
+            "name": "no native click options",
+            "masked": true,
+            "buttons": [
+                [
+                    "worlds",
+                    false,
+                    1
+                ],
+                [
+                    "atlas",
+                    false,
+                    2
+                ],
+                [
+                    "journal",
+                    false,
+                    3
+                ],
+                [
+                    "options",
+                    false,
+                    4
+                ]
+            ],
+            "pointer": 8,
+            "held": 5,
+            "open": 1
+        },
+        {
+            "name": "ordinary touch",
+            "masked": false,
+            "buttons": [
+                [
+                    "worlds",
+                    false,
+                    1
+                ],
+                [
+                    "atlas",
+                    false,
+                    2
+                ],
+                [
+                    "journal",
+                    false,
+                    3
+                ],
+                [
+                    "options",
+                    false,
+                    4
+                ],
+                [
+                    "worlds",
+                    true,
+                    5
+                ]
+            ],
+            "pointer": 9,
+            "held": 5,
+            "open": 1
+        },
+        {
+            "name": "keyboard",
+            "masked": false,
+            "buttons": [
+                [
+                    "worlds",
+                    false,
+                    1
+                ],
+                [
+                    "atlas",
+                    false,
+                    2
+                ],
+                [
+                    "journal",
+                    false,
+                    3
+                ],
+                [
+                    "options",
+                    false,
+                    4
+                ],
+                [
+                    "worlds",
+                    true,
+                    5
+                ],
+                [
+                    "worlds",
+                    true,
+                    6
+                ]
+            ],
+            "pointer": 9,
+            "held": 5,
+            "open": 1
+        }
+    ],
+    "errors": []
+}

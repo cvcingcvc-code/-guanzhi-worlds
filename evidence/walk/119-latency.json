@@ -1,0 +1,885 @@
+{
+    "width": 390,
+    "height": 844,
+    "dpr": 1,
+    "rows": [
+        {
+            "land": "river",
+            "phase": "arrival",
+            "event": 8053,
+            "queue": 29,
+            "start": 8082,
+            "draw": {
+                "draw": 7863,
+                "width": 390
+            },
+            "entered": 7868,
+            "visible": 43,
+            "exposed": true,
+            "calm": true,
+            "hud": "hidden",
+            "work": 15,
+            "twoFrames": 57,
+            "presentation": 264,
+            "extra": 0
+        },
+        {
+            "land": "river",
+            "phase": "reading",
+            "event": 8947,
+            "queue": 16,
+            "start": 8963,
+            "draw": {
+                "draw": 7863,
+                "width": 390
+            },
+            "entered": 7868,
+            "visible": 23,
+            "exposed": true,
+            "calm": true,
+            "hud": "hidden",
+            "work": 7,
+            "twoFrames": 46,
+            "presentation": 120,
+            "extra": 0
+        },
+        {
+            "land": "snow",
+            "phase": "arrival",
+            "event": 10252,
+            "queue": 29,
+            "start": 10281,
+            "draw": {
+                "draw": 9639,
+                "width": 390
+            },
+            "entered": 9645,
+            "visible": 36,
+            "exposed": true,
+            "calm": true,
+            "hud": "hidden",
+            "work": 7,
+            "twoFrames": 57,
+            "presentation": 144,
+            "extra": 0
+        },
+        {
+            "land": "snow",
+            "phase": "reading",
+            "event": 10930,
+            "queue": 17,
+            "start": 10947,
+            "draw": {
+                "draw": 9639,
+                "width": 390
+            },
+            "entered": 9645,
+            "visible": 21,
+            "exposed": true,
+            "calm": true,
+            "hud": "hidden",
+            "work": 4,
+            "twoFrames": 46,
+            "presentation": 112,
+            "extra": 0
+        },
+        {
+            "land": "river",
+            "phase": "arrival",
+            "event": 12914,
+            "queue": 33,
+            "start": 12947,
+            "draw": {
+                "draw": 12742,
+                "width": 390
+            },
+            "entered": 12747,
+            "visible": 38,
+            "exposed": true,
+            "calm": true,
+            "hud": "hidden",
+            "work": 6,
+            "twoFrames": 62,
+            "presentation": 152,
+            "extra": 0
+        },
+        {
+            "land": "river",
+            "phase": "reading",
+            "event": 13597,
+            "queue": 16,
+            "start": 13613,
+            "draw": {
+                "draw": 12742,
+                "width": 390
+            },
+            "entered": 12747,
+            "visible": 21,
+            "exposed": true,
+            "calm": true,
+            "hud": "hidden",
+            "work": 5,
+            "twoFrames": 46,
+            "presentation": 112,
+            "extra": 0
+        },
+        {
+            "land": "snow",
+            "phase": "arrival",
+            "event": 15148,
+            "queue": 32,
+            "start": 15180,
+            "draw": {
+                "draw": 15000,
+                "width": 390
+            },
+            "entered": 15009,
+            "visible": 37,
+            "exposed": true,
+            "calm": true,
+            "hud": "hidden",
+            "work": 5,
+            "twoFrames": 61,
+            "presentation": 144,
+            "extra": 0
+        },
+        {
+            "land": "snow",
+            "phase": "reading",
+            "event": 15830,
+            "queue": 16,
+            "start": 15846,
+            "draw": {
+                "draw": 15000,
+                "width": 390
+            },
+            "entered": 15009,
+            "visible": 20,
+            "exposed": true,
+            "calm": true,
+            "hud": "hidden",
+            "work": 4,
+            "twoFrames": 46,
+            "presentation": 112,
+            "extra": 0
+        }
+    ],
+    "recent": [
+        {
+            "draw": 3484,
+            "width": 390
+        },
+        {
+            "draw": 5968,
+            "width": 390
+        },
+        {
+            "draw": 7863,
+            "width": 390
+        },
+        {
+            "draw": 9639,
+            "width": 390
+        },
+        {
+            "draw": 12742,
+            "width": 390
+        },
+        {
+            "draw": 15000,
+            "width": 390
+        }
+    ],
+    "events": [
+        {
+            "name": "pointerdown",
+            "time": 4351,
+            "ms": 296,
+            "queue": 17,
+            "work": 1
+        },
+        {
+            "name": "pointerup",
+            "time": 4351,
+            "ms": 296,
+            "queue": 18,
+            "work": 0
+        },
+        {
+            "name": "click",
+            "time": 4351,
+            "ms": 296,
+            "queue": 21,
+            "work": 16
+        },
+        {
+            "name": "pointerdown",
+            "time": 4438,
+            "ms": 672,
+            "queue": 210,
+            "work": 0
+        },
+        {
+            "name": "pointerup",
+            "time": 4438,
+            "ms": 672,
+            "queue": 210,
+            "work": 0
+        },
+        {
+            "name": "click",
+            "time": 4438,
+            "ms": 672,
+            "queue": 212,
+            "work": 6
+        },
+        {
+            "name": "pointerdown",
+            "time": 6273,
+            "ms": 192,
+            "queue": 21,
+            "work": 0
+        },
+        {
+            "name": "pointerup",
+            "time": 6273,
+            "ms": 192,
+            "queue": 22,
+            "work": 0
+        },
+        {
+            "name": "click",
+            "time": 6273,
+            "ms": 192,
+            "queue": 24,
+            "work": 4
+        },
+        {
+            "name": "pointerdown",
+            "time": 6401,
+            "ms": 224,
+            "queue": 14,
+            "work": 0
+        },
+        {
+            "name": "pointerup",
+            "time": 6401,
+            "ms": 224,
+            "queue": 15,
+            "work": 0
+        },
+        {
+            "name": "click",
+            "time": 6401,
+            "ms": 224,
+            "queue": 15,
+            "work": 3
+        },
+        {
+            "name": "pointerdown",
+            "time": 8052,
+            "ms": 264,
+            "queue": 27,
+            "work": 0
+        },
+        {
+            "name": "pointerup",
+            "time": 8053,
+            "ms": 264,
+            "queue": 26,
+            "work": 0
+        },
+        {
+            "name": "click",
+            "time": 8053,
+            "ms": 264,
+            "queue": 29,
+            "work": 15
+        },
+        {
+            "name": "pointerdown",
+            "time": 8396,
+            "ms": 88,
+            "queue": 15,
+            "work": 0
+        },
+        {
+            "name": "pointerup",
+            "time": 8396,
+            "ms": 88,
+            "queue": 15,
+            "work": 0
+        },
+        {
+            "name": "click",
+            "time": 8396,
+            "ms": 88,
+            "queue": 16,
+            "work": 3
+        },
+        {
+            "name": "pointerdown",
+            "time": 8947,
+            "ms": 120,
+            "queue": 14,
+            "work": 0
+        },
+        {
+            "name": "pointerup",
+            "time": 8947,
+            "ms": 120,
+            "queue": 15,
+            "work": 0
+        },
+        {
+            "name": "click",
+            "time": 8947,
+            "ms": 120,
+            "queue": 17,
+            "work": 6
+        },
+        {
+            "name": "pointerdown",
+            "time": 9079,
+            "ms": 88,
+            "queue": 14,
+            "work": 0
+        },
+        {
+            "name": "pointerup",
+            "time": 9079,
+            "ms": 88,
+            "queue": 15,
+            "work": 0
+        },
+        {
+            "name": "click",
+            "time": 9079,
+            "ms": 88,
+            "queue": 15,
+            "work": 3
+        },
+        {
+            "name": "pointerdown",
+            "time": 9130,
+            "ms": 168,
+            "queue": 38,
+            "work": 0
+        },
+        {
+            "name": "pointerup",
+            "time": 9130,
+            "ms": 168,
+            "queue": 39,
+            "work": 0
+        },
+        {
+            "name": "click",
+            "time": 9130,
+            "ms": 168,
+            "queue": 39,
+            "work": 4
+        },
+        {
+            "name": "pointerdown",
+            "time": 9197,
+            "ms": 1016,
+            "queue": 27,
+            "work": 0
+        },
+        {
+            "name": "pointerup",
+            "time": 9197,
+            "ms": 1016,
+            "queue": 28,
+            "work": 0
+        },
+        {
+            "name": "click",
+            "time": 9197,
+            "ms": 1016,
+            "queue": 30,
+            "work": 4
+        },
+        {
+            "name": "pointerdown",
+            "time": 10251,
+            "ms": 144,
+            "queue": 27,
+            "work": 0
+        },
+        {
+            "name": "pointerup",
+            "time": 10252,
+            "ms": 144,
+            "queue": 27,
+            "work": 0
+        },
+        {
+            "name": "click",
+            "time": 10252,
+            "ms": 144,
+            "queue": 29,
+            "work": 8
+        },
+        {
+            "name": "pointerdown",
+            "time": 10395,
+            "ms": 80,
+            "queue": 15,
+            "work": 0
+        },
+        {
+            "name": "pointerup",
+            "time": 10395,
+            "ms": 80,
+            "queue": 15,
+            "work": 0
+        },
+        {
+            "name": "click",
+            "time": 10395,
+            "ms": 80,
+            "queue": 15,
+            "work": 3
+        },
+        {
+            "name": "pointerdown",
+            "time": 10930,
+            "ms": 112,
+            "queue": 15,
+            "work": 0
+        },
+        {
+            "name": "pointerup",
+            "time": 10930,
+            "ms": 112,
+            "queue": 15,
+            "work": 0
+        },
+        {
+            "name": "click",
+            "time": 10930,
+            "ms": 112,
+            "queue": 17,
+            "work": 4
+        },
+        {
+            "name": "pointerdown",
+            "time": 11062,
+            "ms": 88,
+            "queue": 14,
+            "work": 0
+        },
+        {
+            "name": "pointerup",
+            "time": 11062,
+            "ms": 88,
+            "queue": 15,
+            "work": 0
+        },
+        {
+            "name": "click",
+            "time": 11062,
+            "ms": 88,
+            "queue": 15,
+            "work": 3
+        },
+        {
+            "name": "pointerdown",
+            "time": 11155,
+            "ms": 120,
+            "queue": 18,
+            "work": 0
+        },
+        {
+            "name": "pointerup",
+            "time": 11155,
+            "ms": 120,
+            "queue": 19,
+            "work": 0
+        },
+        {
+            "name": "click",
+            "time": 11155,
+            "ms": 120,
+            "queue": 20,
+            "work": 7
+        },
+        {
+            "name": "pointerdown",
+            "time": 11227,
+            "ms": 256,
+            "queue": 50,
+            "work": 0
+        },
+        {
+            "name": "pointerup",
+            "time": 11227,
+            "ms": 256,
+            "queue": 51,
+            "work": 0
+        },
+        {
+            "name": "click",
+            "time": 11227,
+            "ms": 256,
+            "queue": 52,
+            "work": 3
+        },
+        {
+            "name": "pointerdown",
+            "time": 12914,
+            "ms": 152,
+            "queue": 31,
+            "work": 0
+        },
+        {
+            "name": "pointerup",
+            "time": 12914,
+            "ms": 152,
+            "queue": 31,
+            "work": 0
+        },
+        {
+            "name": "click",
+            "time": 12914,
+            "ms": 152,
+            "queue": 33,
+            "work": 5
+        },
+        {
+            "name": "pointerdown",
+            "time": 13014,
+            "ms": 120,
+            "queue": 50,
+            "work": 0
+        },
+        {
+            "name": "pointerup",
+            "time": 13014,
+            "ms": 120,
+            "queue": 51,
+            "work": 0
+        },
+        {
+            "name": "click",
+            "time": 13014,
+            "ms": 120,
+            "queue": 51,
+            "work": 3
+        },
+        {
+            "name": "pointerdown",
+            "time": 13597,
+            "ms": 112,
+            "queue": 15,
+            "work": 0
+        },
+        {
+            "name": "pointerup",
+            "time": 13597,
+            "ms": 112,
+            "queue": 15,
+            "work": 0
+        },
+        {
+            "name": "click",
+            "time": 13597,
+            "ms": 112,
+            "queue": 17,
+            "work": 5
+        },
+        {
+            "name": "pointerdown",
+            "time": 13709,
+            "ms": 72,
+            "queue": 1,
+            "work": 0
+        },
+        {
+            "name": "pointerup",
+            "time": 13709,
+            "ms": 72,
+            "queue": 1,
+            "work": 0
+        },
+        {
+            "name": "click",
+            "time": 13709,
+            "ms": 72,
+            "queue": 2,
+            "work": 2
+        },
+        {
+            "name": "pointerdown",
+            "time": 13792,
+            "ms": 136,
+            "queue": 17,
+            "work": 0
+        },
+        {
+            "name": "pointerup",
+            "time": 13792,
+            "ms": 136,
+            "queue": 17,
+            "work": 0
+        },
+        {
+            "name": "click",
+            "time": 13792,
+            "ms": 136,
+            "queue": 18,
+            "work": 4
+        },
+        {
+            "name": "pointerdown",
+            "time": 13865,
+            "ms": 224,
+            "queue": 66,
+            "work": 0
+        },
+        {
+            "name": "pointerup",
+            "time": 13865,
+            "ms": 224,
+            "queue": 66,
+            "work": 0
+        },
+        {
+            "name": "click",
+            "time": 13865,
+            "ms": 224,
+            "queue": 67,
+            "work": 4
+        },
+        {
+            "name": "pointerdown",
+            "time": 15148,
+            "ms": 144,
+            "queue": 30,
+            "work": 0
+        },
+        {
+            "name": "pointerup",
+            "time": 15148,
+            "ms": 144,
+            "queue": 30,
+            "work": 0
+        },
+        {
+            "name": "click",
+            "time": 15148,
+            "ms": 144,
+            "queue": 32,
+            "work": 5
+        },
+        {
+            "name": "pointerdown",
+            "time": 15248,
+            "ms": 104,
+            "queue": 43,
+            "work": 0
+        },
+        {
+            "name": "pointerup",
+            "time": 15248,
+            "ms": 104,
+            "queue": 43,
+            "work": 0
+        },
+        {
+            "name": "click",
+            "time": 15248,
+            "ms": 104,
+            "queue": 44,
+            "work": 2
+        },
+        {
+            "name": "pointerdown",
+            "time": 15829,
+            "ms": 112,
+            "queue": 15,
+            "work": 0
+        },
+        {
+            "name": "pointerup",
+            "time": 15830,
+            "ms": 112,
+            "queue": 15,
+            "work": 0
+        },
+        {
+            "name": "click",
+            "time": 15830,
+            "ms": 112,
+            "queue": 17,
+            "work": 4
+        }
+    ],
+    "tasks": [
+        [
+            97,
+            84
+        ],
+        [
+            190,
+            1871
+        ],
+        [
+            2181,
+            1314
+        ],
+        [
+            4668,
+            1305
+        ],
+        [
+            6464,
+            1404
+        ],
+        [
+            9286,
+            359
+        ],
+        [
+            11294,
+            1452
+        ],
+        [
+            13944,
+            1065
+        ]
+    ],
+    "clicks": [
+        {
+            "event": 8053,
+            "queue": 29,
+            "start": 8082,
+            "draw": {
+                "draw": 7863,
+                "width": 390
+            },
+            "entered": 7868,
+            "visible": 43,
+            "exposed": true,
+            "calm": true,
+            "hud": "hidden",
+            "work": 15,
+            "twoFrames": 57
+        },
+        {
+            "event": 8947,
+            "queue": 16,
+            "start": 8963,
+            "draw": {
+                "draw": 7863,
+                "width": 390
+            },
+            "entered": 7868,
+            "visible": 23,
+            "exposed": true,
+            "calm": true,
+            "hud": "hidden",
+            "work": 7,
+            "twoFrames": 46
+        },
+        {
+            "event": 10252,
+            "queue": 29,
+            "start": 10281,
+            "draw": {
+                "draw": 9639,
+                "width": 390
+            },
+            "entered": 9645,
+            "visible": 36,
+            "exposed": true,
+            "calm": true,
+            "hud": "hidden",
+            "work": 7,
+            "twoFrames": 57
+        },
+        {
+            "event": 10930,
+            "queue": 17,
+            "start": 10947,
+            "draw": {
+                "draw": 9639,
+                "width": 390
+            },
+            "entered": 9645,
+            "visible": 21,
+            "exposed": true,
+            "calm": true,
+            "hud": "hidden",
+            "work": 4,
+            "twoFrames": 46
+        },
+        {
+            "event": 12914,
+            "queue": 33,
+            "start": 12947,
+            "draw": {
+                "draw": 12742,
+                "width": 390
+            },
+            "entered": 12747,
+            "visible": 38,
+            "exposed": true,
+            "calm": true,
+            "hud": "hidden",
+            "work": 6,
+            "twoFrames": 62
+        },
+        {
+            "event": 13597,
+            "queue": 16,
+            "start": 13613,
+            "draw": {
+                "draw": 12742,
+                "width": 390
+            },
+            "entered": 12747,
+            "visible": 21,
+            "exposed": true,
+            "calm": true,
+            "hud": "hidden",
+            "work": 5,
+            "twoFrames": 46
+        },
+        {
+            "event": 15148,
+            "queue": 32,
+            "start": 15180,
+            "draw": {
+                "draw": 15000,
+                "width": 390
+            },
+            "entered": 15009,
+            "visible": 37,
+            "exposed": true,
+            "calm": true,
+            "hud": "hidden",
+            "work": 5,
+            "twoFrames": 61
+        },
+        {
+            "event": 15830,
+            "queue": 16,
+            "start": 15846,
+            "draw": {
+                "draw": 15000,
+                "width": 390
+            },
+            "entered": 15009,
+            "visible": 20,
+            "exposed": true,
+            "calm": true,
+            "hud": "hidden",
+            "work": 4,
+            "twoFrames": 46
+        }
+    ],
+    "entered": 15009
+}

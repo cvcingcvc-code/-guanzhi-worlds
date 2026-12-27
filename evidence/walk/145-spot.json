@@ -1,0 +1,48 @@
+{
+  "ref": "1c745e88db048672aba46129581fbf956588ec77",
+  "scope": "post-update tests against identical files on loopback, no authenticated browser",
+  "checks": [
+    {
+      "id": "boot",
+      "exit": 0,
+      "last": "OK all 360 740 native retry kept the query and journal usable",
+      "log_sha256": "03dc3eb1f053d15f19a84a513d3b10375dbbe864f12e2d14d0ac0de8a04db3fd"
+    },
+    {
+      "id": "embed",
+      "exit": 0,
+      "last": "3d 1280x800 embedded, pause, paired theme, story, report off/on, three stops 0",
+      "log_sha256": "527879ae44f03130464c2ae9a230b785854f0e981911586fd26f403a9cdfa69b"
+    },
+    {
+      "id": "explore",
+      "exit": 0,
+      "last": "OK slow network opt-out keeps the destination",
+      "log_sha256": "505d8ac92d1f2d1a0baff8e5e585ca5fcf42e15ae6f8ddd649491cd7d2263605"
+    },
+    {
+      "id": "fam",
+      "exit": 0,
+      "last": "OK family route succession map 390 844 three stations, quotations, export and replay",
+      "log_sha256": "552714db96d6a0cdfdebb60e8b278009711a22ca83425afc28d4456a3a03d0e6"
+    },
+    {
+      "id": "hist",
+      "exit": 0,
+      "last": "OK history route map 390 844 three stops, source comparison, thought, export, restart, past work",
+      "log_sha256": "326269abcca8bd082476d848fcd6bc54b3b8f465870ac2c75681de1c2795b08f"
+    },
+    {
+      "id": "poem",
+      "exit": 0,
+      "last": "OK 4 trail layouts, invalid fragments, pause in peer, preserve plan, optional reading, denied persistence",
+      "log_sha256": "f420a039486fa58b7928e1db306aaea2885a99127acfb52a1218946fea937b3c"
+    },
+    {
+      "id": "en",
+      "exit": 0,
+      "last": "layouts 30 faults 0",
+      "log_sha256": "8ed3223702aef14a9f3659e9e761d4b6e73cb394a1929384aed7f4a6b1617816"
+    }
+  ]
+}

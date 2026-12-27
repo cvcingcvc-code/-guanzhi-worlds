@@ -1,0 +1,66 @@
+#game[data-preview] #head .world-select small{display:block;letter-spacing:0}
+#game[data-preview] #head [data-do=options]{font-size:14px;letter-spacing:0}
+#game[data-preview] .close{width:44px;height:44px}
+#game[data-preview] #book{min-width:52px}
+.tour{padding:20px clamp(18px,6cqw,32px) 26px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;overflow-wrap:anywhere}
+.tour-meta{display:flex;align-items:center;justify-content:space-between;color:#885036;font:600 14px var(--serif);margin-right:47px;height:37px}
+.tour-meta button{min-width:48px;height:44px;font-weight:500;background:#80522910;border-radius:6px;color:#623b29}
+#sheet .tour h2{font:700 clamp(21px,6.1cqw,29px)/1.45 var(--serif);margin:0;letter-spacing:.045em}
+#sheet .tour h3{margin:2px 0 0;line-height:1.56;font-size:18px;font-weight:600}
+.tour p,.tour blockquote{font-size:16px;line-height:1.76;white-space:pre-line}
+.tour p.caption,.tour .guide-tip{font-size:14px;line-height:1.65;color:#655b48}
+.tour .place{margin-top:-10px}
+.tour .guide-tip{border-top:1px solid #cec5a9;padding-top:12px}
+.tour .observe{font:500 17px/1.78 var(--serif);padding:14px 16px;background:#ede6d0;border-left:3px solid #9b5f3b;color:#47301d}
+.tour .foot-actions{margin:0;gap:10px}
+.tour .foot-actions>*{flex:auto}
+.tour a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.tour .foot-actions a.secondary{text-decoration:none;font-size:15px}
+.tour button{min-height:44px}
+.tour .primary,.tour .secondary{text-wrap:balance;padding:10px 12px}
+.tour-order{margin:0;padding:0;list-style:none;color:#283a34}
+.tour-order li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;padding:10px 8px;gap:8px;border-bottom:1px solid #d2c6a8}
+.tour-order li[data-here=true]{border-left:3px solid #98462d;background:#f3e3c5;padding-left:5px}
+.tour-order li strong{font:600 16px/1.6 var(--serif)}
+.tour-order li span{color:#65553e;font-size:13px}
+.tour-order small,.tour article small{color:#8a4027;font-size:14px}
+.tour .choose-answer{display:flex;padding:14px 16px;min-height:52px;text-align:left;justify-content:flex-start;font:600 16px/1.5 var(--serif);border-radius:7px;background:#fdf5e2;border:1px solid #bfae87}
+.tour .choose-answer b{display:inline-grid;place-items:center;border:1px solid currentColor;border-radius:50%;width:25px;height:25px;flex:none}
+.tour .choose-answer:disabled{opacity:1;color:#fff7eb;background:#325345}
+.tour blockquote{font-family:var(--serif);color:#743619;padding:14px 0 0;border-top:1px solid #c3b699}
+.tour blockquote+.caption,.tour .book-line+.caption{margin-top:-9px}
+.tour .book-line{font-size:14px}
+.tour details{border-block:1px solid #cdbda1}
+.tour summary{cursor:pointer;min-height:44px;padding-block:11px;font-size:14px}
+.tour details a{margin-right:20px;font-size:14px}
+.tour details p{font-size:14px;margin-bottom:10px}
+.tour article{padding-top:13px;border-top:1px solid #c5b997}
+.tour .selection{color:#793c28;margin:6px 0}
+@media(hover:hover){.tour button:not(:disabled):hover,.tour a:hover{box-shadow:inset 0 0 0 2px #bd893d}}
+@media(max-width:440px){
+  #game[data-preview] #head .world-select img,#game[data-preview] #head .world-select i{display:none}
+  #game[data-preview] #head nav{gap:6px}
+  #game[data-preview] #book{padding-inline:9px}
+  #game[data-preview] #head .world-select{min-height:44px;max-width:120px}
+  .tour{gap:12px;padding:16px 16px 20px}
+  .tour-order li{gap:3px;grid-template-columns:23px minmax(0,1fr) auto;padding-right:5px}
+  .tour-order li strong{font-size:15px}
+  .tour-meta{font-size:13px}
+}
+@media(max-height:484px){.tour{padding:14px 20px 18px;gap:9px}}
+#game[data-preview] #head button,#game[data-preview] #route,#game[data-preview] .quick button{min-width:44px;min-height:44px}
+#game[data-preview] #book{min-width:56px}
+.tour details:not([open])>:not(summary){display:none}
+.tour[data-stage=ledger]{gap:9px}
+.tour[data-stage=ledger] article{padding-top:9px}
+.tour[data-stage=ledger] .selection{margin:2px 0}
+.tour[data-stage=ledger] .foot-actions{margin-top:8px}
+@media(max-width:390px){
+  #game[data-preview] #head nav{gap:4px}
+  #game[data-preview] #book{padding-inline:5px}
+  #game[data-preview] #head .world-select small{font-size:11px}
+}
+@media(max-width:355px){
+  #game[data-preview] #head nav #book i{display:none}
+  #game[data-preview] #head .world-select small{font-size:10px}
+}

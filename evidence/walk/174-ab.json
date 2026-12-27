@@ -1,0 +1,3051 @@
+{
+    "adopted": false,
+    "notes": "Only the first two scenes of the constant trial (dock motion/rest) finished. WINTER_TRACKS as a constant changed 1 pixel of hall motion. All three alternatives rejected. Process CPU time is quantized. Timings on a shared host.",
+    "samples": {
+        "reorder": {
+            "width": 390,
+            "height": 844,
+            "runs": 6,
+            "engine": "156.0.8078.79",
+            "samples": [
+                {
+                    "name": "dock",
+                    "moving": true,
+                    "ms": {
+                        "control": 167.8,
+                        "prior": 195
+                    },
+                    "processCpuMs": {
+                        "control": 245,
+                        "prior": 240
+                    },
+                    "match": "fc1079ecda45d6125311a9e5255fa29d68405b0a05a007a489e4c89ed540e015",
+                    "frames": [
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.5999999940395355,
+                            "ms": 170.5,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 250
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.7000000029802322,
+                            "ms": 198.5,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 240
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.7000000029802322,
+                            "ms": 114,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 240
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.7999999970197678,
+                            "ms": 158,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 240
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1,
+                            "ms": 137.29999999701977,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 240
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.7000000029802322,
+                            "ms": 177.79999999701977,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 220
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.7000000029802322,
+                            "ms": 191.5,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 220
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1.7999999970197678,
+                            "ms": 165.19999999552965,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 250
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 3.600000001490116,
+                            "ms": 187.70000000298023,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 250
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.8999999985098839,
+                            "ms": 288,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 240
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1,
+                            "ms": 202.29999999701977,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 240
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 3.399999998509884,
+                            "ms": 211.09999999403954,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 240
+                        }
+                    ]
+                },
+                {
+                    "name": "dock",
+                    "moving": false,
+                    "ms": {
+                        "control": 1033.3,
+                        "prior": 1195.9
+                    },
+                    "processCpuMs": {
+                        "control": 1245,
+                        "prior": 1255
+                    },
+                    "match": "966b4d91860b988baba395ab9454f07fcf32cde2bf0d7839635377bf561d5767",
+                    "frames": [
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 3.7000000029802322,
+                            "ms": 1172.2000000029802,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1240
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.8999999985098839,
+                            "ms": 938.5,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1240
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 8.5,
+                            "ms": 1155,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1240
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 34.20000000298023,
+                            "ms": 976.5,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1250
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 2.7999999970197678,
+                            "ms": 1002,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1270
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1.5,
+                            "ms": 1319.7000000029802,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1270
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1.5,
+                            "ms": 1291.1000000014901,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1300
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.7000000029802322,
+                            "ms": 1064.6000000014901,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1220
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.6000000014901161,
+                            "ms": 871.3999999985099,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1230
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1.0999999940395355,
+                            "ms": 1007.8999999985099,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1230
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.8999999985098839,
+                            "ms": 1236.7999999970198,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1550
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 3,
+                            "ms": 1401.4000000059605,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1380
+                        }
+                    ]
+                },
+                {
+                    "name": "hall",
+                    "moving": true,
+                    "ms": {
+                        "control": 249.4,
+                        "prior": 335.1
+                    },
+                    "processCpuMs": {
+                        "control": 245,
+                        "prior": 250
+                    },
+                    "match": "ce8c91b0470e510a154e7c57f8438b8938782d1da2cdd0a5451cab1553527364",
+                    "frames": [
+                        {
+                            "kind": "control",
+                            "calls": 86,
+                            "triangles": 59989,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 3.5999999940395355,
+                            "ms": 176.79999999701977,
+                            "pixel": [
+                                35,
+                                33,
+                                39,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 240
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 86,
+                            "triangles": 59989,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 3.2999999970197678,
+                            "ms": 276.5,
+                            "pixel": [
+                                35,
+                                33,
+                                39,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 260
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 86,
+                            "triangles": 59989,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.7000000029802322,
+                            "ms": 202,
+                            "pixel": [
+                                35,
+                                33,
+                                39,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 240
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 86,
+                            "triangles": 59989,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.8999999985098839,
+                            "ms": 223.39999999850988,
+                            "pixel": [
+                                35,
+                                33,
+                                39,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 250
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 86,
+                            "triangles": 59989,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.8000000044703484,
+                            "ms": 213.60000000149012,
+                            "pixel": [
+                                35,
+                                33,
+                                39,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 230
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 86,
+                            "triangles": 59989,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.8000000044703484,
+                            "ms": 225.70000000298023,
+                            "pixel": [
+                                35,
+                                33,
+                                39,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 190
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 86,
+                            "triangles": 59989,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.9000000059604645,
+                            "ms": 393.6000000014901,
+                            "pixel": [
+                                35,
+                                33,
+                                39,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 220
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 86,
+                            "triangles": 59989,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.5,
+                            "ms": 275.30000000447035,
+                            "pixel": [
+                                35,
+                                33,
+                                39,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 250
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 86,
+                            "triangles": 59989,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1.1000000014901161,
+                            "ms": 402.29999999701977,
+                            "pixel": [
+                                35,
+                                33,
+                                39,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 240
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 86,
+                            "triangles": 59989,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1.1000000014901161,
+                            "ms": 532.1999999955297,
+                            "pixel": [
+                                35,
+                                33,
+                                39,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 260
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 86,
+                            "triangles": 59989,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.6000000014901161,
+                            "ms": 661.3999999985099,
+                            "pixel": [
+                                35,
+                                33,
+                                39,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 280
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 86,
+                            "triangles": 59989,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.5,
+                            "ms": 581,
+                            "pixel": [
+                                35,
+                                33,
+                                39,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 260
+                        }
+                    ]
+                },
+                {
+                    "name": "hall",
+                    "moving": false,
+                    "ms": {
+                        "control": 847.6,
+                        "prior": 787.8
+                    },
+                    "processCpuMs": {
+                        "control": 1115,
+                        "prior": 1070
+                    },
+                    "match": "0d4e222f01c6bda0bd1d9556e8bf1fb09bdd4870e375491f3b1dfefe8fdbc72b",
+                    "frames": [
+                        {
+                            "kind": "control",
+                            "calls": 86,
+                            "triangles": 88779,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1,
+                            "ms": 930.2999999970198,
+                            "pixel": [
+                                33,
+                                31,
+                                37,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1190
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 86,
+                            "triangles": 88779,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.8999999985098839,
+                            "ms": 781.8999999985099,
+                            "pixel": [
+                                33,
+                                31,
+                                37,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1040
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 86,
+                            "triangles": 88779,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.8999999985098839,
+                            "ms": 793.6999999955297,
+                            "pixel": [
+                                33,
+                                31,
+                                37,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1080
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 86,
+                            "triangles": 88779,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.8000000044703484,
+                            "ms": 751.7000000029802,
+                            "pixel": [
+                                33,
+                                31,
+                                37,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1030
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 86,
+                            "triangles": 88779,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1.2000000029802322,
+                            "ms": 764.8999999985099,
+                            "pixel": [
+                                33,
+                                31,
+                                37,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1040
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 86,
+                            "triangles": 88779,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.7999999970197678,
+                            "ms": 882.2999999970198,
+                            "pixel": [
+                                33,
+                                31,
+                                37,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1120
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 86,
+                            "triangles": 88779,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 2.7000000029802322,
+                            "ms": 839,
+                            "pixel": [
+                                33,
+                                31,
+                                37,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1090
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 86,
+                            "triangles": 88779,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1.1999999955296516,
+                            "ms": 726.1000000014901,
+                            "pixel": [
+                                33,
+                                31,
+                                37,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1030
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 86,
+                            "triangles": 88779,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 8.899999998509884,
+                            "ms": 1028,
+                            "pixel": [
+                                33,
+                                31,
+                                37,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1280
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 86,
+                            "triangles": 88779,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 5.600000001490116,
+                            "ms": 548.2000000029802,
+                            "pixel": [
+                                33,
+                                31,
+                                37,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1060
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 86,
+                            "triangles": 88779,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1.2999999970197678,
+                            "ms": 615.2999999970198,
+                            "pixel": [
+                                33,
+                                31,
+                                37,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1040
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 86,
+                            "triangles": 88779,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.8999999985098839,
+                            "ms": 956.1000000014901,
+                            "pixel": [
+                                33,
+                                31,
+                                37,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1370
+                        }
+                    ]
+                }
+            ],
+            "shaders": {
+                "prior": "7ce18869715940e7005427f29f889be3db99c4c8d07acf88a3053eb995d4e454",
+                "control": "ab20a9243eb2d6e63aa1088bbb9637efefa4e1c5a246c33f05bd75fdad909d0e"
+            },
+            "measure": "Interleaved frozen main-pass replay to readPixels. ms is wall time. processCpuMs is the Chromium GPU process CPU delta from CDP at host precision. Neither measures hardware GPU time."
+        },
+        "switch": {
+            "width": 390,
+            "height": 844,
+            "runs": 8,
+            "engine": "156.0.8078.79",
+            "samples": [
+                {
+                    "name": "dock",
+                    "moving": true,
+                    "ms": {
+                        "control": 202.1,
+                        "prior": 168.5
+                    },
+                    "processCpuMs": {
+                        "control": 235,
+                        "prior": 240
+                    },
+                    "match": "fc1079ecda45d6125311a9e5255fa29d68405b0a05a007a489e4c89ed540e015",
+                    "frames": [
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1.5999999940395355,
+                            "ms": 263.69999999552965,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 280
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.8999999985098839,
+                            "ms": 265,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 270
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 2.1999999955296516,
+                            "ms": 153.29999999701977,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 250
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 2.600000001490116,
+                            "ms": 254.70000000298023,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 230
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 2.899999998509884,
+                            "ms": 194.79999999701977,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 220
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1,
+                            "ms": 190.60000000149012,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 220
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1.3000000044703484,
+                            "ms": 178.5,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 260
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1.5,
+                            "ms": 224.90000000596046,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 220
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 4.299999997019768,
+                            "ms": 174.70000000298023,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 230
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.5,
+                            "ms": 158.40000000596046,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 220
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.7000000029802322,
+                            "ms": 156,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 220
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.8999999985098839,
+                            "ms": 189.29999999701977,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 250
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1.2000000029802322,
+                            "ms": 145.89999999850988,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 250
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1,
+                            "ms": 252.5,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 240
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.6000000014901161,
+                            "ms": 137.29999999701977,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 240
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.8000000044703484,
+                            "ms": 209.40000000596046,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 240
+                        }
+                    ]
+                },
+                {
+                    "name": "dock",
+                    "moving": false,
+                    "ms": {
+                        "control": 1138.1,
+                        "prior": 963.8
+                    },
+                    "processCpuMs": {
+                        "control": 1260,
+                        "prior": 1265
+                    },
+                    "match": "966b4d91860b988baba395ab9454f07fcf32cde2bf0d7839635377bf561d5767",
+                    "frames": [
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1,
+                            "ms": 893.2000000029802,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1270
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 6.300000004470348,
+                            "ms": 803.9000000059605,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1250
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 2.7999999970197678,
+                            "ms": 797.8999999985099,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1260
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 35.69999999552965,
+                            "ms": 933.7999999970198,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1230
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.6999999955296516,
+                            "ms": 1207.5999999940395,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1270
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.9000000059604645,
+                            "ms": 1244.8000000044703,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1340
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.6000000014901161,
+                            "ms": 762.6000000014901,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1270
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 23.400000005960464,
+                            "ms": 1339.9000000059605,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1250
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.7000000029802322,
+                            "ms": 1068.6000000014901,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1240
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 5.100000001490116,
+                            "ms": 1338.8999999985099,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1320
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.6999999955296516,
+                            "ms": 1351.1000000014901,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1340
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.5,
+                            "ms": 1584.5999999940395,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1410
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1,
+                            "ms": 1808.1000000014901,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1350
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.7999999970197678,
+                            "ms": 953.1000000014901,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1250
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1.3000000044703484,
+                            "ms": 974.4000000059605,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1200
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1.5,
+                            "ms": 809.8999999985099,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1140
+                        }
+                    ]
+                },
+                {
+                    "name": "hall",
+                    "moving": true,
+                    "ms": {
+                        "control": 385.3,
+                        "prior": 310.5
+                    },
+                    "processCpuMs": {
+                        "control": 245,
+                        "prior": 235
+                    },
+                    "match": "ce8c91b0470e510a154e7c57f8438b8938782d1da2cdd0a5451cab1553527364",
+                    "frames": [
+                        {
+                            "kind": "control",
+                            "calls": 86,
+                            "triangles": 59989,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1.6000000014901161,
+                            "ms": 207.60000000149012,
+                            "pixel": [
+                                35,
+                                33,
+                                39,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 210
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 86,
+                            "triangles": 59989,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1.4000000059604645,
+                            "ms": 292.40000000596046,
+                            "pixel": [
+                                35,
+                                33,
+                                39,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 260
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 86,
+                            "triangles": 59989,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1.3000000044703484,
+                            "ms": 302.20000000298023,
+                            "pixel": [
+                                35,
+                                33,
+                                39,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 230
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 86,
+                            "triangles": 59989,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.8999999985098839,
+                            "ms": 697.5,
+                            "pixel": [
+                                35,
+                                33,
+                                39,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 360
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 86,
+                            "triangles": 59989,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1.2999999970197678,
+                            "ms": 633.8999999985099,
+                            "pixel": [
+                                35,
+                                33,
+                                39,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 230
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 86,
+                            "triangles": 59989,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.9000000059604645,
+                            "ms": 467.70000000298023,
+                            "pixel": [
+                                35,
+                                33,
+                                39,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 260
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 86,
+                            "triangles": 59989,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 2.399999998509884,
+                            "ms": 384.6000000014901,
+                            "pixel": [
+                                35,
+                                33,
+                                39,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 250
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 86,
+                            "triangles": 59989,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1.0999999940395355,
+                            "ms": 413.5,
+                            "pixel": [
+                                35,
+                                33,
+                                39,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 260
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 86,
+                            "triangles": 59989,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1,
+                            "ms": 290.30000000447035,
+                            "pixel": [
+                                35,
+                                33,
+                                39,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 240
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 86,
+                            "triangles": 59989,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1,
+                            "ms": 168.40000000596046,
+                            "pixel": [
+                                35,
+                                33,
+                                39,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 210
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 86,
+                            "triangles": 59989,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.8999999985098839,
+                            "ms": 318.80000000447035,
+                            "pixel": [
+                                35,
+                                33,
+                                39,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 240
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 86,
+                            "triangles": 59989,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 5,
+                            "ms": 228.5,
+                            "pixel": [
+                                35,
+                                33,
+                                39,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 240
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 86,
+                            "triangles": 59989,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1,
+                            "ms": 357.09999999403954,
+                            "pixel": [
+                                35,
+                                33,
+                                39,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 250
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 86,
+                            "triangles": 59989,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 2.2999999970197678,
+                            "ms": 169.70000000298023,
+                            "pixel": [
+                                35,
+                                33,
+                                39,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 230
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 86,
+                            "triangles": 59989,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.7000000029802322,
+                            "ms": 453,
+                            "pixel": [
+                                35,
+                                33,
+                                39,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 230
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 86,
+                            "triangles": 59989,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1,
+                            "ms": 728.8000000044703,
+                            "pixel": [
+                                35,
+                                33,
+                                39,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 260
+                        }
+                    ]
+                },
+                {
+                    "name": "hall",
+                    "moving": false,
+                    "ms": {
+                        "control": 1051.9,
+                        "prior": 1175.1
+                    },
+                    "processCpuMs": {
+                        "control": 985,
+                        "prior": 1060
+                    },
+                    "match": "0d4e222f01c6bda0bd1d9556e8bf1fb09bdd4870e375491f3b1dfefe8fdbc72b",
+                    "frames": [
+                        {
+                            "kind": "control",
+                            "calls": 86,
+                            "triangles": 88779,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.8999999985098839,
+                            "ms": 944.8999999985099,
+                            "pixel": [
+                                33,
+                                31,
+                                37,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 950
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 86,
+                            "triangles": 88779,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.7999999970197678,
+                            "ms": 1198,
+                            "pixel": [
+                                33,
+                                31,
+                                37,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1010
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 86,
+                            "triangles": 88779,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.8999999985098839,
+                            "ms": 1152.1999999955297,
+                            "pixel": [
+                                33,
+                                31,
+                                37,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 980
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 86,
+                            "triangles": 88779,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.8999999985098839,
+                            "ms": 1111.1000000014901,
+                            "pixel": [
+                                33,
+                                31,
+                                37,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 970
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 86,
+                            "triangles": 88779,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.8999999985098839,
+                            "ms": 764.7000000029802,
+                            "pixel": [
+                                33,
+                                31,
+                                37,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 970
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 86,
+                            "triangles": 88779,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.5999999940395355,
+                            "ms": 907.5999999940395,
+                            "pixel": [
+                                33,
+                                31,
+                                37,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1040
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 86,
+                            "triangles": 88779,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.7000000029802322,
+                            "ms": 1349,
+                            "pixel": [
+                                33,
+                                31,
+                                37,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1090
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 86,
+                            "triangles": 88779,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.5,
+                            "ms": 1185.2000000029802,
+                            "pixel": [
+                                33,
+                                31,
+                                37,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 970
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 86,
+                            "triangles": 88779,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 2.899999998509884,
+                            "ms": 1423.8000000044703,
+                            "pixel": [
+                                33,
+                                31,
+                                37,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1070
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 86,
+                            "triangles": 88779,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.7000000029802322,
+                            "ms": 1319.9000000059605,
+                            "pixel": [
+                                33,
+                                31,
+                                37,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1080
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 86,
+                            "triangles": 88779,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1.3000000044703484,
+                            "ms": 1472.8000000044703,
+                            "pixel": [
+                                33,
+                                31,
+                                37,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1060
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 86,
+                            "triangles": 88779,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.6999999955296516,
+                            "ms": 1221.7999999970198,
+                            "pixel": [
+                                33,
+                                31,
+                                37,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1050
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 86,
+                            "triangles": 88779,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.5,
+                            "ms": 865.1000000014901,
+                            "pixel": [
+                                33,
+                                31,
+                                37,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1000
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 86,
+                            "triangles": 88779,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.5999999940395355,
+                            "ms": 1037.5999999940395,
+                            "pixel": [
+                                33,
+                                31,
+                                37,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1090
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 86,
+                            "triangles": 88779,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.5999999940395355,
+                            "ms": 996.6999999955297,
+                            "pixel": [
+                                33,
+                                31,
+                                37,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1060
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 86,
+                            "triangles": 88779,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.5,
+                            "ms": 992.6000000014901,
+                            "pixel": [
+                                33,
+                                31,
+                                37,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1050
+                        }
+                    ]
+                }
+            ],
+            "shaders": {
+                "prior": "7ce18869715940e7005427f29f889be3db99c4c8d07acf88a3053eb995d4e454",
+                "control": "043e176971e65906b0a15a374b874c4c84f8ca048bded0996e75c08e1a8c9511"
+            },
+            "measure": "Interleaved frozen main-pass replay to readPixels. ms is wall time. processCpuMs is the Chromium GPU process CPU delta from CDP at host precision. Neither measures hardware GPU time."
+        },
+        "constant": {
+            "width": 390,
+            "height": 844,
+            "runs": 6,
+            "engine": "156.0.8078.79",
+            "samples": [
+                {
+                    "name": "dock",
+                    "moving": true,
+                    "ms": {
+                        "control": 335.8,
+                        "prior": 364.2
+                    },
+                    "processCpuMs": {
+                        "control": 285,
+                        "prior": 290
+                    },
+                    "match": "fc1079ecda45d6125311a9e5255fa29d68405b0a05a007a489e4c89ed540e015",
+                    "frames": [
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.7999999970197678,
+                            "ms": 412.5,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 250
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.7999999970197678,
+                            "ms": 250.89999999850988,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 250
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.6999999955296516,
+                            "ms": 301.5,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 250
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1,
+                            "ms": 417.40000000596046,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 390
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 3.399999998509884,
+                            "ms": 356.69999999552965,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 280
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.6999999955296516,
+                            "ms": 480.5,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 350
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.6999999955296516,
+                            "ms": 409.69999999552965,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 330
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1,
+                            "ms": 314.8999999985099,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 290
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 23,
+                            "ms": 279.5,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 290
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.6999999955296516,
+                            "ms": 432.8999999985099,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 340
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.6999999955296516,
+                            "ms": 318.69999999552965,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 240
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 77704,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.8999999985098839,
+                            "ms": 189.19999999552965,
+                            "pixel": [
+                                35,
+                                32,
+                                34,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                224,
+                                485
+                            ],
+                            "processCpuMs": 260
+                        }
+                    ]
+                },
+                {
+                    "name": "dock",
+                    "moving": false,
+                    "ms": {
+                        "control": 844.6,
+                        "prior": 934.1
+                    },
+                    "processCpuMs": {
+                        "control": 1255,
+                        "prior": 1275
+                    },
+                    "match": "966b4d91860b988baba395ab9454f07fcf32cde2bf0d7839635377bf561d5767",
+                    "frames": [
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1.2000000029802322,
+                            "ms": 855.8999999985099,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1290
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1.1000000014901161,
+                            "ms": 894.2000000029802,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1270
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 4.799999997019768,
+                            "ms": 832.1000000014901,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1250
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 3.899999998509884,
+                            "ms": 1042.8999999985099,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1280
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 2.899999998509884,
+                            "ms": 711.2999999970198,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1230
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1.6999999955296516,
+                            "ms": 765.2999999970198,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1260
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1.3999999985098839,
+                            "ms": 983.5,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1510
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1.2999999970197678,
+                            "ms": 833.2999999970198,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1230
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1.6999999955296516,
+                            "ms": 979.1999999955297,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1470
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 3.899999998509884,
+                            "ms": 973.8999999985099,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1280
+                        },
+                        {
+                            "kind": "prior",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 0.8999999985098839,
+                            "ms": 1175.3999999985099,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1380
+                        },
+                        {
+                            "kind": "control",
+                            "calls": 93,
+                            "triangles": 117258,
+                            "first": 0,
+                            "extraTriangles": 0,
+                            "submit": 1.1999999955296516,
+                            "ms": 748.1000000014901,
+                            "pixel": [
+                                34,
+                                30,
+                                32,
+                                255
+                            ],
+                            "err": 0,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "processCpuMs": 1230
+                        }
+                    ]
+                }
+            ],
+            "shaders": {
+                "prior": "7ce18869715940e7005427f29f889be3db99c4c8d07acf88a3053eb995d4e454",
+                "control": "ff18c03609fa306a0f28929f9764420376bcc9d7c91d2ba3706e58cf58f8dbf9"
+            },
+            "measure": "Interleaved frozen main-pass replay to readPixels. ms is wall time. processCpuMs is the Chromium GPU process CPU delta from CDP at host precision. Neither measures hardware GPU time."
+        }
+    }
+}

@@ -1,0 +1,1977 @@
+{
+    "params": {
+        "p173hRotate": "CHROMIUM=<chromium --disable-gpu> PLAY=map  SIZE=568x320 PATHS=wait,roam CUSTOM=1",
+        "p173hWide": "CHROMIUM=<chromium --disable-gpu> PLAY=map  SIZE=844x390 PATHS=knock,wait,roam,return TRAIL=step ECHO=1",
+        "p173hMap": "CHROMIUM=<chromium --disable-gpu> PLAY=map  SIZE=360x740 PATHS=knock,wait,roam,return FULL=1 REFRESH=1 CUSTOM=1",
+        "p173hWalk": "SIZE=390x844 PATHS=knock FULL=1 CUSTOM=1 RING=1 ANIMATE=1 DOOR_EYES=1 REFRESH=1 RETAKE=1",
+        "p173i_card_ink": "CHROMIUM=<chromium --disable-gpu> PLAY=map SIZE=360x740 TRAIL=step PATHS=roam ECHO=1 FULL=1 PICK=ink",
+        "p173i_card_pair": "CHROMIUM=<chromium --disable-gpu> PLAY=map SIZE=568x320 TRAIL=distance PATHS=wait ECHO=1 FULL=1 PICK=classic",
+        "p173i_card_short": "CHROMIUM=<chromium --disable-gpu> PLAY=map SIZE=768x1024 TRAIL=distance PATHS=return FULL=1",
+        "p173i_card_b": "CHROMIUM=<chromium --disable-gpu> PLAY=map ECHO=1 FULL=1 PATHS=wait REFRESH=1 TRAIL=step SIZE=390x844  SIZES=\"1920x1080 1440x900 1280x800 768x1024 430x932 393x852 390x844 375x812 360x740 844x390 740x360 667x375 568x320\"",
+        "p173i_card_bd": "CHROMIUM=<chromium --disable-gpu> PLAY=map ECHO=1 FULL=1 PATHS=roam CUSTOM=1 TRAIL=distance SIZE=1280x800"
+    },
+    "samples": {
+        "p173hRotate": [
+            {
+                "key": "01-invite",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 233,
+                "bad": []
+            },
+            {
+                "key": "02-boat",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "05-landed",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "06-shore",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "07-light-0",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "08-choices",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "09-wait",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "10-source",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "10-wait",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "09-roam",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "10-roam",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "11-afloat",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "12-log",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 293,
+                "bad": []
+            },
+            {
+                "key": "13-bell",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 306,
+                "bad": []
+            },
+            {
+                "key": "14-reopen",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 273,
+                "bad": []
+            }
+        ],
+        "p173hWide": [
+            {
+                "key": "00-offer",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "00-switch",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "01-invite",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 116,
+                "bad": []
+            },
+            {
+                "key": "02-boat",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "05-landed",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "06-shore",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "07-light-0",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "08-choices",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "09-knock",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "10-source",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "10-knock",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "09-wait",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "10-wait",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "09-roam",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "10-roam",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "07-light-1",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "09-return",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "10-return",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "11-afloat",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "12-log",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 292,
+                "bad": []
+            },
+            {
+                "key": "13-bell",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 299,
+                "bad": []
+            },
+            {
+                "key": "13-start",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "13-water",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "13-picked",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 343,
+                "bad": []
+            },
+            {
+                "key": "14-reopen",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 356,
+                "bad": []
+            }
+        ],
+        "p173hMap": [
+            {
+                "key": "01-invite",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "02-boat",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "05-landed",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "06-shore",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "07-light-0",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "08-choices",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "09-knock",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "09-reload",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "10-source",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "10-knock",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "09-wait",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "10-wait",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "09-roam",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "10-roam",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "07-light-1",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "09-return",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "10-return",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "11-afloat",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "12-log",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 170,
+                "bad": []
+            },
+            {
+                "key": "13-bell",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "14-reopen",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 147,
+                "bad": []
+            },
+            {
+                "key": "15-finished",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 200,
+                "bad": []
+            },
+            {
+                "key": "16-hidden",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "print-13-edition",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "print-16-album",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "print-17-reopened",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "17-previous",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            }
+        ],
+        "p173hWalk": [
+            {
+                "key": "01-invite",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "02-boat",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "05-landed",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "06-shore",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "07-light-0",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "07-eyes",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "07-view",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "07-shoulder",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "08-choices",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "09-knock",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "09-reload",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "10-source",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "10-knock",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "11-afloat",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "12-log",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 137,
+                "bad": []
+            },
+            {
+                "key": "13-bell",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "14-reopen",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 113,
+                "bad": []
+            },
+            {
+                "key": "15-finished",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 162,
+                "bad": []
+            },
+            {
+                "key": "16-hidden",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "16-retake",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "print-13-edition",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "print-14-finder",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "print-15-edition",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "print-16-album",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "print-17-reopened",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "17-previous",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            }
+        ],
+        "p173i_card_ink": [
+            {
+                "key": "00-offer",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "00-switch",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "01-invite",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "02-boat",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "05-landed",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "06-shore",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "07-light-0",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "08-choices",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "09-roam",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "10-source",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "10-roam",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "11-afloat",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "12-log",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 209,
+                "bad": []
+            },
+            {
+                "key": "13-bell",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 25,
+                "bad": []
+            },
+            {
+                "key": "13-start",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "13-water",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "13-picked",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 93,
+                "bad": []
+            },
+            {
+                "key": "14-reopen",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 301,
+                "bad": []
+            },
+            {
+                "key": "14-echo",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "14-pair",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "14-old",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "14-hand",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "15-finished",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 394,
+                "bad": []
+            },
+            {
+                "key": "16-hidden",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "print-13-edition",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "print-16-album",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "print-17-reopened",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "17-previous",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            }
+        ],
+        "p173i_card_pair": [
+            {
+                "key": "00-offer",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "00-switch",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "01-invite",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 164,
+                "bad": []
+            },
+            {
+                "key": "02-boat",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "05-landed",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "06-shore",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "07-light-0",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "08-choices",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "09-wait",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "10-source",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "10-wait",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "11-afloat",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "12-log",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 336,
+                "bad": []
+            },
+            {
+                "key": "13-bell",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 345,
+                "bad": []
+            },
+            {
+                "key": "13-start",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "13-water",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "13-picked",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 389,
+                "bad": []
+            },
+            {
+                "key": "14-reopen",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 400,
+                "bad": []
+            },
+            {
+                "key": "14-echo",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 204,
+                "bad": []
+            },
+            {
+                "key": "14-pair",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "14-old",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "14-hand",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "15-finished",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 520,
+                "bad": []
+            },
+            {
+                "key": "16-hidden",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 23,
+                "bad": []
+            },
+            {
+                "key": "print-13-edition",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 23,
+                "bad": []
+            },
+            {
+                "key": "print-16-album",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 91,
+                "bad": []
+            },
+            {
+                "key": "print-17-reopened",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "17-previous",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 23,
+                "bad": []
+            }
+        ],
+        "p173i_card_short": [
+            {
+                "key": "00-offer",
+                "width": 768,
+                "height": 1024,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "00-switch",
+                "width": 768,
+                "height": 1024,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "01-invite",
+                "width": 768,
+                "height": 1024,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "02-boat",
+                "width": 768,
+                "height": 1024,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "05-landed",
+                "width": 768,
+                "height": 1024,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "06-shore",
+                "width": 768,
+                "height": 1024,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "07-light-0",
+                "width": 768,
+                "height": 1024,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "08-choices",
+                "width": 768,
+                "height": 1024,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "09-return",
+                "width": 768,
+                "height": 1024,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "10-source",
+                "width": 768,
+                "height": 1024,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "10-return",
+                "width": 768,
+                "height": 1024,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "11-afloat",
+                "width": 768,
+                "height": 1024,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "12-log",
+                "width": 768,
+                "height": 1024,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "13-bell",
+                "width": 768,
+                "height": 1024,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "14-reopen",
+                "width": 768,
+                "height": 1024,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "14-pair",
+                "width": 768,
+                "height": 1024,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "14-old",
+                "width": 768,
+                "height": 1024,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "14-hand",
+                "width": 768,
+                "height": 1024,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "15-finished",
+                "width": 768,
+                "height": 1024,
+                "extra": 0,
+                "scroll": 93,
+                "bad": []
+            },
+            {
+                "key": "16-hidden",
+                "width": 768,
+                "height": 1024,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "print-13-edition",
+                "width": 768,
+                "height": 1024,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "print-16-album",
+                "width": 768,
+                "height": 1024,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "print-17-reopened",
+                "width": 768,
+                "height": 1024,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "17-previous",
+                "width": 768,
+                "height": 1024,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            }
+        ],
+        "p173i_card_b": [
+            {
+                "key": "00-offer",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "00-switch",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "01-invite",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "02-boat",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "05-landed",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "06-shore",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "07-light-0",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "08-choices",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "09-wait",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "09-reload",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "10-source",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "10-wait",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "11-afloat",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "12-log",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 178,
+                "bad": []
+            },
+            {
+                "key": "13-bell",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "13-start",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "13-water",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "13-picked",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "14-reopen",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 270,
+                "bad": []
+            },
+            {
+                "key": "14-echo",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "14-pair",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "14-words-1920x1080",
+                "width": 1920,
+                "height": 1080,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "14-words-1440x900",
+                "width": 1440,
+                "height": 900,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "14-words-1280x800",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "14-words-768x1024",
+                "width": 768,
+                "height": 1024,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "14-words-430x932",
+                "width": 430,
+                "height": 932,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "14-words-393x852",
+                "width": 393,
+                "height": 852,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "14-words-390x844",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "14-words-375x812",
+                "width": 375,
+                "height": 812,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "14-words-360x740",
+                "width": 360,
+                "height": 740,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "14-words-844x390",
+                "width": 844,
+                "height": 390,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "14-words-740x360",
+                "width": 740,
+                "height": 360,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "14-words-667x375",
+                "width": 667,
+                "height": 375,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "14-words-568x320",
+                "width": 568,
+                "height": 320,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "14-old",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "14-hand",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "15-finished",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 335,
+                "bad": []
+            },
+            {
+                "key": "16-hidden",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "print-13-edition",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "print-16-album",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "print-17-reopened",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "17-previous",
+                "width": 390,
+                "height": 844,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            }
+        ],
+        "p173i_card_bd": [
+            {
+                "key": "00-offer",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "00-switch",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "01-invite",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "02-boat",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "05-landed",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "06-shore",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "07-light-0",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "08-choices",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "09-roam",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "10-source",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "10-roam",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "11-afloat",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "12-log",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "13-bell",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "13-start",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "13-water",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "13-picked",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "14-reopen",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 62,
+                "bad": []
+            },
+            {
+                "key": "14-echo",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "14-pair",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "14-old",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "14-hand",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "15-finished",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 148,
+                "bad": []
+            },
+            {
+                "key": "16-hidden",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "print-13-edition",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "print-16-album",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "print-17-reopened",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            },
+            {
+                "key": "17-previous",
+                "width": 1280,
+                "height": 800,
+                "extra": 0,
+                "scroll": 0,
+                "bad": []
+            }
+        ]
+    }
+}

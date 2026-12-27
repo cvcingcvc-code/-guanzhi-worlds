@@ -1,0 +1,22 @@
+Three.js geometry, no timing. Each row covers 4 locations x 48 bearings.
+Scene, detail, reflected, samples, triangles (mean max), draw calls (mean max).
+
+Previous geometry, diagnostic deferred the failing assertion until after logging all rows.
+river batches 63
+river 1 false 192 41727 97972 15 41
+river 0.39 false 192 32461 74505 15 41
+river 1 true 192 31631 69307 15 40
+river 0.39 true 192 24458 61459 15 40
+snow batches 53
+snow 1 false 192 48459 88160 15 30
+snow 0.39 false 192 36440 69760 15 30
+
+Revised. Existing visibility:walk test unmodified.
+river batches 63
+river 1 false 192 41727 97972 15 41
+river 0.39 false 192 32461 74505 15 41
+river 1 true 192 26802 69307 14 40
+river 0.39 true 192 21742 61459 14 40
+snow batches 53
+snow 1 false 192 48459 88160 15 30
+snow 0.39 false 192 36440 69760 15 30

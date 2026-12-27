@@ -1,0 +1,79 @@
+{
+    "engine": "156.0.8078.79",
+    "land": "river",
+    "kind": "touch",
+    "width": 390,
+    "height": 844,
+    "rows": [
+        {
+            "caseName": "choose",
+            "errors": [],
+            "down": {
+                "mode": "loading",
+                "received": "\u4e4c\u7bf7\u8239\u6a21\u578b \u00b7 16 B / 180.5 KB",
+                "button": true,
+                "events": [
+                    [
+                        "pointerdown",
+                        "skip",
+                        true,
+                        9809
+                    ]
+                ],
+                "live": 1,
+                "lost": 0,
+                "acquired": 1,
+                "firstDraw": 0,
+                "now": 9816
+            },
+            "held": {
+                "mode": "3d",
+                "received": "\u6a21\u578b\u5c31\u7eea \u00b7 \u6b63\u5728\u51c6\u5907\u4e09\u7ef4\u753b\u9762",
+                "button": false,
+                "events": [
+                    [
+                        "pointerdown",
+                        "skip",
+                        true,
+                        9809
+                    ]
+                ],
+                "live": 1,
+                "lost": 0,
+                "acquired": 1,
+                "firstDraw": 11640,
+                "now": 12826
+            },
+            "end": {
+                "mode": "3d",
+                "received": "\u6a21\u578b\u5c31\u7eea \u00b7 \u6b63\u5728\u51c6\u5907\u4e09\u7ef4\u753b\u9762",
+                "button": false,
+                "events": [
+                    [
+                        "pointerdown",
+                        "skip",
+                        true,
+                        9809
+                    ],
+                    [
+                        "pointerup",
+                        "skip",
+                        true,
+                        17636
+                    ],
+                    [
+                        "click",
+                        "board",
+                        true,
+                        17643
+                    ]
+                ],
+                "live": 1,
+                "lost": 0,
+                "acquired": 1,
+                "firstDraw": 11640,
+                "now": 17999
+            }
+        }
+    ]
+}

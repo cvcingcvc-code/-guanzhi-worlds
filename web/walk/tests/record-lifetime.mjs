@@ -1,0 +1,76 @@
+import {build} from 'esbuild'
+import assert from 'node:assert/strict'
+import {fileURLToPath} from 'node:url'
+const root=fileURLToPath(new URL('../src/',import.meta.url))
+const bundle=await build({stdin:{contents:"export * from './route';export * from './progress'",resolveDir:root},bundle:true,format:'esm',write:false})
+const {SnowBell,Progress,journalKey,journeyKey}=await import('data:text/javascript;base64,'+Buffer.from(bundle.outputFiles[0].contents).toString('base64'))
+const store=new Map()
+let noSpace=false
+globalThis.localStorage={
+  getItem:k=>store.get(k)??null,
+  setItem(k,v){if(noSpace)throw Error('Quota');store.set(k,v)},
+  removeItem:k=>store.delete(k)
+}
+const pose={x:1,z:2,yaw:0,face:0,pitch:0,eyes:false}
+const saved=()=>JSON.parse(store.get(journalKey))
+for(const value of ['{','[]','null','"strange"']){
+  store.set(journalKey,value)
+  store.set(journeyKey,value)
+  const bad=new Progress(),trip=new SnowBell(bad)
+  assert(bad.damaged&&!bad.local)
+  assert(trip.damaged&&!trip.local)
+  bad.award('boat')
+  bad.checkpoint('snow',pose)
+  trip.start()
+  assert(bad.has('boat')&&trip.phase==='boat')
+  assert.equal(store.get(journalKey),value)
+  assert.equal(store.get(journeyKey),value)
+}
+store.clear()
+const one=new Progress(),two=new Progress()
+one.award('boat');one.checkpoint('river',pose)
+two.award('law');two.checkpoint('snow',pose)
+one.sync()
+assert.deepEqual(one.data.found,['boat','law'])
+assert.deepEqual(saved().found,['boat','law'])
+assert.equal(one.data.land,'snow')
+one.checkpoint('river',pose,true)
+assert.equal(saved().land,'snow')
+one.setPier('canal')
+two.checkpoint('snow',{...pose,yaw:1.5})
+assert.equal(saved().pier,'canal')
+assert.equal(saved().saved.river.x,1)
+assert.equal(saved().saved.snow.yaw,1.5)
+// Emulate a delayed writer who started with fewer stamps in this epoch.
+const disk=saved()
+store.set(journalKey,JSON.stringify({...disk,found:['rice','law']}))
+one.sync();two.sync()
+assert.deepEqual(saved().found,['rice','law','boat'])
+for(const id of ['bell','catkin'])one.award(id)
+one.completeStudy('catkin','line20')
+const a=new SnowBell(one),b=new SnowBell(two)
+a.start()
+a.read('boat',0,false);a.board('boat');a.listen('silent',true);a.read('bell',0,true);a.read('catkin',0,false)
+assert(a.finish('line20'))
+two.completeStudy('catkin','ink:梅影落寒窗')
+assert(b.finish('ink:梅影落寒窗',true))
+a.sync()
+assert.deepEqual(a.lines,['ink:梅影落寒窗','line20'])
+const stale=JSON.parse(store.get(journeyKey))
+store.set(journeyKey,JSON.stringify({...stale,lines:[stale.verse]}))
+b.sync()
+assert.deepEqual(JSON.parse(store.get(journeyKey)).lines,['ink:梅影落寒窗','line20'])
+one.clear();a.clear()
+two.save();b.pause()
+assert.deepEqual(saved().found,[])
+assert(!b.phase&&!b.lines.length)
+assert.equal(store.get(journeyKey),undefined)
+assert.deepEqual(saved().saved,{})
+noSpace=true
+two.award('tea')
+assert(!two.local&&two.has('tea'))
+noSpace=false
+two.save()
+assert(two.local)
+assert.deepEqual(saved().found,['tea'])
+console.log('OK · damaged JSON retained / delayed write / two verses / reset / no storage space then retry')

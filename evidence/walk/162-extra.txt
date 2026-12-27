@@ -1,0 +1,14 @@
+OK 3d sail, stop, bell, disembark, reverse, dock transfer, reload
+OK 3d sail, stop, bell, disembark, reverse, dock transfer, reload
+OK map avoids context, loading is concurrent, early exit releases the surface and retry owns a new one { live: 1, requests: 2, losses: 1, acquired: 2 }
+OK actual bridge mesh {
+  rays: 3856,
+  overheadError: 0.012575203375829958,
+  pathError: 0.002999749516907735
+}
+OK Rights-702c3b5cb6bd-888c3ae4 114 63 7 blocked, 26 layouts
+near 32021 tested { cut: 1080, silk: 1080, rail: 1404, upright: 1080 } missed {}
+far 7935 tested { cut: 1080, silk: 1080, rail: 1404, upright: 1080 } missed {}
+left 32021 tested { cut: 1080, silk: 1044, rail: 1404, upright: 1080, stile: 36 } missed {}
+right 32021 tested { cut: 1080, silk: 1044, rail: 1404, upright: 1080, stile: 36 } missed {}
+OK matched all buffers, draws, triangle counts and PNG digests 42

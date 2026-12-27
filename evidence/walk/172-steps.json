@@ -1,0 +1,2568 @@
+{
+    "method": "Chromium SwiftShader. Trace event times in ms. Fence is submission, not completion. Isolated sparse path and camera are not user rates.",
+    "priorFailure": [
+        {
+            "release": 162,
+            "case": "tracks-game",
+            "width": 390,
+            "writes": 2,
+            "live": 1,
+            "low": 18,
+            "high": 205
+        },
+        {
+            "case": "after sampling only",
+            "width": 1280,
+            "writes": 2,
+            "live": 1,
+            "low": 18,
+            "high": 204
+        },
+        {
+            "case": "instrumented cTrace",
+            "width": 1280,
+            "writes": 2
+        }
+    ],
+    "steps": {
+        "conditions": 32,
+        "before": "0 !== 1",
+        "after": "passed"
+    },
+    "runs": [
+        [
+            "step-off",
+            "p172eFirst",
+            ""
+        ],
+        [
+            "sparse-steps",
+            "p172eRun",
+            ""
+        ],
+        [
+            "tracks-game",
+            "p172eKeys",
+            "TRACE=1"
+        ],
+        [
+            "sparse-views",
+            "p172ePhone",
+            "SIZE=390x844"
+        ],
+        [
+            "sparse-views",
+            "p172eDesk",
+            "SIZE=1280x800"
+        ],
+        [
+            "imprints",
+            "p172eImpressions",
+            ""
+        ],
+        [
+            "tracks-game",
+            "p172eGl",
+            ""
+        ],
+        [
+            "traces",
+            "p172eTrace",
+            "SIZE=390x844"
+        ],
+        [
+            "tracks-game",
+            "p172eFrame",
+            "TRACE=1"
+        ]
+    ],
+    "samples": {
+        "previous": {
+            "tickMs": 60,
+            "observations": [
+                {
+                    "name": "walk",
+                    "ticks": 23,
+                    "stride": 2,
+                    "metres": 4.2498,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 1265,
+                    "sends": 6
+                },
+                {
+                    "name": "walk",
+                    "ticks": 23,
+                    "stride": 4,
+                    "metres": 4.2498,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 1265,
+                    "sends": 6
+                },
+                {
+                    "name": "walk",
+                    "ticks": 23,
+                    "stride": 6,
+                    "metres": 4.2498,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 1265,
+                    "sends": 4
+                },
+                {
+                    "name": "walk",
+                    "ticks": 23,
+                    "stride": 9,
+                    "metres": 4.2498,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 1265,
+                    "sends": 3
+                },
+                {
+                    "name": "walk",
+                    "ticks": 23,
+                    "stride": 12,
+                    "metres": 4.2498,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 1265,
+                    "sends": 2
+                },
+                {
+                    "name": "walk",
+                    "ticks": 23,
+                    "stride": 18,
+                    "metres": 4.2498,
+                    "fine": 6,
+                    "sparse": 1,
+                    "changed": 1056,
+                    "all": 1265,
+                    "sends": 1
+                },
+                {
+                    "name": "walk",
+                    "ticks": 23,
+                    "stride": 24,
+                    "metres": 4.2498,
+                    "fine": 6,
+                    "sparse": 0,
+                    "changed": 1265,
+                    "all": 1265,
+                    "sends": 0
+                },
+                {
+                    "name": "dash",
+                    "ticks": 16,
+                    "stride": 2,
+                    "metres": 4.5064,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 1265,
+                    "sends": 6
+                },
+                {
+                    "name": "dash",
+                    "ticks": 16,
+                    "stride": 4,
+                    "metres": 4.5064,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 1265,
+                    "sends": 4
+                },
+                {
+                    "name": "dash",
+                    "ticks": 16,
+                    "stride": 6,
+                    "metres": 4.5064,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 1265,
+                    "sends": 3
+                },
+                {
+                    "name": "dash",
+                    "ticks": 16,
+                    "stride": 9,
+                    "metres": 4.5064,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 1265,
+                    "sends": 2
+                },
+                {
+                    "name": "dash",
+                    "ticks": 16,
+                    "stride": 12,
+                    "metres": 4.5064,
+                    "fine": 6,
+                    "sparse": 1,
+                    "changed": 1056,
+                    "all": 1265,
+                    "sends": 1
+                },
+                {
+                    "name": "dash",
+                    "ticks": 16,
+                    "stride": 18,
+                    "metres": 4.5064,
+                    "fine": 6,
+                    "sparse": 0,
+                    "changed": 1265,
+                    "all": 1265,
+                    "sends": 0
+                },
+                {
+                    "name": "dash",
+                    "ticks": 16,
+                    "stride": 24,
+                    "metres": 4.5064,
+                    "fine": 6,
+                    "sparse": 0,
+                    "changed": 1265,
+                    "all": 1265,
+                    "sends": 0
+                },
+                {
+                    "name": "turn",
+                    "ticks": 24,
+                    "stride": 2,
+                    "metres": 4.4388,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 240,
+                    "all": 1258,
+                    "sends": 6
+                },
+                {
+                    "name": "turn",
+                    "ticks": 24,
+                    "stride": 4,
+                    "metres": 4.4388,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 1178,
+                    "all": 1709,
+                    "sends": 6
+                },
+                {
+                    "name": "turn",
+                    "ticks": 24,
+                    "stride": 6,
+                    "metres": 4.4388,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 1172,
+                    "all": 1594,
+                    "sends": 4
+                },
+                {
+                    "name": "turn",
+                    "ticks": 24,
+                    "stride": 9,
+                    "metres": 4.4388,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 1182,
+                    "all": 1668,
+                    "sends": 3
+                },
+                {
+                    "name": "turn",
+                    "ticks": 24,
+                    "stride": 12,
+                    "metres": 4.4388,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 2417,
+                    "all": 2426,
+                    "sends": 2
+                },
+                {
+                    "name": "turn",
+                    "ticks": 24,
+                    "stride": 18,
+                    "metres": 4.4388,
+                    "fine": 6,
+                    "sparse": 1,
+                    "changed": 1312,
+                    "all": 1333,
+                    "sends": 1
+                },
+                {
+                    "name": "turn",
+                    "ticks": 24,
+                    "stride": 24,
+                    "metres": 4.4388,
+                    "fine": 6,
+                    "sparse": 0,
+                    "changed": 1252,
+                    "all": 1252,
+                    "sends": 0
+                },
+                {
+                    "name": "return",
+                    "ticks": 24,
+                    "stride": 2,
+                    "metres": 4.4388,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 271,
+                    "all": 843,
+                    "sends": 6
+                },
+                {
+                    "name": "return",
+                    "ticks": 24,
+                    "stride": 4,
+                    "metres": 4.4388,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 480,
+                    "all": 921,
+                    "sends": 6
+                },
+                {
+                    "name": "return",
+                    "ticks": 24,
+                    "stride": 6,
+                    "metres": 4.4388,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 628,
+                    "all": 989,
+                    "sends": 4
+                },
+                {
+                    "name": "return",
+                    "ticks": 24,
+                    "stride": 9,
+                    "metres": 4.4388,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 989,
+                    "all": 1246,
+                    "sends": 3
+                },
+                {
+                    "name": "return",
+                    "ticks": 24,
+                    "stride": 12,
+                    "metres": 4.4388,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 1007,
+                    "all": 1213,
+                    "sends": 2
+                },
+                {
+                    "name": "return",
+                    "ticks": 24,
+                    "stride": 18,
+                    "metres": 4.4388,
+                    "fine": 6,
+                    "sparse": 1,
+                    "changed": 709,
+                    "all": 829,
+                    "sends": 1
+                },
+                {
+                    "name": "return",
+                    "ticks": 24,
+                    "stride": 24,
+                    "metres": 4.4388,
+                    "fine": 6,
+                    "sparse": 0,
+                    "changed": 829,
+                    "all": 829,
+                    "sends": 0
+                }
+            ]
+        },
+        "movement": {
+            "tickMs": 60,
+            "observations": [
+                {
+                    "name": "walk",
+                    "ticks": 23,
+                    "stride": 2,
+                    "metres": 4.2498,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 1265,
+                    "sends": 6
+                },
+                {
+                    "name": "walk",
+                    "ticks": 23,
+                    "stride": 4,
+                    "metres": 4.2498,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 1265,
+                    "sends": 6
+                },
+                {
+                    "name": "walk",
+                    "ticks": 23,
+                    "stride": 6,
+                    "metres": 4.2498,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 1265,
+                    "sends": 4
+                },
+                {
+                    "name": "walk",
+                    "ticks": 23,
+                    "stride": 9,
+                    "metres": 4.2498,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 1265,
+                    "sends": 3
+                },
+                {
+                    "name": "walk",
+                    "ticks": 23,
+                    "stride": 12,
+                    "metres": 4.2498,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 1265,
+                    "sends": 2
+                },
+                {
+                    "name": "walk",
+                    "ticks": 23,
+                    "stride": 18,
+                    "metres": 4.2498,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 1265,
+                    "sends": 2
+                },
+                {
+                    "name": "walk",
+                    "ticks": 23,
+                    "stride": 24,
+                    "metres": 4.2498,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 1265,
+                    "sends": 1
+                },
+                {
+                    "name": "dash",
+                    "ticks": 16,
+                    "stride": 2,
+                    "metres": 4.5064,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 1265,
+                    "sends": 6
+                },
+                {
+                    "name": "dash",
+                    "ticks": 16,
+                    "stride": 4,
+                    "metres": 4.5064,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 1265,
+                    "sends": 4
+                },
+                {
+                    "name": "dash",
+                    "ticks": 16,
+                    "stride": 6,
+                    "metres": 4.5064,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 1265,
+                    "sends": 3
+                },
+                {
+                    "name": "dash",
+                    "ticks": 16,
+                    "stride": 9,
+                    "metres": 4.5064,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 1265,
+                    "sends": 2
+                },
+                {
+                    "name": "dash",
+                    "ticks": 16,
+                    "stride": 12,
+                    "metres": 4.5064,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 1265,
+                    "sends": 2
+                },
+                {
+                    "name": "dash",
+                    "ticks": 16,
+                    "stride": 18,
+                    "metres": 4.5064,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 1265,
+                    "sends": 1
+                },
+                {
+                    "name": "dash",
+                    "ticks": 16,
+                    "stride": 24,
+                    "metres": 4.5064,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 1265,
+                    "sends": 1
+                },
+                {
+                    "name": "turn",
+                    "ticks": 24,
+                    "stride": 2,
+                    "metres": 4.4388,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 1252,
+                    "sends": 6
+                },
+                {
+                    "name": "turn",
+                    "ticks": 24,
+                    "stride": 4,
+                    "metres": 4.4388,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 1252,
+                    "sends": 6
+                },
+                {
+                    "name": "turn",
+                    "ticks": 24,
+                    "stride": 6,
+                    "metres": 4.4388,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 1252,
+                    "sends": 4
+                },
+                {
+                    "name": "turn",
+                    "ticks": 24,
+                    "stride": 9,
+                    "metres": 4.4388,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 1252,
+                    "sends": 3
+                },
+                {
+                    "name": "turn",
+                    "ticks": 24,
+                    "stride": 12,
+                    "metres": 4.4388,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 1252,
+                    "sends": 2
+                },
+                {
+                    "name": "turn",
+                    "ticks": 24,
+                    "stride": 18,
+                    "metres": 4.4388,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 1252,
+                    "sends": 2
+                },
+                {
+                    "name": "turn",
+                    "ticks": 24,
+                    "stride": 24,
+                    "metres": 4.4388,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 1252,
+                    "sends": 1
+                },
+                {
+                    "name": "return",
+                    "ticks": 24,
+                    "stride": 2,
+                    "metres": 4.4388,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 829,
+                    "sends": 6
+                },
+                {
+                    "name": "return",
+                    "ticks": 24,
+                    "stride": 4,
+                    "metres": 4.4388,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 829,
+                    "sends": 6
+                },
+                {
+                    "name": "return",
+                    "ticks": 24,
+                    "stride": 6,
+                    "metres": 4.4388,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 829,
+                    "sends": 4
+                },
+                {
+                    "name": "return",
+                    "ticks": 24,
+                    "stride": 9,
+                    "metres": 4.4388,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 829,
+                    "sends": 3
+                },
+                {
+                    "name": "return",
+                    "ticks": 24,
+                    "stride": 12,
+                    "metres": 4.4388,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 829,
+                    "sends": 2
+                },
+                {
+                    "name": "return",
+                    "ticks": 24,
+                    "stride": 18,
+                    "metres": 4.4388,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 829,
+                    "sends": 2
+                },
+                {
+                    "name": "return",
+                    "ticks": 24,
+                    "stride": 24,
+                    "metres": 4.4388,
+                    "fine": 6,
+                    "sparse": 6,
+                    "changed": 0,
+                    "all": 829,
+                    "sends": 1
+                }
+            ]
+        },
+        "withDeparture": {
+            "tickMs": 60,
+            "observations": [
+                {
+                    "name": "walk",
+                    "ticks": 23,
+                    "stride": 2,
+                    "metres": 4.2498,
+                    "fine": 7,
+                    "sparse": 7,
+                    "changed": 0,
+                    "all": 1470,
+                    "sends": 8
+                },
+                {
+                    "name": "walk",
+                    "ticks": 23,
+                    "stride": 4,
+                    "metres": 4.2498,
+                    "fine": 7,
+                    "sparse": 7,
+                    "changed": 0,
+                    "all": 1470,
+                    "sends": 6
+                },
+                {
+                    "name": "walk",
+                    "ticks": 23,
+                    "stride": 6,
+                    "metres": 4.2498,
+                    "fine": 7,
+                    "sparse": 7,
+                    "changed": 0,
+                    "all": 1470,
+                    "sends": 4
+                },
+                {
+                    "name": "walk",
+                    "ticks": 23,
+                    "stride": 9,
+                    "metres": 4.2498,
+                    "fine": 7,
+                    "sparse": 7,
+                    "changed": 0,
+                    "all": 1470,
+                    "sends": 3
+                },
+                {
+                    "name": "walk",
+                    "ticks": 23,
+                    "stride": 12,
+                    "metres": 4.2498,
+                    "fine": 7,
+                    "sparse": 7,
+                    "changed": 0,
+                    "all": 1470,
+                    "sends": 2
+                },
+                {
+                    "name": "walk",
+                    "ticks": 23,
+                    "stride": 18,
+                    "metres": 4.2498,
+                    "fine": 7,
+                    "sparse": 7,
+                    "changed": 0,
+                    "all": 1470,
+                    "sends": 2
+                },
+                {
+                    "name": "walk",
+                    "ticks": 23,
+                    "stride": 24,
+                    "metres": 4.2498,
+                    "fine": 7,
+                    "sparse": 7,
+                    "changed": 0,
+                    "all": 1470,
+                    "sends": 1
+                },
+                {
+                    "name": "dash",
+                    "ticks": 16,
+                    "stride": 2,
+                    "metres": 4.5064,
+                    "fine": 7,
+                    "sparse": 7,
+                    "changed": 0,
+                    "all": 1470,
+                    "sends": 6
+                },
+                {
+                    "name": "dash",
+                    "ticks": 16,
+                    "stride": 4,
+                    "metres": 4.5064,
+                    "fine": 7,
+                    "sparse": 7,
+                    "changed": 0,
+                    "all": 1470,
+                    "sends": 4
+                },
+                {
+                    "name": "dash",
+                    "ticks": 16,
+                    "stride": 6,
+                    "metres": 4.5064,
+                    "fine": 7,
+                    "sparse": 7,
+                    "changed": 0,
+                    "all": 1470,
+                    "sends": 3
+                },
+                {
+                    "name": "dash",
+                    "ticks": 16,
+                    "stride": 9,
+                    "metres": 4.5064,
+                    "fine": 7,
+                    "sparse": 7,
+                    "changed": 0,
+                    "all": 1470,
+                    "sends": 2
+                },
+                {
+                    "name": "dash",
+                    "ticks": 16,
+                    "stride": 12,
+                    "metres": 4.5064,
+                    "fine": 7,
+                    "sparse": 7,
+                    "changed": 0,
+                    "all": 1470,
+                    "sends": 2
+                },
+                {
+                    "name": "dash",
+                    "ticks": 16,
+                    "stride": 18,
+                    "metres": 4.5064,
+                    "fine": 7,
+                    "sparse": 7,
+                    "changed": 0,
+                    "all": 1470,
+                    "sends": 1
+                },
+                {
+                    "name": "dash",
+                    "ticks": 16,
+                    "stride": 24,
+                    "metres": 4.5064,
+                    "fine": 7,
+                    "sparse": 7,
+                    "changed": 0,
+                    "all": 1470,
+                    "sends": 1
+                },
+                {
+                    "name": "turn",
+                    "ticks": 24,
+                    "stride": 2,
+                    "metres": 4.4388,
+                    "fine": 7,
+                    "sparse": 7,
+                    "changed": 0,
+                    "all": 1457,
+                    "sends": 7
+                },
+                {
+                    "name": "turn",
+                    "ticks": 24,
+                    "stride": 4,
+                    "metres": 4.4388,
+                    "fine": 7,
+                    "sparse": 7,
+                    "changed": 0,
+                    "all": 1457,
+                    "sends": 6
+                },
+                {
+                    "name": "turn",
+                    "ticks": 24,
+                    "stride": 6,
+                    "metres": 4.4388,
+                    "fine": 7,
+                    "sparse": 7,
+                    "changed": 0,
+                    "all": 1457,
+                    "sends": 4
+                },
+                {
+                    "name": "turn",
+                    "ticks": 24,
+                    "stride": 9,
+                    "metres": 4.4388,
+                    "fine": 7,
+                    "sparse": 7,
+                    "changed": 0,
+                    "all": 1457,
+                    "sends": 3
+                },
+                {
+                    "name": "turn",
+                    "ticks": 24,
+                    "stride": 12,
+                    "metres": 4.4388,
+                    "fine": 7,
+                    "sparse": 7,
+                    "changed": 0,
+                    "all": 1457,
+                    "sends": 2
+                },
+                {
+                    "name": "turn",
+                    "ticks": 24,
+                    "stride": 18,
+                    "metres": 4.4388,
+                    "fine": 7,
+                    "sparse": 7,
+                    "changed": 0,
+                    "all": 1457,
+                    "sends": 2
+                },
+                {
+                    "name": "turn",
+                    "ticks": 24,
+                    "stride": 24,
+                    "metres": 4.4388,
+                    "fine": 7,
+                    "sparse": 7,
+                    "changed": 0,
+                    "all": 1457,
+                    "sends": 1
+                },
+                {
+                    "name": "return",
+                    "ticks": 24,
+                    "stride": 2,
+                    "metres": 4.4388,
+                    "fine": 7,
+                    "sparse": 7,
+                    "changed": 0,
+                    "all": 1034,
+                    "sends": 7
+                },
+                {
+                    "name": "return",
+                    "ticks": 24,
+                    "stride": 4,
+                    "metres": 4.4388,
+                    "fine": 7,
+                    "sparse": 7,
+                    "changed": 0,
+                    "all": 1034,
+                    "sends": 6
+                },
+                {
+                    "name": "return",
+                    "ticks": 24,
+                    "stride": 6,
+                    "metres": 4.4388,
+                    "fine": 7,
+                    "sparse": 7,
+                    "changed": 0,
+                    "all": 1034,
+                    "sends": 4
+                },
+                {
+                    "name": "return",
+                    "ticks": 24,
+                    "stride": 9,
+                    "metres": 4.4388,
+                    "fine": 7,
+                    "sparse": 7,
+                    "changed": 0,
+                    "all": 1034,
+                    "sends": 3
+                },
+                {
+                    "name": "return",
+                    "ticks": 24,
+                    "stride": 12,
+                    "metres": 4.4388,
+                    "fine": 7,
+                    "sparse": 7,
+                    "changed": 0,
+                    "all": 1034,
+                    "sends": 2
+                },
+                {
+                    "name": "return",
+                    "ticks": 24,
+                    "stride": 18,
+                    "metres": 4.4388,
+                    "fine": 7,
+                    "sparse": 7,
+                    "changed": 0,
+                    "all": 1034,
+                    "sends": 2
+                },
+                {
+                    "name": "return",
+                    "ticks": 24,
+                    "stride": 24,
+                    "metres": 4.4388,
+                    "fine": 7,
+                    "sparse": 7,
+                    "changed": 0,
+                    "all": 1034,
+                    "sends": 1
+                }
+            ]
+        },
+        "priorPhone": {
+            "width": 390,
+            "height": 844,
+            "shots": [
+                {
+                    "kind": "walk",
+                    "x": 5.76,
+                    "z": -0.538811751223798,
+                    "heading": 3.141592653589793,
+                    "pitch": 0.76,
+                    "moved": 4.438811751223797,
+                    "submissions": 1,
+                    "contact": false
+                },
+                {
+                    "kind": "turn",
+                    "x": 7.271998017758673,
+                    "z": 3.241186265834573,
+                    "heading": 2.271592653589793,
+                    "pitch": 1.067,
+                    "moved": 4.438811751223788,
+                    "submissions": 2,
+                    "contact": false
+                }
+            ]
+        },
+        "priorDesk": {
+            "width": 1280,
+            "height": 800,
+            "shots": [
+                {
+                    "kind": "walk",
+                    "x": 5.76,
+                    "z": -0.538811751223798,
+                    "heading": 3.141592653589793,
+                    "pitch": 0.76,
+                    "moved": 4.438811751223797,
+                    "submissions": 1,
+                    "contact": false
+                },
+                {
+                    "kind": "turn",
+                    "x": 7.271998017758673,
+                    "z": 3.241186265834573,
+                    "heading": 2.271592653589793,
+                    "pitch": 1.067,
+                    "moved": 4.438811751223788,
+                    "submissions": 2,
+                    "contact": false
+                }
+            ]
+        },
+        "priorTurn": {
+            "width": 1280,
+            "height": 800,
+            "shots": [
+                {
+                    "kind": "turn",
+                    "x": 7.271998017758673,
+                    "z": 3.241186265834573,
+                    "heading": -1.027,
+                    "pitch": 0.933,
+                    "moved": 4.438811751223788,
+                    "submissions": 2,
+                    "contact": false
+                }
+            ]
+        },
+        "priorSmallTurn": {
+            "width": 390,
+            "height": 844,
+            "shots": [
+                {
+                    "kind": "turn",
+                    "x": 7.271998017758673,
+                    "z": 3.241186265834573,
+                    "heading": -1.027,
+                    "pitch": 0.933,
+                    "moved": 4.438811751223788,
+                    "submissions": 2,
+                    "contact": false
+                }
+            ]
+        },
+        "currentPhone": {
+            "width": 390,
+            "height": 844,
+            "shots": [
+                {
+                    "kind": "walk",
+                    "x": 5.76,
+                    "z": -0.538811751223798,
+                    "heading": 3.141592653589793,
+                    "pitch": 0.76,
+                    "moved": 4.438811751223797,
+                    "submissions": 1,
+                    "contact": true
+                },
+                {
+                    "kind": "turn",
+                    "x": 7.271998017758673,
+                    "z": 3.241186265834573,
+                    "heading": -1.027,
+                    "pitch": 0.933,
+                    "moved": 4.438811751223788,
+                    "submissions": 2,
+                    "contact": true
+                }
+            ]
+        },
+        "currentDesk": {
+            "width": 1280,
+            "height": 800,
+            "shots": [
+                {
+                    "kind": "walk",
+                    "x": 5.76,
+                    "z": -0.538811751223798,
+                    "heading": 3.141592653589793,
+                    "pitch": 0.76,
+                    "moved": 4.438811751223797,
+                    "submissions": 1,
+                    "contact": true
+                },
+                {
+                    "kind": "turn",
+                    "x": 7.271998017758673,
+                    "z": 3.241186265834573,
+                    "heading": -1.027,
+                    "pitch": 0.933,
+                    "moved": 4.438811751223788,
+                    "submissions": 2,
+                    "contact": true
+                }
+            ]
+        },
+        "cTrace390": {
+            "width": 390,
+            "height": 844,
+            "moved": {
+                "writes": 3,
+                "live": 1,
+                "low": 17,
+                "high": 205
+            },
+            "events": [
+                [
+                    10489,
+                    "ink",
+                    0
+                ],
+                [
+                    11128,
+                    "fence",
+                    390,
+                    844,
+                    1
+                ],
+                [
+                    16911,
+                    "pointerdown",
+                    "nub",
+                    16899
+                ],
+                [
+                    16966,
+                    "pointermove",
+                    "stick",
+                    16915
+                ],
+                [
+                    17677,
+                    "fence",
+                    224,
+                    485,
+                    1
+                ],
+                [
+                    18738,
+                    "ink",
+                    633
+                ],
+                [
+                    18739,
+                    "fence",
+                    224,
+                    485,
+                    2
+                ],
+                [
+                    18791,
+                    "pointerup",
+                    "stick",
+                    18239
+                ],
+                [
+                    19807,
+                    "ink",
+                    845
+                ],
+                [
+                    19815,
+                    "fence",
+                    224,
+                    485,
+                    3
+                ],
+                [
+                    21082,
+                    "fence",
+                    390,
+                    844,
+                    3
+                ],
+                [
+                    22191,
+                    "pointerdown",
+                    "",
+                    21115
+                ],
+                [
+                    22209,
+                    "pointerup",
+                    "",
+                    21115
+                ],
+                [
+                    22238,
+                    "click",
+                    "",
+                    21115
+                ],
+                [
+                    22299,
+                    "fence",
+                    390,
+                    844,
+                    3
+                ],
+                [
+                    23586,
+                    "pointerdown",
+                    "vista",
+                    22342
+                ],
+                [
+                    24078,
+                    "pointermove",
+                    "stage",
+                    23591
+                ],
+                [
+                    24089,
+                    "fence",
+                    224,
+                    485,
+                    3
+                ],
+                [
+                    24102,
+                    "pointerup",
+                    "stage",
+                    24082
+                ],
+                [
+                    24439,
+                    "fence",
+                    390,
+                    844,
+                    3
+                ]
+            ]
+        },
+        "cTrace1280": {
+            "width": 1280,
+            "height": 800,
+            "moved": {
+                "writes": 2,
+                "live": 1,
+                "low": 18,
+                "high": 204
+            },
+            "events": [
+                [
+                    5607,
+                    "ink",
+                    0
+                ],
+                [
+                    6305,
+                    "fence",
+                    1280,
+                    800,
+                    1
+                ],
+                [
+                    13119,
+                    "keydown",
+                    "KeyS",
+                    13118
+                ],
+                [
+                    13332,
+                    "fence",
+                    736,
+                    459,
+                    1
+                ],
+                [
+                    14384,
+                    "keyup",
+                    "KeyS",
+                    14383
+                ],
+                [
+                    14863,
+                    "ink",
+                    632
+                ],
+                [
+                    14867,
+                    "fence",
+                    736,
+                    459,
+                    2
+                ],
+                [
+                    16328,
+                    "fence",
+                    1280,
+                    800,
+                    2
+                ],
+                [
+                    16414,
+                    "pointerdown",
+                    "",
+                    16404
+                ],
+                [
+                    16420,
+                    "pointerup",
+                    "",
+                    16404
+                ],
+                [
+                    16420,
+                    "click",
+                    "",
+                    16404
+                ],
+                [
+                    18193,
+                    "fence",
+                    1280,
+                    800,
+                    2
+                ],
+                [
+                    18293,
+                    "pointerdown",
+                    "vista",
+                    18189
+                ],
+                [
+                    20019,
+                    "pointermove",
+                    "stage",
+                    18399
+                ],
+                [
+                    20031,
+                    "fence",
+                    736,
+                    459,
+                    2
+                ],
+                [
+                    20561,
+                    "pointermove",
+                    "stage",
+                    20071
+                ],
+                [
+                    20563,
+                    "fence",
+                    736,
+                    459,
+                    2
+                ],
+                [
+                    20869,
+                    "pointermove",
+                    "stage",
+                    20579
+                ],
+                [
+                    20873,
+                    "fence",
+                    736,
+                    459,
+                    2
+                ],
+                [
+                    20888,
+                    "pointermove",
+                    "stage",
+                    20879
+                ],
+                [
+                    20891,
+                    "pointerup",
+                    "stage",
+                    20890
+                ],
+                [
+                    20891,
+                    "click",
+                    "stage",
+                    20890
+                ],
+                [
+                    21079,
+                    "fence",
+                    1280,
+                    800,
+                    2
+                ]
+            ]
+        },
+        "dTrace390": {
+            "width": 390,
+            "height": 844,
+            "moved": {
+                "writes": 3,
+                "live": 1,
+                "low": 17,
+                "high": 205
+            },
+            "events": [
+                [
+                    6841,
+                    "ink",
+                    0
+                ],
+                [
+                    7536,
+                    "fence",
+                    390,
+                    844,
+                    1
+                ],
+                [
+                    11183,
+                    "pointerdown",
+                    "nub",
+                    11144
+                ],
+                [
+                    11273,
+                    "pointermove",
+                    "stick",
+                    11190
+                ],
+                [
+                    11452,
+                    "fence",
+                    224,
+                    485,
+                    1
+                ],
+                [
+                    12142,
+                    "ink",
+                    633
+                ],
+                [
+                    12147,
+                    "fence",
+                    224,
+                    485,
+                    2
+                ],
+                [
+                    12744,
+                    "ink",
+                    1053
+                ],
+                [
+                    12745,
+                    "fence",
+                    224,
+                    485,
+                    3
+                ],
+                [
+                    12750,
+                    "pointerup",
+                    "stick",
+                    12540
+                ],
+                [
+                    13137,
+                    "fence",
+                    224,
+                    485,
+                    3
+                ],
+                [
+                    13742,
+                    "fence",
+                    390,
+                    844,
+                    3
+                ],
+                [
+                    14822,
+                    "pointerdown",
+                    "",
+                    13798
+                ],
+                [
+                    14822,
+                    "pointerup",
+                    "",
+                    13798
+                ],
+                [
+                    14837,
+                    "click",
+                    "",
+                    13798
+                ],
+                [
+                    14853,
+                    "fence",
+                    390,
+                    844,
+                    3
+                ],
+                [
+                    15039,
+                    "pointerdown",
+                    "vista",
+                    14891
+                ],
+                [
+                    15849,
+                    "pointermove",
+                    "stage",
+                    15043
+                ],
+                [
+                    16290,
+                    "fence",
+                    224,
+                    485,
+                    3
+                ],
+                [
+                    16545,
+                    "fence",
+                    390,
+                    844,
+                    3
+                ],
+                [
+                    16587,
+                    "pointerup",
+                    "stage",
+                    15875
+                ]
+            ]
+        },
+        "dTrace1280": {
+            "width": 1280,
+            "height": 800,
+            "moved": {
+                "writes": 3,
+                "live": 1,
+                "low": 17,
+                "high": 204
+            },
+            "events": [
+                [
+                    6267,
+                    "ink",
+                    0
+                ],
+                [
+                    6572,
+                    "fence",
+                    1280,
+                    800,
+                    1
+                ],
+                [
+                    10779,
+                    "keydown",
+                    "KeyS",
+                    10776
+                ],
+                [
+                    10925,
+                    "fence",
+                    736,
+                    459,
+                    1
+                ],
+                [
+                    11805,
+                    "ink",
+                    421
+                ],
+                [
+                    11815,
+                    "fence",
+                    736,
+                    459,
+                    2
+                ],
+                [
+                    12052,
+                    "keyup",
+                    "KeyS",
+                    12051
+                ],
+                [
+                    12553,
+                    "ink",
+                    846
+                ],
+                [
+                    12559,
+                    "fence",
+                    736,
+                    459,
+                    3
+                ],
+                [
+                    13471,
+                    "fence",
+                    1280,
+                    800,
+                    3
+                ],
+                [
+                    13497,
+                    "pointerdown",
+                    "",
+                    13488
+                ],
+                [
+                    13522,
+                    "pointerup",
+                    "",
+                    13488
+                ],
+                [
+                    13523,
+                    "click",
+                    "",
+                    13488
+                ],
+                [
+                    13569,
+                    "fence",
+                    1280,
+                    800,
+                    3
+                ],
+                [
+                    15161,
+                    "pointerdown",
+                    "vista",
+                    15160
+                ],
+                [
+                    17905,
+                    "pointermove",
+                    "stage",
+                    15180
+                ],
+                [
+                    18566,
+                    "fence",
+                    736,
+                    459,
+                    3
+                ],
+                [
+                    19482,
+                    "fence",
+                    1280,
+                    800,
+                    3
+                ],
+                [
+                    19596,
+                    "pointermove",
+                    "stage",
+                    19592
+                ],
+                [
+                    21548,
+                    "fence",
+                    736,
+                    459,
+                    3
+                ],
+                [
+                    22178,
+                    "fence",
+                    1280,
+                    800,
+                    3
+                ],
+                [
+                    22196,
+                    "pointermove",
+                    "stage",
+                    22186
+                ],
+                [
+                    23966,
+                    "fence",
+                    736,
+                    459,
+                    3
+                ],
+                [
+                    24249,
+                    "fence",
+                    1280,
+                    800,
+                    3
+                ],
+                [
+                    24276,
+                    "pointermove",
+                    "stage",
+                    24263
+                ],
+                [
+                    25250,
+                    "fence",
+                    736,
+                    459,
+                    3
+                ],
+                [
+                    25397,
+                    "fence",
+                    1280,
+                    800,
+                    3
+                ],
+                [
+                    25400,
+                    "pointerup",
+                    "stage",
+                    25266
+                ],
+                [
+                    25400,
+                    "click",
+                    "stage",
+                    25266
+                ]
+            ]
+        },
+        "eKeys390": {
+            "width": 390,
+            "height": 844,
+            "moved": {
+                "writes": 3,
+                "live": 1,
+                "low": 17,
+                "high": 205
+            },
+            "events": [
+                [
+                    3034,
+                    "ink",
+                    0
+                ],
+                [
+                    3882,
+                    "fence",
+                    390,
+                    844,
+                    1
+                ],
+                [
+                    3912,
+                    "fence",
+                    390,
+                    844,
+                    1
+                ],
+                [
+                    12627,
+                    "pointerdown",
+                    "nub",
+                    12618
+                ],
+                [
+                    12676,
+                    "pointermove",
+                    "stick",
+                    12629
+                ],
+                [
+                    13330,
+                    "fence",
+                    224,
+                    485,
+                    1
+                ],
+                [
+                    14020,
+                    "ink",
+                    842
+                ],
+                [
+                    14022,
+                    "fence",
+                    224,
+                    485,
+                    2
+                ],
+                [
+                    14076,
+                    "pointerup",
+                    "stick",
+                    13942
+                ],
+                [
+                    14926,
+                    "ink",
+                    1054
+                ],
+                [
+                    14932,
+                    "fence",
+                    224,
+                    485,
+                    3
+                ],
+                [
+                    15783,
+                    "fence",
+                    390,
+                    844,
+                    3
+                ],
+                [
+                    15818,
+                    "pointerdown",
+                    "",
+                    15800
+                ],
+                [
+                    15819,
+                    "pointerup",
+                    "",
+                    15800
+                ],
+                [
+                    15831,
+                    "click",
+                    "",
+                    15800
+                ],
+                [
+                    16488,
+                    "fence",
+                    390,
+                    844,
+                    3
+                ],
+                [
+                    16494,
+                    "pointerdown",
+                    "vista",
+                    15875
+                ],
+                [
+                    17092,
+                    "pointermove",
+                    "stage",
+                    16497
+                ],
+                [
+                    17144,
+                    "fence",
+                    224,
+                    485,
+                    3
+                ],
+                [
+                    17177,
+                    "pointerup",
+                    "stage",
+                    17095
+                ],
+                [
+                    17887,
+                    "fence",
+                    390,
+                    844,
+                    3
+                ]
+            ]
+        },
+        "eKeys1280": {
+            "width": 1280,
+            "height": 800,
+            "moved": {
+                "writes": 3,
+                "live": 1,
+                "low": 17,
+                "high": 204
+            },
+            "events": [
+                [
+                    4560,
+                    "ink",
+                    0
+                ],
+                [
+                    5137,
+                    "fence",
+                    1280,
+                    800,
+                    1
+                ],
+                [
+                    9435,
+                    "keydown",
+                    "KeyS",
+                    9434
+                ],
+                [
+                    9562,
+                    "fence",
+                    736,
+                    459,
+                    1
+                ],
+                [
+                    10364,
+                    "ink",
+                    630
+                ],
+                [
+                    10366,
+                    "fence",
+                    736,
+                    459,
+                    2
+                ],
+                [
+                    10704,
+                    "keyup",
+                    "KeyS",
+                    10703
+                ],
+                [
+                    11032,
+                    "ink",
+                    1055
+                ],
+                [
+                    11035,
+                    "fence",
+                    736,
+                    459,
+                    3
+                ],
+                [
+                    11081,
+                    "pointerdown",
+                    "",
+                    11072
+                ],
+                [
+                    11084,
+                    "pointerup",
+                    "",
+                    11078
+                ],
+                [
+                    11085,
+                    "click",
+                    "",
+                    11078
+                ],
+                [
+                    11685,
+                    "fence",
+                    1280,
+                    800,
+                    3
+                ],
+                [
+                    11708,
+                    "pointerdown",
+                    "vista",
+                    11706
+                ],
+                [
+                    13677,
+                    "pointermove",
+                    "stage",
+                    11748
+                ],
+                [
+                    14066,
+                    "fence",
+                    736,
+                    459,
+                    3
+                ],
+                [
+                    14647,
+                    "fence",
+                    1280,
+                    800,
+                    3
+                ],
+                [
+                    14659,
+                    "pointermove",
+                    "stage",
+                    14658
+                ],
+                [
+                    16741,
+                    "fence",
+                    736,
+                    459,
+                    3
+                ],
+                [
+                    17074,
+                    "fence",
+                    1280,
+                    800,
+                    3
+                ],
+                [
+                    17091,
+                    "pointermove",
+                    "stage",
+                    17083
+                ],
+                [
+                    18483,
+                    "fence",
+                    736,
+                    459,
+                    3
+                ],
+                [
+                    18775,
+                    "fence",
+                    1280,
+                    800,
+                    3
+                ],
+                [
+                    20254,
+                    "pointermove",
+                    "stage",
+                    18791
+                ],
+                [
+                    20263,
+                    "fence",
+                    736,
+                    459,
+                    3
+                ],
+                [
+                    20279,
+                    "pointerup",
+                    "stage",
+                    20275
+                ],
+                [
+                    20280,
+                    "click",
+                    "stage",
+                    20275
+                ],
+                [
+                    20667,
+                    "fence",
+                    1280,
+                    800,
+                    3
+                ]
+            ]
+        },
+        "eFrame390": {
+            "width": 390,
+            "height": 844,
+            "moved": {
+                "writes": 3,
+                "live": 1,
+                "low": 17,
+                "high": 205
+            },
+            "events": [
+                [
+                    7392,
+                    "ink",
+                    0
+                ],
+                [
+                    7868,
+                    "fence",
+                    390,
+                    844,
+                    1
+                ],
+                [
+                    14014,
+                    "pointerdown",
+                    "nub",
+                    13990
+                ],
+                [
+                    14066,
+                    "pointermove",
+                    "stick",
+                    14017
+                ],
+                [
+                    14694,
+                    "fence",
+                    224,
+                    485,
+                    1
+                ],
+                [
+                    16742,
+                    "ink",
+                    842
+                ],
+                [
+                    16743,
+                    "fence",
+                    224,
+                    485,
+                    2
+                ],
+                [
+                    16775,
+                    "pointerup",
+                    "stick",
+                    15432
+                ],
+                [
+                    17507,
+                    "ink",
+                    1054
+                ],
+                [
+                    17521,
+                    "fence",
+                    224,
+                    485,
+                    3
+                ],
+                [
+                    18616,
+                    "fence",
+                    390,
+                    844,
+                    3
+                ],
+                [
+                    19313,
+                    "pointerdown",
+                    "",
+                    18679
+                ],
+                [
+                    19314,
+                    "pointerup",
+                    "",
+                    18679
+                ],
+                [
+                    19317,
+                    "click",
+                    "",
+                    18679
+                ],
+                [
+                    19327,
+                    "fence",
+                    390,
+                    844,
+                    3
+                ],
+                [
+                    20085,
+                    "pointerdown",
+                    "vista",
+                    19338
+                ],
+                [
+                    20805,
+                    "pointermove",
+                    "stage",
+                    20088
+                ],
+                [
+                    21116,
+                    "fence",
+                    224,
+                    485,
+                    3
+                ],
+                [
+                    21232,
+                    "fence",
+                    390,
+                    844,
+                    3
+                ],
+                [
+                    21261,
+                    "pointerup",
+                    "stage",
+                    20812
+                ]
+            ]
+        },
+        "eFrame1280": {
+            "width": 1280,
+            "height": 800,
+            "moved": {
+                "writes": 3,
+                "live": 1,
+                "low": 18,
+                "high": 205
+            },
+            "events": [
+                [
+                    4027,
+                    "ink",
+                    0
+                ],
+                [
+                    4561,
+                    "fence",
+                    1280,
+                    800,
+                    1
+                ],
+                [
+                    7934,
+                    "keydown",
+                    "KeyS",
+                    7933
+                ],
+                [
+                    8033,
+                    "ink",
+                    209
+                ],
+                [
+                    8212,
+                    "fence",
+                    736,
+                    459,
+                    2
+                ],
+                [
+                    9202,
+                    "keyup",
+                    "KeyS",
+                    9201
+                ],
+                [
+                    9319,
+                    "ink",
+                    839
+                ],
+                [
+                    9325,
+                    "fence",
+                    736,
+                    459,
+                    3
+                ],
+                [
+                    10482,
+                    "fence",
+                    736,
+                    459,
+                    3
+                ],
+                [
+                    11408,
+                    "fence",
+                    1280,
+                    800,
+                    3
+                ],
+                [
+                    11465,
+                    "pointerdown",
+                    "",
+                    11434
+                ],
+                [
+                    11467,
+                    "pointerup",
+                    "",
+                    11434
+                ],
+                [
+                    11467,
+                    "click",
+                    "",
+                    11434
+                ],
+                [
+                    13241,
+                    "fence",
+                    1280,
+                    800,
+                    3
+                ],
+                [
+                    13270,
+                    "pointerdown",
+                    "vista",
+                    13260
+                ],
+                [
+                    15278,
+                    "pointermove",
+                    "stage",
+                    13277
+                ],
+                [
+                    15290,
+                    "fence",
+                    736,
+                    459,
+                    3
+                ],
+                [
+                    15313,
+                    "pointermove",
+                    "stage",
+                    15297
+                ],
+                [
+                    15795,
+                    "pointermove",
+                    "stage",
+                    15322
+                ],
+                [
+                    15796,
+                    "fence",
+                    736,
+                    459,
+                    3
+                ],
+                [
+                    15823,
+                    "pointermove",
+                    "stage",
+                    15809
+                ],
+                [
+                    15834,
+                    "pointerup",
+                    "stage",
+                    15831
+                ],
+                [
+                    15834,
+                    "click",
+                    "stage",
+                    15831
+                ],
+                [
+                    16003,
+                    "fence",
+                    1280,
+                    800,
+                    3
+                ]
+            ]
+        },
+        "eKeys": [
+            {
+                "width": 390,
+                "height": 844,
+                "touch": true,
+                "moved": {
+                    "writes": 3,
+                    "live": 1,
+                    "low": 17,
+                    "high": 205
+                },
+                "away": {
+                    "writes": 3,
+                    "live": 0,
+                    "low": 17,
+                    "high": 205
+                },
+                "back": {
+                    "writes": 4,
+                    "live": 1,
+                    "low": 17,
+                    "high": 205
+                }
+            },
+            {
+                "width": 1280,
+                "height": 800,
+                "touch": false,
+                "moved": {
+                    "writes": 3,
+                    "live": 1,
+                    "low": 17,
+                    "high": 204
+                },
+                "away": {
+                    "writes": 3,
+                    "live": 0,
+                    "low": 17,
+                    "high": 204
+                },
+                "back": {
+                    "writes": 4,
+                    "live": 1,
+                    "low": 17,
+                    "high": 204
+                }
+            }
+        ],
+        "eGl": [
+            {
+                "width": 390,
+                "height": 844,
+                "touch": true,
+                "moved": {
+                    "writes": 3,
+                    "live": 1,
+                    "low": 17,
+                    "high": 205
+                },
+                "away": {
+                    "writes": 3,
+                    "live": 0,
+                    "low": 17,
+                    "high": 205
+                },
+                "back": {
+                    "writes": 4,
+                    "live": 1,
+                    "low": 17,
+                    "high": 205
+                }
+            },
+            {
+                "width": 1280,
+                "height": 800,
+                "touch": false,
+                "moved": {
+                    "writes": 3,
+                    "live": 1,
+                    "low": 18,
+                    "high": 205
+                },
+                "away": {
+                    "writes": 3,
+                    "live": 0,
+                    "low": 18,
+                    "high": 205
+                },
+                "back": {
+                    "writes": 4,
+                    "live": 1,
+                    "low": 18,
+                    "high": 205
+                }
+            }
+        ],
+        "eFrame": [
+            {
+                "width": 390,
+                "height": 844,
+                "touch": true,
+                "moved": {
+                    "writes": 3,
+                    "live": 1,
+                    "low": 17,
+                    "high": 205
+                },
+                "away": {
+                    "writes": 3,
+                    "live": 0,
+                    "low": 17,
+                    "high": 205
+                },
+                "back": {
+                    "writes": 4,
+                    "live": 1,
+                    "low": 17,
+                    "high": 205
+                }
+            },
+            {
+                "width": 1280,
+                "height": 800,
+                "touch": false,
+                "moved": {
+                    "writes": 3,
+                    "live": 1,
+                    "low": 18,
+                    "high": 205
+                },
+                "away": {
+                    "writes": 3,
+                    "live": 0,
+                    "low": 18,
+                    "high": 205
+                },
+                "back": {
+                    "writes": 4,
+                    "live": 1,
+                    "low": 18,
+                    "high": 205
+                }
+            }
+        ]
+    }
+}

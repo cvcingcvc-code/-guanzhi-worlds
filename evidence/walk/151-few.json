@@ -1,0 +1,118 @@
+{
+    "schema": "guanzhi.device.1",
+    "environmentSelfReported": "simulation",
+    "viewport": [
+        568,
+        320
+    ],
+    "dpr": 1,
+    "pageMs": 22350,
+    "backgrounded": false,
+    "fcpMs": 4980,
+    "uiReadyMs": 9823,
+    "twoRafMs": 9831,
+    "initialNetwork": {
+        "requests": 33,
+        "transferred": 1382449,
+        "encodedBodyBytes": 1372549,
+        "models": 180509
+    },
+    "network": {
+        "requests": 33,
+        "transferred": 1382449,
+        "encodedBodyBytes": 1372549,
+        "models": 180509
+    },
+    "jsMiB": 43.7,
+    "rendererObjects": {
+        "geometries": 104,
+        "textures": 23,
+        "programs": 16
+    },
+    "visits": 1,
+    "lastVisits": [
+        {
+            "scene": "river",
+            "quality": "smooth",
+            "mode": "3d",
+            "readyMs": 9823,
+            "jsMiB": 41.2
+        }
+    ],
+    "clickQueueMs": {
+        "total": 5,
+        "n": 5,
+        "mean": 635.2,
+        "p50": 22.8,
+        "p95": 3089,
+        "max": 3089
+    },
+    "clickCaptureToMicrotaskMs": {
+        "total": 5,
+        "n": 5,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0.1,
+        "max": 0.1
+    },
+    "clickEventTiming16ms": {
+        "total": 4,
+        "n": 4,
+        "mean": 1136,
+        "p50": 216,
+        "p95": 3528,
+        "max": 3528
+    },
+    "motion": [
+        {
+            "scene": "river",
+            "quality": "smooth",
+            "frameMs": null,
+            "fps": null,
+            "buffer": {
+                "n": 1,
+                "distinct": 1,
+                "common": {
+                    "width": 284,
+                    "height": 160,
+                    "frames": 1
+                },
+                "minPixels": 45440,
+                "maxPixels": 45440
+            },
+            "gapsOver100ms": 0,
+            "cpuSubmitMs": {
+                "total": 1,
+                "n": 1,
+                "mean": 472.8,
+                "p50": 472.8,
+                "p95": 472.8,
+                "max": 472.8
+            },
+            "gpuMs": {
+                "total": 1,
+                "n": 1,
+                "mean": 2446.7,
+                "p50": 2446.7,
+                "p95": 2446.7,
+                "max": 2446.7
+            },
+            "draws": {
+                "total": 1,
+                "n": 1,
+                "mean": 205,
+                "p50": 205,
+                "p95": 205,
+                "max": 205
+            },
+            "triangles": {
+                "total": 1,
+                "n": 1,
+                "mean": 194550,
+                "p50": 194550,
+                "p95": 194550,
+                "max": 194550
+            }
+        }
+    ]
+}

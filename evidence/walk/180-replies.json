@@ -1,0 +1,1686 @@
+{
+    "note": "Chromium 156.0.8078.79 \u2022 software. f and g are final. bFramD, cPoints, cPointsD compare first-person viewpoints in development builds. These count WebGL batches and triangles, not performance or equivalent frames.",
+    "tests": [
+        [
+            "punt-talk",
+            "p180fPanel",
+            "CHROMIUM=[paper-browser] PLAY=map MEAL=between SIZE=390x844 PANELS='440x320 568x320 844x390 360x740 320x568 393x852 768x1024 1280x800'"
+        ],
+        [
+            "punt-talk",
+            "p180fAnon",
+            "CHROMIUM=[paper-browser] PLAY=map MEAL=apart DENY=1 EN=1 SIZE=375x812"
+        ],
+        [
+            "punt-talk",
+            "p180fRace",
+            "CHROMIUM=[paper-browser] PLAY=map MEAL=beside OTHER=1 SIZE=430x932"
+        ],
+        [
+            "punt-talk",
+            "p180gPhone",
+            "SIZE=390x844 MEAL=between STOP=1 RECALL='440x320 568x320 844x390 360x740 375x812 393x852 430x932 768x1024 1280x800 1440x900 1920x1080'"
+        ],
+        [
+            "punt-talk",
+            "p180gDesk",
+            "SIZE=1280x800 MEAL=apart EN=1 STOP=1"
+        ],
+        [
+            "punt-talk",
+            "p180gLive",
+            "SIZE=393x852 MEAL=beside MOTION=1 DPR=2"
+        ],
+        [
+            "punt-game",
+            "p180gFree",
+            "SIZES=390x844"
+        ],
+        [
+            "punt-game",
+            "p180gFreeD",
+            "SIZES=1280x800"
+        ]
+    ],
+    "samples": {
+        "fPanel": {
+            "width": 390,
+            "height": 844,
+            "key": "between",
+            "lang": "zh-Hans",
+            "map": true,
+            "saved": "saved",
+            "rows": [
+                {
+                    "name": "01-offer",
+                    "x": 224.984375,
+                    "y": 626.3125,
+                    "w": 120.015625,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "02-saved",
+                    "x": 48,
+                    "y": 656.3125,
+                    "w": 297,
+                    "h": 46,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "04-reply",
+                    "x": 166,
+                    "y": 761,
+                    "w": 196,
+                    "h": 48,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "zh-Hans-0-440x320-invite",
+                    "x": 274.09375,
+                    "y": 248.640625,
+                    "w": 143.90625,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "zh-Hans-0-440x320-source",
+                    "x": 191.203125,
+                    "y": 191.078125,
+                    "w": 157.921875,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "zh-Hans-1-568x320-invite",
+                    "x": 382.34375,
+                    "y": 248.640625,
+                    "w": 157.65625,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "zh-Hans-1-568x320-source",
+                    "x": 285.6875,
+                    "y": 199.1875,
+                    "w": 157.921875,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "zh-Hans-2-844x390-invite",
+                    "x": 601.5,
+                    "y": 272.015625,
+                    "w": 214.5,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "zh-Hans-2-844x390-source",
+                    "x": 450,
+                    "y": 257.4375,
+                    "w": 157.921875,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "zh-Hans-3-360x740-invite",
+                    "x": 151,
+                    "y": 657,
+                    "w": 181,
+                    "h": 48,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "zh-Hans-3-360x740-source",
+                    "x": 28,
+                    "y": 596,
+                    "w": 157.921875,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "zh-Hans-4-320x568-invite",
+                    "x": 131,
+                    "y": 485,
+                    "w": 161,
+                    "h": 48,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "zh-Hans-4-320x568-source",
+                    "x": 28,
+                    "y": 424,
+                    "w": 157.921875,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "zh-Hans-5-393x852-invite",
+                    "x": 169,
+                    "y": 762,
+                    "w": 189,
+                    "h": 48,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "zh-Hans-5-393x852-source",
+                    "x": 35,
+                    "y": 696,
+                    "w": 157.921875,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "zh-Hans-6-768x1024-invite",
+                    "x": 354,
+                    "y": 934,
+                    "w": 270,
+                    "h": 48,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "zh-Hans-6-768x1024-source",
+                    "x": 144,
+                    "y": 868,
+                    "w": 157.921875,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "zh-Hans-7-1280x800-invite",
+                    "x": 610,
+                    "y": 710,
+                    "w": 270,
+                    "h": 48,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "zh-Hans-7-1280x800-source",
+                    "x": 400,
+                    "y": 644,
+                    "w": 157.921875,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "zh-Hans-8-390x844-invite",
+                    "x": 166,
+                    "y": 761,
+                    "w": 196,
+                    "h": 48,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "zh-Hans-8-390x844-source",
+                    "x": 28,
+                    "y": 700,
+                    "w": 157.921875,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "05-source",
+                    "x": 28,
+                    "y": 700,
+                    "w": 157.921875,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "en-0-440x320-invite",
+                    "x": 282.84375,
+                    "y": 250,
+                    "w": 135.15625,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "en-0-440x320-source",
+                    "x": 191.203125,
+                    "y": 190.125,
+                    "w": 157.921875,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "en-1-568x320-invite",
+                    "x": 391.09375,
+                    "y": 250,
+                    "w": 148.90625,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "en-1-568x320-source",
+                    "x": 285.6875,
+                    "y": 190.4375,
+                    "w": 157.921875,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "en-2-844x390-invite",
+                    "x": 610.25,
+                    "y": 283.640625,
+                    "w": 205.75,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "en-2-844x390-source",
+                    "x": 450,
+                    "y": 257.6875,
+                    "w": 157.921875,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "en-3-360x740-invite",
+                    "x": 159.75,
+                    "y": 657,
+                    "w": 172.25,
+                    "h": 48,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "en-3-360x740-source",
+                    "x": 28,
+                    "y": 596,
+                    "w": 157.921875,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "en-4-320x568-invite",
+                    "x": 139.75,
+                    "y": 485,
+                    "w": 152.25,
+                    "h": 48,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "en-4-320x568-source",
+                    "x": 28,
+                    "y": 424.015625,
+                    "w": 157.921875,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "en-5-393x852-invite",
+                    "x": 177.15625,
+                    "y": 762,
+                    "w": 180.84375,
+                    "h": 48,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "en-5-393x852-source",
+                    "x": 35,
+                    "y": 696,
+                    "w": 157.921875,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "en-6-768x1024-invite",
+                    "x": 362.75,
+                    "y": 934,
+                    "w": 261.25,
+                    "h": 48,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "en-6-768x1024-source",
+                    "x": 144,
+                    "y": 868,
+                    "w": 157.921875,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "en-7-1280x800-invite",
+                    "x": 618.75,
+                    "y": 710,
+                    "w": 261.25,
+                    "h": 48,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "en-7-1280x800-source",
+                    "x": 400,
+                    "y": 644,
+                    "w": 157.921875,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "en-8-390x844-invite",
+                    "x": 174.75,
+                    "y": 761,
+                    "w": 187.25,
+                    "h": 48,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "en-8-390x844-source",
+                    "x": 28,
+                    "y": 700,
+                    "w": 157.921875,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "06-tea",
+                    "x": 248.4375,
+                    "y": 116.234375,
+                    "w": 67.5625,
+                    "h": 46,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                }
+            ],
+            "errors": [],
+            "calls": []
+        },
+        "fAnon": {
+            "width": 375,
+            "height": 812,
+            "key": "apart",
+            "lang": "en",
+            "map": true,
+            "saved": "session",
+            "rows": [
+                {
+                    "name": "01-offer",
+                    "x": 180.9375,
+                    "y": 613.421875,
+                    "w": 149.0625,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "02-saved",
+                    "x": 48,
+                    "y": 656.921875,
+                    "w": 282,
+                    "h": 46,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "04-reply",
+                    "x": 167.25,
+                    "y": 729,
+                    "w": 179.75,
+                    "h": 48,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "05-source",
+                    "x": 28,
+                    "y": 668,
+                    "w": 157.921875,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "06-tea",
+                    "x": 251,
+                    "y": 61.140625,
+                    "w": 50,
+                    "h": 46,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                }
+            ],
+            "errors": [],
+            "calls": []
+        },
+        "fRace": {
+            "width": 430,
+            "height": 932,
+            "key": "beside",
+            "lang": "zh-Hans",
+            "map": true,
+            "saved": "saved",
+            "rows": [
+                {
+                    "name": "01-offer",
+                    "x": 264.984375,
+                    "y": 580.5625,
+                    "w": 120.015625,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "02-saved",
+                    "x": 48,
+                    "y": 594.5625,
+                    "w": 337,
+                    "h": 46,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "03-conflict",
+                    "x": 294.984375,
+                    "y": 580.5625,
+                    "w": 90.015625,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                }
+            ],
+            "errors": [],
+            "calls": []
+        },
+        "gPhone": {
+            "width": 390,
+            "height": 844,
+            "key": "between",
+            "lang": "zh-Hans",
+            "map": false,
+            "saved": "saved",
+            "rows": [
+                {
+                    "name": "01-offer",
+                    "x": 224.984375,
+                    "y": 626.3125,
+                    "w": 120.015625,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "02-saved",
+                    "x": 48,
+                    "y": 656.3125,
+                    "w": 297,
+                    "h": 46,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "02-resume",
+                    "x": 92.1953125,
+                    "y": 654,
+                    "w": 205.609375,
+                    "h": 46,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "03-invite",
+                    "x": 140,
+                    "y": 227,
+                    "w": 110.015625,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "04-reply",
+                    "x": 166,
+                    "y": 761,
+                    "w": 196,
+                    "h": 48,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "view-0-440x320",
+                    "x": 274.09375,
+                    "y": 248.640625,
+                    "w": 143.90625,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "open-0-440x320",
+                    "x": 61,
+                    "y": 111,
+                    "w": 110.015625,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "view-1-568x320",
+                    "x": 382.34375,
+                    "y": 248.640625,
+                    "w": 157.65625,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "open-1-568x320",
+                    "x": 125,
+                    "y": 111,
+                    "w": 110.015625,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "view-2-844x390",
+                    "x": 601.5,
+                    "y": 272.015625,
+                    "w": 214.5,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "open-2-844x390",
+                    "x": 367,
+                    "y": 63,
+                    "w": 110.015625,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "view-3-360x740",
+                    "x": 151,
+                    "y": 657,
+                    "w": 181,
+                    "h": 48,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "open-3-360x740",
+                    "x": 125,
+                    "y": 192,
+                    "w": 110.015625,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "view-4-375x812",
+                    "x": 158.5,
+                    "y": 729,
+                    "w": 188.5,
+                    "h": 48,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "open-4-375x812",
+                    "x": 132,
+                    "y": 216,
+                    "w": 110.015625,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "view-5-393x852",
+                    "x": 169,
+                    "y": 762,
+                    "w": 189,
+                    "h": 48,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "open-5-393x852",
+                    "x": 141,
+                    "y": 230,
+                    "w": 110.015625,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "view-6-430x932",
+                    "x": 187.5,
+                    "y": 842,
+                    "w": 207.5,
+                    "h": 48,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "open-6-430x932",
+                    "x": 160,
+                    "y": 257,
+                    "w": 110.015625,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "view-7-768x1024",
+                    "x": 354,
+                    "y": 934,
+                    "w": 270,
+                    "h": 48,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "open-7-768x1024",
+                    "x": 329,
+                    "y": 288,
+                    "w": 110.015625,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "view-8-1280x800",
+                    "x": 962.203125,
+                    "y": 492.390625,
+                    "w": 219,
+                    "h": 48,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "open-8-1280x800",
+                    "x": 585,
+                    "y": 190,
+                    "w": 110.015625,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "view-9-1440x900",
+                    "x": 1112.609375,
+                    "y": 542.390625,
+                    "w": 219,
+                    "h": 48,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "open-9-1440x900",
+                    "x": 665,
+                    "y": 221,
+                    "w": 110.015625,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "view-10-1920x1080",
+                    "x": 1563.8125,
+                    "y": 632.390625,
+                    "w": 219,
+                    "h": 48,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "open-10-1920x1080",
+                    "x": 905,
+                    "y": 277,
+                    "w": 110.015625,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "view-11-390x844",
+                    "x": 166,
+                    "y": 761,
+                    "w": 196,
+                    "h": 48,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "open-11-390x844",
+                    "x": 140,
+                    "y": 227,
+                    "w": 110.015625,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "05-source",
+                    "x": 28,
+                    "y": 700,
+                    "w": 157.921875,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "06-tea",
+                    "x": 248.4375,
+                    "y": 116.234375,
+                    "w": 67.5625,
+                    "h": 46,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                }
+            ],
+            "errors": [],
+            "calls": []
+        },
+        "gDesk": {
+            "width": 1280,
+            "height": 800,
+            "key": "apart",
+            "lang": "en",
+            "map": false,
+            "saved": "saved",
+            "rows": [
+                {
+                    "name": "01-offer",
+                    "x": 723.34375,
+                    "y": 678.9375,
+                    "w": 149.0625,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "02-saved",
+                    "x": 410.59375,
+                    "y": 708.9375,
+                    "w": 461.8125,
+                    "h": 46,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "02-resume",
+                    "x": 35.828125,
+                    "y": 730,
+                    "w": 214.015625,
+                    "h": 46,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "03-invite",
+                    "x": 492,
+                    "y": 190,
+                    "w": 114.078125,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "04-reply",
+                    "x": 970.953125,
+                    "y": 507.6875,
+                    "w": 210.25,
+                    "h": 48,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "05-source",
+                    "x": 803.203125,
+                    "y": 510.125,
+                    "w": 157.921875,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "06-tea",
+                    "x": 795.640625,
+                    "y": 48.6875,
+                    "w": 50,
+                    "h": 46,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                }
+            ],
+            "errors": [],
+            "calls": []
+        },
+        "gLive": {
+            "width": 393,
+            "height": 852,
+            "key": "beside",
+            "lang": "zh-Hans",
+            "map": false,
+            "saved": "saved",
+            "rows": [
+                {
+                    "name": "01-offer",
+                    "x": 227.984375,
+                    "y": 571.28125,
+                    "w": 120.015625,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "02-saved",
+                    "x": 48,
+                    "y": 601.28125,
+                    "w": 300,
+                    "h": 46,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "03-invite",
+                    "x": 141,
+                    "y": 230,
+                    "w": 110.015625,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "04-reply",
+                    "x": 169,
+                    "y": 762,
+                    "w": 189,
+                    "h": 48,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "05-source",
+                    "x": 35,
+                    "y": 696,
+                    "w": 157.921875,
+                    "h": 44,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                },
+                {
+                    "name": "06-tea",
+                    "x": 251.4375,
+                    "y": 120.234375,
+                    "w": 67.5625,
+                    "h": 46,
+                    "visible": true,
+                    "collisions": [],
+                    "excess": 0
+                }
+            ],
+            "errors": [],
+            "calls": []
+        },
+        "gFree": [
+            {
+                "width": 390,
+                "at": {
+                    "x": 6.78,
+                    "z": 8.3,
+                    "face": -1.0183774024745509,
+                    "pitch": 0.24885000000000002,
+                    "yaw": -1.0183774024745509,
+                    "eyes": true,
+                    "framed": true
+                },
+                "close": {
+                    "x": 5.521186231430616,
+                    "z": 11.471460385240219,
+                    "face": -2.5325896148463456,
+                    "pitch": 0.17366842575073244,
+                    "yaw": -2.532589614846377,
+                    "eyes": true,
+                    "framed": false
+                },
+                "seen": {
+                    "x": 5.521186231430616,
+                    "z": 11.471460385240219,
+                    "face": -2.5325896148463456,
+                    "pitch": 0.3795750137329102,
+                    "yaw": -2.215779797341494,
+                    "eyes": true,
+                    "framed": false
+                },
+                "waitMs": 45,
+                "errors": []
+            }
+        ],
+        "gFreeD": [
+            {
+                "width": 1280,
+                "at": {
+                    "x": 6.78,
+                    "z": 8.3,
+                    "face": -1.0183774024745509,
+                    "pitch": 0.24885000000000002,
+                    "yaw": -1.0183774024745509,
+                    "eyes": true,
+                    "framed": true
+                },
+                "close": {
+                    "x": 5.5328840994288555,
+                    "z": 10.587952870836137,
+                    "face": -2.532579478211088,
+                    "pitch": 0.17366842346191408,
+                    "yaw": -2.5325897315761132,
+                    "eyes": true,
+                    "framed": false
+                },
+                "seen": {
+                    "x": 5.5328840994288555,
+                    "z": 10.587952870836137,
+                    "face": -2.532579478211088,
+                    "pitch": 0.30963553161621094,
+                    "yaw": -2.441081504037051,
+                    "eyes": true,
+                    "framed": false
+                },
+                "waitMs": 13,
+                "errors": []
+            }
+        ],
+        "cPoints": {
+            "engine": "156.0.8078.79",
+            "width": 390,
+            "height": 844,
+            "shots": [
+                {
+                    "label": "previous",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 110,
+                            "faces": 186926,
+                            "programs": 1,
+                            "textures": 2
+                        },
+                        {
+                            "screen": false,
+                            "draws": 36,
+                            "faces": 43022,
+                            "programs": 6,
+                            "textures": 8
+                        },
+                        {
+                            "screen": true,
+                            "draws": 38,
+                            "faces": 94925,
+                            "programs": 13,
+                            "textures": 8
+                        }
+                    ],
+                    "eye": [
+                        5.85,
+                        2.2760000000000002,
+                        11.75
+                    ],
+                    "center": [
+                        0,
+                        0.14472331742859232
+                    ],
+                    "yaw": -2.055803860697139,
+                    "pitch": 0.274,
+                    "pose": "still"
+                },
+                {
+                    "label": "front",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 39,
+                            "faces": 35276,
+                            "programs": 14,
+                            "textures": 9
+                        },
+                        {
+                            "screen": true,
+                            "draws": 39,
+                            "faces": 77972,
+                            "programs": 15,
+                            "textures": 9
+                        }
+                    ],
+                    "eye": [
+                        5.89,
+                        2.2760000000000002,
+                        13.21
+                    ],
+                    "center": [
+                        0,
+                        0.06200459547206925
+                    ],
+                    "yaw": -1.474214856819769,
+                    "pitch": 0.238,
+                    "pose": "still"
+                },
+                {
+                    "label": "up",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 44,
+                            "faces": 39943,
+                            "programs": 15,
+                            "textures": 10
+                        },
+                        {
+                            "screen": true,
+                            "draws": 46,
+                            "faces": 89500,
+                            "programs": 15,
+                            "textures": 10
+                        }
+                    ],
+                    "eye": [
+                        6.27,
+                        2.2760000000000002,
+                        14.12
+                    ],
+                    "center": [
+                        -1.9304698819516857e-15,
+                        0.12209713071690383
+                    ],
+                    "yaw": -1.178327903444686,
+                    "pitch": 0.239,
+                    "pose": "still"
+                },
+                {
+                    "label": "south",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 60,
+                            "faces": 47745,
+                            "programs": 15,
+                            "textures": 13
+                        },
+                        {
+                            "screen": true,
+                            "draws": 64,
+                            "faces": 101164,
+                            "programs": 15,
+                            "textures": 13
+                        }
+                    ],
+                    "eye": [
+                        6.18,
+                        2.2760000000000002,
+                        14.95
+                    ],
+                    "center": [
+                        0,
+                        0.13225005674523307
+                    ],
+                    "yaw": -0.9340559504404239,
+                    "pitch": 0.23,
+                    "pose": "still"
+                },
+                {
+                    "label": "near",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 41,
+                            "faces": 41639,
+                            "programs": 15,
+                            "textures": 13
+                        },
+                        {
+                            "screen": true,
+                            "draws": 43,
+                            "faces": 87868,
+                            "programs": 15,
+                            "textures": 13
+                        }
+                    ],
+                    "eye": [
+                        5.59,
+                        2.2760000000000002,
+                        13.56
+                    ],
+                    "center": [
+                        0,
+                        -0.009866921070729414
+                    ],
+                    "yaw": -1.298109569681681,
+                    "pitch": 0.211,
+                    "pose": "still"
+                },
+                {
+                    "label": "nearer",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 42,
+                            "faces": 41641,
+                            "programs": 15,
+                            "textures": 13
+                        },
+                        {
+                            "screen": true,
+                            "draws": 44,
+                            "faces": 87870,
+                            "programs": 15,
+                            "textures": 13
+                        }
+                    ],
+                    "eye": [
+                        5.69,
+                        2.2760000000000002,
+                        13.67
+                    ],
+                    "center": [
+                        2.4945091438973868e-15,
+                        0.057833923390214925
+                    ],
+                    "yaw": -1.2634651833837092,
+                    "pitch": 0.244,
+                    "pose": "still"
+                },
+                {
+                    "label": "view",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 64,
+                            "faces": 54063,
+                            "programs": 15,
+                            "textures": 13
+                        },
+                        {
+                            "screen": true,
+                            "draws": 67,
+                            "faces": 111584,
+                            "programs": 15,
+                            "textures": 13
+                        }
+                    ],
+                    "eye": [
+                        6.1,
+                        2.2760000000000002,
+                        15.22
+                    ],
+                    "center": [
+                        -8.442455590942877e-16,
+                        0.1313139593326329
+                    ],
+                    "yaw": -0.8565877731449812,
+                    "pitch": 0.225,
+                    "pose": "still"
+                },
+                {
+                    "label": "north",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 32,
+                            "faces": 42094,
+                            "programs": 15,
+                            "textures": 13
+                        },
+                        {
+                            "screen": true,
+                            "draws": 32,
+                            "faces": 87930,
+                            "programs": 15,
+                            "textures": 13
+                        }
+                    ],
+                    "eye": [
+                        5.72,
+                        2.2760000000000002,
+                        10.31
+                    ],
+                    "center": [
+                        0,
+                        0.15826087501435654
+                    ],
+                    "yaw": -2.451514106980713,
+                    "pitch": 0.241,
+                    "pose": "still"
+                },
+                {
+                    "label": "wide",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 70,
+                            "faces": 57729,
+                            "programs": 15,
+                            "textures": 14
+                        },
+                        {
+                            "screen": true,
+                            "draws": 71,
+                            "faces": 109738,
+                            "programs": 15,
+                            "textures": 14
+                        }
+                    ],
+                    "eye": [
+                        5.76,
+                        2.2760000000000002,
+                        15.41
+                    ],
+                    "center": [
+                        -8.70104294702119e-16,
+                        0.0757134202034918
+                    ],
+                    "yaw": -0.7456245413794557,
+                    "pitch": 0.193,
+                    "pose": "still"
+                }
+            ]
+        },
+        "cPointsD": {
+            "engine": "156.0.8078.79",
+            "width": 1120,
+            "height": 740,
+            "shots": [
+                {
+                    "label": "front",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 110,
+                            "faces": 186926,
+                            "programs": 1,
+                            "textures": 2
+                        },
+                        {
+                            "screen": false,
+                            "draws": 74,
+                            "faces": 72803,
+                            "programs": 7,
+                            "textures": 11
+                        },
+                        {
+                            "screen": true,
+                            "draws": 70,
+                            "faces": 125113,
+                            "programs": 15,
+                            "textures": 11
+                        }
+                    ],
+                    "eye": [
+                        5.89,
+                        2.2760000000000002,
+                        13.21
+                    ],
+                    "center": [
+                        0,
+                        0.07253785981396571
+                    ],
+                    "yaw": -1.474214856819769,
+                    "pitch": 0.238,
+                    "pose": "still"
+                },
+                {
+                    "label": "up",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 88,
+                            "faces": 79811,
+                            "programs": 15,
+                            "textures": 14
+                        },
+                        {
+                            "screen": true,
+                            "draws": 88,
+                            "faces": 138663,
+                            "programs": 15,
+                            "textures": 14
+                        }
+                    ],
+                    "eye": [
+                        6.27,
+                        2.2760000000000002,
+                        14.12
+                    ],
+                    "center": [
+                        -6.895086951295992e-16,
+                        0.14283884096332525
+                    ],
+                    "yaw": -1.178327903444686,
+                    "pitch": 0.239,
+                    "pose": "still"
+                },
+                {
+                    "label": "south",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 95,
+                            "faces": 73375,
+                            "programs": 15,
+                            "textures": 17
+                        },
+                        {
+                            "screen": true,
+                            "draws": 92,
+                            "faces": 128182,
+                            "programs": 15,
+                            "textures": 17
+                        }
+                    ],
+                    "eye": [
+                        6.18,
+                        2.2760000000000002,
+                        14.95
+                    ],
+                    "center": [
+                        0,
+                        0.15471653356558182
+                    ],
+                    "yaw": -0.9340559504404239,
+                    "pitch": 0.23,
+                    "pose": "still"
+                },
+                {
+                    "label": "near",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 80,
+                            "faces": 80121,
+                            "programs": 15,
+                            "textures": 17
+                        },
+                        {
+                            "screen": true,
+                            "draws": 80,
+                            "faces": 133869,
+                            "programs": 15,
+                            "textures": 17
+                        }
+                    ],
+                    "eye": [
+                        5.59,
+                        2.2760000000000002,
+                        13.56
+                    ],
+                    "center": [
+                        0,
+                        -0.011543101474574448
+                    ],
+                    "yaw": -1.298109569681681,
+                    "pitch": 0.211,
+                    "pose": "still"
+                },
+                {
+                    "label": "nearer",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 83,
+                            "faces": 82133,
+                            "programs": 15,
+                            "textures": 17
+                        },
+                        {
+                            "screen": true,
+                            "draws": 80,
+                            "faces": 133869,
+                            "programs": 15,
+                            "textures": 17
+                        }
+                    ],
+                    "eye": [
+                        5.69,
+                        2.2760000000000002,
+                        13.67
+                    ],
+                    "center": [
+                        8.909674068878258e-16,
+                        0.06765867909356492
+                    ],
+                    "yaw": -1.2634651833837092,
+                    "pitch": 0.244,
+                    "pose": "still"
+                },
+                {
+                    "label": "view",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 97,
+                            "faces": 74138,
+                            "programs": 15,
+                            "textures": 17
+                        },
+                        {
+                            "screen": true,
+                            "draws": 94,
+                            "faces": 129245,
+                            "programs": 15,
+                            "textures": 17
+                        }
+                    ],
+                    "eye": [
+                        6.1,
+                        2.2760000000000002,
+                        15.22
+                    ],
+                    "center": [
+                        -3.015403965958532e-16,
+                        0.15362141307700458
+                    ],
+                    "yaw": -0.8565877731449812,
+                    "pitch": 0.225,
+                    "pose": "still"
+                }
+            ]
+        },
+        "bFramD": {
+            "engine": "156.0.8078.79",
+            "width": 1120,
+            "height": 740,
+            "shots": [
+                {
+                    "label": "previous",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 110,
+                            "faces": 186926,
+                            "programs": 1,
+                            "textures": 2
+                        },
+                        {
+                            "screen": false,
+                            "draws": 53,
+                            "faces": 56312,
+                            "programs": 6,
+                            "textures": 9
+                        },
+                        {
+                            "screen": true,
+                            "draws": 49,
+                            "faces": 109637,
+                            "programs": 13,
+                            "textures": 9
+                        }
+                    ],
+                    "eye": [
+                        5.85,
+                        2.2760000000000002,
+                        11.75
+                    ],
+                    "center": [
+                        0,
+                        0.16930873641738714
+                    ],
+                    "yaw": -2.055803860697139,
+                    "pitch": 0.274,
+                    "pose": "still"
+                },
+                {
+                    "label": "front",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 74,
+                            "faces": 72803,
+                            "programs": 14,
+                            "textures": 12
+                        },
+                        {
+                            "screen": true,
+                            "draws": 70,
+                            "faces": 124281,
+                            "programs": 15,
+                            "textures": 12
+                        }
+                    ],
+                    "eye": [
+                        5.89,
+                        2.2760000000000002,
+                        13.21
+                    ],
+                    "center": [
+                        0,
+                        0.07253785981396571
+                    ],
+                    "yaw": -1.474214856819769,
+                    "pitch": 0.238,
+                    "pose": "still"
+                }
+            ]
+        }
+    }
+}

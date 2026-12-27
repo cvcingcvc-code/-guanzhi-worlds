@@ -1,0 +1,275 @@
+{
+    "engine": "156.0.8078.79",
+    "method": "Local cold navigation, then preloaded introduction. Actual monotonic clock. Automated gestures. Two animation frames at milestones, not measured display latency. No speakers or participants.",
+    "track": "walk",
+    "mode": "map",
+    "touch": false,
+    "width": 1280,
+    "height": 800,
+    "turn": "wait",
+    "pace": false,
+    "capture": false,
+    "goal": 180,
+    "lines": [
+        {
+            "key": "aboard",
+            "section": "\u5e26\u4e00\u4e2a\u95ee\u9898\u51fa\u53d1",
+            "budget": 22,
+            "end": 1.27,
+            "spare": 20.73
+        },
+        {
+            "key": "door",
+            "section": "\u5728\u534a\u8def\u63a5\u8fc7\u6a79",
+            "budget": 49,
+            "end": 11.064,
+            "spare": 37.936
+        },
+        {
+            "key": "source",
+            "section": "\u5148\u9009\u62e9\uff0c\u540e\u5bf9\u8bfb",
+            "budget": 78,
+            "end": 14.62,
+            "spare": 63.38
+        },
+        {
+            "key": "at-bell",
+            "section": "\u8bb0\u4e0b\u4eca\u5929\u7684\u7406\u89e3",
+            "budget": 100,
+            "end": 21.934,
+            "spare": 78.066
+        },
+        {
+            "key": "cross",
+            "section": "\u7559\u4e0b\u4e00\u5904\u542c\u4f4d",
+            "budget": 127,
+            "end": 28.108,
+            "spare": 98.892
+        },
+        {
+            "key": "verse",
+            "section": "\u5199\u4e00\u573a\u81ea\u5df1\u7684\u96ea",
+            "budget": 156,
+            "end": 36.188,
+            "spare": 119.812
+        },
+        {
+            "key": "print",
+            "section": "\u628a\u4f5c\u54c1\u4ea4\u7ed9\u6765\u5bbe",
+            "budget": 180,
+            "end": 39.238,
+            "spare": 140.762
+        }
+    ],
+    "taps": [
+        {
+            "s": "#sheet [data-do=follow]",
+            "at": 0,
+            "accepted": 0.604
+        },
+        {
+            "s": "[data-do=night-cast]",
+            "at": 0.677,
+            "accepted": 1.121
+        },
+        {
+            "s": "#act",
+            "at": 2.122,
+            "accepted": 2.299
+        },
+        {
+            "s": "#act",
+            "at": 9.897,
+            "accepted": 10.072
+        },
+        {
+            "s": "#act",
+            "at": 10.172,
+            "accepted": 10.31
+        },
+        {
+            "s": "#act",
+            "at": 11.064,
+            "accepted": 11.323
+        },
+        {
+            "s": "button[data-turn=\"wait\"]",
+            "at": 12.306,
+            "accepted": 12.566
+        },
+        {
+            "s": "#act",
+            "at": 13.428,
+            "accepted": 13.729
+        },
+        {
+            "s": ".night-comparison details summary",
+            "at": 13.79,
+            "accepted": 14.273
+        },
+        {
+            "s": "[data-thought=\"2\"]",
+            "at": 14.62,
+            "accepted": 14.94
+        },
+        {
+            "s": "#book",
+            "at": 15.011,
+            "accepted": 15.379
+        },
+        {
+            "s": ".journal-title .route-link",
+            "at": 15.379,
+            "accepted": 15.612
+        },
+        {
+            "s": "#sheet [data-do=follow]",
+            "at": 15.675,
+            "accepted": 15.989
+        },
+        {
+            "s": "#act",
+            "at": 21.935,
+            "accepted": 22.274
+        },
+        {
+            "s": "[data-do=audition]",
+            "at": 22.312,
+            "accepted": 23.587
+        },
+        {
+            "s": "[data-hear=far]",
+            "at": 23.73,
+            "accepted": 24.284
+        },
+        {
+            "s": "[data-hear=crossing]",
+            "at": 25.394,
+            "accepted": 25.497
+        },
+        {
+            "s": "[data-keep]",
+            "at": 26.601,
+            "accepted": 26.774
+        },
+        {
+            "s": "[data-choice=\"1\"]",
+            "at": 26.807,
+            "accepted": 27.495
+        },
+        {
+            "s": ".story-bottom [data-do=follow]",
+            "at": 27.53,
+            "accepted": 28.038
+        },
+        {
+            "s": "#act",
+            "at": 30.563,
+            "accepted": 30.827
+        },
+        {
+            "s": "[data-choice=\"0\"]",
+            "at": 30.887,
+            "accepted": 31.791
+        },
+        {
+            "s": "#sheet .study-entry[data-study=catkin]",
+            "at": 31.791,
+            "accepted": 31.992
+        },
+        {
+            "s": "[data-wind=salt]",
+            "at": 32.012,
+            "accepted": 32.334
+        },
+        {
+            "s": "[data-wind=tuft]",
+            "at": 32.988,
+            "accepted": 33.131
+        },
+        {
+            "s": "[data-wind=write]",
+            "at": 33.783,
+            "accepted": 34.088
+        },
+        {
+            "s": "[data-piece=\"02\"]",
+            "at": 34.088,
+            "accepted": 34.629
+        },
+        {
+            "s": "[data-piece=\"11\"]",
+            "at": 34.629,
+            "accepted": 35.009
+        },
+        {
+            "s": "[data-wind=save]",
+            "at": 35.009,
+            "accepted": 35.491
+        },
+        {
+            "s": "[data-wind=picture]",
+            "at": 35.524,
+            "accepted": 35.928
+        },
+        {
+            "s": "[data-do=edition]",
+            "at": 36.188,
+            "accepted": 36.534
+        },
+        {
+            "s": ".share-thought input",
+            "at": 37.493,
+            "accepted": 37.9
+        },
+        {
+            "s": "#keep",
+            "at": 38.088,
+            "accepted": 38.803
+        }
+    ],
+    "pauses": [
+        {
+            "name": "rowing",
+            "start": 1.279,
+            "end": 2.111
+        },
+        {
+            "name": "choice",
+            "start": 11.405,
+            "end": 12.306
+        },
+        {
+            "name": "response",
+            "start": 12.627,
+            "end": 13.428
+        },
+        {
+            "name": "listen",
+            "start": 24.293,
+            "end": 25.394
+        },
+        {
+            "name": "compare",
+            "start": 25.497,
+            "end": 26.601
+        },
+        {
+            "name": "salt",
+            "start": 32.336,
+            "end": 32.988
+        },
+        {
+            "name": "willow",
+            "start": 33.131,
+            "end": 33.783
+        }
+    ],
+    "errors": [],
+    "load": 1.105,
+    "manual": {
+        "at": 1.27,
+        "end": 2.122
+    },
+    "within": true
+}
