@@ -11,6 +11,7 @@ import {stories} from './stories'
 import {line} from './verse'
 import {reachText} from './echo-bank'
 import {icon} from './icons'
+import {mealEntry,mealLeaf} from './rice-note'
 import {seats,foam,reflection,servingLine,mixLine,type TeaNote} from './tea-table'
 import {isStudy,studied,studyNames,studyQuotes} from './practice'
 import {atlas} from './atlas'
@@ -93,11 +94,12 @@ export function journal(land:Land,p:Progress,book:SnowBell){
     <div class="tabs">${(['river','snow'] as const).map(l=>`<button data-journal="${l}" aria-pressed="${l===land}">${lands[l].label} <small>${p.total(l)}/5</small></button>`).join('')}</div>
     ${land==='river'&&book.echo?memoryNote(book.echo):''}
     ${land==='river'&&p.data.tea?teaLeaf(p.data.tea):''}
+    ${land==='river'&&p.data.meal!==undefined?mealLeaf(p.data.meal,p.data.tea?.guest):''}
     <div class="collection">
       ${landmarks[land].map(s=>{
         const yes=p.has(s.id)
         const hearing=s.id==='bell'&&p.data.reach?'听位 · '+reachText[p.data.reach].tag:''
-        const detail=hearing?hearing:s.id==='catkin'&&p.data.verse?'题句 · '+line(p.data.verse):isStudy(s.id)&&p.data.studied.includes(s.id)?studied[s.id]:stories[s.id].period+' · '+stories[s.id].genre
+        const detail=s.id==='rice'&&p.data.meal!==undefined?mealEntry(p.data.meal):hearing?hearing:s.id==='catkin'&&p.data.verse?'题句 · '+line(p.data.verse):isStudy(s.id)&&p.data.studied.includes(s.id)?studied[s.id]:stories[s.id].period+' · '+stories[s.id].genre
         return `<button class="journal-row" ${yes?'data-review':'data-go'}="${s.id}">
           <span class="seal ${yes?'stamped':''}">${yes?s.token:'未'}</span>
           <span><b>${yes?stories[s.id].title:s.name}</b><small>${yes?s.name+' · '+detail:hearing?hearing+' · 待读诗':s.hint}</small></span>
@@ -204,4 +206,4 @@ export function options(w:Walker,p:Progress,flat:boolean,sound:boolean,fullscree
     </div>
   </div>`
 }
-export const reset=`<div class="pad">${heading('清空两境行记？')}<p class="confirm">此浏览器中两处游境的印章与五印笺、跟游进度与题句、夜访随想与听位、记史和家书的草稿及成篇、所在位置都会清除，留影单独保存在本机相册中。此操作无法撤销。</p><div class="story-bottom">${secondary('保留行记','options','journal')}<button class="primary warn" data-do="confirm">确认清空</button></div></div>`
+export const reset=`<div class="pad">${heading('清空两境行记？')}<p class="confirm">此浏览器中两处游境的印章与五印笺、分茶与摆饭记录、跟游进度与题句、夜访随想与听位、记史和家书的草稿及成篇、所在位置都会清除，留影单独保存在本机相册中。此操作无法撤销。</p><div class="story-bottom">${secondary('保留行记','options','journal')}<button class="primary warn" data-do="confirm">确认清空</button></div></div>`

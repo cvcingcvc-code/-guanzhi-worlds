@@ -1,6 +1,5 @@
 import type {Tour} from './curation/tour'
-import type {Setting} from './rice-place'
-import {mealNote} from './rice-note'
+import {atTea,placeInBook,type Prompt} from './rice-note'
 import {storyReader,soundCaption} from './tale-reader'
 import {type Land,type Landmark,lands,landmarks,findPin,nearPin,wrap,floor,distance,heading,TAU} from './places'
 import {meet,placeCall,streetTalk,callName} from './encounter'
@@ -433,6 +432,7 @@ function openMeal(){
   const pin=active
   if(pin?.id!=='rice'||knownDialog!=='story'||!sheet.querySelector('[data-do="meal"]')||rehearsal||trip)return
   const en=!!sheet.querySelector('.tale[lang=en]')
+  const {epoch,meal:expected}=progress.data
   const back=()=>openTale(pin,false,false,true)
   display('meal',`<div id="rice-prep" class="pad"><h2 id="heading">${en?'Setting the table…':'摆好碗筷…'}</h2></div>`)
   const pending=get('rice-prep')
@@ -440,7 +440,7 @@ function openMeal(){
   void import('./rice-supper').then(({supper})=>{
     if(!pending.isConnected||!here())return
     studio=supper(sheet,pending,en,flat?undefined:view,{
-      back,compare:key=>{if(here())reveal(2,key)}
+      back,previous:expected,compare:u=>{if(here())reveal(2,{u,expected,epoch})}
     })
     if(paused||!visible||document.hidden)studio.pause(true)
   }).catch(()=>{
@@ -479,6 +479,10 @@ function openTale(pin:Landmark,review=false,fromBoat=false,returning=false){
     sheet.querySelector('.story-text .prose')?.insertAdjacentHTML('afterend',
       `<button class="boarding meal-entry" data-do="meal">${icon('rice')}<span><b>把饭放在哪里？</b><small>先摆一碗饭 · 当代设想</small></span></button>`)
   }
+  if(!rehearsal&&!pair&&!trip&&review&&pin.id==='rice')placeInBook(sheet,progress)
+  if(!rehearsal&&!pair&&!trip&&pin.id==='tea'&&progress.data.meal!==undefined){
+    sheet.querySelector('.story-text .prose')?.insertAdjacentHTML('afterend',atTea(progress.data.meal,progress.data.tea?.guest))
+  }
   if(!returning&&!fromBoat&&(!wantsBell()||pin.id!=='bell'))audio.chime(pin.id==='bell'?'bell':pin.id==='drum'?'drum':'open')
   if(!review&&!pair&&pin.id==='boat'&&!trip&&(!journey.phase||journey.phase==='boat'||journey.phase==='finished')){
     sheet.querySelector('.story-text .prose')?.insertAdjacentHTML('afterend',inviteNight(flat,journey.night))
@@ -490,15 +494,18 @@ function openTale(pin:Landmark,review=false,fromBoat=false,returning=false){
   })
   if(!returning&&!review&&!fromBoat)notify({type:'visit',...details(),id:pin.id})
 }
-function reveal(value:number,setting?:Setting){
-  const served=!!setting&&knownDialog==='meal'&&active?.id==='rice'
+function reveal(value:number,answer?:Prompt){
+  const served=!!answer&&knownDialog==='meal'&&active?.id==='rice'
   if(!active||!served&&(knownDialog!=='story'||!sheet.querySelector('[data-choice]')))return
   const guided=!pair&&inStory(active.id)
   if(guided&&(value!==0&&value!==1||active.id==='bell'&&!journey.hearing))return
   const fresh=progress.award(active.id)
   if(guided)journey.read(active.id,value,atBridge())
   display('story',screen.story(active,progress,value,false,fresh,!!trip))
-  if(served&&setting)sheet.querySelector('blockquote')?.insertAdjacentHTML('afterend',mealNote(setting))
+  if(served)placeInBook(sheet,progress,answer)
+  if(!rehearsal&&!guided&&!pair&&!trip&&active.id==='tea'&&progress.data.meal!==undefined){
+    sheet.querySelector('blockquote')?.insertAdjacentHTML('afterend',atTea(progress.data.meal,progress.data.tea?.guest))
+  }
   if(pair)pairedReading(sheet,pair)
   else if(guided)storyStep(sheet,journey,active.id,true)
   if(!pair&&active.id==='bell')heardHere(sheet,guided?journey.reach:progress.data.reach,true,progress.local&&(!guided||journey.local))

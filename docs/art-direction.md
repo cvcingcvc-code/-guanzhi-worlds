@@ -264,3 +264,13 @@
 | ![两个操作折到下面](../evidence/walk/145-cropped.jpg) | ![一屏可读并可走](../evidence/walk/145-short.jpg) |
 
 长横屏把纪念笺、留存情况和出口分列。竖屏保留大图，状态字号从 13 调为 15。试测[阻塞回执复现](../evidence/walk/145-old.jpg)、[等候](../evidence/walk/145-wait.jpg)、[已存](../evidence/walk/145-done.jpg)、[重置后不确认](../evidence/walk/145-expire.jpg)、[三维游玩返回](../evidence/walk/145-real.jpg)。
+
+### 第 146 轮 · 留下饭碗的位置
+
+在浣纱埠看完引文再决定是否记下。空碗旁、同桌、独处都有各自的当代问题。第一盏茶也已留下时，行记依两次选择问一句，保留重新选择的余地。两种顺序都由玩家决定。原典在独立引文框中，不把这两顿饭茶说成同一时代发生的事。
+
+| 568 × 320 重新读，禁用存储 | 同一滚动位置处理后的正文 |
+|---|---|
+| [![关闭按钮挡到行末](../evidence/walk/146-before.jpg)](../evidence/walk/146-before.jpg) | [![关闭按钮移至图文分界](../evidence/walk/146-after.jpg)](../evidence/walk/146-after.jpg) |
+
+展开[一茶一饭](../evidence/walk/146-pair.jpg)，仍可以回到故事取景。要更换时先[核对上次的摆法](../evidence/walk/146-replace.jpg)。若另一页已改动，提供[返回行记](../evidence/walk/146-stale.jpg)。小横屏图文分栏都为关闭控件留出净空。

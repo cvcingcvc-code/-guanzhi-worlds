@@ -1,9 +1,8 @@
 import type {View} from './renderer'
 import {SettingTable,at,centres,slideTo,type Rail} from './rice-place'
 import {acts} from './rice-note'
-import type {Setting} from './rice-place'
 
-type Actions={back:()=>void;compare:(key:Setting)=>void}
+type Actions={back:()=>void;compare:(u:number)=>void;previous?:number}
 const after={
   beside:['把筷子放在空碗前。问问他，愿意接这碗饭吗？','Chopsticks by the empty bowl. Would he like the rice?'],
   between:['添一双筷子，邀他同坐。两个人可以慢慢吃。','A second pair of chopsticks. You invite him to sit with you.'],
@@ -13,6 +12,8 @@ export function supper(sheet:HTMLDialogElement,pending:HTMLElement,en:boolean,vi
   const lang=Number(en)
   const ctrl=new AbortController(),{signal}=ctrl
   const s=new SettingTable()
+  const old=actions.previous
+  if(old!==undefined)s.u=old
   const word=(zh:string,other:string)=>en?other:zh
   pending.outerHTML=`<section id="supper" data-view="waiting" lang="${en?'en':'zh-Hans'}">
     <header>
@@ -58,7 +59,7 @@ export function supper(sheet:HTMLDialogElement,pending:HTMLElement,en:boolean,vi
     const label=acts[which][lang]
     el.dataset.setting=which
     el.dataset.rest=rest||''
-    lead.textContent=rest||touched?label:word('空碗在左，热饭在你手边','An empty bowl on the left')
+    lead.textContent=rest||touched?label:old!==undefined?word('上次放在这里','Your last setting'):word('空碗在左，热饭在你手边','An empty bowl on the left')
     line.textContent=rest?after[rest][lang]:word('左右拖动饭碗，或用下方按钮摆放。','Drag the rice bowl or use the buttons.')
     grab('.move-rice').hidden=!!rest
     grab('.read-rice').hidden=!rest
@@ -111,6 +112,7 @@ export function supper(sheet:HTMLDialogElement,pending:HTMLElement,en:boolean,vi
     const old=s.which,fresh=!s.touched
     s.move(next)
     if(fresh||s.which!==old)update()
+    else slider.setAttribute('aria-valuenow',String(Math.round(s.u*100)))
     locate();request()
   }
   const step=(by:number)=>move(centres[slideTo(s.u,by)])
@@ -166,7 +168,7 @@ export function supper(sheet:HTMLDialogElement,pending:HTMLElement,en:boolean,vi
     if(paused)return
     s.rethink();update();measure();slider.focus({preventScroll:true})
   })
-  press(compare,()=>{if(!paused&&s.rest)actions.compare(s.rest)})
+  press(compare,()=>{if(!paused&&s.rest)actions.compare(s.u)})
   press(back,()=>{if(!paused)actions.back()})
   update()
   if(view){

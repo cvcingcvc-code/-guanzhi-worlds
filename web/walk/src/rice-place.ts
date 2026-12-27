@@ -10,6 +10,9 @@ export const at=(u:number)=>-.214+.766*clamp(u,0,1)
 export function slideTo(u:number,direction:number){
   return places[clamp(places.indexOf(setting(u))+direction,0,2)]
 }
+export function isPlacement(value:unknown):value is number{
+  return typeof value==='number'&&Number.isFinite(value)&&value>=0&&value<=1
+}
 export type Placement={u:number;rest?:Setting}
 export type Rail={left:number;top:number;right:number}
 export class SettingTable {

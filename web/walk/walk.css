@@ -2183,11 +2183,15 @@ details a svg{width:15px}
     display:grid;grid-template-columns:38% 62%;position:relative;height:100%;grid-template-rows:100%
   }
   #sheet .tale:has(.story-tools) .story-art{min-height:0;height:100%;padding:9px 13px 16px;gap:8px;overflow-y:auto}
-  #sheet .tale:has(.story-tools) .story-tools{margin-inline:0;gap:4px}
+  /* Anchor the dismiss button to the spine. Keep a clear strip on
+     both pages, including after the right page has been scrolled. */
+  #sheet.sheet-story:has(.tale:not([hidden]) .story-tools) .close.circle{
+    position:absolute;right:auto;left:calc(38% - 22px);top:9px;margin:0;float:none
+  }
+  #sheet .tale:has(.story-tools) .story-tools{margin-inline:0 17px;gap:4px}
   #sheet .tale:has(.story-tools) .story-art h2{font-size:clamp(19px,3.18cqw,25px);letter-spacing:0}
-  #sheet .tale:has(.story-tools) .story-text{overflow:auto;padding:14px 16px 17px;scrollbar-width:thin}
-  #sheet .tale:has(.story-tools) .verdict{margin-right:52px;padding-right:0}
-  #sheet .tale:has(.story-tools) .story-text .prose:first-child::before{content:"";float:right;width:54px;height:46px}
+  #sheet .tale:has(.story-tools) .story-text{overflow:auto;padding:14px 16px 17px 32px;scrollbar-width:thin}
+  #sheet .tale:has(.story-tools) :is(.verdict,.prose:first-child){margin-right:0;padding-right:0}
   #sheet .tale:has(.story-tools) .story-bottom{position:static;margin:10px 0 0;padding:0;border:0;box-shadow:none}
   #sheet .tale:has(.story-tools) .study-entry{position:absolute;left:12px;bottom:13px;width:calc(38% - 24px);padding:12px 10px;gap:8px}
   #sheet .tale:has(.story-tools):has(.study-entry) .story-art{padding-bottom:118px}
@@ -2333,7 +2337,8 @@ details a svg{width:15px}
   #sheet .tale:has(.story-tools) .story-art{padding:8px 9px 12px;gap:5px}
   #sheet .tale .story-tools .art-place{font-size:12.5px;padding:4px}
   #sheet .tale .tale-language{font-size:13px;min-width:45px;padding-inline:6px}
-  #sheet .tale:has(.story-tools) .story-text{padding:13px}
+  #sheet .tale:has(.story-tools) .story-text{padding:13px 12px 13px 29px}
+  #sheet .tale:has(.story-tools) .story-tools{margin-right:19px}
   #sheet .tale:has(.story-tools) .tag{font-size:13px;margin-bottom:4px;letter-spacing:0}
   #sheet .tale:has(.story-tools) .study-entry{left:8px;bottom:9px;width:calc(38% - 16px);gap:3px;padding:9px 7px}
   #sheet .tale:has(.story-tools) .study-entry svg{display:none}
@@ -2420,4 +2425,24 @@ details a svg{width:15px}
 @media (orientation:landscape) and (max-height:390px) and (min-width:440px){
   #sheet.sheet-print .close{top:8px;margin:8px 9px -60px -60px}
   #sheet.sheet-print .pad{padding:13px 15px;gap:5px 12px;grid-template-columns:minmax(0,.81fr) minmax(0,1fr)}
+}
+
+.meal-note [lang=en],.meal-thread [lang=en],.tale[lang=en] :is(.meal-note,.meal-thread) [lang=zh-Hans]{display:none}
+.tale[lang=en] :is(.meal-note,.meal-thread) [lang=en]{display:inline}
+.meal-thread{color:#25524d;font:500 16px/1.7 var(--serif);border-block:1px solid #7b725141;padding:12px 0;margin:14px 0 12px}
+.meal-thread b{color:#793b27;font:600 14px/1.45 system-ui}
+.meal-thread p{margin:6px 0;color:var(--ink)}
+.meal-thread em{font-style:normal}
+.meal-note .meal-thread{font-size:15px;margin:9px 0 0}
+.meal-save{display:flex;align-items:center;justify-content:space-between;gap:6px 13px;flex-wrap:wrap;margin-top:12px}
+.meal-save .secondary,.meal-leaf .secondary{font:600 15px/1.45 system-ui;min-height:44px;letter-spacing:0;padding:7px 14px}
+.meal-save small{flex:1 1 116px;font:14px/1.5 system-ui;color:#584434}
+.meal-save[data-state=saved] small{color:#326747}
+.meal-leaf{margin:12px 0 17px;padding:0 14px 0;background:#e6e5d4;color:#314440;border-left:3px solid #306252}
+.meal-leaf summary{font:600 17px/1.4 var(--serif);cursor:pointer;min-height:48px;padding:13px 0}
+.meal-leaf[open]{padding-bottom:15px}
+.meal-leaf>span{font-size:14px;color:#784824}
+.meal-leaf p{font:16px/1.72 var(--serif);margin:5px 0 11px}
+@media(max-height:500px) and (min-width:540px){
+  .sheet-journal .meal-leaf{grid-column:1/-1;margin:0}
 }

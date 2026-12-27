@@ -63,6 +63,7 @@
     "tea-lens:walk": "node walk/tests/tea-lens.mjs",
     "tea-note:walk": "node walk/tests/tea-save.mjs && node walk/tests/tea-note.mjs",
     "tea-table:walk": "node walk/tests/tea-table.mjs",
+    "meal:walk": "node walk/tests/meal-save.mjs && node walk/tests/one-table.mjs",
     "rice:walk": "node walk/tests/rice.mjs && node walk/tests/supper.mjs && node walk/tests/dining.mjs",
     "share-tea:walk": "node walk/tests/share-tea.mjs",
     "serve-tea:walk": "node walk/tests/serve-tea.mjs",

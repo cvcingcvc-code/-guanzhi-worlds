@@ -2,12 +2,13 @@ import {type Land,landmarks,findPin} from './places'
 import {type Pose} from './navigation'
 import {type Pier} from './boat'
 import {isLine} from './verse'
+import {isPlacement} from './rice-place'
 import {readNote,teaKey,type TeaNote,type TeaStatus} from './tea-table'
 import {isStudy,type Study} from './practice'
 
 import {isReach,type Reach} from './echo-bank'
 
-type Save={reach?:Reach;tea?:TeaNote;land:Land; pier:Pier; found:string[]; studied:Study[]; verse?:string; saved:Partial<Record<Land,Pose>>; epoch?:string}
+type Save={meal?:number;reach?:Reach;tea?:TeaNote;land:Land; pier:Pier; found:string[]; studied:Study[]; verse?:string; saved:Partial<Record<Land,Pose>>; epoch?:string}
 export const journalKey='guanzhi.walk.v1'
 const blank=():Save=>({land:'river',pier:'boat',found:[],studied:[],saved:{}})
 
@@ -24,6 +25,7 @@ function unpack(raw:string|null):Save{
     const ids:string[]=info.found.filter((v:unknown)=>typeof v==='string'&&findPin(v))
     data.found=Array.from(new Set(ids))
   }
+  if(data.found.includes('rice')&&isPlacement(info.meal))data.meal=info.meal
   if(Array.isArray(info.studied)){
     data.studied=data.found.filter(isStudy).filter(id=>info.studied.includes(id)&&(id!=='catkin'||isLine(info.verse)))
     if(data.studied.includes('catkin'))data.verse=info.verse
@@ -91,9 +93,10 @@ export class Progress {
     disk.found=found;disk.studied=studied
     disk.verse??=mine.verse
     disk.tea??=mine.tea
+    disk.meal??=mine.meal
     for(const land of ['river','snow'] as const)disk.saved[land]??=mine.saved[land]
     if(added)this.commit()
-    if(teaKey(mine.tea)!==teaKey(disk.tea)||mine.reach!==disk.reach||mine.pier!==disk.pier||mine.verse!==disk.verse||mine.found.length!==found.length||
+    if(mine.meal!==disk.meal||teaKey(mine.tea)!==teaKey(disk.tea)||mine.reach!==disk.reach||mine.pier!==disk.pier||mine.verse!==disk.verse||mine.found.length!==found.length||
       mine.studied.length!==studied.length)return 'collection'
     return 'location'
   }
@@ -118,6 +121,15 @@ export class Progress {
     const prior=teaKey(this.data.tea)
     if(prior!==expected&&prior!==teaKey(note))return 'changed'
     this.data.tea=note
+    this.commit()
+    return this.local&&!this.temporary?'saved':'session'
+  }
+  // Retain one normalized place on the table. Never accept a caption,
+  // pixels, a point on the map or an instruction from the journal.
+  keepMeal(u:number,expected:number|undefined,epoch:string|undefined):TeaStatus{
+    if(this.sync()==='reset'||epoch!==this.data.epoch||!this.has('rice')||!isPlacement(u))return 'invalid'
+    if(this.data.meal!==expected&&this.data.meal!==u)return 'changed'
+    this.data.meal=u
     this.commit()
     return this.local&&!this.temporary?'saved':'session'
   }
