@@ -1,0 +1,189 @@
+{
+    "schema": "guanzhi.device.1",
+    "environmentSelfReported": "simulation",
+    "viewport": [
+        390,
+        844
+    ],
+    "dpr": 1,
+    "pageMs": 18245,
+    "backgrounded": false,
+    "fcpMs": 1172,
+    "uiReadyMs": 2308,
+    "twoRafMs": 3422,
+    "initialNetwork": {
+        "requests": 31,
+        "transferred": 1346423,
+        "encodedBodyBytes": 1337123,
+        "models": 180509
+    },
+    "network": {
+        "requests": 34,
+        "transferred": 1987200,
+        "encodedBodyBytes": 1977000,
+        "models": 284122
+    },
+    "jsMiB": 39.2,
+    "rendererObjects": {
+        "geometries": 76,
+        "textures": 8,
+        "programs": 7
+    },
+    "visits": 2,
+    "lastVisits": [
+        {
+            "scene": "river",
+            "quality": "fine",
+            "mode": "3d",
+            "readyMs": 2308,
+            "jsMiB": 37.3
+        },
+        {
+            "scene": "snow",
+            "quality": "fine",
+            "mode": "3d",
+            "readyMs": 526,
+            "jsMiB": 68.5
+        }
+    ],
+    "clickQueueMs": {
+        "total": 13,
+        "n": 13,
+        "mean": 84.6,
+        "p50": 22.7,
+        "p95": 390.4,
+        "max": 390.4
+    },
+    "clickCaptureToMicrotaskMs": {
+        "total": 13,
+        "n": 13,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0.1,
+        "max": 0.1
+    },
+    "clickEventTiming16ms": {
+        "total": 11,
+        "n": 11,
+        "mean": 445.1,
+        "p50": 184,
+        "p95": 1360,
+        "max": 1360
+    },
+    "motion": [
+        {
+            "scene": "river",
+            "quality": "fine",
+            "frameMs": {
+                "total": 13,
+                "n": 13,
+                "mean": 370.4,
+                "p50": 402.2,
+                "p95": 567.8,
+                "max": 567.8
+            },
+            "fps": 2.7,
+            "buffer": {
+                "n": 14,
+                "distinct": 1,
+                "common": {
+                    "width": 390,
+                    "height": 844,
+                    "frames": 14
+                },
+                "minPixels": 329160,
+                "maxPixels": 329160
+            },
+            "gapsOver100ms": 11,
+            "cpuSubmitMs": {
+                "total": 14,
+                "n": 14,
+                "mean": 5.9,
+                "p50": 3.6,
+                "p95": 16.1,
+                "max": 16.1
+            },
+            "gpuMs": {
+                "total": 3,
+                "n": 3,
+                "mean": 406.3,
+                "p50": 400.5,
+                "p95": 489.1,
+                "max": 489.1
+            },
+            "draws": {
+                "total": 14,
+                "n": 14,
+                "mean": 108.9,
+                "p50": 95,
+                "p95": 181,
+                "max": 181
+            },
+            "triangles": {
+                "total": 14,
+                "n": 14,
+                "mean": 178896.8,
+                "p50": 176738,
+                "p95": 247467,
+                "max": 247467
+            }
+        },
+        {
+            "scene": "snow",
+            "quality": "fine",
+            "frameMs": {
+                "total": 22,
+                "n": 22,
+                "mean": 192,
+                "p50": 201.7,
+                "p95": 263.8,
+                "max": 287.3
+            },
+            "fps": 5.2,
+            "buffer": {
+                "n": 23,
+                "distinct": 1,
+                "common": {
+                    "width": 390,
+                    "height": 844,
+                    "frames": 23
+                },
+                "minPixels": 329160,
+                "maxPixels": 329160
+            },
+            "gapsOver100ms": 20,
+            "cpuSubmitMs": {
+                "total": 23,
+                "n": 23,
+                "mean": 2.4,
+                "p50": 1.3,
+                "p95": 8.2,
+                "max": 18.1
+            },
+            "gpuMs": {
+                "total": 5,
+                "n": 5,
+                "mean": 216.5,
+                "p50": 212.1,
+                "p95": 257.2,
+                "max": 257.2
+            },
+            "draws": {
+                "total": 23,
+                "n": 23,
+                "mean": 55.2,
+                "p50": 48,
+                "p95": 86,
+                "max": 90
+            },
+            "triangles": {
+                "total": 23,
+                "n": 23,
+                "mean": 68043.5,
+                "p50": 57948,
+                "p95": 116655,
+                "max": 126361
+            }
+        }
+    ]
+}
