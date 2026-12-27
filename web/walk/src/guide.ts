@@ -2,6 +2,7 @@ import {englishIndex} from './archive/vocabulary'
 import {englishStops} from './archive/stops'
 import {initial,advance,adjust,select,type Intent} from './guide/intent'
 import {isSubject,normalize,topics,type Subject,type Lens,type Audience} from './guide/signals'
+import {visitInfo} from './guide/relations'
 import {entry,recommend,type Recommendation} from './guide/retrieve'
 import {bridge,prompts,roles,roleTasks,titles,reasons,samples,scenes} from './guide/words'
 
@@ -15,7 +16,9 @@ const map=query.get('mode')==='map'
 const localHref=(s:string)=>s+(map?(s.includes('?')?'&':'?')+'mode=map':'')
 const back=get<HTMLAnchorElement>('home')
 back.href=localHref('./')
-let user:Intent={...initial(),lang:query.get('lang')==='en'?'en':'zh'}
+const requestedLanguage=query.get('lang')
+const explicit=requestedLanguage==='en'||requestedLanguage==='zh'?requestedLanguage:undefined
+let user:Intent={...initial(),lang:explicit||'zh',chosenLanguage:explicit}
 type Page='intro'|'question'|'result'
 let page:Page='intro'
 let last=''
@@ -56,10 +59,19 @@ function confirmation(subject:Subject){
 }
 function ask(){
   if(user.topic==='outside'){
+    const logistics=visitInfo(normalize(last))
+    const boundary=logistics?t(
+      '行前请查场馆或交通方的最新公告。开放时间、票务、交通和行李寄存都需要以现场服务为准。',
+      'Check the venue or transport operator for current hours, tickets, travel and luggage storage. This guide has no live visitor information.'
+    ):t(
+      '这里只能从江南与京华的十个故事、天一阁读本里找线索。没有实时出行、票务、餐饮或专业咨询服务。',
+      'This guide covers ten stories in two fictional worlds and a Tianyi reader. It has no live travel, ticketing, dining or professional advice service.'
+    )
     return heading(t('这件事，目前的资料答不了','Outside this collection'))+
-      '<p class="reply">'+t('这里只能从江南与京华的十个故事、天一阁读本里找线索。没有实时出行、票务、餐饮或专业咨询服务。','This guide covers ten stories in two fictional worlds and a Tianyi reader. It has no live travel, ticketing, dining or professional advice service.')+'</p>'+
+      '<p class="reply">'+boundary+'</p>'+
       (user.goals[0]?btn('class="primary" data-choice="'+user.goals[0].subject+'"',t('回到','Return to ')+text(titles[user.goals[0].subject])):'')+
-      choices((['craft','architecture','language'] as Subject[]).filter(k=>k!==user.goals[0]?.subject))
+      (logistics&&!user.goals.length?'<p class="note">'+t('想继续看故事，可以另选一个角度。','For stories, choose a starting point below.')+'</p>':'')+
+      choices(((logistics?['library','architecture','language']:['craft','architecture','language']) as Subject[]).filter(k=>k!==user.goals[0]?.subject))
   }
   if(user.topic==='clarify'){
     return heading(t('想先动手，还是听个故事？','Try something or hear a story?'))+
@@ -169,7 +181,7 @@ step.addEventListener('change',e=>{
   }
 })
 function clear(){
-  stack.length=0;last='';user={...initial(),lang:user.lang}
+  stack.length=0;last='';user={...initial(),lang:user.lang,chosenLanguage:user.chosenLanguage}
   note.value='';page='intro'
 }
 document.addEventListener('click',event=>{
@@ -177,7 +189,8 @@ document.addEventListener('click',event=>{
   if(!bt||bt.disabled)return
   const d=bt.dataset
   if(bt.id==='lang'){
-    user={...user,lang:isEn()?'zh':'en'}
+    const lang=isEn()?'zh':'en'
+    user={...user,lang,chosenLanguage:lang}
     show(false)
   }else if('prev' in d){
     const prev=stack.pop()

@@ -122,6 +122,7 @@
     "normals:walk": "node walk/tests/mesh-frame.mjs",
     "costs:walk": "node walk/tests/costs.mjs",
     "recovery:walk": "node walk/tests/build-safe.mjs && node walk/tests/recovery.mjs",
+    "transfer:walk": "node walk/tests/guide-transfer.mjs && node walk/tests/guide-domain.mjs && node walk/tests/guide-talk.mjs",
     "eval:walk": "node walk/tests/guide-eval.mjs && node walk/tests/guide-variants.mjs",
     "facets:walk": "node walk/tests/guide-facets.mjs && node walk/tests/guide-contrasts.mjs",
     "guide:walk": "npm run eval:walk && npm run facets:walk && node walk/tests/guide.mjs && node walk/tests/guide-focus.mjs && node walk/tests/guide-load.mjs",
