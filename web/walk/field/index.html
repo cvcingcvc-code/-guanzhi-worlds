@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#152e2e">
+<link rel="icon" href="./app/seal.svg" type="image/svg+xml">
+<title>行前演练 · 问境 · 观止山河</title>
+<link rel="stylesheet" href="./desk.css">
+<script defer src="./desk.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="./app/seal.svg" width="34" height="34" alt=""><b>问境 <i>·</i> 观止山河</b><span>行前演练</span></div>
+  <div class="tools"><small id="flag">静态备份</small><button id="help">使用说明</button></div>
+</header>
+<main>
+  <div class="lead">
+    <h1>选一段，走一遍</h1>
+    <label><span>讲述方向</span><select id="programme" aria-label="讲述方向">
+      <option value="night">90 秒　雪夜抉择</option>
+      <option value="film">30 秒　数字艺术</option>
+      <option value="walk">3 分钟　三站成笺</option>
+      <option value="tech">5 分钟　计算机设计</option>
+      <option value="pilot">3 分钟　创新创业</option>
+    </select></label>
+  </div>
+  <section id="ways" aria-label="现场入口" hidden>
+    <div>
+      <strong id="go-name">游戏实操</strong><small id="note">推荐另开演示窗口，讲稿和计时留在此处。</small>
+    </div>
+    <nav>
+      <a class="primary" id="open" href="./app/" rel="noopener" target="_blank">开实操 ↗</a>
+      <a id="map" href="./app/?mode=map" rel="noopener" target="_blank">游览图 ↗</a>
+      <button id="catalog">全部入口</button>
+    </nav>
+  </section>
+  <section class="folio" aria-label="分段实机画面和讲稿">
+    <figure>
+      <div class="plate"><img id="still" src="./frames/90-desktop.jpg" alt="真实游戏中，行人在一扇灯下木门前停步"></div>
+      <figcaption><span id="caption">实机截图 · 雪夜登岸</span><button id="zoom">看大图</button></figcaption>
+    </figure>
+    <article>
+      <div class="row"><span class="number" id="knot"></span><span id="interval"></span></div>
+      <h2 id="title"></h2>
+      <p id="line"></p>
+      <div class="action"><b>操作</b><p id="action"></p></div>
+      <div class="timing">
+        <div class="row"><span id="clock" role="timer">00:00</span><span id="pace"></span></div>
+        <div id="watch"><i></i></div>
+        <div class="buttons">
+          <button id="tick">开始计时</button><button id="zero">归零</button>
+          <button id="prev" aria-label="上一段">上一段</button><button id="next" class="primary">下一段</button>
+        </div>
+      </div>
+    </article>
+  </section>
+  <section id="in-file">
+    <p>当前为静态备份，可翻页和计时。需要实际操作时，在解压目录运行 <code>node run.mjs</code>，再打开终端显示的本机地址。</p>
+  </section>
+  <footer><a href="./notes.html" target="_blank" rel="noopener">无脚本讲稿 · 打印 ↗</a><span>仅供内部演练　·　采用历次实测截图</span><span>游戏构建 <code>__BUILD__</code></span></footer>
+  <noscript>此演练页需要 JavaScript。可使用上面的无脚本讲稿入口，或在 frames 目录查看截图。</noscript>
+</main>
+<dialog id="big" aria-label="实机截图大图"><button data-dismiss>关闭</button><img id="full" alt=""></dialog>
+<dialog id="index" aria-labelledby="site-title">
+  <div class="row"><h2 id="site-title">全部入口</h2><button data-dismiss>关闭</button></div>
+  <p>打开新标签页，不影响讲稿。完整原典的外链需联网。</p>
+  <label id="lighter"><input id="light" type="checkbox"> 游戏入口优先用游览图</label>
+  <nav id="links"></nav>
+</dialog>
+<dialog id="finished" aria-labelledby="end-title">
+  <h2 id="end-title">这一遍讲完了</h2>
+  <p id="result"></p>
+  <p>停一下，换个听众的角度。刚才哪一步需要解释？哪些结论还缺证据？</p>
+  <div class="row"><button data-dismiss>看最后一段</button><button class="primary" id="again">从头再练</button></div>
+</dialog>
+<dialog id="manual" aria-labelledby="instructions">
+  <div class="row"><h2 id="instructions">现场怎么用</h2><button data-dismiss>关闭</button></div>
+  <ol>
+    <li>先用独立的演示浏览器资料打开本机地址。切换端口、浏览器或设备不共享存档，隐私窗口关闭后记录可能消失。</li>
+    <li>按讲述方向选择段落，点「打开这一步」另开真实页面。同一条路线在原页面接着走。切换讲稿不会替玩家作选择。</li>
+    <li>准备好再开始计时。用左右键翻段，空格启停，Esc 关闭大图。时间建议来自内部演练，手动翻页，超时也能讲完。</li>
+    <li>三维不可用时先试游览图。本机服务无法启动时可直接看截图。截图包括开发过程中公开保留的旧版界面，静态讲述不能当成实操。</li>
+    <li>原典摘句和导读在本机，查外部底本需联网。问境使用本地规则。演示例句均为虚构输入，请勿输入客户姓名和隐私。</li>
+  </ol>
+  <p>这里没有正式赛规或评委评分。原始选择、虚构情境、后人解释须分别讲清。</p>
+</dialog>
+</body>
+</html>
