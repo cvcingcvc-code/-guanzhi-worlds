@@ -2,6 +2,7 @@
 // leave the seal readable, including at the first stop and after resize.
 import {launch,local,diagnostics} from '../../tests/serve.mjs'
 import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
 import {mkdir,writeFile} from 'node:fs/promises'
 import {resolve} from 'node:path'
@@ -20,9 +21,9 @@ try{
     const errors=diagnostics(page)
     page.setDefaultTimeout(70000)
     const press=s=>mobile?page.tap(s):page.click(s)
-    const wait=s=>page.waitForSelector(s)
+    const wait=s=>page.locator(s).waitFor({state:'visible'})
     const open=async()=>{await press('#head [data-do=atlas]');await wait('#sheet .atlas')}
-    const close=async()=>{await press('#sheet .close');await page.waitForSelector('#sheet[open]',{state:'hidden'})}
+    const close=async()=>{await press('#sheet .close');await page.locator('#sheet[open]').waitFor({state:'hidden'})}
     async function inspect(prefix,key){
       const atlas=page.locator(prefix+' .atlas')
       const report=await atlas.evaluate(el=>{
@@ -60,9 +61,22 @@ try{
           }
           circles.push({x:cx,y:cy,name:pin})
         }
-        return {gap:Math.min(...gap),count:circles.length,size:Math.round(o.width),bad}
+        const svg=el.querySelector('svg')
+        const boat=svg.querySelector('.map-boat')?.getAttribute('transform')
+        const points=svg.querySelector('.trail').getAttribute('points')
+        const hatch=colour=>[...svg.querySelectorAll('path[stroke="'+colour+'"]')].reduce((n,path)=>n+(path.getAttribute('d').match(/M/g)||[]).length,0)
+        return {gap:Math.min(...gap),count:circles.length,size:Math.round(o.width),bad,
+          diagram:{nodes:svg.querySelectorAll('*').length,bytes:new TextEncoder().encode(svg.outerHTML).length,
+            tiles:hatch('#e6d7b6'),waves:hatch('#c1d9c1'),boat,points,
+            position:mark.getAttribute('style'),stops:circles.map(p=>p.name)}}
       })
       assert.equal(report.count,5)
+      assert(report.diagram.tiles>200)
+      assert.equal(report.diagram.waves,key.includes('river')?36:0)
+      if(process.env.PROOF){
+        const bytes=await atlas.screenshot({path:out+'/'+key+'.png',animations:'disabled'})
+        report.diagram.png=createHash('sha256').update(bytes).digest('hex')
+      }
       results.push({key,...report})
       for(const item of report.bad)issues.push(key+' '+item)
       await page.screenshot({path:out+'/'+key+'.jpg',quality:93})

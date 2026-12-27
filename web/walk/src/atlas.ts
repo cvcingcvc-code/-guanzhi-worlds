@@ -13,16 +13,20 @@ function woodcut(land:Land){
   const row=(n:number,fn:(i:number)=>string)=>Array.from({length:n},(_,i)=>fn(i)).join('')
   function house(x:number,z:number,w:number,h:number,angle=0){
     const a=w*5,b=h*5
+    // Each roof hatch is a disjoint subpath with the same paint. Keep
+    // intersections (ridgelines, tree canopies, trails) in separate layers.
+    const tiles=row(Math.floor(w*1.65),i=>`M${10-a+i*5} ${-b+2}v${2*b-4}`)
     return `<g transform="translate(${px(x)} ${pz(z)}) rotate(${angle})">
     <rect x="${-a}" y="${-b}" width="${2*a}" height="${2*b}" fill="#5e695e" stroke="#384743"/>
     <path d="M${-a} ${-b}l9 ${b} -9 ${b} M${a} ${-b}l-9 ${b} 9 ${b} M${9-a} 0H${a-9}" stroke="#e4cea0" stroke-width="2" fill="none"/>
-    ${row(Math.floor(w*1.65),i=>`<path d="M${10-a+i*5} ${-b+2}v${2*b-4}" stroke="#e6d7b6" opacity=".36"/>`)}
+    <path d="${tiles}" stroke="#e6d7b6" opacity=".36" fill="none"/>
     </g>`
   }
   let body=rect(0,0,50,50,river?'#c7c69f':'#b2bba7')
   if(river){
     body+=rect(0,0,10.6,50,'#6b9995')
-    body+=row(36,i=>`<path d="M${211+(i%3)*14} ${i*14}q8 3 16 0t16 0t16 0" fill="none" stroke="#c1d9c1" opacity=".54"/>`)
+    const waves=row(36,i=>`M${211+(i%3)*14} ${i*14}q8 3 16 0t16 0t16 0`)
+    body+=`<path d="${waves}" fill="none" stroke="#c1d9c1" opacity=".54"/>`
     for(const a of [-1,1]){
       body+=rect(a*7.58,0,4.91,44.4,'#e8d8b9','#877859')
       body+=row(8,i=>house(a*13.55,3.41+(i-4)*5.96,5.78,6.64,90))
