@@ -447,3 +447,9 @@
 [分段计时检查](../evidence/walk/164-split.json)用受控时钟在 12 种窗口验暂停、回翻、未计、超时最多的段落和清空。另验整秒边界与五份稿。独立运行[离线包](../evidence/walk/164-kit.json)，检查 36 种布局、29 张讲稿、13 个入口、回环与静态视图、异常包拒绝，走完游览图三站。另测[四图](../evidence/walk/164-figures.json)和权属核对。文件直开受环境限制。
 
 [现场稿](walk-demo.md)与[实际操作表](performance.md)需一起读。触屏游览图可在 90 秒内从[门前选择](../evidence/walk/164-guide.jpg)到[听位](../evidence/walk/164-echo.jpg)。桌面游览图已从[行记](../evidence/walk/164-record.jpg)走到[隐去随想](../evidence/walk/164-print.jpg)和[成图](../evidence/walk/164-picture.jpg)。三维也能完成[一次三站制笺](../evidence/walk/164-journey.jpg)。三维短稿的[触屏回船](../evidence/walk/164-return.jpg)、[抵桥](../evidence/walk/164-link.jpg)与[桌面抵桥](../evidence/walk/164-bell.jpg)均已到场，但两次都超时。保留失败，待轻载复测和现场真人验证。
+
+## 165 · 5、16、18、20、21、34　启动材质
+
+类型与构建通过。两组改前测量与九组改后专项通过，含 [24 次纹理与 42 对整图核对](performance.md)、运动明暗、两境启动细分、两档冷页和既有可见性预算。[触屏](../evidence/walk/165-phone.jpg)与[鼠标](../evidence/walk/165-wide.jpg)分别实走 [问路去听钟](../evidence/walk/165-ask.json) 和 [前往东廊](../evidence/walk/165-chat.json)。冷启目标未过，待分离整页并行负载和实体设备表现。
+
+第 159 轮归档追加发现三维分享茶席用例在寻路阶段两次超过原上限 28.5 秒。第 162 轮归档分组测明暗时缺少前一命令产生的画面。两项均留原记录，继续复验。

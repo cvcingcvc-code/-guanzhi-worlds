@@ -15,24 +15,53 @@ let cachedPaper:Uint8Array<ArrayBuffer>|undefined
 function grainData(){
   if(cachedPaper)return cachedPaper
   const r=seeded(1085),size=256,b=new Uint8Array(size*size*4)
-  const octave=(side:number)=>{
-    const grid=Float32Array.from({length:side*side},r)
-    const sample=(x:number,y:number)=>grid[(x%side)+(y%side)*side]
-    const smooth=(t:number)=>t*t*(3-2*t)
-    return (x:number,y:number)=>{
-      const u=x*side/size,v=y*side/size
-      const a=u|0,c=v|0,f=smooth(u-a),g=smooth(v-c)
-      return (sample(a,c)*(1-f)+sample(a+1,c)*f)*(1-g)+(sample(a,c+1)*(1-f)+sample(a+1,c+1)*f)*g
+  // Preserve the authored RGBA exactly. Adjacent scanlines interpolate
+  // between the same two rows, so only resample on a grid boundary.
+  const band=(side:number)=>{
+    const step=size/side,grid=new Float32Array(side*side)
+    for(let i=0;i<grid.length;i++)grid[i]=r()
+    const weight=new Float64Array(step)
+    for(let i=0;i<step;i++){
+      const t=i/step
+      weight[i]=t*t*(3-2*t)
+    }
+    function expand(row:Float64Array,j:number){
+      const base=(j%side)*side
+      for(let a=0,x=0;a<side;a++){
+        const left=grid[base+a],right=grid[base+(a+1)%side]
+        for(let k=0;k<step;k++){
+          const f=weight[k]
+          row[x++]=left*(1-f)+right*f
+        }
+      }
+    }
+    let prev=new Float64Array(size),next=new Float64Array(size)
+    const out=new Float64Array(size)
+    expand(next,0)
+    return (y:number)=>{
+      if(y%step===0){
+        const t=prev;prev=next;next=t
+        expand(next,y/step+1)
+      }
+      const g=weight[y%step]
+      for(let i=0;i<size;i++)out[i]=prev[i]*(1-g)+next[i]*g
+      return out
     }
   }
-  const noise=[4,8,16,32,64,128,256].map(octave)
-  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
-    const i=(x+y*size)*4
-    const v=noise.map(n=>n(x,y))
-    b[i]=(v[0]*.42+v[1]*.21+v[2]*.16+v[3]*.10+v[4]*.06+v[5]*.03+v[6]*.02)*255
-    b[i+1]=(v[3]*.36+v[4]*.31+v[5]*.21+v[6]*.12)*255
-    b[i+2]=(v[4]*.24+v[5]*.3+v[6]*.46)*255
-    b[i+3]=Math.round(r()*255)
+  // The finest band already has one sample per texel. Generate it last
+  // to leave the same seeded sequence for the independent alpha channel.
+  const bands=[4,8,16,32,64,128].map(band),fine=new Float32Array(size*size)
+  for(let i=0;i<fine.length;i++)fine[i]=r()
+  for(let y=0;y<size;y++){
+    const n4=bands[0](y),n8=bands[1](y),n16=bands[2](y)
+    const n32=bands[3](y),n64=bands[4](y),n128=bands[5](y)
+    for(let x=0;x<size;x++){
+      const j=y*size+x,i=j*4
+      b[i]=(n4[x]*.42+n8[x]*.21+n16[x]*.16+n32[x]*.10+n64[x]*.06+n128[x]*.03+fine[j]*.02)*255
+      b[i+1]=(n32[x]*.36+n64[x]*.31+n128[x]*.21+fine[j]*.12)*255
+      b[i+2]=(n64[x]*.24+n128[x]*.3+fine[j]*.46)*255
+      b[i+3]=Math.round(r()*255)
+    }
   }
   return cachedPaper=b
 }

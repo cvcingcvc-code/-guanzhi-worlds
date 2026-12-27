@@ -441,3 +441,24 @@ V8 节点自身所占字节，第 2 至第 40 次 `code` 为 4,904,036 → 6,718
 | [游览图桌面 180](../evidence/walk/164-wait.json) | 1.105 | 39.238 | 静候，仅操作 |
 
 触屏 390 × 844，桌面 1280 × 800。口播间隔为等待到各段开场、选择前停 4.5 秒和若干听看停顿，未录真人讲述。三维三次只留短的选择与动作间隔。两条超时样本原先能以成功状态结束采集，现 `stage-clock:walk` 对全部模式严格断言全程上限。**这两条按失败记录**。不能据此推论无人竞争时的速度，更不能把自动操作当真人排练。
+
+## 165 · 第一次造纸纹时的主线程开销
+
+原先每个像素临时建立七项数组，重复求同一行的横向插值。保留七档种子、相同浮点顺序和透明度序列。在粗网格跨行时再更新前后两条扫描线，最细层按原顺序直接取值。六档新增 36,864 字节的行缓冲与 1,008 字节权重，离开生成函数后可回收。最终缓存仍为一份 256 × 256 × 4 字节纹理，不引入下载。静态构建 114 文件由 3,282,562 增至 3,282,924 字节。
+
+在 `web` 执行以下对照。`REFERENCE` 只传自己信任的本地旧代码。构建前后用相同 Chromium 版本，主线程差额含调试协议开销。冷页不复用上下文，先后次序每轮交换，计时后再算摘要。两边各 12 次，保留[全部样本](../evidence/walk/165-grain.json)。
+
+```sh
+mkdir -p .artifacts
+git show 4ef11c7:web/walk/src/light.ts > .artifacts/before-grain.ts
+REFERENCE=.artifacts/before-grain.ts TRIALS=12 npm run grain:walk
+```
+
+| 纹理首次生成中位 | 之前 | 之后 |
+|---|---:|---:|
+| 浏览器主线程 ThreadTime | 49.140 ms | 17.145 ms |
+| 单次调用经过时间 | 186.45 ms | 66.50 ms |
+
+另用 `SOFTWARE_INK=1 npm run shade-passes:walk` 记录旧版，再用新构建与 `BASELINE` 指向原 JSON 重跑。在固定二维墨迹后端下，七处机位实绘的[改前](../evidence/walk/165-old.json)和[改后](../evidence/walk/165-now.json)共 42 对 PNG、画布贴图、缓冲尺寸、批次与面数相同。可对看渡口[前](../evidence/walk/165-previous.jpg)与[后](../evidence/walk/165-after.jpg)、行舟[前](../evidence/walk/165-beforenight.jpg)与[后](../evidence/walk/165-night.jpg)。
+
+**整页仍慢**。[手机模拟](../evidence/walk/165-cold.json)与[桌面](../evidence/walk/165-wide.json)分别冷启，20 Mbps、40 ms。并行软件渲染重载下，390 × 844 江南的加载层在 13,793 ms 撤下，首批图形完成信号 14,396 ms。游览图分别为 680 ms 与无图形信号，两次动画回调直至 7,181 ms。1280 × 800 诗旅入口撤层 21,402 ms。[江南](../evidence/walk/165-river.json)与[京华](../evidence/walk/165-snow.json)分项显示建图形上下文和读取着色器信息可能阻塞数百乃至数千毫秒。纹理改善只是其中一小部分。
