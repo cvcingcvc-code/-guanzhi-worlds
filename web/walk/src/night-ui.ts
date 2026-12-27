@@ -21,23 +21,64 @@ export function chooseNight(paper:boolean){
 export const ideas=(trail?:Trail)=>trail?trails[trail].ideas:thoughts
 export function compareNight(key:Turn,paper:boolean,trail?:Trail,tap?:Tap){
   const tale=stories.boat
-  return `<article class="pad night-comparison">
-    <div class="prefix">乌篷渡　·　东晋人物轶事</div>
-    <h2 id="heading">同一段路，两种心意</h2>
-    <p class="personal-turn"><b>我的选择　${responses[key].name}</b><br>${tap?taps[tap].label+'，':''}${responses[key].detail}。<small>${paper?'游览图推演':'游戏借景'}，当代想象</small></p>
+  return `<article class="night-comparison">
+    <header><div class="prefix">乌篷渡　·　东晋人物轶事</div>
+      <h2 id="heading"><span>同一段路，</span><span>两种心意</span></h2></header>
+    <div class="night-reading" tabindex="0" role="region" aria-label="选择、原典与随想">
+    <section class="night-account" aria-label="我的选择与原典">
+    <p class="personal-turn"><b>我的选择　${responses[key].name}</b><small>${paper?'游览图推演':'游戏借景'}，当代想象</small><span>${tap?taps[tap].label+'，':''}${responses[key].detail}。</span></p>
     <h3>书中，王子猷到门便回</h3>
-    <p>从山阴到剡，王子猷乘船走了一夜。到了戴安道门前，书中记作“造门不前而返”。有人问他缘由。</p>
+    <p>他乘船一夜去访戴安道，却“造门不前而返”。有人问起缘由。</p>
     <blockquote>${tale.quote}<cite>${tale.book}</cite></blockquote>
     <details><summary>核对原典与场景</summary><p>${tale.note} 书中没有写门内的情形。灯火、门环与四种行动是游戏创作。古籍据 Kanripo 电子本，字形转简，标点为编者所加。</p>
     <a class="plain" href="${tale.links[0]}" target="_blank" rel="noopener noreferrer">对读任诞篇原文 ↗</a></details>
+    </section>
+    <section class="night-reply">
     <h3>如果一段旅程没有达到最初的目的，它是否仍然有意义？</h3>
-    <p>${trail?trails[trail].reflection+' ':''}没有标准答案。点选一句，或写给自己。</p>
+    <p>${trail?trails[trail].reflection+' ':''}没有标准答案。点选即记，也可自己写。</p>
     <div class="thought-options">${ideas(trail).map((v,i)=>`<button class="secondary" data-thought="${i}">${v}</button>`).join('')}</div>
     <label for="thought">当代随想 · 24 字内 · 仅存本机</label>
-    <input id="thought" type="text" autocomplete="off" maxlength="24" placeholder="我想把这段路记成……">
+    <input id="thought" type="text" aria-describedby="thought-status" enterkeyhint="done" autocomplete="off" maxlength="24" placeholder="我想把这段路记成……">
     <p id="thought-status" role="status"></p>
+    </section>
+    </div>
     <div class="story-bottom"><button class="secondary" data-do="night-again">换个决定</button><button class="primary" data-do="night-bind">记下，回船听钟</button></div>
   </article>`
+}
+// A small phone with a large type preference can lose more than a third
+// of the panel to replies. Use a single scroll in that case, including
+// when an on-screen keyboard shrinks the viewport or validation appears.
+export function arrangeReading(sheet:HTMLElement){
+  const text=sheet.querySelector<HTMLElement>('.night-reading')!
+  const source=text.querySelector<HTMLElement>('.night-account')!
+  const reply=text.querySelector<HTMLElement>('.night-reply')!
+  const entry=text.querySelector<HTMLInputElement>('#thought')!
+  const status=text.querySelector<HTMLElement>('#thought-status')!
+  function layout(){
+    if(!text.isConnected)return
+    const space=text.clientHeight-reply.offsetHeight
+    const room=space>=(text.hasAttribute('data-room')?182:202)
+    if(room!==text.hasAttribute('data-room')){
+      text.toggleAttribute('data-room',room)
+      text.scrollTop=0
+      source.scrollTop=0
+      if(document.activeElement===entry){
+        const anchor=status.textContent?status:entry
+        anchor.scrollIntoView({block:'nearest'})
+      }
+    }
+    const scrollable=source.scrollHeight>source.clientHeight+1&&getComputedStyle(source).overflowY==='auto'
+    if(scrollable)source.tabIndex=0
+    else source.removeAttribute('tabindex')
+    text.tabIndex=scrollable?-1:0
+  }
+  let frame=0
+  const observe=new ResizeObserver(()=>{
+    if(!frame)frame=requestAnimationFrame(()=>{frame=0;layout()})
+  })
+  for(const el of [text,reply,source,source.querySelector('details')!])observe.observe(el)
+  layout()
+  return ()=>{observe.disconnect();cancelAnimationFrame(frame)}
 }
 export function memoryNote(m:Memory){
   return `<div class="night-imprint">

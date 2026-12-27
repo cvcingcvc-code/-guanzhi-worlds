@@ -450,3 +450,16 @@
 | 走过转角 | ![斜穿转角](../evidence/walk/172-left.jpg) | ![沿真实转折](../evidence/walk/172-turn.jpg) |
 
 正常游戏中另验[手机摇杆](../evidence/walk/172-step.jpg)和[电脑后退](../evidence/walk/172-back.jpg)。原[扫雪动作](../evidence/walk/172-broom.jpg)与[扫痕](../evidence/walk/172-snow.jpg)仍在。
+
+## 第 173 轮 · 原文和决定放在同一页
+
+在首页进入诗旅，登舟靠岸后选静候。先读到“吾本乘兴而行，兴尽而返，何必见戴？”，再看当时的自己怎么想。选择短句会立即记下，自己写要再按确认。明确标注当代想象、借景和书中记述。仍按原篇核对，未给门里的人编写答复。
+
+| 画面 | 原样或未保留的试验 | 实际保留 |
+|---|---|---|
+| 360 × 740 | [旧页](../evidence/walk/173-before.jpg)见不到确认。[试验](../evidence/walk/173-clipped.jpg)能确认，却只露出半行原文 | [开页](../evidence/walk/173-phone.jpg)可看完整原句、书名和核对入口。[查原典](../evidence/walk/173-expand.jpg)后仍可选择 |
+| 568 × 320 | [整页过长](../evidence/walk/173-short-before.jpg)，[固定底栏](../evidence/walk/173-fail.jpg)与备选句中心相撞 | [首屏](../evidence/walk/173-short.jpg)和[展开](../evidence/walk/173-rail.jpg)把退出、重选、确认放到右手边，左边通读 |
+| 1280 × 800 | [过长的单列](../evidence/walk/173-desk-before.jpg) | [桌面双栏](../evidence/walk/173-desk.jpg)，左边是决定和书中说法，右边留给来访者 |
+| 自己写 | [放大后空提交](../evidence/walk/173-errors.jpg) | [继续书写](../evidence/walk/173-correct.jpg)去掉错误。三维[赏景](../evidence/walk/173-real.jpg)与[填写](../evidence/walk/173-end.jpg) |
+
+来宾选择和借景说明同排，简化重复叙述。为句子和典籍留空间。标准竖屏有足够高度时，展开说明只滚动原文区。键盘占高或字号放大后，按剩余可读高度改为连着读，控制区仍然独立。可用键盘聚焦滚动区域。正文滚动在短屏上仍然必要。

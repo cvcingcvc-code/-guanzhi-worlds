@@ -2943,3 +2943,139 @@ details a svg{width:15px}
 @media(max-width:456px) and (min-height:520px){
   #ring-study footer p{display:grid;align-items:end;min-height:3.12em}
 }
+
+/* Keep the decision and the author's text side by side on a wide page.
+   The reader can expand the source without losing either way back. */
+#sheet.sheet-compare:modal{
+  --nt:max(12px,env(safe-area-inset-top));--nb:max(12px,env(safe-area-inset-bottom));
+  --nl:max(11px,env(safe-area-inset-left));--nr:max(11px,env(safe-area-inset-right));
+  --fit:calc(100dvh - var(--nt) - var(--nb));
+  margin:auto;inset:var(--nt) var(--nr) var(--nb) var(--nl);
+  width:min(902px,100vw - var(--nl) - var(--nr));max-height:var(--fit);overflow:hidden
+}
+#sheet.sheet-compare .close{
+  position:absolute;right:12px;top:12px;width:46px;height:46px;margin:0
+}
+.night-comparison{
+  --gutter:clamp(15px,4.9cqw,34px);
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);max-height:var(--fit)
+}
+.night-comparison header{padding:17px 62px 12px var(--gutter);border-bottom:1px solid #c2a47059}
+#sheet .night-comparison header .prefix{padding:0;color:#845131;font-size:14px;line-height:1.52;letter-spacing:.09em}
+#sheet .night-comparison header h2{padding:0;margin:3px 0 0;line-height:1.36;font-size:clamp(19px,6.38cqw,29px);letter-spacing:.052em;text-wrap:balance}
+.night-comparison header h2 span{display:inline-block;max-width:100%}
+.night-reading{min-height:0;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;padding:15px var(--gutter)}
+.night-reading:focus-visible{outline:2px solid #985b30;outline-offset:-2px}
+.night-reading p{line-height:1.68;margin:4px 0 8px}
+.night-reading .personal-turn{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 9px;margin:0;padding:10px 14px;border-color:#2f6558;background:#3a67490c}
+.night-reading .personal-turn span{width:100%}
+.night-reading .personal-turn small{color:#775131;letter-spacing:.022em}
+#sheet .night-reading h3{font-size:18px;line-height:1.57;letter-spacing:.028em;margin:11px 0 5px;text-wrap:pretty}
+.night-reading blockquote{text-wrap:balance;margin:9px 0 2px;padding:9px 13px;font-size:18px;line-height:1.64}
+.night-reading cite{margin-top:3px}
+.night-reading summary{line-height:1.6;padding-block:10px}
+.night-reading .thought-options{margin:9px 0 13px}
+.night-reading .thought-options button{min-height:46px;min-width:0;white-space:normal;padding:7px 4px}
+.night-reading :is(input,#thought-status){margin:4px 0 0}
+.night-reading #thought-status:empty{display:none}
+.night-reading input[aria-invalid]{border-color:#9d3926}
+.night-reading #thought-status{color:#883320}
+#sheet .night-comparison .story-bottom{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.27fr);align-items:stretch;
+  margin:0;padding:12px var(--gutter) 15px;gap:10px;border-top:1px solid #ab805440;background:#eee1c852
+}
+#sheet .night-comparison .story-bottom button{
+  min-width:0;min-height:48px;height:auto;white-space:normal;line-height:1.4;padding:8px 5px;text-wrap:balance
+}
+@container(min-width:664px){
+  .night-reading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding-block:23px}
+  .night-account{border-right:1px solid #bb915354;padding-right:24px}
+  #sheet .night-reply h3{margin-top:0;font-size:20px}
+  .night-reply p{margin-block:10px}
+  .night-reading .thought-options{margin:16px 0;gap:10px}
+  .night-reading .thought-options button{min-height:55px}
+  #sheet .night-comparison .story-bottom{grid-template-columns:1fr 1fr;gap:24px;padding-block:16px 21px}
+  #sheet .night-comparison .story-bottom button{font-size:17px}
+}
+@container(max-width:420px){
+  .night-reading{padding-block:12px}
+  #sheet .night-reading h3{font-size:17px;margin-top:7px}
+  .night-reading .personal-turn{padding:8px 12px}
+  .night-reading blockquote{font-size:17px;margin-block:8px 1px;padding-block:6px}
+  .night-reading .thought-options{margin:8px 0 10px}
+  .night-reading .thought-options button{letter-spacing:0}
+  #sheet .night-comparison .story-bottom{padding-block:10px 12px;gap:8px}
+}
+@media(max-height:510px){
+  #sheet.sheet-compare:modal{--nt:max(6px,env(safe-area-inset-top));--nb:max(6px,env(safe-area-inset-bottom))}
+  .night-comparison{--gutter:clamp(12px,3.7cqw,22px)}
+  .night-comparison header{padding-block:9px 8px}
+  #sheet .night-comparison header h2{font-size:20px;margin-top:0}
+  #sheet.sheet-compare .close{top:8px;right:10px;width:44px;height:44px}
+  .night-reading{padding-block:10px}
+  #sheet .night-comparison .story-bottom{padding-block:6px 8px;gap:12px}
+  #sheet .night-comparison .story-bottom button{min-height:44px;padding:5px;font-size:15px}
+}
+
+/* With a short viewport the full height belongs to the text. The decision
+   buttons stay in their own side column so the reply never rolls under them. */
+@media(min-width:500px) and (max-height:480px){
+  @container(min-width:437px){
+    .night-comparison{
+      --rail:clamp(178px,29cqw,214px);
+      display:grid;grid-template-columns:minmax(0,1fr) var(--rail);grid-template-rows:minmax(0,1fr) auto;
+      background:linear-gradient(270deg,#ead9ba73 var(--rail),transparent var(--rail));height:var(--fit)
+    }
+    .night-comparison header{
+      grid-column:2;grid-row:1;align-self:stretch;padding:55px 9px 4px;
+      overflow:auto;scrollbar-width:thin;border:0
+    }
+    #sheet .night-comparison header .prefix{font-size:13px;letter-spacing:.03em;text-wrap:balance}
+    #sheet .night-comparison header h2{max-width:7em;margin-top:4px;font-size:19px}
+    #sheet .night-comparison header h2 span{display:block;letter-spacing:.025em}
+    .night-reading{
+      display:block;grid-column:1;grid-row:1/-1;padding:14px var(--gutter) 19px;
+      border-right:1px solid #bb915354
+    }
+    .night-reading .night-account{border:0;padding:0}
+    #sheet .night-reply h3{margin-top:12px;font-size:18px}
+    .night-reading .night-reply p{margin:5px 0 9px}
+    .night-reading .thought-options{gap:8px;margin:10px 0}
+    .night-reading .thought-options button{min-height:46px}
+    #sheet .night-comparison .story-bottom{
+      grid-column:2;grid-row:2;grid-template-columns:minmax(0,1fr);gap:7px;
+      padding:8px 10px 10px;border:0;background:none
+    }
+  }
+}
+
+@media(min-height:650px) and (max-height:837px){
+  @container(max-width:420px){
+    .night-comparison header{padding-block:11px 9px}
+    .night-reading .personal-turn{padding-block:6px}
+    .night-reading p{line-height:1.55}
+    .night-reading blockquote{padding:5px 5px 4px 8px;line-height:1.5;font-size:clamp(16px,4.77cqw,17px)}
+    .night-reading cite{margin-top:0}
+    .night-reading .thought-options{margin:6px 0 7px}
+    .night-reading summary{padding-block:8px}
+    #sheet .night-comparison .story-bottom{padding-block:8px}
+  }
+}
+
+/* The disclosure can be much longer than the excerpt. Keep the response
+   directly above its save action on portrait phones. A short browser with
+   the keyboard up returns to one continuous reading region. */
+@media(min-height:650px){
+  @container(max-width:663px){
+    .night-reading[data-room]{
+      display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);
+      padding-block:0 12px;scroll-padding-block:8px
+    }
+    .night-reading[data-room] .night-account{
+      overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;min-height:0;
+      padding:13px 2px 3px 0;border-bottom:1px solid #ba935c69
+    }
+    .night-account:focus-visible{outline:2px solid #985b30;outline-offset:-2px}
+    .night-reply{min-width:0;padding-top:3px}
+  }
+}

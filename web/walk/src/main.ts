@@ -43,7 +43,7 @@ import {prime,entryChoice} from './context'
 import {isTrail} from './poem-trail'
 import {SnowBell,routeId,journeyKey,type Edition} from './route'
 import {threshold,closeToLight,recordWake,driftwood,isThought,isTurn,type Turn} from './night'
-import {inviteNight,chooseNight,compareNight,nightHUD,ideas} from './night-ui'
+import {inviteNight,chooseNight,compareNight,nightHUD,ideas,arrangeReading} from './night-ui'
 import {routeSheet,resonance,storyStep,previewImprint,heardHere} from './route-ui'
 
 const get=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T
@@ -159,7 +159,9 @@ function enabled(){return !camera&&!loading&&!sheet.open&&!paused&&visible&&!doc
 function persist(passive=false){
   if(!loading)progress.checkpoint(walker.land,walker.pose(),passive)
 }
+let releaseReading:(()=>void)|undefined
 function disposeStudio(){
+  releaseReading?.();releaseReading=undefined
   if(knownDialog==='listening'||knownDialog==='meal'||knownDialog==='knocker')needsDraw=true
   routeScreen?.dispose();routeScreen=undefined
   folio?.dispose();folio=undefined
@@ -272,6 +274,7 @@ function display(type:string,html:string){
   sheet.scrollTop=0
   sheet.querySelector<HTMLElement>('.close')?.focus({preventScroll:true})
   if(type==='atlas')mapPosition(sheet,walker,trip)
+  if(type==='compare')releaseReading=arrangeReading(sheet)
   persist()
 }
 function panel(name:string,specific=false){
@@ -418,7 +421,11 @@ function writeNight(value:string){
   if(knownDialog!=='compare'||!visiting())return
   if(!isThought(value)){
     get('thought-status').textContent='请选择一句，或用 1 至 24 个字写下想法。请用文字和常用标点。'
-    get('thought').focus();return
+    const field=get<HTMLInputElement>('thought')
+    field.setAttribute('aria-invalid','true')
+    field.focus()
+    get('thought-status').scrollIntoView({block:'nearest'})
+    return
   }
   if(!journey.reflect(value))return
   closeSheet()
@@ -1858,6 +1865,11 @@ game.addEventListener('click',event=>{
     if(readyToWrite()&&chronicle.pin===item.id)recordStep()
     else openTale(item)
   }else walkTo(item)
+})
+sheet.addEventListener('input',e=>{
+  if(knownDialog!=='compare'||!(e.target instanceof HTMLInputElement)||e.target.id!=='thought')return
+  e.target.removeAttribute('aria-invalid')
+  get('thought-status').textContent=''
 })
 sheet.addEventListener('change',e=>{
   if(!paused&&e.target instanceof HTMLSelectElement&&e.target.id==='poem-trail'&&knownDialog==='journey'&&isTrail(e.target.value)){
