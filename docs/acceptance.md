@@ -453,3 +453,11 @@
 类型与构建通过。两组改前测量与九组改后专项通过，含 [24 次纹理与 42 对整图核对](performance.md)、运动明暗、两境启动细分、两档冷页和既有可见性预算。[触屏](../evidence/walk/165-phone.jpg)与[鼠标](../evidence/walk/165-wide.jpg)分别实走 [问路去听钟](../evidence/walk/165-ask.json) 和 [前往东廊](../evidence/walk/165-chat.json)。冷启目标未过，待分离整页并行负载和实体设备表现。
 
 第 159 轮归档追加发现三维分享茶席用例在寻路阶段两次超过原上限 28.5 秒。第 162 轮归档分组测明暗时缺少前一命令产生的画面。两项均留原记录，继续复验。
+
+## 166 · 3、5、13、18、19、22　加载时按住「先用游览图进入」
+
+在本机让模型只送达头 16 字节。按下后交付剩余真实内容，等它就绪再松开，用系统输入事件记录目标。基线为第 165 轮。最初三组都失败。触屏有[误登船](../evidence/walk/166-was.jpg)，[日志](../evidence/walk/166-was-touch.json)中的按下和抬起都命中 `skip`，随后可信点击却交给了 `board`。[鼠标](../evidence/walk/166-was-mouse.json)点击落到场景，[空格](../evidence/walk/166-was-space.json)抬键时按钮已经消失。
+
+改后从[按住](../evidence/walk/166-held.jpg)到[模型就绪](../evidence/walk/166-fixed.jpg)保留原按钮，按正常方式完成点击才[进入游览图](../evidence/walk/166-map.jpg)。在设置中[重开三维](../evidence/walk/166-again.jpg)，原图形上下文释放，新建一个活动上下文。按下期间没有三维提交。手指滑开、系统取消、鼠标移出均不主动选择。模型本身损坏时仍有[自动回退](../evidence/walk/166-fail.jpg)与重试。
+
+共 12 组专项通过。九组共 13 次持按，包括[390 触屏](../evidence/walk/166-phone.json)、[1280 桌面](../evidence/walk/166-mouse.json)、[空格](../evidence/walk/166-space.json)、[360 损坏](../evidence/walk/166-broken.json)、[横向 844](../evidence/walk/166-wide.json)、[1920 键盘](../evidence/walk/166-desk.json)、[768 平板](../evidence/walk/166-pad.json)、[1440 笔记本](../evidence/walk/166-notebook.json)、[鼠标遇到损坏](../evidence/walk/166-failed-model.json)。另验原预加载、模型流与四种缺少脚本或样式的恢复。只测 Chromium 及触屏模拟。待核实机长按、系统中断与浏览器手势。

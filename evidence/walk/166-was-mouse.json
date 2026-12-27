@@ -1,0 +1,79 @@
+{
+    "engine": "156.0.8078.79",
+    "land": "snow",
+    "kind": "mouse",
+    "width": 1280,
+    "height": 800,
+    "rows": [
+        {
+            "caseName": "choose",
+            "errors": [],
+            "down": {
+                "mode": "loading",
+                "received": "\u6bbf\u5b87\u6a21\u578b \u00b7 16 B / 104.2 KB",
+                "button": true,
+                "events": [
+                    [
+                        "pointerdown",
+                        "skip",
+                        true,
+                        10505
+                    ]
+                ],
+                "live": 1,
+                "lost": 0,
+                "acquired": 1,
+                "firstDraw": 0,
+                "now": 10537
+            },
+            "held": {
+                "mode": "3d",
+                "received": "\u6a21\u578b\u5c31\u7eea \u00b7 \u6b63\u5728\u51c6\u5907\u4e09\u7ef4\u753b\u9762",
+                "button": false,
+                "events": [
+                    [
+                        "pointerdown",
+                        "skip",
+                        true,
+                        10505
+                    ]
+                ],
+                "live": 1,
+                "lost": 0,
+                "acquired": 1,
+                "firstDraw": 13254,
+                "now": 19179
+            },
+            "end": {
+                "mode": "3d",
+                "received": "\u6a21\u578b\u5c31\u7eea \u00b7 \u6b63\u5728\u51c6\u5907\u4e09\u7ef4\u753b\u9762",
+                "button": false,
+                "events": [
+                    [
+                        "pointerdown",
+                        "skip",
+                        true,
+                        10505
+                    ],
+                    [
+                        "pointerup",
+                        "vista",
+                        true,
+                        20052
+                    ],
+                    [
+                        "click",
+                        "game",
+                        true,
+                        20052
+                    ]
+                ],
+                "live": 1,
+                "lost": 0,
+                "acquired": 1,
+                "firstDraw": 13254,
+                "now": 20239
+            }
+        }
+    ]
+}

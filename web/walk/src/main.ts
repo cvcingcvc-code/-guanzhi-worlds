@@ -39,7 +39,7 @@ import {knownQuality,preference,remember,type Quality} from './quality'
 import type {Device,View} from './renderer'
 import type {LocalMeasurement} from './measure'
 import {loadModel} from './assets'
-import {prime} from './context'
+import {prime,entryChoice} from './context'
 import {isTrail} from './poem-trail'
 import {SnowBell,routeId,journeyKey,type Edition} from './route'
 import {threshold,closeToLight,recordWake,driftwood,isThought,isTurn,type Turn} from './night'
@@ -1353,11 +1353,13 @@ async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
     // Keep the visit alive so its paper view can still accept input.
     const transfer=new AbortController(),cancel=()=>transfer.abort()
     signal.addEventListener('abort',cancel,{once:true})
+    const released=entryChoice(skip,transfer.signal)
     try{
       const engine=import('./renderer')
       const study=loadModel(land,transfer.signal,(n,size)=>{received=n;total=size;update()})
         .then(model=>{ready=true;update();return model})
       const [{createView,createDevice},source]=await Promise.all([engine,study])
+      await released()
       if(signal.aborted)return
       canvas.hidden=false
       canvas.dataset.active='true'
@@ -1374,6 +1376,7 @@ async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
       view.draw(walker,0,true,trip,progress.data.pier,false,visiting())
     }catch{
       warm?.release()
+      await released()
       if(signal.aborted)return
       view?.dispose();view=undefined;flat=true
       device?.close();device=undefined
