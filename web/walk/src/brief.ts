@@ -4,12 +4,10 @@ import {roles,roleTasks,prompts} from './guide/words'
 import {familyOrders,recording,heritage} from './path-memory'
 import {routeTitle,stops} from './route'
 import type {Brief} from './contract'
+import {englishStops} from './archive/stops'
 import type {Lens} from './guide/signals'
 
-export const englishStops={
-  boat:'Ferry',tea:'Teahouse',bell:'Bridge',rice:'Landing',canal:'Stele',
-  law:'Avenue',drum:'East gallery',terrace:'Main hall',letter:'West gallery',catkin:'Plum tree'
-} as const
+export {englishStops}
 const themes:Record<string,string>={
   choice:'To stay or leave',listening:'What carries across a distance?',
   attention:'Noticing a small change',care:'How do we respond?',common:'Sharing a place'

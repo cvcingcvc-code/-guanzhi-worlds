@@ -1,3 +1,5 @@
+import {englishIndex} from './archive/vocabulary'
+import {englishStops} from './archive/stops'
 import {initial,advance,adjust,select,type Intent} from './guide/intent'
 import {isSubject,normalize,topics,type Subject,type Lens,type Audience} from './guide/signals'
 import {entry,recommend,type Recommendation} from './guide/retrieve'
@@ -69,8 +71,8 @@ function ask(){
 function references(r:Recommendation){
   const a=r.item
   return '<details class="source"><summary>'+t('查原字和版本','Source and edition')+'</summary>'+
-    '<blockquote lang="zh">'+a.source.quote+'</blockquote><p>'+a.source.title+' · '+a.source.edition+'</p>'+
-    '<p class="note">'+t(a.limit,'The passage is in Chinese. English notes are modern interpretations.')+'</p>'+
+    '<blockquote lang="zh">'+a.source.quote+'</blockquote><p lang="zh">'+a.source.title+' · '+a.source.edition+'</p>'+
+    '<p class="note">'+t(a.limit,'The Chinese passage is the source. The English notes are modern interpretations awaiting review.')+'</p>'+
     '<a href="'+a.source.links[0]+'" target="_blank" rel="noopener noreferrer">'+t('核对原文','Check the text')+' ↗</a>'+
     '<a href="./graph.html?entry='+a.id+(isEn()?'&amp;lang=en':'')+'">'+t('看关系','Explore links')+' →</a></details>'
 }
@@ -81,7 +83,7 @@ function plan(subject:Subject){
   const [lead,...list]=results()
   if(!lead)return heading(t('这份原文暂时缺失，请更换主题','Source unavailable. Please choose another topic.'))
   const a=lead.item,track=route(subject),focus=subject==='legacy'&&user.lens
-  const label=t(a.name,a.en.name),where=a.leaf?t('宁波 · 天一阁读本','Ningbo · Tianyi reader'):t('虚构借景 · '+a.stage.name,'Fictional setting · '+a.stage.name)
+  const label=t(a.name,a.en.name),where=a.leaf?t('宁波 · 天一阁读本','Ningbo · Tianyi reader'):t('虚构借景 · '+a.stage.name,'Fictional setting · '+englishStops[a.stage.pin]+' <span lang="zh-Hans">'+a.stage.name+'</span>')
   const content=t(a.look,a.en.watch)
   const to=focus?localHref('./?route=family')+'#lens='+focus:track&&!(subject==='history'&&a.stage.pin!=='drum')?localHref('./?route='+track):''
   const trail=track==='snow-bell'?(subject==='restart'?'step':'distance'):undefined
@@ -106,7 +108,7 @@ function plan(subject:Subject){
     '<p>'+text(roleTasks[user.audience])+'</p></div>'+
     references(lead)+
     list.map(r=>'<a href="'+direct(r)+'" class="linked"><span>'+t(r.item.name,r.item.en.name)+'</span><small>'+
-      (r.kind==='other'?t('你也提到','Also requested'):t('同见 ','Linked by ')+r.via.slice(0,2).map(e=>e.label).join(' · '))+' →</small></a>').join('')
+      (r.kind==='other'?t('你也提到','Also requested'):t('同见 ','Linked by ')+r.via.slice(0,2).map(e=>t(e.label,englishIndex(e.type,e.label)??e.label)).join(' · '))+' →</small></a>').join('')
 }
 
 function limitInput(){
