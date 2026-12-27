@@ -1,0 +1,1062 @@
+{
+    "engine": "156.0.8078.79",
+    "note": "Automatic motion quality. Exact main pass with synthetic frame time. Columns compare each range to full geometry. Empty removes the bay. Notice means one or more RGB channels differed by at least 8. Synthetic interval forces the movement range. Optional PULSE alternates control order, 2 warmups per variant. Submit and render to one-pixel read, including contention, never game FPS.",
+    "samples": [
+        {
+            "id": "start",
+            "size": [
+                224,
+                485
+            ],
+            "view": [
+                -1.4896761219924184,
+                2.075976783815925,
+                16.961185861058702
+            ],
+            "distance": 36.10222837433846,
+            "range": {
+                "start": 96063,
+                "count": 23805
+            },
+            "active": "live",
+            "match": true,
+            "err": 0,
+            "stats": {
+                "near": {
+                    "diff": 0,
+                    "notice": 0,
+                    "abs": 0,
+                    "lost": 0,
+                    "added": 0,
+                    "rect": null,
+                    "calls": 86,
+                    "triangles": 84075
+                },
+                "live": {
+                    "diff": 362,
+                    "notice": 158,
+                    "abs": 11478,
+                    "lost": 11,
+                    "added": 0,
+                    "rect": [
+                        78,
+                        134,
+                        145,
+                        226
+                    ],
+                    "calls": 86,
+                    "triangles": 59989
+                },
+                "empty": {
+                    "diff": 3282,
+                    "notice": 2955,
+                    "abs": 390940,
+                    "lost": 2955,
+                    "added": 0,
+                    "rect": [
+                        78,
+                        133,
+                        145,
+                        228
+                    ],
+                    "calls": 86,
+                    "triangles": 52054
+                },
+                "prior": {
+                    "diff": 1689,
+                    "notice": 802,
+                    "abs": 60490,
+                    "lost": 185,
+                    "added": 0,
+                    "rect": [
+                        78,
+                        133,
+                        145,
+                        226
+                    ],
+                    "calls": 86,
+                    "triangles": 56558
+                }
+            },
+            "timing": [
+                {
+                    "pair": 0,
+                    "label": "prior",
+                    "submitMs": 1.2000000029802322,
+                    "toReadMs": 83.80000000447035
+                },
+                {
+                    "pair": 0,
+                    "label": "live",
+                    "submitMs": 2.3000000044703484,
+                    "toReadMs": 82.10000000149012
+                },
+                {
+                    "pair": 1,
+                    "label": "live",
+                    "submitMs": 0.8999999985098839,
+                    "toReadMs": 60.80000000447035
+                },
+                {
+                    "pair": 1,
+                    "label": "prior",
+                    "submitMs": 0.8000000044703484,
+                    "toReadMs": 76.70000000298023
+                },
+                {
+                    "pair": 2,
+                    "label": "prior",
+                    "submitMs": 0.7000000029802322,
+                    "toReadMs": 73.79999999701977
+                },
+                {
+                    "pair": 2,
+                    "label": "live",
+                    "submitMs": 0.5,
+                    "toReadMs": 86.5
+                },
+                {
+                    "pair": 3,
+                    "label": "live",
+                    "submitMs": 0.5,
+                    "toReadMs": 90.70000000298023
+                },
+                {
+                    "pair": 3,
+                    "label": "prior",
+                    "submitMs": 0.6999999955296516,
+                    "toReadMs": 68.89999999850988
+                },
+                {
+                    "pair": 4,
+                    "label": "prior",
+                    "submitMs": 0.5,
+                    "toReadMs": 144.60000000149012
+                },
+                {
+                    "pair": 4,
+                    "label": "live",
+                    "submitMs": 0.5,
+                    "toReadMs": 58.20000000298023
+                },
+                {
+                    "pair": 5,
+                    "label": "live",
+                    "submitMs": 0.7000000029802322,
+                    "toReadMs": 74.79999999701977
+                },
+                {
+                    "pair": 5,
+                    "label": "prior",
+                    "submitMs": 0.6000000014901161,
+                    "toReadMs": 82.10000000149012
+                },
+                {
+                    "pair": 6,
+                    "label": "prior",
+                    "submitMs": 0.5,
+                    "toReadMs": 95.70000000298023
+                },
+                {
+                    "pair": 6,
+                    "label": "live",
+                    "submitMs": 0.5999999940395355,
+                    "toReadMs": 127.29999999701977
+                },
+                {
+                    "pair": 7,
+                    "label": "live",
+                    "submitMs": 0.5,
+                    "toReadMs": 99.5
+                },
+                {
+                    "pair": 7,
+                    "label": "prior",
+                    "submitMs": 0.6000000014901161,
+                    "toReadMs": 106.89999999850988
+                }
+            ],
+            "viewport": "390x844"
+        },
+        {
+            "id": "base",
+            "size": [
+                224,
+                485
+            ],
+            "view": [
+                0,
+                1.846,
+                -6.3
+            ],
+            "distance": 12.810275406875528,
+            "range": {
+                "start": 96063,
+                "count": 23805
+            },
+            "active": "live",
+            "match": true,
+            "err": 0,
+            "stats": {
+                "near": {
+                    "diff": 0,
+                    "notice": 0,
+                    "abs": 0,
+                    "lost": 0,
+                    "added": 0,
+                    "rect": null,
+                    "calls": 31,
+                    "triangles": 58747
+                },
+                "live": {
+                    "diff": 4193,
+                    "notice": 2495,
+                    "abs": 171598,
+                    "lost": 251,
+                    "added": 7,
+                    "rect": [
+                        22,
+                        119,
+                        201,
+                        383
+                    ],
+                    "calls": 31,
+                    "triangles": 34661
+                },
+                "empty": {
+                    "diff": 28560,
+                    "notice": 25805,
+                    "abs": 3567114,
+                    "lost": 25805,
+                    "added": 0,
+                    "rect": [
+                        22,
+                        115,
+                        201,
+                        387
+                    ],
+                    "calls": 31,
+                    "triangles": 26726
+                },
+                "prior": {
+                    "diff": 16225,
+                    "notice": 8403,
+                    "abs": 785269,
+                    "lost": 2068,
+                    "added": 1,
+                    "rect": [
+                        22,
+                        116,
+                        201,
+                        383
+                    ],
+                    "calls": 31,
+                    "triangles": 31230
+                }
+            },
+            "timing": [
+                {
+                    "pair": 0,
+                    "label": "prior",
+                    "submitMs": 0.3999999985098839,
+                    "toReadMs": 95.79999999701977
+                },
+                {
+                    "pair": 0,
+                    "label": "live",
+                    "submitMs": 2.600000001490116,
+                    "toReadMs": 91.10000000149012
+                },
+                {
+                    "pair": 1,
+                    "label": "live",
+                    "submitMs": 0.3999999985098839,
+                    "toReadMs": 97
+                },
+                {
+                    "pair": 1,
+                    "label": "prior",
+                    "submitMs": 0.3999999985098839,
+                    "toReadMs": 69
+                },
+                {
+                    "pair": 2,
+                    "label": "prior",
+                    "submitMs": 1.3000000044703484,
+                    "toReadMs": 80.39999999850988
+                },
+                {
+                    "pair": 2,
+                    "label": "live",
+                    "submitMs": 0.4000000059604645,
+                    "toReadMs": 99.90000000596046
+                },
+                {
+                    "pair": 3,
+                    "label": "live",
+                    "submitMs": 0.5,
+                    "toReadMs": 89.89999999850988
+                },
+                {
+                    "pair": 3,
+                    "label": "prior",
+                    "submitMs": 0.19999999552965164,
+                    "toReadMs": 97.19999999552965
+                },
+                {
+                    "pair": 4,
+                    "label": "prior",
+                    "submitMs": 0.30000000447034836,
+                    "toReadMs": 93.30000000447035
+                },
+                {
+                    "pair": 4,
+                    "label": "live",
+                    "submitMs": 0.29999999701976776,
+                    "toReadMs": 111.69999999552965
+                },
+                {
+                    "pair": 5,
+                    "label": "live",
+                    "submitMs": 2.899999998509884,
+                    "toReadMs": 110.70000000298023
+                },
+                {
+                    "pair": 5,
+                    "label": "prior",
+                    "submitMs": 0.3999999985098839,
+                    "toReadMs": 106.39999999850988
+                },
+                {
+                    "pair": 6,
+                    "label": "prior",
+                    "submitMs": 0.3999999985098839,
+                    "toReadMs": 142.79999999701977
+                },
+                {
+                    "pair": 6,
+                    "label": "live",
+                    "submitMs": 0.4000000059604645,
+                    "toReadMs": 132
+                },
+                {
+                    "pair": 7,
+                    "label": "live",
+                    "submitMs": 0.4000000059604645,
+                    "toReadMs": 95.30000000447035
+                },
+                {
+                    "pair": 7,
+                    "label": "prior",
+                    "submitMs": 0.3999999985098839,
+                    "toReadMs": 98.29999999701977
+                }
+            ],
+            "viewport": "390x844"
+        },
+        {
+            "id": "wing",
+            "size": [
+                224,
+                485
+            ],
+            "view": [
+                12.8,
+                3.526,
+                -14
+            ],
+            "distance": 13.874412275840733,
+            "range": {
+                "start": 96063,
+                "count": 23805
+            },
+            "active": "live",
+            "match": true,
+            "err": 0,
+            "stats": {
+                "near": {
+                    "diff": 0,
+                    "notice": 0,
+                    "abs": 0,
+                    "lost": 0,
+                    "added": 0,
+                    "rect": null,
+                    "calls": 51,
+                    "triangles": 97225
+                },
+                "live": {
+                    "diff": 921,
+                    "notice": 537,
+                    "abs": 36083,
+                    "lost": 197,
+                    "added": 24,
+                    "rect": [
+                        30,
+                        147,
+                        152,
+                        406
+                    ],
+                    "calls": 51,
+                    "triangles": 73139
+                },
+                "empty": {
+                    "diff": 5351,
+                    "notice": 4588,
+                    "abs": 392690,
+                    "lost": 4588,
+                    "added": 0,
+                    "rect": [
+                        28,
+                        144,
+                        157,
+                        410
+                    ],
+                    "calls": 51,
+                    "triangles": 65204
+                },
+                "prior": {
+                    "diff": 4134,
+                    "notice": 1512,
+                    "abs": 142974,
+                    "lost": 973,
+                    "added": 6,
+                    "rect": [
+                        28,
+                        145,
+                        152,
+                        406
+                    ],
+                    "calls": 51,
+                    "triangles": 69708
+                }
+            },
+            "timing": [
+                {
+                    "pair": 0,
+                    "label": "prior",
+                    "submitMs": 0.5,
+                    "toReadMs": 197.80000000447035
+                },
+                {
+                    "pair": 0,
+                    "label": "live",
+                    "submitMs": 0.5999999940395355,
+                    "toReadMs": 200.69999999552965
+                },
+                {
+                    "pair": 1,
+                    "label": "live",
+                    "submitMs": 0.6000000014901161,
+                    "toReadMs": 206.39999999850988
+                },
+                {
+                    "pair": 1,
+                    "label": "prior",
+                    "submitMs": 0.3999999985098839,
+                    "toReadMs": 200.5
+                },
+                {
+                    "pair": 2,
+                    "label": "prior",
+                    "submitMs": 0.5,
+                    "toReadMs": 178.70000000298023
+                },
+                {
+                    "pair": 2,
+                    "label": "live",
+                    "submitMs": 0.7000000029802322,
+                    "toReadMs": 192.70000000298023
+                },
+                {
+                    "pair": 3,
+                    "label": "live",
+                    "submitMs": 0.3999999985098839,
+                    "toReadMs": 193.60000000149012
+                },
+                {
+                    "pair": 3,
+                    "label": "prior",
+                    "submitMs": 0.5,
+                    "toReadMs": 173.60000000149012
+                },
+                {
+                    "pair": 4,
+                    "label": "prior",
+                    "submitMs": 0.5999999940395355,
+                    "toReadMs": 230
+                },
+                {
+                    "pair": 4,
+                    "label": "live",
+                    "submitMs": 0.6000000014901161,
+                    "toReadMs": 214.20000000298023
+                },
+                {
+                    "pair": 5,
+                    "label": "live",
+                    "submitMs": 0.7999999970197678,
+                    "toReadMs": 263.19999999552965
+                },
+                {
+                    "pair": 5,
+                    "label": "prior",
+                    "submitMs": 0.7000000029802322,
+                    "toReadMs": 200.90000000596046
+                },
+                {
+                    "pair": 6,
+                    "label": "prior",
+                    "submitMs": 0.6000000014901161,
+                    "toReadMs": 206.40000000596046
+                },
+                {
+                    "pair": 6,
+                    "label": "live",
+                    "submitMs": 0.4000000059604645,
+                    "toReadMs": 139.40000000596046
+                },
+                {
+                    "pair": 7,
+                    "label": "live",
+                    "submitMs": 0.5999999940395355,
+                    "toReadMs": 165.19999999552965
+                },
+                {
+                    "pair": 7,
+                    "label": "prior",
+                    "submitMs": 0.6000000014901161,
+                    "toReadMs": 148.30000000447035
+                }
+            ],
+            "viewport": "390x844"
+        },
+        {
+            "id": "start",
+            "size": [
+                736,
+                459
+            ],
+            "view": [
+                -1.5138380188626384,
+                2.1007494991384634,
+                17.550170169266636
+            ],
+            "distance": 36.691810227602524,
+            "range": {
+                "start": 96063,
+                "count": 23805
+            },
+            "active": "live",
+            "match": true,
+            "err": 0,
+            "stats": {
+                "near": {
+                    "diff": 0,
+                    "notice": 0,
+                    "abs": 0,
+                    "lost": 0,
+                    "added": 0,
+                    "rect": null,
+                    "calls": 128,
+                    "triangles": 124051
+                },
+                "live": {
+                    "diff": 446,
+                    "notice": 198,
+                    "abs": 13762,
+                    "lost": 9,
+                    "added": 0,
+                    "rect": [
+                        331,
+                        111,
+                        404,
+                        209
+                    ],
+                    "calls": 128,
+                    "triangles": 99965
+                },
+                "empty": {
+                    "diff": 3982,
+                    "notice": 3486,
+                    "abs": 435331,
+                    "lost": 3486,
+                    "added": 0,
+                    "rect": [
+                        331,
+                        110,
+                        404,
+                        213
+                    ],
+                    "calls": 128,
+                    "triangles": 92030
+                },
+                "prior": {
+                    "diff": 1975,
+                    "notice": 925,
+                    "abs": 75627,
+                    "lost": 193,
+                    "added": 0,
+                    "rect": [
+                        331,
+                        110,
+                        404,
+                        209
+                    ],
+                    "calls": 128,
+                    "triangles": 96534
+                }
+            },
+            "timing": [
+                {
+                    "pair": 0,
+                    "label": "prior",
+                    "submitMs": 1.1000000014901161,
+                    "toReadMs": 355.6000000014901
+                },
+                {
+                    "pair": 0,
+                    "label": "live",
+                    "submitMs": 1.1000000014901161,
+                    "toReadMs": 186.5
+                },
+                {
+                    "pair": 1,
+                    "label": "live",
+                    "submitMs": 1.5,
+                    "toReadMs": 154.70000000298023
+                },
+                {
+                    "pair": 1,
+                    "label": "prior",
+                    "submitMs": 0.8999999985098839,
+                    "toReadMs": 190.19999999552965
+                },
+                {
+                    "pair": 2,
+                    "label": "prior",
+                    "submitMs": 1.3000000044703484,
+                    "toReadMs": 209.80000000447035
+                },
+                {
+                    "pair": 2,
+                    "label": "live",
+                    "submitMs": 1,
+                    "toReadMs": 183.5
+                },
+                {
+                    "pair": 3,
+                    "label": "live",
+                    "submitMs": 0.7999999970197678,
+                    "toReadMs": 206.10000000149012
+                },
+                {
+                    "pair": 3,
+                    "label": "prior",
+                    "submitMs": 0.5999999940395355,
+                    "toReadMs": 187.69999999552965
+                },
+                {
+                    "pair": 4,
+                    "label": "prior",
+                    "submitMs": 1,
+                    "toReadMs": 216.70000000298023
+                },
+                {
+                    "pair": 4,
+                    "label": "live",
+                    "submitMs": 0.8999999985098839,
+                    "toReadMs": 232.89999999850988
+                },
+                {
+                    "pair": 5,
+                    "label": "live",
+                    "submitMs": 0.8999999985098839,
+                    "toReadMs": 218.60000000149012
+                },
+                {
+                    "pair": 5,
+                    "label": "prior",
+                    "submitMs": 3.2999999970197678,
+                    "toReadMs": 316.29999999701977
+                },
+                {
+                    "pair": 6,
+                    "label": "prior",
+                    "submitMs": 1.3999999985098839,
+                    "toReadMs": 222.10000000149012
+                },
+                {
+                    "pair": 6,
+                    "label": "live",
+                    "submitMs": 0.6999999955296516,
+                    "toReadMs": 242.19999999552965
+                },
+                {
+                    "pair": 7,
+                    "label": "live",
+                    "submitMs": 0.8999999985098839,
+                    "toReadMs": 209
+                },
+                {
+                    "pair": 7,
+                    "label": "prior",
+                    "submitMs": 0.8999999985098839,
+                    "toReadMs": 200.29999999701977
+                }
+            ],
+            "viewport": "1280x800"
+        },
+        {
+            "id": "base",
+            "size": [
+                736,
+                459
+            ],
+            "view": [
+                0,
+                1.846,
+                -6.3
+            ],
+            "distance": 12.810275406875528,
+            "range": {
+                "start": 96063,
+                "count": 23805
+            },
+            "active": "live",
+            "match": true,
+            "err": 0,
+            "stats": {
+                "near": {
+                    "diff": 0,
+                    "notice": 0,
+                    "abs": 0,
+                    "lost": 0,
+                    "added": 0,
+                    "rect": null,
+                    "calls": 55,
+                    "triangles": 77971
+                },
+                "live": {
+                    "diff": 4396,
+                    "notice": 2599,
+                    "abs": 192640,
+                    "lost": 254,
+                    "added": 6,
+                    "rect": [
+                        269,
+                        92,
+                        466,
+                        385
+                    ],
+                    "calls": 55,
+                    "triangles": 53885
+                },
+                "empty": {
+                    "diff": 34982,
+                    "notice": 31288,
+                    "abs": 4293388,
+                    "lost": 31288,
+                    "added": 0,
+                    "rect": [
+                        269,
+                        88,
+                        466,
+                        390
+                    ],
+                    "calls": 55,
+                    "triangles": 45950
+                },
+                "prior": {
+                    "diff": 19788,
+                    "notice": 10181,
+                    "abs": 945973,
+                    "lost": 2327,
+                    "added": 18,
+                    "rect": [
+                        269,
+                        88,
+                        466,
+                        385
+                    ],
+                    "calls": 55,
+                    "triangles": 50454
+                }
+            },
+            "timing": [
+                {
+                    "pair": 0,
+                    "label": "prior",
+                    "submitMs": 0.8999999985098839,
+                    "toReadMs": 376.6000000014901
+                },
+                {
+                    "pair": 0,
+                    "label": "live",
+                    "submitMs": 1.2000000029802322,
+                    "toReadMs": 324.20000000298023
+                },
+                {
+                    "pair": 1,
+                    "label": "live",
+                    "submitMs": 0.7000000029802322,
+                    "toReadMs": 414.3999999985099
+                },
+                {
+                    "pair": 1,
+                    "label": "prior",
+                    "submitMs": 24.600000001490116,
+                    "toReadMs": 482.19999999552965
+                },
+                {
+                    "pair": 2,
+                    "label": "prior",
+                    "submitMs": 0.7000000029802322,
+                    "toReadMs": 575.1000000014901
+                },
+                {
+                    "pair": 2,
+                    "label": "live",
+                    "submitMs": 0.8999999985098839,
+                    "toReadMs": 486.1000000014901
+                },
+                {
+                    "pair": 3,
+                    "label": "live",
+                    "submitMs": 1.1000000014901161,
+                    "toReadMs": 292.1000000014901
+                },
+                {
+                    "pair": 3,
+                    "label": "prior",
+                    "submitMs": 0.6999999955296516,
+                    "toReadMs": 231
+                },
+                {
+                    "pair": 4,
+                    "label": "prior",
+                    "submitMs": 1.1999999955296516,
+                    "toReadMs": 360
+                },
+                {
+                    "pair": 4,
+                    "label": "live",
+                    "submitMs": 0.8000000044703484,
+                    "toReadMs": 243.30000000447035
+                },
+                {
+                    "pair": 5,
+                    "label": "live",
+                    "submitMs": 0.6000000014901161,
+                    "toReadMs": 286.79999999701977
+                },
+                {
+                    "pair": 5,
+                    "label": "prior",
+                    "submitMs": 0.5,
+                    "toReadMs": 335.1000000014901
+                },
+                {
+                    "pair": 6,
+                    "label": "prior",
+                    "submitMs": 3.399999998509884,
+                    "toReadMs": 302.3999999985099
+                },
+                {
+                    "pair": 6,
+                    "label": "live",
+                    "submitMs": 1.2000000029802322,
+                    "toReadMs": 288.70000000298023
+                },
+                {
+                    "pair": 7,
+                    "label": "live",
+                    "submitMs": 0.5,
+                    "toReadMs": 298
+                },
+                {
+                    "pair": 7,
+                    "label": "prior",
+                    "submitMs": 1,
+                    "toReadMs": 358.3999999985099
+                }
+            ],
+            "viewport": "1280x800"
+        },
+        {
+            "id": "wing",
+            "size": [
+                736,
+                459
+            ],
+            "view": [
+                12.8,
+                3.526,
+                -14
+            ],
+            "distance": 13.874412275840733,
+            "range": {
+                "start": 96063,
+                "count": 23805
+            },
+            "active": "live",
+            "match": true,
+            "err": 0,
+            "stats": {
+                "near": {
+                    "diff": 0,
+                    "notice": 0,
+                    "abs": 0,
+                    "lost": 0,
+                    "added": 0,
+                    "rect": null,
+                    "calls": 74,
+                    "triangles": 115635
+                },
+                "live": {
+                    "diff": 1104,
+                    "notice": 662,
+                    "abs": 43184,
+                    "lost": 227,
+                    "added": 29,
+                    "rect": [
+                        277,
+                        123,
+                        380,
+                        410
+                    ],
+                    "calls": 74,
+                    "triangles": 91549
+                },
+                "empty": {
+                    "diff": 6592,
+                    "notice": 5645,
+                    "abs": 486420,
+                    "lost": 5645,
+                    "added": 0,
+                    "rect": [
+                        275,
+                        120,
+                        418,
+                        415
+                    ],
+                    "calls": 74,
+                    "triangles": 83614
+                },
+                "prior": {
+                    "diff": 5095,
+                    "notice": 1917,
+                    "abs": 179910,
+                    "lost": 1223,
+                    "added": 8,
+                    "rect": [
+                        277,
+                        121,
+                        413,
+                        410
+                    ],
+                    "calls": 74,
+                    "triangles": 88118
+                }
+            },
+            "timing": [
+                {
+                    "pair": 0,
+                    "label": "prior",
+                    "submitMs": 3.600000001490116,
+                    "toReadMs": 403.1000000014901
+                },
+                {
+                    "pair": 0,
+                    "label": "live",
+                    "submitMs": 0.7000000029802322,
+                    "toReadMs": 396.3999999985099
+                },
+                {
+                    "pair": 1,
+                    "label": "live",
+                    "submitMs": 0.8999999985098839,
+                    "toReadMs": 520.8000000044703
+                },
+                {
+                    "pair": 1,
+                    "label": "prior",
+                    "submitMs": 0.6999999955296516,
+                    "toReadMs": 403.3999999985099
+                },
+                {
+                    "pair": 2,
+                    "label": "prior",
+                    "submitMs": 0.6999999955296516,
+                    "toReadMs": 382.8999999985099
+                },
+                {
+                    "pair": 2,
+                    "label": "live",
+                    "submitMs": 1.2000000029802322,
+                    "toReadMs": 353.20000000298023
+                },
+                {
+                    "pair": 3,
+                    "label": "live",
+                    "submitMs": 0.7999999970197678,
+                    "toReadMs": 289.8999999985099
+                },
+                {
+                    "pair": 3,
+                    "label": "prior",
+                    "submitMs": 0.8999999985098839,
+                    "toReadMs": 299.3999999985099
+                },
+                {
+                    "pair": 4,
+                    "label": "prior",
+                    "submitMs": 0.7000000029802322,
+                    "toReadMs": 225.60000000149012
+                },
+                {
+                    "pair": 4,
+                    "label": "live",
+                    "submitMs": 0.6000000014901161,
+                    "toReadMs": 339.29999999701977
+                },
+                {
+                    "pair": 5,
+                    "label": "live",
+                    "submitMs": 0.6000000014901161,
+                    "toReadMs": 535.8999999985099
+                },
+                {
+                    "pair": 5,
+                    "label": "prior",
+                    "submitMs": 0.8999999985098839,
+                    "toReadMs": 413.80000000447035
+                },
+                {
+                    "pair": 6,
+                    "label": "prior",
+                    "submitMs": 1,
+                    "toReadMs": 385.40000000596046
+                },
+                {
+                    "pair": 6,
+                    "label": "live",
+                    "submitMs": 0.8999999985098839,
+                    "toReadMs": 442.5
+                },
+                {
+                    "pair": 7,
+                    "label": "live",
+                    "submitMs": 0.8999999985098839,
+                    "toReadMs": 395.79999999701977
+                },
+                {
+                    "pair": 7,
+                    "label": "prior",
+                    "submitMs": 2.600000001490116,
+                    "toReadMs": 396.3999999985099
+                }
+            ],
+            "viewport": "1280x800"
+        }
+    ]
+}

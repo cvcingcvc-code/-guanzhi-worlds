@@ -366,3 +366,15 @@
 ## 160 · 让投影与手机都能看清决定
 
 先看同一片同一时刻。[开场](../evidence/walk/160-small.jpg) → [加独立字幕](../evidence/walk/160-large.jpg)，[片尾](../evidence/walk/160-line.jpg) → [随想隐去](../evidence/walk/160-read.jpg)。窄屏把现在说到的句子放到控件外，章节高亮与 SRT 同一时间轴。跳到后面的章节后，把[横屏](../evidence/walk/160-rotate.jpg)画面带回视野。[宽屏](../evidence/walk/160-stage.jpg)可切换字号。保留[缺片](../evidence/walk/160-error.jpg)与[恢复](../evidence/walk/160-recover.jpg)，现场可改用系统播放器。
+
+## 161 · 承霁殿在走近时也有锦棂
+
+玩家穿过雪庭时，亮窗从空白突然长出纹样，比屋顶零散的瓦片更显眼。先看[常规院景](../evidence/walk/161-court.jpg)和[檐下](../evidence/walk/161-cornice.jpg)。以下均由游戏渲染器在相同相机和光照下回放。以持续慢帧输入触发自动画质的移动细节，换同一顶点集的索引，近景对照也沿用运动中的相机。不是实机性能图。
+
+| 站位 | 原远景 | 改后 | 近景参照 |
+|---|---|---|---|
+| 殿前手机模拟 | [灯光连成片](../evidence/walk/161-390x844-prior.png) | [斜角回到棂心](../evidence/walk/161-390x844-live.png) | [完整开间](../evidence/walk/161-390x844-near.png) |
+| 殿前横屏 | [旧](../evidence/walk/161-1280x800-prior.png) | [新](../evidence/walk/161-1280x800-live.png) | [完整开间](../evidence/walk/161-1280x800-near.png) |
+| 侧廊 | [柱头与椽口](../evidence/walk/161-wing-prior.png) | [补齐长边和朝下的彩画](../evidence/walk/161-wing-live.png) | [同一帧的统计](../evidence/walk/161-main.json) |
+
+单独拆出一个开间的教学图用正交投影、双面和简化光照，刻意不画相邻的大屋面。[原近景](../evidence/walk/161-original.jpg)、[原远景](../evidence/walk/161-before-roof.jpg)、[试做整片](../evidence/walk/161-flat.jpg)、[取唇口与瓦心](../evidence/walk/161-after-roof.jpg)。仍可看出远景减少了瓦垄、金属和背面细节。屋面是示意，场景未作古建筑断代。保留[近](../evidence/walk/161-dense.jpg)与[远](../evidence/walk/161-sparse.jpg)两档线框。

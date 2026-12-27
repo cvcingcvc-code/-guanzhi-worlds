@@ -78,7 +78,7 @@ assert.equal(rates[0].upright||0,0)
 assert.equal(rates[0].rail||0,0)
 assert.equal(rates[0].silk||0,0)
 assert.equal(rates[0].cut||0,0)
-for(const [i,row] of rates.entries()){
+for(const row of rates){
   assert(!row.rail&&!row.upright&&!row.silk&&!row.stile,'retain all primary bars and visible fabric, including in motion')
-  if(i!==1)assert(!row.cut,'near view must retain diagonal cuts')
+  assert(!row.cut,'all four views must retain the diagonal cuts, including the distant range')
 }

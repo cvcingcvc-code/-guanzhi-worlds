@@ -427,3 +427,9 @@
 [第 160 轮四片](competition.md)均有时间轴、画面字幕、SRT 和完整解码记录。放映册[触屏模拟](../evidence/walk/160-phone.json)与[鼠标](../evidence/walk/160-desk.json)各复演 23 次章节定位、13 种窗口、25 个布局与状态，验证视频范围请求、缺片复开、大字、页面切走停止和回来不自播。另留[触摸](../evidence/walk/160-film/phone.txt)和[鼠标](../evidence/walk/160-film/desk.txt)真实跳转事件日志。不能代替现场讲述和人手限时操作。
 
 另加[三维雪夜全程](../evidence/walk/160-snow.json)。在同版文件以 390×844 [模拟触摸](../evidence/walk/160-journey.json)，[叩门](../evidence/walk/160-door.jpg)后刷新、对读、靠岸听钟、完成诗稿、隐去随想、制作纪念笺、[重开相册](../evidence/walk/160-leaf.jpg)。重开图像字节相同。该组包含截图、重载与故障检查，不计为限时演示。
+
+## 161 · 6、18–21、34　殿前观察
+
+先看[同帧对照](art-direction.md)。[原远景](../evidence/walk/161-old.txt)漏 1,080 处斜角，[中间稿](../evidence/walk/161-half.txt)漏 540 处。[末稿](../evidence/walk/161-new.txt)连同近景和左右侧均零漏点，新增远景同等断言。真实构建的[模型和双解码](../evidence/walk/161-package.json)、相机投影、柱座、开间、双档移动、结构和 12 个院景取景等共 15 组中通过 14 组。构建初次与旧命令重名，已分为独立的 `profile-model:walk` 与 `profile:walk`。
+
+另查出[江南倒影预算未过](../evidence/walk/161-failure.txt)。第 151 和 159 轮干净归档也重现，原批量验收未包含此项。第 159 轮另补 32 项静态和本地测试，31 过、1 失败。该警报与更改殿间模型分别跟进。未修改上限，也未将整组记为通过。
