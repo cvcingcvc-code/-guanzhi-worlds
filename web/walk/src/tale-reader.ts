@@ -66,7 +66,8 @@ export function storyReader(initial:boolean){
       warning.className='reading-error';warning.lang='en'
       warning.setAttribute('role','status')
       warning.textContent='English notes could not load. Try again or keep reading in Chinese.'
-      root.querySelector('.story-text')?.prepend(warning)
+      const column=root.querySelector('.story-source')??root.querySelector('.story-text')
+      column?.prepend(warning)
     }
     function show(){
       if(reading.english&&!bundle){

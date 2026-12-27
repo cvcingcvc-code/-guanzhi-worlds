@@ -128,6 +128,7 @@ export function story(pin:Landmark,p:Progress,choice?:number,review=false,fresh=
       <span class="art-place">${pin.name} · 虚构借景</span>
     </div>
     <div class="story-text">
+      ${answer&&isStudy(pin.id)?`<div class="story-source">`:''}
       ${!answer||review?`<p class="prose">${afloat&&s.onWater?s.onWater:s.lead}</p>`:''}
       ${sound?`<button class="listen" data-do="listen">${icon('audio')}<span>${sound}</span><small aria-live="polite">模拟音效</small></button>`:''}
       ${!answer?`<h3>${s.ask}</h3>
@@ -150,7 +151,7 @@ export function story(pin:Landmark,p:Progress,choice?:number,review=false,fresh=
         ${!review&&pier&&!sailing?`<button class="boarding" data-do="board">
           ${icon('boat')}<span><b>${pin.id===p.data.pier?'登舟看雪':'唤舟看雪'}</b><small>亲自掌橹，划过听雨桥</small></span>
         </button>`:''}
-        ${isStudy(pin.id)?`<button class="boarding study-entry" data-study="${pin.id}">
+        ${isStudy(pin.id)?`</div><button class="boarding study-entry" data-study="${pin.id}">
           ${icon(pin.id)}<span><b>${studyNames[pin.id]}</b><small>${p.data.studied.includes(pin.id)?studied[pin.id]+' · 再试一次':pin.id==='tea'?'看水泡，亲手舀出一瓢':pin.id==='catkin'?'撒盐、拂絮，为初雪题一句':'轻击陶缶，替赵国御史落笔'}</small></span>
         </button>`:''}
         <div class="story-bottom">

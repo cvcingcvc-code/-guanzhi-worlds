@@ -397,3 +397,7 @@
 ### 第 167 轮 · 看见路与停下读字
 
 同一茶寮入口，第一张三维画布在负载较高的自动档从 [桌面 1280×800](../evidence/walk/167-before.jpg) 变为 [736×459](../evidence/walk/167-after.jpg)，从 [触屏 390×844](../evidence/walk/167-before-touch.jpg) 变为 [224×485](../evidence/walk/167-after-touch.jpg)。图按长边上限保存，[原始像素及恢复尺寸](../evidence/walk/167-frames.json)另记。旅人斗笠与栏杆仍可辨，檐角细节牺牲明显。文字与操作键由独立界面绘制。[停步](../evidence/walk/167-touch.jpg)、[倒退](../evidence/walk/167-step.jpg)、[到场](../evidence/walk/167-place.jpg)都核过恢复尺寸。看细节可选精细档。
+
+### 第 168 轮 · 书页与两只手
+
+横屏时右页只放可滚动的原文和注释，左页依次放标题、练习和离开动作。对照同一雪景、同一尺寸、同一章的[裁切](../evidence/walk/168-before.jpg)和[分栏](../evidence/walk/168-after.jpg)。先试右栏底部固定，竖屏留下贴边按钮。绝对定位改左栏，又在英文长标题和练习键间造成[重叠](../evidence/walk/168-crowd.jpg)。现在用网格按内容高度分配，[568 宽击缶](../evidence/walk/168-compact.jpg)、[模拟放大文字时核对来源](../evidence/walk/168-source.jpg)，另看[竖屏](../evidence/walk/168-inset.jpg)和[桌面](../evidence/walk/168-desktop.jpg)。仅带双语工具和练习的答案页启用。
