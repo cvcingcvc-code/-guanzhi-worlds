@@ -4,11 +4,11 @@ import {fileURLToPath} from 'node:url'
 import {build} from 'esbuild'
 import {join} from 'node:path'
 const result=await build({
-  stdin:{contents:"export * from './places';export * from './stories';export * from './practice';export * from './petition';export * from './culture';export {account} from './bridge-note'",resolveDir:fileURLToPath(new URL('../src/',import.meta.url))},
+  stdin:{contents:"export * from './places';export * from './stories';export * from './practice';export * from './petition';export * from './culture';export {account} from './bridge-note';export {excerpts} from './canal-note'",resolveDir:fileURLToPath(new URL('../src/',import.meta.url))},
   format:'esm',bundle:true,write:false
 })
 const src='data:text/javascript;base64,'+Buffer.from(result.outputFiles[0].contents).toString('base64')
-const {allPins,stories,walkable,landmarks,studyQuotes,notes,passages,scrollText,mountainReading,account}=await import(src)
+const {allPins,stories,walkable,landmarks,studyQuotes,notes,passages,scrollText,mountainReading,account,excerpts}=await import(src)
 assert.equal(passages.length,3)
 assert.equal(scrollText,passages.map(p=>p.text).join('').replace(/[，。]/g,''))
 assert.deepEqual(Object.keys(notes).sort(),allPins.map(p=>p.id).sort())
@@ -76,6 +76,12 @@ for(const s of allPins){
     }
   }
   if(path&&s.id==='boat')assert(normalized(primary).includes('造門不前而返'))
+  if(path&&s.id==='canal'){
+    const lines=Object.values(excerpts).map(normalized)
+    assert.equal(new Set(lines).size,2)
+    for(const phrase of lines)assert(phrase.length>=8&&normalized(primary).includes(phrase),'continuous text from the Book of Sui')
+    console.log('OK canal bench',lines.length,'excerpts',lines.join(' / '))
+  }
   if(path&&s.id==='law'){
     const lines=Object.values(account).map(x=>normalized(x[2]))
     assert.equal(new Set(lines).size,2)

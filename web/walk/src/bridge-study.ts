@@ -1,4 +1,5 @@
 import {asks,questions,steps,titles,type Ask,type Hearing,type Side} from './bridge-note'
+import {studyPress} from './study-press'
 import type {ModelViewer} from './practice'
 
 type Words=[string,string]
@@ -116,12 +117,14 @@ export function bridgeStudy(sheet:HTMLDialogElement,prep:HTMLElement,en:boolean,
     update()
   }
   const choose=(side:Side)=>advance(side,u)
-  const on=(button:HTMLElement,fn:()=>void)=>button.addEventListener('click',()=>{
-    if(!paused&&own())fn()
-  },{signal})
+  const {press,cancel,blocked}=studyPress(root,signal)
+  const on=(button:HTMLElement,fn:()=>void)=>press(button,()=>{if(!paused&&own())fn()})
   on(el('[data-court-back]'),back)
   for(const s of steps)on(el('[data-lamp='+s+']'),()=>choose(s))
-  rail.addEventListener('input',()=>advance(angle.from,rail.valueAsNumber/100),{signal})
+  rail.addEventListener('input',()=>{
+    if(blocked()){rail.value=String(Math.round(u*100));return}
+    advance(angle.from,rail.valueAsNumber/100)
+  },{signal})
   for(const [i,time] of [0,.52,1].entries())on(el('[data-moment="'+i+'"]'),()=>advance(angle.from,time))
   on(next,()=>{
     if(!angle.from)return
@@ -153,7 +156,7 @@ export function bridgeStudy(sheet:HTMLDialogElement,prep:HTMLElement,en:boolean,
     canvas.setPointerCapture(e.pointerId)
   },{signal})
   canvas.addEventListener('pointermove',e=>{
-    if(!drag||paused||drag.id!==e.pointerId)return
+    if(!drag||paused||blocked()||drag.id!==e.pointerId)return
     model?.aim((e.clientX-drag.x)*.007,(e.clientY-drag.y)*.003)
     drag.x=e.clientX;drag.y=e.clientY
   },{signal})
@@ -178,7 +181,7 @@ export function bridgeStudy(sheet:HTMLDialogElement,prep:HTMLElement,en:boolean,
     signal.addEventListener('abort',()=>observer.disconnect(),{once:true})
   }).catch(paper)
   return {
-    pause(value:boolean){paused=value;drag=undefined;model?.pause(value)},
+    pause(value:boolean){paused=value;drag=undefined;cancel();model?.pause(value)},
     dispose(){controller.abort();model?.dispose()}
   }
 }

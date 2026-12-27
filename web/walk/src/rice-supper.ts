@@ -1,3 +1,4 @@
+import {studyPress} from './study-press'
 import type {View} from './renderer'
 import {SettingTable,at,centres,slideTo,type Rail} from './rice-place'
 import {acts} from './rice-note'
@@ -115,15 +116,16 @@ export function supper(sheet:HTMLDialogElement,pending:HTMLElement,en:boolean,vi
     else slider.setAttribute('aria-valuenow',String(Math.round(s.u*100)))
     locate();request()
   }
+  const {press,cancel,blocked}=studyPress(el,signal)
   const step=(by:number)=>move(centres[slideTo(s.u,by)])
   const place=(ev:PointerEvent)=>{
     if(rail)move((ev.clientX-rail.left)/Math.max(1,rail.right-rail.left))
   }
   slider.addEventListener('pointerdown',e=>{
-    if(hold!==undefined||s.rest||paused||e.button!==0||!rail)return
+    if(!e.isPrimary||hold!==undefined||s.rest||paused||e.button!==0||!rail)return
     hold=e.pointerId;slider.setPointerCapture(hold);place(e)
   },{signal})
-  slider.addEventListener('pointermove',e=>{if(hold===e.pointerId)place(e)},{signal})
+  slider.addEventListener('pointermove',e=>{if(hold===e.pointerId&&!blocked())place(e)},{signal})
   for(const type of ['pointerup','pointercancel','lostpointercapture'] as const)
     slider.addEventListener(type,e=>{if(hold===e.pointerId)hold=undefined},{signal})
   slider.addEventListener('keydown',e=>{
@@ -138,26 +140,6 @@ export function supper(sheet:HTMLDialogElement,pending:HTMLElement,en:boolean,vi
     }
     e.preventDefault()
   },{signal})
-  // A quick flick followed by a tap can have a touchend without a click.
-  // For short, stationary single taps handle that release once. Leave
-  // dragging off, long presses, keyboards and mouse clicks to the browser.
-  function press(btn:HTMLElement,fn:()=>void){
-    let first:Touch|undefined,when=0
-    btn.addEventListener('touchstart',e=>{
-      first=e.touches.length===1?e.touches[0]:undefined
-      when=e.timeStamp
-    },{signal,passive:true})
-    btn.addEventListener('touchcancel',()=>{first=undefined},{signal})
-    btn.addEventListener('touchend',e=>{
-      const a=first,b=e.changedTouches[0]
-      first=undefined
-      if(!e.cancelable||!a||!b||a.identifier!==b.identifier||e.touches.length||e.timeStamp-when>620||
-         Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)>11||!btn.contains(document.elementFromPoint(b.clientX,b.clientY)))return
-      e.preventDefault()
-      if(!btn.matches(':disabled'))fn()
-    },{signal,passive:false})
-    btn.addEventListener('click',fn,{signal})
-  }
   press(near,()=>step(-1))
   press(far,()=>step(1))
   press(settle,()=>{
@@ -181,7 +163,7 @@ export function supper(sheet:HTMLDialogElement,pending:HTMLElement,en:boolean,vi
   for(const node of [el,head,foot])observer.observe(node)
   measure()
   return {
-    pause(value:boolean){paused=value;hold=undefined;if(!value)measure()},
+    pause(value:boolean){paused=value;hold=undefined;cancel();if(!value)measure()},
     dispose(){ctrl.abort();observer.disconnect();cancelAnimationFrame(raf);surface?.dispose()}
   }
 }

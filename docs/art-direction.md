@@ -350,3 +350,9 @@
 ## 157 · 不动排版，减小首次进入的样式
 
 [原样式](../evidence/walk/157-before.jpg) · [构建后](../evidence/walk/157-after.jpg) · [568 横屏](../evidence/walk/157-compact.jpg) · [宽屏地图](../evidence/walk/157-atlas.jpg)。河岸、游览图、御道故事与纸上桥景各拍一对 PNG，11 种尺寸。实际比对用 PNG 文件摘要和页面元素位置，链接为缩图。首测 [42/44](../evidence/walk/157-initial.json)，1920 的两个背景各有 1 个像素绿色相差 1。两边换成同一份压缩 CSS，仅一侧用请求拦截，仍有 [17 与 1 个像素相差 1](../evidence/walk/157-control.json)。独立对照不能据此判为样式差异。改为两边都走同一个 HTTP 服务与缓存策略，保留整图一致断言，[44 对复测](../evidence/walk/157-styles.json)完全相同。
+
+## 158 · 水驿碑的两张木案
+
+390×844 [只有问答与直读](../evidence/walk/158-old.jpg) → [保留直读，增加动手入口](../evidence/walk/158-entry.jpg)。一圈黄铜嵌线包住渠岸的田埂和村舍，[拖动朱色游标引水](../evidence/walk/158-fill.jpg)。换到船坞，先辨认[悬起的构件](../evidence/walk/158-craft.jpg)，[转看船腹](../evidence/walk/158-turn.jpg)，再把[舷板、横梁和桨合到一起](../evidence/walk/158-join.jpg)。船坞旁的尺、绳和两只支架给出体量参照。旧稿里两案会跟着下方文字跳动，现以案面为定位基准。
+
+[转后点舷板无反应](../evidence/walk/158-miss.jpg) → [收到同一动作](../evidence/walk/158-resolved.jpg)。[失去 WebGL](../evidence/walk/158-fall.jpg)后沿用选择和进度，改由按钮控制纸图。玩家决定先写谁，[原文两处都留](../evidence/walk/158-cite.jpg) · [英文版](../evidence/walk/158-en.jpg)。

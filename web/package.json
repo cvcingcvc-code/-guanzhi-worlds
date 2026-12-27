@@ -69,6 +69,8 @@
     "table-page:walk": "node walk/tests/meal-page.mjs",
     "styles:walk": "node walk/tests/styles.mjs",
     "meet-stop:walk": "node walk/tests/meet-stop.mjs",
+    "study-taps:walk": "node walk/tests/study-taps.mjs",
+    "canal:walk": "node walk/tests/canal-save.mjs && node walk/tests/canal.mjs && node walk/tests/canal-load.mjs",
     "law:walk": "node walk/tests/law-save.mjs && node walk/tests/law.mjs && node walk/tests/law-load.mjs",
     "meal:walk": "node walk/tests/meal-save.mjs && node walk/tests/one-table.mjs",
     "rice:walk": "node walk/tests/rice.mjs && node walk/tests/supper.mjs && node walk/tests/dining.mjs",

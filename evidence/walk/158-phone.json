@@ -1,0 +1,272 @@
+{
+    "width": 390,
+    "height": 844,
+    "mode": "3d",
+    "en": false,
+    "rows": [
+        {
+            "key": "01-story",
+            "width": 390,
+            "height": 844,
+            "extra": 0,
+            "scroll": 0,
+            "small": [],
+            "over": [],
+            "covered": []
+        },
+        {
+            "key": "02-works",
+            "width": 390,
+            "height": 844,
+            "extra": 0,
+            "scroll": 0,
+            "small": [],
+            "over": [],
+            "covered": []
+        },
+        {
+            "key": "03-flow",
+            "width": 390,
+            "height": 844,
+            "extra": 0,
+            "scroll": 0,
+            "small": [],
+            "over": [],
+            "covered": []
+        },
+        {
+            "key": "04-water",
+            "width": 390,
+            "height": 844,
+            "extra": 0,
+            "scroll": 0,
+            "small": [],
+            "over": [],
+            "covered": []
+        },
+        {
+            "key": "05-loose",
+            "width": 390,
+            "height": 844,
+            "extra": 0,
+            "scroll": 0,
+            "small": [],
+            "over": [],
+            "covered": []
+        },
+        {
+            "key": "05-handle",
+            "width": 390,
+            "height": 844,
+            "extra": 0,
+            "scroll": 0,
+            "small": [],
+            "over": [],
+            "covered": []
+        },
+        {
+            "key": "05-brace",
+            "width": 390,
+            "height": 844,
+            "extra": 0,
+            "scroll": 0,
+            "small": [],
+            "over": [],
+            "covered": []
+        },
+        {
+            "key": "05-picked",
+            "width": 390,
+            "height": 844,
+            "extra": 0,
+            "scroll": 0,
+            "small": [],
+            "over": [],
+            "covered": []
+        },
+        {
+            "key": "05-turn",
+            "width": 390,
+            "height": 844,
+            "extra": 0,
+            "scroll": 0,
+            "small": [],
+            "over": [],
+            "covered": []
+        },
+        {
+            "key": "06-side",
+            "width": 390,
+            "height": 844,
+            "extra": 0,
+            "scroll": 0,
+            "small": [],
+            "over": [],
+            "covered": []
+        },
+        {
+            "key": "07-joined",
+            "width": 390,
+            "height": 844,
+            "extra": 0,
+            "scroll": 0,
+            "small": [],
+            "over": [],
+            "covered": []
+        },
+        {
+            "key": "07-fallback",
+            "width": 390,
+            "height": 844,
+            "extra": 0,
+            "scroll": 0,
+            "small": [],
+            "over": [],
+            "covered": []
+        },
+        {
+            "key": "08-decision",
+            "width": 390,
+            "height": 844,
+            "extra": 0,
+            "scroll": 0,
+            "small": [],
+            "over": [],
+            "covered": []
+        },
+        {
+            "key": "09-note",
+            "width": 390,
+            "height": 844,
+            "extra": 0,
+            "scroll": 410,
+            "small": [],
+            "over": [],
+            "covered": []
+        },
+        {
+            "key": "10-switch",
+            "width": 390,
+            "height": 844,
+            "extra": 0,
+            "scroll": 469,
+            "small": [],
+            "over": [],
+            "covered": []
+        },
+        {
+            "key": "11-review",
+            "width": 390,
+            "height": 844,
+            "extra": 0,
+            "scroll": 483,
+            "small": [],
+            "over": [],
+            "covered": []
+        }
+    ],
+    "errors": [],
+    "faults": [],
+    "stability": [
+        {
+            "key": "water",
+            "before": [
+                11,
+                136.015625,
+                368,
+                194.109375
+            ],
+            "after": [
+                11,
+                136.015625,
+                368,
+                194.109375
+            ],
+            "movement": 0
+        },
+        {
+            "key": "boat",
+            "before": [
+                11,
+                136.015625,
+                368,
+                194.109375
+            ],
+            "after": [
+                11,
+                136.015625,
+                368,
+                194.109375
+            ],
+            "movement": 0
+        }
+    ],
+    "picks": [
+        {
+            "label": "empty table",
+            "u": 40.808,
+            "v": 153.8736875,
+            "box": {
+                "x": 11,
+                "y": 136.015625,
+                "width": 368,
+                "height": 194.109375
+            },
+            "found": []
+        },
+        {
+            "label": "above the oar",
+            "u": 191.32,
+            "v": 144.62231250000002,
+            "box": {
+                "x": 11,
+                "y": 136.015625,
+                "width": 368,
+                "height": 194.109375
+            },
+            "found": []
+        },
+        {
+            "label": "near the oar",
+            "u": 191.32,
+            "v": 157.62231250000002,
+            "box": {
+                "x": 11,
+                "y": 136.015625,
+                "width": 368,
+                "height": 194.109375
+            },
+            "found": [
+                "oar"
+            ]
+        },
+        {
+            "label": "middle brace",
+            "u": 191.32,
+            "v": 191.1183125,
+            "box": {
+                "x": 11,
+                "y": 136.015625,
+                "width": 368,
+                "height": 194.109375
+            },
+            "found": [
+                "beam"
+            ]
+        },
+        {
+            "label": "outer board",
+            "u": 191.32,
+            "v": 269.95109375,
+            "box": {
+                "x": 11,
+                "y": 136.015625,
+                "width": 368,
+                "height": 194.109375
+            },
+            "found": [
+                "board"
+            ]
+        }
+    ]
+}

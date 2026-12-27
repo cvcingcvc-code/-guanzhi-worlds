@@ -405,3 +405,11 @@
 ## 157 · 传输负担与画面复核
 
 18–23 · `npm run styles:walk` 核对每次取得的样式、CSSOM、布局和 PNG 原始字节。11 个浏览器仿真尺寸，44 对通过。另七项复测含平板大小的堆采样、入口样式与脚本失败恢复、手机桥景转动与 WebGL 丢失、英文桌面桥景、双语阅读、14 组底栏布局检查及停步。详见[性能](performance.md)和[首测偏差](art-direction.md)。新构建整包和实体设备另计。
+
+## 158 · 玩家动手之后留给谁一笔
+
+9–13、18、19 · [起点](../evidence/walk/158-before.json)只有两选与直读。保留原入口，增加两项独立工序，任选先后，随时退出。两处原句定位见[审核](cultural-audit.md)。行记存先做何事与想写谁，六码可重访。重做需确认，另一页已改则保留对方，存储受限时标明仅本页。模型取材与操作顺序均为当代设计。
+
+第 157 轮干净归档已过类型、两构建、游戏核心与原展厅测试。第 158 轮同一构建 34 项针对性运行通过，包括引文、存档、两案、桥景、饭桌、按需加载、拒存、阅读与样式复测。浏览器仿真，含 [390×844 三维](../evidence/walk/158-phone.json)、[1440×900 英文](../evidence/walk/158-desk.json)、[多尺寸纸图](../evidence/walk/158-screen.json)和放大 150% 的局部文字。留存首次[手机](../evidence/walk/158-shift.json)和[桌面](../evidence/walk/158-desk-shift.json)位移失败、[迟到模块](../evidence/walk/158-load.json)和[模型失败](../evidence/walk/158-loss.json)复测。
+
+故意在测试页拦下触摸后的合成 click，复现[漏点和双指误动](../evidence/walk/158-attempt.json)。修正后一度[双指结束后键盘失效](../evidence/walk/158-key.json)。最终[纸图](../evidence/walk/158-input.json)和[三维](../evidence/walk/158-input-gl.json)分别通过，仍待真机辅助技术与系统手势。三维测试初次用无引号属性值选择器解析失败，改为合法的带引号选择器后重跑。整包验收另计。

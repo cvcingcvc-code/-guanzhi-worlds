@@ -1,0 +1,184 @@
+{
+    "width": 390,
+    "height": 844,
+    "map": true,
+    "results": [
+        {
+            "story": "canal",
+            "kind": "release outside",
+            "expect": "0%",
+            "actual": "0%",
+            "events": [
+                "pointerdown",
+                "touchstart",
+                "pointercancel",
+                "touchend"
+            ]
+        },
+        {
+            "story": "canal",
+            "kind": "cancel",
+            "expect": "0%",
+            "actual": "0%",
+            "events": [
+                "pointerdown",
+                "touchstart",
+                "pointercancel",
+                "touchcancel"
+            ]
+        },
+        {
+            "story": "canal",
+            "kind": "two touches",
+            "expect": "0%",
+            "actual": "65%",
+            "events": [
+                "pointerdown",
+                "touchstart",
+                "pointerup",
+                "touchend"
+            ]
+        },
+        {
+            "story": "canal",
+            "kind": "release without native click",
+            "expect": "34%",
+            "actual": "65%",
+            "events": [
+                "pointerdown",
+                "touchstart",
+                "pointerup",
+                "touchend",
+                "withheld"
+            ]
+        },
+        {
+            "story": "canal",
+            "kind": "next tap once",
+            "expect": "68%",
+            "actual": "99%",
+            "events": [
+                "pointerdown",
+                "touchstart",
+                "pointerup",
+                "touchend",
+                "click"
+            ]
+        },
+        {
+            "story": "canal",
+            "kind": "keyboard",
+            "expect": "100%",
+            "actual": "100%",
+            "events": [
+                "click"
+            ]
+        },
+        {
+            "story": "canal",
+            "kind": "mouse",
+            "expect": "0%",
+            "actual": "0%",
+            "events": []
+        },
+        {
+            "story": "law",
+            "kind": "release outside",
+            "expect": "false",
+            "actual": "false",
+            "events": [
+                "pointerdown",
+                "touchstart",
+                "pointercancel",
+                "touchend"
+            ]
+        },
+        {
+            "story": "law",
+            "kind": "cancel",
+            "expect": "false",
+            "actual": "false",
+            "events": [
+                "pointerdown",
+                "touchstart",
+                "pointercancel",
+                "touchcancel"
+            ]
+        },
+        {
+            "story": "law",
+            "kind": "two touches",
+            "expect": "false",
+            "actual": "false",
+            "events": [
+                "pointerdown",
+                "touchstart",
+                "pointerup",
+                "touchend"
+            ]
+        },
+        {
+            "story": "law",
+            "kind": "release without native click",
+            "expect": "true",
+            "actual": "false",
+            "events": [
+                "pointerdown",
+                "touchstart",
+                "pointerup",
+                "touchend",
+                "withheld"
+            ]
+        },
+        {
+            "story": "rice",
+            "kind": "release outside",
+            "expect": "apart",
+            "actual": "apart",
+            "events": [
+                "pointerdown",
+                "touchstart",
+                "pointerup",
+                "touchend"
+            ]
+        },
+        {
+            "story": "rice",
+            "kind": "cancel",
+            "expect": "apart",
+            "actual": "apart",
+            "events": [
+                "pointerdown",
+                "touchstart",
+                "pointercancel",
+                "touchcancel"
+            ]
+        },
+        {
+            "story": "rice",
+            "kind": "two touches",
+            "expect": "apart",
+            "actual": "apart",
+            "events": [
+                "pointerdown",
+                "touchstart",
+                "pointerup",
+                "touchend"
+            ]
+        },
+        {
+            "story": "rice",
+            "kind": "release without native click",
+            "expect": "between",
+            "actual": "between",
+            "events": [
+                "pointerdown",
+                "touchstart",
+                "pointerup",
+                "touchend",
+                "withheld"
+            ]
+        }
+    ],
+    "errors": []
+}

@@ -2,6 +2,7 @@ import {type Land,landmarks,findPin} from './places'
 import {type Pose} from './navigation'
 import {type Pier} from './boat'
 import {isLine} from './verse'
+import {isLabour,type Labour} from './canal-note'
 import {isHearing,type Hearing} from './bridge-note'
 import {isPlacement} from './rice-place'
 import {readNote,teaKey,type TeaNote,type TeaStatus} from './tea-table'
@@ -9,7 +10,7 @@ import {isStudy,type Study} from './practice'
 
 import {isReach,type Reach} from './echo-bank'
 
-type Save={hearing?:Hearing;meal?:number;reach?:Reach;tea?:TeaNote;land:Land; pier:Pier; found:string[]; studied:Study[]; verse?:string; saved:Partial<Record<Land,Pose>>; epoch?:string}
+type Save={labour?:Labour;hearing?:Hearing;meal?:number;reach?:Reach;tea?:TeaNote;land:Land; pier:Pier; found:string[]; studied:Study[]; verse?:string; saved:Partial<Record<Land,Pose>>; epoch?:string}
 export const journalKey='guanzhi.walk.v1'
 const blank=():Save=>({land:'river',pier:'boat',found:[],studied:[],saved:{}})
 
@@ -26,6 +27,7 @@ function unpack(raw:string|null):Save{
     const ids:string[]=info.found.filter((v:unknown)=>typeof v==='string'&&findPin(v))
     data.found=Array.from(new Set(ids))
   }
+  if(data.found.includes('canal')&&isLabour(info.labour))data.labour=info.labour
   if(data.found.includes('law')&&isHearing(info.hearing))data.hearing=info.hearing
   if(data.found.includes('rice')&&isPlacement(info.meal))data.meal=info.meal
   if(Array.isArray(info.studied)){
@@ -97,9 +99,10 @@ export class Progress {
     disk.tea??=mine.tea
     disk.meal??=mine.meal
     disk.hearing??=mine.hearing
+    disk.labour??=mine.labour
     for(const land of ['river','snow'] as const)disk.saved[land]??=mine.saved[land]
     if(added)this.commit()
-    if(mine.hearing!==disk.hearing||mine.meal!==disk.meal||teaKey(mine.tea)!==teaKey(disk.tea)||mine.reach!==disk.reach||mine.pier!==disk.pier||mine.verse!==disk.verse||mine.found.length!==found.length||
+    if(mine.labour!==disk.labour||mine.hearing!==disk.hearing||mine.meal!==disk.meal||teaKey(mine.tea)!==teaKey(disk.tea)||mine.reach!==disk.reach||mine.pier!==disk.pier||mine.verse!==disk.verse||mine.found.length!==found.length||
       mine.studied.length!==studied.length)return 'collection'
     return 'location'
   }
@@ -124,6 +127,13 @@ export class Progress {
     const prior=teaKey(this.data.tea)
     if(prior!==expected&&prior!==teaKey(note))return 'changed'
     this.data.tea=note
+    this.commit()
+    return this.local&&!this.temporary?'saved':'session'
+  }
+  keepLabour(code:Labour,expected:Labour|undefined,epoch:string|undefined):TeaStatus{
+    if(this.sync()==='reset'||epoch!==this.data.epoch||!this.has('canal')||!isLabour(code))return 'invalid'
+    if(this.data.labour!==expected&&this.data.labour!==code)return 'changed'
+    this.data.labour=code
     this.commit()
     return this.local&&!this.temporary?'saved':'session'
   }

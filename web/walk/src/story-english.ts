@@ -36,6 +36,8 @@ export function view(root:HTMLElement,sheet:HTMLDialogElement,step:Reading){
   label('.listen span',id==='bell'?'Hear the bell':'Strike the jar')
   if(!answer||review)label('.prose',a.scene)
   if(!answer){
+    label('.canal-entry b','Whose work was it?')
+    label('.canal-entry small','Fill a canal · Assemble a boat')
     label('.bridge-entry b','See both sides of the bridge')
     label('.bridge-entry small','Rewind the scene · Imagined')
     label('.meal-entry b','Where would you put the rice?')

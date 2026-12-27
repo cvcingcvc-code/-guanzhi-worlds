@@ -1,7 +1,8 @@
 // A tabletop teaching model, never a reconstruction of Zhongwei Bridge.
 // Each rigid assembly shares one indexed mesh. The moving traveller,
 // horse and wheels reuse the game's procedural modelling kit.
-import {BufferAttribute,DoubleSide,Group,Mesh,MeshLambertMaterial} from 'three'
+import {part} from './diorama'
+import {Group} from 'three'
 import {Kit,seeded,tint,type V} from './kit'
 import {propView} from './prop-view'
 import {clamp,TAU} from './places'
@@ -12,27 +13,6 @@ const brass=0xd89439,gold=0xffce74,red=0xa52f1a,umber=0x5e2b1d,wood=0x553628,
 const ease=(a:number,b:number,t:number)=>{
   const x=clamp((t-a)/(b-a),0,1)
   return x*x*(3-2*x)
-}
-function part(root:Group,build:(k:Kit)=>void){
-  const matt=new MeshLambertMaterial({vertexColors:true,side:DoubleSide})
-  const k=new Kit(matt)
-  build(k);k.finish()
-  for(const m of k.group.children){
-    if(!(m instanceof Mesh))continue
-    const g=m.geometry,ink=g.getAttribute('ink').array as Uint8Array
-    // Palette numbers are display-space. Feed linear RGB into the lit surface.
-    const color=new Float32Array(ink.length/4*3)
-    for(let i=0,j=0;i<ink.length;i+=4){
-      for(let n=0;n<3;n++){
-        const v=ink[i+n]/255
-        color[j++]=v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)
-      }
-    }
-    g.setAttribute('color',new BufferAttribute(color,3))
-    g.deleteAttribute('ink')
-  }
-  root.add(k.group)
-  return {group:k.group,matt}
 }
 function ring(k:Kit,x:number,y:number,z:number,r:number,thick:number,c:number,edges=24){
   const at=(i:number):V=>[x+r*Math.cos(i*TAU/edges),y+r*Math.sin(i*TAU/edges),z]

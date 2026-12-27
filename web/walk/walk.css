@@ -2515,8 +2515,8 @@ details a svg{width:15px}
 
 /* 御道 | Both viewpoints share one clock. The diagram stays readable
    when an independent WebGL view cannot be opened. */
-#sheet.sheet-hearing{width:min(990px,100vw - 22px)}
-#sheet.sheet-hearing .close.circle{position:absolute;top:10px;right:11px;margin:0;float:none;width:45px;height:45px}
+#sheet:is(.sheet-hearing,.sheet-canal){width:min(990px,100vw - 22px)}
+#sheet:is(.sheet-hearing,.sheet-canal) .close.circle{position:absolute;top:10px;right:11px;margin:0;float:none;width:45px;height:45px}
 .tale:has(.bridge-note) .verdict{padding-right:48px}
 .court{--rum:#8a3623;--pine:#204840;display:grid;align-items:stretch}
 .court button{min-height:47px}
@@ -2539,7 +2539,7 @@ details a svg{width:15px}
 .bridge-box :is(svg,canvas){width:100%;height:100%;position:absolute;inset:0}
 .bridge-box canvas{display:block;touch-action:none;cursor:grab}
 .bridge-box canvas:active{cursor:grabbing}
-.court[data-model="3d"] .bridge-sketch,.court:not([data-model="3d"]) .bridge-box canvas{visibility:hidden}
+.court[data-model="3d"] :is(.bridge-sketch,.works-sketch),.court:not([data-model="3d"]) .bridge-box canvas{visibility:hidden}
 .court[data-side=road] .bridge-cart,.court[data-side=below] .bridge-man{filter:drop-shadow(0 0 5px #ffd286)}
 .bridge-mode{text-align:center;padding-inline:14px}
 .bridge-desk{display:grid;gap:12px;min-width:0;padding:20px clamp(12px,4.5cqw,26px);align-content:center}
@@ -2579,7 +2579,7 @@ details a svg{width:15px}
 .bridge-error{color:var(--red);font-size:14px;margin:8px 0}
 @media(min-width:720px),(min-width:536px) and (max-height:495px){
   .court{grid-template-columns:54% minmax(0,1fr)}
-  #sheet.sheet-hearing .close.circle{right:calc(46% + 11px)}
+  #sheet:is(.sheet-hearing,.sheet-canal) .close.circle{right:calc(46% + 11px)}
   .bridge-art{padding-bottom:22px}
   .bridge-art header small{font-size:14px}
   .bridge-box{height:clamp(188px,27cqw,301px)}
@@ -2588,7 +2588,7 @@ details a svg{width:15px}
 @media(max-width:367px),(max-height:548px){
   .bridge-desk{padding:12px;gap:8px}
   .bridge-art{padding:5px 0 9px}
-  #sheet.sheet-hearing .close.circle{top:5px}
+  #sheet:is(.sheet-hearing,.sheet-canal) .close.circle{top:5px}
   #sheet .bridge-art h2{font-size:20px;margin-top:4px}
   .bridge-account{font-size:15px;line-height:1.56;min-height:3.12em}
   .court small{font-size:12px}
@@ -2597,7 +2597,7 @@ details a svg{width:15px}
   .court[lang=en] .lamp-views b{font-size:14px}
 }
 @media(min-width:536px) and (max-height:495px){
-  #sheet.sheet-hearing{max-height:94dvh}
+  #sheet:is(.sheet-hearing,.sheet-canal){max-height:94dvh}
   .court{height:94dvh;grid-template-rows:100%}
   .bridge-art{min-height:0}
   .bridge-box{height:92px}
@@ -2612,4 +2612,41 @@ details a svg{width:15px}
   .bridge-art{padding-bottom:5px}
   .bridge-desk{gap:6px;padding-block:10px}
   .bridge-rail>div{gap:4px}
+}
+
+/* The two tasks use the same lit bench, including the compact landscape form. */
+.canal-work .bridge-box{touch-action:none}
+.canal-work[data-site=cut] .bridge-box canvas{cursor:ew-resize}
+.canal-work[data-site=cut] [data-plan=ship],.canal-work[data-site=ship] [data-plan=cut]{display:none}
+.canal-work .lamp-views i{height:24px;width:23px;display:grid;place-items:center;color:#8f351e;font:700 16px var(--serif);background:none;border-radius:4px;border:1px solid currentColor}
+.canal-work .lamp-views i:before,.canal-work .lamp-views i:after{content:none}
+.canal-work .lamp-views [aria-pressed=true] i{color:#f6d298;box-shadow:none}
+.canal-work [data-flow],.canal-work [data-swap]{font-weight:600}
+.canal-work [data-timbers] button,.canal-work [data-people]{overflow-wrap:anywhere;min-width:0}
+.canal-work .bridge-desk{gap:10px}
+.canal-work .bridge-desk [hidden]{display:none}
+.canal-work .bridge-rail [data-flow]{color:var(--pine);background:#fff9e88a}
+/* Align the board to the safe top on portrait phones. Showing the next
+   step moves only the paper below, never the model under the finger. */
+@media(max-width:719px) and (min-height:496px),(max-width:535px){
+  #sheet.sheet-canal{margin-block-start:max(9px,calc((100dvh - 761px)*.47));margin-block-end:auto}
+  #sheet.sheet-canal .close.circle{position:sticky;float:right;margin:10px 11px -56px -56px}
+  .canal-work .bridge-box{height:clamp(137px,min(53cqw,23dvh),287px)}
+}
+@media(min-width:720px) and (min-height:551px),(min-width:536px) and (max-height:495px){
+  .canal-work{height:min(86dvh,533px)}
+  .canal-work .bridge-desk{align-content:safe center;overflow:auto;scrollbar-width:thin;scroll-padding-block:10px;overscroll-behavior:contain}
+  .canal-work .bridge-art{min-height:0}
+}
+@media(max-height:550px){
+  .canal-work .bridge-desk{gap:7px}
+  .canal-work .bridge-desk .bridge-account{min-height:0}
+}
+@media(min-width:536px) and (max-height:495px){
+  .canal-work{height:94dvh}
+  .canal-work .bridge-desk{align-content:start}
+}
+@media(min-width:720px) and (min-height:496px) and (max-height:550px){
+  .canal-work{height:91dvh}
+  .canal-work .bridge-desk{overflow:auto;align-content:start}
 }
