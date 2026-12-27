@@ -108,7 +108,7 @@ npm --prefix web run preview:walk
 
 | 链接参数 | 体验 |
 |---|---|
-| `?route=snow-bell` | 查看旅程，点去乌篷渡启程，已有进度可续游 |
+| `?route=snow-bell` | 查看诗旅三站。在渡口可直接开启故事，远处先点引路，抵达再点「读雪夜访戴」。可换旅程，已有进度可续游 |
 | `?route=history` | 看三站历史手记，借京华追问谁来书写 |
 | `?route=family` | 选择家书视角，如接班、前人付出或手艺 |
 | `?theme=attention` | 以一个问题对读两篇，允许中途自由走 |

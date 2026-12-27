@@ -68,7 +68,7 @@ export function briefData(brief:Brief,flat:boolean,resume?:Lens){
         items=recording.stops.map(stop)
       }else{
         title=pick(routeTitle,'Snow, a bell and a line of your own')
-        note=pick('从乌篷渡启程，选择亲历雪夜。','On the next screen, choose 去乌篷渡. Try the night crossing before you read.')
+        note=pick('从乌篷渡启程，选择亲历雪夜。','Head to 乌篷渡 and choose the night crossing before reading the account.')
         items=stops.map(stop)
       }
       button=pick('查看三站','Open the journey')

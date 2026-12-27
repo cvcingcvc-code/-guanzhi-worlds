@@ -83,7 +83,7 @@ let requestedPanel=params.has('route')?params.get('route')===heritage.id?'family
 const stop=requestedPanel?undefined:linkedStory||findPin(params.get('stop')||'')
 let taleOnArrival=requestedPanel?undefined:linkedStory
 let pair:Pair|undefined
-const initial=stop?.land||(requestedPanel==='family'?findPin(heritage.orders[family.draft?.lens||givenLens||'succession'][family.index]||'tea')!.land:requestedPanel==='history'?'snow':selected==='river'||selected==='snow'?selected:progress.data.land)
+const initial=stop?.land||(requestedPanel==='family'?findPin(heritage.orders[family.draft?.lens||givenLens||'succession'][family.index]||'tea')!.land:requestedPanel==='history'?'snow':selected==='river'||selected==='snow'?selected:requestedPanel==='journey'&&!journey.phase?'river':progress.data.land)
 let walker=new Walker(initial)
 let trip:Skiff|undefined,afterDock:Landmark|undefined,lastPier:Pier|undefined
 let heardBell=false
@@ -253,7 +253,7 @@ function display(type:string,html:string){
   if(type==='atlas')mapPosition(sheet,walker,trip)
   persist()
 }
-function panel(name:string){
+function panel(name:string,specific=false){
   switch(name){
     case 'history':void openRecords('home',0,records);break
     case 'family':void openRecords('home',0,family);break
@@ -263,7 +263,9 @@ function panel(name:string){
     case 'worlds':display(name,screen.worlds(walker,progress,journey));break
     case 'journey':
       journey.sync();records.sync();family.sync()
-      display(name,routeSheet(journey,flat,records,family));break
+      display(name,routeSheet(journey,flat,records,family,{
+        specific,atPier:!trip&&!walker.route.length&&nearPin(walker.land,walker)?.id==='boat'
+      }));break
     case 'album':
       if(camera)leaveFinder()
       display('album',album);void listPrints(get('prints'),flat);break
@@ -810,7 +812,7 @@ function updateLead(){
   const home=!journey.phase&&!trip&&nearby?.id==='boat'&&!progress.has('boat')&&!resumePin
   const complete=journey.phase==='finished'&&nearby?.id==='catkin'
   if(!walker.route.length&&!trip?.auto&&(home||journey.active||complete)){
-    const label=home?'问境 · 选旅程':complete?'看三站行记':journey.night?'接续雪夜访戴':journey.phase==='boat'?'一 · 乌篷渡读故事':
+    const label=home?'问境 · 选旅程':complete?'看三站行记':journey.night?'接续雪夜访戴':journey.phase==='boat'?(nearby?.id==='boat'&&!trip?'一 · 读雪夜访戴':'一 · 去乌篷渡'):
       journey.phase==='board'?'一 · 登舟看雪':wantsBell()?trip?atBridge()?'二 · 停舟听钟':'二 · 划向听雨桥':'二 · 回渡口登舟':
       journey.phase==='verse'?'三 · 拂絮题句':'三 · 照雪梅读咏雪'
     if(lead.dataset.label!==label){
@@ -851,7 +853,7 @@ function markPins(){
     el.innerHTML=`<span class="flag">${pin.name}<small>${done?'再读':'读故事'}</small></span><span class="target">${icon(pin.id)}</span><span class="stalk"></span>`
   })
   if(flat){
-    flatStage.innerHTML=`<div class="flat-content"><p>${lands[walker.land].sub} · 轻量游览图</p>${atlas(walker.land,progress,true,trip,exhibit?(pins[0]??null):undefined)}<small>点图上道路行走，点印记前往故事地点</small></div>`
+    flatStage.innerHTML=`<div class="flat-content"><p><span id="flat-location">${lands[walker.land].label}</span> · 轻量游览图</p>${atlas(walker.land,progress,true,trip,exhibit?(pins[0]??null):undefined)}<small>点图上道路行走，点印记前往故事地点</small></div>`
     mapPosition(flatStage,walker,trip)
   }
   lastLabel=lastProximity=lastGuide='';needsDraw=true
@@ -885,6 +887,12 @@ function initHUD(){
   get('tips').classList.toggle('quiet',walker.framed&&!trip)
   markPins()
 }
+function updateFlatPosition(){
+  // The map caption names the nearest open story, not a fixed landmark.
+  const caption=get('flat-location'),name=nearby?.name||lands[walker.land].label
+  if(caption.textContent!==name)caption.textContent=name
+  mapPosition(flatStage,walker,trip)
+}
 function updateHUD(){
   reproject=undefined
   if(!streetButton.hidden)streetButton.hidden=true
@@ -896,7 +904,7 @@ function updateHUD(){
     nearby=waterHUD(trip,progress,pinNodes,view,wantsBell(),!!night)
     if(night)lamplight.draw(night,w,trip,view)
     else{lamplight.clear();updateLead()}
-    if(flat)mapPosition(flatStage,w,trip)
+    if(flat)updateFlatPosition()
     return
   }
   if(w.arrived&&w.arrived!==lastArrival){
@@ -912,7 +920,7 @@ function updateHUD(){
       if(lastGuide!==title){route.innerHTML=icon('route')+title+icon('close');lastGuide=title}
     }
     lamplight.draw(night,w,undefined,view)
-    if(flat)mapPosition(flatStage,w)
+    if(flat)updateFlatPosition()
     return
   }
   lamplight.clear()
@@ -945,7 +953,7 @@ function updateHUD(){
       lastGuide=title+rem
     }
   }
-  if(flat){mapPosition(flatStage,w);return}
+  if(flat){updateFlatPosition();return}
   if(!view)return
   if(!mobile.matches)for(const {node,angle} of directions){
     const offset=wrap(angle-w.yaw)/1.873
@@ -1111,7 +1119,7 @@ async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
     const page=requestedPanel
     requestedPanel=''
     if(page==='theme'&&theme)display('themes',themePage(theme.id,progress,false,journey.active))
-    else panel(page)
+    else panel(page,page==='journey')
   }
 }
 function setPaused(state:boolean){
@@ -1170,7 +1178,7 @@ function command(cmd:Command,lens?:Lens){
     afterDock=undefined;needsDraw=true
     if(cmd.type==='route'){
       if(cmd.id===heritage.id)givenLens=lens
-      panel(cmd.id===routeId?'journey':cmd.id)
+      panel(cmd.id===routeId?'journey':cmd.id,true)
     }else display('themes',themePage(cmd.id,progress,false,journey.active))
   }
 }
@@ -1533,7 +1541,7 @@ function otherTab(){
     // Refresh only a summary. Do not interrupt a reading, a draft or a camera.
     const tab=sheet.querySelector<HTMLElement>('[data-journal][aria-pressed=true]')?.dataset.journal
     if(tab==='river'||tab==='snow')display('journal',screen.journal(tab,progress,journey))
-    else panel(knownDialog)
+    else panel(knownDialog,!!sheet.querySelector('.overture'))
   }
   markPins();updateHUD();needsDraw=true
 }

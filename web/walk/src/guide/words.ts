@@ -48,7 +48,7 @@ export const reasons:Record<Subject,Pair>={
   legacy:['范氏藏书的记载可以帮助讨论责任如何交接。分家一事带有传闻标记，别把它当作教孩子照做的家规。','Accounts of the Fan library raise questions about care. A reported family arrangement is hearsay, not a rule for children.'],
   library:['从编目与抄书看见藏书的日常。读本可以查到每段材料的记述人和原字。','A library was built through copying and cataloguing. Follow each account back to its wording.'],
   restart:['暂时离开成败的尺度。先在门前决定要不要继续，再想哪些经历仍值得带走。古人轶事只作类比，不能替你判断事业前景。','Pause at the door before comparing your choice with an anecdote. What remains valuable after a setback? This is an analogy, not business advice.'],
-  journey:['走到门口才回头，先前的路还剩下什么？试试掌橹靠岸，自己做一次决定。','Reach a door by boat. Decide whether to go on, then ask what made the journey matter.'],
+  journey:['走了一夜才到门口，你想怎么做？试试掌橹靠岸，再想想这一程的意义。','Reach a door by boat. Decide whether to go on, then ask what made the journey matter.'],
   longing:['岸和船之间有多远？张继诗里的钟声，给在异乡的感受留了一条可以听见的线索。','The bell in Zhang Ji’s poem crosses the water. Listen for a sense of distance from home.'],
   history:['三次执笔，每次只能留下有限的篇幅。再看史书写下了什么。','Choose what to record three times and compare your choices with the historical account.'],
   justice:['把皇帝受惊与廷尉断案放在一起，看同一条法度会遇到怎样的压力。','What happens to a legal judgement when an emperor has been frightened?'],

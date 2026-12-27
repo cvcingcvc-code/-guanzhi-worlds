@@ -2021,3 +2021,29 @@ details a svg{width:15px}
 .tea-line{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:6px 0;gap:4px}
 .tea-line span{padding:5px 0;text-align:center;font:600 14px/1.45 var(--serif);background:#e3c9983b;border:1px solid #c3995c8c;border-radius:3px}
 .tea-line b{display:block;color:#823621}
+
+/* A requested itinerary arrives at its own departure page. */
+.overture header p{flex-wrap:wrap;gap:2px 12px}
+.overture header p span{white-space:nowrap}
+.overture h2 span{display:inline-block}
+.overture .route-note{font-weight:600;font-size:clamp(17px,4.9cqw,21px);letter-spacing:.02em}
+.overture .route-stops{margin-block:clamp(15px,3dvh,31px)}
+.overture .route-stops p{text-wrap:pretty}
+.overture .route-stops small{white-space:nowrap}
+.overture .route-actions svg{width:22px;flex-shrink:0}
+@media (min-width:555px) and (max-height:540px){
+  .overture .route-note{font-size:16px;line-height:1.5}
+  .overture header{height:auto;position:static;align-self:stretch;justify-content:center;background-image:linear-gradient(0deg,#122a27e6,#10272987 80%,#1027291e),url(./art/arch.webp)}
+  .overture .route-note{padding-right:53px;text-wrap:balance}
+  .overture .route-stops{margin:14px 0}
+  .overture .route-stops li{padding-bottom:11px}
+  .overture .route-stops li:last-child{padding-bottom:0}
+  .overture .route-actions{margin-top:10px;padding-block:0}
+}
+@media (min-width:800px) and (max-height:540px){.overture .route-note br{display:none}}
+@media (min-width:555px) and (max-height:389px){
+  .overture .route-stops{margin:8px 0}
+  .overture .route-stops li{padding-bottom:5px}
+  .overture .route-stops p{font-size:13px;line-height:1.32}
+  .overture .caption{margin-top:5px}
+}

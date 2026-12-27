@@ -88,3 +88,9 @@
 | 展开缇萦的一段话 | [改前](../evidence/walk/125-letter-a.jpg) | [改后](../evidence/walk/125-letter-b.jpg) |
 
 逐页看书封金边、字向、纸纤维和抽屉暗部。继续转动[交换书目](../evidence/walk/125-cards.jpg)、[调换题签](../evidence/walk/125-title.jpg)，再到[大屏展卷](../evidence/walk/125-wide.jpg)。原先的章刻、印迹、观察角度和转动方式都保留。这里的目标是少等，图像质量由并列图复核，不承诺各后端像素相同。扫过的 11 档中，[568 横屏书匣](../evidence/walk/125-short.jpg)和[书卷](../evidence/walk/125-short2.jpg)初看只露出标题，能滚到内容但提示不够，需改善。
+
+## 第 126 轮 · 入口先交代这一趟去哪里
+
+从问境选定雪夜后，[原先又问要走哪条线](../evidence/walk/126-before.jpg)。改为[先看水路与三站动作](../evidence/walk/126-after.jpg)，再[决定要不要自己掌橹](../evidence/walk/126-cta.jpg)。不先公布王子猷的答案。[换旅程](../evidence/walk/126-switch.jpg)仍能看原来的三线图。
+
+[1440 桌面](../evidence/walk/126-wide.jpg) / [568 横屏](../evidence/walk/126-compact.jpg) / [同宽放大字体](../evidence/walk/126-type.jpg)。窄横屏压缩站点之间的空白，桥景顺着标题拉开，主按钮与标题分栏。[引路](../evidence/walk/126-resume.jpg)与[抵达](../evidence/walk/126-ashore.jpg)明确区分。复核轻量版发现已站在渡口时[仍显示听雨桥](../evidence/walk/126-map-a.jpg)，修为[最近可读地点](../evidence/walk/126-map-b.jpg)，路上显示所属游境。

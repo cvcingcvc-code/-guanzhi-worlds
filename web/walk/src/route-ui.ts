@@ -98,10 +98,39 @@ function volumes(book:SnowBell,flat:boolean,history:PathMemory,family:PathMemory
   </article>`
 }
 
-export function routeSheet(book:SnowBell,flat:boolean,history:PathMemory,family:PathMemory){
-  if(!book.phase)return volumes(book,flat,history,family)
+function overture(flat:boolean,local:boolean,atPier:boolean){
+  const actions=[
+    flat?'沿水路寻灯，自己决定去留。':'掌橹寻灯，自己决定去留。',
+    flat?'看钟声的波纹，补一字入诗。':'停舟听钟，替张继的诗补个字。',
+    '试撒盐、拂絮，为雪题一句诗。'
+  ]
+  return `<article class="route-page overture" data-step="intro">
+    <header>
+      <p><span>江南至京华</span><span>${flat?'游览图':'三站诗旅'}</span></p>
+      <h2 id="heading"><span>一场雪，</span><span>一声钟，</span><br><span>一句自己的诗</span></h2>
+    </header>
+    <div class="route-body">
+      <p class="route-note">一夜水路，已到故人门前。<br>这一步，你想怎么走？</p>
+      <ol class="route-stops">
+        ${stops.map((id,i)=>`<li><span class="seal">${'一二三'[i]}</span><div>
+          <h3>${findPin(id)!.name}<small>${stories[id].title}</small></h3>
+          <p>${actions[i]}</p>
+        </div></li>`).join('')}
+      </ol>
+      <div class="route-actions">
+        <button class="secondary" data-do="journey">换旅程</button>
+        <button class="primary" data-do="follow">${atPier?'从乌篷渡启程':'引路到乌篷渡'} ${icon('boat')}</button>
+      </div>
+      <p class="caption">虚构借景，随时可停。${local?'进度仅存本机。':'当前无法保存，进度仅本页有效。'}</p>
+    </div>
+  </article>`
+}
+
+export function routeSheet(book:SnowBell,flat:boolean,history:PathMemory,family:PathMemory,
+    {specific,atPier}:{specific:boolean;atPier:boolean}){
+  if(!book.phase)return specific?overture(flat,book.local,atPier):volumes(book,flat,history,family)
   const complete=book.phase==='finished'
-  const action=book.night?stageName(book.night):guidance[book.phase!]
+  const action=book.night?stageName(book.night):book.phase==='boat'&&!atPier?'引路到乌篷渡':guidance[book.phase]
   const status=book.paused?'暂歇':complete?'三站已收齐':'正在跟游'
   return `<article class="route-page" data-step="${book.phase}">
     <header>
