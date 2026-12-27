@@ -538,17 +538,26 @@ export function lighting(land:Land,small:boolean){
     ortho.lookAt(0,0,0);ortho.updateMatrixWorld()
     uniforms.sunlight.value.multiplyMatrices(ortho.projectionMatrix,ortho.matrixWorldInverse)
   }
+  // The shadow map changes on boarding, landing and every change of hour.
+  // All of those draws share the same depth-only program until the world closes.
+  const depth=new MeshDepthMaterial({side:DoubleSide,blending:NoBlending})
   function bake(renderer:WebGLRenderer,stage:Scene){
-    const depth=new MeshDepthMaterial({side:DoubleSide,blending:NoBlending})
-    stage.overrideMaterial=depth
-    renderer.setRenderTarget(target);renderer.render(stage,ortho)
-    renderer.setRenderTarget(null);stage.overrideMaterial=null;depth.dispose()
+    const material=stage.overrideMaterial,previous=renderer.getRenderTarget()
+    const face=renderer.getActiveCubeFace(),level=renderer.getActiveMipmapLevel()
+    try{
+      stage.overrideMaterial=depth
+      renderer.setRenderTarget(target)
+      renderer.render(stage,ortho)
+    }finally{
+      stage.overrideMaterial=material
+      renderer.setRenderTarget(previous,face,level)
+    }
   }
   const vault=new Mesh(new SphereGeometry(95,32,20),new ShaderMaterial({
     vertexShader:skyVertex,fragmentShader:skyFrag,uniforms,side:BackSide,depthWrite:false
   }))
   vault.frustumCulled=false;vault.renderOrder=8
-  function dispose(){target.dispose();grain.dispose();field.map.dispose();traces?.map.dispose()}
+  function dispose(){depth.dispose();target.dispose();grain.dispose();field.map.dispose();traces?.map.dispose()}
   return {surface,closed,bake,hour,pass,uniforms,vault,dispose,traces,light:field.build}
 }
 

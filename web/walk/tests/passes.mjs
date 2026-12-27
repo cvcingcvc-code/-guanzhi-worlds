@@ -4,7 +4,8 @@
 import {launch,local,diagnostics} from '../../tests/serve.mjs'
 import {build} from 'esbuild'
 import {fileURLToPath} from 'node:url'
-import {mkdir,writeFile} from 'node:fs/promises'
+import {createHash} from 'node:crypto'
+import {mkdir,writeFile,readFile} from 'node:fs/promises'
 import {resolve} from 'node:path'
 import assert from 'node:assert/strict'
 import {checks} from './paint-work.mjs'
@@ -13,6 +14,24 @@ const [width,height]=(process.env.SIZE||'390x844').split('x').map(Number)
 const runs=Number(process.env.SAMPLES||6)
 assert(runs>0&&Number.isInteger(runs))
 await mkdir(out,{recursive:true})
+// Read GLSL as data only. This experiment requires identical uniforms,
+// vertex transformations and passes outside the body fragment shader.
+const file=process.env.BASE_LIGHT
+const digest=value=>createHash('sha256').update(value).digest('hex')
+async function extract(path){
+  const text=await readFile(path,'utf8')
+  const body=text.split('const bodyFrag=shared+`')[1]?.split('`')[0]
+  const common=text.split('const shared=`')[1]?.split('`')[0]
+  assert(body&&common&&body.includes('gl_FragColor')&&!body.includes('${'),'expected literal shader strings')
+  return {frame:text.replace(body,'<fragment>'),fragment:common+body}
+}
+const earlier=file?await extract(file):null
+const current=file?await extract(new URL('../src/light.ts',import.meta.url)):null
+if(file){
+  assert(!process.env.PIGMENT&&!process.env.PREFILL,'separate diagnostics from the A/B run')
+  assert(earlier.frame===current.frame,'other changes in light.ts invalidate this comparison')
+  assert(runs%2===0,'use an even sample count for a balanced order')
+}
 const source=`import {createView,createDevice} from './renderer'
 import {loadModel} from './assets'
 import {Walker} from './navigation'
@@ -20,11 +39,12 @@ import {Skiff} from './boat'
 import {ShaderMaterial,DoubleSide,NoBlending} from 'three'
 import {checks,fragment} from '../tests/paint-work.mjs'
 const paints=new Map()
+const prior=${JSON.stringify(earlier?.fragment||'')}
 function paintControl(original,kind){
   const id=original.id+'/'+kind
   if(!paints.has(id)){
     const m=new ShaderMaterial({vertexShader:original.vertexShader,uniforms:original.uniforms,
-      fragmentShader:fragment(original.fragmentShader,kind),side:original.side,defines:{...original.defines}})
+      fragmentShader:kind==='prior'?prior:fragment(original.fragmentShader,kind),side:original.side,defines:{...original.defines}})
     paints.set(id,m)
   }
   return paints.get(id)
@@ -52,7 +72,7 @@ renderer.renderBufferDirect=(c,s,g,m,o,group)=>{
     if(!prepass.has(m))prepass.set(m,new ShaderMaterial({vertexShader:m.vertexShader,fragmentShader:m.side===DoubleSide?preShader:solidShader,
       uniforms:m.uniforms,side:m.side,blending:NoBlending,colorWrite:false}))
     m=prepass.get(m)
-  }else if(checks.includes(mode)&&g.attributes.ink&&m.uniforms?.reflectionPass){
+  }else if((mode==='prior'||checks.includes(mode))&&g.attributes.ink&&m.uniforms?.reflectionPass){
     m=paintControl(m,mode)
   }else if(mode==='colour'&&g.attributes.ink&&m.uniforms?.reflectionPass){
     if(!materials.has(m))materials.set(m,new ShaderMaterial({vertexShader:m.vertexShader,fragmentShader:cheap,uniforms:m.uniforms,side:m.side}))
@@ -111,6 +131,7 @@ const files=new Map([['/demo.js',script.outputFiles[0].contents],['/demo.html','
 const server=await local({directory:process.env.BUILD||fileURLToPath(new URL('../../walk-dist',import.meta.url)),files})
 const browser=await launch()
 const report={width,height,runs,engine:browser.version(),samples:[]}
+if(file)report.shaders={prior:digest(earlier.fragment),control:digest(current.fragment)}
 try{
   const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce',hasTouch:width<900,isMobile:width<900})
   const errors=diagnostics(page)
@@ -134,6 +155,21 @@ try{
         assert(same,kind+' changed the image at '+name)
       }
     }
+    let match
+    if(file){
+      const ref=await page.evaluate(()=>window.frame('normal',true).frame)
+      // The control and prior both use wrappers to keep the timed code path identical.
+      modes.splice(0,modes.length,'control','prior')
+      const key=name+(moving?'-move':'-full')
+      const bytes=frame=>Buffer.from(frame.split(',')[1],'base64')
+      match=digest(bytes(ref))
+      for(const kind of modes){
+        const image=await page.evaluate(k=>window.frame(k,true),kind)
+        assert.equal(image.err,0)
+        await writeFile(out+'/'+key+'-'+kind+'.png',bytes(image.frame))
+        assert.equal(digest(bytes(image.frame)),match,kind+' changed the full image at '+key)
+      }
+    }
     for(let i=-1;i<runs;i++){
       for(const key of i%2?modes.slice().reverse():modes){
         const row=await page.evaluate(k=>window.frame(k),key)
@@ -151,14 +187,14 @@ try{
       const values=frames.filter(row=>row.kind===k).map(row=>row.ms).sort((a,b)=>a-b)
       ms[k]=Math.round(5*(values[Math.floor((runs-1)/2)]+values[Math.floor(runs/2)]))/10
     }
-    const normal=frames.find(r=>r.kind==='normal')
+    const normal=frames.find(r=>r.kind===(file?'control':'normal'))
     for(const row of frames){
       if(['normal','colour','pixel'].includes(row.kind))assert.equal(row.triangles,normal.triangles)
       assert.deepEqual(row.buffer,normal.buffer)
-      if(checks.includes(row.kind)){
+      if(row.kind==='prior'||checks.includes(row.kind)){
         assert.equal(row.calls,normal.calls)
         assert.equal(row.triangles,normal.triangles)
-        if(row.kind==='control')assert.deepEqual(row.pixel,base)
+        if(row.kind==='control'||row.kind==='prior')assert.deepEqual(row.pixel,base)
       }
       if(['structure','pre'].includes(row.kind)){
         assert.deepEqual(row.pixel,base)
@@ -168,7 +204,7 @@ try{
       }
     }
     console.log(name,moving?'motion':'rest',normal.buffer,normal.triangles,ms)
-    report.samples.push({name,moving,ms,frames})
+    report.samples.push({name,moving,ms,match,frames})
   }
   assert.deepEqual(errors,[])
   await page.evaluate(()=>window.done())
