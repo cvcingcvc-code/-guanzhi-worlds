@@ -378,3 +378,7 @@
 | 侧廊 | [柱头与椽口](../evidence/walk/161-wing-prior.png) | [补齐长边和朝下的彩画](../evidence/walk/161-wing-live.png) | [同一帧的统计](../evidence/walk/161-main.json) |
 
 单独拆出一个开间的教学图用正交投影、双面和简化光照，刻意不画相邻的大屋面。[原近景](../evidence/walk/161-original.jpg)、[原远景](../evidence/walk/161-before-roof.jpg)、[试做整片](../evidence/walk/161-flat.jpg)、[取唇口与瓦心](../evidence/walk/161-after-roof.jpg)。仍可看出远景减少了瓦垄、金属和背面细节。屋面是示意，场景未作古建筑断代。保留[近](../evidence/walk/161-dense.jpg)与[远](../evidence/walk/161-sparse.jpg)两档线框。
+
+## 162 · 水道成本下降以后，柳条还要倒映在水里
+
+先看江南夜间窄巷[之前](../evidence/walk/162-wide-before.jpg)和[之后](../evidence/walk/162-wide.jpg)，再看雨中西岸[之前](../evidence/walk/162-bank-before.jpg)和[之后](../evidence/walk/162-bank.jpg)。两侧没有换机位、调暗水面或收窄波动幅度。灯柱下的光线、瓦口贴着岸边的暗部、柳丝后面的街景均保留。另核对了[听雨桥下的月影和桨纹](../evidence/walk/162-arch.jpg)。压缩图供阅读，像素对照使用两张倒影纹理切换后在主画布实际读回的同一帧。夜景左缘可见近身人物，另查正常擦肩和遮挡的边界。

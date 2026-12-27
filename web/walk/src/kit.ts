@@ -1,4 +1,5 @@
 import {BufferGeometry,BufferAttribute,Frustum,Matrix4,type PerspectiveCamera,Mesh,Group,Material,Vector3} from 'three'
+import {ReflectedBanks} from './reflected-banks'
 import {frameMesh} from './mesh-frame'
 import {TAU,clamp} from './places'
 import type {ModelSource} from './assets'
@@ -26,6 +27,7 @@ export class Kit {
   private closed=false
   private get idx(){return (this.closed?this.outer:this.layers)[this.tier]}
   private batches:{mesh:Mesh;offsets:number[];far:number;mid:number;all:number;level:number}[]=[]
+  private banks=new ReflectedBanks()
   private frustum=new Frustum()
   private vp=new Matrix4()
   // Keep structural surfaces in the first segment of one index buffer.
@@ -37,11 +39,12 @@ export class Kit {
   }
   focus(camera:PerspectiveCamera,detail:number,mirror=false){
     const frustum=this.frustum.setFromProjectionMatrix(this.vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
+    const crop=mirror&&this.banks.set(camera)
     const k=detail*camera.zoom*(mirror?.46:1)
     for(const batch of this.batches){
       const {mesh,offsets,far,mid,all}=batch,g=mesh.geometry
       const box=g.boundingBox!
-      mesh.visible=frustum.intersectsBox(box)
+      mesh.visible=frustum.intersectsBox(box)&&!(crop&&this.banks.excludes(box))
       if(!mesh.visible)continue
       const meters=box.distanceToPoint(camera.position)
       // Hysteresis prevents small motions on a threshold from flickering.

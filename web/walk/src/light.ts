@@ -3,6 +3,7 @@ import {
   PlaneGeometry,RepeatWrapping,RGBAFormat,Scene,ShaderMaterial,SphereGeometry,Vector3,Vector4,DepthTexture,WebGLRenderTarget,
   type WebGLRenderer,PerspectiveCamera,NoBlending,BackSide,LessEqualCompare
 } from 'three'
+import {waterWidth} from './reflected-banks'
 import {seeded} from './kit'
 import {snowTraces} from './traces'
 import {illumination} from './field'
@@ -606,11 +607,12 @@ void main(){
 export function stream(uniforms:ReturnType<typeof lighting>['uniforms'],small:boolean){
   const width=small?384:704,height=small?384:416
   const rt=new WebGLRenderTarget(width,height)
-  const bounds=new Box3(new Vector3(-5.21,-.018,-36.1),new Vector3(5.21,.018,36.1))
+  const bank=waterWidth/2+.01
+  const bounds=new Box3(new Vector3(-bank,-.018,-36.1),new Vector3(bank,.018,36.1))
   const frustum=new Frustum(),clip=new Matrix4()
   const camera=new PerspectiveCamera()
   const mirror=new Matrix4(),aim=new Vector3()
-  const mesh=new Mesh(new PlaneGeometry(10.4,72),new ShaderMaterial({
+  const mesh=new Mesh(new PlaneGeometry(waterWidth,72),new ShaderMaterial({
     vertexShader:waterVertex,fragmentShader:waterFrag,
     uniforms:{...uniforms,river:{value:rt.texture},mirror:{value:mirror}}
   }))
