@@ -30,6 +30,7 @@ const server=await local({directory:fileURLToPath(new URL('../../walk-dist',impo
 const browser=await launch()
 const page=await browser.newPage({viewport:{width,height},hasTouch:touch,isMobile:touch,
   deviceScaleFactor:+(process.env.DPR||1),reducedMotion:moving?'no-preference':'reduce'})
+if(process.env.PANELS==='1')await (await import('./panel-clock.mjs')).profilePanels(page,out)
 const errors=diagnostics(page)
 page.setDefaultTimeout(40000)
 const l=s=>page.locator(s)

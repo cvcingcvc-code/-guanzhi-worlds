@@ -14,6 +14,7 @@ const rows=[],bad=[]
 await mkdir(out,{recursive:true})
 try{
   const page=await browser.newPage({viewport:{width,height},hasTouch:touch,isMobile:touch,deviceScaleFactor:Number(process.env.DPR||1),acceptDownloads:true,reducedMotion:process.env.ANIMATE?'no-preference':'reduce'})
+  if(process.env.PANELS==='1')await (await import('./panel-clock.mjs')).profilePanels(page,out)
   const errors=diagnostics(page)
   const tap=s=>touch?page.tap(s):page.click(s),wait=s=>page.waitForSelector(s)
   const stage=s=>wait('#sheet [data-page='+s+']')

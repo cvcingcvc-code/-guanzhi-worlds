@@ -1,0 +1,4083 @@
+{
+ "method": "Chromium ANGLE SwiftShader 390x844 touch, DPR1, UIs exercised via normal clicks. Context setup to first draw batch fence observed by rAF = end - sinceInput. Recent-click origin can include movements, not an interaction latency. A-B-B-A. Cold runs start browsers at 20Mbps with 40 ms latency.",
+ "samples": {
+  "0": {
+   "load": [
+    {
+     "label": "river",
+     "run": 0,
+     "started": 75,
+     "webgl": [
+      [
+       400,
+       2517
+      ]
+     ],
+     "long": [
+      [
+       319,
+       73
+      ],
+      [
+       400,
+       2117
+      ],
+      [
+       2619,
+       1608
+      ]
+     ],
+     "paints": {
+      "first-paint": 2256,
+      "first-contentful-paint": 2256
+     },
+     "loading": 388,
+     "dcl": 388,
+     "texImage2D": 2682,
+     "bufferData": 3020,
+     "createProgram": 3037,
+     "linkProgram": 3039,
+     "drawElements": 3050,
+     "drawArrays": 4141,
+     "ui": 4226,
+     "mode": "3d",
+     "scene": "river",
+     "twoFrames": 4232,
+     "gpu": 4649,
+     "valid": true,
+     "resources": [
+      [
+       "/walk.css",
+       80,
+       256,
+       136020
+      ],
+      [
+       "/main.js",
+       82,
+       268,
+       143523
+      ],
+      [
+       "/chunk-W4SEKZQ2.js",
+       82,
+       143,
+       2518
+      ],
+      [
+       "/chunk-HDIWKRKT.js",
+       82,
+       145,
+       2970
+      ],
+      [
+       "/chunk-4TVTZTML.js",
+       82,
+       149,
+       5001
+      ],
+      [
+       "/chunk-6F2FFT4T.js",
+       82,
+       147,
+       3472
+      ],
+      [
+       "/chunk-MUJKZLQT.js",
+       82,
+       185,
+       707
+      ],
+      [
+       "/chunk-NUR2VMNG.js",
+       82,
+       192,
+       3189
+      ],
+      [
+       "/chunk-2R5UTYDE.js",
+       82,
+       194,
+       3218
+      ],
+      [
+       "/chunk-GZF2KDSJ.js",
+       82,
+       206,
+       10518
+      ],
+      [
+       "/chunk-7E67DWL2.js",
+       82,
+       228,
+       1055
+      ],
+      [
+       "/chunk-QB7YZOBJ.js",
+       82,
+       244,
+       6330
+      ],
+      [
+       "/chunk-I7UMQKQK.js",
+       82,
+       246,
+       6603
+      ],
+      [
+       "/chunk-5K4DX66I.js",
+       82,
+       248,
+       1007
+      ],
+      [
+       "/chunk-S5YHSEUM.js",
+       82,
+       272,
+       2322
+      ],
+      [
+       "/chunk-WWK3HXWK.js",
+       82,
+       287,
+       3707
+      ],
+      [
+       "/chunk-TXTL2AZS.js",
+       82,
+       290,
+       1189
+      ],
+      [
+       "/chunk-EGIN3T4V.js",
+       83,
+       293,
+       4010
+      ],
+      [
+       "/chunk-M7KUOJTT.js",
+       83,
+       300,
+       5356
+      ],
+      [
+       "/chunk-LMKKV3DF.js",
+       83,
+       315,
+       6548
+      ],
+      [
+       "/chunk-U6ZZEXYB.js",
+       83,
+       316,
+       7067
+      ],
+      [
+       "/seal.svg",
+       83,
+       331,
+       326
+      ],
+      [
+       "/chunk-DAJJEHXS.js",
+       383,
+       452,
+       14863
+      ],
+      [
+       "/chunk-2UESPQNG.js",
+       383,
+       440,
+       8604
+      ],
+      [
+       "/chunk-AGF3KHEG.js",
+       383,
+       805,
+       574994
+      ],
+      [
+       "/chunk-P2P45PGL.js",
+       385,
+       619,
+       152882
+      ],
+      [
+       "/art/boat.bin",
+       387,
+       643,
+       180509
+      ]
+     ],
+     "transfer": 1288508,
+     "nav": 52
+    },
+    {
+     "label": "snow",
+     "run": 0,
+     "started": 64,
+     "webgl": [
+      [
+       416,
+       2454
+      ]
+     ],
+     "long": [
+      [
+       259,
+       75
+      ],
+      [
+       416,
+       2038
+      ],
+      [
+       2675,
+       949
+      ]
+     ],
+     "paints": {
+      "first-paint": 2304,
+      "first-contentful-paint": 2304
+     },
+     "loading": 361,
+     "dcl": 361,
+     "texImage2D": 2726,
+     "bufferData": 3043,
+     "createProgram": 3065,
+     "linkProgram": 3067,
+     "drawElements": 3164,
+     "drawArrays": 3594,
+     "ui": 3624,
+     "mode": "3d",
+     "scene": "snow",
+     "twoFrames": 3996,
+     "gpu": 4480,
+     "valid": true,
+     "resources": [
+      [
+       "/walk.css",
+       75,
+       252,
+       136020
+      ],
+      [
+       "/main.js",
+       76,
+       265,
+       143523
+      ],
+      [
+       "/chunk-HDIWKRKT.js",
+       76,
+       137,
+       2970
+      ],
+      [
+       "/chunk-W4SEKZQ2.js",
+       76,
+       135,
+       2518
+      ],
+      [
+       "/chunk-4TVTZTML.js",
+       76,
+       142,
+       5001
+      ],
+      [
+       "/chunk-6F2FFT4T.js",
+       76,
+       141,
+       3472
+      ],
+      [
+       "/chunk-MUJKZLQT.js",
+       76,
+       182,
+       707
+      ],
+      [
+       "/chunk-NUR2VMNG.js",
+       76,
+       188,
+       3189
+      ],
+      [
+       "/chunk-2R5UTYDE.js",
+       77,
+       191,
+       3218
+      ],
+      [
+       "/chunk-GZF2KDSJ.js",
+       77,
+       200,
+       10518
+      ],
+      [
+       "/chunk-7E67DWL2.js",
+       78,
+       227,
+       1055
+      ],
+      [
+       "/chunk-QB7YZOBJ.js",
+       79,
+       240,
+       6330
+      ],
+      [
+       "/chunk-5K4DX66I.js",
+       79,
+       243,
+       1007
+      ],
+      [
+       "/chunk-I7UMQKQK.js",
+       79,
+       243,
+       6603
+      ],
+      [
+       "/chunk-S5YHSEUM.js",
+       79,
+       277,
+       2322
+      ],
+      [
+       "/chunk-WWK3HXWK.js",
+       79,
+       288,
+       3707
+      ],
+      [
+       "/chunk-TXTL2AZS.js",
+       79,
+       286,
+       1189
+      ],
+      [
+       "/chunk-EGIN3T4V.js",
+       79,
+       291,
+       4010
+      ],
+      [
+       "/chunk-M7KUOJTT.js",
+       80,
+       299,
+       5356
+      ],
+      [
+       "/chunk-LMKKV3DF.js",
+       80,
+       313,
+       6548
+      ],
+      [
+       "/chunk-U6ZZEXYB.js",
+       80,
+       324,
+       7067
+      ],
+      [
+       "/seal.svg",
+       81,
+       329,
+       326
+      ],
+      [
+       "/chunk-DAJJEHXS.js",
+       359,
+       431,
+       14863
+      ],
+      [
+       "/chunk-2UESPQNG.js",
+       360,
+       421,
+       8604
+      ],
+      [
+       "/chunk-AGF3KHEG.js",
+       360,
+       753,
+       574994
+      ],
+      [
+       "/chunk-P2P45PGL.js",
+       360,
+       579,
+       152882
+      ],
+      [
+       "/art/bay.bin",
+       361,
+       541,
+       103613
+      ]
+     ],
+     "transfer": 1211612,
+     "nav": 51
+    },
+    {
+     "label": "map",
+     "run": 0,
+     "started": 67,
+     "webgl": [],
+     "long": [
+      [
+       318,
+       81
+      ]
+     ],
+     "paints": {},
+     "ui": 398,
+     "mode": "map",
+     "scene": "river",
+     "dcl": 399,
+     "twoFrames": 409,
+     "resources": [
+      [
+       "/walk.css",
+       74,
+       235,
+       136020
+      ],
+      [
+       "/main.js",
+       75,
+       262,
+       143523
+      ],
+      [
+       "/chunk-HDIWKRKT.js",
+       75,
+       146,
+       2970
+      ],
+      [
+       "/chunk-W4SEKZQ2.js",
+       75,
+       143,
+       2518
+      ],
+      [
+       "/chunk-4TVTZTML.js",
+       75,
+       151,
+       5001
+      ],
+      [
+       "/chunk-6F2FFT4T.js",
+       75,
+       147,
+       3472
+      ],
+      [
+       "/chunk-MUJKZLQT.js",
+       76,
+       185,
+       707
+      ],
+      [
+       "/chunk-NUR2VMNG.js",
+       76,
+       192,
+       3189
+      ],
+      [
+       "/chunk-2R5UTYDE.js",
+       76,
+       195,
+       3218
+      ],
+      [
+       "/chunk-GZF2KDSJ.js",
+       76,
+       207,
+       10518
+      ],
+      [
+       "/chunk-7E67DWL2.js",
+       76,
+       227,
+       1055
+      ],
+      [
+       "/chunk-QB7YZOBJ.js",
+       76,
+       241,
+       6330
+      ],
+      [
+       "/chunk-I7UMQKQK.js",
+       76,
+       245,
+       6603
+      ],
+      [
+       "/chunk-5K4DX66I.js",
+       76,
+       248,
+       1007
+      ],
+      [
+       "/chunk-S5YHSEUM.js",
+       79,
+       272,
+       2322
+      ],
+      [
+       "/chunk-WWK3HXWK.js",
+       79,
+       280,
+       3707
+      ],
+      [
+       "/chunk-TXTL2AZS.js",
+       79,
+       284,
+       1189
+      ],
+      [
+       "/chunk-EGIN3T4V.js",
+       79,
+       288,
+       4010
+      ],
+      [
+       "/chunk-M7KUOJTT.js",
+       79,
+       294,
+       5356
+      ],
+      [
+       "/chunk-LMKKV3DF.js",
+       80,
+       309,
+       6548
+      ],
+      [
+       "/chunk-U6ZZEXYB.js",
+       80,
+       317,
+       7067
+      ],
+      [
+       "/seal.svg",
+       81,
+       322,
+       326
+      ]
+     ],
+     "transfer": 356656,
+     "nav": 51
+    }
+   ],
+   "practice": [
+    {
+     "from": "recent-click",
+     "page": "tea",
+     "surface": "artifact",
+     "sinceInput": 31.6,
+     "context": 117.6,
+     "programs": 7,
+     "draws": 51,
+     "uploads": [
+      [
+       512,
+       256,
+       false
+      ],
+      [
+       768,
+       96,
+       false
+      ]
+     ],
+     "origin": 7842.199999999255,
+     "first": 308.3,
+     "sent": 474.3,
+     "failed": false,
+     "end": 896.2
+    },
+    {
+     "from": "recent-click",
+     "page": "tea",
+     "surface": "artifact",
+     "sinceInput": 65.8,
+     "context": 226.8,
+     "programs": 7,
+     "draws": 51,
+     "uploads": [
+      [
+       512,
+       256,
+       false
+      ],
+      [
+       768,
+       96,
+       false
+      ]
+     ],
+     "origin": 12274.5,
+     "first": 358,
+     "sent": 523.3,
+     "failed": false,
+     "end": 1130
+    },
+    {
+     "from": "recent-click",
+     "page": "tea",
+     "surface": "artifact",
+     "sinceInput": 88.2,
+     "context": 103.9,
+     "programs": 7,
+     "draws": 51,
+     "uploads": [
+      [
+       512,
+       256,
+       false
+      ],
+      [
+       768,
+       96,
+       false
+      ]
+     ],
+     "origin": 3150,
+     "first": 298.1,
+     "sent": 492.5,
+     "failed": true,
+     "end": 812.9
+    },
+    {
+     "from": "recent-click",
+     "page": "drum",
+     "surface": "artifact",
+     "sinceInput": 29.5,
+     "context": 86.5,
+     "programs": 4,
+     "draws": 22,
+     "uploads": [
+      [
+       512,
+       256,
+       false
+      ],
+      [
+       768,
+       96,
+       false
+      ]
+     ],
+     "origin": 5827.60000000149,
+     "first": 178.3,
+     "sent": 254.4,
+     "failed": false,
+     "end": 630
+    },
+    {
+     "from": "recent-click",
+     "page": "drum",
+     "surface": "artifact",
+     "sinceInput": 110.4,
+     "context": 11.8,
+     "programs": 4,
+     "draws": 22,
+     "uploads": [
+      [
+       512,
+       256,
+       false
+      ],
+      [
+       768,
+       96,
+       false
+      ]
+     ],
+     "origin": 8375,
+     "first": 174.2,
+     "sent": 249.4,
+     "failed": false,
+     "end": 626.2
+    },
+    {
+     "from": "recent-click",
+     "page": "drum",
+     "surface": "artifact",
+     "sinceInput": 59.5,
+     "context": 62,
+     "programs": 4,
+     "draws": 22,
+     "uploads": [
+      [
+       512,
+       256,
+       false
+      ],
+      [
+       768,
+       96,
+       false
+      ]
+     ],
+     "origin": 3178,
+     "first": 219.4,
+     "sent": 315.8,
+     "failed": true,
+     "end": 666.6
+    }
+   ],
+   "poetry": [
+    {
+     "from": "recent-click",
+     "page": "catkin",
+     "surface": "",
+     "sinceInput": 52.7,
+     "context": 80.7,
+     "programs": 3,
+     "draws": 5,
+     "uploads": [
+      [
+       128,
+       128,
+       false
+      ]
+     ],
+     "origin": 7863.5,
+     "first": 221.5,
+     "sent": 242.4,
+     "failed": false,
+     "end": 384.2
+    },
+    {
+     "from": "recent-click",
+     "page": "catkin",
+     "surface": "",
+     "sinceInput": 32.3,
+     "context": 84.2,
+     "programs": 3,
+     "draws": 5,
+     "uploads": [
+      [
+       128,
+       128,
+       false
+      ]
+     ],
+     "origin": 2740.5,
+     "first": 165.8,
+     "sent": 184.7,
+     "failed": false,
+     "end": 323.3
+    }
+   ],
+   "family": [
+    {
+     "from": "recent-click",
+     "page": "tea",
+     "surface": "h-object",
+     "sinceInput": 83.2,
+     "context": 98.5,
+     "programs": 3,
+     "draws": 98,
+     "uploads": [
+      [
+       1024,
+       512,
+       false
+      ],
+      [
+       638,
+       208,
+       false
+      ],
+      [
+       378,
+       540,
+       false
+      ],
+      [
+       378,
+       540,
+       false
+      ],
+      [
+       378,
+       540,
+       false
+      ],
+      [
+       128,
+       128,
+       false
+      ]
+     ],
+     "origin": 7439.699999999255,
+     "first": 277,
+     "sent": 455.2,
+     "failed": false,
+     "end": 1665.1
+    },
+    {
+     "from": "recent-click",
+     "page": "letter",
+     "surface": "h-object",
+     "sinceInput": 47,
+     "context": 81.5,
+     "programs": 3,
+     "draws": 23,
+     "uploads": [
+      [
+       1024,
+       512,
+       false
+      ],
+      [
+       230,
+       426,
+       false
+      ],
+      [
+       328,
+       145,
+       false
+      ],
+      [
+       328,
+       145,
+       false
+      ],
+      [
+       328,
+       145,
+       false
+      ],
+      [
+       230,
+       426,
+       false
+      ],
+      [
+       328,
+       145,
+       false
+      ],
+      [
+       328,
+       145,
+       false
+      ],
+      [
+       328,
+       145,
+       false
+      ],
+      [
+       128,
+       128,
+       false
+      ]
+     ],
+     "origin": 16535.699999999255,
+     "first": 161.1,
+     "sent": 270.7,
+     "failed": false,
+     "end": 789.3
+    },
+    {
+     "from": "recent-click",
+     "page": "terrace",
+     "surface": "h-object",
+     "sinceInput": 92.3,
+     "context": 152.1,
+     "programs": 4,
+     "draws": 16,
+     "uploads": [
+      [
+       1024,
+       512,
+       false
+      ],
+      [
+       378,
+       540,
+       false
+      ],
+      [
+       378,
+       540,
+       false
+      ],
+      [
+       378,
+       540,
+       false
+      ],
+      [
+       128,
+       128,
+       false
+      ]
+     ],
+     "origin": 22834.5,
+     "first": 284.3,
+     "sent": 404.1,
+     "failed": false,
+     "end": 1107.3
+    }
+   ],
+   "history": [
+    {
+     "from": "recent-click",
+     "page": "drum",
+     "surface": "h-object",
+     "sinceInput": 122.5,
+     "context": 13.7,
+     "programs": 4,
+     "draws": 22,
+     "uploads": [
+      [
+       512,
+       256,
+       false
+      ],
+      [
+       768,
+       96,
+       false
+      ]
+     ],
+     "origin": 7767.39999999851,
+     "first": 238.2,
+     "sent": 325.6,
+     "failed": false,
+     "end": 714.1
+    },
+    {
+     "from": "recent-click",
+     "page": "letter",
+     "surface": "h-object",
+     "sinceInput": 111.9,
+     "context": 86.4,
+     "programs": 4,
+     "draws": 47,
+     "uploads": [
+      [
+       2436,
+       482,
+       false
+      ],
+      [
+       64,
+       2,
+       false
+      ],
+      [
+       64,
+       2,
+       false
+      ]
+     ],
+     "origin": 15605.300000000745,
+     "first": 359,
+     "sent": 527.5,
+     "failed": false,
+     "end": 1651
+    },
+    {
+     "from": "recent-click",
+     "page": "terrace",
+     "surface": "h-object",
+     "sinceInput": 93.7,
+     "context": 127.3,
+     "programs": 2,
+     "draws": 61,
+     "uploads": [
+      [
+       256,
+       96,
+       false
+      ],
+      [
+       256,
+       96,
+       false
+      ]
+     ],
+     "origin": 22619.10000000149,
+     "first": 241.1,
+     "sent": 265.9,
+     "failed": false,
+     "end": 411.2
+    }
+   ]
+  },
+  "1": {
+   "load": [
+    {
+     "label": "river",
+     "run": 0,
+     "started": 68,
+     "webgl": [
+      [
+       419,
+       2128
+      ]
+     ],
+     "long": [
+      [
+       328,
+       86
+      ],
+      [
+       419,
+       1709
+      ],
+      [
+       2188,
+       1408
+      ]
+     ],
+     "paints": {
+      "first-paint": 1888,
+      "first-contentful-paint": 1888
+     },
+     "loading": 412,
+     "dcl": 412,
+     "texImage2D": 2206,
+     "bufferData": 2529,
+     "createProgram": 2543,
+     "linkProgram": 2545,
+     "drawElements": 2563,
+     "drawArrays": 3571,
+     "ui": 3597,
+     "mode": "3d",
+     "scene": "river",
+     "twoFrames": 3602,
+     "gpu": 4045,
+     "valid": true,
+     "resources": [
+      [
+       "/walk.css",
+       74,
+       231,
+       136020
+      ],
+      [
+       "/main.js",
+       79,
+       261,
+       143523
+      ],
+      [
+       "/chunk-W4SEKZQ2.js",
+       79,
+       144,
+       2518
+      ],
+      [
+       "/chunk-HDIWKRKT.js",
+       79,
+       147,
+       2970
+      ],
+      [
+       "/chunk-4TVTZTML.js",
+       79,
+       149,
+       5001
+      ],
+      [
+       "/chunk-6F2FFT4T.js",
+       79,
+       150,
+       3472
+      ],
+      [
+       "/chunk-MUJKZLQT.js",
+       79,
+       184,
+       707
+      ],
+      [
+       "/chunk-NUR2VMNG.js",
+       79,
+       191,
+       3189
+      ],
+      [
+       "/chunk-2R5UTYDE.js",
+       79,
+       197,
+       3218
+      ],
+      [
+       "/chunk-GZF2KDSJ.js",
+       79,
+       209,
+       10518
+      ],
+      [
+       "/chunk-7E67DWL2.js",
+       79,
+       231,
+       1055
+      ],
+      [
+       "/chunk-QB7YZOBJ.js",
+       79,
+       243,
+       6330
+      ],
+      [
+       "/chunk-I7UMQKQK.js",
+       79,
+       245,
+       6603
+      ],
+      [
+       "/chunk-5K4DX66I.js",
+       79,
+       250,
+       1007
+      ],
+      [
+       "/chunk-S5YHSEUM.js",
+       80,
+       274,
+       2322
+      ],
+      [
+       "/chunk-WWK3HXWK.js",
+       80,
+       276,
+       3707
+      ],
+      [
+       "/chunk-TXTL2AZS.js",
+       80,
+       286,
+       1189
+      ],
+      [
+       "/chunk-EGIN3T4V.js",
+       80,
+       287,
+       4010
+      ],
+      [
+       "/chunk-M7KUOJTT.js",
+       80,
+       295,
+       5356
+      ],
+      [
+       "/chunk-LMKKV3DF.js",
+       80,
+       306,
+       6548
+      ],
+      [
+       "/chunk-U6ZZEXYB.js",
+       80,
+       325,
+       7067
+      ],
+      [
+       "/seal.svg",
+       80,
+       323,
+       326
+      ],
+      [
+       "/chunk-DAJJEHXS.js",
+       407,
+       474,
+       14863
+      ],
+      [
+       "/chunk-2UESPQNG.js",
+       409,
+       465,
+       8604
+      ],
+      [
+       "/chunk-AGF3KHEG.js",
+       409,
+       833,
+       574994
+      ],
+      [
+       "/chunk-P7DVH33H.js",
+       410,
+       648,
+       152930
+      ],
+      [
+       "/art/boat.bin",
+       411,
+       669,
+       180509
+      ]
+     ],
+     "transfer": 1288556,
+     "nav": 51
+    },
+    {
+     "label": "snow",
+     "run": 0,
+     "started": 63,
+     "webgl": [
+      [
+       452,
+       2421
+      ]
+     ],
+     "long": [
+      [
+       249,
+       56
+      ],
+      [
+       451,
+       1969
+      ],
+      [
+       2500,
+       1012
+      ]
+     ],
+     "paints": {
+      "first-paint": 2132,
+      "first-contentful-paint": 2132
+     },
+     "loading": 328,
+     "dcl": 328,
+     "texImage2D": 2563,
+     "bufferData": 2852,
+     "createProgram": 2874,
+     "linkProgram": 2875,
+     "drawElements": 2886,
+     "drawArrays": 3490,
+     "ui": 3512,
+     "mode": "3d",
+     "scene": "snow",
+     "twoFrames": 3521,
+     "gpu": 3960,
+     "valid": true,
+     "resources": [
+      [
+       "/walk.css",
+       69,
+       245,
+       136020
+      ],
+      [
+       "/chunk-HDIWKRKT.js",
+       70,
+       134,
+       2970
+      ],
+      [
+       "/chunk-W4SEKZQ2.js",
+       70,
+       131,
+       2518
+      ],
+      [
+       "/main.js",
+       70,
+       256,
+       143523
+      ],
+      [
+       "/chunk-4TVTZTML.js",
+       70,
+       137,
+       5001
+      ],
+      [
+       "/chunk-6F2FFT4T.js",
+       72,
+       136,
+       3472
+      ],
+      [
+       "/chunk-MUJKZLQT.js",
+       72,
+       173,
+       707
+      ],
+      [
+       "/chunk-NUR2VMNG.js",
+       72,
+       181,
+       3189
+      ],
+      [
+       "/chunk-2R5UTYDE.js",
+       74,
+       184,
+       3218
+      ],
+      [
+       "/chunk-GZF2KDSJ.js",
+       74,
+       194,
+       10518
+      ],
+      [
+       "/chunk-7E67DWL2.js",
+       74,
+       217,
+       1055
+      ],
+      [
+       "/chunk-QB7YZOBJ.js",
+       74,
+       233,
+       6330
+      ],
+      [
+       "/chunk-I7UMQKQK.js",
+       74,
+       235,
+       6603
+      ],
+      [
+       "/chunk-5K4DX66I.js",
+       74,
+       237,
+       1007
+      ],
+      [
+       "/chunk-S5YHSEUM.js",
+       74,
+       260,
+       2322
+      ],
+      [
+       "/chunk-WWK3HXWK.js",
+       74,
+       277,
+       3707
+      ],
+      [
+       "/chunk-TXTL2AZS.js",
+       74,
+       280,
+       1189
+      ],
+      [
+       "/chunk-EGIN3T4V.js",
+       74,
+       284,
+       4010
+      ],
+      [
+       "/chunk-M7KUOJTT.js",
+       74,
+       289,
+       5356
+      ],
+      [
+       "/chunk-LMKKV3DF.js",
+       74,
+       301,
+       6548
+      ],
+      [
+       "/chunk-U6ZZEXYB.js",
+       74,
+       306,
+       7067
+      ],
+      [
+       "/seal.svg",
+       74,
+       322,
+       326
+      ],
+      [
+       "/chunk-DAJJEHXS.js",
+       326,
+       396,
+       14863
+      ],
+      [
+       "/chunk-2UESPQNG.js",
+       326,
+       385,
+       8604
+      ],
+      [
+       "/chunk-AGF3KHEG.js",
+       327,
+       721,
+       574994
+      ],
+      [
+       "/chunk-P7DVH33H.js",
+       327,
+       546,
+       152930
+      ],
+      [
+       "/art/bay.bin",
+       327,
+       505,
+       103613
+      ]
+     ],
+     "transfer": 1211660,
+     "nav": 50
+    },
+    {
+     "label": "map",
+     "run": 0,
+     "started": 69,
+     "webgl": [],
+     "long": [
+      [
+       259,
+       60
+      ]
+     ],
+     "paints": {},
+     "ui": 375,
+     "mode": "map",
+     "scene": "river",
+     "dcl": 375,
+     "twoFrames": 407,
+     "resources": [
+      [
+       "/walk.css",
+       76,
+       250,
+       136020
+      ],
+      [
+       "/main.js",
+       77,
+       261,
+       143523
+      ],
+      [
+       "/chunk-HDIWKRKT.js",
+       77,
+       136,
+       2970
+      ],
+      [
+       "/chunk-W4SEKZQ2.js",
+       77,
+       132,
+       2518
+      ],
+      [
+       "/chunk-4TVTZTML.js",
+       78,
+       138,
+       5001
+      ],
+      [
+       "/chunk-6F2FFT4T.js",
+       78,
+       136,
+       3472
+      ],
+      [
+       "/chunk-MUJKZLQT.js",
+       78,
+       176,
+       707
+      ],
+      [
+       "/chunk-NUR2VMNG.js",
+       79,
+       184,
+       3189
+      ],
+      [
+       "/chunk-2R5UTYDE.js",
+       79,
+       185,
+       3218
+      ],
+      [
+       "/chunk-GZF2KDSJ.js",
+       79,
+       195,
+       10518
+      ],
+      [
+       "/chunk-7E67DWL2.js",
+       79,
+       217,
+       1055
+      ],
+      [
+       "/chunk-QB7YZOBJ.js",
+       79,
+       235,
+       6330
+      ],
+      [
+       "/chunk-5K4DX66I.js",
+       80,
+       237,
+       1007
+      ],
+      [
+       "/chunk-I7UMQKQK.js",
+       80,
+       239,
+       6603
+      ],
+      [
+       "/chunk-S5YHSEUM.js",
+       80,
+       260,
+       2322
+      ],
+      [
+       "/chunk-TXTL2AZS.js",
+       80,
+       278,
+       1189
+      ],
+      [
+       "/chunk-WWK3HXWK.js",
+       80,
+       279,
+       3707
+      ],
+      [
+       "/chunk-EGIN3T4V.js",
+       80,
+       281,
+       4010
+      ],
+      [
+       "/chunk-M7KUOJTT.js",
+       81,
+       295,
+       5356
+      ],
+      [
+       "/chunk-LMKKV3DF.js",
+       81,
+       307,
+       6548
+      ],
+      [
+       "/chunk-U6ZZEXYB.js",
+       81,
+       307,
+       7067
+      ],
+      [
+       "/seal.svg",
+       81,
+       320,
+       326
+      ]
+     ],
+     "transfer": 356656,
+     "nav": 50
+    }
+   ],
+   "practice": [
+    {
+     "from": "recent-click",
+     "page": "tea",
+     "surface": "artifact",
+     "sinceInput": 31.9,
+     "context": 106.5,
+     "programs": 7,
+     "draws": 51,
+     "uploads": [
+      [
+       512,
+       256,
+       true
+      ],
+      [
+       768,
+       96,
+       true
+      ]
+     ],
+     "origin": 7911.60000000149,
+     "first": 266.5,
+     "sent": 409.6,
+     "failed": false,
+     "end": 907.4
+    },
+    {
+     "from": "recent-click",
+     "page": "tea",
+     "surface": "artifact",
+     "sinceInput": 43.9,
+     "context": 74,
+     "programs": 7,
+     "draws": 51,
+     "uploads": [
+      [
+       512,
+       256,
+       true
+      ],
+      [
+       768,
+       96,
+       true
+      ]
+     ],
+     "origin": 12967.70000000298,
+     "first": 207.9,
+     "sent": 352.2,
+     "failed": false,
+     "end": 711.1
+    },
+    {
+     "from": "recent-click",
+     "page": "tea",
+     "surface": "artifact",
+     "sinceInput": 27.7,
+     "context": 149.6,
+     "programs": 7,
+     "draws": 51,
+     "uploads": [
+      [
+       512,
+       256,
+       true
+      ],
+      [
+       768,
+       96,
+       true
+      ]
+     ],
+     "origin": 3065.5,
+     "first": 284,
+     "sent": 429.1,
+     "failed": true,
+     "end": 792.6
+    },
+    {
+     "from": "recent-click",
+     "page": "drum",
+     "surface": "artifact",
+     "sinceInput": 32.5,
+     "context": 81.2,
+     "programs": 4,
+     "draws": 22,
+     "uploads": [
+      [
+       512,
+       256,
+       true
+      ],
+      [
+       768,
+       96,
+       true
+      ]
+     ],
+     "origin": 6514.900000002235,
+     "first": 184.7,
+     "sent": 264,
+     "failed": false,
+     "end": 624.7
+    },
+    {
+     "from": "recent-click",
+     "page": "drum",
+     "surface": "artifact",
+     "sinceInput": 88.6,
+     "context": 145.9,
+     "programs": 4,
+     "draws": 22,
+     "uploads": [
+      [
+       512,
+       256,
+       true
+      ],
+      [
+       768,
+       96,
+       true
+      ]
+     ],
+     "origin": 8988.10000000149,
+     "first": 281.7,
+     "sent": 370.2,
+     "failed": false,
+     "end": 669.1
+    },
+    {
+     "from": "recent-click",
+     "page": "drum",
+     "surface": "artifact",
+     "sinceInput": 49.3,
+     "context": 83,
+     "programs": 4,
+     "draws": 22,
+     "uploads": [
+      [
+       512,
+       256,
+       true
+      ],
+      [
+       768,
+       96,
+       true
+      ]
+     ],
+     "origin": 3027.199999999255,
+     "first": 187.8,
+     "sent": 261.7,
+     "failed": true,
+     "end": 604.7
+    }
+   ],
+   "poetry": [
+    {
+     "from": "recent-click",
+     "page": "catkin",
+     "surface": "",
+     "sinceInput": 39.1,
+     "context": 64.8,
+     "programs": 3,
+     "draws": 5,
+     "uploads": [
+      [
+       128,
+       128,
+       true
+      ]
+     ],
+     "origin": 7581,
+     "first": 209.4,
+     "sent": 226.6,
+     "failed": false,
+     "end": 355.2
+    },
+    {
+     "from": "recent-click",
+     "page": "catkin",
+     "surface": "",
+     "sinceInput": 40,
+     "context": 60.3,
+     "programs": 3,
+     "draws": 5,
+     "uploads": [
+      [
+       128,
+       128,
+       true
+      ]
+     ],
+     "origin": 2499.60000000149,
+     "first": 140.5,
+     "sent": 160.2,
+     "failed": false,
+     "end": 266.9
+    }
+   ],
+   "family": [
+    {
+     "from": "recent-click",
+     "page": "tea",
+     "surface": "h-object",
+     "sinceInput": 90.5,
+     "context": 120.1,
+     "programs": 3,
+     "draws": 98,
+     "uploads": [
+      [
+       1024,
+       512,
+       true
+      ],
+      [
+       638,
+       208,
+       true
+      ],
+      [
+       378,
+       540,
+       true
+      ],
+      [
+       378,
+       540,
+       true
+      ],
+      [
+       378,
+       540,
+       true
+      ],
+      [
+       128,
+       128,
+       true
+      ]
+     ],
+     "origin": 8057.599999997765,
+     "first": 316.9,
+     "sent": 357.5,
+     "failed": false,
+     "end": 632.4
+    },
+    {
+     "from": "recent-click",
+     "page": "letter",
+     "surface": "h-object",
+     "sinceInput": 72.1,
+     "context": 107.3,
+     "programs": 3,
+     "draws": 23,
+     "uploads": [
+      [
+       1024,
+       512,
+       true
+      ],
+      [
+       230,
+       426,
+       true
+      ],
+      [
+       328,
+       145,
+       true
+      ],
+      [
+       328,
+       145,
+       true
+      ],
+      [
+       328,
+       145,
+       true
+      ],
+      [
+       230,
+       426,
+       true
+      ],
+      [
+       328,
+       145,
+       true
+      ],
+      [
+       328,
+       145,
+       true
+      ],
+      [
+       328,
+       145,
+       true
+      ],
+      [
+       128,
+       128,
+       true
+      ]
+     ],
+     "origin": 15671.39999999851,
+     "first": 246.3,
+     "sent": 297.6,
+     "failed": false,
+     "end": 512.3
+    },
+    {
+     "from": "recent-click",
+     "page": "terrace",
+     "surface": "h-object",
+     "sinceInput": 80.2,
+     "context": 76,
+     "programs": 4,
+     "draws": 16,
+     "uploads": [
+      [
+       1024,
+       512,
+       true
+      ],
+      [
+       378,
+       540,
+       true
+      ],
+      [
+       378,
+       540,
+       true
+      ],
+      [
+       378,
+       540,
+       true
+      ],
+      [
+       128,
+       128,
+       true
+      ]
+     ],
+     "origin": 21676.5,
+     "first": 228.8,
+     "sent": 296.5,
+     "failed": false,
+     "end": 516.5
+    }
+   ],
+   "history": [
+    {
+     "from": "recent-click",
+     "page": "drum",
+     "surface": "h-object",
+     "sinceInput": 124.9,
+     "context": 150.8,
+     "programs": 4,
+     "draws": 22,
+     "uploads": [
+      [
+       512,
+       256,
+       true
+      ],
+      [
+       768,
+       96,
+       true
+      ]
+     ],
+     "origin": 8124.400000002235,
+     "first": 367.9,
+     "sent": 460.2,
+     "failed": false,
+     "end": 788.6
+    },
+    {
+     "from": "recent-click",
+     "page": "letter",
+     "surface": "h-object",
+     "sinceInput": 74.3,
+     "context": 75.9,
+     "programs": 4,
+     "draws": 47,
+     "uploads": [
+      [
+       2436,
+       482,
+       true
+      ],
+      [
+       64,
+       2,
+       true
+      ],
+      [
+       64,
+       2,
+       true
+      ]
+     ],
+     "origin": 15867.5,
+     "first": 236.6,
+     "sent": 328.9,
+     "failed": false,
+     "end": 594.6
+    },
+    {
+     "from": "recent-click",
+     "page": "terrace",
+     "surface": "h-object",
+     "sinceInput": 64.2,
+     "context": 68.1,
+     "programs": 2,
+     "draws": 61,
+     "uploads": [
+      [
+       256,
+       96,
+       true
+      ],
+      [
+       256,
+       96,
+       true
+      ]
+     ],
+     "origin": 21829,
+     "first": 151.8,
+     "sent": 175.5,
+     "failed": false,
+     "end": 290
+    }
+   ]
+  },
+  "2": {
+   "load": [
+    {
+     "label": "river",
+     "run": 0,
+     "started": 57,
+     "webgl": [
+      [
+       424,
+       2392
+      ]
+     ],
+     "long": [
+      [
+       239,
+       69
+      ],
+      [
+       424,
+       1968
+      ],
+      [
+       2434,
+       997
+      ]
+     ],
+     "paints": {
+      "first-paint": 2080,
+      "first-contentful-paint": 2080
+     },
+     "loading": 328,
+     "dcl": 328,
+     "texImage2D": 2494,
+     "bufferData": 2780,
+     "createProgram": 2794,
+     "linkProgram": 2796,
+     "drawElements": 2815,
+     "drawArrays": 3407,
+     "ui": 3431,
+     "mode": "3d",
+     "scene": "river",
+     "twoFrames": 3436,
+     "gpu": 4156,
+     "valid": true,
+     "resources": [
+      [
+       "/walk.css",
+       63,
+       230,
+       136020
+      ],
+      [
+       "/main.js",
+       63,
+       248,
+       143523
+      ],
+      [
+       "/chunk-HDIWKRKT.js",
+       64,
+       129,
+       2970
+      ],
+      [
+       "/chunk-W4SEKZQ2.js",
+       64,
+       126,
+       2518
+      ],
+      [
+       "/chunk-4TVTZTML.js",
+       64,
+       133,
+       5001
+      ],
+      [
+       "/chunk-6F2FFT4T.js",
+       65,
+       131,
+       3472
+      ],
+      [
+       "/chunk-MUJKZLQT.js",
+       65,
+       168,
+       707
+      ],
+      [
+       "/chunk-NUR2VMNG.js",
+       65,
+       176,
+       3189
+      ],
+      [
+       "/chunk-2R5UTYDE.js",
+       65,
+       179,
+       3218
+      ],
+      [
+       "/chunk-GZF2KDSJ.js",
+       65,
+       191,
+       10518
+      ],
+      [
+       "/chunk-7E67DWL2.js",
+       65,
+       211,
+       1055
+      ],
+      [
+       "/chunk-QB7YZOBJ.js",
+       65,
+       226,
+       6330
+      ],
+      [
+       "/chunk-I7UMQKQK.js",
+       65,
+       231,
+       6603
+      ],
+      [
+       "/chunk-5K4DX66I.js",
+       65,
+       235,
+       1007
+      ],
+      [
+       "/chunk-S5YHSEUM.js",
+       65,
+       253,
+       2322
+      ],
+      [
+       "/chunk-WWK3HXWK.js",
+       65,
+       270,
+       3707
+      ],
+      [
+       "/chunk-TXTL2AZS.js",
+       67,
+       274,
+       1189
+      ],
+      [
+       "/chunk-EGIN3T4V.js",
+       67,
+       275,
+       4010
+      ],
+      [
+       "/chunk-M7KUOJTT.js",
+       67,
+       279,
+       5356
+      ],
+      [
+       "/chunk-LMKKV3DF.js",
+       67,
+       294,
+       6548
+      ],
+      [
+       "/chunk-U6ZZEXYB.js",
+       67,
+       301,
+       7067
+      ],
+      [
+       "/seal.svg",
+       67,
+       314,
+       326
+      ],
+      [
+       "/chunk-DAJJEHXS.js",
+       326,
+       397,
+       14863
+      ],
+      [
+       "/chunk-2UESPQNG.js",
+       327,
+       385,
+       8604
+      ],
+      [
+       "/chunk-AGF3KHEG.js",
+       327,
+       750,
+       574994
+      ],
+      [
+       "/chunk-P7DVH33H.js",
+       327,
+       564,
+       152930
+      ],
+      [
+       "/art/boat.bin",
+       328,
+       587,
+       180509
+      ]
+     ],
+     "transfer": 1288556,
+     "nav": 49
+    },
+    {
+     "label": "snow",
+     "run": 0,
+     "started": 60,
+     "webgl": [
+      [
+       393,
+       2252
+      ]
+     ],
+     "long": [
+      [
+       255,
+       57
+      ],
+      [
+       393,
+       1858
+      ],
+      [
+       2334,
+       993
+      ]
+     ],
+     "paints": {
+      "first-paint": 2032,
+      "first-contentful-paint": 2032
+     },
+     "loading": 339,
+     "dcl": 339,
+     "texImage2D": 2383,
+     "bufferData": 2665,
+     "createProgram": 2687,
+     "linkProgram": 2689,
+     "drawElements": 2738,
+     "drawArrays": 3306,
+     "ui": 3327,
+     "mode": "3d",
+     "scene": "snow",
+     "twoFrames": 3333,
+     "gpu": 3766,
+     "valid": true,
+     "resources": [
+      [
+       "/walk.css",
+       63,
+       247,
+       136020
+      ],
+      [
+       "/main.js",
+       66,
+       248,
+       143523
+      ],
+      [
+       "/chunk-HDIWKRKT.js",
+       67,
+       124,
+       2970
+      ],
+      [
+       "/chunk-W4SEKZQ2.js",
+       67,
+       122,
+       2518
+      ],
+      [
+       "/chunk-6F2FFT4T.js",
+       67,
+       125,
+       3472
+      ],
+      [
+       "/chunk-4TVTZTML.js",
+       67,
+       127,
+       5001
+      ],
+      [
+       "/chunk-MUJKZLQT.js",
+       68,
+       163,
+       707
+      ],
+      [
+       "/chunk-NUR2VMNG.js",
+       68,
+       171,
+       3189
+      ],
+      [
+       "/chunk-2R5UTYDE.js",
+       68,
+       173,
+       3218
+      ],
+      [
+       "/chunk-GZF2KDSJ.js",
+       68,
+       184,
+       10518
+      ],
+      [
+       "/chunk-7E67DWL2.js",
+       68,
+       206,
+       1055
+      ],
+      [
+       "/chunk-QB7YZOBJ.js",
+       68,
+       222,
+       6330
+      ],
+      [
+       "/chunk-I7UMQKQK.js",
+       68,
+       226,
+       6603
+      ],
+      [
+       "/chunk-5K4DX66I.js",
+       68,
+       231,
+       1007
+      ],
+      [
+       "/chunk-S5YHSEUM.js",
+       68,
+       253,
+       2322
+      ],
+      [
+       "/chunk-WWK3HXWK.js",
+       68,
+       266,
+       3707
+      ],
+      [
+       "/chunk-TXTL2AZS.js",
+       68,
+       272,
+       1189
+      ],
+      [
+       "/chunk-EGIN3T4V.js",
+       68,
+       278,
+       4010
+      ],
+      [
+       "/chunk-M7KUOJTT.js",
+       68,
+       294,
+       5356
+      ],
+      [
+       "/chunk-LMKKV3DF.js",
+       68,
+       294,
+       6548
+      ],
+      [
+       "/seal.svg",
+       68,
+       309,
+       326
+      ],
+      [
+       "/chunk-U6ZZEXYB.js",
+       68,
+       297,
+       7067
+      ],
+      [
+       "/chunk-DAJJEHXS.js",
+       335,
+       403,
+       14863
+      ],
+      [
+       "/chunk-2UESPQNG.js",
+       336,
+       394,
+       8604
+      ],
+      [
+       "/chunk-AGF3KHEG.js",
+       336,
+       728,
+       574994
+      ],
+      [
+       "/chunk-P7DVH33H.js",
+       336,
+       552,
+       152930
+      ],
+      [
+       "/art/bay.bin",
+       338,
+       513,
+       103613
+      ]
+     ],
+     "transfer": 1211660,
+     "nav": 49
+    },
+    {
+     "label": "map",
+     "run": 0,
+     "started": 64,
+     "webgl": [],
+     "long": [
+      [
+       259,
+       58
+      ]
+     ],
+     "paints": {},
+     "ui": 355,
+     "mode": "map",
+     "scene": "river",
+     "dcl": 356,
+     "twoFrames": 445,
+     "resources": [
+      [
+       "/walk.css",
+       71,
+       251,
+       136020
+      ],
+      [
+       "/main.js",
+       73,
+       255,
+       143523
+      ],
+      [
+       "/chunk-HDIWKRKT.js",
+       73,
+       122,
+       2970
+      ],
+      [
+       "/chunk-W4SEKZQ2.js",
+       73,
+       126,
+       2518
+      ],
+      [
+       "/chunk-6F2FFT4T.js",
+       73,
+       131,
+       3472
+      ],
+      [
+       "/chunk-4TVTZTML.js",
+       73,
+       133,
+       5001
+      ],
+      [
+       "/chunk-MUJKZLQT.js",
+       73,
+       165,
+       707
+      ],
+      [
+       "/chunk-NUR2VMNG.js",
+       73,
+       172,
+       3189
+      ],
+      [
+       "/chunk-2R5UTYDE.js",
+       73,
+       177,
+       3218
+      ],
+      [
+       "/chunk-GZF2KDSJ.js",
+       73,
+       190,
+       10518
+      ],
+      [
+       "/chunk-7E67DWL2.js",
+       73,
+       207,
+       1055
+      ],
+      [
+       "/chunk-QB7YZOBJ.js",
+       74,
+       224,
+       6330
+      ],
+      [
+       "/chunk-I7UMQKQK.js",
+       74,
+       228,
+       6603
+      ],
+      [
+       "/chunk-5K4DX66I.js",
+       74,
+       231,
+       1007
+      ],
+      [
+       "/chunk-S5YHSEUM.js",
+       74,
+       251,
+       2322
+      ],
+      [
+       "/chunk-WWK3HXWK.js",
+       74,
+       268,
+       3707
+      ],
+      [
+       "/chunk-TXTL2AZS.js",
+       74,
+       271,
+       1189
+      ],
+      [
+       "/chunk-EGIN3T4V.js",
+       74,
+       275,
+       4010
+      ],
+      [
+       "/chunk-M7KUOJTT.js",
+       74,
+       298,
+       5356
+      ],
+      [
+       "/seal.svg",
+       74,
+       311,
+       326
+      ],
+      [
+       "/chunk-LMKKV3DF.js",
+       74,
+       300,
+       6548
+      ],
+      [
+       "/chunk-U6ZZEXYB.js",
+       74,
+       302,
+       7067
+      ],
+      [
+       "/art/arch.webp",
+       343,
+       477,
+       203944
+      ]
+     ],
+     "transfer": 560600,
+     "nav": 49
+    }
+   ],
+   "practice": [
+    {
+     "from": "recent-click",
+     "page": "tea",
+     "surface": "artifact",
+     "sinceInput": 32.4,
+     "context": 133,
+     "programs": 7,
+     "draws": 51,
+     "uploads": [
+      [
+       512,
+       256,
+       true
+      ],
+      [
+       768,
+       96,
+       true
+      ]
+     ],
+     "origin": 7603.199999999255,
+     "first": 253.9,
+     "sent": 417.5,
+     "failed": false,
+     "end": 832.3
+    },
+    {
+     "from": "recent-click",
+     "page": "tea",
+     "surface": "artifact",
+     "sinceInput": 44.4,
+     "context": 70.1,
+     "programs": 7,
+     "draws": 51,
+     "uploads": [
+      [
+       512,
+       256,
+       true
+      ],
+      [
+       768,
+       96,
+       true
+      ]
+     ],
+     "origin": 11682.300000000745,
+     "first": 250.7,
+     "sent": 376.3,
+     "failed": false,
+     "end": 714.1
+    },
+    {
+     "from": "recent-click",
+     "page": "tea",
+     "surface": "artifact",
+     "sinceInput": 36.4,
+     "context": 138.8,
+     "programs": 7,
+     "draws": 51,
+     "uploads": [
+      [
+       512,
+       256,
+       true
+      ],
+      [
+       768,
+       96,
+       true
+      ]
+     ],
+     "origin": 2876.300000000745,
+     "first": 238.1,
+     "sent": 354,
+     "failed": true,
+     "end": 716.5
+    },
+    {
+     "from": "recent-click",
+     "page": "drum",
+     "surface": "artifact",
+     "sinceInput": 31.3,
+     "context": 86.4,
+     "programs": 4,
+     "draws": 22,
+     "uploads": [
+      [
+       512,
+       256,
+       true
+      ],
+      [
+       768,
+       96,
+       true
+      ]
+     ],
+     "origin": 6634.800000000745,
+     "first": 181.5,
+     "sent": 256.9,
+     "failed": false,
+     "end": 578.5
+    },
+    {
+     "from": "recent-click",
+     "page": "drum",
+     "surface": "artifact",
+     "sinceInput": 69.9,
+     "context": 85.2,
+     "programs": 4,
+     "draws": 22,
+     "uploads": [
+      [
+       512,
+       256,
+       true
+      ],
+      [
+       768,
+       96,
+       true
+      ]
+     ],
+     "origin": 9110,
+     "first": 203,
+     "sent": 278.3,
+     "failed": false,
+     "end": 603.1
+    },
+    {
+     "from": "recent-click",
+     "page": "drum",
+     "surface": "artifact",
+     "sinceInput": 41.2,
+     "context": 63.1,
+     "programs": 4,
+     "draws": 22,
+     "uploads": [
+      [
+       512,
+       256,
+       true
+      ],
+      [
+       768,
+       96,
+       true
+      ]
+     ],
+     "origin": 3353.60000000149,
+     "first": 163.9,
+     "sent": 237.3,
+     "failed": true,
+     "end": 569.3
+    }
+   ],
+   "poetry": [
+    {
+     "from": "recent-click",
+     "page": "catkin",
+     "surface": "",
+     "sinceInput": 45.9,
+     "context": 64.3,
+     "programs": 3,
+     "draws": 5,
+     "uploads": [
+      [
+       128,
+       128,
+       true
+      ]
+     ],
+     "origin": 7898.89999999851,
+     "first": 204.6,
+     "sent": 222.4,
+     "failed": false,
+     "end": 346.4
+    },
+    {
+     "from": "recent-click",
+     "page": "catkin",
+     "surface": "",
+     "sinceInput": 32.4,
+     "context": 61.1,
+     "programs": 3,
+     "draws": 5,
+     "uploads": [
+      [
+       128,
+       128,
+       true
+      ]
+     ],
+     "origin": 3154.900000002235,
+     "first": 137.6,
+     "sent": 154.7,
+     "failed": false,
+     "end": 264.9
+    }
+   ],
+   "family": [
+    {
+     "from": "recent-click",
+     "page": "tea",
+     "surface": "h-object",
+     "sinceInput": 97.8,
+     "context": 111.1,
+     "programs": 3,
+     "draws": 98,
+     "uploads": [
+      [
+       1024,
+       512,
+       true
+      ],
+      [
+       638,
+       208,
+       true
+      ],
+      [
+       378,
+       540,
+       true
+      ],
+      [
+       378,
+       540,
+       true
+      ],
+      [
+       378,
+       540,
+       true
+      ],
+      [
+       128,
+       128,
+       true
+      ]
+     ],
+     "origin": 8239.70000000298,
+     "first": 358.8,
+     "sent": 407.1,
+     "failed": false,
+     "end": 671.7
+    },
+    {
+     "from": "recent-click",
+     "page": "letter",
+     "surface": "h-object",
+     "sinceInput": 88.9,
+     "context": 137.6,
+     "programs": 3,
+     "draws": 23,
+     "uploads": [
+      [
+       1024,
+       512,
+       true
+      ],
+      [
+       230,
+       426,
+       true
+      ],
+      [
+       328,
+       145,
+       true
+      ],
+      [
+       328,
+       145,
+       true
+      ],
+      [
+       328,
+       145,
+       true
+      ],
+      [
+       230,
+       426,
+       true
+      ],
+      [
+       328,
+       145,
+       true
+      ],
+      [
+       328,
+       145,
+       true
+      ],
+      [
+       328,
+       145,
+       true
+      ],
+      [
+       128,
+       128,
+       true
+      ]
+     ],
+     "origin": 15924.400000002235,
+     "first": 294.4,
+     "sent": 349.4,
+     "failed": false,
+     "end": 561.7
+    },
+    {
+     "from": "recent-click",
+     "page": "terrace",
+     "surface": "h-object",
+     "sinceInput": 69.8,
+     "context": 18.6,
+     "programs": 4,
+     "draws": 16,
+     "uploads": [
+      [
+       1024,
+       512,
+       true
+      ],
+      [
+       378,
+       540,
+       true
+      ],
+      [
+       378,
+       540,
+       true
+      ],
+      [
+       378,
+       540,
+       true
+      ],
+      [
+       128,
+       128,
+       true
+      ]
+     ],
+     "origin": 21937.300000000745,
+     "first": 157.9,
+     "sent": 230.4,
+     "failed": false,
+     "end": 440.9
+    }
+   ],
+   "history": [
+    {
+     "from": "recent-click",
+     "page": "drum",
+     "surface": "h-object",
+     "sinceInput": 138.1,
+     "context": 15.8,
+     "programs": 4,
+     "draws": 22,
+     "uploads": [
+      [
+       512,
+       256,
+       true
+      ],
+      [
+       768,
+       96,
+       true
+      ]
+     ],
+     "origin": 8094.5,
+     "first": 225.6,
+     "sent": 303.6,
+     "failed": false,
+     "end": 711.5
+    },
+    {
+     "from": "recent-click",
+     "page": "letter",
+     "surface": "h-object",
+     "sinceInput": 52.6,
+     "context": 78.7,
+     "programs": 4,
+     "draws": 47,
+     "uploads": [
+      [
+       2436,
+       482,
+       true
+      ],
+      [
+       64,
+       2,
+       true
+      ],
+      [
+       64,
+       2,
+       true
+      ]
+     ],
+     "origin": 15828.800000000745,
+     "first": 220.4,
+     "sent": 358.8,
+     "failed": false,
+     "end": 592.7
+    },
+    {
+     "from": "recent-click",
+     "page": "terrace",
+     "surface": "h-object",
+     "sinceInput": 94.9,
+     "context": 69.1,
+     "programs": 2,
+     "draws": 61,
+     "uploads": [
+      [
+       256,
+       96,
+       true
+      ],
+      [
+       256,
+       96,
+       true
+      ]
+     ],
+     "origin": 21766,
+     "first": 185.8,
+     "sent": 211.4,
+     "failed": false,
+     "end": 327.6
+    }
+   ]
+  },
+  "3": {
+   "load": [
+    {
+     "label": "river",
+     "run": 0,
+     "started": 63,
+     "webgl": [
+      [
+       396,
+       2156
+      ]
+     ],
+     "long": [
+      [
+       265,
+       58
+      ],
+      [
+       396,
+       1760
+      ],
+      [
+       2362,
+       1053
+      ]
+     ],
+     "paints": {
+      "first-paint": 2140,
+      "first-contentful-paint": 2140
+     },
+     "loading": 364,
+     "dcl": 364,
+     "texImage2D": 2428,
+     "bufferData": 2699,
+     "createProgram": 2715,
+     "linkProgram": 2717,
+     "drawElements": 2730,
+     "drawArrays": 3393,
+     "ui": 3415,
+     "mode": "3d",
+     "scene": "river",
+     "twoFrames": 3421,
+     "gpu": 4261,
+     "valid": true,
+     "resources": [
+      [
+       "/walk.css",
+       78,
+       259,
+       136020
+      ],
+      [
+       "/main.js",
+       79,
+       263,
+       143523
+      ],
+      [
+       "/chunk-HDIWKRKT.js",
+       79,
+       129,
+       2970
+      ],
+      [
+       "/chunk-W4SEKZQ2.js",
+       79,
+       130,
+       2518
+      ],
+      [
+       "/chunk-4TVTZTML.js",
+       80,
+       136,
+       5001
+      ],
+      [
+       "/chunk-6F2FFT4T.js",
+       83,
+       134,
+       3472
+      ],
+      [
+       "/chunk-MUJKZLQT.js",
+       83,
+       172,
+       707
+      ],
+      [
+       "/chunk-NUR2VMNG.js",
+       83,
+       177,
+       3189
+      ],
+      [
+       "/chunk-2R5UTYDE.js",
+       84,
+       180,
+       3218
+      ],
+      [
+       "/chunk-GZF2KDSJ.js",
+       84,
+       193,
+       10518
+      ],
+      [
+       "/chunk-7E67DWL2.js",
+       86,
+       214,
+       1055
+      ],
+      [
+       "/chunk-QB7YZOBJ.js",
+       86,
+       228,
+       6330
+      ],
+      [
+       "/chunk-I7UMQKQK.js",
+       87,
+       232,
+       6603
+      ],
+      [
+       "/chunk-5K4DX66I.js",
+       88,
+       236,
+       1007
+      ],
+      [
+       "/chunk-S5YHSEUM.js",
+       88,
+       258,
+       2322
+      ],
+      [
+       "/chunk-WWK3HXWK.js",
+       88,
+       271,
+       3707
+      ],
+      [
+       "/chunk-TXTL2AZS.js",
+       88,
+       276,
+       1189
+      ],
+      [
+       "/chunk-EGIN3T4V.js",
+       88,
+       280,
+       4010
+      ],
+      [
+       "/chunk-M7KUOJTT.js",
+       88,
+       304,
+       5356
+      ],
+      [
+       "/chunk-LMKKV3DF.js",
+       88,
+       307,
+       6548
+      ],
+      [
+       "/chunk-U6ZZEXYB.js",
+       88,
+       309,
+       7067
+      ],
+      [
+       "/seal.svg",
+       88,
+       315,
+       326
+      ],
+      [
+       "/chunk-DAJJEHXS.js",
+       361,
+       431,
+       14863
+      ],
+      [
+       "/chunk-2UESPQNG.js",
+       361,
+       420,
+       8604
+      ],
+      [
+       "/chunk-AGF3KHEG.js",
+       362,
+       784,
+       574994
+      ],
+      [
+       "/chunk-P2P45PGL.js",
+       362,
+       597,
+       152882
+      ],
+      [
+       "/art/boat.bin",
+       364,
+       625,
+       180509
+      ]
+     ],
+     "transfer": 1288508,
+     "nav": 52
+    },
+    {
+     "label": "snow",
+     "run": 0,
+     "started": 63,
+     "webgl": [
+      [
+       416,
+       1922
+      ]
+     ],
+     "long": [
+      [
+       327,
+       68
+      ],
+      [
+       416,
+       1506
+      ],
+      [
+       2126,
+       1241
+      ]
+     ],
+     "paints": {
+      "first-paint": 1908,
+      "first-contentful-paint": 1908
+     },
+     "loading": 390,
+     "dcl": 390,
+     "texImage2D": 2183,
+     "bufferData": 2566,
+     "createProgram": 2581,
+     "linkProgram": 2583,
+     "drawElements": 2601,
+     "drawArrays": 3340,
+     "ui": 3368,
+     "mode": "3d",
+     "scene": "snow",
+     "twoFrames": 3373,
+     "gpu": 3767,
+     "valid": true,
+     "resources": [
+      [
+       "/walk.css",
+       67,
+       238,
+       136020
+      ],
+      [
+       "/main.js",
+       67,
+       265,
+       143523
+      ],
+      [
+       "/chunk-W4SEKZQ2.js",
+       68,
+       135,
+       2518
+      ],
+      [
+       "/chunk-HDIWKRKT.js",
+       68,
+       138,
+       2970
+      ],
+      [
+       "/chunk-4TVTZTML.js",
+       68,
+       141,
+       5001
+      ],
+      [
+       "/chunk-6F2FFT4T.js",
+       70,
+       141,
+       3472
+      ],
+      [
+       "/chunk-MUJKZLQT.js",
+       70,
+       203,
+       707
+      ],
+      [
+       "/chunk-NUR2VMNG.js",
+       70,
+       205,
+       3189
+      ],
+      [
+       "/chunk-2R5UTYDE.js",
+       70,
+       222,
+       3218
+      ],
+      [
+       "/chunk-GZF2KDSJ.js",
+       70,
+       223,
+       10518
+      ],
+      [
+       "/chunk-7E67DWL2.js",
+       70,
+       245,
+       1055
+      ],
+      [
+       "/chunk-QB7YZOBJ.js",
+       70,
+       270,
+       6330
+      ],
+      [
+       "/chunk-I7UMQKQK.js",
+       70,
+       270,
+       6603
+      ],
+      [
+       "/chunk-5K4DX66I.js",
+       70,
+       267,
+       1007
+      ],
+      [
+       "/chunk-S5YHSEUM.js",
+       71,
+       280,
+       2322
+      ],
+      [
+       "/chunk-WWK3HXWK.js",
+       71,
+       288,
+       3707
+      ],
+      [
+       "/chunk-TXTL2AZS.js",
+       71,
+       307,
+       1189
+      ],
+      [
+       "/chunk-EGIN3T4V.js",
+       71,
+       309,
+       4010
+      ],
+      [
+       "/chunk-M7KUOJTT.js",
+       71,
+       315,
+       5356
+      ],
+      [
+       "/chunk-LMKKV3DF.js",
+       71,
+       316,
+       6548
+      ],
+      [
+       "/chunk-U6ZZEXYB.js",
+       73,
+       325,
+       7067
+      ],
+      [
+       "/seal.svg",
+       73,
+       331,
+       326
+      ],
+      [
+       "/chunk-DAJJEHXS.js",
+       387,
+       452,
+       14863
+      ],
+      [
+       "/chunk-2UESPQNG.js",
+       387,
+       439,
+       8604
+      ],
+      [
+       "/chunk-AGF3KHEG.js",
+       389,
+       775,
+       574994
+      ],
+      [
+       "/chunk-P2P45PGL.js",
+       389,
+       605,
+       152882
+      ],
+      [
+       "/art/bay.bin",
+       390,
+       566,
+       103613
+      ]
+     ],
+     "transfer": 1211612,
+     "nav": 51
+    },
+    {
+     "label": "map",
+     "run": 0,
+     "started": 62,
+     "webgl": [],
+     "long": [
+      [
+       241,
+       53
+      ]
+     ],
+     "paints": {},
+     "ui": 345,
+     "mode": "map",
+     "scene": "river",
+     "dcl": 345,
+     "twoFrames": 380,
+     "resources": [
+      [
+       "/walk.css",
+       66,
+       237,
+       136020
+      ],
+      [
+       "/chunk-HDIWKRKT.js",
+       67,
+       131,
+       2970
+      ],
+      [
+       "/main.js",
+       67,
+       251,
+       143523
+      ],
+      [
+       "/chunk-W4SEKZQ2.js",
+       67,
+       128,
+       2518
+      ],
+      [
+       "/chunk-6F2FFT4T.js",
+       67,
+       132,
+       3472
+      ],
+      [
+       "/chunk-4TVTZTML.js",
+       67,
+       134,
+       5001
+      ],
+      [
+       "/chunk-MUJKZLQT.js",
+       67,
+       171,
+       707
+      ],
+      [
+       "/chunk-NUR2VMNG.js",
+       67,
+       178,
+       3189
+      ],
+      [
+       "/chunk-2R5UTYDE.js",
+       67,
+       180,
+       3218
+      ],
+      [
+       "/chunk-GZF2KDSJ.js",
+       67,
+       191,
+       10518
+      ],
+      [
+       "/chunk-7E67DWL2.js",
+       67,
+       214,
+       1055
+      ],
+      [
+       "/chunk-QB7YZOBJ.js",
+       67,
+       229,
+       6330
+      ],
+      [
+       "/chunk-I7UMQKQK.js",
+       67,
+       231,
+       6603
+      ],
+      [
+       "/chunk-5K4DX66I.js",
+       67,
+       233,
+       1007
+      ],
+      [
+       "/chunk-S5YHSEUM.js",
+       67,
+       257,
+       2322
+      ],
+      [
+       "/chunk-WWK3HXWK.js",
+       67,
+       273,
+       3707
+      ],
+      [
+       "/chunk-TXTL2AZS.js",
+       67,
+       272,
+       1189
+      ],
+      [
+       "/chunk-EGIN3T4V.js",
+       68,
+       275,
+       4010
+      ],
+      [
+       "/chunk-M7KUOJTT.js",
+       68,
+       284,
+       5356
+      ],
+      [
+       "/chunk-LMKKV3DF.js",
+       68,
+       301,
+       6548
+      ],
+      [
+       "/chunk-U6ZZEXYB.js",
+       68,
+       305,
+       7067
+      ],
+      [
+       "/seal.svg",
+       68,
+       317,
+       326
+      ]
+     ],
+     "transfer": 356656,
+     "nav": 47
+    }
+   ],
+   "practice": [
+    {
+     "from": "recent-click",
+     "page": "tea",
+     "surface": "artifact",
+     "sinceInput": 32.7,
+     "context": 109.4,
+     "programs": 7,
+     "draws": 51,
+     "uploads": [
+      [
+       512,
+       256,
+       false
+      ],
+      [
+       768,
+       96,
+       false
+      ]
+     ],
+     "origin": 7812.5,
+     "first": 299,
+     "sent": 437.2,
+     "failed": false,
+     "end": 826.7
+    },
+    {
+     "from": "recent-click",
+     "page": "tea",
+     "surface": "artifact",
+     "sinceInput": 44,
+     "context": 81.8,
+     "programs": 7,
+     "draws": 51,
+     "uploads": [
+      [
+       512,
+       256,
+       false
+      ],
+      [
+       768,
+       96,
+       false
+      ]
+     ],
+     "origin": 12004.89999999851,
+     "first": 219.4,
+     "sent": 390,
+     "failed": false,
+     "end": 700.5
+    },
+    {
+     "from": "recent-click",
+     "page": "tea",
+     "surface": "artifact",
+     "sinceInput": 42.7,
+     "context": 80,
+     "programs": 7,
+     "draws": 51,
+     "uploads": [
+      [
+       512,
+       256,
+       false
+      ],
+      [
+       768,
+       96,
+       false
+      ]
+     ],
+     "origin": 2794.5,
+     "first": 181.3,
+     "sent": 367.8,
+     "failed": true,
+     "end": 629.2
+    },
+    {
+     "from": "recent-click",
+     "page": "drum",
+     "surface": "artifact",
+     "sinceInput": 31.9,
+     "context": 78,
+     "programs": 4,
+     "draws": 22,
+     "uploads": [
+      [
+       512,
+       256,
+       false
+      ],
+      [
+       768,
+       96,
+       false
+      ]
+     ],
+     "origin": 5952.70000000298,
+     "first": 175.2,
+     "sent": 253.2,
+     "failed": false,
+     "end": 588.8
+    },
+    {
+     "from": "recent-click",
+     "page": "drum",
+     "surface": "artifact",
+     "sinceInput": 303.6,
+     "context": 71.1,
+     "programs": 4,
+     "draws": 22,
+     "uploads": [
+      [
+       512,
+       256,
+       false
+      ],
+      [
+       768,
+       96,
+       false
+      ]
+     ],
+     "origin": 8485.900000002235,
+     "first": 422.4,
+     "sent": 495,
+     "failed": false,
+     "end": 837
+    },
+    {
+     "from": "recent-click",
+     "page": "drum",
+     "surface": "artifact",
+     "sinceInput": 64.7,
+     "context": 70.7,
+     "programs": 4,
+     "draws": 22,
+     "uploads": [
+      [
+       512,
+       256,
+       false
+      ],
+      [
+       768,
+       96,
+       false
+      ]
+     ],
+     "origin": 2321.699999999255,
+     "first": 190.9,
+     "sent": 278.1,
+     "failed": true,
+     "end": 618.6
+    }
+   ],
+   "poetry": [
+    {
+     "from": "recent-click",
+     "page": "catkin",
+     "surface": "",
+     "sinceInput": 46.4,
+     "context": 59.9,
+     "programs": 3,
+     "draws": 5,
+     "uploads": [
+      [
+       128,
+       128,
+       false
+      ]
+     ],
+     "origin": 7863.60000000149,
+     "first": 203.8,
+     "sent": 231.8,
+     "failed": false,
+     "end": 380.6
+    },
+    {
+     "from": "recent-click",
+     "page": "catkin",
+     "surface": "",
+     "sinceInput": 71.3,
+     "context": 47.1,
+     "programs": 3,
+     "draws": 5,
+     "uploads": [
+      [
+       128,
+       128,
+       false
+      ]
+     ],
+     "origin": 3198.400000002235,
+     "first": 178.7,
+     "sent": 208.2,
+     "failed": false,
+     "end": 336
+    }
+   ],
+   "family": [
+    {
+     "from": "recent-click",
+     "page": "tea",
+     "surface": "h-object",
+     "sinceInput": 61.3,
+     "context": 107.3,
+     "programs": 3,
+     "draws": 98,
+     "uploads": [
+      [
+       1024,
+       512,
+       false
+      ],
+      [
+       638,
+       208,
+       false
+      ],
+      [
+       378,
+       540,
+       false
+      ],
+      [
+       378,
+       540,
+       false
+      ],
+      [
+       378,
+       540,
+       false
+      ],
+      [
+       128,
+       128,
+       false
+      ]
+     ],
+     "origin": 8365.400000002235,
+     "first": 232.5,
+     "sent": 348.5,
+     "failed": false,
+     "end": 1348.2
+    },
+    {
+     "from": "recent-click",
+     "page": "letter",
+     "surface": "h-object",
+     "sinceInput": 74.9,
+     "context": 104.8,
+     "programs": 3,
+     "draws": 23,
+     "uploads": [
+      [
+       1024,
+       512,
+       false
+      ],
+      [
+       230,
+       426,
+       false
+      ],
+      [
+       328,
+       145,
+       false
+      ],
+      [
+       328,
+       145,
+       false
+      ],
+      [
+       328,
+       145,
+       false
+      ],
+      [
+       230,
+       426,
+       false
+      ],
+      [
+       328,
+       145,
+       false
+      ],
+      [
+       328,
+       145,
+       false
+      ],
+      [
+       328,
+       145,
+       false
+      ],
+      [
+       128,
+       128,
+       false
+      ]
+     ],
+     "origin": 16884.60000000149,
+     "first": 214.4,
+     "sent": 309.7,
+     "failed": false,
+     "end": 853.6
+    },
+    {
+     "from": "recent-click",
+     "page": "terrace",
+     "surface": "h-object",
+     "sinceInput": 71.1,
+     "context": 13.3,
+     "programs": 4,
+     "draws": 16,
+     "uploads": [
+      [
+       1024,
+       512,
+       false
+      ],
+      [
+       378,
+       540,
+       false
+      ],
+      [
+       378,
+       540,
+       false
+      ],
+      [
+       378,
+       540,
+       false
+      ],
+      [
+       128,
+       128,
+       false
+      ]
+     ],
+     "origin": 23156.5,
+     "first": 120.7,
+     "sent": 258.8,
+     "failed": false,
+     "end": 1023.2
+    }
+   ],
+   "history": [
+    {
+     "from": "recent-click",
+     "page": "drum",
+     "surface": "h-object",
+     "sinceInput": 76.2,
+     "context": 151.2,
+     "programs": 4,
+     "draws": 22,
+     "uploads": [
+      [
+       512,
+       256,
+       false
+      ],
+      [
+       768,
+       96,
+       false
+      ]
+     ],
+     "origin": 8470.099999997765,
+     "first": 342.4,
+     "sent": 414.8,
+     "failed": false,
+     "end": 819.6
+    },
+    {
+     "from": "recent-click",
+     "page": "letter",
+     "surface": "h-object",
+     "sinceInput": 75.1,
+     "context": 115.5,
+     "programs": 4,
+     "draws": 47,
+     "uploads": [
+      [
+       2436,
+       482,
+       false
+      ],
+      [
+       64,
+       2,
+       false
+      ],
+      [
+       64,
+       2,
+       false
+      ]
+     ],
+     "origin": 16314.39999999851,
+     "first": 308.5,
+     "sent": 416,
+     "failed": false,
+     "end": 1538.1
+    },
+    {
+     "from": "recent-click",
+     "page": "terrace",
+     "surface": "h-object",
+     "sinceInput": 86.4,
+     "context": 69.7,
+     "programs": 2,
+     "draws": 61,
+     "uploads": [
+      [
+       256,
+       96,
+       false
+      ],
+      [
+       256,
+       96,
+       false
+      ]
+     ],
+     "origin": 23148.099999997765,
+     "first": 181.6,
+     "sent": 207.7,
+     "failed": false,
+     "end": 364.1
+    }
+   ]
+  }
+ }
+}

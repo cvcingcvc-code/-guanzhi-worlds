@@ -26,7 +26,9 @@ function finish(color:number,roughness=.76,metalness=0){
 function inscription(){
   const c=document.createElement('canvas'),w=812,h=482
   c.width=w*3;c.height=h
-  const ctx=c.getContext('2d')!,rnd=seeded(2149)
+  // One large sheet with 57,000 paper fibres and three passages.
+  // Request a read-friendly backing before uploading this canvas to GL.
+  const ctx=c.getContext('2d',{willReadFrequently:true})!,rnd=seeded(2149)
   const serif='"Noto Serif CJK SC","Songti SC",serif'
   for(let i=0;i<3;i++){
     ctx.save();ctx.translate(i*w,0)

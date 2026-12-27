@@ -79,3 +79,12 @@
 |[恢复液面反射强度](../evidence/walk/124-corrected.jpg)|保留釉面反光、木纹和泡沫，降低液面掠射反光|
 
 在 web 目录对三种独立构建运行 `PLATE=1 SIZES="1280x800 844x390 360x740" npm run share-tea:walk`。以未再压缩的器物区 PNG 对读，各状态和尺寸共 [13 组](../evidence/walk/124-images.json)。上图初稿相对旧版每通道平均绝对差为 2.666 / 255，校正后 0.653。任一通道相差超过 32 的像素由 5276 减至 14。仍有纹理抗锯齿与光照差异，不要求像素完全一致。另查[空盏](../evidence/walk/124-open.jpg)、[过客](../evidence/walk/124-guest.jpg)、[窄横屏](../evidence/walk/124-low.jpg)，动态下复走倒茶、收勺和奉茶。
+
+## 第 125 轮 · 让书页及时出现
+
+| 现场操作 | 旧绘制路径 | 保留的改法 |
+|---|---|---|
+| 抬起书匣的盖子 | [改前](../evidence/walk/125-box-a.jpg) | [改后](../evidence/walk/125-box-b.jpg) |
+| 展开缇萦的一段话 | [改前](../evidence/walk/125-letter-a.jpg) | [改后](../evidence/walk/125-letter-b.jpg) |
+
+逐页看书封金边、字向、纸纤维和抽屉暗部。继续转动[交换书目](../evidence/walk/125-cards.jpg)、[调换题签](../evidence/walk/125-title.jpg)，再到[大屏展卷](../evidence/walk/125-wide.jpg)。原先的章刻、印迹、观察角度和转动方式都保留。这里的目标是少等，图像质量由并列图复核，不承诺各后端像素相同。扫过的 11 档中，[568 横屏书匣](../evidence/walk/125-short.jpg)和[书卷](../evidence/walk/125-short2.jpg)初看只露出标题，能滚到内容但提示不够，需改善。

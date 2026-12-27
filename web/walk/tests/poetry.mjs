@@ -14,6 +14,7 @@ try{
   const mobile=process.env.MOBILE!=='0'
   const [width,height]=sizes[0].split('x').map(Number)
   const page=await browser.newPage({viewport:{width,height},isMobile:mobile,hasTouch:mobile,reducedMotion:process.env.MOTION?'no-preference':'reduce'})
+  if(process.env.PANELS==='1')await (await import('./panel-clock.mjs')).profilePanels(page,out)
   const errors=diagnostics(page),press=s=>mobile?page.tap(s):page.click(s)
   const wait=s=>page.waitForSelector(s)
   const wind=k=>press('[data-wind='+k+']')

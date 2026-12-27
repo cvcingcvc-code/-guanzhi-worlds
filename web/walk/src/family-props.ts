@@ -31,7 +31,8 @@ function knob(root:Group,m:Material,r:number,h:number,x:number,y:number,z:number
 function card(w:number,h:number,paint:(ctx:CanvasRenderingContext2D)=>void){
   const c=document.createElement('canvas')
   c.width=w;c.height=h
-  const ctx=c.getContext('2d')!
+  // Drawn once, then uploaded as a texture. No on-screen 2D animation.
+  const ctx=c.getContext('2d',{willReadFrequently:true})!
   paint(ctx)
   const map=new CanvasTexture(c)
   map.colorSpace=SRGBColorSpace
