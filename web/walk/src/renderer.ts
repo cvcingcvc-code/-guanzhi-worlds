@@ -3,6 +3,8 @@ import {
   Material,Mesh,MeshBasicMaterial,PerspectiveCamera,PlaneGeometry,Points,Raycaster,
   Scene,Sprite,SpriteMaterial,SRGBColorSpace,Texture,Vector2,Vector3,WebGLRenderer,WebGLRenderTarget
 } from 'three'
+import {counterLight} from './counter-light'
+import {teaKeeper} from './tea-keeper'
 import {egret} from './egret'
 import type {listeningLens} from './echo-lens'
 import type {Ripple} from './echo-bank'
@@ -183,6 +185,9 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
     const char=traveller(sun.surface),flakes=weather()
     const resident=neighbour(sun.surface,land)
     stage.add(resident.group)
+    const keeper=river?teaKeeper(counterLight(sun.uniforms)):undefined
+    delete canvas.dataset.keeper
+    if(keeper)stage.add(keeper.group)
     const wader=river?egret(sun.surface):undefined
     delete canvas.dataset.egret
     if(wader)stage.add(wader.group)
@@ -409,7 +414,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
         const reach=(follow+(framingDistance-follow)*frameBlend)/push
         const fwdX=Math.sin(yaw),fwdZ=-Math.cos(yaw)
         const dx=-fwdX*Math.cos(pitch),dy=Math.sin(pitch),dz=-fwdZ*Math.cos(pitch)
-        const shoulder=(gate?(portrait?.61:.92):portrait?tea?.39:.49:tea?.55:.65)*frameBlend+(portrait?.52:.65)*trailBlend
+        const shoulder=(gate?(portrait?.61:.92):portrait?.49:tea?.74:.65)*frameBlend+(portrait?.52:.65)*trailBlend
         tgt.set(w.x+shoulder*Math.cos(yaw),w.y+(winter?1.611:1.488)+(bell?.13:-.12)*frameBlend,w.z+shoulder*Math.sin(yaw))
         let clear=kit.safeReach(tgt,dx,dy,dz,reach)
         for(let t=.15;t<=clear;t+=.12){
@@ -442,6 +447,10 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       settling=settling||scale0!==lensScale||targetScale!==lensScale
       camera.updateMatrixWorld()
       resident.show(camera,w,!visit)
+      if(keeper){
+        const label=keeper.show(camera,w,!visit&&!v,dt,reduced.matches).pose
+        if(canvas.dataset.keeper!==label)canvas.dataset.keeper=label
+      }
       if(wader){
         wader.show(camera,v||w,!!v,0,reduced.matches)
         const label=wader.bird.flying?'air':wader.bird.post?'east':'west'
@@ -667,12 +676,12 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
     // Only decorative animation may wait. A zoom, a view change, steering
     // and the resting redraw at full resolution bypass the idle delay.
     function ambientDue(ms:number,elapsed:number){
-      if(settling||wader&&(wader.bird.flying||canvas.dataset.egret==='air'))return true
+      if(settling||keeper?.serving||wader&&(wader.bird.flying||canvas.dataset.egret==='air'))return true
       if(!restored&&ratio<1)return elapsed>50
       if(reduced.matches)return false
       return pace.ready(ms)&&elapsed>(low?124:50)
     }
-    return {setQuality,setHour,dolly,draw,soundView,busy,resume,resident,egret:wader?.bird,
+    return {setQuality,setHour,keeper,dolly,draw,soundView,busy,resume,resident,egret:wader?.bird,
       lensScale:(factor:number)=>{canvas.style.scale=factor>1?String(factor):''},ambientDue,project,detailView,studyPoint,ground,
       intent:()=>pace.intent(performance.now()),calm:()=>pace.calm,blossoms:kit.blossoms,dispose:()=>{release();dispose()},resize,photograph,figureVisible:()=>char.root.visible,settling:()=>settling}
   }catch(err){dispose();throw err}

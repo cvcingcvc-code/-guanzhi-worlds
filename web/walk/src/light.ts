@@ -492,6 +492,7 @@ export function lighting(land:Land,small:boolean){
     uniforms.night.value=+(value==='night')
     uniforms.morning.value=+(value==='dawn')
     uniforms.evening.value=+(value==='dusk')
+    palette()
     if(value==='night'){
       sun.set(winter?-.177:-.044,winter?.383:.319,-1);haze.set(.221,.332,.396)
     }else if(value==='dawn'){

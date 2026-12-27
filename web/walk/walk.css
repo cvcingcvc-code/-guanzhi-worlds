@@ -52,6 +52,7 @@ nav{display:flex;align-items:center;gap:12px}
 .beacon .flag{display:none}
 .beacon.near .flag{display:flex;align-items:center;gap:8px;padding:7px 13px 9px;margin-bottom:9px;white-space:nowrap;border-radius:6px;border:1px solid #f9d9a2bd;background:linear-gradient(110deg,#1a2b26f0,#172726eb);font:700 17px/1.4 var(--serif);letter-spacing:.075em}
 .flag small{color:#ffe1a1;font:500 13px/1.15 sans-serif;padding-left:10px;border-left:1px solid #edc48d66;letter-spacing:.06em}
+.beacon.near[data-pin=tea] .flag small{min-width:calc(3.19em + 11px);text-align:center}
 .beacon.near .stalk{height:29px}
 .beacon.near .stalk:after{transform:translate(-2px,27px) rotate(45deg)}
 @keyframes call{0%,100%{box-shadow:0 0 0 4px #efb85a54,0 0 25px #feae47}56%{box-shadow:0 0 0 11px #efb85a12,0 0 21px #feae4799}}

@@ -1,5 +1,5 @@
 import type {Tour} from './curation/tour'
-import {type Land,type Landmark,lands,landmarks,findPin,nearPin,wrap,floor,distance,TAU} from './places'
+import {type Land,type Landmark,lands,landmarks,findPin,nearPin,wrap,floor,distance,heading,TAU} from './places'
 import {meet,placeCall,streetTalk,callName} from './encounter'
 import {placeBeacon} from './beacons'
 import {Walker,walkingMetres} from './navigation'
@@ -479,7 +479,10 @@ function openStudy(id:Study){
     })
   }else{
     display('practice',workshop(id))
-    studio=practise(sheet,id,flat,{strike:delay=>audio.listen('drum',delay),record})
+    studio=practise(sheet,id,flat,{
+      strike:delay=>audio.listen('drum',delay),record,
+      atCounter:()=>!!view?.keeper&&!trip&&nearPin(walker.land,walker)?.id==='tea'
+    })
   }
 }
 function card(land:Land){
@@ -846,6 +849,10 @@ function markPins(){
   }
   lastLabel=lastProximity=lastGuide='';needsDraw=true
 }
+function syncEyes(){
+  eyes.setAttribute('aria-pressed',String(walker.eyes))
+  eyes.setAttribute('aria-label',walker.eyes?'切换跟随视角':'切换第一人称')
+}
 function initHUD(){
   perform.hidden=lead.hidden=true;resumePin=undefined
   if(!trip)resetVoyage()
@@ -853,8 +860,7 @@ function initHUD(){
   game.dataset.view=flat?'map':'3d'
   eyes.hidden=flat
   get('camera').hidden=get('compass').hidden=flat||!!exhibit
-  eyes.setAttribute('aria-pressed',String(walker.eyes))
-  eyes.setAttribute('aria-label',walker.eyes?'切换跟随视角':'切换第一人称')
+  syncEyes()
   beacons.replaceChildren()
   if(view?.resident&&!exhibit){
     streetButton.hidden=true
@@ -949,12 +955,16 @@ function updateHUD(){
   const order=displayedPins().map((s,i)=>({s,i,d:distance(s.pos,w)})).sort((a,b)=>a.d-b.d)
   for(const {s,i,d} of order){
     const btn=pinNodes[i],close=s.id===nearby?.id
-    if(!close&&(d>(mobile.matches?12.4:18.7)||w.target&&w.target.id!==s.id)){
+    if((s.id==='tea'&&w.eyes&&view.keeper?.offering)||!close&&(d>(mobile.matches?12.4:18.7)||w.target&&w.target.id!==s.id)){
       if(!btn.hidden)btn.hidden=true
       continue
     }
     const alt=s.id==='boat'?(exhibit?s.height+.25:2.39):floor(w.land,s.pos.x,s.pos.z)+s.height
-    placeBeacon(btn,s,w,view.project(s.marker,alt),close,bounds,used,h*.395,close&&(exhibit||chronicle.active&&chronicle.pin===s.id)?label:'')
+    const host=s.id==='tea'&&close&&view.keeper?.group.visible?view.keeper.counter:undefined
+    const face=host&&view.project(host,floor(w.land,host.x,host.z)+1.599)
+    const pad=Math.max(19,h*.053)
+    const portrait=face?{left:face.x-pad,right:face.x+pad,top:face.y-pad,bottom:face.y+pad}:undefined
+    placeBeacon(btn,s,w,view.project(s.marker,alt),close,bounds,used,h*.395,close&&(exhibit||chronicle.active&&chronicle.pin===s.id)?label:'',portrait)
   }
   if(!exhibit&&view.resident&&!w.route.length&&!w.turning){
     const resident=view.resident
@@ -1241,6 +1251,28 @@ async function act(name:string){
     case 'zoom-reset':
       if(sheet.open)closeSheet()
       zoom(0);break
+    case 'tea-host':{
+      const host=view?.keeper
+      if(knownDialog!=='practice'||!sheet.querySelector('.studio[data-brew=froth]'))return
+      if(!host||flat||trip||nearPin(walker.land,walker)?.id!=='tea'){
+        closeSheet()
+        message('已回到游境。三维茶寮内可近看奉茶。')
+        return
+      }
+      // A deliberate look from the current spot. Leave walking, turning,
+      // first-person toggle and photography live throughout the gesture.
+      host.offer()
+      const d=distance(walker,host.counter)
+      walker.cancel()
+      walker.eyes=true
+      syncEyes()
+      walker.turn(heading(walker,host.counter)-walker.yaw,Math.atan2(.315,d)-walker.pitch)
+      view?.dolly(0)
+      closeSheet()
+      needsDraw=true
+      message('茶寮主人奉茶 · 拖动环看',2600)
+      break
+    }
     case 'close':closeSheet();break
     case 'camera':takePhoto();break
     case 'edition':{
@@ -1305,8 +1337,7 @@ async function act(name:string){
         message(trip.eyes?'船上第一人称 · 拖动环看':'跟随视角');needsDraw=true;break
       }
       walker.toggleEyes()
-      eyes.setAttribute('aria-label',walker.eyes?'切换跟随视角':'切换第一人称')
-      eyes.setAttribute('aria-pressed',String(walker.eyes))
+      syncEyes()
       message(walker.eyes?'第一人称 · 拖动环看':'跟随视角',1200)
       needsDraw=true;persist();break
     case 'fullscreen':

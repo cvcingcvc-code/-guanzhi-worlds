@@ -6,7 +6,7 @@ type Viewer=Point&{yaw:number}
 
 /** Hide distant hit areas as a whole. Keep a nearby story operable when looking away. */
 export function placeBeacon(button:HTMLButtonElement,pin:Landmark,viewer:Viewer,p:Pixel|null,
-  near:boolean,bounds:Bounds,occupied:Bounds[],horizon:number,action=''){
+  near:boolean,bounds:Bounds,occupied:Bounds[],horizon:number,action='',portrait?:Bounds){
   const {left,right,top,bottom}=bounds
   const width=right-left,mid=left+width/2
   if(!near&&(!p||p.x<left+24||p.x>right-24||p.y<top+54||p.y>bottom)){
@@ -31,10 +31,23 @@ export function placeBeacon(button:HTMLButtonElement,pin:Landmark,viewer:Viewer,
     button.title=pin.name+' · '+desc
   }
   const half=button.offsetWidth*.5,height=button.offsetHeight
-  const x=clamp(edge==='left'?left:edge==='right'?right:p?.x??mid,left+half,right-half)
+  let x=clamp(edge==='left'?left:edge==='right'?right:p?.x??mid,left+half,right-half)
   let aim=edge==='up'?top:edge==='down'?bottom:edge?horizon:p?.y??horizon
   if(!edge&&near&&Math.abs(x-mid)<width*.088)aim=Math.min(aim,horizon)
-  const y=clamp(aim,top+height,bottom)
+  let y=clamp(aim,top+height,bottom)
+  // Keep the local action available without pinning a label to a face.
+  // Prefer the original pointer, then move it just high enough or to
+  // the nearest free side. The pin's actual walking target never moves.
+  if(portrait&&!edge&&x+half>portrait.left&&x-half<portrait.right&&y>portrait.top&&y-height<portrait.bottom){
+    if(portrait.top>=top+height)y=portrait.top
+    else{
+      const a=portrait.left-half,b=portrait.right+half
+      const canLeft=a>=left+half,canRight=b<=right-half
+      if(canRight&&(!canLeft||Math.abs(x-a)>=Math.abs(x-b)))x=b
+      else if(canLeft)x=a
+      else if(portrait.bottom+height<=bottom)y=portrait.bottom+height
+    }
+  }
   const rect={left:x-half,right:x+half,top:y-height,bottom:y}
   if(!near&&occupied.some(b=>b.left<rect.right+20&&b.right>rect.left-20&&b.top<rect.bottom+24&&b.bottom>rect.top-24)){
     button.hidden=true;return

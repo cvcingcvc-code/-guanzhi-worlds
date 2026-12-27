@@ -37,7 +37,7 @@ export function workshop(id:ObjectStudy){
 }
 
 const boiling=['','水中央，几颗小泡初起','器壁边，小泡连成一圈','满锅水翻滚起浪']
-type Callbacks={strike:(delay:number)=>Promise<void>;record:()=>boolean}
+type Callbacks={strike:(delay:number)=>Promise<void>;record:()=>boolean;atCounter:()=>boolean}
 export function practise(parent:HTMLElement,id:ObjectStudy,flat:boolean,cb:Callbacks){
   const ctrl=new AbortController(),{signal}=ctrl
   const board=parent.querySelector<HTMLElement>('.studio')!
@@ -83,6 +83,12 @@ export function practise(parent:HTMLElement,id:ObjectStudy,flat:boolean,cb:Callb
     line.textContent=brew==='water'?boiling[level]:brew==='tea'?'茶汤翻涌，溅起细沫':'水势平了，浮沫未散'
     board.dataset.level=String(level)
     board.dataset.brew=brew
+    const finish=get('.studio-nav [data-do]')
+    const serve=brew==='froth'&&!flat&&cb.atCounter()
+    finish.dataset.do=serve?'tea-host':'close'
+    finish.textContent=serve?'近看奉茶':'回到游境'
+    if(serve)get('.explain').textContent='茶寮主人与奉茶动作为游戏创作。'
+    else get('.explain').textContent='器物为今人想象，三档演示水势变化。'
     viewer?.phase(level,brew)
     if(board.dataset.mode==='paper')paper.innerHTML=paperView(id,level,brew)
   }

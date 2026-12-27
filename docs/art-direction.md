@@ -49,3 +49,11 @@
 |桥下夜船|[初](../evidence/walk/120-bridge-old.jpg)|[今](../evidence/walk/120-bridge-new.jpg)|[停](../evidence/walk/120-bridge-rest.jpg)|
 
 [小屏横持前](../evidence/walk/120-wide-old.jpg) / [后](../evidence/walk/120-wide.jpg)，[夜梅前](../evidence/walk/120-plum-old.jpg) / [后](../evidence/walk/120-plum-new.jpg)。近看树干、木纹与叶片边缘仍会随动态分辨率和距离变化，站定后纹理较丰富。转向速度和可复查口径见[性能](performance.md)。
+
+## 第 121 轮 · 走近时，主人抬眼
+
+从[旧机位](../evidence/walk/121-before.jpg)进门先看见斗笠和一张空桌。现在从[玩家肩后](../evidence/walk/121-greet.jpg)看主人低头转盏，走近才抬眼。竹窗为背光，主人戴扎巾，着交领短衣和围裙，双手托盏。人物、服饰、釉色和奉茶情节均为原创设计，由代码建模，未据此断定古代茶寮的陈设与礼仪。
+
+- [初稿](../evidence/walk/121-early.jpg)手部悬空、领口截断。以同一只碗为手腕目标，肘部折向两侧，领带顺着胸前曲面走，在碗里补映光与汤花。[近看](../evidence/walk/121-face.jpg) / [门外](../evidence/walk/121-far.jpg) / [侧夜景](../evidence/walk/121-lights.jpg)。双手为风格化指形，没有逐指抓握模拟。
+- [横屏标签挡脸](../evidence/walk/121-label.jpg)后，将头部投影作为标牌避让区。[修正后](../evidence/walk/121-open.jpg)再校准读前和读后宽度。保留实际碰撞、行走目标和脚下位置。
+- 以前煮完[回到游境](../evidence/walk/121-back.jpg)。现在可以选近看奉茶，切到本人眼高后仍可控制方向和[放大](../evidence/walk/121-zoom.jpg)。[360](../evidence/walk/121-small.jpg) / [390](../evidence/walk/121-serve.jpg) / [横持](../evidence/walk/121-land.jpg) / [电脑](../evidence/walk/121-desk.jpg)。仍保留关闭和重煮。从京华[回看](../evidence/walk/121-replay.jpg)时不跳场景。
