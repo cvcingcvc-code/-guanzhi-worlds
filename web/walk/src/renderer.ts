@@ -14,6 +14,7 @@ import {neighbour} from './neighbour'
 import {frameSpeaker,pairBearing} from './speaker-view'
 import type {Gesture} from './directions'
 import {doorway} from './doorway'
+import {doorHinge} from './knockers'
 import type {PassageNote} from './night'
 import {weather} from './weather'
 import {graphics} from './context'
@@ -362,7 +363,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       if(visit&&!lamp){lamp=doorway(sun.surface,map);stage.add(lamp.group)}
       if(lamp){
         lamp.group.visible=visit
-        if(visit)lamp.update(episode?.turn,dt,reduced.matches)
+        if(visit)lamp.update(episode?.turn,dt,reduced.matches,!!episode?.tap)
       }
       const aft=!!v||visit,light:Hour=aft?'night':hour,u=sun.uniforms
       if(painted!==light){lastMirror=-1;relight(light)}
@@ -712,6 +713,55 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       }
       return {render,dispose(){release();lens.dispose();lastMirror=-1}}
     }
+    // This lens borrows the very same door, its LOD and hinge uniform.
+    // The player's body and the walking camera never move. The field
+    // of view follows the real space between the text and the controls.
+    function ringView(){
+      if(!river||!lamp?.group.visible)throw Error('No door in this scene')
+      const entry=lamp,eye=new PerspectiveCamera(35,1,.035,38)
+      const hinge=doorHinge
+      let refresh=true
+      function aim(top:number,bottom:number){
+        if(width!==canvas.clientWidth||height!==canvas.clientHeight)resize()
+        resolution(true);restored=true;refresh=true
+        const available=Math.max(74,height-top-bottom)
+        const span=Math.min(available*.78,width*.96)
+        eye.clearViewOffset()
+        eye.aspect=width/height
+        eye.position.set(hinge.x-.65,hinge.y+.094,hinge.z-.258)
+        eye.lookAt(hinge.x,hinge.y-.046,hinge.z)
+        eye.fov=2*Math.atan(.164*height/(.71*span))*180/Math.PI
+        eye.setViewOffset(width,height,0,(bottom-top)*.5,width,height)
+        eye.updateMatrixWorld()
+        const dot=new Vector3(hinge.x,hinge.y-.092,hinge.z).project(eye)
+        return {x:width*.5*(dot.x+1),y:height*.5*(1-dot.y),span}
+      }
+      function show(angle:number){
+        if(signal.aborted||gl.isContextLost())throw Error('Stage unavailable')
+        if(!refresh&&busy(performance.now(),false))return false
+        const hero=char.root.visible,path=guide.strip.visible,air=flakes.visible
+        const u=sun.uniforms,person=u.hero.value.clone()
+        release()
+        try{
+          char.root.visible=guide.strip.visible=flakes.visible=false
+          u.hero.value.set(300,0,300)
+          if(refresh){
+            focus(eye,1.48,false,true)
+            refresh=false
+          }
+          entry.swing.value=angle
+          renderer.render(stage,eye)
+          pending=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0)
+          submitted=performance.now();ambient=false
+          return true
+        }finally{
+          char.root.visible=hero;guide.strip.visible=path;flakes.visible=air
+          u.hero.value.copy(person)
+          lastMirror=-1;frozenMirror=''
+        }
+      }
+      return {aim,show,dispose(){entry.swing.value=0;release()}}
+    }
     // The table is borrowed for this conversation only. Keep the river's
     // water, sky, light, basket and buildings, even at the closest setting.
     function mealView(make:typeof setOut){
@@ -793,7 +843,8 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       if(reduced.matches)return false
       return pace.ready(ms)&&elapsed>(low?124:50)
     }
-    return {setQuality,setHour,keeper,dolly,draw,soundView,mealView,mealPicture,busy,resume,resident,egret:wader?.bird,
+    return {setQuality,setHour,keeper,dolly,draw,soundView,mealView,mealPicture,ringView,
+      ringPoint:()=>project(doorHinge,doorHinge.y-.085),busy,resume,resident,egret:wader?.bird,
       lensScale:(factor:number)=>{canvas.style.scale=factor>1?String(factor):''},ambientDue,project,detailView,studyPoint,ground,
       intent:()=>pace.intent(performance.now()),calm:()=>pace.calm,blossoms:kit.blossoms,dispose:()=>{release();dispose()},resize,photograph,figureVisible:()=>char.root.visible,settling:()=>settling}
   }catch(err){dispose();throw err}

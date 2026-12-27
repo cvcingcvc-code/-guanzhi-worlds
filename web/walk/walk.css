@@ -2873,3 +2873,73 @@ details a svg{width:15px}
   left:auto;right:max(12px,env(safe-area-inset-right));transform:none;min-width:0;
   max-width:min(41vw,280px);padding:7px 10px;text-align:left;line-height:1.5
 }
+
+/* A voluntary closer look at the door. The regular choice sheet stays
+   available even when the visitor never touches the metal ring. */
+#door-ring{
+  position:absolute;transform:translate(-50%,-50%);touch-action:manipulation;min-height:44px;min-width:92px;
+  border:1px solid #f7d894a8;background:#0e2625ed;border-radius:24px;color:#ffe8af;
+  font:600 15px/1.26 var(--serif);letter-spacing:.07em;box-shadow:0 4px 16px #28100042
+}
+#door-ring:after{
+  content:"";position:absolute;top:100%;height:16px;width:1px;
+  left:50%;background:linear-gradient(#eeca87,#eeca8733);pointer-events:none
+}
+#game:is([data-passage],[data-camera],.unframed) #door-ring,
+#game[data-dialog]:not([data-dialog=""]) #door-ring{visibility:hidden}
+#game[data-dialog=knocker]>:not(#stage,#sheet){visibility:hidden!important}
+#sheet.sheet-knocker:modal{
+  inset:0;margin:0;width:100%;height:100%;max-height:none;max-width:none;
+  background:none;box-shadow:none;color:#fff7df;border-radius:0;user-select:none;overflow:hidden
+}
+#sheet.sheet-knocker:modal::backdrop{background:none;backdrop-filter:none}
+#sheet.sheet-knocker .close{
+  position:absolute;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));
+  margin:0;width:46px;height:46px;background:#152421c7;border-color:#f8e1a259
+}
+#ring-study{
+  height:100%;width:100%;display:flex;flex-direction:column;justify-content:space-between;
+  background:linear-gradient(180deg,#091818bd,transparent 32%,transparent 60%,#091312db);
+  touch-action:none;-webkit-touch-callout:none
+}
+#ring-study header{
+  padding:max(18px,env(safe-area-inset-top)) calc(70px + env(safe-area-inset-right)) 4px max(23px,env(safe-area-inset-left));
+  text-shadow:0 2px 8px #160b08
+}
+#ring-study header small{color:#f6d79f;font-size:14px;letter-spacing:.09em}
+#sheet #ring-study h2{margin:3px 0 0;font-size:clamp(22px,6cqw,33px);letter-spacing:.06em}
+#lift-ring{
+  position:absolute;transform:translate(-50%,-50%);touch-action:none;
+  border-radius:48%;cursor:grab;outline-offset:4px
+}
+#lift-ring:active{cursor:grabbing}
+#lift-ring i{
+  display:grid;place-items:center;position:absolute;left:91%;top:39%;
+  width:32px;height:44px;border-radius:18px;border:1px solid #deb373a1;
+  background:#1d1b17b3;color:#ffdc9d;font:500 24px/1 var(--serif);touch-action:none
+}
+#ring-study:is([data-grip=light],[data-grip=full]) #lift-ring i{visibility:hidden}
+#ring-study footer{
+  align-self:center;padding:6px max(14px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
+  width:min(100%,550px);text-align:center
+}
+#ring-study footer p{font-size:15px;line-height:1.56;text-shadow:0 2px 5px #000;text-wrap:balance;margin:0 auto 12px}
+#ring-study footer>div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#ring-study footer button{
+  min-height:49px;color:#ffebc7;border-radius:8px;border:1px solid #e7c38d8c;
+  background:#152722d9;font:600 17px/1.4 var(--serif);letter-spacing:.05em
+}
+#ring-study #tap-ring{color:#1f372b;background:linear-gradient(120deg,#fcf1ce,#e6c68b)}
+#sheet.sheet-knocker :focus-visible{outline:2px solid #ffe4a1;outline-offset:3px}
+@media(max-height:480px) and (min-width:457px){
+  #ring-study header{padding-block:max(9px,env(safe-area-inset-top)) 0}
+  #ring-study header small{font-size:12px}
+  #sheet #ring-study h2{font-size:20px;margin:0}
+  #ring-study footer{padding-block:3px max(8px,env(safe-area-inset-bottom));width:min(96%,492px)}
+  #ring-study footer p{font-size:14px;line-height:1.35;margin-bottom:6px}
+  #ring-study footer button{min-height:44px;font-size:16px}
+}
+#ring-study #tap-ring[aria-disabled=true]{filter:saturate(.5);opacity:.72;cursor:default}
+@media(max-width:456px) and (min-height:520px){
+  #ring-study footer p{display:grid;align-items:end;min-height:3.12em}
+}

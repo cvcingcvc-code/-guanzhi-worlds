@@ -56,14 +56,14 @@ export function doorway(surface:Material,map:Texture){
   const window=pool(9.29,2.38,doorstep+.15,0xffbb65,4.2)
   const step=pool(9.194,.859,doorstep-.726,0xeb8143,2.82)
   let last:Turn|undefined,elapsed=0
-  function update(turn:Turn|undefined,delta:number,reduced:boolean){
+  function update(turn:Turn|undefined,delta:number,reduced:boolean,manual=false){
     if(last!==turn){elapsed=0;last=turn}
     else elapsed+=delta
     const knocking=turn==='knock'
     const waiting=turn==='wait'
     const pulse=Math.min(1,elapsed/1.72)
-    const stroke=knocking&&!reduced&&elapsed<1.56?Math.max(0,Math.sin(elapsed*2*Math.PI/.52))**.78:0
-    swing.value=knocking&&reduced?.57:stroke*.91
+    const stroke=knocking&&!manual&&!reduced&&elapsed<1.56?Math.max(0,Math.sin(elapsed*2*Math.PI/.52))**.78:0
+    swing.value=knocking&&!manual&&reduced?.57:stroke*.91
     const flame=reduced?0:.049*Math.sin(elapsed*5.52)+.027*Math.sin(elapsed*9.64)
     poolLight.visible=waiting
     if(waiting)poolLight.material.opacity=reduced?.83:.22+.66*pulse+flame
@@ -72,5 +72,5 @@ export function doorway(surface:Material,map:Texture){
     window.material.opacity=waiting?(reduced?1:.12+.88*pulse+flame):.026
     step.material.opacity=(knocking?.61:waiting?.36:.27)+flame
   }
-  return {group,update}
+  return {group,update,swing}
 }

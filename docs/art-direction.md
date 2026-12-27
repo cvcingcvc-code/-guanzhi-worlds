@@ -423,3 +423,19 @@
 | 斜侧观察镜头 | ![旧侧面](../evidence/walk/170-old-side.jpg) | ![离门距离](../evidence/walk/170-cast-side.jpg) |
 
 下两行是专用镜头的真实三维渲染，非普通操作截图。入口视线另看[手机旧眼位](../evidence/walk/170-old-eye.jpg)、[新眼位](../evidence/walk/170-new-eye.jpg)。[面数和批次](performance.md)与[校核](acceptance.md)分开记录。
+
+## 第 171 轮 · 手已经抬起来了，还能放下
+
+沿用[门前真实站位](../evidence/walk/170-shoulder.jpg)。靠近时在左门环上方投影一个入口，「观灯」仍可选原来的四种方式。点近看，从原场景取景，保留木纹、灯的色温和转轴，移走会挡住视线的主角。近看不改变站位。入口在游览图中关闭。
+
+| 停在灯前 | 手指提起左环 | 轻叩之后 | 书中与眼前 |
+|---|---|---|---|
+| ![入口](../evidence/walk/171-access.jpg) | ![高提中，可放下](../evidence/walk/171-raise.jpg) | ![另一次轻叩](../evidence/walk/171-tap.jpg) | ![两种选择](../evidence/walk/171-check.jpg) |
+
+[近看](../evidence/walk/171-close.jpg) · [电脑](../evidence/walk/171-key.jpg) · [横屏](../evidence/walk/171-wide.jpg) · [个人行记](../evidence/walk/171-memory.jpg) · [带着声音去桥下](../evidence/walk/171-bridge.jpg)。无声时可从环的位置及文字辨别，减少动效时直接落定。
+
+| 轻叩后选「也许下次再去」 | 隐去随想，保留意向与原典 |
+|---|---|
+| ![原笺](../evidence/walk/171-finished.jpg) | ![隐去随想](../evidence/walk/171-privacy.jpg) |
+
+未解决的观感是小屏读完下方的自写与确认可能需要滚动，长横屏还有第二个环，只可提起箭头旁的左环。

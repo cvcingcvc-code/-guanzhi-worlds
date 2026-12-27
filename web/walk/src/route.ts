@@ -1,4 +1,4 @@
-import {type PassageNote,type Turn,type Wake,type Memory,isTurn,isThought,memory,parseNote} from './night'
+import {hand,type Tap,type PassageNote,type Turn,type Wake,type Memory,isTurn,isThought,memory,parseNote} from './night'
 import {isReach,type Reach} from './echo-bank'
 import {isTrail,type Trail} from './poem-trail'
 import {isLine} from './verse'
@@ -133,10 +133,12 @@ export class SnowBell {
     this.state.night={stage:'ashore',paper:this.night.paper}
     return this.save()
   }
-  choose(turn:Turn){
+  choose(turn:Turn,tap?:Tap){
     this.sync()
     if(!this.active||this.night?.stage!=='ashore'||!isTurn(turn))return false
-    this.night.turn=turn;this.night.stage='chosen'
+    const strike=hand(turn,this.night.paper,tap)
+    if(tap!==undefined&&!strike.tap)return false
+    this.state.night={stage:'chosen',paper:this.night.paper,turn,...strike}
     return this.save()
   }
   compare(){
@@ -154,7 +156,7 @@ export class SnowBell {
   reflect(thought:string){
     this.sync()
     if(!this.active||!this.night?.turn||this.night.stage!=='read'||!isThought(thought)||!this.progress.has('boat'))return false
-    this.state.echo={turn:this.night.turn,paper:this.night.paper,thought:thought.trim()}
+    this.state.echo={turn:this.night.turn,paper:this.night.paper,thought:thought.trim(),...hand(this.night.turn,this.night.paper,this.night.tap)}
     delete this.state.night
     this.state.phase='bell'
     return this.save()

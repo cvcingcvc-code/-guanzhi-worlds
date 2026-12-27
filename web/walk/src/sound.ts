@@ -141,13 +141,15 @@ export class CourtyardSound {
     const tune=what==='stamp'?[392,587.33,784]:what==='arrive'?[523,659]:[349.2,523.25]
     tune.forEach((v,i)=>{this.note(v,1.9,.235,i*.164);this.note(v*2.006,.7,.065,i*.164)})
   }
-  knock(){
+  metalTap(force:number,gap=0){
     if(!this.active||!this.ctx)return
-    for(const gap of [.18,.7,1.22]){
-      this.note(139,.189,.32,gap,.01)
-      this.note(324,.105,.25,gap,.003)
-      this.note(1138,.21,.053,gap,.008)
-    }
+    const amount=Math.min(1,Math.max(0,force))
+    this.note(139,.189,.32*amount,gap,.01)
+    this.note(324,.105,.25*amount,gap,.003)
+    this.note(1138,.21,.053*amount*amount,gap,.008)
+  }
+  knock(){
+    for(const gap of [.18,.7,1.22])this.metalTap(1,gap)
   }
   private stroke(now:number,v:Skiff){
     const side=Math.sign(Math.cos(v.phase))

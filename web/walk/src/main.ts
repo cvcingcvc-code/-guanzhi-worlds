@@ -160,7 +160,7 @@ function persist(passive=false){
   if(!loading)progress.checkpoint(walker.land,walker.pose(),passive)
 }
 function disposeStudio(){
-  if(knownDialog==='listening'||knownDialog==='meal')needsDraw=true
+  if(knownDialog==='listening'||knownDialog==='meal'||knownDialog==='knocker')needsDraw=true
   routeScreen?.dispose();routeScreen=undefined
   folio?.dispose();folio=undefined
   studio?.dispose();studio=undefined
@@ -331,7 +331,7 @@ function resumeVisit(){
     boardAction();return
   }
   if(note.stage==='read'&&note.turn){
-    display('compare',compareNight(note.turn,note.paper,journey.trail))
+    display('compare',compareNight(note.turn,note.paper,journey.trail,note.tap))
   }
   needsDraw=true;updateHUD()
 }
@@ -370,9 +370,40 @@ function visitNext(){
       notify({type:'stamp',...details(),id:'boat'})
       if(progress.total('river')===5)notify({type:'complete',...details()})
     }
-    display('compare',compareNight(note.turn,note.paper,journey.trail))
+    display('compare',compareNight(note.turn,note.paper,journey.trail,note.tap))
   }
   needsDraw=true;updateHUD()
+}
+function openRing(){
+  const stage=view,note=visiting()
+  if(!stage||!enabled()||flat||note?.stage!=='ashore'||note.paper||!closeToLight(walker)||walker.route.length)return
+  display('knocker','<section id="ring-study"><header><h2 id="heading">近看门环</h2></header></section>')
+  const el=get('ring-study')
+  const here=()=>knownDialog==='knocker'&&sheet.open&&el.isConnected&&stage===view
+  const back=()=>{if(here())closeSheet()}
+  const failed=()=>{
+    if(!here())return
+    closeSheet()
+    message('近景暂时打不开，可点「观灯」继续。',3300)
+  }
+  void import('./ring-touch').then(({handleRing})=>{
+    if(!here())return
+    studio=handleRing(sheet,el,stage,{
+      back,failed,
+      choose:tap=>{
+        if(!here()||paused||!visible||document.hidden||visiting()?.stage!=='ashore'||!closeToLight(walker))return false
+        if(!journey.choose('knock',tap))return false
+        updateHUD();return true
+      },
+      impact:force=>{if(here())audio.metalTap(force)},
+      read:()=>{
+        if(!here()||visiting()?.stage!=='chosen')return
+        closeSheet()
+        visitNext()
+      }
+    })
+    if(paused||!visible||document.hidden)studio.pause(true)
+  }).catch(failed)
 }
 function decideNight(turn:Turn){
   if(knownDialog!=='night'||!visiting()||!closeToLight(walker)||!journey.choose(turn))return
@@ -1527,6 +1558,7 @@ async function act(name:string){
     case 'chat':if(knownDialog==='chat')reply();break
     case 'night-cast':chronicle.pause();startNight();break
     case 'night-next':visitNext();break
+    case 'near-ring':openRing();break
     case 'night-pause':if(visiting())panel('journey');break
     case 'night-bind':if(knownDialog==='compare')writeNight(get<HTMLInputElement>('thought').value.trim());break
     case 'night-again':
@@ -1886,6 +1918,8 @@ function otherTab(){
     givenTrail=undefined;lamplight.clear();printEntry=undefined
     if(sheet.open&&knownDialog!=='album'&&!(knownDialog==='photo'&&sheet.querySelector('#album-entry')))closeSheet()
     message('另一页已清空行记，留影仍在本机相册中。',3700)
+  }else if(guideChanged&&knownDialog==='knocker'){
+    closeSheet();message('另一页更新了雪夜进度，请从行记继续。',3300)
   }else if(knownDialog==='print'&&sheet.querySelector('#meal-copy')&&change==='collection'){
     fromTable()
   }else if(knownDialog==='journey'&&(guideChanged||recordChanged)||knownDialog==='journal'&&change==='collection'){

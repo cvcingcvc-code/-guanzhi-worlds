@@ -1,4 +1,4 @@
-import {responses,type Memory} from './night'
+import {responses,taps,type Memory} from './night'
 import {icon} from './icons'
 import {findPin,lands,type Land} from './places'
 import {stories} from './stories'
@@ -56,7 +56,7 @@ function reflection(c:CanvasRenderingContext2D,credit:string,memory:Memory,hide:
   c.textAlign='left';c.font='600 30px '+font;c.fillStyle=vermilion
   c.fillText('我选了'+turn.name,78,1213)
   c.fillStyle=tea;c.font='500 26px '+font
-  c.fillText(memory.paper?'游览图推演 · 当代选择':'游戏借景 · 当代选择',78,1261)
+  c.fillText(memory.paper?'游览图推演 · 当代选择':'游戏借景 · '+(memory.tap?taps[memory.tap].label:'当代选择'),78,1261,286)
   c.fillStyle=pine;c.font='600 34px '+font
   const words=Array.from(hide?turn.detail:memory.thought)
   const mid=words.length>18?Math.ceil(words.length/2):words.length
@@ -154,7 +154,7 @@ export async function press(root:HTMLElement,opts:Options){
   if(!src.startsWith('data:image/jpeg;base64,'))throw Error('No print')
   const picture=new Image()
   const base=routeTitle+'。乌篷渡、听雨桥、照雪梅。'+credit+'。'+authorship+'，'+line(verse)+(reach?'。听位 · '+reachText[reach].tag:'')
-  const caption=(hide:boolean)=>base+(memory?'。我选了'+responses[memory.turn].name+'。'+(hide?'':memory.thought)+'。王子猷至门而返。'+stories.boat.book+stories.boat.quote:'。'+stories.bell.book+'。'+stories.bell.quote)
+  const caption=(hide:boolean)=>base+(memory?'。我选了'+responses[memory.turn].name+(memory.tap?'，'+taps[memory.tap].label:'')+(hide?'':'。'+memory.thought)+'。王子猷至门而返。'+stories.boat.book+stories.boat.quote:'。'+stories.bell.book+'。'+stories.bell.quote)
   picture.alt=caption(hideThought)
   picture.src=src
   await picture.decode()

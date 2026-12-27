@@ -185,7 +185,17 @@ try{
     const paths=(process.env.PATHS||'knock,wait,roam,return').split(',')
     const names={knock:'叩门',wait:'静候',roam:'赏景',return:'回船'}
     for(const [index,choice] of paths.entries()){
-      await tap('button[data-turn="'+choice+'"]')
+      if(process.env.RING&&choice==='knock'){
+        assert.equal(mode,'3d')
+        await tap('#sheet .close')
+        await tap('#door-ring')
+        await wait('#ring-study[data-lift]')
+        assert.equal((await night()).night.stage,'ashore')
+        await tap('#tap-ring')
+        await wait('#ring-study[data-grip=struck][data-lift="0.000"]')
+        assert.equal((await night()).night.tap,'light')
+        await tap('#lower-ring')
+      }else await tap('button[data-turn="'+choice+'"]')
       await phase('chosen')
       await settle()
       await page.waitForTimeout(950)
@@ -337,6 +347,12 @@ try{
         assert(printed.includes('听位 · 水上'))
         assert.match(await page.getAttribute('#edition img','alt'),/听位 · 水上/)
       }
+      const struck=process.env.RING&&expected.turn==='knock'
+      if(struck){
+        assert.equal(expected.tap,'light')
+        assert(printed.includes('游戏借景 · 轻叩一声'))
+        assert.match(await page.getAttribute('#edition img','alt'),/叩门，轻叩一声/)
+      }
       const photo=await page.getAttribute('#keep','href')
       await page.evaluate(()=>globalThis.printed.length=0)
       await tap('.share-thought input')
@@ -344,6 +360,10 @@ try{
       assert.notEqual(await page.getAttribute('#keep','href'),photo)
       assert(!(await page.getAttribute('#edition img','alt')).includes(expected.thought))
       assert(!(await page.evaluate(()=>globalThis.printed.join(''))).includes(expected.thought))
+      if(struck){
+        assert((await page.evaluate(()=>globalThis.printed.join(''))).includes('游戏借景 · 轻叩一声'))
+        assert.match(await page.getAttribute('#edition img','alt'),/叩门，轻叩一声/)
+      }
       await capture('16-hidden')
       const privatePrint=await page.getAttribute('#keep','href')
       const receive=page.waitForEvent('download')

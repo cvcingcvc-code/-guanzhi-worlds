@@ -1,7 +1,7 @@
 import {trails,type Trail} from './poem-trail'
 import {icon} from './icons'
 import {stories} from './stories'
-import {responses,thoughts,threshold,closeToLight,type Turn,type Memory,type PassageNote} from './night'
+import {responses,thoughts,taps,threshold,closeToLight,type Tap,type Turn,type Memory,type PassageNote} from './night'
 import type {Skiff} from './boat'
 import type {Walker} from './navigation'
 import type {View} from './renderer'
@@ -19,12 +19,12 @@ export function chooseNight(paper:boolean){
   </article>`
 }
 export const ideas=(trail?:Trail)=>trail?trails[trail].ideas:thoughts
-export function compareNight(key:Turn,paper:boolean,trail?:Trail){
+export function compareNight(key:Turn,paper:boolean,trail?:Trail,tap?:Tap){
   const tale=stories.boat
   return `<article class="pad night-comparison">
     <div class="prefix">乌篷渡　·　东晋人物轶事</div>
     <h2 id="heading">同一段路，两种心意</h2>
-    <p class="personal-turn"><b>我的选择　${responses[key].name}</b><br>${responses[key].detail}。<small>${paper?'游览图推演':'游戏借景'}，当代想象</small></p>
+    <p class="personal-turn"><b>我的选择　${responses[key].name}</b><br>${tap?taps[tap].label+'，':''}${responses[key].detail}。<small>${paper?'游览图推演':'游戏借景'}，当代想象</small></p>
     <h3>书中，王子猷到门便回</h3>
     <p>从山阴到剡，王子猷乘船走了一夜。到了戴安道门前，书中记作“造门不前而返”。有人问他缘由。</p>
     <blockquote>${tale.quote}<cite>${tale.book}</cite></blockquote>
@@ -42,10 +42,10 @@ export function compareNight(key:Turn,paper:boolean,trail?:Trail){
 export function memoryNote(m:Memory){
   return `<div class="night-imprint">
   <small>我的雪夜　·　${m.paper?'游览图推演':'游戏借景'}</small>
-  <p><b>我选了${responses[m.turn].name}</b>　${m.thought}</p>
+  <p><b>我选了${responses[m.turn].name}</b>　${m.tap?taps[m.tap].label+'。':''}${m.thought}</p>
   <small>${stories.boat.book}所记　王子猷至门而返</small></div>`
 }
-export const cue=(m:Memory)=>responses[m.turn].bell
+export const cue=(m:Memory)=>m.tap?taps[m.tap].echo:responses[m.turn].bell
 export function stageName(note:PassageNote){
   return {casting:'回渡口登舟',sailing:'继续掌橹',ashore:'走到门前',chosen:'对读原典',read:'写下随想'}[note.stage]
 }
@@ -53,7 +53,7 @@ export function nightHUD(){
   const byId=(id:string)=>document.getElementById(id)!
   const game=byId('game'),lead=byId('lead'),act=byId('act'),route=byId('route')
   const board=byId('board'),banner=byId('night-hint'),target=byId('door-light')
-  const beacons=byId('beacons')
+  const beacons=byId('beacons'),ring=byId('door-ring')
   let running=false
   function set(el:HTMLElement,s:string){if(el.textContent!==s)el.textContent=s}
   function clear(){
@@ -61,7 +61,7 @@ export function nightHUD(){
     running=false
     delete game.dataset.night
     delete game.dataset.turn
-    banner.hidden=target.hidden=true
+    banner.hidden=target.hidden=ring.hidden=true
     lead.hidden=true
     delete lead.dataset.do;delete lead.dataset.label
     act.removeAttribute('data-label');delete act.dataset.night
@@ -79,7 +79,7 @@ export function nightHUD(){
     const read=state.stage==='read'
     const hint=casting?'从乌篷渡出发，驶向对岸灯火':floating?
       door?'船已靠稳，东岸有盏灯':'前推划船，过桥去东岸 · 可点引航':
-      ashore?close?'看清灯下这扇门，再做决定':(inSky?'向东岸的暖灯走几步':'看东岸灯记，点「近前」走过去'):responses[state.turn!].after
+      ashore?close?'看清灯下这扇门，再做决定':(inSky?'向东岸的暖灯走几步':'看东岸灯记，点「近前」走过去'):state.tap?taps[state.tap].after:responses[state.turn!].after
     const text=going?'停下':casting?'登舟':floating?door?'上岸':'引航':ashore?close?'观灯':'近前':read?'随想':'对读'
     const flag=going?'close':casting||floating?'boat':ashore?'star':'journal'
     if(game.dataset.night!==state.stage)game.dataset.night=state.stage
@@ -112,6 +112,16 @@ export function nightHUD(){
         target.style.top=Math.max(top,Math.min(height-222,marker.y))+'px'
       }
     }else target.hidden=true
+    // Keep the real hoop and the controls below it uncovered. No paper
+    // stand-in. A visitor may simply choose any of the original four paths.
+    const mark=close&&!state.paper&&!going&&view?.ringPoint()
+    const good=!!mark&&mark.x>=0&&mark.x<=game.clientWidth&&mark.y>116&&mark.y<game.clientHeight-40
+    const show=good&&mark.y-55>banner.offsetTop+banner.offsetHeight+24
+    ring.hidden=!show
+    if(show){
+      ring.style.left=Math.max(62,Math.min(game.clientWidth-62,mark.x))+'px'
+      ring.style.top=Math.min(game.clientHeight-162,mark.y-55)+'px'
+    }
   }
   return {clear,draw}
 }

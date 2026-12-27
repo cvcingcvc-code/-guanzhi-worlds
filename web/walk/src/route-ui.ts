@@ -1,6 +1,6 @@
 import {trails,comparison,type Trail} from './poem-trail'
 import {reachText,type Reach} from './echo-bank'
-import {responses} from './night'
+import {responses,taps} from './night'
 import {icon} from './icons'
 import {memoryNote,stageName,cue as bellCue} from './night-ui'
 import {findPin} from './places'
@@ -61,7 +61,7 @@ function anthology(book:SnowBell){
   if(completed&&book.editions.length===1&&book.verse)return `<div class="own-line"><small>照雪梅　·　我的当代拟句</small><strong>${line(book.verse)}</strong></div>`
   return `<div class="own-line anthology">
     <label for="archive">${completed?'选择入笺的题句':'往期三站题句'} · 共 ${book.editions.length} 篇</label>
-    <div><select id="archive">${book.editions.map(({verse:v,memory:m,reach:r},i)=>`<option value="${i}">${line(v)} · ${isInk(v)?'自题':'选配'}${r?' · '+reachText[r].tag:''}${m?' · '+responses[m.turn].name+' · '+(i+1):''}</option>`).join('')}</select>
+    <div><select id="archive">${book.editions.map(({verse:v,memory:m,reach:r},i)=>`<option value="${i}">${line(v)} · ${isInk(v)?'自题':'选配'}${r?' · '+reachText[r].tag:''}${m?' · '+(m.tap?taps[m.tap].label:responses[m.turn].name)+' · '+(i+1):''}</option>`).join('')}</select>
     ${completed?'':'<button data-do="edition" class="secondary">制笺</button>'}</div>
   </div>`
 }

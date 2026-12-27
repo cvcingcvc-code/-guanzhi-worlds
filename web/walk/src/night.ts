@@ -18,12 +18,21 @@ export type Turn=keyof typeof responses
 export const isTurn=(v:unknown):v is Turn=>typeof v==='string'&&Object.hasOwn(responses,v)
 export const thoughts=['路上已有所得','我仍想见到那个人','也许下次再去','我想先留个问号']
 export const isThought=(v:unknown):v is string=>typeof v==='string'&&Array.from(v).length<=24&&/^[\p{L}\p{N}，。？！、…“”‘’《》 ·,.!?-]+$/u.test(v)&&!!v.trim()
-export type Memory={turn:Turn;thought:string;paper:boolean}
+// How the player used the metal ring, never an assertion about the text.
+export const taps={
+  light:{label:'轻叩一声',after:'门环轻轻落下。门里仍是静的。',echo:'门前那一声很轻。你希望钟声也留在近处吗？'},
+  full:{label:'高提再叩',after:'门环落下，一声清响。门里没有回答。',echo:'门前的声音传进了屋。你想让这一声钟传到哪里？'}
+} as const
+export type Tap=keyof typeof taps
+export function hand(turn:Turn,paper:boolean,tap:unknown):{tap?:Tap}{
+  return turn==='knock'&&!paper&&(tap==='light'||tap==='full')?{tap}:{}
+}
+export type Memory={turn:Turn;thought:string;paper:boolean;tap?:Tap}
 export type Wake={z:number;drift:number;yaw:number;pitch:number;way:1|-1;eyes:boolean}
-export type PassageNote={stage:'casting'|'sailing'|'ashore'|'chosen'|'read';paper:boolean;turn?:Turn;wake?:Wake}
+export type PassageNote={stage:'casting'|'sailing'|'ashore'|'chosen'|'read';paper:boolean;turn?:Turn;wake?:Wake;tap?:Tap}
 export function memory(value:unknown):Memory|undefined{
   const o=value as Partial<Memory>|undefined
-  if(o&&isTurn(o.turn)&&isThought(o.thought))return {turn:o.turn,thought:o.thought,paper:o.paper===true}
+  if(o&&isTurn(o.turn)&&isThought(o.thought))return {turn:o.turn,thought:o.thought,paper:o.paper===true,...hand(o.turn,o.paper!==false,o.tap)}
 }
 export function parseNote(value:unknown):PassageNote|undefined{
   const o=value as Partial<PassageNote>|undefined
@@ -31,7 +40,7 @@ export function parseNote(value:unknown):PassageNote|undefined{
   const paper=o.paper===true
   const stage=o.stage
   if(stage==='casting'||stage==='ashore')return {stage,paper}
-  if((stage==='read'||stage==='chosen')&&isTurn(o.turn))return {stage,paper,turn:o.turn}
+  if((stage==='read'||stage==='chosen')&&isTurn(o.turn))return {stage,paper,turn:o.turn,...hand(o.turn,o.paper!==false,o.tap)}
   if(stage!=='sailing')return
   const p=o.wake
   const result:PassageNote={stage,paper}
