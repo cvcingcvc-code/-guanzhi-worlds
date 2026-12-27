@@ -1,11 +1,13 @@
 import {destination,publicEvent,ns,type Event,type Command} from './bridge'
 import type {Land} from './places'
-import {checkOffer,featureList,contract,isRoute,type RouteName,type Features,type Offer,type Invalid} from './contract'
+import {checkOffer,featureList,readingProfile,readingFeatures,contract,isRoute,type RouteName,type Features,type Offer,type Invalid} from './contract'
 export {checkOffer,featureList}
 type Result={ok:true}|{ok:false;reason:Invalid|'destroyed'|'origin'}
-type Discovery={ok:true;features:Features}|{ok:false;reason:'origin'|'destroyed'|'timeout'|'version'}
+type Discovery={ok:true;features:Features;reading?:ReturnType<typeof readingFeatures>}|{ok:false;reason:'origin'|'destroyed'|'timeout'|'version'}
 
 type Settings={
+  /** Ask whether this specific frame supports bilingual free stories. */
+  discoverReadings?:boolean
   url?:string; scene?:Land; stop?:string; story?:string; theme?:string; route?:string
   onEvent?:(event:Event)=>void
   /** Receives only a route key, and only after setCompletionReporting(true). */
@@ -39,7 +41,8 @@ export function mountWalk(host:HTMLElement,settings:Settings={}){
   let attached=false,ready=false,destroyed=false,report=!!settings.onEvent&&settings.report===true
   let goal:Command|undefined,playback:Command|undefined,completion=false
   const pending=new Set<(v:Discovery)=>void>()
-  const describe=()=>frame.contentWindow?.postMessage({ns,type:'describe'},url.origin)
+  const ask=settings.discoverReadings===true
+  const describe=()=>frame.contentWindow?.postMessage({ns,type:'describe',...(ask?{reading:readingProfile}:{})},url.origin)
   function discover():Promise<Discovery>{
     if(!same||destroyed)return Promise.resolve({ok:false,reason:destroyed?'destroyed':'origin'})
     return new Promise(resolve=>{
@@ -68,7 +71,11 @@ export function mountWalk(host:HTMLElement,settings:Settings={}){
     const msg=e.data
     if(destroyed||!same||e.origin!==url.origin||e.source!==frame.contentWindow||!msg||msg.ns!==ns)return
     if(msg.type==='capabilities'){
-      for(const finish of pending)finish(msg.contract===contract?{ok:true,features:featureList()}:{ok:false,reason:'version'})
+      const offered=ask&&msg.reading===readingProfile
+      for(const finish of pending){
+        if(msg.contract!==contract)finish({ok:false,reason:'version'})
+        else finish({ok:true,features:featureList(),...(offered?{reading:readingFeatures()}:{})})
+      }
       return
     }
     if(msg.type==='finished'){

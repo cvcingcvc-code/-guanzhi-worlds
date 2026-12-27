@@ -1,3 +1,4 @@
+import {arrivalQuestion} from './archive/story-arrival'
 import {getTheme} from './themes'
 import {byCode} from './archive/knowledge'
 import {roles,roleTasks,prompts} from './guide/words'
@@ -41,8 +42,8 @@ export function briefData(brief:Brief,flat:boolean,resume?:Lens){
     case 'walk':{
       const entry=byCode(target.id)!
       title=pick(entry.name,entry.en.name)
-      note=target.type==='story'?pick('抵达后会打开故事。','The story opens when you arrive.'):pick('到达后，自行点击“读故事”。','At the stop, tap 读故事 to open the story.')
-      items=[stop(entry.id)]
+      note=target.type==='story'?pick('抵达后打开故事，可在单篇中切换中英文。','Outside guided routes, this story opens in English.'):pick('到达后，自行点击“读故事”。','At the stop, tap 读故事 to open the story.')
+      items=[target.type==='story'?{code:entry.id,text:arrivalQuestion(entry.id,en)}:stop(entry.id)]
       button=target.type==='story'?pick('到场展读','Go to the story'):pick('带我过去','Take me there')
       break
     }
@@ -88,7 +89,9 @@ export function briefPage(brief:Brief,flat:boolean,resume?:Lens){
   const inherited=target.type==='route'&&target.id===heritage.id
   const {title,note,button,items,role,task,kind}=briefData(brief,flat,resume)
   const guide=en?'Guide':'行前导读'
-  const warning=en?'Fictional scenes. Controls in Chinese.':'各处均为游戏借景，操作界面为中文。'
+  const warning=target.type==='story'?
+    (en?'Fictional scene. Travel and guided routes in Chinese.':'虚构借景。漫游和路线操作为中文。'):
+    en?'Fictional scenes. Controls in Chinese.':'各处均为游戏借景，操作界面为中文。'
   const label=en?'Source':'出处'
   return `<article class="host-brief" lang="${brief.lang}" data-audience="${brief.audience}">
     <div class="brief-head">

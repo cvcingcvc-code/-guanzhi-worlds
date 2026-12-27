@@ -11,7 +11,7 @@ import {icon} from './icons'
 import {Progress,journalKey} from './progress'
 import {PathMemory,recording,heritage,isLens} from './path-memory'
 import type {PathActivity,PathPage,PathControls,Presenter} from './path-screen'
-import type {Lens} from './guide/signals'
+import type {Lang,Lens} from './guide/signals'
 import {isStudy,studyNames,type Study} from './practice'
 import {playSnow,pavilion} from './poetry'
 import {practise,workshop} from './studio'
@@ -91,8 +91,8 @@ let requestedPanel=params.has('route')?params.get('route')===heritage.id?'family
   params.has('theme')?theme?'theme':'unavailable':
   params.has('story')&&!linkedStory||!params.has('story')&&params.has('stop')&&!findPin(params.get('stop')||'')?'unavailable':''
 const stop=requestedPanel?undefined:linkedStory||findPin(params.get('stop')||'')
-let taleOnArrival=requestedPanel?undefined:linkedStory
-const {readTale,practiceWords}=storyReader(!!taleOnArrival&&params.getAll('lang').length===1&&params.get('lang')==='en')
+let taleOnArrival:{pin:Landmark;lang?:Lang}|undefined=!requestedPanel&&linkedStory?{pin:linkedStory}:undefined
+const {readTale,practiceWords,setVisitor}=storyReader(!!taleOnArrival&&params.getAll('lang').length===1&&params.get('lang')==='en')
 let pair:Pair|undefined
 const initial=stop?.land||(requestedPanel==='family'?findPin(heritage.orders[family.draft?.lens||givenLens||'succession'][family.index]||'tea')!.land:requestedPanel==='history'?'snow':selected==='river'||selected==='snow'?selected:requestedPanel==='journey'&&!journey.phase?'river':progress.data.land)
 let walker=new Walker(initial)
@@ -229,6 +229,7 @@ async function collectPhoto(){
   finally{button.disabled=select.disabled=false}
 }
 function closeSheet(retake=false){
+  setVisitor()
   const reading=sheet.open&&!camera&&!retake
   if(knownDialog==='chat')needsDraw=true
   pair=undefined
@@ -248,6 +249,7 @@ function closeSheet(retake=false){
   if(retake){exposure=undefined;camera?.refresh()}
 }
 function display(type:string,html:string){
+  if(type!=='story'&&type!=='practice')setVisitor()
   taleOnArrival=undefined
   disposeStudio()
   input.reset()
@@ -669,11 +671,11 @@ function guide(pin:Landmark){
   // A route can start within reach of its destination. Remove old actions before the next tap.
   if(!loading)updateHUD()
 }
-function walkTo(pin:Landmark,read=false,editorial?:Pair){
+function walkTo(pin:Landmark,reading?:{pair?:Pair;lang?:Lang}){
   pauseVisit()
-  taleOnArrival=read?pin:undefined
+  taleOnArrival=reading?{pin,lang:reading.lang}:undefined
   closeSheet()
-  pair=editorial
+  pair=reading?.pair
   if(pin.land!==walker.land){void enter(pin.land,pin);return}
   if(trip){
     afterDock=pin.id==='bell'?undefined:pin
@@ -685,12 +687,14 @@ function walkTo(pin:Landmark,read=false,editorial?:Pair){
   guide(pin)
 }
 function arrivedForReading(){
-  const pin=taleOnArrival
-  if(!pin||pin.land!==walker.land||!enabled())return
+  if(!taleOnArrival||!enabled())return
+  const {pin,lang}=taleOnArrival
+  if(pin.land!==walker.land)return
   if(trip){
     if(pin.id!=='bell'||!atBridge())return
   }else if(nearby!==pin||walker.route.length||walker.turning||view?.settling())return
   taleOnArrival=undefined
+  if(!trip&&!pair&&!inStory(pin.id))setVisitor(pin.id,lang)
   openTale(pin)
 }
 function follow(){
@@ -1181,11 +1185,12 @@ async function offerGuide(brief:Brief){
     if(!gate.isConnected||!sheet.open)return
     function show(selection:Brief){
       display('brief',briefPage(selection,flat,family.draft?.lens))
+      if(selection.lang==='en')sheet.querySelector('.close')?.setAttribute('aria-label','Close')
       sheet.querySelector<HTMLButtonElement>('[data-lang]')!.onclick=()=>{
         if(!paused)show({...selection,lang:selection.lang==='en'?'zh':'en'})
       }
       sheet.querySelector<HTMLButtonElement>('[data-enter]')!.onclick=()=>{
-        if(!paused)command(selection.target,selection.lens)
+        if(!paused)command(selection.target,selection.lens,selection.lang)
       }
     }
     show(brief)
@@ -1193,7 +1198,7 @@ async function offerGuide(brief:Brief){
     retryPrompt(gate,()=>void offerGuide(brief),en)
   }
 }
-function command(cmd:Command,lens?:Lens){
+function command(cmd:Command,lens?:Lens,lang?:Lang){
   if(cmd.type==='pause'||cmd.type==='resume'){setPaused(cmd.type==='pause');return}
   if(trip?.passage)settlePassage()
   requestedPanel=''
@@ -1209,7 +1214,7 @@ function command(cmd:Command,lens?:Lens){
   if(cmd.type==='open')void enter(cmd.scene)
   if(cmd.type==='walk'||cmd.type==='story'){
     const pin=findPin(cmd.id)
-    if(pin)walkTo(pin,cmd.type==='story')
+    if(pin)walkTo(pin,cmd.type==='story'?{lang}:undefined)
   }
   if(cmd.type==='route'||cmd.type==='theme'){
     if(walker.route.length)walker.cancel()
@@ -1466,7 +1471,7 @@ game.addEventListener('click',event=>{
     const pick=findPin(d.story||''),topic=getTheme(d.pair)
     if(pick&&topic?.pins.some(id=>id===pick.id)){
       if(journey.active)journey.pause()
-      walkTo(pick,true,{theme:topic,pin:pick.id,second:false})
+      walkTo(pick,{pair:{theme:topic,pin:pick.id,second:false}})
       return
     }
   }
@@ -1476,7 +1481,7 @@ game.addEventListener('click',event=>{
       display('themes',themePage(pair.theme.id,progress,false,false,true))
       pair=undefined
     }else if(peer&&pair.theme.pins.some(id=>id===peer.id)&&peer.id!==pair.pin){
-      walkTo(peer,true,{theme:pair.theme,pin:peer.id,second:true})
+      walkTo(peer,{pair:{theme:pair.theme,pin:peer.id,second:true}})
     }
     return
   }

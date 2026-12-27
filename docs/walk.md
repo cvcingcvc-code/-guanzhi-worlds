@@ -149,7 +149,7 @@ consent.onchange = () => trip.setReporting(consent.checked)
 
 ### 同源导读与最少回传
 
-`embed.js` 保留既有布尔方法，`trip.route('history')` 和 `trip.route('family')` 可直接到相应的路线页。协议扩展为 `guanzhi.walk/1.1`。只在收到 `describe` 时回答合约版本，未授权的普通握手仅返回 `available`。SDK 版本与播放器匹配才会给出本地声明的能力清单。主界面为中文，英文覆盖行前导读和知识条目。使用纯净可信的游戏地址，切勿把用户信息拼进地址或查询串。
+`embed.js` 保留既有布尔方法，`trip.route('history')` 和 `trip.route('family')` 可直接到相应的路线页。协议扩展为 `guanzhi.walk/1.1`。只在收到 `describe` 时回答合约版本，未授权的普通握手仅返回 `available`。SDK 版本与播放器匹配才会给出本地声明的能力清单。主界面为中文。英文覆盖行前导读、知识条目和十处自由单篇。选 `story` 预览，到场展读时沿用来宾最后确认的语言。使用纯净可信的游戏地址，切勿把用户信息拼进地址或查询串。
 
 ```js
 import {mountWalk, checkOffer} from './walk/embed.js'
@@ -177,10 +177,15 @@ window.addEventListener('pagehide', () => player.setCompletionReporting(false))
 | `checkOffer(input)` | 本地验证。只收公开代号，未知字段或多目标均拒绝。错误为 `fields`、`one-target`、`destination`、`language`、`audience`、`lens`。失败对象不反射输入 |
 | `discover()` | 返回版本匹配的能力声明。失败为 `version`、`timeout`、`destroyed`、`origin`，8 秒无响应报超时，宿主应提供独立游玩入口 |
 | `present(input)` | 返回 `{ok:true}` 表示排队或发送成功，错误同本地验证及销毁、异源状态。收到无效的原始消息时游戏静默丢弃 |
+| `discoverReadings: true` | 可选的 `mountWalk` 参数。显式询问单篇能力时，`discover()` 成功结果可多带 `reading`。旧播放器没有这一字段。普通探测的消息不变 |
 | `setCompletionReporting(true)` | 必须有 `onComplete`。新完成一趟后仅发 `{ns:'guanzhi.walk.v1', type:'finished', id:'family'}` 或另两条公开路线代号。无到访、场景、印数或答案。重开旧作不回传 |
 | `setReporting(true)` | 旧版会话回传，须有 `onEvent`。与上项互斥，二者任一设为 `false` 即停止回传并清空本次计数。权限由可信的宿主页说明并取得，不可替来宾勾选 |
 
-复查命令为 `npm --prefix web run handoff:walk`。另在 `web` 下跑 `PLAY=3d node walk/tests/handoff.mjs` 与 `node walk/tests/integration.mjs`。同源本机验证不能代替客户站点的框架策略、单点登录及数据处理审计。
+在配置中启用 `discoverReadings`，确认 `current.ok && current.reading?.languages.includes('en')`，再用 `player.present({story:'tea',lang:'en',audience:'guest'})`。`reading.stories` 列出十个单篇代号，`reading.practices` 仅有煮水分茶和击缶。旧播放器仍可预览导读。未返回此字段时，宿主不应保证操作有译稿。
+
+访客在预览里切中英文后点进入，才按这一次选择展读。退出单篇后恢复自选阅读习惯。跟线、船上、主题对读、舞台走动和行记主界面仍用中文。手写题句、练习记录和阅读偏好不会附加到网址或消息里。`?story=tea&lang=en` 直接入场独立可用。
+
+复查命令为 `npm --prefix web run visit-reading:walk` 和 `npm --prefix web run handoff:walk`。另在 `web` 下跑 `PLAY=3d node walk/tests/handoff.mjs` 与 `node walk/tests/integration.mjs`。同源本机验证不能代替客户站点的框架策略、单点登录及数据处理审计。
 
 ## 两境十处
 

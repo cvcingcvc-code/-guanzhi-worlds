@@ -19,6 +19,8 @@ export function prepareVisit(game:ReturnType<typeof mountWalk>,view:{show():void
   const warning=get('plan-error')
   const capabilities=featureList()
   let supported=false,epoch=0
+  let reading:string[]=[],practices:string[]=[]
+  const note=document.querySelector<HTMLElement>('#brief-form .plan-note')!
   let make:typeof import('./brief').briefData|undefined
   function group(name:string,key:string,keys:string[],title:(id:string)=>string){
     const group=document.createElement('optgroup')
@@ -57,6 +59,12 @@ export function prepareVisit(game:ReturnType<typeof mountWalk>,view:{show():void
     get('lens-box').hidden=target.value!=='route.family'
     send.disabled=!supported||!data.ok
     if(!data.ok)return
+    const destination=data.brief.target
+    const id=destination.type==='story'?destination.id:''
+    const scope=reading.includes(id)?
+      (practices.includes(id)?'单篇和这项练习可用英文，漫游为中文。':'单篇可用英文，漫游和路线为中文。'):
+      '可选英文导读，游境以中文为主。'
+    note.textContent=scope+'虚构借景。不会改变进度回传偏好。'
     const audience:Audience=data.brief.audience,k=data.brief.lang==='en'?1:0
     const preview=make?.(data.brief,new URLSearchParams(location.search).get('mode')==='map')
     get('plan-role').lang=get('plan-sample').lang=data.brief.lang
@@ -76,7 +84,7 @@ export function prepareVisit(game:ReturnType<typeof mountWalk>,view:{show():void
   }
   async function verify(){
     const ticket=++epoch
-    supported=false;warning.hidden=true
+    supported=false;reading=[];practices=[];warning.hidden=true
     reconnect.hidden=true;send.hidden=false
     get('versions').textContent='正在核对版本…'
     send.textContent='正在核对版本…'
@@ -91,6 +99,7 @@ export function prepareVisit(game:ReturnType<typeof mountWalk>,view:{show():void
       return
     }
     const f=reply.features
+    reading=reply.reading?.stories||[];practices=reply.reading?.practices||[]
     get('versions').textContent=f.contract+'　/　'+f.routes.length+' 条路线，'+f.stories.length+' 个故事。仅传公开代号。'
     supported=true;preview()
   }

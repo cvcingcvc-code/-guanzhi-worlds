@@ -17,26 +17,31 @@ export function soundCaption(node:HTMLElement,stage?:keyof typeof sounds){
 // Free reading only. A translated view never awards a second stamp,
 // re-enters a story, changes the answer or notifies the embedding page.
 export function storyReader(initial:boolean){
-  let english=initial
+  const preference={english:initial}
+  let visitor:{id:string;english:boolean}|undefined
+  function setVisitor(id?:string,lang?:'zh'|'en'){
+    visitor=id&&lang?{id,english:lang==='en'}:undefined
+  }
   let bundle:typeof import('./story-english')|undefined
   let loading:Promise<typeof import('./story-english')>|undefined
   function load(){
     return loading??=import('./story-english').then(mod=>bundle=mod)
   }
   // A rejected optional request must not block the original Chinese game.
-  if(english)void load().catch(()=>{})
+  if(initial)void load().catch(()=>{})
   function readTale(sheet:HTMLDialogElement,step:Reading){
     const root=sheet.querySelector<HTMLElement>('.tale')
     const place=root?.querySelector('.art-place')
     if(!root||!place)return
+    const reading=visitor?.id===step.id?visitor:preference
     const bar=document.createElement('div'),button=document.createElement('button')
     bar.className='story-tools'
     button.type='button';button.className='tale-language'
     place.before(bar)
     bar.append(place,button)
     const title=(busy=false)=>{
-      button.textContent=busy?'EN …':english?'中文':'English'
-      button.lang=english&&!busy?'zh-Hans':'en'
+      button.textContent=busy?'EN …':reading.english?'中文':'English'
+      button.lang=reading.english&&!busy?'zh-Hans':'en'
       button.disabled=busy
     }
     let translate:((on:boolean)=>void)|undefined
@@ -52,7 +57,7 @@ export function storyReader(initial:boolean){
     }
     function fail(){
       if(!root?.isConnected||!sheet.open)return
-      english=false
+      reading.english=false
       loading=undefined
       button.disabled=false
       button.textContent='Retry EN'
@@ -64,13 +69,13 @@ export function storyReader(initial:boolean){
       root.querySelector('.story-text')?.prepend(warning)
     }
     function show(){
-      if(english&&!bundle){
+      if(reading.english&&!bundle){
         root?.querySelector('.reading-error')?.remove()
         title(true)
         void load().then(()=>render(true)).catch(fail)
-      }else render(english)
+      }else render(reading.english)
     }
-    button.addEventListener('click',()=>{english=!english;show()})
+    button.addEventListener('click',()=>{reading.english=!reading.english;show()})
     show()
   }
   // Use the language that is actually visible. A queued or failed request
@@ -79,5 +84,5 @@ export function storyReader(initial:boolean){
     const translated=sheet.open&&sheet.querySelector('.tale[lang=en]:not([hidden]),.studio[lang=en]')
     return translated&&bundle?bundle.practiceEn:practiceZh
   }
-  return {readTale,practiceWords}
+  return {readTale,practiceWords,setVisitor}
 }

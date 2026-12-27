@@ -16,7 +16,7 @@ let paused=false,approved=false,minimal=false
 only.checked=report.checked=false
 const game=mountWalk(el('host'),{
   url:new URLSearchParams(location.search).get('mode')==='map'?'./index.html?mode=map':'./index.html',
-  report:false,
+  report:false,discoverReadings:true,
   onComplete:id=>{if(minimal)status.textContent='已完成 · '+routes[id]},
   onEvent:event=>{
     const label=event.scene==='river'?'烟雨江南':'雪落京华'

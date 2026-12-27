@@ -1,6 +1,6 @@
 import {type Land,findPin} from './places'
 import {getTheme} from './themes'
-import {ns,isRoute,isScene,target,contract,checkOffer,type Destination,type Offer,type RouteName} from './contract'
+import {ns,isRoute,isScene,target,contract,readingProfile,checkOffer,type Destination,type Offer,type RouteName} from './contract'
 export {ns}
 export type Command=Destination|{type:'present';offer:Offer}|{type:'pause'|'resume'}
 export type Finished={type:'finished';id:RouteName}
@@ -41,7 +41,7 @@ export function connect(accept:(value:Command)=>void){
   let connected=false,report=false,completion=false,ack=false,last:Event|undefined
   const stamps={river:new Set<string>(),snow:new Set<string>()}
   const practised=new Set<string>()
-  const post=(data:Event|Finished|{type:'available'}|{type:'capabilities';contract:typeof contract})=>parent.postMessage({ns,...data},location.origin)
+  const post=(data:Event|Finished|{type:'available'}|{type:'capabilities';contract:typeof contract;reading?:typeof readingProfile})=>parent.postMessage({ns,...data},location.origin)
   function ready(){
     if(!connected||!last)return
     if(report)post({...last,count:stamps[last.scene].size})
@@ -58,7 +58,7 @@ export function connect(accept:(value:Command)=>void){
       return
     }
     if(msg.type==='describe'){
-      post({type:'capabilities',contract})
+      post({type:'capabilities',contract,...(msg.reading===readingProfile?{reading:readingProfile}:{})})
       return
     }
     const cmd=destination(msg)

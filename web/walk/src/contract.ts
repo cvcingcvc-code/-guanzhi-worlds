@@ -6,6 +6,11 @@ import type {Audience,Lang,Lens} from './guide/signals'
 
 export const ns='guanzhi.walk.v1'
 export const contract='guanzhi.walk/1.1'
+// A separate, opt-in feature. Do not infer it from the older 1.1 guide.
+export const readingProfile='guanzhi.reading/1'
+export function readingFeatures(){
+  return {profile:readingProfile,languages:[...languages],stories:allPins.map(p=>p.id),practices:['tea','drum']}
+}
 const scenes=['river','snow'] as const
 const audiences=['public','parent','school','guest','curator'] as const satisfies readonly Audience[]
 const languages=['zh','en'] as const satisfies readonly Lang[]

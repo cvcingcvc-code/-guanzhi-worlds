@@ -165,3 +165,12 @@
 | ![错误提示抵住弹窗底边](../evidence/walk/136-parent-old.jpg) | ![提示在左，重新连接在右](../evidence/walk/136-parent-new.jpg) |
 
 连上后[恢复导读和说明](../evidence/walk/136-parent-finish.jpg)，仍等用户主动预览。[桌面网页接入](../evidence/walk/136-desk.jpg)沿用左侧常驻选择，窄屏才用下方入口。
+
+### 第 137 轮 · 来宾选的语言跟到故事
+
+| 390 × 844 旧版，英文提示直接指向壶边 | 新版先问没有计时器怎么办 |
+|---|---|
+| ![原导读](../evidence/walk/137-before.jpg) | ![来宾先看问题](../evidence/walk/137-now.jpg) |
+| ![到场后突然出现中文](../evidence/walk/137-cn.jpg) | ![到场后延续英文提问](../evidence/walk/137-en.jpg) |
+
+[茶寮练习](../evidence/walk/137-tool.jpg) · [改选中文](../evidence/walk/137-zh.jpg) · [360 宽东廊](../evidence/walk/137-turn.jpg) · [桌面击缶](../evidence/walk/137-drum.jpg)。轻量示意图与三维证据分开。截图发现[嵌入小横屏](../evidence/walk/137-embed.jpg)在外页留出侧栏后，游戏实际宽 453，锅和按钮要分屏找。另查 342 × 597 的实际内页。

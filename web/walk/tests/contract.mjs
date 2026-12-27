@@ -27,6 +27,13 @@ for(const target of targets)for(const lang of f.briefLanguages)for(const audienc
     assert(source&&text&&source.source.links[0].startsWith('https://'))
     assert(html.includes(source.source.links[0]))
   }
+  if(target.story){
+    assert.equal(d.items.length,1)
+    const entry=byCode(target.story)
+    assert.notEqual(d.items[0].text,lang==='en'?entry.en.watch:entry.action)
+    assert(!/string of pearls|柳絮|ten households|Huai River|nothing in return|record the strike|第二沸|the edge|hold a fine/i.test(d.items[0].text))
+    assert(html.includes(lang==='en'?'Outside guided routes':'切换中英文'))
+  }
   if(target.lens)assert(d.items.every(i=>i.code.startsWith('fan.')))
   if(target.route)assert.equal(d.items.length,3)
   tasks.add(d.task);checks++
