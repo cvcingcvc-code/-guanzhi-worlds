@@ -1,0 +1,54 @@
+{
+  "ref": "846890ed61da438af72d52c7d039fbfe089a52d2",
+  "scope": "post-update tests against identical files on loopback, no authenticated browser",
+  "checks": [
+    {
+      "id": "boot",
+      "exit": 0,
+      "last": "OK all 360 740 native retry kept the query and journal usable",
+      "log_sha256": "03dc3eb1f053d15f19a84a513d3b10375dbbe864f12e2d14d0ac0de8a04db3fd"
+    },
+    {
+      "id": "embed",
+      "exit": 0,
+      "last": "3d 1280x800 embedded, pause, paired theme, story, report off/on, three stops 0",
+      "log_sha256": "527879ae44f03130464c2ae9a230b785854f0e981911586fd26f403a9cdfa69b"
+    },
+    {
+      "id": "explore",
+      "exit": 0,
+      "last": "OK slow network opt-out keeps the destination",
+      "log_sha256": "505d8ac92d1f2d1a0baff8e5e585ca5fcf42e15ae6f8ddd649491cd7d2263605"
+    },
+    {
+      "id": "fam",
+      "exit": 0,
+      "last": "OK family route succession map 390 844 three stations, quotations, export and replay",
+      "log_sha256": "56ac3fcd909d81c488a819ea0cf2b0bef7d784f0dee3aae7043a1e7ca70c5610"
+    },
+    {
+      "id": "hist",
+      "exit": 0,
+      "last": "OK history route map 390 844 three stops, source comparison, thought, export, restart, past work",
+      "log_sha256": "41597a20da0b1b427c6b72931ae9c4575b6a41ad8d3b65041d9ecafaddf4a065"
+    },
+    {
+      "id": "poem",
+      "exit": 0,
+      "last": "OK 4 trail layouts, invalid fragments, pause in peer, preserve plan, optional reading, denied persistence",
+      "log_sha256": "f420a039486fa58b7928e1db306aaea2885a99127acfb52a1218946fea937b3c"
+    },
+    {
+      "id": "en",
+      "exit": 0,
+      "last": "layouts 30 faults 0",
+      "log_sha256": "8ed3223702aef14a9f3659e9e761d4b6e73cb394a1929384aed7f4a6b1617816"
+    },
+    {
+      "id": "rice",
+      "exit": 0,
+      "last": "OK riverside setting 390 844 map between",
+      "log_sha256": "5ef6f70e0d7830cb688212dcdcc1d6cc86fafe40d5cff9b5bba58382e1e12432"
+    }
+  ]
+}

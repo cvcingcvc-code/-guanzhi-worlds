@@ -33,4 +33,4 @@
 
 讲稿与计时在[本机演练包](../../web/walk/field/START.txt)。在 `web` 完成依赖安装后运行 `npm run kit:walk`，解压按 START 说明操作。图与逐步读稿共用[一份源文件](../../web/walk/field/explain.mjs)，修改后用 `npm run test:figures` 重新校图。请把新的 `diagram-*.svg` 与本目录逐一比对再替换。复核每个入口和印刷版，勿把演练用图作为客户或专家意见。
 
-[竞赛核对](../../docs/competition.md) · [操作脚本](../../docs/walk-demo.md) · [文化审核](../../docs/cultural-audit.md) · [性能证据](../../docs/performance.md) · [试点](../../docs/commercial.md) · [验收](../../docs/acceptance.md)
+[四段放映与复录](film/README.md) · [拍摄记录](../../evidence/walk/160-film/capture.json) · [竞赛核对](../../docs/competition.md) · [操作脚本](../../docs/walk-demo.md) · [文化审核](../../docs/cultural-audit.md) · [性能证据](../../docs/performance.md) · [试点](../../docs/commercial.md) · [验收](../../docs/acceptance.md)

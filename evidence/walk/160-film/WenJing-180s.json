@@ -1,0 +1,1748 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1440,
+      "height": 810,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "25/1",
+      "duration": "180.000000",
+      "nb_frames": "4500"
+    },
+    {
+      "codec_name": "aac",
+      "avg_frame_rate": "0/0",
+      "duration": "180.000000",
+      "nb_frames": "8439"
+    }
+  ],
+  "format": {
+    "duration": "180.000000",
+    "size": "54139751"
+  },
+  "sha256": "c6b16156ee12822fdca98733ce0965357bc006b8dd9aadec70dcf216ec9ac391",
+  "source": [
+    {
+      "source": "wander151",
+      "name": "wharf",
+      "frames": 6,
+      "sha256": "f1f3c538a73159ab98cd9c5cbe5cd3e95188410e10b29a020afccb378201c105"
+    },
+    {
+      "source": "wander151",
+      "name": "walk",
+      "frames": 48,
+      "sha256": "7571b445685c2ef12583b473ce9e1ef4b92d96153b035a367dede14fa55987dc"
+    },
+    {
+      "source": "wander151",
+      "name": "glance",
+      "frames": 18,
+      "sha256": "2d8025df996f88639a75b85158e19bca7dc68ef7e638909d316374152280b295"
+    },
+    {
+      "source": "wander151",
+      "name": "eyes",
+      "frames": 32,
+      "sha256": "1d560d94e937f26e4d077bf67df4ba6a06626d951e035b875cedf4d0fc7513a6"
+    },
+    {
+      "source": "wander151",
+      "name": "turn",
+      "frames": 14,
+      "sha256": "ef465f6ce2524a7c2ffb028c4e04a7b2670b22d755ae16f7cb77402eb4a4510d"
+    },
+    {
+      "source": "night151",
+      "name": "snow",
+      "frames": 41,
+      "sha256": "c8e31aa09c89f5e632e0c476a9691d7b497adbaf1e5fe0e1d6e6eca4754f67e9"
+    },
+    {
+      "source": "family151",
+      "name": "opening",
+      "frames": 3,
+      "sha256": "a2d5813a9a7c6019602d07568cd8bc6a7737aa0f91e1abc4954591bbb2eb9145"
+    },
+    {
+      "source": "family151",
+      "name": "input",
+      "frames": 42,
+      "sha256": "11b4b4be02c9fa7f45bde2dd4ff4e238d01c810f80bf54f3f16d16f7c553213c"
+    },
+    {
+      "source": "family151",
+      "name": "fork",
+      "frames": 3,
+      "sha256": "496a619d07390dd917b1f6a6b27fa2886af599c017db5f18a1788fb157dc9a9b"
+    },
+    {
+      "source": "family151",
+      "name": "plan",
+      "frames": 4,
+      "sha256": "f9e7bff9bc732dfc37adef6fcbb91be2bd3ea32241f3ba9d10f22146fcfcf0de"
+    },
+    {
+      "source": "family151",
+      "name": "entry",
+      "frames": 4,
+      "sha256": "c993cfadd1fdfd8ab83a918b89a8a32bfe3aaba1aa27f45e2aacc27edda47154"
+    },
+    {
+      "source": "family151",
+      "name": "arrive-tea",
+      "frames": 16,
+      "sha256": "8b30b2dd26e16f23201511d2177894e90935cca97efad2a9c47f9e553a61927a"
+    },
+    {
+      "source": "family151",
+      "name": "hold-tea",
+      "frames": 5,
+      "sha256": "a55b3b7479928ce2cd045cc064095ce0847c0873a7a2c6a4fecdf0761bbad389"
+    },
+    {
+      "source": "family151",
+      "name": "lid",
+      "frames": 26,
+      "sha256": "70b9e9e4334141f9d7a626e292a62ce5a4f667c0a3bc689d442585ff6343f81b"
+    },
+    {
+      "source": "family151",
+      "name": "voice-tea",
+      "frames": 4,
+      "sha256": "0aaa9c7c68f6cf70c849ae19c9d261056fd5614328db10498a18ff7be6a0f827"
+    },
+    {
+      "source": "family151",
+      "name": "book-tea",
+      "frames": 4,
+      "sha256": "ed09a89897396cf49c8e89b709d124dc6c3039d5cf3fdbf5fc7089fb5005c2de"
+    },
+    {
+      "source": "family151",
+      "name": "arrive-letter",
+      "frames": 7,
+      "sha256": "29fabd8c9474dc90d4e8ac530ff490df815b4479a5a47b9aee0fea5d3846e5d3"
+    },
+    {
+      "source": "family151",
+      "name": "hold-letter",
+      "frames": 5,
+      "sha256": "85c6e59c82642b62505efc254e6bbb61f724f7a6fb421e0b33a828fe5b5df141"
+    },
+    {
+      "source": "family151",
+      "name": "title",
+      "frames": 12,
+      "sha256": "5991a925521414a008e5012b4a7b662a00fc9e8fc27a8ec0bce942667d1cac48"
+    },
+    {
+      "source": "family151",
+      "name": "voice-letter",
+      "frames": 4,
+      "sha256": "21928551e18f5efc9fb803d92add03b017e54d5cbf6c193a362769bbd420a51b"
+    },
+    {
+      "source": "family151",
+      "name": "book-letter",
+      "frames": 4,
+      "sha256": "ac9579e4f19c46816cf2354bc8c0bf652abe575b85d6a138107c0d6f0ce16ea8"
+    },
+    {
+      "source": "family151",
+      "name": "arrive-terrace",
+      "frames": 7,
+      "sha256": "c3f8760c4fa6d9bca7998332e9cbca32f18fb2cc52040c93c705c7cfd3b5a65d"
+    },
+    {
+      "source": "family151",
+      "name": "hold-terrace",
+      "frames": 5,
+      "sha256": "d2730db61aa142399f47b37791d86adb4059a2078625712d28646efd16a74b53"
+    },
+    {
+      "source": "family151",
+      "name": "pick-0",
+      "frames": 4,
+      "sha256": "33f6adf80a267765f2288fd31a7ba4b9328c38a15faf19524067154914c8d4f4"
+    },
+    {
+      "source": "family151",
+      "name": "switch-0",
+      "frames": 19,
+      "sha256": "8b4b1dfcba387790c1a6cca46f13dbd5c5b2467fab0c8f3894e82106116f6f7c"
+    },
+    {
+      "source": "family151",
+      "name": "pick-1",
+      "frames": 4,
+      "sha256": "bcfec39efbaa9340189dd772f3a2f14125e62a2d8628846bbf799ac2fa732362"
+    },
+    {
+      "source": "family151",
+      "name": "switch-1",
+      "frames": 19,
+      "sha256": "64f17b69fef3cfcac297621ccfa6ebd785091ddca4ea913f50577747ed982b91"
+    },
+    {
+      "source": "family151",
+      "name": "voice-terrace",
+      "frames": 4,
+      "sha256": "4052f1bd251c7c6c57c73b927f28c2e70554a9571778430e7837fe21e32ce130"
+    },
+    {
+      "source": "family151",
+      "name": "book-terrace",
+      "frames": 4,
+      "sha256": "46f8460601159046cd68ceeb7fbb7282e83abc097a8d49933885511344caabee"
+    },
+    {
+      "source": "family151",
+      "name": "seal",
+      "frames": 36,
+      "sha256": "64168b5aa7a8e2ba12eff1e2cc8994e99e35ce088214c42c38d7033c4987b149"
+    },
+    {
+      "source": "family151",
+      "name": "work",
+      "frames": 4,
+      "sha256": "8c6c2f3ee14af1fe1e75c425c318e3fb3809746d43299ad9a0449a3d30dff29c"
+    },
+    {
+      "source": "family151",
+      "name": "card",
+      "frames": 4,
+      "sha256": "a6ee3c3c5de779859c416ce357867f7d8336f3d8468c1edfd8d1b36269ff53fc"
+    },
+    {
+      "source": "night151",
+      "name": "question",
+      "frames": 48,
+      "sha256": "93bda828396c56956aaa87cb5dcfc1d819e04108aba820ead5f981ea40a30ed5"
+    },
+    {
+      "source": "night151",
+      "name": "angle",
+      "frames": 4,
+      "sha256": "e1b8322fabe8f8aa7a27b6fd2cff41746b23cda3e92365000be36ee6230378ea"
+    },
+    {
+      "source": "night151",
+      "name": "plan",
+      "frames": 4,
+      "sha256": "d92ea62e06f15635ac4ccffe7dd2984c1ef6d5977290481ad998619eaa562048"
+    },
+    {
+      "source": "night151",
+      "name": "cast",
+      "frames": 4,
+      "sha256": "6e8b1458d91a325b1ec2efb47caa53928e5bd44fca671ae2440b044c96f39154"
+    },
+    {
+      "source": "night151",
+      "name": "board",
+      "frames": 39,
+      "sha256": "0efd852574d1d9deaa9674652a2c432ca85cf764f856b97abe53a8b068bdfffa"
+    },
+    {
+      "source": "night151",
+      "name": "oar",
+      "frames": 66,
+      "sha256": "054f5e75a5ffe2375955634f1f610e04e0730848dc50300a482340232985a80a"
+    },
+    {
+      "source": "night151",
+      "name": "canal",
+      "frames": 113,
+      "sha256": "52878e6ced15edd74fd2d425711b1455a10eefcebb6a4127c16afc14211551b1"
+    },
+    {
+      "source": "night151",
+      "name": "quay",
+      "frames": 18,
+      "sha256": "2534162d86ab0c15000a24f66d787f7a923aa9c58ce92ac182369c8f96cb77cc"
+    },
+    {
+      "source": "night151",
+      "name": "land",
+      "frames": 42,
+      "sha256": "31beeb15696d5cd2a4a64a59e5108cadccfb12395ceb1dd0d5a2020277579b25"
+    },
+    {
+      "source": "night151",
+      "name": "door",
+      "frames": 46,
+      "sha256": "3eb736384a4a4b00c2e5dc494a45165e3e2d06e6772147679bc601146eb28f58"
+    },
+    {
+      "source": "night151",
+      "name": "choices",
+      "frames": 4,
+      "sha256": "a3d9eb15054c9187d6475c38b429eee7971c722fe60164c148fac23bd4c647b2"
+    },
+    {
+      "source": "night151",
+      "name": "waiting",
+      "frames": 63,
+      "sha256": "2bce017ff4ab79cf4895bc004fd0f60c56d8ce10a4e00c9e280bbe16b6d3aa52"
+    },
+    {
+      "source": "night151",
+      "name": "ancient",
+      "frames": 5,
+      "sha256": "afb0be0a396499771f93c9fd2946d1f4a56dec7c793ea6ff459109b4e319f153"
+    },
+    {
+      "source": "night151",
+      "name": "reference",
+      "frames": 4,
+      "sha256": "cf0746ac056705aad7afa6b1a07fbe8dadb25d40884fd44e9467715f578e30cc"
+    },
+    {
+      "source": "night151",
+      "name": "echo",
+      "frames": 30,
+      "sha256": "7e7feb5769c4a7b975470aea8676442cd94ed0ec1b814f6fc407a6fdf2588ada"
+    },
+    {
+      "source": "night151",
+      "name": "afloat",
+      "frames": 35,
+      "sha256": "13ee61070929cc62b0e43bf2263ae164558a9caf629e01684991179b6afffbcf"
+    },
+    {
+      "source": "night151",
+      "name": "log",
+      "frames": 4,
+      "sha256": "5950d90659f9cd917a8ae03ec3416ba12cd1a1ad98927e8e2a910d92de33e40c"
+    },
+    {
+      "source": "night151",
+      "name": "approach",
+      "frames": 66,
+      "sha256": "a890c3168b293f52b876685c60bbc3a7ca01f7d9858edb86dedec32758dc16e7"
+    },
+    {
+      "source": "night151",
+      "name": "bell",
+      "frames": 36,
+      "sha256": "276b958472a47ce064f87c14c2d58f6207a98ab581f8a03648780e5148f5efb9"
+    },
+    {
+      "source": "night151",
+      "name": "far",
+      "frames": 30,
+      "sha256": "e14693193b169d8a5a8ac089427615f5e57d3b022c7c26e85130fb1aebae2b83"
+    },
+    {
+      "source": "night151",
+      "name": "listen",
+      "frames": 63,
+      "sha256": "a1074b81d7bebf7edfe2042f6cafbdd35c39078f08e391531ef6fe8ce62dfdce"
+    },
+    {
+      "source": "night151",
+      "name": "heard",
+      "frames": 3,
+      "sha256": "21a406a2de51b17a89cab498a3707e917d92a24bc3a98668f75b1de00713efdf"
+    },
+    {
+      "source": "night151",
+      "name": "poetry",
+      "frames": 4,
+      "sha256": "fa67e0cede1f2804f779d674ac66b0dd14fdd5f568d174adb22eebc9fd3d8f6b"
+    },
+    {
+      "source": "night151",
+      "name": "simile",
+      "frames": 3,
+      "sha256": "c1b9ef7372bceaf5c20c8bf4a25f44cd20684fbfd2f3364f4f277302a81f5e92"
+    },
+    {
+      "source": "night151",
+      "name": "salt",
+      "frames": 43,
+      "sha256": "6459f4b306d3b83cfec6f37d7823e60edc3f8bc69640f854e31566c02a2a2ee6"
+    },
+    {
+      "source": "night151",
+      "name": "willow",
+      "frames": 57,
+      "sha256": "eccbc5abadd277380f3e249894f905e32e4134c4c98a03c5b489afe54a7c501e"
+    },
+    {
+      "source": "night151",
+      "name": "pair",
+      "frames": 3,
+      "sha256": "e9b645529e95da01167bf5a27f741582e98ca45d2bd79c95a96797d8fac8e013"
+    },
+    {
+      "source": "night151",
+      "name": "line",
+      "frames": 21,
+      "sha256": "c0c39835f8888270dcd7945c02078f1e7eee8189ecd5395e99d8bc3536524568"
+    },
+    {
+      "source": "night151",
+      "name": "review",
+      "frames": 3,
+      "sha256": "e0affe160c9f6fbbc74fa1537b5c926ce533a8759115e0d3ebf689d535f9fa99"
+    },
+    {
+      "source": "night151",
+      "name": "edition",
+      "frames": 3,
+      "sha256": "03c0f0a57ed99bd1328ec2cae5dd769bd25b0b6546a3bd1f563f8b2f0398772c"
+    },
+    {
+      "source": "night151",
+      "name": "hide",
+      "frames": 3,
+      "sha256": "32ca1cdcc16b23820a27906adb9b099887b43254b180bd2e5697a9fd1e1c86d5"
+    },
+    {
+      "source": "history151",
+      "name": "entry",
+      "frames": 4,
+      "sha256": "a90ebddbf5572037852417ee5111929dd37de38d6a5088303389cff2b9dd9b0e"
+    },
+    {
+      "source": "history151",
+      "name": "arrive-drum",
+      "frames": 16,
+      "sha256": "26bad3988e11e9acbbafccca01aa873fdb4a3ceac98ac62b6096a9993749d21f"
+    },
+    {
+      "source": "history151",
+      "name": "hold-drum",
+      "frames": 5,
+      "sha256": "ce594ed406443474b0d51bde42a7bd8948fed8da83106978d9d8936db2310151"
+    },
+    {
+      "source": "history151",
+      "name": "strike",
+      "frames": 28,
+      "sha256": "947cbe72e3421608928adeb85601ac45aa8ea5b2fe9c33677953ebcc745e77ba"
+    },
+    {
+      "source": "history151",
+      "name": "voice-drum",
+      "frames": 4,
+      "sha256": "a02a8291848f51cceef9cb7613a724c8798cca8dd7e94d33cedea5b4ec297f24"
+    },
+    {
+      "source": "history151",
+      "name": "book-drum",
+      "frames": 4,
+      "sha256": "482f1a45e25979855781f2e6fdef48fecec249f745f7ab787d0b13c3217a2736"
+    },
+    {
+      "source": "history151",
+      "name": "arrive-letter",
+      "frames": 7,
+      "sha256": "d63aeec762133176917cee5b9f220dbec4a196394a69416d125c20e42edb31cc"
+    },
+    {
+      "source": "history151",
+      "name": "hold-letter",
+      "frames": 5,
+      "sha256": "2917e9613e907317064f185f8305d1c8c326564a69182e083be91da3b1275871"
+    },
+    {
+      "source": "history151",
+      "name": "turn",
+      "frames": 22,
+      "sha256": "3647314ff2b2552eabedc09bf4e6e17bf8d7d854e0d909936848eb53288e6908"
+    },
+    {
+      "source": "history151",
+      "name": "last",
+      "frames": 19,
+      "sha256": "a1087811ceabbf517572315c21e65fc1b2febb7c1da40cd3ee299c9af6ebff7a"
+    },
+    {
+      "source": "history151",
+      "name": "voice-letter",
+      "frames": 4,
+      "sha256": "187520024381a21f5a65c00a8aff0d299a4b82bef75c3f8f318a8ebc4b5ed4da"
+    },
+    {
+      "source": "history151",
+      "name": "book-letter",
+      "frames": 4,
+      "sha256": "86138e2028ea80114ae46fef6680eaa2c01ab758779552632b0ed91172ce7d5c"
+    },
+    {
+      "source": "history151",
+      "name": "arrive-terrace",
+      "frames": 7,
+      "sha256": "19beeb1c513cda9df600b65d1a0baae02fc20c0d67baef556ec739eccb1a1b1c"
+    },
+    {
+      "source": "history151",
+      "name": "hold-terrace",
+      "frames": 5,
+      "sha256": "414b6e2ff6e4c1bf06436e26911d4625281179d9f477df5b235b7bedb4b9e399"
+    },
+    {
+      "source": "history151",
+      "name": "coin-1",
+      "frames": 6,
+      "sha256": "4afe2ed36d19abf3d662b51c96861c36fa3886a9305045eb6ede71524dd058d7"
+    },
+    {
+      "source": "history151",
+      "name": "coin-2",
+      "frames": 6,
+      "sha256": "3f916d373588b734656fb0e7683e1a75b0ec3aedf7f8ebda6afa333ac3a37f7e"
+    },
+    {
+      "source": "history151",
+      "name": "coin-3",
+      "frames": 6,
+      "sha256": "06483048986697570387237201e0e9b65b257f7e9b3284700f1a64aaddade414"
+    },
+    {
+      "source": "history151",
+      "name": "coin-4",
+      "frames": 6,
+      "sha256": "599814e445323b24ece60ee189f993bf7c8e6543958e344a45072feae209a30b"
+    },
+    {
+      "source": "history151",
+      "name": "coin-5",
+      "frames": 6,
+      "sha256": "f4cda2d0f71141554541537aec910ec7ba46a9ba22dbb8e5db7f5e33f7023952"
+    },
+    {
+      "source": "history151",
+      "name": "coin-6",
+      "frames": 6,
+      "sha256": "992d9345726c761872b9361d2e9977e150a016e17a05adae98df5d1800efa9ab"
+    },
+    {
+      "source": "history151",
+      "name": "coin-7",
+      "frames": 6,
+      "sha256": "73b12918e7b6388212246dbefb5d4be42effa9d76ff9d17e2fba4b41bd46889e"
+    },
+    {
+      "source": "history151",
+      "name": "coin-8",
+      "frames": 6,
+      "sha256": "d310488fa68e459478ea6e8598a1de5cf925ceff520ccd74a41797c31b80abe5"
+    },
+    {
+      "source": "history151",
+      "name": "coin-9",
+      "frames": 6,
+      "sha256": "f5ae6249ecfc1268175976e0b5354953b9458f055924dcaa0b53ba8acb266dfd"
+    },
+    {
+      "source": "history151",
+      "name": "voice-terrace",
+      "frames": 4,
+      "sha256": "c93e035a6126f1e27a696360f31006a96263dabdd841947581472b8934c0a945"
+    },
+    {
+      "source": "history151",
+      "name": "book-terrace",
+      "frames": 4,
+      "sha256": "c8e5112381f8ceff24feec8fe561ec54a28e7d424e89b92bc3a8116f71a47d71"
+    },
+    {
+      "source": "history151",
+      "name": "seal",
+      "frames": 18,
+      "sha256": "64f023b57dffad66bd5784d32274340d94ece2a212c0ab6bb3e4b73103c1ab13"
+    },
+    {
+      "source": "history151",
+      "name": "work",
+      "frames": 4,
+      "sha256": "22224a16fa14d801b5f169760110e9693d8a1ae759478ccb9b8591a447cb1196"
+    },
+    {
+      "source": "history151",
+      "name": "card",
+      "frames": 4,
+      "sha256": "ca376a3b1790997fcab09b35b09977d6b07390c3847ebda2e81e908252970a38"
+    },
+    {
+      "source": "night151",
+      "name": "find",
+      "frames": 17,
+      "sha256": "c10132d5af88d2d4f80d79a6d2bb7822b09f3b5caa36a47a3b2405abc0610a51"
+    },
+    {
+      "source": "night151",
+      "name": "own",
+      "frames": 4,
+      "sha256": "74ad1b4dd59cbd33d268362f63f0ea04535624167f73175ceea50e528abf4624"
+    }
+  ],
+  "spans": [
+    {
+      "start": 0,
+      "end": 96,
+      "part": "序",
+      "title": "问境",
+      "caption": "带着自己的问题，走进这片山河。",
+      "shots": [
+        [
+          "wander151/wharf",
+          33,
+          0
+        ],
+        [
+          "wander151/walk",
+          48,
+          0
+        ],
+        [
+          "wander151/glance",
+          15,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 96,
+      "end": 196,
+      "part": "序",
+      "title": "观止山河",
+      "caption": "在江南和京华，我走了三趟。每次，想找的东西都不同。",
+      "shots": [
+        [
+          "wander151/eyes",
+          46,
+          0
+        ],
+        [
+          "wander151/turn",
+          14,
+          0
+        ],
+        [
+          "snow",
+          40,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 196,
+      "end": 292,
+      "part": "一",
+      "title": "问家业",
+      "caption": "第一趟，带上一个做父母的疑问。",
+      "shots": [
+        [
+          "family151/opening",
+          25,
+          0
+        ],
+        [
+          "family151/input",
+          71,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 292,
+      "end": 396,
+      "part": "一",
+      "title": "问家业",
+      "caption": "「儿子不愿意接班。」最让我牵挂的，究竟是什么？",
+      "shots": [
+        [
+          "family151/fork",
+          104,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 396,
+      "end": 510,
+      "part": "一",
+      "title": "定读法",
+      "caption": "我选了「接手事业，还是接续一种责任？」",
+      "shots": [
+        [
+          "family151/plan",
+          114,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 510,
+      "end": 621,
+      "part": "一",
+      "title": "借景行读",
+      "caption": "问境用本地规则找到天一阁的故事。三站都借游戏里的景。",
+      "shots": [
+        [
+          "family151/entry",
+          111,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 621,
+      "end": 713,
+      "part": "一",
+      "title": "临水茶寮",
+      "caption": "我在茶寮打开书匣。家藏有三册，交给谁照看？",
+      "shots": [
+        [
+          "family151/arrive-tea",
+          33,
+          0
+        ],
+        [
+          "family151/hold-tea",
+          16,
+          0
+        ],
+        [
+          "family151/lid",
+          43,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 713,
+      "end": 800,
+      "part": "一",
+      "title": "合力守书",
+      "caption": "我选了分担照看的事，把书留在一起。",
+      "shots": [
+        [
+          "family151/voice-tea",
+          87,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 800,
+      "end": 913,
+      "part": "一",
+      "title": "追到原句",
+      "caption": "全祖望写下「吾闻」。我读到的是他的转述。",
+      "shots": [
+        [
+          "family151/book-tea",
+          113,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 913,
+      "end": 1008,
+      "part": "一",
+      "title": "西廊书案",
+      "caption": "换到书案，两家各有一份书目，我替对方找出缺的那册。",
+      "shots": [
+        [
+          "family151/arrive-letter",
+          30,
+          0
+        ],
+        [
+          "family151/hold-letter",
+          35,
+          0
+        ],
+        [
+          "family151/title",
+          30,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 1008,
+      "end": 1099,
+      "part": "一",
+      "title": "两家互通",
+      "caption": "既然要合力守书，我愿意再抄一份给他。",
+      "shots": [
+        [
+          "family151/voice-letter",
+          91,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 1099,
+      "end": 1210,
+      "part": "一",
+      "title": "读一封回信",
+      "caption": "王世贞的回信谈到互通书目。哪些书真的借过，还得另查。",
+      "shots": [
+        [
+          "family151/book-letter",
+          111,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 1210,
+      "end": 1316,
+      "part": "一",
+      "title": "承霁殿",
+      "caption": "再把散开的三张题签，照年份排好。",
+      "shots": [
+        [
+          "family151/arrive-terrace",
+          26,
+          0
+        ],
+        [
+          "family151/hold-terrace",
+          10,
+          0
+        ],
+        [
+          "family151/pick-0",
+          8,
+          0
+        ],
+        [
+          "family151/switch-0",
+          21,
+          0
+        ],
+        [
+          "family151/pick-1",
+          8,
+          0
+        ],
+        [
+          "family151/switch-1",
+          33,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 1316,
+      "end": 1398,
+      "part": "一",
+      "title": "留一行",
+      "caption": "我想记下，东西从哪里来到我手里。",
+      "shots": [
+        [
+          "family151/voice-terrace",
+          82,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 1398,
+      "end": 1497,
+      "part": "一",
+      "title": "看整理者",
+      "caption": "钱大昕在序里，也说到了如何留线索给后来的人。",
+      "shots": [
+        [
+          "family151/book-terrace",
+          99,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 1497,
+      "end": 1601,
+      "part": "一",
+      "title": "今天的回答",
+      "caption": "回到家，我想先约儿子一起整理旧照片。",
+      "shots": [
+        [
+          "family151/seal",
+          104,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 1601,
+      "end": 1724,
+      "part": "一",
+      "title": "带走家书",
+      "caption": "三次选择，三段原句，收进一封能带走的家书。",
+      "shots": [
+        [
+          "family151/work",
+          45,
+          0
+        ],
+        [
+          "family151/card",
+          78,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 1724,
+      "end": 1823,
+      "part": "二",
+      "title": "问抵达",
+      "caption": "第二趟，我想知道，非得到达目的地才算成功吗？",
+      "shots": [
+        [
+          "question",
+          51,
+          0
+        ],
+        [
+          "angle",
+          48,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 1823,
+      "end": 1911,
+      "part": "二",
+      "title": "乌篷渡",
+      "caption": "这次，我从乌篷渡出发，跟着灯火去访友。",
+      "shots": [
+        [
+          "plan",
+          40,
+          0
+        ],
+        [
+          "cast",
+          9,
+          0
+        ],
+        [
+          "board",
+          39,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 1911,
+      "end": 2010,
+      "part": "二",
+      "title": "亲手掌橹",
+      "caption": "按住前进键，自己掌橹穿过桥洞。",
+      "shots": [
+        [
+          "oar",
+          62,
+          0
+        ],
+        [
+          "canal",
+          37,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 2010,
+      "end": 2119,
+      "part": "二",
+      "title": "循灯上岸",
+      "caption": "靠岸，抬头看一眼灯，再走到门前。",
+      "shots": [
+        [
+          "canal",
+          35,
+          -35
+        ],
+        [
+          "quay",
+          18,
+          0
+        ],
+        [
+          "land",
+          42,
+          0
+        ],
+        [
+          "door",
+          14,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 2119,
+      "end": 2214,
+      "part": "二",
+      "title": "门前一念",
+      "caption": "敲门、静候、回船，还是再看看雪？",
+      "shots": [
+        [
+          "door",
+          32,
+          14
+        ],
+        [
+          "choices",
+          63,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 2214,
+      "end": 2287,
+      "part": "二",
+      "title": "等一等",
+      "caption": "我把脚步停在门外。",
+      "shots": [
+        [
+          "waiting",
+          73,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 2287,
+      "end": 2392,
+      "part": "二",
+      "title": "对读",
+      "caption": "《世说新语》写王子猷到了门口，转身回去了。",
+      "shots": [
+        [
+          "ancient",
+          105,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 2392,
+      "end": 2489,
+      "part": "二",
+      "title": "写下我的话",
+      "caption": "读完「兴尽而返」，我写下了自己的答案。",
+      "shots": [
+        [
+          "reference",
+          39,
+          0
+        ],
+        [
+          "echo",
+          58,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 2489,
+      "end": 2583,
+      "part": "二",
+      "title": "再上船",
+      "caption": "留住不同的答案，回船找一声钟。",
+      "shots": [
+        [
+          "afloat",
+          33,
+          0
+        ],
+        [
+          "log",
+          61,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 2583,
+      "end": 2685,
+      "part": "二",
+      "title": "听雨桥",
+      "caption": "把船停在桥下。先听桥外的钟。",
+      "shots": [
+        [
+          "approach",
+          62,
+          0
+        ],
+        [
+          "bell",
+          13,
+          0
+        ],
+        [
+          "far",
+          27,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 2685,
+      "end": 2788,
+      "part": "二",
+      "title": "听远近",
+      "caption": "换个位置再听，哪一声像是到了船边？",
+      "shots": [
+        [
+          "listen",
+          103,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 2788,
+      "end": 2878,
+      "part": "二",
+      "title": "读张继",
+      "caption": "「夜半钟声到客船。」我想再读一遍这个「到」。",
+      "shots": [
+        [
+          "heard",
+          37,
+          0
+        ],
+        [
+          "poetry",
+          53,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 2878,
+      "end": 2956,
+      "part": "二",
+      "title": "照雪梅",
+      "caption": "京华落雪了。雪更像盐，还是柳絮？",
+      "shots": [
+        [
+          "snow",
+          42,
+          0
+        ],
+        [
+          "simile",
+          36,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 2956,
+      "end": 3065,
+      "part": "二",
+      "title": "亲手试一试",
+      "caption": "手里的盐落得快，柳絮却能跟风走。",
+      "shots": [
+        [
+          "salt",
+          48,
+          0
+        ],
+        [
+          "willow",
+          61,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 3065,
+      "end": 3146,
+      "part": "二",
+      "title": "题句",
+      "caption": "我借了桥下的一声钟，为自己题一句。",
+      "shots": [
+        [
+          "pair",
+          25,
+          0
+        ],
+        [
+          "line",
+          56,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 3146,
+      "end": 3249,
+      "part": "二",
+      "title": "纪念笺",
+      "caption": "「隔水一舟听暮钟。」随想是否入笺，也由我决定。",
+      "shots": [
+        [
+          "review",
+          29,
+          0
+        ],
+        [
+          "edition",
+          35,
+          0
+        ],
+        [
+          "hide",
+          39,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 3249,
+      "end": 3352,
+      "part": "三",
+      "title": "问史笔",
+      "caption": "第三趟，如果由我来记录历史，谁会被写进去？",
+      "shots": [
+        [
+          "history151/entry",
+          103,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 3352,
+      "end": 3442,
+      "part": "三",
+      "title": "渑池之会",
+      "caption": "在东廊敲响陶缶，读战国时的渑池之会。",
+      "shots": [
+        [
+          "history151/arrive-drum",
+          36,
+          0
+        ],
+        [
+          "history151/hold-drum",
+          18,
+          0
+        ],
+        [
+          "history151/strike",
+          36,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 3442,
+      "end": 3530,
+      "part": "三",
+      "title": "并记两方",
+      "caption": "我把鼓瑟与击缶并列，给两边各留一行。",
+      "shots": [
+        [
+          "history151/voice-drum",
+          88,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 3530,
+      "end": 3626,
+      "part": "三",
+      "title": "读史记",
+      "caption": "《史记》记下的两行里，一个「令」字，分量落在谁身上？",
+      "shots": [
+        [
+          "history151/book-drum",
+          96,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 3626,
+      "end": 3736,
+      "part": "三",
+      "title": "翻开上书",
+      "caption": "再读西汉缇萦上书。这里把不同时地的故事放在了一条路上。",
+      "shots": [
+        [
+          "history151/arrive-letter",
+          32,
+          0
+        ],
+        [
+          "history151/hold-letter",
+          24,
+          0
+        ],
+        [
+          "history151/turn",
+          27,
+          0
+        ],
+        [
+          "history151/last",
+          27,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 3736,
+      "end": 3827,
+      "part": "三",
+      "title": "保留追问",
+      "caption": "这回，我留下了她对改过出路的追问。",
+      "shots": [
+        [
+          "history151/voice-letter",
+          91,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 3827,
+      "end": 3916,
+      "part": "三",
+      "title": "两种声音",
+      "caption": "把她的请求，同史书里的诏令对照着读。",
+      "shots": [
+        [
+          "history151/book-letter",
+          89,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 3916,
+      "end": 4015,
+      "part": "三",
+      "title": "一座露台",
+      "caption": "汉文帝想建一座露台。百金，在书里意味着什么？",
+      "shots": [
+        [
+          "history151/arrive-terrace",
+          27,
+          0
+        ],
+        [
+          "history151/hold-terrace",
+          29,
+          0
+        ],
+        [
+          "history151/coin-1",
+          8,
+          0
+        ],
+        [
+          "history151/coin-2",
+          8,
+          0
+        ],
+        [
+          "history151/coin-3",
+          8,
+          0
+        ],
+        [
+          "history151/coin-4",
+          8,
+          0
+        ],
+        [
+          "history151/coin-5",
+          8,
+          0
+        ],
+        [
+          "history151/coin-6",
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 4015,
+      "end": 4109,
+      "part": "三",
+      "title": "看见十户",
+      "caption": "我在天平上添到十户，看懂了书里的比方。",
+      "shots": [
+        [
+          "history151/coin-6",
+          10,
+          0
+        ],
+        [
+          "history151/coin-7",
+          10,
+          0
+        ],
+        [
+          "history151/coin-8",
+          10,
+          0
+        ],
+        [
+          "history151/coin-9",
+          10,
+          0
+        ],
+        [
+          "history151/voice-terrace",
+          54,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 4109,
+      "end": 4210,
+      "part": "三",
+      "title": "对读",
+      "caption": "我想让人先看见十户人家的家产，再读那句「何以台为」。",
+      "shots": [
+        [
+          "history151/book-terrace",
+          101,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 4210,
+      "end": 4312,
+      "part": "三",
+      "title": "写给自己",
+      "caption": "三站之后，留给我的问题是「谁还没有开口？」",
+      "shots": [
+        [
+          "history151/seal",
+          102,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 4312,
+      "end": 4400,
+      "part": "记",
+      "title": "交给同行者",
+      "caption": "把这一页给同伴看，听听他会怎么写。",
+      "shots": [
+        [
+          "history151/work",
+          36,
+          0
+        ],
+        [
+          "history151/card",
+          52,
+          0
+        ]
+      ]
+    },
+    {
+      "start": 4400,
+      "end": 4500,
+      "part": "记",
+      "title": "再出发",
+      "caption": "问境 · 观止山河　下一趟，想带什么问题来？",
+      "shots": [
+        [
+          "find",
+          32,
+          0
+        ],
+        [
+          "own",
+          68,
+          0
+        ]
+      ]
+    }
+  ],
+  "sound_source": "e112b77070f1c815869ddf9faa4bdaf5733f74e7d708feaed5f84e0c369d7a72",
+  "cues": [
+    [
+      0,
+      "river",
+      0.6,
+      4.1
+    ],
+    [
+      5.9,
+      "snow",
+      0.7,
+      2.299999999999999
+    ],
+    [
+      8.2,
+      "river",
+      0.6,
+      16
+    ],
+    [
+      23.6,
+      "river",
+      0.6,
+      13.199999999999996
+    ],
+    [
+      36.6,
+      "snow",
+      0.7,
+      16
+    ],
+    [
+      52.0,
+      "snow",
+      0.7,
+      16
+    ],
+    [
+      67.4,
+      "snow",
+      0.7,
+      1.2800000000000011
+    ],
+    [
+      72.9,
+      "river",
+      0.6,
+      12.099999999999994
+    ],
+    [
+      84.75,
+      "snow",
+      0.7,
+      16
+    ],
+    [
+      100.15,
+      "snow",
+      0.7,
+      2.25
+    ],
+    [
+      100.08,
+      "river",
+      0.6,
+      15.420000000000002
+    ],
+    [
+      115.48,
+      "river",
+      0.6,
+      0.01999999999999602
+    ],
+    [
+      115,
+      "snow",
+      0.7,
+      16
+    ],
+    [
+      130.4,
+      "snow",
+      0.7,
+      16
+    ],
+    [
+      145.8,
+      "snow",
+      0.7,
+      16
+    ],
+    [
+      161.20000000000002,
+      "snow",
+      0.7,
+      16
+    ],
+    [
+      176.60000000000002,
+      "snow",
+      0.7,
+      3.3999999999999773
+    ],
+    [
+      1.34,
+      "step",
+      4,
+      null
+    ],
+    [
+      1.76,
+      "step",
+      4,
+      null
+    ],
+    [
+      2.18,
+      "step",
+      4,
+      null
+    ],
+    [
+      2.6,
+      "step",
+      4,
+      null
+    ],
+    [
+      82.6,
+      "step",
+      4,
+      null
+    ],
+    [
+      83.03,
+      "step",
+      4,
+      null
+    ],
+    [
+      83.45,
+      "step",
+      4,
+      null
+    ],
+    [
+      83.87,
+      "step",
+      4,
+      null
+    ],
+    [
+      76.52,
+      "oar",
+      1.55,
+      null
+    ],
+    [
+      77.78,
+      "oar",
+      1.55,
+      null
+    ],
+    [
+      79.08,
+      "oar",
+      1.55,
+      null
+    ],
+    [
+      80.45,
+      "oar",
+      1.55,
+      null
+    ],
+    [
+      99.72,
+      "oar",
+      1.55,
+      null
+    ],
+    [
+      103.44,
+      "oar",
+      1.55,
+      null
+    ],
+    [
+      104.76,
+      "oar",
+      1.55,
+      null
+    ],
+    [
+      59.92,
+      "stamp",
+      0.38,
+      null
+    ],
+    [
+      66,
+      "stamp",
+      0.49,
+      null
+    ],
+    [
+      91.7,
+      "stamp",
+      0.53,
+      null
+    ],
+    [
+      106.31,
+      "far",
+      2.56,
+      3.05
+    ],
+    [
+      108.13,
+      "crossing",
+      1.46,
+      null
+    ],
+    [
+      118.61,
+      "snow",
+      0.21,
+      2.86
+    ],
+    [
+      127.18,
+      "stamp",
+      0.38,
+      null
+    ],
+    [
+      136.57,
+      "drum",
+      0.68,
+      null
+    ],
+    [
+      146.2,
+      "step",
+      2.5,
+      null
+    ],
+    [
+      165.3,
+      "stamp",
+      0.37,
+      null
+    ],
+    [
+      173.98,
+      "stamp",
+      0.6,
+      null
+    ]
+  ]
+}

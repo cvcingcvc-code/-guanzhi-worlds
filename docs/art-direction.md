@@ -362,3 +362,7 @@
 [原有配对](../evidence/walk/159-before.jpg)只读题，现在能在三维中从[第一篇的选择](../evidence/walk/159-go.jpg)走进[另一篇的观察问题](../evidence/walk/159-walk.jpg)。[首选入口换到车上](../evidence/walk/159-light.jpg)，玩家仍须自己点灯。[两次决定与两处记载放在一起](../evidence/walk/159-compare.jpg)。反向英文体验可从[文帝的担心](../evidence/walk/159-from.jpg)转到[先看合舟](../evidence/walk/159-ship.jpg)，[读两种说明](../evidence/walk/159-desktop.jpg)。
 
 保留失败稿。320×568 [英文与关窗键相遇](../evidence/walk/159-eng-old.jpg) → [关窗留在题图](../evidence/walk/159-eng.jpg)。568×320 [外层溢出](../evidence/walk/159-frame-old.jpg) → [右栏独立阅读](../evidence/walk/159-frame.jpg)。主题列表窄屏[修改前](../evidence/walk/159-menu-old.jpg)与[修改后](../evidence/walk/159-menu.jpg)。小横屏[只能看到第一篇](../evidence/walk/159-small-old.jpg) → [两篇并读](../evidence/walk/159-small.jpg)。[完成后回到主题](../evidence/walk/159-return.jpg)。短文点明借景和策展属性，放大文字时仍可纵向滚读。
+
+## 160 · 让投影与手机都能看清决定
+
+先看同一片同一时刻。[开场](../evidence/walk/160-small.jpg) → [加独立字幕](../evidence/walk/160-large.jpg)，[片尾](../evidence/walk/160-line.jpg) → [随想隐去](../evidence/walk/160-read.jpg)。窄屏把现在说到的句子放到控件外，章节高亮与 SRT 同一时间轴。跳到后面的章节后，把[横屏](../evidence/walk/160-rotate.jpg)画面带回视野。[宽屏](../evidence/walk/160-stage.jpg)可切换字号。保留[缺片](../evidence/walk/160-error.jpg)与[恢复](../evidence/walk/160-recover.jpg)，现场可改用系统播放器。
