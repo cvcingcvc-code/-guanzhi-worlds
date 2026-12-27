@@ -206,7 +206,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
     const simplified=source.indices.length-source.full
     const focus=(eye:PerspectiveCamera,range:number,mirror=false,capture=false)=>{
       const quick=low&&wasMoving&&!capture
-      sun.uniforms.reflectionPass.value=mirror?+(quality!=='fine'&&!capture):quick?2:0
+      sun.pass(mirror?quality!=='fine'&&!capture?1:0:quick?2:0)
       kit.focus(eye,range,mirror)
       const origin=winter?model.position:boat.position
       const far=eye.position.distanceToSquared(origin)>(winter?12*12:5*5)

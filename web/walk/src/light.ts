@@ -188,7 +188,7 @@ void main(){
   vec3 cold=night*actor*(vec3(.098,.146,.175)+vec3(.042,.089,.118)*(1.-abs(dot(n,view))));
   // A moving reflection retains silhouettes, lamps, mist and one shadow tap.
   // Grain, paper fibres, wet-stone highlights and foot contact are subpixel here.
-  if(reflectionPass>.5){
+  #ifdef QUICK_COLOUR
     vec3 q=(sunlight*vec4(wp+n*.021,1.)).xyz*.5+.5;
     float lit=texture(shade,vec3(q.xy,q.z-.0006));
     if(max(abs(q.x-.5),abs(q.y-.5))>.494)lit=1.;
@@ -215,8 +215,7 @@ void main(){
     if(abs(surface-2.)<.5||abs(surface-12.)<.5)paint=c+vec3(.092,.057,.021);
     vec3 fog=mix(haze,vec3(.137,.246,.342),night);
     gl_FragColor=vec4(mix(paint,fog,air(dist)),1.);
-    return;
-  }
+  #else
   vec3 an=abs(n);
   vec2 uv=an.y>.64?wp.xz:vec2(an.z>.67?wp.x:wp.z,wp.y);
   vec4 g=texture2D(grain,uv*.225);
@@ -367,6 +366,7 @@ void main(){
   color=mix(color,mist,fog);
   color+=.014*(hash(gl_FragCoord.xy)-.5);
   gl_FragColor=vec4(color,1.);
+  #endif
 }`
 const skyVertex=`
 varying vec3 wp;
@@ -427,6 +427,17 @@ export function lighting(land:Land,small:boolean){
   // Front faces of closed solids can be rendered before open trim.
   const closed=new ShaderMaterial(paint)
   const surface=new ShaderMaterial({...paint,side:DoubleSide})
+  // Choose a cached program once per pass. Keeping both paths in the fragment
+  // shader can make mobile and software drivers evaluate the full material
+  // even when the whole draw uses the small reflection/motion pass.
+  const quickDefines={...paint.defines,QUICK_COLOUR:1}
+  function pass(phase:0|1|2){
+    const previous=uniforms.reflectionPass.value
+    uniforms.reflectionPass.value=phase
+    if(!!phase===!!previous)return
+    closed.defines=surface.defines=phase?quickDefines:paint.defines
+    closed.needsUpdate=surface.needsUpdate=true
+  }
   function hour(value:Hour){
     const haze=uniforms.haze.value
     uniforms.night.value=+(value==='night')
@@ -458,7 +469,7 @@ export function lighting(land:Land,small:boolean){
   }))
   vault.frustumCulled=false;vault.renderOrder=8
   function dispose(){target.dispose();grain.dispose();field.map.dispose();traces?.map.dispose()}
-  return {surface,closed,bake,hour,uniforms,vault,dispose,traces,light:field.build}
+  return {surface,closed,bake,hour,pass,uniforms,vault,dispose,traces,light:field.build}
 }
 
 const waterVertex=`
