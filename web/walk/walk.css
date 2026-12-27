@@ -1739,19 +1739,19 @@ details a svg{width:15px}
 @keyframes entry-backup{from{visibility:hidden}to{visibility:visible}}
 
 /* A person on the street is a secondary invitation, below the story pins. */
-#street-call{position:absolute;top:0;left:0;pointer-events:auto;min-height:44px;padding:6px 12px;border:1px solid #fae6b89c;border-radius:22px;background:#112c2bed;color:var(--light);font-size:15px;gap:6px;box-shadow:0 2px 12px #161a1752;transition:none}
-#street-call svg,.meet-guide svg{color:var(--gold);width:18px;height:18px}
+:is(#street-call,#punt-call){position:absolute;top:0;left:0;pointer-events:auto;min-height:44px;padding:6px 12px;border:1px solid #fae6b89c;border-radius:22px;background:#112c2bed;color:var(--light);font-size:15px;gap:6px;box-shadow:0 2px 12px #161a1752;transition:none}
+:is(#street-call,#punt-call) svg,.meet-guide svg{color:var(--gold);width:18px;height:18px}
 .meet-guide{width:100%;min-height:48px;margin-top:9px;border:1px solid #8e74484f;border-radius:7px;color:#2c483c;background:#c0ab7121;font-weight:600}
 .meet-guide svg{color:#885b36}
 .meet-guide small{font-weight:400;font-size:12px;color:#6b604b}
-#sheet.sheet-chat{width:min(524px,calc(100vw - 26px));margin:auto auto max(22px,env(safe-area-inset-bottom));border-radius:13px}
-#sheet.sheet-chat::backdrop{backdrop-filter:none;background:linear-gradient(#1322240a 40%,#131d2166 94%)}
+#sheet:is(.sheet-chat,.sheet-boatman){width:min(524px,calc(100vw - 26px));margin:auto auto max(22px,env(safe-area-inset-bottom));border-radius:13px}
+#sheet:is(.sheet-chat,.sheet-boatman)::backdrop{backdrop-filter:none;background:linear-gradient(#1322240a 40%,#131d2166 94%)}
 @media(min-width:960px) and (min-height:521px) and (min-aspect-ratio:5/4){
-  #sheet.sheet-chat:has(.encounter:not(.on-paper)){margin:auto clamp(30px,6vw,144px) auto auto;width:min(422px,36vw)}
-  #sheet.sheet-chat:has(.encounter:not(.on-paper))::backdrop{background:linear-gradient(90deg,transparent 45%,#081c26a3)}
+  #sheet:is(.sheet-chat,.sheet-boatman):has(.encounter:not(.on-paper)){margin:auto clamp(30px,6vw,144px) auto auto;width:min(422px,36vw)}
+  #sheet:is(.sheet-chat,.sheet-boatman):has(.encounter:not(.on-paper))::backdrop{background:linear-gradient(90deg,transparent 45%,#081c26a3)}
 }
-#sheet.sheet-chat .pad{padding:20px 24px}
-#sheet.sheet-chat .close{width:44px;height:44px}
+#sheet:is(.sheet-chat,.sheet-boatman) .pad{padding:20px 24px}
+#sheet:is(.sheet-chat,.sheet-boatman) .close{width:44px;height:44px}
 .encounter h2{font-size:24px;line-height:1.55}
 #sheet .encounter h2:has(.first-leg){display:flex;align-items:baseline;flex-wrap:wrap;gap:0 15px;margin:6px 0}
 #sheet .encounter .first-leg{font:500 14px/1.5 system-ui,sans-serif;letter-spacing:0;color:#805535}
@@ -1759,13 +1759,13 @@ details a svg{width:15px}
 .talk-actions{display:flex;gap:9px;flex-wrap:wrap}
 .talk-actions button{flex:1;min-height:48px;white-space:nowrap;padding:7px 11px}
 @media(max-height:520px) and (min-width:540px){
-  #sheet.sheet-chat{width:min(390px,49vw);margin:auto 16px auto auto}
-  #sheet.sheet-chat .pad{padding:14px 16px}
+  #sheet:is(.sheet-chat,.sheet-boatman){width:min(390px,49vw);margin:auto 16px auto auto}
+  #sheet:is(.sheet-chat,.sheet-boatman) .pad{padding:14px 16px}
   .said{font-size:15px;margin:4px 0 9px}
   .encounter h2{font-size:20px}
 }
 @media(max-width:390px){
-  #sheet.sheet-chat .pad{padding:16px}
+  #sheet:is(.sheet-chat,.sheet-boatman) .pad{padding:16px}
   .talk-actions button{font-size:15px;padding:6px 8px}
 }
 
@@ -3078,4 +3078,52 @@ details a svg{width:15px}
     .night-account:focus-visible{outline:2px solid #985b30;outline-offset:-2px}
     .night-reply{min-width:0;padding-top:3px}
   }
+}
+
+/* A reply at the east bank, visually separate from the cited voice. */
+.meal-note .visit-punt{width:100%;min-height:46px;margin-top:9px;font:600 15px/1.4 system-ui;letter-spacing:0}
+#sheet.sheet-boatman{
+  --edge:max(14px,env(safe-area-inset-bottom));overflow:hidden;
+  max-height:min(90dvh,calc(100dvh - var(--edge) - max(18px,env(safe-area-inset-top))))
+}
+#sheet.sheet-boatman .boat-talk{
+  display:grid;max-height:inherit;grid-template-rows:auto minmax(0,1fr) auto;
+  row-gap:14px;padding:12px 22px 20px
+}
+#sheet.sheet-boatman .close{position:absolute;float:none;top:12px;right:15px;margin:0;width:44px;height:44px}
+#sheet .punt-name{display:flex;align-items:center;gap:10px;margin:0 47px 4px 0;justify-content:space-between}
+.punt-body{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ad9369 transparent;padding-right:2px}
+.punt-body:focus-visible{outline-offset:1px}
+.punt-body .said{margin:5px 0 12px}
+.boat-talk .punt-source{margin-bottom:0}
+#sheet .punt-name h2{margin:0}
+.punt-lang{padding:0 12px;min-height:44px;border-radius:6px;color:#445953;border:1px solid #40584561;font:600 14px/1.4 system-ui}
+.punt-setting{color:#895028;font:600 14px/1.5 system-ui;margin:0}
+.punt-source{border-top:1px solid #93784d55;margin:0 0 12px}
+.punt-source summary{padding:12px 0;cursor:pointer;color:#2c594f;font:600 15px/1.45 system-ui}
+.punt-source p{font:15px/1.6 system-ui;margin:0 0 8px}
+.punt-source q{font:600 17px/1.64 var(--serif)}
+.punt-source a{display:block;width:fit-content;min-height:44px;color:#804529;font:15px/1.6 system-ui;padding:10px 0}
+.boat-talk .eyebrow{margin:0;letter-spacing:.05em;line-height:1.45}
+.boat-talk .talk-actions button{white-space:normal;flex:1 1 auto;letter-spacing:0}
+.boat-talk .talk-actions button svg{flex-shrink:0}
+
+
+@media (min-width:404px) and (max-width:539px) and (max-height:520px) and (orientation:landscape){
+  #sheet.sheet-boatman{width:57vw;margin:auto max(10px,env(safe-area-inset-right)) auto auto}
+}
+@media (max-height:520px),(max-width:390px){
+  #sheet.sheet-boatman .boat-talk{padding:10px 15px 13px;row-gap:9px}
+  #sheet.sheet-boatman .close{top:10px;right:10px}
+}
+@media (max-height:520px){
+  #sheet.sheet-boatman .boat-talk{padding:6px 12px 10px;row-gap:7px}
+  #sheet.sheet-boatman .close{top:6px;right:7px}
+  #sheet .punt-name{gap:5px;margin-bottom:0}
+  #sheet .punt-name h2{font-size:20px;letter-spacing:.015em}
+  .boat-talk .eyebrow{font-size:12px;line-height:1.4;letter-spacing:.02em}
+  .boat-talk .punt-lang{padding-inline:8px;min-width:44px}
+  .punt-body .said{font-size:15px;line-height:1.55;margin-bottom:8px}
+  .boat-talk .talk-actions{gap:6px}
+  .boat-talk .talk-actions button{min-height:44px;padding:6px 8px;font-size:15px}
 }

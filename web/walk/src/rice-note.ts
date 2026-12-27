@@ -71,7 +71,7 @@ export function mealLeaf(u:number,seat?:Seat){
   </details>${seat===undefined?'':`<button data-do="meal-print" class="secondary one-table">制成一页 · 中英对读笺</button>`}`
 }
 export type Prompt={u:number;expected:number|undefined;epoch:string|undefined}
-export function placeInBook(sheet:HTMLDialogElement,p:Progress,answer?:Prompt){
+export function placeInBook(sheet:HTMLDialogElement,p:Progress,answer?:Prompt,visit?:{paper:boolean;start:(en:boolean)=>void}){
   const u=answer?.u??p.data.meal
   if(u===undefined)return
   const source=sheet.querySelector('blockquote')
@@ -103,6 +103,19 @@ export function placeInBook(sheet:HTMLDialogElement,p:Progress,answer?:Prompt){
         ?both('将替换上次的「'+acts[setting(expected)][0]+'」。','This replaces “'+acts[setting(expected)][1]+'”.'):
       both('只记碗的位置，保存在当前浏览器。','Only the bowl position is saved, in this browser.')
     box.innerHTML=`<small role="status">${message}</small>`
+    note.querySelector('.visit-punt')?.remove()
+    if(visit&&(status==='saved'||status==='session')){
+      const next=document.createElement('button')
+      next.className='visit-punt secondary'
+      next.innerHTML=visit.paper?both('读船夫的回话 · 文字','Read the boatman’s reply'):both('沿岸去找船夫','Walk to the boatman')
+      next.addEventListener('click',()=>{
+        if(!next.isConnected||!sheet.open)return
+        p.sync()
+        if(snapshot!==p.data.epoch||u!==p.data.meal){show('changed');return}
+        visit.start(!!sheet.querySelector('.tale[lang=en]'))
+      })
+      note.append(next)
+    }
     if(status==='saved')return
     const save=document.createElement('button')
     save.className='secondary'

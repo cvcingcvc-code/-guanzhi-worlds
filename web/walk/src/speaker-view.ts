@@ -3,14 +3,15 @@ import type {PerspectiveCamera,Vector3} from 'three'
 // During a first-person conversation the actor may be just 1.38 m away.
 // Frame the arm span without stepping back through a wall or changing the
 // traveller's saved zoom. This window stays the same for either answer.
-export function frameSpeaker(camera:PerspectiveCamera,centre:Vector3,width:number,height:number){
-  const short=width>=540&&height<=520
+export function frameSpeaker(camera:PerspectiveCamera,centre:Vector3,width:number,height:number,reserved=254){
+  const narrow=reserved>254&&width>=404&&width<540&&height<=520&&width>height
+  const short=narrow||width>=540&&height<=520
   const wide=width>=960&&height>520&&width>=1.25*height
   const left=short||wide
   // Leave the text side of the modal clear. SetViewOffset moves only
   // the principal point. It never changes the position or look direction.
-  const space=short?.51-16/width:wide?1-(Math.min(422,width*.36)+Math.max(30,Math.min(width*.06,144)))/width:1
-  const top=left?1:Math.max(.35,1-254/height)
+  const space=narrow?.43-10/width:short?.51-16/width:wide?1-(Math.min(422,width*.36)+Math.max(30,Math.min(width*.06,144)))/width:1
+  const top=left?1:Math.max(.35,1-reserved/height)
   const dx=space/2,dy=top*(left?.44:.46)
   const p=centre.applyMatrix4(camera.matrixWorldInverse)
   const depth=Math.max(.98,-p.z),lens=Math.tan(camera.fov*Math.PI/360)

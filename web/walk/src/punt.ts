@@ -123,5 +123,6 @@ export function punt(material:Material){
       clamp(m.depth*7,0,1)*(.16+.84*m.effort)*(1-watch),clock*13)
   }
   function answering(){return responding&&(detail?.mesh.visible||simple?.mesh.visible)}
-  return {group,update,focus,wake,answering}
+  const caller={x:berth.x+footing,z:berth.z}
+  return {group,caller,update,focus,wake,answering}
 }

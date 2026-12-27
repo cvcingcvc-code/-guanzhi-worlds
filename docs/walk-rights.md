@@ -38,3 +38,7 @@ npm --prefix web run test:audit
 ## 160 · 内部放映样片
 
 四片来自第 151 轮的游戏分支。AI 协助操作脚本、字幕撰写、画面编排和自动核验。[场次与指纹](../evidence/walk/160-film/capture.json)附 [声效清单](../evidence/walk/160-film/signals.json)。音轨为程序合成的互动和环境声，不含第三方音乐或人声。制作环境使用 Noto CJK 字体栅格化字幕。实测页另附 [7 份输入的散列](../evidence/walk/160-film/tables.json)。待真实作者逐项确认源工程、字幕、古籍底本和工具贡献及对外权利。此清单不等同已获参赛或传播许可。
+
+## 180 · 赠饭回应与夜访海报
+
+角色对白为游戏创作，AI 协助脚本、双语文案与动作编排，引用沿用[史料账本](cultural-audit.md)。[A2 内部展演海报](../showcase/wenjing/poster/README.md)截取本游戏渲染器的四个分镜，AI 协助取景、排印程序与视觉复看。系统 Noto Serif CJK SC 与 Noto Sans CJK SC 为 SIL OFL 1.1，文档里嵌入字形子集，不分发独立字体。既有角色、构件、场景的权属要求继续有效。无外部图、音乐、报名信息或个人入口。正式公开展示、商业使用与提交资格均待原作者、单位及目标赛事复核。

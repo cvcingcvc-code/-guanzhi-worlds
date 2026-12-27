@@ -477,3 +477,9 @@
 ## 第 179 轮 · 保住船沿、倒影和奉茶手势
 
 同源 PNG 逐对核对，再导成 JPEG 供浏览。先观察[篙下的手与竹篓](../evidence/walk/179-before.jpg)和[更新后](../evidence/walk/179-after.jpg)，再看[桌面茶寮](../evidence/walk/179-guest-before.jpg)与[改后杯口](../evidence/walk/179-guest.jpg)。两尺寸各看 15 组，共 30 组，镜面与衣缘未见差异。另看正常运行[走近看船](../evidence/walk/179-walk.jpg)与[横屏递茶](../evidence/walk/179-serve.jpg)。这次收益在[少传顶点](performance.md)，不重复计视觉提升。
+
+## 第 180 轮 · 让人看清握篙的双手
+
+[原站位](../evidence/walk/180-before.jpg)的竹篙穿过脸，招呼落在手上。临柳的第二个位置又挡住视线。从两种宽度的十五张近岸视图选在船尾斜前方停步。[移步后](../evidence/walk/180-after.jpg)能同时看见手、竹篓、船板。标记锚定于船夫，先给笠沿和手让位。相机在谈话时给纸面留空间，不移动脚下存档。核过[窄手机](../evidence/walk/180-small.jpg)、[平板](../evidence/walk/180-rotate.jpg)、[大屏](../evidence/walk/180-wide.jpg)。
+
+横持 568×320 从[挤住手](../evidence/walk/180-brim.jpg)换成[左右分开](../evidence/walk/180-side.jpg)。440×320 [展开时盖住画面](../evidence/walk/180-low-before.jpg)，现让[中段单独滚动](../evidence/walk/180-low.jpg)，保留姓名、身份、语言、道别和去茶寮。极窄横屏阅读仍须滚动。另看[中文](../evidence/walk/180-source.jpg)、[英文](../evidence/walk/180-desk.jpg)和[画外已无故事选择时的招呼](../evidence/walk/180-call.jpg)。

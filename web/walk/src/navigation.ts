@@ -152,7 +152,7 @@ export class Walker implements Pose {
     // An exact bearing to the lamp hid both rings on portrait phones.
     const focus=direction-(framing?offset:0)+(item==='lamplight'&&this.eyes?.12:0)
     const lookDown=item==='street-call'?.051:item==='lamplight'?.009:item==='rice'||item==='letter'||item==='tea'?.395:item==='drum'?.306:item==='bell'?.275:.141
-    const eyePitch=item==='street-call'?.119:item==='lamplight'?-.018:item==='tea'?.37:item==='letter'?.365:item==='catkin'?-.195:lookDown*.63
+    const eyePitch=item==='punt-call'?.239:item==='street-call'?.119:item==='lamplight'?-.018:item==='tea'?.37:item==='letter'?.365:item==='catkin'?-.195:lookDown*.63
     const pitch=this.eyes?this.arrived?eyePitch:.049:this.arrived?lookDown:.206
     return {focus,pitch}
   }

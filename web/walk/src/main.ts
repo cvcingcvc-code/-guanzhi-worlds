@@ -3,6 +3,7 @@ import {type Across,applicable,carryFrom,checkReading,incoming,afterStudy,firstV
 import {labourNote,type Labour} from './canal-note'
 import {bridgeNote,type Hearing} from './bridge-note'
 import {setting} from './rice-place'
+import {landing,boatTalk,invite} from './punt-talk'
 import {atTea,placeInBook,type Prompt} from './rice-note'
 import {storyReader,soundCaption} from './tale-reader'
 import {type Land,type Landmark,lands,landmarks,findPin,nearPin,wrap,floor,distance,heading,TAU} from './places'
@@ -52,6 +53,9 @@ const flatStage=get('flat'),beacons=get('beacons'),action=get('act'),route=get('
 const toast=get('toast'),place=get('place'),counter=get('counter'),audioBtn=document.querySelector<HTMLButtonElement>('[data-do="sound"]')!
 const lead=get<HTMLButtonElement>('lead')
 let resumePin:Landmark|undefined
+let puntEnglish=false
+const puntButton=document.createElement('button')
+puntButton.id='punt-call';puntButton.dataset.do='punt';puntButton.hidden=true
 const streetButton=document.createElement('button')
 streetButton.id='street-call';streetButton.dataset.do='greet';streetButton.hidden=true
 let reproject:(()=>void)|undefined
@@ -241,6 +245,7 @@ function closeSheet(retake=false){
   setVisitor()
   const reading=sheet.open&&!camera&&!retake
   if(knownDialog==='chat'){needsDraw=true;resetGesture()}
+  if(knownDialog==='boatman'&&!flat)needsDraw=true
   pair=crossing=undefined
   if(!retake&&camera)leaveFinder()
   disposeStudio()
@@ -559,6 +564,43 @@ function lookFromBridge(){
       `<p role="status" class="bridge-error">${en?'Could not open the model. Retry or read the passage.':'桥景暂时打不开，可重试或直接读原文。'}</p>`)
   })
 }
+function canVisitPunt(){
+  return !trip&&!exhibit&&!rehearsal&&!camera&&!visiting()&&!journey.active&&!chronicle.active&&
+    !pair&&walker.land==='river'&&!flat&&!!view?.boatman
+}
+function paintBoatman(){
+  if(view?.boatman&&!flat&&!loading&&sheet.open&&!sheet.querySelector('.on-paper')&&!document.hidden){
+    view.draw(walker,0,false,undefined,progress.data.pier,false,undefined,'punt')
+  }
+}
+function hearBoatman(paper:boolean,en=puntEnglish){
+  const opening=knownDialog!=='boatman'
+  puntEnglish=en
+  progress.sync()
+  display('boatman',boatTalk(progress.data.meal,en,paper))
+  const source=sheet.querySelector<HTMLDetailsElement>('.punt-source')
+  source?.addEventListener('toggle',()=>{
+    if(source.open&&source.isConnected)source.scrollIntoView({block:'start'})
+  })
+  if(opening&&!paper)paintBoatman()
+}
+function toBoatman(pin:Landmark){
+  if(!view||!canVisitPunt())return
+  walker.eyes=true
+  syncEyes();view.dolly(0)
+  if(sheet.open)closeSheet()
+  guide(pin)
+}
+function meetBoatman(review=false){
+  if(rehearsal||trip||pair||visiting()||chronicle.active||journey.active)return
+  const paper=review||!canVisitPunt()
+  return {paper,start(en:boolean){
+    if(knownDialog!=='story'||active?.id!=='rice')return
+    if(paper||!canVisitPunt()||!view?.boatman){hearBoatman(true,en);return}
+    puntEnglish=en
+    toBoatman(landing(view.boatman))
+  }}
+}
 function openMeal(){
   const pin=active
   if(pin?.id!=='rice'||knownDialog!=='story'||!sheet.querySelector('[data-do="meal"]')||rehearsal||trip)return
@@ -627,7 +669,7 @@ function openTale(pin:Landmark,review=false,fromBoat=false,returning=false){
     else if(prior)checkReading(sheet,pin.id,progress,prior)
     if(review)afterStudy(sheet,pin.id,progress,undefined,false)
   }
-  if(!rehearsal&&!pair&&!trip&&review&&pin.id==='rice')placeInBook(sheet,progress)
+  if(!rehearsal&&!pair&&!trip&&review&&pin.id==='rice')placeInBook(sheet,progress,undefined,meetBoatman(true))
   if(!rehearsal&&!pair&&!trip&&pin.id==='tea'&&progress.data.meal!==undefined){
     sheet.querySelector('.story-text .prose')?.insertAdjacentHTML('afterend',atTea(progress.data.meal,progress.data.tea?.guest))
   }
@@ -660,7 +702,7 @@ function reveal(value:number,choice?:StudyChoice){
     const status=progress.keepLabour(work.code,work.expected,work.epoch)
     sheet.querySelector('blockquote')?.insertAdjacentHTML('afterend',labourNote(work.code,status))
   }
-  if(served)placeInBook(sheet,progress,answer)
+  if(served)placeInBook(sheet,progress,answer,meetBoatman())
   if(witness&&compared){
     const status=progress.keepHearing(witness.code,witness.expected,witness.epoch)
     sheet.querySelector('blockquote')?.insertAdjacentHTML('afterend',bridgeNote(witness.code,status))
@@ -1087,7 +1129,7 @@ function nextPin(){return progress.next(walker.land,nearby?.id)}
 function updateLead(){
   if(walkingToCaller()){lead.hidden=true;return}
   if(exhibit){exhibit.hud();return}
-  if(resumePin===nearby)resumePin=undefined
+  if(resumePin===nearby||resumePin?.id==='punt-call'&&!canVisitPunt())resumePin=undefined
   if(chronicle.active&&!walker.route.length&&!trip?.auto){
     const inherited=chronicle===family
     const label=chronicle.complete?(inherited?'给后来人写信':'给自己的手记题跋'):readyToWrite()?(chronicle.pending===undefined?inherited?'接着理书':'接着记录':'对读原典')+' · '+findPin(chronicle.pin!)!.name:'继续去'+findPin(chronicle.pin!)!.name
@@ -1161,6 +1203,10 @@ function initHUD(){
   get('camera').hidden=get('compass').hidden=flat||!!exhibit
   syncEyes()
   beacons.replaceChildren()
+  if(view?.boatman&&!exhibit&&!flat){
+    puntButton.hidden=true
+    beacons.append(puntButton)
+  }
   if(view?.resident&&!exhibit){
     streetButton.hidden=true
     streetButton.setAttribute('aria-label','向'+callName(walker.land)+'问路')
@@ -1186,6 +1232,7 @@ function updateFlatPosition(){
 function updateHUD(){
   reproject=undefined
   if(!streetButton.hidden)streetButton.hidden=true
+  if(!puntButton.hidden)puntButton.hidden=true
   const w=walker
   const framed=w.framed&&!w.turning&&!w.route.length&&!view?.settling()&&!trip?w.arrived?.id||'':''
   if(game.dataset.composed!==framed)game.dataset.composed=framed
@@ -1276,6 +1323,28 @@ function updateHUD(){
     const pad=speaker?Math.max(30,h*.092):Math.max(19,h*.053)
     const portrait=face?{includeEdge:!!speaker,left:face.x-pad,right:face.x+pad,top:face.y-pad,bottom:face.y+pad}:undefined
     placeBeacon(btn,s,w,view.project(s.marker,alt),close,bounds,used,h*.395,close&&(exhibit||chronicle.active&&chronicle.pin===s.id)?label:'',portrait)
+  }
+  const boatman=view.boatman
+  if(boatman&&!guided&&!w.turning&&canVisitPunt()&&w.x>boatman.x&&distance(w,boatman)<3.86){
+    const face=view.project(boatman,1.845)
+    if(face){
+      const lang=puntEnglish?'en':'zh-Hans'
+      if(puntButton.lang!==lang){
+        puntButton.lang=lang
+        puntButton.innerHTML=icon('chat')+(puntEnglish?'Boatman':'招呼船夫')
+      }
+      const avoid=[...used]
+      const player=!w.eyes&&view.project(w,w.y+1.66)
+      if(player){
+        const pad=h*.088
+        avoid.push({left:player.x-pad,right:player.x+pad,top:player.y-pad,bottom:player.y+pad})
+      }
+      invite(puntButton,face,view.project(boatman,2.19),bounds,avoid)
+      if(!puntButton.hidden){
+        const r=puntButton.getBoundingClientRect(),box=game.getBoundingClientRect()
+        used.push({left:r.left-box.left,right:r.right-box.left,top:r.top-box.top,bottom:r.bottom-box.top})
+      }
+    }
   }
   if(!exhibit&&view.resident&&!w.route.length&&!w.turning){
     const resident=view.resident
@@ -1561,6 +1630,18 @@ async function act(name:string){
     case 'record-next':recordStep();break
     case 'meal-print':void copyTable();break
     case 'meal-book':if(sheet.querySelector('#meal-copy'))fromTable();break
+    case 'punt':
+      if(enabled()&&!puntButton.hidden&&canVisitPunt())hearBoatman(false)
+      break
+    case 'punt-lang':
+      if(knownDialog==='boatman')hearBoatman(!!sheet.querySelector('.on-paper'),!puntEnglish)
+      break
+    case 'punt-next':
+      if(knownDialog==='boatman'&&!trip){
+        progress.sync()
+        walkTo(findPin(progress.data.meal===undefined?'rice':'tea')!,{lang:puntEnglish?'en':'zh'})
+      }
+      break
     case 'greet':greet();break
     case 'chat':if(knownDialog==='chat')reply();break
     case 'night-cast':chronicle.pause();startNight();break
@@ -1865,6 +1946,12 @@ game.addEventListener('click',event=>{
   if(d.card){card(d.card as Land);return}
   if(d.journal){display('journal',screen.journal(d.journal as Land,progress,journey));return}
   if(d.choice){reveal(Number(d.choice));return}
+  // A walk interrupted by the stick is resumable from the ordinary
+  // HUD. The boatman has no story pin, stamp, or public entry parameter.
+  if(btn===lead&&d.go==='punt-call'&&resumePin?.id===d.go&&enabled()){
+    toBoatman(resumePin)
+    return
+  }
   const item=findPin(d.pin||d.go||d.review||'')
   if(!item)return
   if(d.review)openTale(item,true)
@@ -1917,6 +2004,7 @@ document.addEventListener('fullscreenchange',()=>{if(knownDialog==='options')pan
 window.addEventListener('resize',()=>{
   needsDraw=true
   if(knownDialog==='chat'&&!document.hidden)paintTalk()
+  if(knownDialog==='boatman')paintBoatman()
 })
 let lastMotionPreference=reduced.matches
 function syncMotionPreference(){
@@ -1947,6 +2035,8 @@ function otherTab(){
     givenTrail=undefined;lamplight.clear();printEntry=undefined
     if(sheet.open&&knownDialog!=='album'&&!(knownDialog==='photo'&&sheet.querySelector('#album-entry')))closeSheet()
     message('另一页已清空行记，留影仍在本机相册中。',3700)
+  }else if(knownDialog==='boatman'&&change==='collection'){
+    hearBoatman(!!sheet.querySelector('.on-paper'))
   }else if(guideChanged&&knownDialog==='knocker'){
     closeSheet();message('另一页更新了雪夜进度，请从行记继续。',3300)
   }else if(knownDialog==='print'&&sheet.querySelector('#meal-copy')&&change==='collection'){

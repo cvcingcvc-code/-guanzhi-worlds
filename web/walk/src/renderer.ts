@@ -285,7 +285,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
     }
     resize()
     let lamp:ReturnType<typeof doorway>|undefined
-    const draw=(w:Walker,dt:number,still=false,v?:Skiff,pier:Pier='boat',movement:boolean|'hold'=false,episode?:PassageNote,conversation=false,gesture?:Gesture)=>{
+    const draw=(w:Walker,dt:number,still=false,v?:Skiff,pier:Pier='boat',movement:boolean|'hold'=false,episode?:PassageNote,conversation:boolean|'punt'=false,gesture?:Gesture)=>{
       release()
       frozenMirror=''
       // With a missing animation callback, switching programs or
@@ -495,8 +495,12 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       settling=settling||scale0!==lensScale||targetScale!==lensScale||gateTarget!==gateLens
       camera.updateMatrixWorld()
       if(eyesReply){
-        const p=resident.actor
-        frameSpeaker(camera,vector.set(p.x,p.y+1.36,p.z),width,height)
+        if(conversation==='punt'&&worker){
+          frameSpeaker(camera,vector.set(worker.caller.x,1.57,worker.caller.z),width,height,342)
+        }else{
+          const p=resident.actor
+          frameSpeaker(camera,vector.set(p.x,p.y+1.36,p.z),width,height)
+        }
       }
       if(conversation||reduced.matches||visit||v){
         farewell=conversation&&gesture&&!reduced.matches?{...gesture}:undefined
@@ -857,7 +861,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       if(reduced.matches)return false
       return (worker?.answering()||pace.ready(ms))&&elapsed>(low?124:50)
     }
-    return {contact:sun.traces?.contact,setQuality,setHour,keeper,dolly,draw,soundView,mealView,mealPicture,ringView,
+    return {contact:sun.traces?.contact,setQuality,setHour,keeper,boatman:worker?.caller,dolly,draw,soundView,mealView,mealPicture,ringView,
       ringPoint:()=>project(doorHinge,doorHinge.y-.085),busy,resume,resident,egret:wader?.bird,
       lensScale:(factor:number)=>{canvas.style.scale=factor>1?String(factor):''},ambientDue,project,detailView,studyPoint,ground,
       intent:()=>pace.intent(performance.now()),calm:()=>pace.calm,blossoms:kit.blossoms,dispose:()=>{release();dispose()},resize,photograph,figureVisible:()=>char.root.visible,settling:()=>settling}
