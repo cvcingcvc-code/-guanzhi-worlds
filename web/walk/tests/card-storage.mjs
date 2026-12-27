@@ -71,8 +71,37 @@ try{
   await a.evaluate(()=>window.keep.collect('snow'))
   await load(b)
   const snow=page=>page.evaluate(()=>window.keep.draw('snow'))
-  const first=await snow(a)
+  if(process.env.SLOW_CARD){
+    // The browser really commits the PNG. Hold only the completion event
+    // delivered to the app, as can happen behind an overloaded renderer.
+    await a.evaluate(()=>{
+      const descriptor=Object.getOwnPropertyDescriptor(IDBTransaction.prototype,'oncomplete')
+      const emit=descriptor.set
+      let intercepted=false
+      Object.defineProperty(IDBTransaction.prototype,'oncomplete',{
+        ...descriptor,set(fn){
+          if(intercepted||typeof fn!=='function'||this.mode!=='readwrite')return emit.call(this,fn)
+          intercepted=true
+          emit.call(this,event=>{window.completeProof=()=>fn.call(this,event)})
+        }
+      })
+    })
+  }
+  const painting=snow(a)
+  if(process.env.SLOW_CARD){
+    await a.waitForFunction(()=>typeof window.completeProof==='function',undefined,{timeout:10000})
+    await a.waitForTimeout(710)
+    const notice=await a.locator('#holder').textContent()
+    await shot(a,'pending')
+    console.log('Unconfirmed message',notice)
+    assert.equal(await a.locator('#holder img').count(),1)
+    assert.match(notice,/正在确认/)
+    assert.doesNotMatch(notice,/原图已存/)
+    await a.evaluate(()=>window.completeProof())
+  }
+  const first=await painting
   assert.match(first.message,/已存本机/)
+  assert.match(first.message,/。原图已存本机行记/)
   await shot(a,'original')
   const n=()=>server.requests.filter(r=>r.path==='/art/axis.webp').length
   const before=n()
@@ -87,6 +116,7 @@ try{
     const restored=await snow(a)
     assert.equal(restored.digest,first.digest,op)
     assert.match(restored.message,/已存本机/)
+    assert.match(restored.message,/。原图已存本机行记/)
   }
   await a.evaluate(()=>window.keep.collect('river'))
   assert((await a.evaluate(()=>window.keep.draw('river'))).digest)
@@ -106,6 +136,7 @@ try{
   const blocked=await snow(a)
   assert(blocked.digest)
   assert.match(blocked.message,/另存/)
+  assert.doesNotMatch(blocked.message,/。原图已存本机行记|正在确认/)
   await shot(a,'blocked')
   assert.deepEqual(errors.flat(),[])
   assert.deepEqual(external,[])

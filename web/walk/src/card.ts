@@ -13,20 +13,27 @@ export function souvenir(land:Land){
     </div></div>`
 }
 // A blocked database must not strand the player in a loading state.
-async function within<T>(request:Promise<T>){
+async function within<T>(request:Promise<T>,limit=440){
   let timer:number|undefined
-  const timeout=new Promise<undefined>(done=>{timer=window.setTimeout(done,440)})
+  const timeout=new Promise<undefined>(done=>{timer=window.setTimeout(done,limit)})
   try{return await Promise.race([request,timeout])}
   catch{return undefined}
   finally{clearTimeout(timer)}
 }
-function show(box:HTMLElement,land:Land,pic:HTMLImageElement,saved:boolean){
+const caption={
+  ready:'依发现顺序落印。原图已存本机行记，可长按另存。',
+  checking:'正在确认原图是否已存本机，可先长按另存。',
+  unknown:'未能确认原图是否已保存，请长按另存。'
+}
+function show(box:HTMLElement,land:Land,pic:HTMLImageElement,state:keyof typeof caption){
   if(!box.isConnected)return
   pic.alt=lands[land].label+'五印纪念笺，按你的游历顺序排列'
   box.replaceChildren(pic)
   const hint=document.createElement('p');hint.className='caption'
-  hint.textContent=saved?'依发现顺序落印。原图已存本机行记，可长按另存。':'本次按印章重绘。暂未确认原图已存本机，请长按另存。'
+  hint.setAttribute('role','status')
+  hint.textContent=caption[state]
   box.append(hint)
+  return hint
 }
 /** Render a keepsake locally, in the order this player found the objects. */
 export async function paintCard(land:Land,p:Progress,box:HTMLElement){
@@ -45,7 +52,7 @@ export async function paintCard(land:Land,p:Progress,box:HTMLElement){
       try{
         await pic.decode()
         if(pic.naturalWidth===1000&&pic.naturalHeight===1280&&current()){
-          show(box,land,pic,true)
+          show(box,land,pic,'ready')
           return
         }
       }catch{ /* Rebuild a damaged PNG from the local stamp order. */ }
@@ -92,9 +99,31 @@ export async function paintCard(land:Land,p:Progress,box:HTMLElement){
     ctx.fillText(stories[pins[0].id].book,500,1206)
     const pic=new Image()
     pic.src=c.toDataURL('image/png')
-    const saved=current()&&await within(cardArchive(land,token,current,pic.src,damaged))
-    if(saved&&saved!==pic.src)pic.src=saved
-    show(box,land,pic,!!saved)
+    if(!box.isConnected)return
+    if(!current()){show(box,land,pic,'unknown');return}
+    // The read deadline is only a preview budget. It says nothing about
+    // the commit. Show the picture now and reconcile the real receipt.
+    const hint=show(box,land,pic,'checking')
+    if(!hint)return
+    const mounted=()=>box.isConnected&&pic.parentNode===box&&hint.parentNode===box
+    const receipt=cardArchive(land,token,current,pic.src,damaged).then(async saved=>{
+      if(!mounted())return
+      if(saved&&saved!==pic.src){
+        // A simultaneous writer may have got there first. Do not replace
+        // the visible preview with an unreadable or outdated archive.
+        const winner=new Image()
+        winner.src=saved
+        await winner.decode()
+        if(!mounted())return
+        if(winner.naturalWidth!==1000||winner.naturalHeight!==1280)throw Error('Invalid proof')
+        if(current())pic.src=saved
+      }
+      hint.textContent=saved&&current()?caption.ready:caption.unknown
+    }).catch(()=>{if(mounted())hint.textContent=caption.unknown})
+    // A stalled database cannot block the image or the way back. A real
+    // late commit can still confirm the same visible, current preview.
+    await within(receipt,4300)
+    if(mounted()&&hint.textContent===caption.checking)hint.textContent=caption.unknown
   }catch{
     box.innerHTML='<p class="caption">纪念笺暂时无法绘制。印章已保留，可从行记中重试。</p>'
   }

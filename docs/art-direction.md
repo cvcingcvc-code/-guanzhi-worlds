@@ -256,3 +256,11 @@
 [先问一声](../evidence/walk/144-near.jpg) · [一起吃](../evidence/walk/144-both.jpg) · [留出距离](../evidence/walk/144-away.jpg) · [原文和个人选择](../evidence/walk/144-proof.jpg) · [纸上示意](../evidence/walk/144-fallback.jpg) · [离开后](../evidence/walk/144-back.jpg)。
 
 同一河岸、竹篮与光照。用三维近景摆一张临时矮桌，桌上有空陶碗、釉碗、编席、米粒、箸、木盖。沿桌面滑，左端留一双、中间摆两双、另一端加盖。投影算出拖动的起止点。桌面没有独立的 WebGL 实例，退出收起。纸上版也可拖动，明确标示意。桌面和动作都是当代设想，不能当作饮食史、器物断代或漂母事迹的物证。
+
+## 第 145 轮 · 小横屏也能把图和留存信息放一起
+
+| 568 × 320 老布局 | 568 × 320 新布局 |
+|---|---|
+| ![两个操作折到下面](../evidence/walk/145-cropped.jpg) | ![一屏可读并可走](../evidence/walk/145-short.jpg) |
+
+长横屏把纪念笺、留存情况和出口分列。竖屏保留大图，状态字号从 13 调为 15。试测[阻塞回执复现](../evidence/walk/145-old.jpg)、[等候](../evidence/walk/145-wait.jpg)、[已存](../evidence/walk/145-done.jpg)、[重置后不确认](../evidence/walk/145-expire.jpg)、[三维游玩返回](../evidence/walk/145-real.jpg)。
