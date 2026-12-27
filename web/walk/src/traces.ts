@@ -1,5 +1,5 @@
 import {DataTexture,RedFormat,LinearFilter,Vector2} from 'three'
-import {type Footfall,cycle} from './gait'
+import {type Footfall,cycle,walkingWidth,stanceOffset,stanceLead} from './gait'
 import {type Point,clamp,distance,wrap} from './places'
 import type {Resident} from './resident'
 import {bristles} from './sweeper'
@@ -11,7 +11,7 @@ import {bristles} from './sweeper'
 // Marks are in world coordinates. A whole-metre shift keeps the texel phase.
 const scale=64,width=12*scale,height=12*scale
 const half=cycle*.5
-type Track=Point&{paces:number;face:number}
+type Track=Point&{paces:number;face:number;speed:number}
 type Print=Point&{face:number;hand:number;time:number}
 export function snowTraces(){
   const centre=new Vector2()
@@ -28,19 +28,36 @@ export function snowTraces(){
     dirty=true
   }
   function shoe(old:Track|undefined,now:Footfall){
-    const {x,z,face,paces}=now
+    const {x,z,face,paces,speed}=now
     if(old&&paces>old.paces&&paces-old.paces<2.7&&distance(now,old)<=paces-old.paces+.01){
+      // The foot leaving the ground loads the snow at its last standing
+      // position. For a short first step it is the only contact. Use the
+      // stance from before the turn, not the new direction of motion.
+      if(old.speed<=.025&&speed>.025){
+        const side=old.paces%cycle<half?-1:1
+        const offset=(walkingWidth+stanceOffset)*side,lead=stanceLead*side+.044
+        const c=Math.cos(old.face),s=Math.sin(old.face)
+        save(old.x+offset*c+lead*s,old.z+offset*s-lead*c,old.face,side)
+      }
       // At mid-stance the planted shoe sits next to the pelvis. Interpolate
       // at every crossing, including a step missed by a slow animation frame.
       for(let i=Math.floor(old.paces/half+.5);(i+.5)*half<=paces;i++){
         const r=((i+.5)*half-old.paces)/(paces-old.paces)
         const heading=old.face+wrap(face-old.face)*r
         const side=i%2?-1:1,c=Math.cos(heading),s=Math.sin(heading)
-        save(old.x+(x-old.x)*r+.097*side*c+.044*s,
-          old.z+(z-old.z)*r+.097*side*s-.044*c,heading,side)
+        save(old.x+(x-old.x)*r+walkingWidth*side*c+.044*s,
+          old.z+(z-old.z)*r+walkingWidth*side*s-.044*c,heading,side)
       }
     }
-    return {x,z,face,paces}
+    if(!old)return {x,z,face,paces,speed}
+    old.x=x;old.z=z;old.face=face;old.paces=paces;old.speed=speed
+    return old
+  }
+  // Keep the path at movement cadence, even while a previous GPU frame
+  // is outstanding. A frame can encompass several strides and a bend.
+  // Only record contact. Painting and uploading remain in update().
+  function contact(w:Footfall,p:Footfall){
+    a=shoe(a,w);b=shoe(b,p)
   }
   function sweep(p:Resident){
     const edge=bristles(p.clock,p.working,0)
@@ -86,7 +103,7 @@ export function snowTraces(){
   }
   function update(w:Footfall,p:Resident,dt:number,quiet:boolean){
     elapsed+=quiet?0:Math.max(0,Math.min(.38,dt))
-    a=shoe(a,w);b=shoe(b,p)
+    contact(w,p)
     if(!quiet)sweep(p)
     if(!dirty&&!marks.length)return
     const recenter=Math.abs(w.x-centre.x)>1.52||Math.abs(w.z-centre.y)>1.52
@@ -99,5 +116,5 @@ export function snowTraces(){
     painted=Math.floor(elapsed);lastUpload=elapsed;dirty=false
     map.needsUpdate=true
   }
-  return {map,centre,update,marks:()=>marks.length}
+  return {map,centre,contact,update,marks:()=>marks.length}
 }

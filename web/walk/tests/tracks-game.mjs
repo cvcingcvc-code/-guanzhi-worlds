@@ -38,6 +38,32 @@ try{
         }
       }
     })
+    if(process.env.TRACE)await page.addInitScript(()=>{
+      const rows=window.motionTrace=[]
+      const add=(name,...data)=>rows.push([Math.round(performance.now()),name,...data])
+      for(const k of ['pointerdown','pointermove','pointerup','keydown','keyup','click']){
+        addEventListener(k,e=>{
+          if(k!=='pointermove'||e.buttons)add(k,e.code||e.target?.id||'',Math.round(e.timeStamp))
+        },true)
+      }
+      const gl=WebGL2RenderingContext.prototype
+      const end=gl.fenceSync
+      gl.fenceSync=function(...args){
+        const r=end.apply(this,args)
+        add('fence',this.drawingBufferWidth,this.drawingBufferHeight,window.traces.writes)
+        return r
+      }
+      const upload=gl.texSubImage2D
+      gl.texSubImage2D=function(...args){
+        const r=upload.apply(this,args)
+        if(args[4]===768&&args[5]===768&&args[6]===this.RED){
+          let pixels=0
+          for(const v of args[8])if(v!==128)pixels++
+          add('ink',pixels)
+        }
+        return r
+      }
+    })
     const errors=diagnostics(page),tap=s=>touch?page.tap(s):page.click(s)
     const ready=land=>page.waitForSelector('#game[data-view="3d"][data-scene='+land+']')
     async function photo(name){
@@ -70,6 +96,10 @@ try{
     await photo('steps')
     const moved=await page.evaluate(()=>({...window.traces}))
     console.log('after walking',width,moved)
+    if(process.env.TRACE){
+      const events=await page.evaluate(()=>window.motionTrace)
+      await writeFile(out+'/'+width+'-trace.json',JSON.stringify({width,height,moved,events},null,2)+'\n')
+    }
     if(!process.env.BASELINE){
       assert(moved.writes>=3&&moved.low<72&&moved.high>141)
       assert.equal(moved.live,1)

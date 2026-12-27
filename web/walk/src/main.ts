@@ -1975,6 +1975,7 @@ function step(ms:number){
     walker.update(delta,x,z,sprint)
     if(!approaching||view?.egret?.flying)view?.egret?.advance(delta,walker,false,reduced.matches)
     if(moving&&!visiting())view?.resident?.actor.update(delta,walker,reduced.matches)
+    if(moving)view?.contact?.(walker,view.resident.actor)
     elapsed-=delta
   }
   if(approaching&&(approaching.route!==walker.route||!walker.route.length)){

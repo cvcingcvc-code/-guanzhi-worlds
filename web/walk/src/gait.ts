@@ -6,6 +6,7 @@ export type Footfall=Pick<Walker,'x'|'y'|'z'|'land'|'face'|'speed'|'paces'|'step
 // One cycle per two steps. During stance the sole moves backwards in the
 // traveller's local frame by the distance the pelvis travels in world space.
 export const cycle=1.434
+export const walkingWidth=.097,stanceOffset=.01,stanceLead=.048
 const tread=4.8/14
 export function strideScale(p:Footfall){
   if(p.land==='snow'){
@@ -36,8 +37,8 @@ export function stride(w:Footfall){
     const u=Math.max(0,f*2-1)
     const swing=Math.sin(Math.PI*u)**2
     const reach=cycle*.25*(u===0?1-4*f:2*u*u*(3-2*u)-1-.25*Math.sin(TAU*u))
-    const x=side*(.097+.01*(1-intensity))
-    const forward=reach*intensity*scale+side*.048*(1-intensity)
+    const x=side*(walkingWidth+stanceOffset*(1-intensity))
+    const forward=reach*intensity*scale+side*stanceLead*(1-intensity)
     const ground=(off:number)=>support(w.land,w.x+c*x+s*(forward+off),w.z+s*x-c*(forward+off))-base
     const low=ground(-.071),mid=ground(.035),high=ground(.166)
     const pitch=step?0:clamp(Math.atan2(high-low,.237),-.65,.65)

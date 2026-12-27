@@ -439,3 +439,14 @@
 | ![原笺](../evidence/walk/171-finished.jpg) | ![隐去随想](../evidence/walk/171-privacy.jpg) |
 
 未解决的观感是小屏读完下方的自写与确认可能需要滚动，长横屏还有第二个环，只可提起箭头旁的左环。
+
+## 第 172 轮 · 转过身，看见走过的路
+
+同一个京华院落，相同 60 毫秒动作步进，行走 4.44 米后回望，直行段只在结束时绘制，转弯段在中间再画一次。使用真实模型、行走器与指定镜头，目的是放大丢帧时的差别。直行原来会被误判为跳转，转弯的两端被直线相连。
+
+| 轨迹 | 之前 | 修复后 |
+|---|---|---|
+| 直行 | ![未留印](../evidence/walk/172-old.jpg) | ![回望](../evidence/walk/172-new.jpg) |
+| 走过转角 | ![斜穿转角](../evidence/walk/172-left.jpg) | ![沿真实转折](../evidence/walk/172-turn.jpg) |
+
+正常游戏中另验[手机摇杆](../evidence/walk/172-step.jpg)和[电脑后退](../evidence/walk/172-back.jpg)。原[扫雪动作](../evidence/walk/172-broom.jpg)与[扫痕](../evidence/walk/172-snow.jpg)仍在。

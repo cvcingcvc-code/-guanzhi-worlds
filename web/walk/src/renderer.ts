@@ -843,7 +843,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       if(reduced.matches)return false
       return pace.ready(ms)&&elapsed>(low?124:50)
     }
-    return {setQuality,setHour,keeper,dolly,draw,soundView,mealView,mealPicture,ringView,
+    return {contact:sun.traces?.contact,setQuality,setHour,keeper,dolly,draw,soundView,mealView,mealPicture,ringView,
       ringPoint:()=>project(doorHinge,doorHinge.y-.085),busy,resume,resident,egret:wader?.bird,
       lensScale:(factor:number)=>{canvas.style.scale=factor>1?String(factor):''},ambientDue,project,detailView,studyPoint,ground,
       intent:()=>pace.intent(performance.now()),calm:()=>pace.calm,blossoms:kit.blossoms,dispose:()=>{release();dispose()},resize,photograph,figureVisible:()=>char.root.visible,settling:()=>settling}
