@@ -1,0 +1,790 @@
+{
+    "version": 1,
+    "engine": "156.0.8078.79",
+    "width": 390,
+    "height": 844,
+    "duration": 0,
+    "cycles": 16,
+    "notes": "Real elapsed time. GL allocations count objects, not driver bytes. JS after explicit GC. Not a timing benchmark. Additional DOM counters and grouped sizes in a clean synthetic profile. waitForSelector on each atlas, no explicit release. Snapshots at visits 2, 10 and 16. Not a production growth rate.",
+    "samples": [
+        {
+            "documents": 3,
+            "nodes": 1396,
+            "jsEventListeners": 69,
+            "index": 0,
+            "land": "river",
+            "elapsed": 41.1,
+            "jsMiB": 7.9,
+            "buffersMiB": 20.1,
+            "live": {
+                "Buffer": 382,
+                "Texture": 20,
+                "Shader": 0,
+                "Program": 16,
+                "Framebuffer": 5,
+                "Renderbuffer": 1,
+                "VertexArray": 256,
+                "Query": 0,
+                "Sampler": 0,
+                "Sync": 0
+            },
+            "contexts": 1,
+            "lost": 0,
+            "frames": 9,
+            "draws": 1028,
+            "background": 0,
+            "error": 0,
+            "stamps": "1/5"
+        },
+        {
+            "documents": 3,
+            "nodes": 1950,
+            "jsEventListeners": 69,
+            "index": 1,
+            "land": "snow",
+            "elapsed": 62.2,
+            "jsMiB": 8.2,
+            "buffersMiB": 20.3,
+            "live": {
+                "Buffer": 294,
+                "Texture": 11,
+                "Shader": 0,
+                "Program": 9,
+                "Framebuffer": 4,
+                "Renderbuffer": 0,
+                "VertexArray": 150,
+                "Query": 0,
+                "Sampler": 0,
+                "Sync": 1
+            },
+            "contexts": 1,
+            "lost": 0,
+            "frames": 16,
+            "draws": 1495,
+            "background": 0,
+            "error": 0,
+            "stamps": "0/5"
+        },
+        {
+            "documents": 3,
+            "nodes": 2736,
+            "jsEventListeners": 69,
+            "index": 2,
+            "land": "river",
+            "elapsed": 81.7,
+            "jsMiB": 9.1,
+            "buffersMiB": 20.5,
+            "live": {
+                "Buffer": 398,
+                "Texture": 25,
+                "Shader": 0,
+                "Program": 16,
+                "Framebuffer": 5,
+                "Renderbuffer": 1,
+                "VertexArray": 263,
+                "Query": 0,
+                "Sampler": 0,
+                "Sync": 0
+            },
+            "contexts": 1,
+            "lost": 0,
+            "frames": 22,
+            "draws": 2224,
+            "background": 0,
+            "error": 0,
+            "stamps": "1/5"
+        },
+        {
+            "documents": 3,
+            "nodes": 3284,
+            "jsEventListeners": 69,
+            "index": 3,
+            "land": "snow",
+            "elapsed": 93.2,
+            "jsMiB": 8.6,
+            "buffersMiB": 20.3,
+            "live": {
+                "Buffer": 283,
+                "Texture": 10,
+                "Shader": 0,
+                "Program": 5,
+                "Framebuffer": 4,
+                "Renderbuffer": 0,
+                "VertexArray": 52,
+                "Query": 0,
+                "Sampler": 0,
+                "Sync": 0
+            },
+            "contexts": 1,
+            "lost": 0,
+            "frames": 28,
+            "draws": 2602,
+            "background": 0,
+            "error": 0,
+            "stamps": "0/5"
+        },
+        {
+            "documents": 3,
+            "nodes": 4068,
+            "jsEventListeners": 69,
+            "index": 4,
+            "land": "river",
+            "elapsed": 110.9,
+            "jsMiB": 9.4,
+            "buffersMiB": 20.2,
+            "live": {
+                "Buffer": 378,
+                "Texture": 21,
+                "Shader": 0,
+                "Program": 16,
+                "Framebuffer": 5,
+                "Renderbuffer": 1,
+                "VertexArray": 253,
+                "Query": 0,
+                "Sampler": 0,
+                "Sync": 0
+            },
+            "contexts": 1,
+            "lost": 0,
+            "frames": 36,
+            "draws": 3513,
+            "background": 0,
+            "error": 0,
+            "stamps": "1/5"
+        },
+        {
+            "documents": 3,
+            "nodes": 4618,
+            "jsEventListeners": 69,
+            "index": 5,
+            "land": "snow",
+            "elapsed": 122.5,
+            "jsMiB": 9,
+            "buffersMiB": 20.3,
+            "live": {
+                "Buffer": 290,
+                "Texture": 11,
+                "Shader": 0,
+                "Program": 9,
+                "Framebuffer": 4,
+                "Renderbuffer": 0,
+                "VertexArray": 164,
+                "Query": 0,
+                "Sampler": 0,
+                "Sync": 1
+            },
+            "contexts": 1,
+            "lost": 0,
+            "frames": 43,
+            "draws": 3991,
+            "background": 0,
+            "error": 0,
+            "stamps": "0/5"
+        },
+        {
+            "documents": 3,
+            "nodes": 5402,
+            "jsEventListeners": 69,
+            "index": 6,
+            "land": "river",
+            "elapsed": 135.4,
+            "jsMiB": 9.5,
+            "buffersMiB": 20.5,
+            "live": {
+                "Buffer": 354,
+                "Texture": 15,
+                "Shader": 0,
+                "Program": 15,
+                "Framebuffer": 5,
+                "Renderbuffer": 1,
+                "VertexArray": 189,
+                "Query": 0,
+                "Sampler": 0,
+                "Sync": 0
+            },
+            "contexts": 1,
+            "lost": 0,
+            "frames": 49,
+            "draws": 4601,
+            "background": 0,
+            "error": 0,
+            "stamps": "1/5"
+        },
+        {
+            "documents": 3,
+            "nodes": 5952,
+            "jsEventListeners": 69,
+            "index": 7,
+            "land": "snow",
+            "elapsed": 148.6,
+            "jsMiB": 9.1,
+            "buffersMiB": 20.3,
+            "live": {
+                "Buffer": 283,
+                "Texture": 10,
+                "Shader": 0,
+                "Program": 7,
+                "Framebuffer": 4,
+                "Renderbuffer": 0,
+                "VertexArray": 98,
+                "Query": 0,
+                "Sampler": 0,
+                "Sync": 1
+            },
+            "contexts": 1,
+            "lost": 0,
+            "frames": 57,
+            "draws": 5060,
+            "background": 0,
+            "error": 0,
+            "stamps": "0/5"
+        },
+        {
+            "documents": 3,
+            "nodes": 6738,
+            "jsEventListeners": 69,
+            "index": 8,
+            "land": "river",
+            "elapsed": 177,
+            "jsMiB": 9.8,
+            "buffersMiB": 19.3,
+            "live": {
+                "Buffer": 390,
+                "Texture": 24,
+                "Shader": 0,
+                "Program": 14,
+                "Framebuffer": 5,
+                "Renderbuffer": 1,
+                "VertexArray": 233,
+                "Query": 0,
+                "Sampler": 0,
+                "Sync": 0
+            },
+            "contexts": 1,
+            "lost": 0,
+            "frames": 63,
+            "draws": 5907,
+            "background": 0,
+            "error": 0,
+            "stamps": "1/5"
+        },
+        {
+            "documents": 3,
+            "nodes": 7286,
+            "jsEventListeners": 69,
+            "index": 9,
+            "land": "snow",
+            "elapsed": 198.3,
+            "jsMiB": 9.5,
+            "buffersMiB": 20.3,
+            "live": {
+                "Buffer": 290,
+                "Texture": 11,
+                "Shader": 0,
+                "Program": 9,
+                "Framebuffer": 4,
+                "Renderbuffer": 0,
+                "VertexArray": 154,
+                "Query": 0,
+                "Sampler": 0,
+                "Sync": 0
+            },
+            "contexts": 1,
+            "lost": 0,
+            "frames": 69,
+            "draws": 6337,
+            "background": 0,
+            "error": 0,
+            "stamps": "0/5"
+        },
+        {
+            "documents": 3,
+            "nodes": 8070,
+            "jsEventListeners": 69,
+            "index": 10,
+            "land": "river",
+            "elapsed": 223.6,
+            "jsMiB": 10,
+            "buffersMiB": 20.5,
+            "live": {
+                "Buffer": 351,
+                "Texture": 16,
+                "Shader": 0,
+                "Program": 14,
+                "Framebuffer": 5,
+                "Renderbuffer": 1,
+                "VertexArray": 220,
+                "Query": 0,
+                "Sampler": 0,
+                "Sync": 0
+            },
+            "contexts": 1,
+            "lost": 0,
+            "frames": 76,
+            "draws": 6985,
+            "background": 0,
+            "error": 0,
+            "stamps": "1/5"
+        },
+        {
+            "documents": 3,
+            "nodes": 8620,
+            "jsEventListeners": 69,
+            "index": 11,
+            "land": "snow",
+            "elapsed": 237.2,
+            "jsMiB": 9.5,
+            "buffersMiB": 20.3,
+            "live": {
+                "Buffer": 279,
+                "Texture": 10,
+                "Shader": 0,
+                "Program": 7,
+                "Framebuffer": 4,
+                "Renderbuffer": 0,
+                "VertexArray": 82,
+                "Query": 0,
+                "Sampler": 0,
+                "Sync": 1
+            },
+            "contexts": 1,
+            "lost": 0,
+            "frames": 84,
+            "draws": 7459,
+            "background": 0,
+            "error": 0,
+            "stamps": "0/5"
+        },
+        {
+            "documents": 3,
+            "nodes": 9406,
+            "jsEventListeners": 69,
+            "index": 12,
+            "land": "river",
+            "elapsed": 256.8,
+            "jsMiB": 10.2,
+            "buffersMiB": 20.5,
+            "live": {
+                "Buffer": 402,
+                "Texture": 26,
+                "Shader": 0,
+                "Program": 16,
+                "Framebuffer": 5,
+                "Renderbuffer": 1,
+                "VertexArray": 270,
+                "Query": 0,
+                "Sampler": 0,
+                "Sync": 0
+            },
+            "contexts": 1,
+            "lost": 0,
+            "frames": 90,
+            "draws": 8221,
+            "background": 0,
+            "error": 0,
+            "stamps": "1/5"
+        },
+        {
+            "documents": 3,
+            "nodes": 9954,
+            "jsEventListeners": 69,
+            "index": 13,
+            "land": "snow",
+            "elapsed": 274.4,
+            "jsMiB": 9.8,
+            "buffersMiB": 20.3,
+            "live": {
+                "Buffer": 294,
+                "Texture": 12,
+                "Shader": 0,
+                "Program": 9,
+                "Framebuffer": 4,
+                "Renderbuffer": 0,
+                "VertexArray": 161,
+                "Query": 0,
+                "Sampler": 0,
+                "Sync": 0
+            },
+            "contexts": 1,
+            "lost": 0,
+            "frames": 97,
+            "draws": 8780,
+            "background": 0,
+            "error": 0,
+            "stamps": "0/5"
+        },
+        {
+            "documents": 3,
+            "nodes": 10738,
+            "jsEventListeners": 69,
+            "index": 14,
+            "land": "river",
+            "elapsed": 299.3,
+            "jsMiB": 10.3,
+            "buffersMiB": 20.2,
+            "live": {
+                "Buffer": 386,
+                "Texture": 22,
+                "Shader": 0,
+                "Program": 16,
+                "Framebuffer": 5,
+                "Renderbuffer": 1,
+                "VertexArray": 266,
+                "Query": 0,
+                "Sampler": 0,
+                "Sync": 0
+            },
+            "contexts": 1,
+            "lost": 0,
+            "frames": 104,
+            "draws": 9680,
+            "background": 0,
+            "error": 0,
+            "stamps": "1/5"
+        },
+        {
+            "documents": 3,
+            "nodes": 11288,
+            "jsEventListeners": 69,
+            "index": 15,
+            "land": "snow",
+            "elapsed": 313.8,
+            "jsMiB": 9.8,
+            "buffersMiB": 20.3,
+            "live": {
+                "Buffer": 290,
+                "Texture": 11,
+                "Shader": 0,
+                "Program": 9,
+                "Framebuffer": 4,
+                "Renderbuffer": 0,
+                "VertexArray": 132,
+                "Query": 0,
+                "Sampler": 0,
+                "Sync": 0
+            },
+            "contexts": 1,
+            "lost": 0,
+            "frames": 110,
+            "draws": 10191,
+            "background": 0,
+            "error": 0,
+            "stamps": "0/5"
+        },
+        {
+            "documents": 3,
+            "nodes": 12074,
+            "jsEventListeners": 69,
+            "index": 16,
+            "land": "river",
+            "elapsed": 344.3,
+            "jsMiB": 10.4,
+            "buffersMiB": 20.5,
+            "live": {
+                "Buffer": 382,
+                "Texture": 21,
+                "Shader": 0,
+                "Program": 16,
+                "Framebuffer": 5,
+                "Renderbuffer": 1,
+                "VertexArray": 276,
+                "Query": 0,
+                "Sampler": 0,
+                "Sync": 0
+            },
+            "contexts": 1,
+            "lost": 0,
+            "frames": 116,
+            "draws": 10971,
+            "background": 0,
+            "error": 0,
+            "stamps": "1/5"
+        }
+    ],
+    "complete": true,
+    "software": true,
+    "buckets": {
+        "2": {
+            "synthetic": {
+                "n": 32,
+                "bytes": 0
+            },
+            "native": {
+                "n": 63517,
+                "bytes": 26748965
+            },
+            "string": {
+                "n": 41199,
+                "bytes": 1283188
+            },
+            "object shape": {
+                "n": 8998,
+                "bytes": 526912
+            },
+            "code": {
+                "n": 44403,
+                "bytes": 5026148
+            },
+            "array": {
+                "n": 5674,
+                "bytes": 709072
+            },
+            "number": {
+                "n": 26859,
+                "bytes": 181572
+            },
+            "symbol": {
+                "n": 65,
+                "bytes": 160
+            },
+            "detached": {
+                "n": 42,
+                "bytes": 15864
+            },
+            "object": {
+                "n": 25293,
+                "bytes": 708472
+            },
+            "closure": {
+                "n": 8383,
+                "bytes": 245880
+            },
+            "concatenated string": {
+                "n": 646,
+                "bytes": 12920
+            },
+            "WebGL2RenderingContext": {
+                "n": 1,
+                "bytes": 1688
+            },
+            "WebGLProgram": {
+                "n": 16,
+                "bytes": 1536
+            },
+            "WebGLBuffer": {
+                "n": 398,
+                "bytes": 31840
+            },
+            "WebGLTexture": {
+                "n": 25,
+                "bytes": 1800
+            },
+            "all SVG": {
+                "n": 5174,
+                "bytes": 412928
+            },
+            "regexp": {
+                "n": 7,
+                "bytes": 168
+            },
+            "EventListener": {
+                "n": 70,
+                "bytes": 1768
+            },
+            "Text": {
+                "n": 748,
+                "bytes": 59840
+            },
+            "SVGPathElement": {
+                "n": 1013,
+                "bytes": 113456
+            },
+            "SVGAnimatedLength": {
+                "n": 1964,
+                "bytes": 125696
+            },
+            "SVGRectElement": {
+                "n": 242,
+                "bytes": 32912
+            }
+        },
+        "10": {
+            "synthetic": {
+                "n": 32,
+                "bytes": 0
+            },
+            "native": {
+                "n": 116847,
+                "bytes": 29602791
+            },
+            "string": {
+                "n": 41220,
+                "bytes": 1275536
+            },
+            "object shape": {
+                "n": 9091,
+                "bytes": 530920
+            },
+            "code": {
+                "n": 47216,
+                "bytes": 5850584
+            },
+            "array": {
+                "n": 5687,
+                "bytes": 733164
+            },
+            "number": {
+                "n": 26892,
+                "bytes": 180528
+            },
+            "symbol": {
+                "n": 65,
+                "bytes": 160
+            },
+            "detached": {
+                "n": 86,
+                "bytes": 20536
+            },
+            "object": {
+                "n": 28742,
+                "bytes": 755712
+            },
+            "closure": {
+                "n": 8373,
+                "bytes": 245560
+            },
+            "concatenated string": {
+                "n": 638,
+                "bytes": 12760
+            },
+            "regexp": {
+                "n": 7,
+                "bytes": 168
+            },
+            "WebGL2RenderingContext": {
+                "n": 1,
+                "bytes": 1688
+            },
+            "WebGLProgram": {
+                "n": 14,
+                "bytes": 1344
+            },
+            "WebGLTexture": {
+                "n": 16,
+                "bytes": 1152
+            },
+            "all SVG": {
+                "n": 17402,
+                "bytes": 1386944
+            },
+            "WebGLBuffer": {
+                "n": 351,
+                "bytes": 28080
+            },
+            "EventListener": {
+                "n": 70,
+                "bytes": 1768
+            },
+            "SVGPathElement": {
+                "n": 3501,
+                "bytes": 392112
+            },
+            "Text": {
+                "n": 1944,
+                "bytes": 155520
+            },
+            "SVGAnimatedLength": {
+                "n": 6680,
+                "bytes": 427520
+            },
+            "SVGRectElement": {
+                "n": 870,
+                "bytes": 118320
+            }
+        },
+        "16": {
+            "synthetic": {
+                "n": 32,
+                "bytes": 0
+            },
+            "native": {
+                "n": 157313,
+                "bytes": 31762599
+            },
+            "string": {
+                "n": 41386,
+                "bytes": 1283360
+            },
+            "object shape": {
+                "n": 9102,
+                "bytes": 531304
+            },
+            "code": {
+                "n": 47835,
+                "bytes": 6142480
+            },
+            "array": {
+                "n": 6044,
+                "bytes": 817776
+            },
+            "number": {
+                "n": 27046,
+                "bytes": 182136
+            },
+            "symbol": {
+                "n": 65,
+                "bytes": 160
+            },
+            "detached": {
+                "n": 122,
+                "bytes": 24400
+            },
+            "object": {
+                "n": 32946,
+                "bytes": 831260
+            },
+            "closure": {
+                "n": 8383,
+                "bytes": 245880
+            },
+            "concatenated string": {
+                "n": 647,
+                "bytes": 12940
+            },
+            "regexp": {
+                "n": 7,
+                "bytes": 168
+            },
+            "WebGLBuffer": {
+                "n": 382,
+                "bytes": 30560
+            },
+            "WebGLProgram": {
+                "n": 16,
+                "bytes": 1536
+            },
+            "WebGL2RenderingContext": {
+                "n": 1,
+                "bytes": 1688
+            },
+            "WebGLTexture": {
+                "n": 21,
+                "bytes": 1512
+            },
+            "all SVG": {
+                "n": 26573,
+                "bytes": 2117488
+            },
+            "EventListener": {
+                "n": 70,
+                "bytes": 1768
+            },
+            "SVGPathElement": {
+                "n": 5367,
+                "bytes": 601104
+            },
+            "Text": {
+                "n": 2841,
+                "bytes": 227280
+            },
+            "SVGRectElement": {
+                "n": 1341,
+                "bytes": 182376
+            },
+            "SVGAnimatedLength": {
+                "n": 10217,
+                "bytes": 653888
+            }
+        }
+    }
+}

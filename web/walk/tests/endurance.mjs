@@ -16,7 +16,7 @@ await mkdir(out,{recursive:true})
 const root=process.env.BUILD||fileURLToPath(new URL('../../walk-dist',import.meta.url))
 const server=await local({directory:root}),browser=await launch()
 const mobile=width<=900
-const data={version:1,engine:browser.version(),width,height,duration,cycles,notes:'Real elapsed time. GL allocations count objects, not driver bytes. JS after explicit GC. Not a timing benchmark.',samples:[],complete:false}
+const data={version:2,engine:browser.version(),width,height,duration,cycles,notes:'Real elapsed time. GL allocations count objects, not driver bytes. JS after explicit GC. Not a timing benchmark.',samples:[],complete:false}
 const save=()=>writeFile(out+'/endurance.json',JSON.stringify(data,null,2)+'\n')
 const tenth=v=>Math.round(v*10)/10
 try{
@@ -25,6 +25,9 @@ try{
   const errors=diagnostics(page)
   await page.addInitScript(()=>{
     const original=HTMLCanvasElement.prototype.getContext
+    // Only retain weak references to closed maps. An ElementHandle in
+    // this loop would pin each atlas and all of its SVG descendants.
+    window.dismissed=[]
     const run=window.run={live:{},contexts:0,lost:0,frames:0,draws:0,background:0}
     const handles=new WeakSet(),active=new WeakSet()
     HTMLCanvasElement.prototype.getContext=function(type,...args){
@@ -70,7 +73,8 @@ try{
   const tap=id=>mobile?page.tap(id):page.click(id)
   const shot=async id=>page.screenshot({path:out+'/'+id+'.jpg',quality:91})
   await page.goto(server.origin+'/?scene=river')
-  const ready=land=>page.waitForSelector('#game[data-view="3d"][data-scene='+land+']')
+  const wait=selector=>page.locator(selector).waitFor({state:'visible'})
+  const ready=land=>wait('#game[data-view="3d"][data-scene='+land+']')
   await ready('river')
   const started=performance.now()
   data.software=await page.evaluate(()=>{
@@ -95,24 +99,28 @@ try{
     }
     await page.keyboard.down('r')
     const final=await page.evaluate(()=>window.run.frames+3)
-    try{await page.waitForFunction(n=>window.run.frames>=n,final)}
+    try{await (await page.waitForFunction(n=>window.run.frames>=n,final)).dispose()}
     finally{await page.keyboard.up('r')}
     await tap('#head [data-do=atlas]')
-    await page.waitForSelector('#sheet .atlas')
+    await wait('#sheet .atlas')
+    await page.evaluate(()=>{window.dismissed.push(new WeakRef(document.querySelector('#sheet .atlas')))})
     await tap('#sheet .close')
     await tap('#book')
-    await page.waitForSelector('#sheet.sheet-journal[open]')
+    await wait('#sheet.sheet-journal[open]')
     await cdp.send('HeapProfiler.collectGarbage')
     const heap=await cdp.send('Runtime.getHeapUsage')
+    const dom=await cdp.send('Memory.getDOMCounters')
     const entry=await page.evaluate(()=>{
       const gl=document.getElementById('vista').getContext('webgl2')
-      return {...window.run,error:gl.getError(),stamps:document.getElementById('counter').textContent}
+      const oldMaps=window.dismissed.filter(ref=>ref.deref()).length
+      return {...window.run,oldMaps,error:gl.getError(),stamps:document.getElementById('counter').textContent}
     })
-    const sample={index:i,land,elapsed:tenth((performance.now()-started)/1000),jsMiB:tenth(heap.usedSize/1048576),buffersMiB:tenth(heap.backingStorageSize/1048576),...entry}
+    const sample={index:i,land,...dom,embedderMiB:tenth(heap.embedderHeapUsedSize/1048576),elapsed:tenth((performance.now()-started)/1000),jsMiB:tenth(heap.usedSize/1048576),buffersMiB:tenth(heap.backingStorageSize/1048576),...entry}
     data.samples.push(sample)
-    console.log('visit',i,land,sample.elapsed,sample.jsMiB,sample.buffersMiB,sample.frames,JSON.stringify(sample.live))
+    console.log('visit',i,land,sample.elapsed,sample.jsMiB,sample.buffersMiB,sample.frames,sample.nodes,sample.oldMaps,JSON.stringify(sample.live))
     await save()
     assert.equal(sample.contexts,1)
+    assert.equal(sample.oldMaps,0,'a dismissed atlas is still retained')
     assert.equal(sample.error,0)
     assert.equal(sample.lost,0)
     assert.equal(sample.background,0)
