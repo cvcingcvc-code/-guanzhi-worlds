@@ -1,0 +1,2875 @@
+{
+    "note": "Chromium on loopback. Gesture injection through CDP and keyboard, map readings through UI. SwiftShader or map only. Prior tests intentionally failed. New timing fault injection is independent of original unchanged banks. No device performance claim. Map and three clock tests use event receipt timestamps. The nominal 1940 ms is the automation wait, distinct from actual duration in the application. The hidden probe simulates document.hidden and two visibilitychange events. A sentinel checks background suppression after client cancellation.",
+    "firstBanks": {
+        "pos": {
+            "x": -6.274,
+            "z": 12.316
+        },
+        "distance": 1.9484396321159168
+    },
+    "timerOnlyBanks": [
+        1.8112882156078867,
+        0.7771589284052509
+    ],
+    "faultHarness": "The first comparison ignored shore sliding. It was corrected on control and candidate with the same tolerance plus vector error. A missing case parameter and a timer that correctly stopped before background suppression invalidated the earliest hidden controls. These were corrected and both paths rerun.",
+    "samples": {
+        "initialMap": {
+            "engine": "156.0.8078.79",
+            "view": "map",
+            "condition": "Delayed animation callbacks while holding, real input and clocks. Read positions from map in game.",
+            "rows": [
+                {
+                    "kind": "stick",
+                    "width": 390,
+                    "held": 1969.7999999970198,
+                    "events": [
+                        {
+                            "type": "pointerdown",
+                            "at": 840.0999999940395,
+                            "sent": 824.2000000029802
+                        },
+                        {
+                            "type": "pointerup",
+                            "at": 2809.8999999910593,
+                            "sent": 2795.7000000029802
+                        }
+                    ],
+                    "missed": 1,
+                    "suppressed": 0,
+                    "metres": 0.38019468696971476,
+                    "distance": 2.4400764332290907,
+                    "walk": 2.09045465999678,
+                    "expected": 2.0904546599967806,
+                    "target": {
+                        "x": -6.1569511425286825,
+                        "z": 10.931314400542705
+                    },
+                    "pos": {
+                        "x": -6.731999999999999,
+                        "z": 12.542000000000002
+                    },
+                    "west": null,
+                    "flags": [
+                        "short of the west post",
+                        "motion duration"
+                    ],
+                    "errors": []
+                },
+                {
+                    "kind": "key",
+                    "width": 1080,
+                    "held": 753.7999999970198,
+                    "events": [
+                        {
+                            "type": "keydown",
+                            "at": 923.8999999910593,
+                            "sent": 923.1999999880791
+                        },
+                        {
+                            "type": "keyup",
+                            "at": 1677.699999988079,
+                            "sent": 1676.7999999970198
+                        }
+                    ],
+                    "missed": 1,
+                    "suppressed": 0,
+                    "metres": 1.1090000000000035,
+                    "distance": 2.154617367422808,
+                    "walk": 2.264219999990612,
+                    "expected": 2.264219999990612,
+                    "target": {
+                        "x": -6.86,
+                        "z": 10.635780000009389
+                    },
+                    "pos": {
+                        "x": -6.859999999999999,
+                        "z": 11.790999999999997
+                    },
+                    "west": null,
+                    "flags": [
+                        "motion duration"
+                    ],
+                    "errors": []
+                },
+                {
+                    "kind": "blur",
+                    "width": 1080,
+                    "held": 485.3999999910593,
+                    "events": [
+                        {
+                            "type": "keydown",
+                            "at": 568.7000000029802,
+                            "sent": 565.0999999940395
+                        },
+                        {
+                            "type": "blur",
+                            "at": 1054.0999999940395,
+                            "sent": 1054
+                        },
+                        {
+                            "type": "keyup",
+                            "at": 1719.7000000029802,
+                            "sent": 1719
+                        }
+                    ],
+                    "missed": 1,
+                    "suppressed": 0,
+                    "metres": 1.9860273225978185e-15,
+                    "distance": 2.775666586605818,
+                    "walk": 1.4187599999718368,
+                    "expected": 1.4187599999718365,
+                    "target": {
+                        "x": -6.86,
+                        "z": 11.481240000028164
+                    },
+                    "pos": {
+                        "x": -6.859999999999999,
+                        "z": 12.899999999999999
+                    },
+                    "west": null,
+                    "flags": [
+                        "motion duration"
+                    ],
+                    "errors": []
+                },
+                {
+                    "kind": "cancel",
+                    "width": 390,
+                    "held": 673,
+                    "events": [
+                        {
+                            "type": "pointerdown",
+                            "at": 542.2000000029802,
+                            "sent": 528.6000000089407
+                        },
+                        {
+                            "type": "pointercancel",
+                            "at": 1215.2000000029802,
+                            "sent": 1201.7999999970198
+                        }
+                    ],
+                    "missed": 1,
+                    "suppressed": 0,
+                    "metres": 0.38019468696971476,
+                    "distance": 2.4400764332290907,
+                    "walk": 0.6893271000000001,
+                    "expected": 0.6893270999999999,
+                    "target": {
+                        "x": -6.628169748259566,
+                        "z": 12.250826228832082
+                    },
+                    "pos": {
+                        "x": -6.731999999999999,
+                        "z": 12.542000000000002
+                    },
+                    "west": null,
+                    "flags": [
+                        "motion duration"
+                    ],
+                    "errors": []
+                }
+            ]
+        },
+        "initialGPU": {
+            "engine": "156.0.8078.79",
+            "view": "3d",
+            "condition": "Delayed animation callbacks while holding, real input and clocks. Read positions from map in game.",
+            "rows": [
+                {
+                    "kind": "stick",
+                    "width": 390,
+                    "held": 2134.4000000059605,
+                    "events": [
+                        {
+                            "type": "pointerdown",
+                            "at": 15189.09999999404,
+                            "sent": 14223
+                        },
+                        {
+                            "type": "pointerup",
+                            "at": 17323.5,
+                            "sent": 17155
+                        }
+                    ],
+                    "missed": 1,
+                    "suppressed": 0,
+                    "metres": 0.37971699988280866,
+                    "distance": 2.3959820533551577,
+                    "walk": 2.26829673000644,
+                    "expected": 2.088047729352973,
+                    "target": {
+                        "x": -5.52,
+                        "z": 11.298643287691307
+                    },
+                    "pos": {
+                        "x": -6.591000000000001,
+                        "z": 12.631999999999998
+                    },
+                    "west": "west",
+                    "flags": [
+                        "short of the west post",
+                        "motion duration"
+                    ],
+                    "errors": []
+                },
+                {
+                    "kind": "key",
+                    "width": 1080,
+                    "held": 750.5999999940395,
+                    "events": [
+                        {
+                            "type": "keydown",
+                            "at": 20725.30000001192,
+                            "sent": 20724.10000000894
+                        },
+                        {
+                            "type": "keyup",
+                            "at": 21475.90000000596,
+                            "sent": 21475.60000000894
+                        }
+                    ],
+                    "missed": 1,
+                    "suppressed": 0,
+                    "metres": 1.1084119270379578,
+                    "distance": 1.778918772738093,
+                    "walk": 2.2541399999812244,
+                    "expected": 2.2541399999812244,
+                    "target": {
+                        "x": -5.891722769328892,
+                        "z": 10.864419899861653
+                    },
+                    "pos": {
+                        "x": -6.384,
+                        "z": 11.899000000000001
+                    },
+                    "west": "west",
+                    "flags": [
+                        "motion duration"
+                    ],
+                    "errors": []
+                }
+            ]
+        },
+        "timerAlone": {
+            "engine": "156.0.8078.79",
+            "view": "map",
+            "condition": "Delayed animation callbacks while holding, real input and clocks. Read positions from map in game.",
+            "rows": [
+                {
+                    "kind": "busy",
+                    "width": 390,
+                    "held": 1988.699999988079,
+                    "events": [
+                        {
+                            "type": "pointerdown",
+                            "at": 1166.7000000029802,
+                            "sent": 1154.8999999910593
+                        },
+                        {
+                            "type": "pointerup",
+                            "at": 3155.3999999910593,
+                            "sent": 3125.0999999940395
+                        }
+                    ],
+                    "missed": 1,
+                    "suppressed": 8,
+                    "started": 1,
+                    "active": 0,
+                    "retained": false,
+                    "metres": 1.4546549419020303,
+                    "distance": 1.603816074242928,
+                    "walk": 2.11087516498712,
+                    "expected": 2.1108751649871205,
+                    "target": {
+                        "x": -6.150083443851846,
+                        "z": 10.912083390716264
+                    },
+                    "pos": {
+                        "x": -6.370999999999999,
+                        "z": 11.530000000000001
+                    },
+                    "west": null,
+                    "flags": [
+                        "motion duration"
+                    ],
+                    "errors": []
+                },
+                {
+                    "kind": "frozen",
+                    "width": 390,
+                    "held": 1963.3999999910593,
+                    "events": [
+                        {
+                            "type": "pointerdown",
+                            "at": 708.7000000029802,
+                            "sent": 693.7999999970198
+                        },
+                        {
+                            "type": "pointerup",
+                            "at": 2672.0999999940395,
+                            "sent": 2657.7000000029802
+                        }
+                    ],
+                    "missed": 1,
+                    "suppressed": 17,
+                    "started": 1,
+                    "active": 0,
+                    "retained": false,
+                    "metres": 0.38019468696971476,
+                    "distance": 2.4400764332290907,
+                    "walk": 1.15918425,
+                    "expected": 1.159184250000001,
+                    "target": {
+                        "x": -6.470150280627229,
+                        "z": 11.80833827503524
+                    },
+                    "pos": {
+                        "x": -6.731999999999999,
+                        "z": 12.542000000000002
+                    },
+                    "west": null,
+                    "flags": [
+                        "motion duration"
+                    ],
+                    "errors": []
+                },
+                {
+                    "kind": "hidden",
+                    "width": 390,
+                    "held": 1532.6000000089407,
+                    "events": [
+                        {
+                            "type": "pointerdown",
+                            "at": 964.7999999970198,
+                            "sent": 951
+                        },
+                        {
+                            "type": "pointerup",
+                            "at": 2497.4000000059605,
+                            "sent": 2473.6000000089407
+                        }
+                    ],
+                    "missed": 1,
+                    "suppressed": 6,
+                    "started": 2,
+                    "active": 0,
+                    "retained": true,
+                    "metres": 1.2838633104812966,
+                    "distance": 1.7188484517257494,
+                    "walk": null,
+                    "expected": [
+                        0.3,
+                        0.76
+                    ],
+                    "target": null,
+                    "pos": {
+                        "x": -6.428000000000001,
+                        "z": 11.691000000000003
+                    },
+                    "west": null,
+                    "flags": [
+                        "held while hidden",
+                        "stale movement on return"
+                    ],
+                    "errors": []
+                }
+            ]
+        },
+        "map": {
+            "engine": "156.0.8078.79",
+            "view": "map",
+            "condition": "Delayed animation callbacks while holding, real input and clocks. Read positions from map in game.",
+            "rows": [
+                {
+                    "kind": "stick",
+                    "width": 390,
+                    "held": 1973.4000000059605,
+                    "events": [
+                        {
+                            "type": "pointerdown",
+                            "at": 1129.2000000029802,
+                            "sent": 1126.4000000059605
+                        },
+                        {
+                            "type": "pointerup",
+                            "at": 3102.6000000089407,
+                            "sent": 3100.7999999970198
+                        }
+                    ],
+                    "missed": 1,
+                    "suppressed": 0,
+                    "started": 1,
+                    "active": 0,
+                    "retained": false,
+                    "metres": 2.1002190361959903,
+                    "distance": 1.284719813811556,
+                    "walk": 2.0943442800064402,
+                    "expected": 2.0943442800064407,
+                    "target": {
+                        "x": -6.155643009443513,
+                        "z": 10.927651351041124
+                    },
+                    "pos": {
+                        "x": -6.154,
+                        "z": 10.921999999999997
+                    },
+                    "west": null,
+                    "flags": [],
+                    "errors": []
+                },
+                {
+                    "kind": "key",
+                    "width": 1080,
+                    "held": 757.9000000059605,
+                    "events": [
+                        {
+                            "type": "keydown",
+                            "at": 1113.8999999910593,
+                            "sent": 1113.2999999970198
+                        },
+                        {
+                            "type": "keyup",
+                            "at": 1871.7999999970198,
+                            "sent": 1871
+                        }
+                    ],
+                    "missed": 1,
+                    "suppressed": 0,
+                    "started": 1,
+                    "active": 0,
+                    "retained": false,
+                    "metres": 2.2939999999999987,
+                    "distance": 2.0221228943859955,
+                    "walk": 2.277135000018775,
+                    "expected": 2.2771350000187756,
+                    "target": {
+                        "x": -6.86,
+                        "z": 10.622864999981225
+                    },
+                    "pos": {
+                        "x": -6.859999999999999,
+                        "z": 10.606000000000002
+                    },
+                    "west": null,
+                    "flags": [],
+                    "errors": []
+                },
+                {
+                    "kind": "blur",
+                    "width": 1080,
+                    "held": 501.6000000089407,
+                    "events": [
+                        {
+                            "type": "keydown",
+                            "at": 873.5999999940395,
+                            "sent": 848.7999999970198
+                        },
+                        {
+                            "type": "blur",
+                            "at": 1375.2000000029802,
+                            "sent": 1375
+                        },
+                        {
+                            "type": "keyup",
+                            "at": 2073,
+                            "sent": 2071.5
+                        }
+                    ],
+                    "missed": 1,
+                    "suppressed": 0,
+                    "started": 1,
+                    "active": 0,
+                    "retained": false,
+                    "metres": 1.4859999999999989,
+                    "distance": 2.040024754751765,
+                    "walk": 1.469790000028163,
+                    "expected": 1.4697900000281638,
+                    "target": {
+                        "x": -6.86,
+                        "z": 11.430209999971837
+                    },
+                    "pos": {
+                        "x": -6.859999999999999,
+                        "z": 11.414000000000001
+                    },
+                    "west": null,
+                    "flags": [],
+                    "errors": []
+                },
+                {
+                    "kind": "cancel",
+                    "width": 390,
+                    "held": 691.0999999940395,
+                    "events": [
+                        {
+                            "type": "pointerdown",
+                            "at": 789.7999999970198,
+                            "sent": 781.8999999910593
+                        },
+                        {
+                            "type": "pointercancel",
+                            "at": 1480.8999999910593,
+                            "sent": 1444.3999999910593
+                        }
+                    ],
+                    "missed": 1,
+                    "suppressed": 0,
+                    "started": 1,
+                    "active": 0,
+                    "retained": false,
+                    "metres": 0.7145131209432088,
+                    "distance": 2.157578272044839,
+                    "walk": 0.7088832449935601,
+                    "expected": 0.7088832449935598,
+                    "target": {
+                        "x": -6.621592745822074,
+                        "z": 12.232409230000938
+                    },
+                    "pos": {
+                        "x": -6.620000000000001,
+                        "z": 12.226999999999997
+                    },
+                    "west": null,
+                    "flags": [],
+                    "errors": []
+                },
+                {
+                    "kind": "busy",
+                    "width": 390,
+                    "held": 1974.4000000059605,
+                    "events": [
+                        {
+                            "type": "pointerdown",
+                            "at": 983.5999999940395,
+                            "sent": 964.7999999970198
+                        },
+                        {
+                            "type": "pointerup",
+                            "at": 2958,
+                            "sent": 2932.2000000029802
+                        }
+                    ],
+                    "missed": 1,
+                    "suppressed": 8,
+                    "started": 1,
+                    "active": 0,
+                    "retained": false,
+                    "metres": 2.102438821939891,
+                    "distance": 1.2837889234605493,
+                    "walk": 2.09542473000644,
+                    "expected": 2.0954247300064393,
+                    "target": {
+                        "x": -6.15527963914298,
+                        "z": 10.926633837293213
+                    },
+                    "pos": {
+                        "x": -6.152999999999999,
+                        "z": 10.920000000000002
+                    },
+                    "west": null,
+                    "flags": [],
+                    "errors": []
+                },
+                {
+                    "kind": "frozen",
+                    "width": 390,
+                    "held": 1949.699999988079,
+                    "events": [
+                        {
+                            "type": "pointerdown",
+                            "at": 904.1000000089407,
+                            "sent": 902.2999999970198
+                        },
+                        {
+                            "type": "pointerup",
+                            "at": 2853.7999999970198,
+                            "sent": 2851.4000000059605
+                        }
+                    ],
+                    "missed": 1,
+                    "suppressed": 17,
+                    "started": 1,
+                    "active": 0,
+                    "retained": false,
+                    "metres": 1.16681832347628,
+                    "distance": 1.8034688796871443,
+                    "walk": 1.15918425,
+                    "expected": 1.159184250000001,
+                    "target": {
+                        "x": -6.470150280627229,
+                        "z": 11.80833827503524
+                    },
+                    "pos": {
+                        "x": -6.468,
+                        "z": 11.801000000000002
+                    },
+                    "west": null,
+                    "flags": [],
+                    "errors": []
+                },
+                {
+                    "kind": "hidden",
+                    "width": 390,
+                    "held": 1496.2999999970198,
+                    "events": [
+                        {
+                            "type": "pointerdown",
+                            "at": 994.9000000059605,
+                            "sent": 986.9000000059605
+                        },
+                        {
+                            "type": "pointerup",
+                            "at": 2491.2000000029802,
+                            "sent": 2489.4000000059605
+                        }
+                    ],
+                    "missed": 1,
+                    "suppressed": 4,
+                    "started": 2,
+                    "active": 0,
+                    "retained": false,
+                    "metres": 0.5649106123981011,
+                    "distance": 2.282193900614059,
+                    "walk": null,
+                    "expected": [
+                        0.3,
+                        0.76
+                    ],
+                    "target": null,
+                    "pos": {
+                        "x": -6.670000000000002,
+                        "z": 12.368000000000002
+                    },
+                    "west": null,
+                    "flags": [],
+                    "errors": []
+                }
+            ]
+        },
+        "three": {
+            "engine": "156.0.8078.79",
+            "view": "3d",
+            "condition": "Delayed animation callbacks while holding, real input and clocks. Read positions from map in game.",
+            "rows": [
+                {
+                    "kind": "stick",
+                    "width": 390,
+                    "held": 2267.8999999910593,
+                    "events": [
+                        {
+                            "type": "pointerdown",
+                            "at": 14819.40000000596,
+                            "sent": 13417.29999999702
+                        },
+                        {
+                            "type": "pointerup",
+                            "at": 17087.29999999702,
+                            "sent": 16788.29999999702
+                        }
+                    ],
+                    "missed": 1,
+                    "suppressed": 0,
+                    "started": 1,
+                    "active": 0,
+                    "retained": false,
+                    "metres": 2.1688921134994277,
+                    "distance": 0.6907155709841765,
+                    "walk": 2.41253680499034,
+                    "expected": 2.1671279865037993,
+                    "target": {
+                        "x": -5.52,
+                        "z": 11.196813659669616
+                    },
+                    "pos": {
+                        "x": -5.5219999999999985,
+                        "z": 11.192999999999998
+                    },
+                    "west": "west",
+                    "flags": [],
+                    "errors": []
+                },
+                {
+                    "kind": "key",
+                    "width": 1080,
+                    "held": 775.9000000059605,
+                    "events": [
+                        {
+                            "type": "keydown",
+                            "at": 13018.79999999702,
+                            "sent": 13017.89999999106
+                        },
+                        {
+                            "type": "keyup",
+                            "at": 13794.70000000298,
+                            "sent": 13791.29999999702
+                        }
+                    ],
+                    "missed": 1,
+                    "suppressed": 0,
+                    "started": 1,
+                    "active": 0,
+                    "retained": false,
+                    "metres": 2.3496733815575324,
+                    "distance": 0.9986641076958751,
+                    "walk": 2.3338350000187753,
+                    "expected": 2.333835000018775,
+                    "target": {
+                        "x": -5.85748937923984,
+                        "z": 10.792452073480721
+                    },
+                    "pos": {
+                        "x": -5.850999999999999,
+                        "z": 10.777999999999999
+                    },
+                    "west": "air",
+                    "flags": [],
+                    "errors": []
+                },
+                {
+                    "kind": "blur",
+                    "width": 1080,
+                    "held": 530.7999999970198,
+                    "events": [
+                        {
+                            "type": "keydown",
+                            "at": 13538.20000000298,
+                            "sent": 13531.90000000596
+                        },
+                        {
+                            "type": "blur",
+                            "at": 14069,
+                            "sent": 14069
+                        },
+                        {
+                            "type": "keyup",
+                            "at": 14736.59999999404,
+                            "sent": 14733.09999999404
+                        }
+                    ],
+                    "missed": 1,
+                    "suppressed": 0,
+                    "started": 1,
+                    "active": 0,
+                    "retained": false,
+                    "metres": 1.5803069322128545,
+                    "distance": 1.4059818633254133,
+                    "walk": 1.561769999990612,
+                    "expected": 1.5617699999906123,
+                    "target": {
+                        "x": -6.189133802448507,
+                        "z": 11.48965816985616
+                    },
+                    "pos": {
+                        "x": -6.181000000000001,
+                        "z": 11.472999999999999
+                    },
+                    "west": "air",
+                    "flags": [],
+                    "errors": []
+                },
+                {
+                    "kind": "cancel",
+                    "width": 390,
+                    "held": 776.4000000059605,
+                    "events": [
+                        {
+                            "type": "pointerdown",
+                            "at": 7043.199999988079,
+                            "sent": 6714.5999999940395
+                        },
+                        {
+                            "type": "pointercancel",
+                            "at": 7819.5999999940395,
+                            "sent": 7698.699999988079
+                        }
+                    ],
+                    "missed": 1,
+                    "suppressed": 0,
+                    "started": 1,
+                    "active": 0,
+                    "retained": false,
+                    "metres": 0.8075171824797306,
+                    "distance": 1.9682349961323207,
+                    "walk": 0.8010456300064399,
+                    "expected": 0.8010456300064404,
+                    "target": {
+                        "x": -6.292668610087169,
+                        "z": 12.334483249256055
+                    },
+                    "pos": {
+                        "x": -6.288,
+                        "z": 12.329999999999998
+                    },
+                    "west": "west",
+                    "flags": [],
+                    "errors": []
+                },
+                {
+                    "kind": "busy",
+                    "width": 390,
+                    "held": 2043.8999999910593,
+                    "events": [
+                        {
+                            "type": "pointerdown",
+                            "at": 7721.70000000298,
+                            "sent": 7603.0999999940395
+                        },
+                        {
+                            "type": "pointerup",
+                            "at": 9765.59999999404,
+                            "sent": 9681.20000000298
+                        }
+                    ],
+                    "missed": 1,
+                    "suppressed": 8,
+                    "started": 1,
+                    "active": 0,
+                    "retained": false,
+                    "metres": 2.037139661387997,
+                    "distance": 0.7647306715439098,
+                    "walk": 2.1705160049903403,
+                    "expected": 2.0355892023717845,
+                    "target": {
+                        "x": -5.52,
+                        "z": 11.367673859515346
+                    },
+                    "pos": {
+                        "x": -5.523,
+                        "z": 11.363
+                    },
+                    "west": "west",
+                    "flags": [],
+                    "errors": []
+                },
+                {
+                    "kind": "frozen",
+                    "width": 390,
+                    "held": 2303.1000000089407,
+                    "events": [
+                        {
+                            "type": "pointerdown",
+                            "at": 7242.5999999940395,
+                            "sent": 7179.79999999702
+                        },
+                        {
+                            "type": "pointerup",
+                            "at": 9545.70000000298,
+                            "sent": 9190.20000000298
+                        }
+                    ],
+                    "missed": 1,
+                    "suppressed": 20,
+                    "started": 1,
+                    "active": 0,
+                    "retained": false,
+                    "metres": 1.1667270460566184,
+                    "distance": 1.609104409291081,
+                    "walk": 1.15918425,
+                    "expected": 1.15918425,
+                    "target": {
+                        "x": -6.039021035652769,
+                        "z": 12.081646979875183
+                    },
+                    "pos": {
+                        "x": -6.033999999999999,
+                        "z": 12.076
+                    },
+                    "west": "west",
+                    "flags": [],
+                    "errors": []
+                },
+                {
+                    "kind": "hidden",
+                    "width": 390,
+                    "held": 1604.7000000029802,
+                    "events": [
+                        {
+                            "type": "pointerdown",
+                            "at": 16023,
+                            "sent": 15867.70000000298
+                        },
+                        {
+                            "type": "pointerup",
+                            "at": 17627.70000000298,
+                            "sent": 17544.60000000894
+                        }
+                    ],
+                    "missed": 1,
+                    "suppressed": 4,
+                    "started": 2,
+                    "active": 0,
+                    "retained": false,
+                    "metres": 0.7028655632480502,
+                    "distance": 2.07286878504164,
+                    "walk": null,
+                    "expected": [
+                        0.3,
+                        0.76
+                    ],
+                    "target": null,
+                    "pos": {
+                        "x": -6.361999999999998,
+                        "z": 12.404000000000003
+                    },
+                    "west": "west",
+                    "flags": [],
+                    "errors": []
+                }
+            ]
+        },
+        "actual": [
+            {
+                "width": 390,
+                "distance": 0.752519102747564,
+                "post": "east"
+            },
+            {
+                "width": 1000,
+                "post": "east"
+            }
+        ],
+        "actualRepeat": [
+            {
+                "width": 390,
+                "distance": 0.6510122886704988,
+                "post": "east"
+            },
+            {
+                "width": 1000,
+                "post": "west"
+            }
+        ],
+        "footprints": [
+            {
+                "width": 390,
+                "height": 844,
+                "touch": true,
+                "moved": {
+                    "writes": 3,
+                    "live": 1,
+                    "low": 17,
+                    "high": 205
+                },
+                "away": {
+                    "writes": 3,
+                    "live": 0,
+                    "low": 17,
+                    "high": 205
+                },
+                "back": {
+                    "writes": 4,
+                    "live": 1,
+                    "low": 17,
+                    "high": 205
+                }
+            },
+            {
+                "width": 1280,
+                "height": 800,
+                "touch": false,
+                "moved": {
+                    "writes": 4,
+                    "live": 1,
+                    "low": 17,
+                    "high": 205
+                },
+                "away": {
+                    "writes": 4,
+                    "live": 0,
+                    "low": 17,
+                    "high": 205
+                },
+                "back": {
+                    "writes": 5,
+                    "live": 1,
+                    "low": 17,
+                    "high": 205
+                }
+            }
+        ],
+        "reduced": [
+            {
+                "name": "afternoon",
+                "t": -1,
+                "position": [
+                    -4.87,
+                    1.61,
+                    10.965
+                ],
+                "eyes": true,
+                "yaw": 0.6692386054087789,
+                "pitch": 0.23746193354200548
+            },
+            {
+                "name": "profile",
+                "t": -1,
+                "position": [
+                    -4.87,
+                    1.61,
+                    10.965
+                ],
+                "eyes": true,
+                "yaw": 1.2546636908232103,
+                "pitch": 0.2736503966867526
+            },
+            {
+                "name": "watch",
+                "t": -1,
+                "position": [
+                    -4.87,
+                    1.61,
+                    10.965
+                ],
+                "eyes": true,
+                "yaw": 0.44304377062762146,
+                "pitch": 0.19949924187652848
+            },
+            {
+                "name": "north",
+                "t": -1,
+                "position": [
+                    -4.87,
+                    1.61,
+                    10.965
+                ],
+                "eyes": true,
+                "yaw": 2.625188762816951,
+                "pitch": 0.22879820694047895
+            },
+            {
+                "name": "pier",
+                "t": -1,
+                "position": [
+                    -4.87,
+                    1.61,
+                    10.965
+                ],
+                "eyes": false,
+                "yaw": 0.444,
+                "pitch": 0.139
+            },
+            {
+                "name": "attract",
+                "t": -1,
+                "position": [
+                    -4.87,
+                    1.61,
+                    10.965
+                ],
+                "eyes": true,
+                "yaw": 0.9544993893988254,
+                "pitch": 0.34391161909581447
+            },
+            {
+                "name": "side",
+                "t": -1,
+                "position": [
+                    -4.87,
+                    1.61,
+                    10.965
+                ],
+                "eyes": true,
+                "yaw": 2.616134630380873,
+                "pitch": 0.22580482910983263
+            },
+            {
+                "name": "other",
+                "t": -1,
+                "position": [
+                    -4.87,
+                    1.61,
+                    10.965
+                ],
+                "eyes": true,
+                "yaw": 0.5773420266064225,
+                "pitch": 0.23830303871738415
+            },
+            {
+                "name": "beak",
+                "t": -1,
+                "position": [
+                    -4.87,
+                    1.61,
+                    10.965
+                ],
+                "eyes": true,
+                "yaw": 0.8496371388387378,
+                "pitch": 0.2551181992647212
+            },
+            {
+                "name": "rest",
+                "t": -1,
+                "position": [
+                    -4.87,
+                    1.61,
+                    10.965
+                ],
+                "eyes": true,
+                "yaw": 2.1607036899436642,
+                "pitch": 0.21370558656212418
+            },
+            {
+                "name": "alert",
+                "t": 0.11,
+                "position": [
+                    -4.87,
+                    1.61,
+                    10.965
+                ],
+                "eyes": true,
+                "yaw": 0.4904611045486413,
+                "pitch": 0.22181384173132537
+            },
+            {
+                "name": "crouch",
+                "t": 0.254,
+                "position": [
+                    -4.87,
+                    1.61,
+                    10.965
+                ],
+                "eyes": true,
+                "yaw": 0.4904611045486413,
+                "pitch": 0.22181384173132537
+            },
+            {
+                "name": "push",
+                "t": 0.409,
+                "position": [
+                    -4.804231799554655,
+                    1.9000332597255503,
+                    10.86999559357943
+                ],
+                "eyes": true,
+                "yaw": 0.46062502405657774,
+                "pitch": 0.013030240256351838
+            },
+            {
+                "name": "flap",
+                "t": 0.526,
+                "position": [
+                    -4.586734057605301,
+                    2.2178981201290613,
+                    10.588769490452849
+                ],
+                "eyes": true,
+                "yaw": 0.49043812126905545,
+                "pitch": -0.12397960563090857
+            },
+            {
+                "name": "up",
+                "t": 0.714,
+                "position": [
+                    -3.8228082800436662,
+                    2.630958133658245,
+                    9.558328958673881
+                ],
+                "eyes": true,
+                "yaw": 0.8405916286562237,
+                "pitch": -0.2742036026021457
+            },
+            {
+                "name": "pass",
+                "t": 1.094,
+                "position": [
+                    -1.8114407453014045,
+                    2.9926218717593933,
+                    4.466924975291163
+                ],
+                "eyes": true,
+                "yaw": 1.7659841016054714,
+                "pitch": -0.26679059724466625
+            },
+            {
+                "name": "skim",
+                "t": 1.55,
+                "position": [
+                    -1.5219857531080185,
+                    2.805073622507921,
+                    -1.3800442842876506
+                ],
+                "eyes": true,
+                "yaw": 1.0456073544474154,
+                "pitch": -0.18007619549571482
+            },
+            {
+                "name": "high",
+                "t": 2.102,
+                "position": [
+                    0.7788100702224219,
+                    2.6561510608299623,
+                    -0.6525177108368774
+                ],
+                "eyes": true,
+                "yaw": 1.6793984654334453,
+                "pitch": -0.11139861207689893
+            },
+            {
+                "name": "slow",
+                "t": 2.923,
+                "position": [
+                    3.0512956976468875,
+                    2.9700383698348416,
+                    4.926011398738612
+                ],
+                "eyes": true,
+                "yaw": -1.1514959733085202,
+                "pitch": -0.3420029668895784
+            },
+            {
+                "name": "feet",
+                "t": 3.306,
+                "position": [
+                    4.381969970514219,
+                    2.472442570774155,
+                    7.065645825501793
+                ],
+                "eyes": true,
+                "yaw": -0.4607787339974369,
+                "pitch": -0.18932005952171266
+            },
+            {
+                "name": "land",
+                "t": 3.55,
+                "position": [
+                    4.807069166666896,
+                    1.8453858047736635,
+                    7.595629843827123
+                ],
+                "eyes": true,
+                "yaw": -0.5254868972401943,
+                "pitch": 0.04426668936235906
+            },
+            {
+                "name": "settle",
+                "t": 3.83,
+                "position": [
+                    4.859,
+                    1.6100000000000005,
+                    7.65
+                ],
+                "eyes": true,
+                "yaw": -0.5153829965369854,
+                "pitch": 0.17895491789737855
+            },
+            {
+                "name": "east",
+                "t": -1,
+                "position": [
+                    4.859,
+                    1.61,
+                    7.65
+                ],
+                "eyes": true,
+                "yaw": -0.5153829965369854,
+                "pitch": 0.1789549178973788
+            }
+        ],
+        "turnPanel": [
+            {
+                "width": 1920,
+                "height": 1080,
+                "small": [],
+                "off": [],
+                "clipped": []
+            },
+            {
+                "width": 1440,
+                "height": 900,
+                "small": [],
+                "off": [],
+                "clipped": []
+            },
+            {
+                "width": 1280,
+                "height": 800,
+                "small": [],
+                "off": [],
+                "clipped": []
+            },
+            {
+                "width": 768,
+                "height": 1024,
+                "small": [],
+                "off": [],
+                "clipped": []
+            },
+            {
+                "width": 430,
+                "height": 932,
+                "small": [],
+                "off": [],
+                "clipped": []
+            },
+            {
+                "width": 393,
+                "height": 852,
+                "small": [],
+                "off": [],
+                "clipped": []
+            },
+            {
+                "width": 390,
+                "height": 844,
+                "small": [],
+                "off": [],
+                "clipped": []
+            },
+            {
+                "width": 375,
+                "height": 812,
+                "small": [],
+                "off": [],
+                "clipped": []
+            },
+            {
+                "width": 360,
+                "height": 740,
+                "small": [],
+                "off": [],
+                "clipped": []
+            },
+            {
+                "width": 844,
+                "height": 390,
+                "small": [],
+                "off": [],
+                "clipped": []
+            },
+            {
+                "width": 568,
+                "height": 320,
+                "small": [],
+                "off": [],
+                "clipped": []
+            },
+            {
+                "width": 667,
+                "height": 375,
+                "small": [],
+                "off": [],
+                "clipped": []
+            },
+            {
+                "width": 548,
+                "height": 320,
+                "small": [],
+                "off": [],
+                "clipped": []
+            },
+            {
+                "width": 600,
+                "height": 320,
+                "small": [],
+                "off": [],
+                "clipped": []
+            }
+        ],
+        "riverUnderLoad": {
+            "schema": "guanzhi.device.1",
+            "environmentSelfReported": "simulation",
+            "viewport": [
+                568,
+                320
+            ],
+            "dpr": 1,
+            "pageMs": 24560,
+            "backgrounded": false,
+            "fcpMs": 4068,
+            "uiReadyMs": 9219,
+            "twoRafMs": 9256,
+            "initialNetwork": {
+                "requests": 35,
+                "transferred": 1435778,
+                "encodedBodyBytes": 1425278,
+                "models": 180509
+            },
+            "network": {
+                "requests": 35,
+                "transferred": 1435778,
+                "encodedBodyBytes": 1425278,
+                "models": 180509
+            },
+            "jsMiB": 41.6,
+            "rendererObjects": {
+                "geometries": 107,
+                "textures": 26,
+                "programs": 18
+            },
+            "visits": 1,
+            "lastVisits": [
+                {
+                    "scene": "river",
+                    "quality": "smooth",
+                    "mode": "3d",
+                    "readyMs": 9219,
+                    "jsMiB": 43.4
+                }
+            ],
+            "clickQueueMs": {
+                "total": 5,
+                "n": 5,
+                "mean": 167.6,
+                "p50": 15.1,
+                "p95": 754.8,
+                "max": 754.8
+            },
+            "clickCaptureToMicrotaskMs": {
+                "total": 5,
+                "n": 5,
+                "mean": 0.4,
+                "p50": 0,
+                "p95": 1.9,
+                "max": 1.9
+            },
+            "clickEventTiming16ms": {
+                "total": 4,
+                "n": 4,
+                "mean": 1138,
+                "p50": 352,
+                "p95": 2496,
+                "max": 2496
+            },
+            "motion": [
+                {
+                    "scene": "river",
+                    "quality": "smooth",
+                    "frameMs": {
+                        "total": 2,
+                        "n": 2,
+                        "mean": 1891.6,
+                        "p50": 1858.5,
+                        "p95": 1924.8,
+                        "max": 1924.8
+                    },
+                    "fps": 0.5,
+                    "buffer": {
+                        "n": 3,
+                        "distinct": 1,
+                        "common": {
+                            "width": 284,
+                            "height": 160,
+                            "frames": 3
+                        },
+                        "minPixels": 45440,
+                        "maxPixels": 45440
+                    },
+                    "gapsOver100ms": 2,
+                    "cpuSubmitMs": {
+                        "total": 3,
+                        "n": 3,
+                        "mean": 116.6,
+                        "p50": 104,
+                        "p95": 174.8,
+                        "max": 174.8
+                    },
+                    "gpuMs": {
+                        "total": 1,
+                        "n": 1,
+                        "mean": 1513.7,
+                        "p50": 1513.7,
+                        "p95": 1513.7,
+                        "max": 1513.7
+                    },
+                    "draws": {
+                        "total": 3,
+                        "n": 3,
+                        "mean": 148,
+                        "p50": 81,
+                        "p95": 295,
+                        "max": 295
+                    },
+                    "triangles": {
+                        "total": 3,
+                        "n": 3,
+                        "mean": 131520.3,
+                        "p50": 105628,
+                        "p95": 204556,
+                        "max": 204556
+                    }
+                }
+            ]
+        },
+        "snowUnderLoad": {
+            "schema": "guanzhi.device.1",
+            "environmentSelfReported": "simulation",
+            "viewport": [
+                568,
+                320
+            ],
+            "dpr": 1,
+            "pageMs": 45469,
+            "backgrounded": false,
+            "fcpMs": 4068,
+            "uiReadyMs": 9219,
+            "twoRafMs": 9256,
+            "initialNetwork": {
+                "requests": 35,
+                "transferred": 1435778,
+                "encodedBodyBytes": 1425278,
+                "models": 180509
+            },
+            "network": {
+                "requests": 38,
+                "transferred": 2077151,
+                "encodedBodyBytes": 2065751,
+                "models": 284718
+            },
+            "jsMiB": 30.1,
+            "rendererObjects": {
+                "geometries": 76,
+                "textures": 8,
+                "programs": 10
+            },
+            "visits": 2,
+            "lastVisits": [
+                {
+                    "scene": "river",
+                    "quality": "smooth",
+                    "mode": "3d",
+                    "readyMs": 9219,
+                    "jsMiB": 43.4
+                },
+                {
+                    "scene": "snow",
+                    "quality": "smooth",
+                    "mode": "3d",
+                    "readyMs": 1607,
+                    "jsMiB": 59.8
+                }
+            ],
+            "clickQueueMs": {
+                "total": 13,
+                "n": 13,
+                "mean": 176.1,
+                "p50": 31.8,
+                "p95": 754.8,
+                "max": 754.8
+            },
+            "clickCaptureToMicrotaskMs": {
+                "total": 13,
+                "n": 13,
+                "mean": 0.2,
+                "p50": 0,
+                "p95": 1.9,
+                "max": 1.9
+            },
+            "clickEventTiming16ms": {
+                "total": 12,
+                "n": 12,
+                "mean": 814.7,
+                "p50": 432,
+                "p95": 2496,
+                "max": 2496
+            },
+            "motion": [
+                {
+                    "scene": "river",
+                    "quality": "smooth",
+                    "frameMs": {
+                        "total": 2,
+                        "n": 2,
+                        "mean": 1891.6,
+                        "p50": 1858.5,
+                        "p95": 1924.8,
+                        "max": 1924.8
+                    },
+                    "fps": 0.5,
+                    "buffer": {
+                        "n": 3,
+                        "distinct": 1,
+                        "common": {
+                            "width": 284,
+                            "height": 160,
+                            "frames": 3
+                        },
+                        "minPixels": 45440,
+                        "maxPixels": 45440
+                    },
+                    "gapsOver100ms": 2,
+                    "cpuSubmitMs": {
+                        "total": 3,
+                        "n": 3,
+                        "mean": 116.6,
+                        "p50": 104,
+                        "p95": 174.8,
+                        "max": 174.8
+                    },
+                    "gpuMs": {
+                        "total": 1,
+                        "n": 1,
+                        "mean": 1513.7,
+                        "p50": 1513.7,
+                        "p95": 1513.7,
+                        "max": 1513.7
+                    },
+                    "draws": {
+                        "total": 3,
+                        "n": 3,
+                        "mean": 148,
+                        "p50": 81,
+                        "p95": 295,
+                        "max": 295
+                    },
+                    "triangles": {
+                        "total": 3,
+                        "n": 3,
+                        "mean": 131520.3,
+                        "p50": 105628,
+                        "p95": 204556,
+                        "max": 204556
+                    }
+                },
+                {
+                    "scene": "snow",
+                    "quality": "smooth",
+                    "frameMs": {
+                        "total": 2,
+                        "n": 2,
+                        "mean": 1333.3,
+                        "p50": 1219.6,
+                        "p95": 1447,
+                        "max": 1447
+                    },
+                    "fps": 0.8,
+                    "buffer": {
+                        "n": 3,
+                        "distinct": 1,
+                        "common": {
+                            "width": 284,
+                            "height": 160,
+                            "frames": 3
+                        },
+                        "minPixels": 45440,
+                        "maxPixels": 45440
+                    },
+                    "gapsOver100ms": 2,
+                    "cpuSubmitMs": {
+                        "total": 3,
+                        "n": 3,
+                        "mean": 62.3,
+                        "p50": 10.1,
+                        "p95": 174.6,
+                        "max": 174.6
+                    },
+                    "gpuMs": {
+                        "total": 1,
+                        "n": 1,
+                        "mean": 769.1,
+                        "p50": 769.1,
+                        "p95": 769.1,
+                        "max": 769.1
+                    },
+                    "draws": {
+                        "total": 3,
+                        "n": 3,
+                        "mean": 78,
+                        "p50": 62,
+                        "p95": 114,
+                        "max": 114
+                    },
+                    "triangles": {
+                        "total": 3,
+                        "n": 3,
+                        "mean": 66571.7,
+                        "p50": 56332,
+                        "p95": 95017,
+                        "max": 95017
+                    }
+                }
+            ]
+        },
+        "gesture390": {
+            "width": 390,
+            "height": 844,
+            "log": [
+                {
+                    "name": "cancel",
+                    "masked": true,
+                    "buttons": [],
+                    "pointer": 0,
+                    "held": 0,
+                    "open": 0
+                },
+                {
+                    "name": "drag",
+                    "masked": true,
+                    "buttons": [],
+                    "pointer": 1,
+                    "held": 0,
+                    "open": 0
+                },
+                {
+                    "name": "outside",
+                    "masked": true,
+                    "buttons": [],
+                    "pointer": 2,
+                    "held": 0,
+                    "open": 0
+                },
+                {
+                    "name": "two",
+                    "masked": true,
+                    "buttons": [],
+                    "pointer": 3,
+                    "held": 0,
+                    "open": 0
+                },
+                {
+                    "name": "hold",
+                    "masked": true,
+                    "buttons": [],
+                    "pointer": 4,
+                    "held": 1,
+                    "open": 0
+                },
+                {
+                    "name": "no native click worlds",
+                    "masked": true,
+                    "buttons": [
+                        [
+                            "worlds",
+                            false,
+                            1
+                        ]
+                    ],
+                    "pointer": 5,
+                    "held": 2,
+                    "open": 1
+                },
+                {
+                    "name": "no native click atlas",
+                    "masked": true,
+                    "buttons": [
+                        [
+                            "worlds",
+                            false,
+                            1
+                        ],
+                        [
+                            "atlas",
+                            false,
+                            2
+                        ]
+                    ],
+                    "pointer": 6,
+                    "held": 3,
+                    "open": 1
+                },
+                {
+                    "name": "no native click journal",
+                    "masked": true,
+                    "buttons": [
+                        [
+                            "worlds",
+                            false,
+                            1
+                        ],
+                        [
+                            "atlas",
+                            false,
+                            2
+                        ],
+                        [
+                            "journal",
+                            false,
+                            3
+                        ]
+                    ],
+                    "pointer": 7,
+                    "held": 4,
+                    "open": 1
+                },
+                {
+                    "name": "no native click options",
+                    "masked": true,
+                    "buttons": [
+                        [
+                            "worlds",
+                            false,
+                            1
+                        ],
+                        [
+                            "atlas",
+                            false,
+                            2
+                        ],
+                        [
+                            "journal",
+                            false,
+                            3
+                        ],
+                        [
+                            "options",
+                            false,
+                            4
+                        ]
+                    ],
+                    "pointer": 8,
+                    "held": 5,
+                    "open": 1
+                },
+                {
+                    "name": "unmasked drag",
+                    "masked": false,
+                    "buttons": [
+                        [
+                            "worlds",
+                            false,
+                            1
+                        ],
+                        [
+                            "atlas",
+                            false,
+                            2
+                        ],
+                        [
+                            "journal",
+                            false,
+                            3
+                        ],
+                        [
+                            "options",
+                            false,
+                            4
+                        ]
+                    ],
+                    "pointer": 9,
+                    "held": 5,
+                    "open": 0
+                },
+                {
+                    "name": "unmasked long press",
+                    "masked": false,
+                    "buttons": [
+                        [
+                            "worlds",
+                            false,
+                            1
+                        ],
+                        [
+                            "atlas",
+                            false,
+                            2
+                        ],
+                        [
+                            "journal",
+                            false,
+                            3
+                        ],
+                        [
+                            "options",
+                            false,
+                            4
+                        ]
+                    ],
+                    "pointer": 10,
+                    "held": 5,
+                    "open": 0
+                },
+                {
+                    "name": "ordinary touch",
+                    "masked": false,
+                    "buttons": [
+                        [
+                            "worlds",
+                            false,
+                            1
+                        ],
+                        [
+                            "atlas",
+                            false,
+                            2
+                        ],
+                        [
+                            "journal",
+                            false,
+                            3
+                        ],
+                        [
+                            "options",
+                            false,
+                            4
+                        ],
+                        [
+                            "worlds",
+                            true,
+                            5
+                        ]
+                    ],
+                    "pointer": 11,
+                    "held": 5,
+                    "open": 1
+                },
+                {
+                    "name": "keyboard",
+                    "masked": false,
+                    "buttons": [
+                        [
+                            "worlds",
+                            false,
+                            1
+                        ],
+                        [
+                            "atlas",
+                            false,
+                            2
+                        ],
+                        [
+                            "journal",
+                            false,
+                            3
+                        ],
+                        [
+                            "options",
+                            false,
+                            4
+                        ],
+                        [
+                            "worlds",
+                            true,
+                            5
+                        ],
+                        [
+                            "worlds",
+                            true,
+                            6
+                        ]
+                    ],
+                    "pointer": 11,
+                    "held": 5,
+                    "open": 1
+                }
+            ],
+            "errors": []
+        },
+        "gesture568": {
+            "width": 568,
+            "height": 320,
+            "log": [
+                {
+                    "name": "cancel",
+                    "masked": true,
+                    "buttons": [],
+                    "pointer": 0,
+                    "held": 0,
+                    "open": 0
+                },
+                {
+                    "name": "drag",
+                    "masked": true,
+                    "buttons": [],
+                    "pointer": 1,
+                    "held": 0,
+                    "open": 0
+                },
+                {
+                    "name": "outside",
+                    "masked": true,
+                    "buttons": [],
+                    "pointer": 2,
+                    "held": 0,
+                    "open": 0
+                },
+                {
+                    "name": "two",
+                    "masked": true,
+                    "buttons": [],
+                    "pointer": 3,
+                    "held": 0,
+                    "open": 0
+                },
+                {
+                    "name": "hold",
+                    "masked": true,
+                    "buttons": [],
+                    "pointer": 4,
+                    "held": 1,
+                    "open": 0
+                },
+                {
+                    "name": "no native click worlds",
+                    "masked": true,
+                    "buttons": [
+                        [
+                            "worlds",
+                            false,
+                            1
+                        ]
+                    ],
+                    "pointer": 5,
+                    "held": 2,
+                    "open": 1
+                },
+                {
+                    "name": "no native click atlas",
+                    "masked": true,
+                    "buttons": [
+                        [
+                            "worlds",
+                            false,
+                            1
+                        ],
+                        [
+                            "atlas",
+                            false,
+                            2
+                        ]
+                    ],
+                    "pointer": 6,
+                    "held": 3,
+                    "open": 1
+                },
+                {
+                    "name": "no native click journal",
+                    "masked": true,
+                    "buttons": [
+                        [
+                            "worlds",
+                            false,
+                            1
+                        ],
+                        [
+                            "atlas",
+                            false,
+                            2
+                        ],
+                        [
+                            "journal",
+                            false,
+                            3
+                        ]
+                    ],
+                    "pointer": 7,
+                    "held": 4,
+                    "open": 1
+                },
+                {
+                    "name": "no native click options",
+                    "masked": true,
+                    "buttons": [
+                        [
+                            "worlds",
+                            false,
+                            1
+                        ],
+                        [
+                            "atlas",
+                            false,
+                            2
+                        ],
+                        [
+                            "journal",
+                            false,
+                            3
+                        ],
+                        [
+                            "options",
+                            false,
+                            4
+                        ]
+                    ],
+                    "pointer": 8,
+                    "held": 5,
+                    "open": 1
+                },
+                {
+                    "name": "unmasked drag",
+                    "masked": false,
+                    "buttons": [
+                        [
+                            "worlds",
+                            false,
+                            1
+                        ],
+                        [
+                            "atlas",
+                            false,
+                            2
+                        ],
+                        [
+                            "journal",
+                            false,
+                            3
+                        ],
+                        [
+                            "options",
+                            false,
+                            4
+                        ]
+                    ],
+                    "pointer": 9,
+                    "held": 5,
+                    "open": 0
+                },
+                {
+                    "name": "unmasked long press",
+                    "masked": false,
+                    "buttons": [
+                        [
+                            "worlds",
+                            false,
+                            1
+                        ],
+                        [
+                            "atlas",
+                            false,
+                            2
+                        ],
+                        [
+                            "journal",
+                            false,
+                            3
+                        ],
+                        [
+                            "options",
+                            false,
+                            4
+                        ]
+                    ],
+                    "pointer": 10,
+                    "held": 5,
+                    "open": 0
+                },
+                {
+                    "name": "ordinary touch",
+                    "masked": false,
+                    "buttons": [
+                        [
+                            "worlds",
+                            false,
+                            1
+                        ],
+                        [
+                            "atlas",
+                            false,
+                            2
+                        ],
+                        [
+                            "journal",
+                            false,
+                            3
+                        ],
+                        [
+                            "options",
+                            false,
+                            4
+                        ],
+                        [
+                            "worlds",
+                            true,
+                            5
+                        ]
+                    ],
+                    "pointer": 11,
+                    "held": 5,
+                    "open": 1
+                },
+                {
+                    "name": "keyboard",
+                    "masked": false,
+                    "buttons": [
+                        [
+                            "worlds",
+                            false,
+                            1
+                        ],
+                        [
+                            "atlas",
+                            false,
+                            2
+                        ],
+                        [
+                            "journal",
+                            false,
+                            3
+                        ],
+                        [
+                            "options",
+                            false,
+                            4
+                        ],
+                        [
+                            "worlds",
+                            true,
+                            5
+                        ],
+                        [
+                            "worlds",
+                            true,
+                            6
+                        ]
+                    ],
+                    "pointer": 11,
+                    "held": 5,
+                    "open": 1
+                }
+            ],
+            "errors": []
+        },
+        "gesture320": {
+            "width": 320,
+            "height": 568,
+            "log": [
+                {
+                    "name": "cancel",
+                    "masked": true,
+                    "buttons": [],
+                    "pointer": 0,
+                    "held": 0,
+                    "open": 0
+                },
+                {
+                    "name": "drag",
+                    "masked": true,
+                    "buttons": [],
+                    "pointer": 1,
+                    "held": 0,
+                    "open": 0
+                },
+                {
+                    "name": "outside",
+                    "masked": true,
+                    "buttons": [],
+                    "pointer": 2,
+                    "held": 0,
+                    "open": 0
+                },
+                {
+                    "name": "two",
+                    "masked": true,
+                    "buttons": [],
+                    "pointer": 3,
+                    "held": 0,
+                    "open": 0
+                },
+                {
+                    "name": "hold",
+                    "masked": true,
+                    "buttons": [],
+                    "pointer": 4,
+                    "held": 1,
+                    "open": 0
+                },
+                {
+                    "name": "no native click worlds",
+                    "masked": true,
+                    "buttons": [
+                        [
+                            "worlds",
+                            false,
+                            1
+                        ]
+                    ],
+                    "pointer": 5,
+                    "held": 2,
+                    "open": 1
+                },
+                {
+                    "name": "no native click atlas",
+                    "masked": true,
+                    "buttons": [
+                        [
+                            "worlds",
+                            false,
+                            1
+                        ],
+                        [
+                            "atlas",
+                            false,
+                            2
+                        ]
+                    ],
+                    "pointer": 6,
+                    "held": 3,
+                    "open": 1
+                },
+                {
+                    "name": "no native click journal",
+                    "masked": true,
+                    "buttons": [
+                        [
+                            "worlds",
+                            false,
+                            1
+                        ],
+                        [
+                            "atlas",
+                            false,
+                            2
+                        ],
+                        [
+                            "journal",
+                            false,
+                            3
+                        ]
+                    ],
+                    "pointer": 7,
+                    "held": 4,
+                    "open": 1
+                },
+                {
+                    "name": "no native click options",
+                    "masked": true,
+                    "buttons": [
+                        [
+                            "worlds",
+                            false,
+                            1
+                        ],
+                        [
+                            "atlas",
+                            false,
+                            2
+                        ],
+                        [
+                            "journal",
+                            false,
+                            3
+                        ],
+                        [
+                            "options",
+                            false,
+                            4
+                        ]
+                    ],
+                    "pointer": 8,
+                    "held": 5,
+                    "open": 1
+                },
+                {
+                    "name": "unmasked drag",
+                    "masked": false,
+                    "buttons": [
+                        [
+                            "worlds",
+                            false,
+                            1
+                        ],
+                        [
+                            "atlas",
+                            false,
+                            2
+                        ],
+                        [
+                            "journal",
+                            false,
+                            3
+                        ],
+                        [
+                            "options",
+                            false,
+                            4
+                        ]
+                    ],
+                    "pointer": 9,
+                    "held": 5,
+                    "open": 0
+                },
+                {
+                    "name": "unmasked long press",
+                    "masked": false,
+                    "buttons": [
+                        [
+                            "worlds",
+                            false,
+                            1
+                        ],
+                        [
+                            "atlas",
+                            false,
+                            2
+                        ],
+                        [
+                            "journal",
+                            false,
+                            3
+                        ],
+                        [
+                            "options",
+                            false,
+                            4
+                        ]
+                    ],
+                    "pointer": 10,
+                    "held": 5,
+                    "open": 0
+                },
+                {
+                    "name": "ordinary touch",
+                    "masked": false,
+                    "buttons": [
+                        [
+                            "worlds",
+                            false,
+                            1
+                        ],
+                        [
+                            "atlas",
+                            false,
+                            2
+                        ],
+                        [
+                            "journal",
+                            false,
+                            3
+                        ],
+                        [
+                            "options",
+                            false,
+                            4
+                        ],
+                        [
+                            "worlds",
+                            true,
+                            5
+                        ]
+                    ],
+                    "pointer": 11,
+                    "held": 5,
+                    "open": 1
+                },
+                {
+                    "name": "keyboard",
+                    "masked": false,
+                    "buttons": [
+                        [
+                            "worlds",
+                            false,
+                            1
+                        ],
+                        [
+                            "atlas",
+                            false,
+                            2
+                        ],
+                        [
+                            "journal",
+                            false,
+                            3
+                        ],
+                        [
+                            "options",
+                            false,
+                            4
+                        ],
+                        [
+                            "worlds",
+                            true,
+                            5
+                        ],
+                        [
+                            "worlds",
+                            true,
+                            6
+                        ]
+                    ],
+                    "pointer": 11,
+                    "held": 5,
+                    "open": 1
+                }
+            ],
+            "errors": []
+        },
+        "helm": {
+            "p176shelmp.log": [
+                "390 move { x: 216.2, z: 366.2, yaw: 0.00522422 } { x: 229.42, z: 336.7, yaw: 0.0875103 }",
+                "390 turn { x: 222.74, z: 354.82, yaw: -3.09854 }",
+                "390 input edge { hidden: true, automatic: false, text: '\u81ea\u52a8\u5212' }",
+                "OK map 390 row, reverse, interrupt, transfer, one-shot, return",
+                "1000 move { x: 216.2, z: 366.2, yaw: 0.00522422 } { x: 237.05, z: 332.72, yaw: 0.0935484 }",
+                "1000 turn { x: 228.23, z: 349.87, yaw: -3.08345 }",
+                "1000 input edge { hidden: true, automatic: false, text: '\u81ea\u52a8\u5212' }",
+                "OK map 1000 row, reverse, interrupt, transfer, one-shot, return"
+            ],
+            "p176shelm.log": [
+                "390 move { x: 216.2, z: 366.2, yaw: 0.00522422 } { x: 258.4, z: 291.91, yaw: 0.743832 }",
+                "390 turn { x: 244.55, z: 322.14, yaw: -3.03769 }",
+                "390 input edge { hidden: true, automatic: false, text: '\u81ea\u52a8\u5212' }",
+                "OK 3d 390 row, look, reverse, interrupt, transfer, one-shot, return",
+                "1000 move { x: 216.2, z: 366.2, yaw: 0 } { x: 236.04, z: 336.25, yaw: 2.58125 }",
+                "1000 turn { x: 228.93, z: 349.27, yaw: -3.08179 }",
+                "1000 input edge { hidden: true, automatic: false, text: '\u81ea\u52a8\u5212' }",
+                "OK 3d 1000 row, look, reverse, interrupt, transfer, one-shot, return"
+            ]
+        },
+        "pan": {
+            "tries": 2,
+            "frames": [
+                {
+                    "size": "320x568",
+                    "controls": [
+                        {
+                            "id": "worlds",
+                            "x": 43.40625,
+                            "y": 40,
+                            "w": 74.8125,
+                            "h": 44,
+                            "inside": true,
+                            "hit": true
+                        },
+                        {
+                            "id": "sound",
+                            "x": 116,
+                            "y": 40,
+                            "w": 44,
+                            "h": 44,
+                            "inside": true,
+                            "hit": true
+                        },
+                        {
+                            "id": "camera",
+                            "x": 160,
+                            "y": 40,
+                            "w": 44,
+                            "h": 44,
+                            "inside": true,
+                            "hit": true
+                        },
+                        {
+                            "id": "atlas",
+                            "x": 204,
+                            "y": 40,
+                            "w": 44,
+                            "h": 44,
+                            "inside": true,
+                            "hit": true
+                        },
+                        {
+                            "id": "journal",
+                            "x": 248,
+                            "y": 40,
+                            "w": 44,
+                            "h": 44,
+                            "inside": true,
+                            "hit": true
+                        },
+                        {
+                            "id": "options",
+                            "x": 292,
+                            "y": 40,
+                            "w": 44,
+                            "h": 44,
+                            "inside": true,
+                            "hit": true
+                        }
+                    ]
+                },
+                {
+                    "size": "960x540",
+                    "controls": [
+                        {
+                            "id": "worlds",
+                            "x": 90.1953125,
+                            "y": 31,
+                            "w": 146.390625,
+                            "h": 44,
+                            "inside": true,
+                            "hit": true
+                        },
+                        {
+                            "id": "sound",
+                            "x": 683.1875,
+                            "y": 31,
+                            "w": 44,
+                            "h": 44,
+                            "inside": true,
+                            "hit": true
+                        },
+                        {
+                            "id": "camera",
+                            "x": 735.1875,
+                            "y": 31,
+                            "w": 44,
+                            "h": 44,
+                            "inside": true,
+                            "hit": true
+                        },
+                        {
+                            "id": "atlas",
+                            "x": 787.1875,
+                            "y": 31,
+                            "w": 44,
+                            "h": 44,
+                            "inside": true,
+                            "hit": true
+                        },
+                        {
+                            "id": "journal",
+                            "x": 854.09375,
+                            "y": 31,
+                            "w": 73.8125,
+                            "h": 44,
+                            "inside": true,
+                            "hit": true
+                        },
+                        {
+                            "id": "options",
+                            "x": 921,
+                            "y": 31,
+                            "w": 44,
+                            "h": 44,
+                            "inside": true,
+                            "hit": true
+                        }
+                    ]
+                },
+                {
+                    "size": "568x320",
+                    "controls": [
+                        {
+                            "id": "worlds",
+                            "x": 90.1953125,
+                            "y": 31,
+                            "w": 146.390625,
+                            "h": 44,
+                            "inside": true,
+                            "hit": true
+                        },
+                        {
+                            "id": "sound",
+                            "x": 293.1875,
+                            "y": 31,
+                            "w": 44,
+                            "h": 44,
+                            "inside": true,
+                            "hit": true
+                        },
+                        {
+                            "id": "camera",
+                            "x": 345.1875,
+                            "y": 31,
+                            "w": 44,
+                            "h": 44,
+                            "inside": true,
+                            "hit": true
+                        },
+                        {
+                            "id": "atlas",
+                            "x": 397.1875,
+                            "y": 31,
+                            "w": 44,
+                            "h": 44,
+                            "inside": true,
+                            "hit": true
+                        },
+                        {
+                            "id": "journal",
+                            "x": 463.09375,
+                            "y": 31,
+                            "w": 71.8125,
+                            "h": 44,
+                            "inside": true,
+                            "hit": true
+                        },
+                        {
+                            "id": "options",
+                            "x": 529,
+                            "y": 31,
+                            "w": 44,
+                            "h": 44,
+                            "inside": true,
+                            "hit": true
+                        }
+                    ]
+                }
+            ],
+            "log": [
+                {
+                    "size": "320x568",
+                    "i": 0,
+                    "time": 683,
+                    "events": [
+                        [
+                            "pointerdown",
+                            "worlds",
+                            9512,
+                            true
+                        ],
+                        [
+                            "pointerup",
+                            "worlds",
+                            9512,
+                            true
+                        ],
+                        [
+                            "touchend",
+                            "worlds",
+                            9513,
+                            true
+                        ],
+                        [
+                            "click",
+                            "worlds",
+                            9593,
+                            false
+                        ]
+                    ],
+                    "menu": true
+                },
+                {
+                    "size": "320x568",
+                    "i": 1,
+                    "time": 485,
+                    "events": [
+                        [
+                            "pointerdown",
+                            "worlds",
+                            11410,
+                            true
+                        ],
+                        [
+                            "pointerup",
+                            "worlds",
+                            11414,
+                            true
+                        ],
+                        [
+                            "touchend",
+                            "worlds",
+                            11415,
+                            true
+                        ],
+                        [
+                            "click",
+                            "worlds",
+                            11420,
+                            true
+                        ]
+                    ],
+                    "menu": true
+                },
+                {
+                    "size": "960x540",
+                    "i": 0,
+                    "time": 911,
+                    "events": [
+                        [
+                            "pointerdown",
+                            "worlds",
+                            16116,
+                            true
+                        ],
+                        [
+                            "pointerup",
+                            "worlds",
+                            16116,
+                            true
+                        ],
+                        [
+                            "touchend",
+                            "worlds",
+                            16117,
+                            true
+                        ],
+                        [
+                            "click",
+                            "worlds",
+                            16119,
+                            true
+                        ]
+                    ],
+                    "menu": true
+                },
+                {
+                    "size": "960x540",
+                    "i": 1,
+                    "time": 323,
+                    "events": [
+                        [
+                            "pointerdown",
+                            "worlds",
+                            17667,
+                            true
+                        ],
+                        [
+                            "pointerup",
+                            "worlds",
+                            17667,
+                            true
+                        ],
+                        [
+                            "touchend",
+                            "worlds",
+                            17668,
+                            true
+                        ],
+                        [
+                            "click",
+                            "worlds",
+                            17676,
+                            true
+                        ]
+                    ],
+                    "menu": true
+                },
+                {
+                    "size": "568x320",
+                    "i": 0,
+                    "time": 150,
+                    "events": [
+                        [
+                            "pointerdown",
+                            "worlds",
+                            21169,
+                            true
+                        ],
+                        [
+                            "pointerup",
+                            "worlds",
+                            21169,
+                            true
+                        ],
+                        [
+                            "touchend",
+                            "worlds",
+                            21169,
+                            true
+                        ],
+                        [
+                            "click",
+                            "worlds",
+                            21250,
+                            false
+                        ]
+                    ],
+                    "menu": true
+                },
+                {
+                    "size": "568x320",
+                    "i": 1,
+                    "time": 198,
+                    "events": [
+                        [
+                            "pointerdown",
+                            "worlds",
+                            22184,
+                            true
+                        ],
+                        [
+                            "pointerup",
+                            "worlds",
+                            22184,
+                            true
+                        ],
+                        [
+                            "touchend",
+                            "worlds",
+                            22184,
+                            true
+                        ],
+                        [
+                            "click",
+                            "worlds",
+                            22187,
+                            true
+                        ]
+                    ],
+                    "menu": true
+                }
+            ],
+            "failures": [],
+            "errors": []
+        }
+    }
+}

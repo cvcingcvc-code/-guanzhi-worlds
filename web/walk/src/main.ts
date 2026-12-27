@@ -1469,7 +1469,7 @@ function setPaused(state:boolean){
   studio?.pause(paused||!visible||document.hidden)
   routeScreen?.pause(paused||!visible||document.hidden)
   camera?.pause(paused||!visible||document.hidden)
-  if(state){releaseStop();input.reset();rememberBoat();persist()}
+  if(state||document.hidden){releaseStop();input.reset();rememberBoat();persist()}
   lastTime=lastDraw=0
   void audio.pause(paused||!visible||document.hidden).catch(()=>{})
 }
@@ -1725,7 +1725,11 @@ async function act(name:string){
 }
 const input=controls(game,{
   allowed:enabled,zoom,
-  step(){if(enabled())step(performance.now())},
+  step(lateOnly){
+    if(!enabled())return
+    const now=performance.now()
+    if(!lateOnly||now-lastTime>92)step(now)
+  },
   turn(dx,dy){if(!flat&&!trip?.passage){turningUntil=performance.now()+157;(trip||walker).turn(dx,dy);needsDraw=true;hideTips()}},
   manual(){
     if(trip?.passage)settlePassage()
@@ -1944,7 +1948,7 @@ function otherTab(){
 }
 window.addEventListener('storage',e=>{if(e.key===null||e.key===journalKey||e.key===family.key||e.key===records.key||e.key===journeyKey)otherTab()})
 window.addEventListener('pageshow',e=>{if(e.persisted)otherTab()})
-document.addEventListener('visibilitychange',()=>{if(document.hidden)rememberBoat();setPaused(paused)})
+document.addEventListener('visibilitychange',()=>setPaused(paused))
 if(window.parent!==window&&typeof IntersectionObserver!=='undefined'){
   const watch=new IntersectionObserver(rows=>{
     visible=rows[0].isIntersecting
@@ -1955,7 +1959,8 @@ if(window.parent!==window&&typeof IntersectionObserver!=='undefined'){
 }
 // Sample at input edges too. A key may be pressed and released between two paints.
 function step(ms:number){
-  const dt=lastTime?Math.min(.38,Math.max(0,(ms-lastTime)/1000)):0
+  const gap=lastTime?Math.max(0,(ms-lastTime)/1000):0
+  const dt=Math.min(.38,gap)
   lastTime=ms
   const {lateral,forward,sprint}=input.read(dt)
   if(trip?.passage){
@@ -1981,7 +1986,11 @@ function step(ms:number){
     z=lateral*Math.sin(walker.yaw)+forward*Math.cos(walker.yaw)
   }
   const moving=walker.route.length>0||!!x||!!z||walker.speed>.025||walker.turning
-  let elapsed=dt
+  // Bound the distance covered during a stall, not just the elapsed
+  // seconds. A gentle push may use more of the gap, never more than the
+  // old full-stick travel budget. No debt survives the current sample.
+  const strength=Math.hypot(lateral,forward)
+  let elapsed=strength>0&&strength<1&&gap>dt?Math.min(gap,.38/Math.max(1/3,strength)):dt
   while(elapsed>0){
     const delta=Math.min(elapsed,.069)
     walker.update(delta,x,z,sprint)

@@ -3,7 +3,7 @@ import {clamp} from './places'
 
 type Actions={
   allowed:()=>boolean;turn:(dx:number,dy:number)=>void;tap:(x:number,y:number)=>void;
-  zoom:(amount:number)=>boolean; action:(name:string)=>void; manual:()=>void; step:()=>void
+  zoom:(amount:number)=>boolean; action:(name:string)=>void; manual:()=>void; step:(lateOnly?:boolean)=>void
 }
 const shortcuts:Record<string,string>={
   KeyP:'camera',KeyB:'board',KeyV:'eyes',KeyE:'interact',Space:'interact',KeyM:'atlas',KeyJ:'journal',
@@ -28,7 +28,25 @@ export function controls(game:HTMLElement,actions:Actions){
   let dx=0,dz=0,px=0,py=0,total=0
   let start=0,ax=0,ay=0
   const isButton=(target:EventTarget|null)=>target instanceof Element&&!!target.closest('button,a,summary,dialog')
+  // A held control can otherwise lose most of a gentle push when the
+  // compositor withholds animation frames. This never requests a draw or
+  // accumulates missed time. Keep a single watchdog for all input sources.
+  let sample:number|undefined
+  function releaseSample(){
+    if(sample!==undefined)window.clearInterval(sample)
+    sample=undefined
+  }
+  function watch(){
+    if(!dx&&!dz&&!moves.some(key=>buttons.has(key))&&!buttons.has('KeyQ')&&!buttons.has('KeyR')){
+      releaseSample();return
+    }
+    if(sample===undefined)sample=window.setInterval(()=>{
+      if(actions.allowed())actions.step(true)
+      else reset()
+    },110)
+  }
   function reset(){
+    releaseSample()
     fingers.clear();spread=0;ignoreTap=true
     look=joystick=undefined;dx=dz=0
     buttons.clear()
@@ -44,6 +62,7 @@ export function controls(game:HTMLElement,actions:Actions){
     dx=mag<4?0:x/lim;dz=mag<4?0:-y/lim
     nub.style.transform=`translate(${max*dx}px,${-max*dz}px)`
     if(dx||dz)actions.manual()
+    watch()
   }
   stick.onpointerdown=e=>{
     if(!actions.allowed()||joystick!==undefined)return
@@ -53,7 +72,10 @@ export function controls(game:HTMLElement,actions:Actions){
   }
   stick.onpointermove=e=>{if(e.pointerId===joystick)lever(e)}
   stick.onpointerup=stick.onpointercancel=stick.onlostpointercapture=(e:PointerEvent)=>{
-    if(e.pointerId===joystick){actions.step();joystick=undefined;nub.style.transform='';dx=dz=0;stick.classList.remove('held')}
+    if(e.pointerId===joystick){
+      actions.step();joystick=undefined;nub.style.transform='';dx=dz=0
+      stick.classList.remove('held');watch()
+    }
   }
   stage.onpointerdown=e=>{
     if(!actions.allowed()||fingers.size>=2||isButton(e.target)||e.button!==0)return
@@ -118,12 +140,16 @@ export function controls(game:HTMLElement,actions:Actions){
     if(moves.includes(key)||['ShiftLeft','ShiftRight','KeyQ','KeyR'].includes(key)){
       e.preventDefault();actions.step();buttons.add(key)
       if(moves.includes(key))actions.manual()
+      watch()
     }
   })
   window.addEventListener('keyup',e=>{
-    if(buttons.has(e.code)){actions.step();buttons.delete(e.code)}
+    if(buttons.has(e.code)){actions.step();buttons.delete(e.code);watch()}
   })
-  window.addEventListener('blur',reset)
+  window.addEventListener('blur',()=>{
+    if(sample!==undefined&&actions.allowed())actions.step()
+    reset()
+  })
   const held=(a:string,b:string)=>Number(buttons.has(a)||buttons.has(b))
   return {reset,read(dt:number){
     if(!actions.allowed())return {forward:0,lateral:0,sprint:false}
