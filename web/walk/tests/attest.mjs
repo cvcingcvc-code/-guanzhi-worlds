@@ -30,6 +30,13 @@ try{
   assert.equal(report.licenseFiles.filter(r=>r.inNotice).length,3)
   assert(report.modules.every(x=>x.inputs.every(p=>report.inputs.find(f=>f.path===p))))
   assert(report.modules.some(x=>x.inputs.some(p=>p.startsWith('node_modules/fflate/'))))
+  const style=report.modules.find(x=>x.path==='walk.css')
+  assert.deepEqual(style.inputs,['walk/tools/assemble.mjs','walk/walk.css'])
+  for(const item of style.inputs)assert.equal(report.inputs.find(x=>x.path===item).sha256,sha(await readFile(join(web,item))))
+  const css=await readFile(join(source,'walk.css'))
+  const raw=await readFile(join(web,'walk/walk.css'))
+  assert(!raw.equals(css)&&raw.length>css.length)
+  summary.style={raw:raw.length,compressed:css.length,inputs:style.inputs}
   assert.equal(report.modules.filter(x=>x.inputs.some(p=>p.includes('meshoptimizer'))).length,0)
   for(const row of report.entries){
     for(const key of ['type','scope','source','holder','license','credit','note','next'])assert(row[key].length,key)
@@ -48,7 +55,7 @@ try{
     assert.throws(()=>command(decoy,tmp),err=>/Unexpected or missing game files|Game differs from proof build|Unexpected path/.test(err.stderr))
     summary.negative.push(key)
   }
-  for(const p of ['NOTICE.md','art/boat.bin','main.js']){
+  for(const p of ['NOTICE.md','art/boat.bin','main.js','walk.css','guide.css']){
     const path=join(decoy,p),content=await readFile(path)
     const altered=Buffer.from(content)
     altered[42]^=1

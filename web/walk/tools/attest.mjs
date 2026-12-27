@@ -4,6 +4,7 @@ import {mkdir,mkdtemp,readFile,writeFile,rm,readdir,lstat,link,unlink} from 'nod
 import {fileURLToPath} from 'node:url'
 import {join,resolve,posix} from 'node:path'
 import assert from 'node:assert/strict'
+import {transform} from 'esbuild'
 import {assemble} from './assemble.mjs'
 import {sha,artworks,dependencyChecks,rights} from '../field/rights.mjs'
 import {worksheet,html} from '../field/ledger.mjs'
@@ -59,7 +60,16 @@ async function inspect(temp){
       assert(output.imports.every(x=>!x.external&&inventory.includes(x.path.slice(temp.length+1))),'External module '+path)
     }else if(path==='NOTICE.md')inputs=['THIRD_PARTY.md']
     else if(path==='index.html')inputs=['walk/index.html','walk/seal.svg','walk/tools/assemble.mjs']
-    else if(path.startsWith('art/')){
+    else if(path==='walk.css'){
+      // The final bytes must match both the clean build above and an
+      // independent whitespace-only transform of the tracked stylesheet.
+      inputs=['walk/walk.css','walk/tools/assemble.mjs']
+      const styled=await transform(await regular(inputs[0]),{
+        loader:'css',charset:'utf8',sourcefile:inputs[0],minifyWhitespace:true,legalComments:'eof'
+      })
+      assert.equal(styled.warnings.length,0,'Unreviewed CSS warnings')
+      assert(actual.equals(Buffer.from(styled.code)),'Unexpected transformation of '+path)
+    }else if(path.startsWith('art/')){
       const item=art.find(m=>m.target===path)
       assert(item,'Art without source '+path)
       inputs=[item.source]

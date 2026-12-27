@@ -53,7 +53,7 @@ export function view(root:HTMLElement,sheet:HTMLDialogElement,step:Reading){
   }else{
     const result=review?'Read again':choice===2?'In the text':choice===s.key?'Your choice matches the text':'The text tells it differently'
     label('.verdict span',result)
-    label('.verdict + .prose',a.reading)
+    label('[data-reading-text]',a.reading)
     label('.story-text details summary','About the source and setting')
     label('.story-text details p',g.point)
     label('.story-text details p + p','The Chinese excerpt follows Kanripo with simplified characters and editorial punctuation. The English notes are modern readings awaiting review.')

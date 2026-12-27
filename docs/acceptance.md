@@ -413,3 +413,9 @@
 第 157 轮干净归档已过类型、两构建、游戏核心与原展厅测试。第 158 轮同一构建 34 项针对性运行通过，包括引文、存档、两案、桥景、饭桌、按需加载、拒存、阅读与样式复测。浏览器仿真，含 [390×844 三维](../evidence/walk/158-phone.json)、[1440×900 英文](../evidence/walk/158-desk.json)、[多尺寸纸图](../evidence/walk/158-screen.json)和放大 150% 的局部文字。留存首次[手机](../evidence/walk/158-shift.json)和[桌面](../evidence/walk/158-desk-shift.json)位移失败、[迟到模块](../evidence/walk/158-load.json)和[模型失败](../evidence/walk/158-loss.json)复测。
 
 故意在测试页拦下触摸后的合成 click，复现[漏点和双指误动](../evidence/walk/158-attempt.json)。修正后一度[双指结束后键盘失效](../evidence/walk/158-key.json)。最终[纸图](../evidence/walk/158-input.json)和[三维](../evidence/walk/158-input-gl.json)分别通过，仍待真机辅助技术与系统手势。三维测试初次用无引号属性值选择器解析失败，改为合法的带引号选择器后重跑。整包验收另计。
+
+## 159 · 同一个问题，换一个现场
+
+9–13、18、19、27、35。水驿与御道可以相互带题。三种想写的人与三种待解问题覆盖[九种组合](../evidence/walk/159-pairs.json)，实际走过[手机三维](../evidence/walk/159-phone.json)和[反向英文](../evidence/walk/159-desktop.json)。中途离开不当作参加，重置或另一页改变起点后，旧结论不再沿用。保留[先前的误接](../evidence/walk/159-peer-old.jpg)、[更改后提示](../evidence/walk/159-peer.jpg)和[路上变动](../evidence/walk/159-travel.json)。两处决定分别沿用原存档，联系仅本页有效。
+
+中间版两次复现短屏按钮超出可用区，最近一次 39 项中 38 项过。末版 25 项通过，含[主题与返回](../evidence/walk/159-menu.json) 19 种尺寸、每种 7 个画面，另用同产物复核 3 项。第 157 轮归档的[素材核对失败](../evidence/walk/159-attest.txt)属真实回归，停止提升该版本。压缩样式与源文件直接比较必然有差异。本轮将压缩过程独立重算，普通文件继续逐字节校验。[重新核对](../evidence/walk/159-ledger.json) 114 件、63 个条目、7 种篡改或缺件、26 次布局检查。完整归档复验单列。

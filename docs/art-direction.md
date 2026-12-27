@@ -356,3 +356,9 @@
 390×844 [只有问答与直读](../evidence/walk/158-old.jpg) → [保留直读，增加动手入口](../evidence/walk/158-entry.jpg)。一圈黄铜嵌线包住渠岸的田埂和村舍，[拖动朱色游标引水](../evidence/walk/158-fill.jpg)。换到船坞，先辨认[悬起的构件](../evidence/walk/158-craft.jpg)，[转看船腹](../evidence/walk/158-turn.jpg)，再把[舷板、横梁和桨合到一起](../evidence/walk/158-join.jpg)。船坞旁的尺、绳和两只支架给出体量参照。旧稿里两案会跟着下方文字跳动，现以案面为定位基准。
 
 [转后点舷板无反应](../evidence/walk/158-miss.jpg) → [收到同一动作](../evidence/walk/158-resolved.jpg)。[失去 WebGL](../evidence/walk/158-fall.jpg)后沿用选择和进度，改由按钮控制纸图。玩家决定先写谁，[原文两处都留](../evidence/walk/158-cite.jpg) · [英文版](../evidence/walk/158-en.jpg)。
+
+## 159 · 从河道走到御道
+
+[原有配对](../evidence/walk/159-before.jpg)只读题，现在能在三维中从[第一篇的选择](../evidence/walk/159-go.jpg)走进[另一篇的观察问题](../evidence/walk/159-walk.jpg)。[首选入口换到车上](../evidence/walk/159-light.jpg)，玩家仍须自己点灯。[两次决定与两处记载放在一起](../evidence/walk/159-compare.jpg)。反向英文体验可从[文帝的担心](../evidence/walk/159-from.jpg)转到[先看合舟](../evidence/walk/159-ship.jpg)，[读两种说明](../evidence/walk/159-desktop.jpg)。
+
+保留失败稿。320×568 [英文与关窗键相遇](../evidence/walk/159-eng-old.jpg) → [关窗留在题图](../evidence/walk/159-eng.jpg)。568×320 [外层溢出](../evidence/walk/159-frame-old.jpg) → [右栏独立阅读](../evidence/walk/159-frame.jpg)。主题列表窄屏[修改前](../evidence/walk/159-menu-old.jpg)与[修改后](../evidence/walk/159-menu.jpg)。小横屏[只能看到第一篇](../evidence/walk/159-small-old.jpg) → [两篇并读](../evidence/walk/159-small.jpg)。[完成后回到主题](../evidence/walk/159-return.jpg)。短文点明借景和策展属性，放大文字时仍可纵向滚读。

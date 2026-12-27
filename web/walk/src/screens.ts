@@ -122,7 +122,7 @@ export function story(pin:Landmark,p:Progress,choice?:number,review=false,fresh=
   const afloat=sailing&&pin.id==='bell'
   const pier=pin.id==='boat'||pin.id==='canal'
   const sound=pin.id==='bell'?'听一声钟':pin.id==='drum'&&!answer?'击一次缶':''
-  return `<div class="tale" lang="zh-Hans">
+  return `<div class="tale" lang="zh-Hans"${pin.id==='law'||pin.id==='canal'?' data-inquiry':''}>
     <div class="story-art" style="background-image:url(./art/${s.art}.webp)">
       <div><span class="tag">${s.period}　·　${s.genre}</span>${heading(s.title)}</div>
       <span class="art-place">${pin.name} · 虚构借景</span>
@@ -135,7 +135,7 @@ export function story(pin:Landmark,p:Progress,choice?:number,review=false,fresh=
         <button class="plain" data-choice="2">直接读原文与结局 </button>
       `:`<div class="verdict"><span>${review?'重读此篇':choice===2?'书中所记':choice===s.key?'与书中所记相合':'古书记下了另一种选择'}</span>
         <span class="seal stamped ${fresh?'imprint':''}">${pin.token}</span></div>
-        <p class="prose">${s.turn}</p>
+        <p class="prose" data-reading-text>${s.turn}</p>
         <blockquote>${s.quote}
           <cite>${s.book}</cite>
         </blockquote>
@@ -208,4 +208,4 @@ export function options(w:Walker,p:Progress,flat:boolean,sound:boolean,fullscree
     </div>
   </div>`
 }
-export const reset=`<div class="pad">${heading('清空两境行记？')}<p class="confirm">此浏览器中两处游境的印章与五印笺、分茶与摆饭记录、跟游进度与题句、夜访随想与听位、记史和家书的草稿及成篇、所在位置都会清除，留影单独保存在本机相册中。此操作无法撤销。</p><div class="story-bottom">${secondary('保留行记','options','journal')}<button class="primary warn" data-do="confirm">确认清空</button></div></div>`
+export const reset=`<div class="pad">${heading('清空两境行记？')}<p class="confirm">此浏览器中两处游境的印章与五印笺、分茶、摆饭、水驿碑与御道的选择、跟游进度与题句、夜访随想与听位、记史和家书的草稿及成篇、所在位置都会清除，留影单独保存在本机相册中。此操作无法撤销。</p><div class="story-bottom">${secondary('保留行记','options','journal')}<button class="primary warn" data-do="confirm">确认清空</button></div></div>`

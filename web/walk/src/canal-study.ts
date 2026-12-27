@@ -29,7 +29,7 @@ const paperShip=`<g stroke="#eec885" stroke-width="2.5" fill="#7c492e">
 </g>`
 
 export function canalStudy(sheet:HTMLDialogElement,prep:HTMLElement,en:boolean,flat:boolean,
-  previous:Labour|undefined,back:()=>void,commit:(code:Labour)=>void){
+  previous:Labour|undefined,back:()=>void,commit:(code:Labour)=>void,start?:Site){
   const controller=new AbortController(),{signal}=controller
   const t=(a:string,b:string)=>en?b:a,i=Number(en)
   const svg=(name:Site,group:string)=>`<svg class="works-sketch" data-plan="${name}" viewBox="0 0 500 230" aria-hidden="true">${group}</svg>`
@@ -42,7 +42,7 @@ export function canalStudy(sheet:HTMLDialogElement,prep:HTMLElement,en:boolean,f
       <small class="bridge-mode">${t('正在展开案上模型…','Preparing the model…')}</small>
     </div>
     <div class="bridge-desk">
-      <div class="lamp-views">${sites.map((s,j)=>`<button data-job="${s}" aria-pressed="false"><i aria-hidden="true">${j?'舟':'水'}</i><b>${jobs[s][i]}</b><small></small></button>`).join('')}</div>
+      <div class="lamp-views">${(start==='ship'?[...sites].reverse():sites).map(s=>`<button data-job="${s}" aria-pressed="false"><i aria-hidden="true">${s==='ship'?'舟':'水'}</i><b>${jobs[s][i]}</b><small></small></button>`).join('')}</div>
       <p class="bridge-account" aria-live="polite"></p>
       <div class="bridge-rail" data-water>
         <input type="range" aria-label="${t('引水入渠','Fill the canal')}" min="0" max="100" value="0">
@@ -65,13 +65,14 @@ export function canalStudy(sheet:HTMLDialogElement,prep:HTMLElement,en:boolean,f
   const mode=el('.bridge-mode'),rail=el<HTMLInputElement>('input'),message=el('.bridge-account')
   const decision=el('.bridge-decide'),save=el<HTMLButtonElement>('[data-file-canal]'),notice=el('.bridge-decide small'),swap=el('[data-swap]')
   const canvas=el<HTMLCanvasElement>('canvas'),box=el('.bridge-box')
-  const bench:Bench={site:'cut',fixed:new Set()}
+  const bench:Bench={site:start||'cut',fixed:new Set()}
   const own=()=>!signal.aborted&&root.isConnected
   let progress=0,first:Site|undefined,choice:Role|undefined,confirm=false,paused=false
   let model:(ModelViewer&{hit:(x:number,y:number)=>Timber|undefined})|undefined
   const update=()=>{
     const {site,fixed}=bench,water=site==='cut',full=progress===100,whole=fixed.size===3
     const ready=full&&whole
+    root.dataset.suggestion=start||''
     root.dataset.site=site
     root.dataset.ready=String(ready)
     root.dataset.first=first||''

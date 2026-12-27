@@ -1,0 +1,10 @@
+clean157 / j157_ledger
+AssertionError [ERR_ASSERTION]: walk.css
+    at inspect (file://web/walk/tools/attest.mjs:70:7)
+    at async file://web/walk/tools/attest.mjs:91:12 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'

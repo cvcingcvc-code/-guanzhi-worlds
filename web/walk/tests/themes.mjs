@@ -20,7 +20,8 @@ const open=async q=>{
   await page.goto(server.origin+'/?'+q+(mode==='map'?'&mode=map':''))
   await wait('#game[data-view="'+mode+'"]')
 }
-const issues=[]
+const issues=[],sheets=[]
+const full=!!process.env.COMPLETE
 await mkdir(out,{recursive:true})
 async function shot(tag,all=false){
   for(const size of all?sizes:sizes.slice(0,1)){
@@ -37,6 +38,23 @@ async function shot(tag,all=false){
       }).map(el=>el.outerHTML.slice(0,90))
       return [box.scrollWidth-box.clientWidth,box.scrollHeight-box.clientHeight,hits]
     })
+    if(full&&all){
+      const row=await page.evaluate(()=>{
+        const node=document.querySelector('.theme-page')
+        const box=node.closest('dialog').getBoundingClientRect(),problems=[]
+        for(const button of document.querySelectorAll('dialog[open] :is(button,a)')){
+          const r=button.getBoundingClientRect()
+          if(!r.width)continue
+          const hit=button.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))
+          if(!hit||r.width<43.95||r.height<43.95||r.left<box.left-1||r.right>box.right+1||r.top<box.top-1||r.bottom>box.bottom+1){
+            problems.push({button:button.innerText.trim().slice(0,20)||'close',width:r.width,height:r.height,cover:!hit,bottom:r.bottom-box.bottom})
+          }
+        }
+        return {problems,used:box.height}
+      })
+      sheets.push({tag,size,...row})
+      if(row.problems.length)issues.push({tag,size,targets:row.problems})
+    }
     if(metrics[0]>1||(['pair','themes','choice','unknown'].includes(tag)&&metrics[2].length))issues.push({tag,size,metrics})
     console.log(tag,size,...metrics)
   }
@@ -53,7 +71,7 @@ try{
   for(const [theme,ids] of Object.entries(pairs)){
     await tap('[data-theme='+theme+']')
     assert.deepEqual(await page.locator('[data-story]').evaluateAll(bs=>bs.map(b=>b.dataset.story)),ids)
-    await shot(theme==='attention'?'pair':theme,theme==='choice'||theme==='attention')
+    await shot(theme==='attention'?'pair':theme,full||theme==='choice'||theme==='attention')
     if(theme!=='attention')await tap('#sheet [data-do=themes]')
   }
   await tap('[data-story=catkin]')
@@ -102,6 +120,7 @@ try{
   }
   assert.deepEqual((await journal()).found,['catkin','tea'])
   assert.deepEqual(errors,[])
+  if(full)await writeFile(out+'/theme.json',JSON.stringify({sheets,issues},null,2)+'\n')
   assert.deepEqual(issues,[])
   console.log('OK · 5 paired readings / 10 real stops / requested tale only once / manual takeover / no invented targets')
 }catch(e){

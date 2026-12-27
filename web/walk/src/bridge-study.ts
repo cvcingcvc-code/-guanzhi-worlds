@@ -38,7 +38,7 @@ const diagram=`<svg viewBox="0 0 500 230" class="bridge-sketch" aria-hidden="tru
   </g>
 </svg>`
 export function bridgeStudy(sheet:HTMLDialogElement,prep:HTMLElement,en:boolean,flat:boolean,
-  previous:Hearing|undefined,back:()=>void,commit:(code:Hearing)=>void){
+  previous:Hearing|undefined,back:()=>void,commit:(code:Hearing)=>void,start?:Side){
   const controller=new AbortController(),{signal}=controller
   const t=(a:string,b:string)=>en?b:a,idx=Number(en)
   prep.outerHTML=`<section class="court" lang="${en?'en':'zh-Hans'}" data-model="loading">
@@ -51,7 +51,7 @@ export function bridgeStudy(sheet:HTMLDialogElement,prep:HTMLElement,en:boolean,
       <small class="bridge-mode">${t('正搭起桥景…','Building the scene…')}</small>
     </div>
     <div class="bridge-desk">
-      <div class="lamp-views">${steps.map(s=>`<button data-lamp="${s}" aria-pressed="false"><i aria-hidden="true"></i><b>${titles[s][idx]}</b><small></small></button>`).join('')}</div>
+      <div class="lamp-views">${(start==='road'?[...steps].reverse():steps).map(s=>`<button data-lamp="${s}" aria-pressed="false"><i aria-hidden="true"></i><b>${titles[s][idx]}</b><small></small></button>`).join('')}</div>
       <p class="bridge-account" aria-live="polite"></p>
       <div class="bridge-rail">
         <input type="range" aria-label="${t('回看经过','Replay the incident')}" min="0" max="100" value="0">
@@ -79,6 +79,7 @@ export function bridgeStudy(sheet:HTMLDialogElement,prep:HTMLElement,en:boolean,
   let model:ModelViewer|undefined
   const update=()=>{
     const {from}=angle,n=still(u),ready=seen.size===2&&u===1
+    root.dataset.suggestion=start||''
     root.dataset.side=from||''
     root.dataset.moment=String(n)
     root.dataset.seen=String(seen.size)
@@ -89,7 +90,10 @@ export function bridgeStudy(sheet:HTMLDialogElement,prep:HTMLElement,en:boolean,
       b.setAttribute('aria-pressed',String(from===s))
       b.querySelector('small')!.textContent=seen.has(s)?t('已看','Seen'):from===s?t('看这里','Here'):t('点灯','Light')
     }
-    message.textContent=from?sequence[from][n][idx]:t('先点一盏灯。把经过拨到最后，再从另一边看。','Light one side. Move to the end, then switch views.')
+    message.textContent=from?sequence[from][n][idx]:
+      start==='below'?t('从开渠的人想到桥下的人。先点桥下，也可以先看车上。','Follow the workers to another ordinary voice. Start below, or choose the carriage.'):
+      start==='road'?t('不妨先从车上看桥。点亮一处，再换到另一边。','Try the view from the carriage. You can choose either light first.'):
+      t('先点一盏灯。把经过拨到最后，再从另一边看。','Light one side. Move to the end, then switch views.')
     for(let i=0;i<3;i++)el('[data-moment="'+i+'"]').setAttribute('aria-pressed',String(i===n))
     next.hidden=ready
     next.disabled=!from

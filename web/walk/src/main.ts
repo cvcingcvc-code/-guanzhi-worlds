@@ -1,4 +1,5 @@
 import type {Tour} from './curation/tour'
+import {type Across,applicable,carryFrom,checkReading,incoming,afterStudy,firstView,firstTask} from './across'
 import {labourNote,type Labour} from './canal-note'
 import {bridgeNote,type Hearing} from './bridge-note'
 import {setting} from './rice-place'
@@ -96,7 +97,8 @@ let requestedPanel=params.has('route')?params.get('route')===heritage.id?'family
   params.has('theme')?theme?'theme':'unavailable':
   params.has('story')&&!linkedStory||!params.has('story')&&params.has('stop')&&!findPin(params.get('stop')||'')?'unavailable':''
 const stop=requestedPanel?undefined:linkedStory||findPin(params.get('stop')||'')
-let taleOnArrival:{pin:Landmark;lang?:Lang}|undefined=!requestedPanel&&linkedStory?{pin:linkedStory}:undefined
+let crossing:Across|undefined
+let taleOnArrival:{pin:Landmark;lang?:Lang;carry?:Across}|undefined=!requestedPanel&&linkedStory?{pin:linkedStory}:undefined
 const {readTale,practiceWords,setVisitor}=storyReader(!!taleOnArrival&&params.getAll('lang').length===1&&params.get('lang')==='en')
 let pair:Pair|undefined
 const initial=stop?.land||(requestedPanel==='family'?findPin(heritage.orders[family.draft?.lens||givenLens||'succession'][family.index]||'tea')!.land:requestedPanel==='history'?'snow':selected==='river'||selected==='snow'?selected:requestedPanel==='journey'&&!journey.phase?'river':progress.data.land)
@@ -237,7 +239,7 @@ function closeSheet(retake=false){
   setVisitor()
   const reading=sheet.open&&!camera&&!retake
   if(knownDialog==='chat'){needsDraw=true;resetGesture()}
-  pair=undefined
+  pair=crossing=undefined
   if(!retake&&camera)leaveFinder()
   disposeStudio()
   if(sheet.open)sheet.close()
@@ -475,13 +477,14 @@ function workOnCanal(){
   const here=()=>sheet.open&&knownDialog==='canal'&&active===pin
   void import('./canal-study').then(({canalStudy})=>{
     if(!pending.isConnected||!here())return
+    const note=applicable(crossing,pin.id,progress)
     studio=canalStudy(sheet,pending,en,flat,expected,back,code=>{
       if(!here())return
       if(progress.sync()==='reset'||progress.data.epoch!==epoch){
         closeSheet()
         message(en?'Journal reset. Nothing saved.':'行记已清空，本次没有写入。')
       }else reveal(2,{work:{code,expected,epoch}})
-    })
+    },note?.to==='canal'?firstTask(note.hearing):undefined)
     if(paused||!visible||document.hidden)studio.pause(true)
   }).catch(()=>{
     if(!here())return
@@ -493,7 +496,7 @@ function workOnCanal(){
 type CourtPick={code:Hearing;epoch?:string;expected?:Hearing}
 function lookFromBridge(){
   const pin=active
-  if(pin?.id!=='law'||knownDialog!=='story'||!sheet.querySelector('[data-do="hearing"]')||rehearsal||trip||pair)return
+  if(pin?.id!=='law'||knownDialog!=='story'||!sheet.querySelector('[data-do="hearing"]')||rehearsal||trip)return
   const en=!!sheet.querySelector('.tale[lang=en]')
   const {epoch,hearing:expected}=progress.data
   const back=()=>openTale(pin,false,false,true)
@@ -502,13 +505,14 @@ function lookFromBridge(){
   const here=()=>sheet.open&&knownDialog==='hearing'&&active===pin
   void import('./bridge-study').then(({bridgeStudy})=>{
     if(!pending.isConnected||!here())return
+    const note=applicable(crossing,pin.id,progress)
     studio=bridgeStudy(sheet,pending,en,flat,expected,back,code=>{
       if(!here())return
       if(progress.sync()==='reset'||progress.data.epoch!==epoch){
         closeSheet()
         message(en?'Journal reset. Nothing saved.':'行记已清空，本次没有写入。')
       }else reveal(2,{witness:{code,expected,epoch}})
-    })
+    },note?.to==='law'?firstView(note.labour):undefined)
     if(paused||!visible||document.hidden)studio.pause(true)
   }).catch(()=>{
     if(!pending.isConnected||!here())return
@@ -547,6 +551,8 @@ function openTale(pin:Landmark,review=false,fromBoat=false,returning=false){
   }
   if(review&&!progress.has(pin.id))return
   if(review||pair?.pin!==pin.id)pair=undefined
+  const prior=review?undefined:crossing
+  crossing=applicable(prior,pin.id,progress)
   // A reading pause must not discard the settled shoulder framing.
   if(walker.route.length)walker.cancel()
   active=pin
@@ -569,7 +575,7 @@ function openTale(pin:Landmark,review=false,fromBoat=false,returning=false){
       `<button class="boarding canal-entry" data-do="canal">${icon('canal')}<span><b>水路背后，有哪些人？</b><small>试着引水、合舟 · 教学示意</small></span></button>`)
     else if(progress.data.labour)sheet.querySelector('blockquote')?.insertAdjacentHTML('afterend',labourNote(progress.data.labour))
   }
-  if(!rehearsal&&!trip&&!pair&&pin.id==='law'){
+  if(!rehearsal&&!trip&&pin.id==='law'){
     if(!review)sheet.querySelector('.story-text .prose')?.insertAdjacentHTML('afterend',
       `<button class="boarding bridge-entry" data-do="hearing">${icon('law')}<span><b>同一刻，桥下与车上</b><small>拨动桥景 · 当代演绎</small></span></button>`)
     else if(progress.data.hearing)sheet.querySelector('blockquote')?.insertAdjacentHTML('afterend',bridgeNote(progress.data.hearing))
@@ -577,6 +583,11 @@ function openTale(pin:Landmark,review=false,fromBoat=false,returning=false){
   if(!review&&!rehearsal&&!trip&&pin.id==='rice'){
     sheet.querySelector('.story-text .prose')?.insertAdjacentHTML('afterend',
       `<button class="boarding meal-entry" data-do="meal">${icon('rice')}<span><b>把饭放在哪里？</b><small>先摆一碗饭 · 当代设想</small></span></button>`)
+  }
+  if(!rehearsal&&!trip&&(pin.id==='law'||pin.id==='canal')){
+    if(crossing)incoming(sheet,crossing)
+    else if(prior)checkReading(sheet,pin.id,progress,prior)
+    if(review)afterStudy(sheet,pin.id,progress,undefined,false)
   }
   if(!rehearsal&&!pair&&!trip&&review&&pin.id==='rice')placeInBook(sheet,progress)
   if(!rehearsal&&!pair&&!trip&&pin.id==='tea'&&progress.data.meal!==undefined){
@@ -616,6 +627,7 @@ function reveal(value:number,choice?:StudyChoice){
     const status=progress.keepHearing(witness.code,witness.expected,witness.epoch)
     sheet.querySelector('blockquote')?.insertAdjacentHTML('afterend',bridgeNote(witness.code,status))
   }
+  if(built||compared)afterStudy(sheet,active.id,progress,crossing,!!pair)
   if(!rehearsal&&!guided&&!pair&&!trip&&active.id==='tea'&&progress.data.meal!==undefined){
     sheet.querySelector('blockquote')?.insertAdjacentHTML('afterend',atTea(progress.data.meal,progress.data.tea?.guest))
   }
@@ -866,9 +878,9 @@ function guide(pin:Landmark){
   // A route can start within reach of its destination. Remove old actions before the next tap.
   if(!loading)updateHUD()
 }
-function walkTo(pin:Landmark,reading?:{pair?:Pair;lang?:Lang}){
+function walkTo(pin:Landmark,reading?:{pair?:Pair;lang?:Lang;carry?:Across}){
   pauseVisit()
-  taleOnArrival=reading?{pin,lang:reading.lang}:undefined
+  taleOnArrival=reading?{pin,lang:reading.lang,carry:reading.carry}:undefined
   closeSheet()
   pair=reading?.pair
   if(pin.land!==walker.land){void enter(pin.land,pin);return}
@@ -883,13 +895,14 @@ function walkTo(pin:Landmark,reading?:{pair?:Pair;lang?:Lang}){
 }
 function arrivedForReading(){
   if(!taleOnArrival||!enabled())return
-  const {pin,lang}=taleOnArrival
+  const {pin,lang,carry}=taleOnArrival
   if(pin.land!==walker.land)return
   if(holdingStop?.course===walker.route)return
   if(trip){
     if(pin.id!=='bell'||!atBridge())return
   }else if(nearby!==pin||walker.route.length||walker.turning||view?.settling())return
   taleOnArrival=undefined
+  crossing=carry
   if(!trip&&!pair&&!inStory(pin.id))setVisitor(pin.id,lang)
   openTale(pin)
 }
@@ -1733,13 +1746,27 @@ game.addEventListener('click',event=>{
       return
     }
   }
+  if(d.carry&&knownDialog==='story'&&active&&!pair&&!trip&&!folio?.active()){
+    const en=!!sheet.querySelector('.tale[lang=en]')
+    otherTab()
+    if(!active||!sheet.open)return
+    const carry=carryFrom(sheet,active.id,progress)
+    if(carry&&d.carry===carry.to){
+      if(journey.active)journey.pause()
+      walkTo(findPin(carry.to)!,{carry,lang:en?'en':'zh'})
+    }else checkReading(sheet,active.id,progress,crossing)
+    return
+  }
   if(d.peer&&pair&&knownDialog==='story'&&active?.id===pair.pin){
+    otherTab()
+    if(!pair||!sheet.open)return
     const peer=findPin(d.peer)
     if(pair.second){
       display('themes',themePage(pair.theme.id,progress,false,false,true))
       pair=undefined
     }else if(peer&&pair.theme.pins.some(id=>id===peer.id)&&peer.id!==pair.pin){
-      walkTo(peer,{pair:{theme:pair.theme,pin:peer.id,second:true}})
+      const carry=pair.theme.id==='common'?carryFrom(sheet,pair.pin,progress):undefined
+      walkTo(peer,{pair:{theme:pair.theme,pin:peer.id,second:true},carry})
     }
     return
   }
@@ -1838,6 +1865,7 @@ function otherTab(){
   if(guideChanged||reset||change==='collection')otherHearing++
   journalEpoch=progress.data.epoch
   if(loading)return
+  if(!reset&&change==='collection'&&knownDialog==='story'&&active)checkReading(sheet,active.id,progress,crossing)
   if(!reset&&change==='collection'&&knownDialog==='practice')studio?.refresh?.()
   if(!reset&&visiblePathChanged&&knownDialog==='records'){pathConflict();return}
   if(!recordChanged&&!reset&&!guideChanged&&(!change||change==='location'))return
