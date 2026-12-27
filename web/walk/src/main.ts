@@ -1,4 +1,5 @@
 import type {Tour} from './curation/tour'
+import {storyReader,soundCaption} from './tale-reader'
 import {type Land,type Landmark,lands,landmarks,findPin,nearPin,wrap,floor,distance,heading,TAU} from './places'
 import {meet,placeCall,streetTalk,callName} from './encounter'
 import {placeBeacon} from './beacons'
@@ -92,6 +93,7 @@ let requestedPanel=params.has('route')?params.get('route')===heritage.id?'family
   params.has('story')&&!linkedStory||!params.has('story')&&params.has('stop')&&!findPin(params.get('stop')||'')?'unavailable':''
 const stop=requestedPanel?undefined:linkedStory||findPin(params.get('stop')||'')
 let taleOnArrival=requestedPanel?undefined:linkedStory
+const readTale=storyReader(!!taleOnArrival&&params.getAll('lang').length===1&&params.get('lang')==='en')
 let pair:Pair|undefined
 const initial=stop?.land||(requestedPanel==='family'?findPin(heritage.orders[family.draft?.lens||givenLens||'succession'][family.index]||'tea')!.land:requestedPanel==='history'?'snow':selected==='river'||selected==='snow'?selected:requestedPanel==='journey'&&!journey.phase?'river':progress.data.land)
 let walker=new Walker(initial)
@@ -453,6 +455,9 @@ function openTale(pin:Landmark,review=false,fromBoat=false){
     const alternate=sheet.querySelector('.story-text h3')
     if(alternate)alternate.textContent='也可猜一猜，书里的王子猷怎么做？'
   }
+  if(!rehearsal&&!pair&&!trip&&(review||!inStory(pin.id)))readTale(sheet,{
+    id:pin.id,review,total:progress.total(pin.land),resume:!!journey.night
+  })
   if(!review&&!fromBoat)notify({type:'visit',...details(),id:pin.id})
 }
 function reveal(value:number){
@@ -465,6 +470,9 @@ function reveal(value:number){
   if(pair)pairedReading(sheet,pair)
   else if(guided)storyStep(sheet,journey,active.id,true)
   if(!pair&&active.id==='bell')heardHere(sheet,guided?journey.reach:progress.data.reach,true,progress.local&&(!guided||journey.local))
+  if(!rehearsal&&!pair&&!trip&&!guided)readTale(sheet,{
+    id:active.id,choice:value,review:false,total:progress.total(active.land),resume:!!journey.night
+  })
   markPins()
   if(fresh)audio.chime('stamp')
   notify({type:'stamp',...details(),id:active.id})
@@ -1336,15 +1344,15 @@ async function act(name:string){
         await audio.listen(id)
         if(!btn.isConnected)return
         if(id==='bell'&&sheet.querySelector('.ring-note')&&journey.listen('sound',atBridge()))resonance(sheet,false)
-        status.textContent=id==='bell'?'钟声渐远…':'一声缶响'
+        soundCaption(status,id)
         btn.classList.add('struck')
         window.setTimeout(()=>{
           btn.disabled=false
           btn.classList.remove('struck')
-          status.textContent='再听一次'
+          soundCaption(status,'replay')
         },id==='bell'?2650:680)
       }catch{
-        status.textContent='声音不可用'
+        soundCaption(status,'error')
         btn.disabled=false
       }
       break

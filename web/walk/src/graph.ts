@@ -46,7 +46,7 @@ const reader=(code?:string)=>{
   return './library.html'+(q.size?'?'+q:'')
 }
 const excerpt=(item:Entry)=>item.leaf?t('天一阁读本','Tianyi reader'):t('三维故事','Game story')
-const nav=(item:Entry)=>item.leaf?reader(item.leaf):gameLink('story='+item.id)
+const nav=(item:Entry)=>item.leaf?reader(item.leaf):gameLink('story='+item.id+(en?'&amp;lang=en':''))
 const call=(item:Entry)=>item.leaf?t('圈读原文','Read the text'):t('去'+item.stage.name,'Visit the '+englishStops[item.stage.pin].toLowerCase())
 const go=(item:Entry)=>`<a class="primary" href="${nav(item)}">${icon(item.leaf?'journal':'route')}${call(item)}</a>`
 const branches=`<svg class="twigs" aria-hidden="true" viewBox="0 0 1000 300" preserveAspectRatio="none">
@@ -157,7 +157,7 @@ function reading(){
       ${en?'':`<p>${entry.action}</p>`}
       <p class="reflection">${en?entry.en.today:entry.reflect}</p>
     </div>
-    ${en?`<p class="language-note">${entry.leaf?'The reader includes English notes. ':''}The game uses Chinese controls.</p>`:''}
+    ${en?`<p class="language-note">${entry.leaf?'The reader includes English notes. ':''}You can read stories in English. Walking and activities use Chinese controls.</p>`:''}
     <div class="action">${go(entry)}${query}</div>
     <details lang="zh-Hans"><summary lang="${t('zh-Hans','en')}">${en?'Editorial record (Chinese)':'编审信息'}</summary>
       <p>${entry.id} · ${entry.review} · ${entry.audience.join(' / ')}</p>
