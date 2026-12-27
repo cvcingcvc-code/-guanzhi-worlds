@@ -2,7 +2,7 @@
 // and confirm that ordinary visits and iframes never enable the probe.
 import {launch,local,diagnostics} from '../../tests/serve.mjs'
 import {fileURLToPath} from 'node:url'
-import {mkdir,readFile} from 'node:fs/promises'
+import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {resolve} from 'node:path'
 import assert from 'node:assert/strict'
 const out=resolve(process.env.OUT||'.artifacts/walk/measure')
@@ -46,6 +46,40 @@ try{
     try{await page.waitForTimeout(4800)}finally{await page.keyboard.up('r')}
     await open()
     await shot(land)
+    if(process.env.LAYOUT&&land==='snow'){
+      const layouts=[]
+      for(const size of process.env.LAYOUT.split(' ')){
+        const [w,h]=size.split('x').map(Number)
+        await page.setViewportSize({width:w,height:h})
+        await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))
+        await check()
+        const row=await page.evaluate(()=>{
+          const panel=document.querySelector('.device-report')
+          const clipped=[],small=[],off=[]
+          const checks=['.close','summary','[data-do=save-measure]','[data-do=end-measure]']
+          for(const sel of checks){
+            const el=document.querySelector('#sheet '+sel),b=el.getBoundingClientRect()
+            if(b.width<44||b.height<44)small.push(sel)
+            if(el.scrollWidth>el.clientWidth+1)clipped.push(sel)
+            if(!el.contains(document.elementFromPoint(b.left+b.width/2,b.top+b.height/2)))off.push(sel)
+          }
+          for(const el of panel.querySelectorAll('section,details,.measure-stats,.story-bottom'))if(el.scrollWidth>el.clientWidth+1)clipped.push(el.className)
+          return {width:innerWidth,height:innerHeight,small,off,clipped}
+        })
+        layouts.push(row)
+        await shot('report-'+size)
+      }
+      await writeFile(out+'/panels.json',JSON.stringify(layouts))
+      assert.deepEqual(layouts.filter(r=>r.small.length||r.off.length||r.clipped.length),[])
+      await page.setViewportSize({width,height})
+    }
+    const detail=page.locator('.device-report details')
+    assert.match(await page.locator('.device-report').innerText(),/超过 100 ms/)
+    await tap('.device-report summary')
+    assert.match(await detail.innerText(),/CPU 提交中位.*GPU 计时中位/)
+    await check()
+    await shot(land+'-details')
+    await tap('.device-report summary')
     const saving=page.waitForEvent('download')
     await tap('[data-do=save-measure]')
     const item=await saving
@@ -62,6 +96,16 @@ try{
     const sample=data.motion.find(g=>g.scene===land&&g.quality===quality)
     console.log(land,quality,sample?.frameMs?.n,'intervals',sample?.draws?.p50,'draws',sample?.gpuMs?.p50??'no GPU timer')
     assert(sample?.fps>0&&sample.draws.mean>1&&sample.triangles.mean>5000&&sample.cpuSubmitMs.mean>=0)
+    const {buffer,gapsOver100ms}=sample
+    assert.equal(buffer.n,sample.draws.n)
+    assert(buffer.common.frames<=buffer.n&&buffer.common.frames>0&&buffer.distinct>=1)
+    const area=buffer.common.width*buffer.common.height
+    assert(area>=buffer.minPixels&&area<=buffer.maxPixels&&buffer.minPixels>0)
+    assert(Number.isSafeInteger(gapsOver100ms)&&gapsOver100ms>=0&&gapsOver100ms<=sample.frameMs.n)
+    const reportText=await page.locator('.device-report').innerText()
+    assert(reportText.includes(buffer.common.width+' × '+buffer.common.height))
+    assert(reportText.includes(buffer.common.frames+' / '+buffer.n+' 帧'))
+    assert(reportText.includes(sample.frameMs.n+' 次连续间隔，超过 100 ms 的有 '+gapsOver100ms+' 次'))
     assert(!/http|127\.0|location|agent|query|android|cookie|title|portrait|story|phrase|journal|card|photo|origin|referrer|\p{Script=Han}/iu.test(raw),'unexpected private field')
     if(land==='river')await tap('#sheet .close')
   }

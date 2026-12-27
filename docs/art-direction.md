@@ -186,3 +186,13 @@
 | ![342 宽回读在下面](../evidence/walk/138-up.jpg) | ![回读、再击与史料都可见](../evidence/walk/138-fix.jpg) |
 
 [440 宽故事](../evidence/walk/138-story.jpg)保留标题、双语切换与进入器物的邀请。长文右栏可滚读，关闭键只占首行附近的空间。另看[320 宽止沸](../evidence/walk/138-mini.jpg)、[三倍像素比先奉行人](../evidence/walk/138-touch.jpg)、[换到大屏仍选中行人](../evidence/walk/138-after.jpg)。第一版把重置和关闭挤到一处，缩短竖屏后又发现器物与关闭相碰。现在分别给标题与出处留位。
+
+## 第 139 轮 · 看到慢帧时能同时看到这一档画质
+
+[原读数](../evidence/walk/139-before.jpg) · [补上实际画面尺寸和长间隔](../evidence/walk/139-after.jpg) · [展开统计](../evidence/walk/139-more.jpg)。单独列样本少的情况，设备类型由测试者自述。图中读数来自不同负载，只比较信息排列。
+
+| 568 × 320，按钮在下方 | 同尺寸，左读右存 |
+| --- | --- |
+| ![纵向排列](../evidence/walk/139-short.jpg) | ![并排显示](../evidence/walk/139-landscape.jpg) |
+
+[展开详情](../evidence/walk/139-details.jpg)可以在左侧单独滚读。把“浏览器模拟”和“首次内容绘制”各自留在整行。退出后不再显示工具。

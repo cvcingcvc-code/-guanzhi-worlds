@@ -1,16 +1,17 @@
 import {qualityLabels,type Quality} from './quality'
 import type {Land} from './places'
 import type {Device} from './renderer'
+import {MotionSizes,capacity} from './motion-sizes'
 
 // Opt-in only. Never read a journal, URL text, UA, graphics model or
 // input content. All histories are bounded and live on this page.
 const tenth=(n:number)=>Math.round(n*10)/10
 const now=()=>performance.now()
-const capacity=600
 class Series{
   private samples:number[]=[]
   count=0
   push(v:number){if(Number.isFinite(v)&&v>=0)this.samples[this.count++%capacity]=v}
+  over(limit:number){return this.samples.filter(v=>v>limit).length}
   result(){
     const sorted=this.samples.slice().sort((a,b)=>a-b)
     if(!sorted.length)return null
@@ -20,7 +21,7 @@ class Series{
   }
 }
 function group(scene:Land,quality:Quality){
-  return {scene,quality,frames:new Series(),calls:new Series(),triangles:new Series(),submission:new Series(),gpu:new Series()}
+  return {scene,quality,sizes:new MotionSizes(),frames:new Series(),calls:new Series(),triangles:new Series(),submission:new Series(),gpu:new Series()}
 }
 type Group=ReturnType<typeof group>
 type Timer={TIME_ELAPSED_EXT:number;GPU_DISJOINT_EXT:number}
@@ -141,6 +142,7 @@ export function measure(choice:string){
       const started=now()
       draw()
       bucket.submission.push(now()-started)
+      bucket.sizes.push(stage.context.drawingBufferWidth,stage.context.drawingBufferHeight)
       bucket.calls.push(info.render.calls);bucket.triangles.push(info.render.triangles)
       live={geometries:info.memory.geometries,textures:info.memory.textures,programs:info.programs?.length??null}
     }finally{
@@ -160,6 +162,7 @@ export function measure(choice:string){
       motion:[...groups.values()].map(g=>{
         const frame=g.frames.result()
         return {scene:g.scene,quality:g.quality,frameMs:frame,fps:frame?.mean?tenth(1000/frame.mean):null,
+          buffer:g.sizes.result(),gapsOver100ms:g.frames.over(100),
           cpuSubmitMs:g.submission.result(),gpuMs:g.gpu.result(),draws:g.calls.result(),triangles:g.triangles.result()}
       })
     }
@@ -167,17 +170,28 @@ export function measure(choice:string){
   function html(){
     const r=report()
     const value=(n:number|undefined|null,unit=' ms')=>n!==null&&n!==undefined?n+unit:'未测得'
-    const items=r.motion.map(m=>`<section class="report-sample">
-      <b>${m.scene==='river'?'江南':'京华'} · ${qualityLabels[m.quality]}</b><strong>${value(m.fps,' FPS')}</strong>
-      <small>${(m.frameMs?.n??0)<30?'样本较少 · ':''}${m.frameMs?.n??0} 次连续间隔　P50 ${value(m.frameMs?.p50)}　P95 ${value(m.frameMs?.p95)}</small>
-      <small>GPU 计时中位 ${value(m.gpuMs?.p50)}　绘制 ${value(m.draws?.mean,' 次/帧')}</small>
-    </section>`).join('')
-    return `<div class="pad device-report"><div class="prefix">本机测量 · 自述设备 ${labels[device]}</div><h2 id="heading">游境表现</h2>
-    <p>可操作 ${value(r.uiReadyMs)}　首次内容绘制 ${value(r.fcpMs)}</p>
-    ${items||'<p>尚无移动样本。回到三维，持续转身或走动约 20 秒，再来看这里。</p>'}
-    <p>已进入游境 ${r.visits} 次。最近一次 ${value(r.lastVisits.at(-1)?.readyMs)}。点击到浏览器呈现的中位时间 ${value(r.clickEventTiming16ms?.p50)}。</p>
-    <small>仅统计连续移动时提交的画面，每组最多保留最近 ${capacity} 次。未记录的数字留空。事件计时仅含浏览器上报的较慢点击，阈值 16 毫秒。帧时按两次提交之间的间隔计算。${interrupted?'页面曾切到后台，建议复测。':''}</small>
-    <p class="caption">只导出性能汇总，不含个人行记。结束测量会丢弃本页读数。</p>
+    const items=r.motion.map(m=>{
+      const n=m.frameMs?.n??0,buffer=m.buffer,common=buffer?.common
+      const hint=interrupted?'曾切后台，建议重测':n<30?'样本少，请再走一段':m.gapsOver100ms>0?'有较长间隔':''
+      return `<section class="report-sample">
+        <b>${m.scene==='river'?'江南':'京华'} · ${qualityLabels[m.quality]}</b><strong>${value(m.fps,' FPS')}</strong>
+        <small>${n} 次连续间隔，超过 100 ms 的有 ${m.gapsOver100ms} 次</small>
+        <small>${common?`常用绘制尺寸 ${common.width} × ${common.height}　${common.frames} / ${buffer.n} 帧`:'未取得绘制尺寸'}</small>
+        ${hint?`<small class="measure-hint">${hint}</small>`:''}
+      </section>`
+    }).join('')
+    const advanced=r.motion.map(m=>`<small><b>${m.scene==='river'?'江南':'京华'} · ${qualityLabels[m.quality]}</b><br>
+      P50 ${value(m.frameMs?.p50)}　P95 ${value(m.frameMs?.p95)}<br>
+      CPU 提交中位 ${value(m.cpuSubmitMs?.p50)}　GPU 计时中位 ${value(m.gpuMs?.p50)}<br>
+      平均绘制 ${value(m.draws?.mean,' 次/帧')}　${value(m.triangles?.mean,' 面/帧')}</small>`).join('')
+    return `<div class="pad device-report"><div class="prefix">本机测量 · 自述设备 <span>${labels[device]}</span></div><h2 id="heading">游境表现</h2>
+    <p><span>可操作 ${value(r.uiReadyMs)}</span>　<span>首次内容绘制 ${value(r.fcpMs)}</span></p>
+    <div class="measure-stats">${items||'<p>尚无移动样本。回到三维，持续转身或走动约 20 秒，再来看这里。</p>'}
+    <details><summary>帧时、绘制与点击详情</summary>${advanced}
+      <p>已进入游境 ${r.visits} 次。最近一次 ${value(r.lastVisits.at(-1)?.readyMs)}。点击到浏览器呈现的中位时间 ${value(r.clickEventTiming16ms?.p50)}。</p>
+      <small>仅统计移动时提交的画面。绘制尺寸取主画面缓冲区中出现最多的一档，单位为像素。帧时按连续两次提交间隔计算。每项最多保留最近 ${capacity} 次。点击只计浏览器上报的较慢事件，阈值 16 毫秒。${interrupted?'页面曾切到后台，建议复测。':''}</small>
+    </details></div>
+    <p class="caption">仅导出性能汇总，不含行记。结束后会丢弃本页读数。</p>
     <div class="story-bottom"><button class="primary" data-do="save-measure">保存匿名 JSON</button>
     <button class="secondary" data-do="end-measure">结束测量</button></div>
     <div id="save-result" role="status"></div></div>`

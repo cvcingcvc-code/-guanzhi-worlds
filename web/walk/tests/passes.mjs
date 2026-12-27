@@ -16,20 +16,28 @@ const source=`import {createView,createDevice} from './renderer'
 import {loadModel} from './assets'
 import {Walker} from './navigation'
 import {Skiff} from './boat'
-import {ShaderMaterial} from 'three'
+import {ShaderMaterial,DoubleSide,NoBlending} from 'three'
 const canvas=document.querySelector('#vista'),device=createDevice(canvas),gl=device.context,renderer=device.renderer
 const signal=new AbortController().signal
 const pixel=new Uint8Array(4)
 const render=renderer.render.bind(renderer)
 const direct=renderer.renderBufferDirect.bind(renderer)
 let stage,scene,eye,mode='',materials=new Map()
+const prepass=new Map()
+const preShader='varying vec3 wp;varying float surface;void main(){float d=length(cameraPosition-wp);if(floor(surface+.5)==4.&&d<4.1&&fract(52.982*fract(.06711056*gl_FragCoord.x+.00583715*gl_FragCoord.y))>smoothstep(1.2,4.1,d))discard;gl_FragColor=vec4(1.);}'
+const solidShader='void main(){gl_FragColor=vec4(1.);}'
 const cheap='varying vec3 wp,c;varying float surface; void main(){float d=distance(cameraPosition,wp);if(abs(surface-4.)<.5&&d<4.1&&fract(52.982*fract(.06711056*gl_FragCoord.x+.00583715*gl_FragCoord.y))>smoothstep(1.2,4.1,d))discard;gl_FragColor=vec4(c,1.);}'
 renderer.render=(s,c)=>{
   if(!renderer.getRenderTarget()&&c.isPerspectiveCamera){scene=s;eye=c}
   render(s,c)
 }
 renderer.renderBufferDirect=(c,s,g,m,o,group)=>{
-  if(mode==='colour'&&g.attributes.ink&&m.uniforms?.reflectionPass){
+  if(mode==='pre'||mode==='structure'){
+    if(!g.attributes.ink||!m.uniforms?.reflectionPass||mode==='structure'&&m.side===DoubleSide)return
+    if(!prepass.has(m))prepass.set(m,new ShaderMaterial({vertexShader:m.vertexShader,fragmentShader:m.side===DoubleSide?preShader:solidShader,
+      uniforms:m.uniforms,side:m.side,blending:NoBlending,colorWrite:false}))
+    m=prepass.get(m)
+  }else if(mode==='colour'&&g.attributes.ink&&m.uniforms?.reflectionPass){
     if(!materials.has(m))materials.set(m,new ShaderMaterial({vertexShader:m.vertexShader,fragmentShader:cheap,uniforms:m.uniforms,side:m.side}))
     m=materials.get(m)
   }else if(mode==='ink'&&!(g.attributes.ink&&m.uniforms?.reflectionPass))return
@@ -39,6 +47,7 @@ renderer.renderBufferDirect=(c,s,g,m,o,group)=>{
 const read=()=>gl.readPixels(gl.drawingBufferWidth>>1,gl.drawingBufferHeight>>1,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel)
 window.make=async (name,moving)=>{
   materials.forEach(m=>m.dispose());materials.clear()
+  prepass.forEach(m=>m.dispose());prepass.clear()
   stage?.dispose()
   const land=name==='hall'?'snow':'river'
   const source=await loadModel(land,signal)
@@ -52,23 +61,33 @@ window.make=async (name,moving)=>{
   read()
   return [...pixel]
 }
-window.frame=kind=>{
+window.frame=(kind,verify=false)=>{
   mode=kind
   if(mode==='pixel'){
     renderer.setScissor((canvas.width>>1),(canvas.height>>1),1,1)
     renderer.setScissorTest(true)
   }
+  let first=0,extraTriangles=0
   const t=performance.now()
+  if(mode==='pre'||mode==='structure'){
+    render(scene,eye)
+    first=renderer.info.render.calls
+    extraTriangles=renderer.info.render.triangles
+    mode='normal'
+    renderer.autoClear=false
+  }
   render(scene,eye)
+  renderer.autoClear=true
   const draw=performance.now()
   read()
   const end=performance.now()
   if(mode==='pixel')renderer.setScissorTest(false)
   const {calls,triangles}=renderer.info.render
   mode=''
-  return {kind,calls,triangles,submit:draw-t,ms:end-t,pixel:[...pixel],err:gl.getError(),buffer:[canvas.width,canvas.height]}
+  const frame=verify?canvas.toDataURL('image/png'):undefined
+  return {kind,calls,triangles,first,extraTriangles,submit:draw-t,ms:end-t,pixel:[...pixel],err:gl.getError(),buffer:[canvas.width,canvas.height],frame}
 }
-window.done=()=>{materials.forEach(m=>m.dispose());stage.dispose();device.close()}`
+window.done=()=>{prepass.forEach(m=>m.dispose());materials.forEach(m=>m.dispose());stage.dispose();device.close()}`
 const script=await build({stdin:{contents:source,resolveDir:fileURLToPath(new URL('../src/',import.meta.url))},format:'esm',bundle:true,write:false})
 const files=new Map([['/demo.js',script.outputFiles[0].contents],['/demo.html','<!doctype html><html lang=zh><meta name="viewport" content="width=device-width,initial-scale=1"><link rel=icon href="data:,"><style>*{margin:0}#vista{display:block;width:100vw;height:100vh}</style><canvas id="vista"></canvas><script type=module src="./demo.js"></script></html>']])
 const server=await local({directory:process.env.BUILD||fileURLToPath(new URL('../../walk-dist',import.meta.url)),files})
@@ -83,6 +102,15 @@ try{
     const base=await page.evaluate(([name,moving])=>window.make(name,moving),[name,moving])
     const frames=[],modes=['normal','colour','pixel','ink']
     if(name!=='hall')modes.push('dry')
+    // Optional, extra diagnostics only. Compare the full image outside the timed samples.
+    if(process.env.PREFILL==='1'){
+      modes.push('structure','pre')
+      const reference=await page.evaluate(()=>window.frame('normal',true).frame)
+      for(const kind of ['structure','pre']){
+        const same=await page.evaluate(([k,ref])=>window.frame(k,true).frame===ref,[kind,reference])
+        assert(same,kind+' changed the image at '+name)
+      }
+    }
     for(let i=-1;i<runs;i++){
       for(const key of i%2?modes.slice().reverse():modes){
         const row=await page.evaluate(k=>window.frame(k),key)
@@ -104,6 +132,12 @@ try{
     for(const row of frames){
       if(['normal','colour','pixel'].includes(row.kind))assert.equal(row.triangles,normal.triangles)
       assert.deepEqual(row.buffer,normal.buffer)
+      if(['structure','pre'].includes(row.kind)){
+        assert.deepEqual(row.pixel,base)
+        assert.equal(row.calls,normal.calls)
+        assert.equal(row.triangles,normal.triangles)
+        assert(row.first>0&&row.extraTriangles>0)
+      }
     }
     console.log(name,moving?'motion':'rest',normal.buffer,normal.triangles,ms)
     report.samples.push({name,moving,ms,frames})
