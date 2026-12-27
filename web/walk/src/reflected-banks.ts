@@ -1,4 +1,4 @@
-import {type Box3,type PerspectiveCamera,Vector4} from 'three'
+import {type Box3,type Frustum,type PerspectiveCamera,Vector4} from 'three'
 
 // Both the mirror and its rejection planes use the same canal width.
 export const waterWidth=10.4
@@ -43,4 +43,42 @@ export class ReflectedBanks {
     return true
   }
   excludes(box:Box3){return outside(this.west,box)||outside(this.east,box)}
+}
+
+// Looking into a tea room, two different corners of the long canal box
+// can satisfy opposite sides of the frustum. Clip one *shared* footprint
+// at y=0 before paying for an offscreen render. Every plane is widened
+// by the original box height, including grazing angles and rolled views.
+export class WaterFootprint {
+  // Clipping a convex quad by six half-spaces adds at most six vertices.
+  private a=new Float64Array(20)
+  private b=new Float64Array(20)
+  enters(frustum:Frustum,box:Box3){
+    if(!frustum.intersectsBox(box))return false
+    const {min,max}=box
+    const margin=Math.max(Math.abs(min.y),Math.abs(max.y))
+    let input=this.a,output=this.b,count=8
+    input[0]=min.x;input[1]=min.z
+    input[2]=max.x;input[3]=min.z
+    input[4]=max.x;input[5]=max.z
+    input[6]=min.x;input[7]=max.z
+    for(const plane of frustum.planes){
+      const n=plane.normal,bias=plane.constant+margin*Math.abs(n.y)+1e-6
+      let x=input[count-2],z=input[count-1],d=n.x*x+n.z*z+bias,next=0
+      for(let i=0;i<count;i+=2){
+        const u=input[i],v=input[i+1],e=n.x*u+n.z*v+bias
+        if((e>=0)!==(d>=0)){
+          const f=d/(d-e)
+          output[next++]=x+f*(u-x)
+          output[next++]=z+f*(v-z)
+        }
+        if(e>=0){output[next++]=u;output[next++]=v}
+        d=e;x=u;z=v
+      }
+      if(!next)return false
+      const temp=output
+      output=input;input=temp;count=next
+    }
+    return true
+  }
 }

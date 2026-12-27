@@ -3,7 +3,7 @@ import {
   PlaneGeometry,RepeatWrapping,RGBAFormat,Scene,ShaderMaterial,SphereGeometry,Vector3,Vector4,DepthTexture,WebGLRenderTarget,
   type WebGLRenderer,PerspectiveCamera,NoBlending,BackSide,LessEqualCompare
 } from 'three'
-import {waterWidth} from './reflected-banks'
+import {WaterFootprint,waterWidth} from './reflected-banks'
 import {seeded} from './kit'
 import {snowTraces} from './traces'
 import {illumination} from './field'
@@ -647,7 +647,7 @@ export function stream(uniforms:ReturnType<typeof lighting>['uniforms'],small:bo
   const rt=new WebGLRenderTarget(width,height)
   const bank=waterWidth/2+.01
   const bounds=new Box3(new Vector3(-bank,-.018,-36.1),new Vector3(bank,.018,36.1))
-  const frustum=new Frustum(),clip=new Matrix4()
+  const frustum=new Frustum(),clip=new Matrix4(),surface=new WaterFootprint()
   const camera=new PerspectiveCamera()
   const mirror=new Matrix4(),aim=new Vector3()
   const mesh=new Mesh(new PlaneGeometry(waterWidth,72),new ShaderMaterial({
@@ -656,7 +656,8 @@ export function stream(uniforms:ReturnType<typeof lighting>['uniforms'],small:bo
   }))
   mesh.rotation.x=-Math.PI/2
   function draw(renderer:WebGLRenderer,scene:Scene,eye:PerspectiveCamera,before?:(view:PerspectiveCamera)=>void,economy=false){
-    if(!frustum.setFromProjectionMatrix(clip.multiplyMatrices(eye.projectionMatrix,eye.matrixWorldInverse)).intersectsBox(bounds))return false
+    frustum.setFromProjectionMatrix(clip.multiplyMatrices(eye.projectionMatrix,eye.matrixWorldInverse))
+    if(!surface.enters(frustum,bounds))return false
     if(economy)rt.setSize(small?202:312,202)
     else rt.setSize(width,height)
     camera.position.copy(eye.position);camera.position.y*=-1
