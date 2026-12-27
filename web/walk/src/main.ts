@@ -1065,20 +1065,27 @@ function updateHUD(){
     reproject=()=>{
       const p=resident.actor
       const shown=resident.group.visible&&!p.invited&&distance(w,p)<4.68
-      placeCall(streetButton,shown?view?.project(p,p.y+(p.land==='river'?2.57:2.04))??null:null,bounds,used)
-      if(shown&&streetButton.hidden&&w.eyes){
-        // In first person the parasol tip may be outside the frustum.
-        // Use a visible face, leave its silhouette clear and respect every pin.
-        const face=view?.project(p,p.y+1.57)
-        if(!face||face.x<bounds.left||face.x>bounds.right||face.y<bounds.top||face.y>bounds.bottom)return
-        const pad=Math.max(30,h*.091)
-        const keep=[...used,{left:face.x-pad,right:face.x+pad,top:face.y-pad,bottom:face.y+pad}]
-        placeCall(streetButton,{x:face.x,y:face.y-pad-6},bounds,keep)
-        if(streetButton.hidden){
-          const x=face.x+(face.x>wid*.5?-1:1)*(pad+53)
-          placeCall(streetButton,{x,y:face.y+18},bounds,keep)
-        }
+      const crown=shown?view?.project(p,p.y+(p.land==='river'?2.57:2.04))??null:null
+      if(!shown||!w.eyes){placeCall(streetButton,crown,bounds,used);return}
+      // At 2.3× a fixed fraction of the screen can be narrower than
+      // the face. Measure the projected head instead of covering the brow.
+      const face=view?.project(p,p.y+1.57)
+      if(!face||face.x<bounds.left||face.x>bounds.right||face.y<bounds.top||face.y>bounds.bottom){
+        placeCall(streetButton,crown,bounds,used);return
       }
+      const brow=view?.project(p,p.y+1.79)
+      const pad=Math.max(30,h*.075,brow?Math.abs(brow.y-face.y):h*.091)
+      const side=pad*.79
+      const keep=[...used,{left:face.x-side,right:face.x+side,top:face.y-pad*1.18,bottom:face.y+pad}]
+      placeCall(streetButton,crown,bounds,keep)
+      if(streetButton.hidden)placeCall(streetButton,{x:face.x,y:face.y-pad*1.18-6},bounds,keep)
+      const toward=face.x>wid*.5?-1:1
+      for(const sign of [toward,-toward]){
+        if(!streetButton.hidden)break
+        placeCall(streetButton,{x:face.x+sign*(side+54),y:face.y+18},bounds,keep)
+      }
+      // The close-up can occupy the whole row. Leave the player's eyes alone.
+      if(streetButton.hidden)placeCall(streetButton,{x:face.x,y:face.y+pad+65},bounds,keep)
     }
     reproject()
   }

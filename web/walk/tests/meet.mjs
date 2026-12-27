@@ -75,6 +75,13 @@ try{
       await tap('[data-do=eyes]')
       await wait('[data-do=eyes][aria-pressed=true]')
     }
+    const scale=()=>page.getAttribute('#vista','data-zoom')
+    const zoom=process.env.MAGNIFY
+    if(zoom){
+      assert.equal(mode,'3d')
+      for(let i=0;i<8;i++)await page.keyboard.press('Equal')
+      assert.equal(await scale(),'2.300')
+    }
     await check('01-start')
     if(mode==='3d'&&process.env.CANCEL){
       await locate()
@@ -122,6 +129,10 @@ try{
       await tap('dialog[open] .close')
       await wait('#street-call')
       assert.equal(await page.getAttribute('#game','data-pointing'),null)
+      if(zoom){
+        assert.equal(await scale(),'2.300')
+        assert.equal(await page.getAttribute('[data-do=eyes]','aria-pressed'),process.env.FIRST?'true':'false')
+      }
       await check('06-street')
       if(process.env.RECALL)for(const size of process.env.RECALL.split(' ')){
         const [w,h]=size.split('x').map(Number)
@@ -150,6 +161,7 @@ try{
     await wait('#game[data-near='+target+']')
     if(mode==='3d')await wait('#game[data-composed='+target+']')
     assert.equal(await page.getAttribute('#game','data-pointing'),null)
+    if(zoom)assert.equal(await scale(),'2.300')
     await check('07-arrive')
     await tap('#act')
     await wait('.sheet-story[open]')

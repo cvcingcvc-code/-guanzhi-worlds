@@ -231,3 +231,16 @@
 
 - 江南的薄衬由 10 层不等高环面组成，前低后高。两边各有 8 道截面，沿原有的交领走向折入颈后。查看[侧面](../evidence/walk/142-side.jpg)、[递伞动作](../evidence/walk/142-work.jpg)、[回到游客面前](../evidence/walk/142-close.jpg)。
 - 京华把前胸下垂的重量留给冬巾，下摆与上沿向两侧交错。前片按朝向的余弦改变垂量，背后收短，肩线逐层升高。查看[扫雪](../evidence/walk/142-sweep.jpg)和[停下](../evidence/walk/142-ice.jpg)。同一条件下远景和被裁去的人物截图与旧版逐字节相同。
+
+## 第 143 轮 · 近身也能读出第一步
+
+430 × 932，扫雪人，第一人称，先问东廊再问梅树。手是否伸到画面外比构图里多一只脚重要。
+
+| 原来 | 现在 |
+|---|---|
+| ![左手指向屏外](../evidence/walk/143-crop.jpg) | ![手套、面部与脚都进框](../evidence/walk/143-uncut.jpg) |
+| ![中间版 360 宽 2.3 倍，退出后问路贴在额头](../evidence/walk/143-brow.jpg) | ![同样的缩放，文字下移](../evidence/walk/143-below.jpg) |
+
+沿用相遇时的眼位。交谈期间根据肩部外的手臂活动范围、近大远小与答话区域，临时调整视角和画面中心。两次答话之间不追着手来回摆。退出后恢复原放大倍数，根据投影头高避让。横屏最窄时人有些小，平板下摆和扫帚尖仍可能落到答话框后。不给回答加图形替身。
+
+[江南竖屏](../evidence/walk/143-rain.jpg) · [568 × 320](../evidence/walk/143-side.jpg) · [平板](../evidence/walk/143-tablet.jpg) · [宽屏](../evidence/walk/143-desktop.jpg) · [真实模型顶点投影](../evidence/walk/143-poses.json) · [缩放恢复操作](../evidence/walk/143-zoom.json)

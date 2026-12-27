@@ -9,6 +9,7 @@ import {egret} from './egret'
 import type {listeningLens} from './echo-lens'
 import type {Ripple} from './echo-bank'
 import {neighbour} from './neighbour'
+import {frameSpeaker} from './speaker-view'
 import type {Gesture} from './directions'
 import {doorway} from './doorway'
 import type {PassageNote} from './night'
@@ -284,7 +285,10 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       // In landscape the reply is at the right. Shift the projection,
       // keeping both feet and the same camera position in the world.
       const sideReply=conversation&&width>=960&&height>520&&width>=1.25*height
-      if(sideReply){
+      const eyesReply=conversation&&w.eyes
+      if(eyesReply){
+        lastMirror=-1
+      }else if(sideReply){
         camera.setViewOffset(width,height,width*.177,0,width,height)
         lastMirror=-1
       }else if(conversation&&height<=520&&width>=540){
@@ -333,9 +337,10 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       const scale0=lensScale
       lensScale=reduced.matches||!dt?targetScale:blend(lensScale,targetScale,15,dt)
       if(Math.abs(lensScale-targetScale)<.001)lensScale=targetScale
-      const push=v||w.eyes?1:Math.pow(lensScale,.63)
+      const framing=conversation?1:lensScale
+      const push=v||w.eyes?1:Math.pow(framing,.63)
       const passage=v?.passage
-      const optics=passage?1:lensScale/push
+      const optics=passage?1:framing/push
       if(camera.zoom!==optics){
         camera.zoom=optics;camera.updateProjectionMatrix()
         lastMirror=-1
@@ -456,6 +461,10 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       else u.carried.value.set(.12,.77,-.12)
       settling=settling||scale0!==lensScale||targetScale!==lensScale
       camera.updateMatrixWorld()
+      if(eyesReply){
+        const p=resident.actor
+        frameSpeaker(camera,vector.set(p.x,p.y+1.36,p.z),width,height)
+      }
       if(conversation||reduced.matches||visit||v){
         farewell=conversation&&gesture&&!reduced.matches?{...gesture}:undefined
       }else if(farewell){
