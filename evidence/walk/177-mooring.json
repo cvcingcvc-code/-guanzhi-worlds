@@ -1,0 +1,4589 @@
+{
+    "dateUTC": "2026-12-27",
+    "environment": "Chromium 156, SwiftShader on a shared 4 CPU cloud worker. Viewports and touch input simulated. No physical device claims.",
+    "before": "97e72c69a7b9126b8dee987fa55195bb710b7694",
+    "notes": [
+        "Paired work in two contexts of one browser with warmed lenses and alternating order. Pixel readback includes browser queue and CPU contention.",
+        "At fine detail the second west bank view retains near geometry due to hysteresis. Far = hearing bridge.",
+        "waitMs is only wait after the final camera pan, not total reaction time. No gallery or user data.",
+        "The willow ray harness includes the new camera guards. Separate full boat rectangle sampling in rig.passage covers the oar and hull."
+    ],
+    "rejected": {
+        "initialHatMargin": -0.0694,
+        "laterHatMargin": 0.01114,
+        "earlyBoxSeparation": 0.04865,
+        "initialDelayedMotion": "A cold reduced motion preference changed without an event. 390 and 1280 runs exceeded the 100s locator wait. Repeated unmodified inputs after splitting finite response timing and polling the live setting."
+    },
+    "verificationLogs": {
+        "Orbit": [
+            "Orbit transitions { count: 51840, gap: 0.2686395336410851, rotation: 2.9622257443601314 }"
+        ],
+        "Wing": [
+            "390 844 false 1.95 1.95",
+            "390 844 true 0.70 0.70",
+            "360 740 false 1.98 1.98",
+            "360 740 true 0.70 0.70",
+            "430 932 false 1.95 1.95",
+            "430 932 true 0.70 0.70",
+            "768 1024 false 2.15 2.15",
+            "768 1024 true 0.70 0.70",
+            "844 390 false 2.45 2.45",
+            "844 390 true 0.23 0.23",
+            "1280 800 false 2.38 2.38",
+            "1280 800 true 0.47 0.47"
+        ],
+        "Sail": [
+            "Sculling {",
+            "  ticks: 1578,",
+            "  locations: 528,",
+            "  vertices: 23873,",
+            "  bank: 0.43942378871504584,",
+            "  arch: 0.07005902479671981,",
+            "  rays: 152064,",
+            "  headroom: 0.24050525830995584",
+            "}",
+            "OK actual bridge mesh {",
+            "  rays: 3856,",
+            "  overheadError: 0.012575203375829958,",
+            "  pathError: 0.002999749516907735",
+            "}",
+            "OK sampled arch mesh at critical points {",
+            "  eyes: 330,",
+            "  hulls: 209,",
+            "  eye: 0.2384481720805094,",
+            "  vessel: 0.0696948661211434",
+            "}",
+            "Willows at water level {",
+            "  rays: 456192,",
+            "  close: 0,",
+            "  sight: 0.2692506362192542,",
+            "  lens: 0.2692506362192542,",
+            "  hull: 0.16956827710565778,",
+            "  arm: 1.616830347383966,",
+            "  cover: 0.3670000000000002,",
+            "  hat: 0.3102439515980069",
+            "}"
+        ],
+        "Vis": [
+            "river batches 63",
+            "river 1 false 192 41727 97972 15 41",
+            "river 0.39 false 192 32461 74505 15 41",
+            "river 1 true 192 26802 69307 14 40",
+            "river 0.39 true 192 21742 61459 14 40",
+            "snow batches 53",
+            "snow 1 false 192 48459 88160 15 30",
+            "snow 0.39 false 192 36440 69760 15 30"
+        ],
+        "Bird": [
+            "OK unhurried, pass, release, recoil, reduced motion, both posts, actual skiff, LOD and clip"
+        ],
+        "Sight": [
+            "OK approach, story, movement and view 1280 true => true [ 'boat', 'bell', 'rice' ]",
+            "OK approach, story, movement and view 390 true => true [ 'boat' ]"
+        ]
+    },
+    "samples": {
+        "rig": {
+            "poses": [
+                {
+                    "near": true,
+                    "triangles": 10916,
+                    "points": 19212,
+                    "frames": 5430,
+                    "grip": 6.777420539824541e-16,
+                    "hat": 0.019737644418812064,
+                    "max": 2.718901619150197,
+                    "minRail": 0.08752066588071394,
+                    "minWater": -0.23200000000000004,
+                    "high": 0.22300000000000003,
+                    "post": 1.9862212611093494e-15,
+                    "lowest": -0.23728606749747705,
+                    "face": 0.2429735829930481,
+                    "bounds": 2.3628204731534397,
+                    "off": 0
+                },
+                {
+                    "near": false,
+                    "triangles": 1349,
+                    "points": 2683,
+                    "frames": 5430,
+                    "grip": 6.777420539824541e-16,
+                    "hat": 0.019737644418812064,
+                    "max": 2.718901619150197,
+                    "minRail": 0.08752066588071394,
+                    "minWater": -0.23200000000000004,
+                    "high": 0.22300000000000003,
+                    "post": 1.9862212611093494e-15,
+                    "lowest": -0.23676297713492822,
+                    "face": 0.2429735829930481,
+                    "bounds": 2.3628204731534397,
+                    "off": 0
+                }
+            ],
+            "behaviour": {
+                "phases": [
+                    "push",
+                    "recover",
+                    "push",
+                    "notice",
+                    "watch",
+                    "push",
+                    "recover",
+                    "push",
+                    "still",
+                    "push"
+                ],
+                "variants": 2,
+                "pausedFrames": 36
+            },
+            "reaction": {
+                "arrivalPhases": 116,
+                "maxDraws": 6,
+                "elapsedPerDraw": 0.34
+            },
+            "passage": {
+                "points": 23199,
+                "minX": -0.9815,
+                "maxX": 0.9835,
+                "minZ": -4.227,
+                "maxZ": 4.243361882664085,
+                "count": 25119,
+                "closest": 0.3036915240284448,
+                "between": 0.23710285098222117,
+                "where": {
+                    "x": 0.5947335915304124,
+                    "z": 6.079999999999999,
+                    "side": 1,
+                    "steer": 1
+                }
+            },
+            "cpu": {
+                "environment": "Node, update + two frustum checks and pose uploads prepared, no GPU submission. Cloud CPU shared.",
+                "measures": [
+                    {
+                        "distance": 18,
+                        "count": 210,
+                        "p50": 0.06320400000004156,
+                        "p95": 0.17508100000031845,
+                        "max": 1.4428250000000844
+                    },
+                    {
+                        "distance": 3,
+                        "count": 210,
+                        "p50": 0.4441950000000361,
+                        "p95": 1.292062999999871,
+                        "max": 17.65171299999929
+                    }
+                ]
+            }
+        },
+        "phone": [
+            {
+                "width": 390,
+                "at": {
+                    "x": 6.78,
+                    "z": 8.3,
+                    "face": -1.0183774024745509,
+                    "pitch": 0.24885000000000002,
+                    "yaw": -1.0183774024745509,
+                    "eyes": true,
+                    "framed": true
+                },
+                "close": {
+                    "x": 5.5208858716961755,
+                    "z": 10.567163105675052,
+                    "face": -2.5325896146367533,
+                    "pitch": 0.17366842575073244,
+                    "yaw": -2.532589614846377,
+                    "eyes": true,
+                    "framed": false
+                },
+                "seen": {
+                    "x": 5.5208858716961755,
+                    "z": 10.567163105675052,
+                    "face": -2.5325896146367533,
+                    "pitch": 0.30887281036376957,
+                    "yaw": -2.4482774627467676,
+                    "eyes": true,
+                    "framed": false
+                },
+                "waitMs": 16,
+                "errors": []
+            }
+        ],
+        "desktop": [
+            {
+                "width": 1280,
+                "at": {
+                    "x": 6.78,
+                    "z": 8.3,
+                    "face": -1.0183774024745509,
+                    "pitch": 0.24885000000000002,
+                    "yaw": -1.0183774024745509,
+                    "eyes": true,
+                    "framed": true
+                },
+                "close": {
+                    "x": 5.522024290229964,
+                    "z": 10.607903631391212,
+                    "face": -2.5325803700722473,
+                    "pitch": 0.17366842346191408,
+                    "yaw": -2.5325897315761132,
+                    "eyes": true,
+                    "framed": false
+                },
+                "seen": {
+                    "x": 5.522024290229964,
+                    "z": 10.607903631391212,
+                    "face": -2.5325803700722473,
+                    "pitch": 0.31171269836425786,
+                    "yaw": -2.4396143409511133,
+                    "eyes": true,
+                    "framed": false
+                },
+                "waitMs": 31,
+                "errors": []
+            }
+        ],
+        "lenses390": {
+            "engine": "156.0.8078.79",
+            "width": 390,
+            "height": 844,
+            "shots": [
+                {
+                    "label": "start",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 110,
+                            "faces": 186926,
+                            "programs": 1,
+                            "textures": 2
+                        },
+                        {
+                            "screen": false,
+                            "draws": 86,
+                            "faces": 69056,
+                            "programs": 7,
+                            "textures": 13
+                        },
+                        {
+                            "screen": true,
+                            "draws": 93,
+                            "faces": 117258,
+                            "programs": 15,
+                            "textures": 13
+                        }
+                    ],
+                    "eye": [
+                        -9.038109517007193,
+                        2.8773904846925227,
+                        17.47897412879243
+                    ],
+                    "center": [
+                        3.0912807698036837,
+                        0.041568853462174586
+                    ],
+                    "yaw": 0.444,
+                    "pitch": 0.139,
+                    "pose": "still"
+                },
+                {
+                    "label": "basket",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 35,
+                            "faces": 42840,
+                            "programs": 15,
+                            "textures": 15
+                        },
+                        {
+                            "screen": true,
+                            "draws": 35,
+                            "faces": 88428,
+                            "programs": 15,
+                            "textures": 15
+                        }
+                    ],
+                    "eye": [
+                        6.78,
+                        2.2760000000000002,
+                        8.3
+                    ],
+                    "center": [
+                        0,
+                        0.19641223664596708
+                    ],
+                    "yaw": -2.483060465023664,
+                    "pitch": 0.21424523033702353,
+                    "pose": "still"
+                },
+                {
+                    "label": "bend",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 28,
+                            "faces": 40322,
+                            "programs": 15,
+                            "textures": 15
+                        },
+                        {
+                            "screen": true,
+                            "draws": 30,
+                            "faces": 86846,
+                            "programs": 15,
+                            "textures": 15
+                        }
+                    ],
+                    "eye": [
+                        5.62,
+                        2.2760000000000002,
+                        9.39
+                    ],
+                    "center": [
+                        0,
+                        0.17887300741927384
+                    ],
+                    "yaw": -2.545320080070386,
+                    "pitch": 0.23557387633439272,
+                    "pose": "still"
+                },
+                {
+                    "label": "walk",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 28,
+                            "faces": 40322,
+                            "programs": 15,
+                            "textures": 15
+                        },
+                        {
+                            "screen": true,
+                            "draws": 30,
+                            "faces": 86846,
+                            "programs": 15,
+                            "textures": 15
+                        }
+                    ],
+                    "eye": [
+                        5.98,
+                        2.2760000000000002,
+                        8.7
+                    ],
+                    "center": [
+                        1.2128811098616743e-15,
+                        0.17871789877307379
+                    ],
+                    "yaw": -2.5639942988890168,
+                    "pitch": 0.21661955742234515,
+                    "pose": "still"
+                },
+                {
+                    "label": "close",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 31,
+                            "faces": 42172,
+                            "programs": 15,
+                            "textures": 15
+                        },
+                        {
+                            "screen": true,
+                            "draws": 32,
+                            "faces": 80068,
+                            "programs": 15,
+                            "textures": 15
+                        }
+                    ],
+                    "eye": [
+                        5.64,
+                        2.2760000000000002,
+                        12.51
+                    ],
+                    "center": [
+                        0,
+                        0.16081537794253634
+                    ],
+                    "yaw": -1.6626424530596344,
+                    "pitch": 0.3110144586972661,
+                    "pose": "still"
+                },
+                {
+                    "label": "level",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 36,
+                            "faces": 41508,
+                            "programs": 15,
+                            "textures": 15
+                        },
+                        {
+                            "screen": true,
+                            "draws": 36,
+                            "faces": 88656,
+                            "programs": 15,
+                            "textures": 15
+                        }
+                    ],
+                    "eye": [
+                        5.78,
+                        2.2760000000000002,
+                        11.66
+                    ],
+                    "center": [
+                        0,
+                        0.31453201167135725
+                    ],
+                    "yaw": -1.9836402317374813,
+                    "pitch": 0.383508749819522,
+                    "pose": "still"
+                },
+                {
+                    "label": "broad",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 40,
+                            "faces": 44212,
+                            "programs": 15,
+                            "textures": 15
+                        },
+                        {
+                            "screen": true,
+                            "draws": 44,
+                            "faces": 99756,
+                            "programs": 15,
+                            "textures": 15
+                        }
+                    ],
+                    "eye": [
+                        8.26,
+                        2.2760000000000002,
+                        11.62
+                    ],
+                    "center": [
+                        -1.1629288087625081e-15,
+                        0.21473006504547093
+                    ],
+                    "yaw": -1.7916250965242453,
+                    "pitch": 0.23568271583630634,
+                    "pose": "still"
+                },
+                {
+                    "label": "light",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 57,
+                            "faces": 46999,
+                            "programs": 15,
+                            "textures": 19
+                        },
+                        {
+                            "screen": true,
+                            "draws": 61,
+                            "faces": 100418,
+                            "programs": 15,
+                            "textures": 19
+                        }
+                    ],
+                    "eye": [
+                        6.28,
+                        2.2760000000000002,
+                        14.67
+                    ],
+                    "center": [
+                        -1.6544732776808762e-15,
+                        0.20732931050053205
+                    ],
+                    "yaw": -0.9820038339961247,
+                    "pitch": 0.2711191898104622,
+                    "pose": "still"
+                },
+                {
+                    "label": "evening",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 110,
+                            "faces": 186926,
+                            "programs": 15,
+                            "textures": 19
+                        },
+                        {
+                            "screen": false,
+                            "draws": 36,
+                            "faces": 41508,
+                            "programs": 15,
+                            "textures": 19
+                        },
+                        {
+                            "screen": true,
+                            "draws": 36,
+                            "faces": 87824,
+                            "programs": 15,
+                            "textures": 19
+                        }
+                    ],
+                    "eye": [
+                        5.78,
+                        2.2760000000000002,
+                        11.66
+                    ],
+                    "center": [
+                        0,
+                        0.31453201167135725
+                    ],
+                    "yaw": -1.9836402317374813,
+                    "pitch": 0.383508749819522,
+                    "pose": "still"
+                },
+                {
+                    "label": "dawn",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 110,
+                            "faces": 186926,
+                            "programs": 15,
+                            "textures": 19
+                        },
+                        {
+                            "screen": false,
+                            "draws": 36,
+                            "faces": 41508,
+                            "programs": 15,
+                            "textures": 19
+                        },
+                        {
+                            "screen": true,
+                            "draws": 36,
+                            "faces": 87824,
+                            "programs": 15,
+                            "textures": 19
+                        }
+                    ],
+                    "eye": [
+                        5.78,
+                        2.2760000000000002,
+                        11.66
+                    ],
+                    "center": [
+                        0,
+                        0.31453201167135725
+                    ],
+                    "yaw": -1.9836402317374813,
+                    "pitch": 0.383508749819522,
+                    "pose": "still"
+                },
+                {
+                    "label": "shoulder",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 110,
+                            "faces": 186926,
+                            "programs": 15,
+                            "textures": 19
+                        },
+                        {
+                            "screen": false,
+                            "draws": 48,
+                            "faces": 46403,
+                            "programs": 15,
+                            "textures": 19
+                        },
+                        {
+                            "screen": true,
+                            "draws": 61,
+                            "faces": 114960,
+                            "programs": 15,
+                            "textures": 20
+                        }
+                    ],
+                    "eye": [
+                        9.414390671501135,
+                        3.240582712486542,
+                        8.158752973835295
+                    ],
+                    "center": [
+                        -1.5105579914572791e-15,
+                        0.12459168363052019
+                    ],
+                    "yaw": -2.216456093864988,
+                    "pitch": 0.27008319846163314,
+                    "pose": "still"
+                },
+                {
+                    "label": "bridge",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 67,
+                            "faces": 62998,
+                            "programs": 15,
+                            "textures": 20
+                        },
+                        {
+                            "screen": true,
+                            "draws": 68,
+                            "faces": 117327,
+                            "programs": 15,
+                            "textures": 20
+                        }
+                    ],
+                    "eye": [
+                        0.25,
+                        4.968863675091546,
+                        19.11
+                    ],
+                    "center": [
+                        -7.494445808161516e-16,
+                        0.13616714806350302
+                    ],
+                    "yaw": 0.45294946460597396,
+                    "pitch": 0.5093253580755802,
+                    "pose": "still"
+                },
+                {
+                    "label": "flat",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 38,
+                            "faces": 41865,
+                            "programs": 15,
+                            "textures": 21
+                        },
+                        {
+                            "screen": true,
+                            "draws": 41,
+                            "faces": 91039,
+                            "programs": 15,
+                            "textures": 21
+                        }
+                    ],
+                    "eye": [
+                        -5.81,
+                        2.2760000000000002,
+                        8.65
+                    ],
+                    "center": [
+                        -5.795705535993957e-16,
+                        0.10184581197875314
+                    ],
+                    "yaw": 1.988514634759589,
+                    "pitch": 0.11471804468633469,
+                    "pose": "still"
+                },
+                {
+                    "label": "far",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 48,
+                            "faces": 46034,
+                            "programs": 15,
+                            "textures": 22
+                        },
+                        {
+                            "screen": true,
+                            "draws": 52,
+                            "faces": 101832,
+                            "programs": 15,
+                            "textures": 22
+                        }
+                    ],
+                    "eye": [
+                        1.3,
+                        4.785238315412421,
+                        -4.52
+                    ],
+                    "center": [
+                        -4.123601259936931e-16,
+                        0.05459536172008135
+                    ],
+                    "yaw": 3.022666952745135,
+                    "pitch": 0.2063899846593774,
+                    "pose": "still"
+                },
+                {
+                    "label": "away",
+                    "items": [
+                        {
+                            "screen": true,
+                            "draws": 12,
+                            "faces": 21210,
+                            "programs": 16,
+                            "textures": 22
+                        }
+                    ],
+                    "eye": [
+                        -11.08,
+                        2.2760000000000002,
+                        3.31
+                    ],
+                    "center": [
+                        0,
+                        0.08589941509934715
+                    ],
+                    "yaw": -1.57476455993393,
+                    "pitch": 0.24348233298678637,
+                    "pose": "still"
+                }
+            ]
+        },
+        "lenses1120": {
+            "engine": "156.0.8078.79",
+            "width": 1120,
+            "height": 740,
+            "shots": [
+                {
+                    "label": "start",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 110,
+                            "faces": 186926,
+                            "programs": 1,
+                            "textures": 2
+                        },
+                        {
+                            "screen": false,
+                            "draws": 139,
+                            "faces": 95577,
+                            "programs": 7,
+                            "textures": 22
+                        },
+                        {
+                            "screen": true,
+                            "draws": 150,
+                            "faces": 168577,
+                            "programs": 15,
+                            "textures": 22
+                        }
+                    ],
+                    "eye": [
+                        -9.289102605881068,
+                        2.959136653827013,
+                        18.006629350664994
+                    ],
+                    "center": [
+                        1.040684898043262,
+                        0.045836662589676315
+                    ],
+                    "yaw": 0.444,
+                    "pitch": 0.139,
+                    "pose": "still"
+                },
+                {
+                    "label": "basket",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 59,
+                            "faces": 62347,
+                            "programs": 15,
+                            "textures": 24
+                        },
+                        {
+                            "screen": true,
+                            "draws": 51,
+                            "faces": 104609,
+                            "programs": 15,
+                            "textures": 24
+                        }
+                    ],
+                    "eye": [
+                        6.78,
+                        2.2760000000000002,
+                        8.3
+                    ],
+                    "center": [
+                        0,
+                        0.22977850559464588
+                    ],
+                    "yaw": -2.483060465023664,
+                    "pitch": 0.21424523033702353,
+                    "pose": "still"
+                },
+                {
+                    "label": "bend",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 54,
+                            "faces": 57661,
+                            "programs": 15,
+                            "textures": 24
+                        },
+                        {
+                            "screen": true,
+                            "draws": 46,
+                            "faces": 99059,
+                            "programs": 15,
+                            "textures": 24
+                        }
+                    ],
+                    "eye": [
+                        5.62,
+                        2.2760000000000002,
+                        9.39
+                    ],
+                    "center": [
+                        0,
+                        0.20925973370032733
+                    ],
+                    "yaw": -2.545320080070386,
+                    "pitch": 0.23557387633439272,
+                    "pose": "still"
+                },
+                {
+                    "label": "walk",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 58,
+                            "faces": 63177,
+                            "programs": 15,
+                            "textures": 25
+                        },
+                        {
+                            "screen": true,
+                            "draws": 52,
+                            "faces": 108277,
+                            "programs": 15,
+                            "textures": 25
+                        }
+                    ],
+                    "eye": [
+                        5.98,
+                        2.2760000000000002,
+                        8.7
+                    ],
+                    "center": [
+                        4.3320648471478885e-16,
+                        0.20907827538827264
+                    ],
+                    "yaw": -2.5639942988890168,
+                    "pitch": 0.21661955742234515,
+                    "pose": "still"
+                },
+                {
+                    "label": "close",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 61,
+                            "faces": 66613,
+                            "programs": 15,
+                            "textures": 25
+                        },
+                        {
+                            "screen": true,
+                            "draws": 64,
+                            "faces": 120762,
+                            "programs": 15,
+                            "textures": 25
+                        }
+                    ],
+                    "eye": [
+                        5.64,
+                        2.2760000000000002,
+                        12.51
+                    ],
+                    "center": [
+                        0,
+                        0.18813449635971502
+                    ],
+                    "yaw": -1.6626424530596344,
+                    "pitch": 0.3110144586972661,
+                    "pose": "still"
+                },
+                {
+                    "label": "level",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 58,
+                            "faces": 61376,
+                            "programs": 15,
+                            "textures": 25
+                        },
+                        {
+                            "screen": true,
+                            "draws": 56,
+                            "faces": 110008,
+                            "programs": 15,
+                            "textures": 25
+                        }
+                    ],
+                    "eye": [
+                        5.78,
+                        2.2760000000000002,
+                        11.66
+                    ],
+                    "center": [
+                        0,
+                        0.3679643225783008
+                    ],
+                    "yaw": -1.9836402317374813,
+                    "pitch": 0.383508749819522,
+                    "pose": "still"
+                },
+                {
+                    "label": "broad",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 68,
+                            "faces": 63025,
+                            "programs": 15,
+                            "textures": 25
+                        },
+                        {
+                            "screen": true,
+                            "draws": 75,
+                            "faces": 134424,
+                            "programs": 15,
+                            "textures": 25
+                        }
+                    ],
+                    "eye": [
+                        8.26,
+                        2.2760000000000002,
+                        11.62
+                    ],
+                    "center": [
+                        -4.1536494972291113e-16,
+                        0.2512081441306804
+                    ],
+                    "yaw": -1.7916250965242453,
+                    "pitch": 0.23568271583630634,
+                    "pose": "still"
+                },
+                {
+                    "label": "light",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 94,
+                            "faces": 73373,
+                            "programs": 15,
+                            "textures": 25
+                        },
+                        {
+                            "screen": true,
+                            "draws": 92,
+                            "faces": 128182,
+                            "programs": 15,
+                            "textures": 25
+                        }
+                    ],
+                    "eye": [
+                        6.28,
+                        2.2760000000000002,
+                        14.67
+                    ],
+                    "center": [
+                        -5.909305923318634e-16,
+                        0.24255015851507924
+                    ],
+                    "yaw": -0.9820038339961247,
+                    "pitch": 0.2711191898104622,
+                    "pose": "still"
+                },
+                {
+                    "label": "evening",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 110,
+                            "faces": 186926,
+                            "programs": 15,
+                            "textures": 25
+                        },
+                        {
+                            "screen": false,
+                            "draws": 58,
+                            "faces": 61376,
+                            "programs": 15,
+                            "textures": 25
+                        },
+                        {
+                            "screen": true,
+                            "draws": 56,
+                            "faces": 110008,
+                            "programs": 15,
+                            "textures": 25
+                        }
+                    ],
+                    "eye": [
+                        5.78,
+                        2.2760000000000002,
+                        11.66
+                    ],
+                    "center": [
+                        0,
+                        0.3679643225783008
+                    ],
+                    "yaw": -1.9836402317374813,
+                    "pitch": 0.383508749819522,
+                    "pose": "still"
+                },
+                {
+                    "label": "dawn",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 110,
+                            "faces": 186926,
+                            "programs": 15,
+                            "textures": 25
+                        },
+                        {
+                            "screen": false,
+                            "draws": 58,
+                            "faces": 61376,
+                            "programs": 15,
+                            "textures": 25
+                        },
+                        {
+                            "screen": true,
+                            "draws": 56,
+                            "faces": 110008,
+                            "programs": 15,
+                            "textures": 25
+                        }
+                    ],
+                    "eye": [
+                        5.78,
+                        2.2760000000000002,
+                        11.66
+                    ],
+                    "center": [
+                        0,
+                        0.3679643225783008
+                    ],
+                    "yaw": -1.9836402317374813,
+                    "pitch": 0.383508749819522,
+                    "pose": "still"
+                },
+                {
+                    "label": "shoulder",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 110,
+                            "faces": 186926,
+                            "programs": 15,
+                            "textures": 25
+                        },
+                        {
+                            "screen": false,
+                            "draws": 73,
+                            "faces": 70547,
+                            "programs": 15,
+                            "textures": 25
+                        },
+                        {
+                            "screen": true,
+                            "draws": 85,
+                            "faces": 143272,
+                            "programs": 15,
+                            "textures": 25
+                        }
+                    ],
+                    "eye": [
+                        9.414390671501135,
+                        3.240582712486542,
+                        8.158752973835295
+                    ],
+                    "center": [
+                        -5.395281632440219e-16,
+                        0.1457571654547403
+                    ],
+                    "yaw": -2.216456093864988,
+                    "pitch": 0.27008319846163314,
+                    "pose": "still"
+                },
+                {
+                    "label": "bridge",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 112,
+                            "faces": 90381,
+                            "programs": 15,
+                            "textures": 26
+                        },
+                        {
+                            "screen": true,
+                            "draws": 100,
+                            "faces": 143024,
+                            "programs": 15,
+                            "textures": 26
+                        }
+                    ],
+                    "eye": [
+                        0.25,
+                        4.968863675091546,
+                        19.11
+                    ],
+                    "center": [
+                        -2.676801952838894e-16,
+                        0.15929905553447626
+                    ],
+                    "yaw": 0.45294946460597396,
+                    "pitch": 0.5093253580755802,
+                    "pose": "still"
+                },
+                {
+                    "label": "flat",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 51,
+                            "faces": 48520,
+                            "programs": 15,
+                            "textures": 26
+                        },
+                        {
+                            "screen": true,
+                            "draws": 54,
+                            "faces": 102628,
+                            "programs": 15,
+                            "textures": 26
+                        }
+                    ],
+                    "eye": [
+                        -5.81,
+                        2.2760000000000002,
+                        8.65
+                    ],
+                    "center": [
+                        -2.0700604546280099e-16,
+                        0.11914725313032927
+                    ],
+                    "yaw": 1.988514634759589,
+                    "pitch": 0.11471804468633469,
+                    "pose": "still"
+                },
+                {
+                    "label": "far",
+                    "items": [
+                        {
+                            "screen": false,
+                            "draws": 85,
+                            "faces": 79803,
+                            "programs": 15,
+                            "textures": 26
+                        },
+                        {
+                            "screen": true,
+                            "draws": 86,
+                            "faces": 134970,
+                            "programs": 15,
+                            "textures": 26
+                        }
+                    ],
+                    "eye": [
+                        1.3,
+                        4.785238315412421,
+                        -4.52
+                    ],
+                    "center": [
+                        -1.4728325733315139e-16,
+                        0.06386995455406118
+                    ],
+                    "yaw": 3.022666952745135,
+                    "pitch": 0.2063899846593774,
+                    "pose": "still"
+                },
+                {
+                    "label": "away",
+                    "items": [
+                        {
+                            "screen": true,
+                            "draws": 18,
+                            "faces": 33314,
+                            "programs": 16,
+                            "textures": 26
+                        }
+                    ],
+                    "eye": [
+                        -11.08,
+                        2.2760000000000002,
+                        3.31
+                    ],
+                    "center": [
+                        0,
+                        0.10049190198144116
+                    ],
+                    "yaw": -1.57476455993393,
+                    "pitch": 0.24348233298678637,
+                    "pose": "still"
+                }
+            ]
+        },
+        "pairedRendering": {
+            "engine": "156.0.8078.79",
+            "protocol": "Forced frames, fine, cloud software rendering, fixed adjacent lenses. Elapsed time to read one pixel includes GL, browser scheduling and CPU contention. Independent of display and FPS. One warm-up per pose.",
+            "runs": [
+                {
+                    "id": "previous",
+                    "size": "390x844",
+                    "shots": [
+                        {
+                            "key": "opening",
+                            "order": 1,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 83,
+                                    "triangles": 101043
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 90,
+                                    "triangles": 129437
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 92,
+                                "textures": 13
+                            },
+                            "error": 0,
+                            "submitMs": 19.600000008940697,
+                            "readbackMs": 1226,
+                            "faces": 230480,
+                            "calls": 173
+                        },
+                        {
+                            "key": "opening",
+                            "order": 2,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 86,
+                                    "triangles": 100231
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 93,
+                                    "triangles": 126831
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 92,
+                                "textures": 13
+                            },
+                            "error": 0,
+                            "submitMs": 30.5,
+                            "readbackMs": 1264.5,
+                            "faces": 227062,
+                            "calls": 179
+                        },
+                        {
+                            "key": "opening",
+                            "order": 3,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 83,
+                                    "triangles": 101043
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 90,
+                                    "triangles": 129437
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 92,
+                                "textures": 13
+                            },
+                            "error": 0,
+                            "submitMs": 11.900000005960464,
+                            "readbackMs": 2363.5999999940395,
+                            "faces": 230480,
+                            "calls": 173
+                        },
+                        {
+                            "key": "opening",
+                            "order": 4,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 86,
+                                    "triangles": 100231
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 93,
+                                    "triangles": 126831
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 92,
+                                "textures": 13
+                            },
+                            "error": 0,
+                            "submitMs": 11.700000002980232,
+                            "readbackMs": 1923.7999999970198,
+                            "faces": 227062,
+                            "calls": 179
+                        },
+                        {
+                            "key": "opening",
+                            "order": 5,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 83,
+                                    "triangles": 101043
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 90,
+                                    "triangles": 129437
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 92,
+                                "textures": 13
+                            },
+                            "error": 0,
+                            "submitMs": 5.600000008940697,
+                            "readbackMs": 2278.5,
+                            "faces": 230480,
+                            "calls": 173
+                        },
+                        {
+                            "key": "opening",
+                            "order": 6,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 86,
+                                    "triangles": 100231
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 93,
+                                    "triangles": 126831
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 92,
+                                "textures": 13
+                            },
+                            "error": 0,
+                            "submitMs": 10.5,
+                            "readbackMs": 1813.300000011921,
+                            "faces": 227062,
+                            "calls": 179
+                        },
+                        {
+                            "key": "near",
+                            "order": 1,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 36,
+                                    "triangles": 72956
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 37,
+                                    "triangles": 87145
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 93,
+                                "textures": 14
+                            },
+                            "error": 0,
+                            "submitMs": 4.399999991059303,
+                            "readbackMs": 494.59999999403954,
+                            "faces": 160101,
+                            "calls": 73
+                        },
+                        {
+                            "key": "near",
+                            "order": 2,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 36,
+                                    "triangles": 71832
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 37,
+                                    "triangles": 87145
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 93,
+                                "textures": 14
+                            },
+                            "error": 0,
+                            "submitMs": 6.5999999940395355,
+                            "readbackMs": 864.5999999940395,
+                            "faces": 158977,
+                            "calls": 73
+                        },
+                        {
+                            "key": "near",
+                            "order": 3,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 36,
+                                    "triangles": 72956
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 37,
+                                    "triangles": 87145
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 93,
+                                "textures": 14
+                            },
+                            "error": 0,
+                            "submitMs": 2.2000000029802322,
+                            "readbackMs": 894.3000000119209,
+                            "faces": 160101,
+                            "calls": 73
+                        },
+                        {
+                            "key": "near",
+                            "order": 4,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 36,
+                                    "triangles": 71832
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 37,
+                                    "triangles": 87145
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 93,
+                                "textures": 14
+                            },
+                            "error": 0,
+                            "submitMs": 9,
+                            "readbackMs": 695.0999999940395,
+                            "faces": 158977,
+                            "calls": 73
+                        },
+                        {
+                            "key": "near",
+                            "order": 5,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 36,
+                                    "triangles": 72956
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 37,
+                                    "triangles": 87145
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 93,
+                                "textures": 14
+                            },
+                            "error": 0,
+                            "submitMs": 2,
+                            "readbackMs": 747.8999999910593,
+                            "faces": 160101,
+                            "calls": 73
+                        },
+                        {
+                            "key": "near",
+                            "order": 6,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 36,
+                                    "triangles": 71832
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 37,
+                                    "triangles": 87145
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 93,
+                                "textures": 14
+                            },
+                            "error": 0,
+                            "submitMs": 1.9000000059604645,
+                            "readbackMs": 1060.9000000059605,
+                            "faces": 158977,
+                            "calls": 73
+                        },
+                        {
+                            "key": "opposite",
+                            "order": 1,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 37,
+                                    "triangles": 67887
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 41,
+                                    "triangles": 97452
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 96,
+                                "textures": 15
+                            },
+                            "error": 0,
+                            "submitMs": 10.5,
+                            "readbackMs": 1721.699999988079,
+                            "faces": 165339,
+                            "calls": 78
+                        },
+                        {
+                            "key": "opposite",
+                            "order": 2,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 37,
+                                    "triangles": 67887
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 40,
+                                    "triangles": 94490
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 96,
+                                "textures": 15
+                            },
+                            "error": 0,
+                            "submitMs": 11.200000002980232,
+                            "readbackMs": 1381.5,
+                            "faces": 162377,
+                            "calls": 77
+                        },
+                        {
+                            "key": "opposite",
+                            "order": 3,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 37,
+                                    "triangles": 67887
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 41,
+                                    "triangles": 97452
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 96,
+                                "textures": 15
+                            },
+                            "error": 0,
+                            "submitMs": 6.299999997019768,
+                            "readbackMs": 1528.2000000029802,
+                            "faces": 165339,
+                            "calls": 78
+                        },
+                        {
+                            "key": "opposite",
+                            "order": 4,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 37,
+                                    "triangles": 67887
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 40,
+                                    "triangles": 94490
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 96,
+                                "textures": 15
+                            },
+                            "error": 0,
+                            "submitMs": 4.899999991059303,
+                            "readbackMs": 1240.5999999940395,
+                            "faces": 162377,
+                            "calls": 77
+                        },
+                        {
+                            "key": "opposite",
+                            "order": 5,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 37,
+                                    "triangles": 67887
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 41,
+                                    "triangles": 97452
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 96,
+                                "textures": 15
+                            },
+                            "error": 0,
+                            "submitMs": 2.9000000059604645,
+                            "readbackMs": 1258.2000000029802,
+                            "faces": 165339,
+                            "calls": 78
+                        },
+                        {
+                            "key": "opposite",
+                            "order": 6,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 37,
+                                    "triangles": 67887
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 40,
+                                    "triangles": 94490
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 96,
+                                "textures": 15
+                            },
+                            "error": 0,
+                            "submitMs": 9.399999991059303,
+                            "readbackMs": 2121.5,
+                            "faces": 162377,
+                            "calls": 77
+                        },
+                        {
+                            "key": "far",
+                            "order": 1,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 49,
+                                    "triangles": 84121
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 49,
+                                    "triangles": 110062
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 97,
+                                "textures": 16
+                            },
+                            "error": 0,
+                            "submitMs": 8.200000002980232,
+                            "readbackMs": 1010,
+                            "faces": 194183,
+                            "calls": 98
+                        },
+                        {
+                            "key": "far",
+                            "order": 2,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 47,
+                                    "triangles": 75305
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 51,
+                                    "triangles": 107483
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 97,
+                                "textures": 16
+                            },
+                            "error": 0,
+                            "submitMs": 1.7999999970197678,
+                            "readbackMs": 1611.2999999970198,
+                            "faces": 182788,
+                            "calls": 98
+                        },
+                        {
+                            "key": "far",
+                            "order": 3,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 49,
+                                    "triangles": 84121
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 49,
+                                    "triangles": 110062
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 97,
+                                "textures": 16
+                            },
+                            "error": 0,
+                            "submitMs": 39.70000000298023,
+                            "readbackMs": 1756.5,
+                            "faces": 194183,
+                            "calls": 98
+                        },
+                        {
+                            "key": "far",
+                            "order": 4,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 47,
+                                    "triangles": 75305
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 51,
+                                    "triangles": 107483
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 97,
+                                "textures": 16
+                            },
+                            "error": 0,
+                            "submitMs": 6.600000008940697,
+                            "readbackMs": 1531,
+                            "faces": 182788,
+                            "calls": 98
+                        },
+                        {
+                            "key": "far",
+                            "order": 5,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 49,
+                                    "triangles": 84121
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 49,
+                                    "triangles": 110062
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 97,
+                                "textures": 16
+                            },
+                            "error": 0,
+                            "submitMs": 1.6000000089406967,
+                            "readbackMs": 1186,
+                            "faces": 194183,
+                            "calls": 98
+                        },
+                        {
+                            "key": "far",
+                            "order": 6,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 47,
+                                    "triangles": 75305
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 51,
+                                    "triangles": 107483
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 97,
+                                "textures": 16
+                            },
+                            "error": 0,
+                            "submitMs": 2.5,
+                            "readbackMs": 1503.7999999970198,
+                            "faces": 182788,
+                            "calls": 98
+                        }
+                    ],
+                    "summaries": {
+                        "opening": {
+                            "submitMs": {
+                                "p50": 11.7,
+                                "p95": 30.5,
+                                "min": 5.600000008940697,
+                                "max": 30.5
+                            },
+                            "readbackMs": {
+                                "p50": 1813.3,
+                                "p95": 2363.6,
+                                "min": 1226,
+                                "max": 2363.5999999940395
+                            },
+                            "calls": {
+                                "p50": 173,
+                                "p95": 179,
+                                "min": 173,
+                                "max": 179
+                            },
+                            "faces": {
+                                "p50": 227062,
+                                "p95": 230480,
+                                "min": 227062,
+                                "max": 230480
+                            }
+                        },
+                        "near": {
+                            "submitMs": {
+                                "p50": 2.2,
+                                "p95": 9,
+                                "min": 1.9000000059604645,
+                                "max": 9
+                            },
+                            "readbackMs": {
+                                "p50": 747.9,
+                                "p95": 1060.9,
+                                "min": 494.59999999403954,
+                                "max": 1060.9000000059605
+                            },
+                            "calls": {
+                                "p50": 73,
+                                "p95": 73,
+                                "min": 73,
+                                "max": 73
+                            },
+                            "faces": {
+                                "p50": 158977,
+                                "p95": 160101,
+                                "min": 158977,
+                                "max": 160101
+                            }
+                        },
+                        "opposite": {
+                            "submitMs": {
+                                "p50": 6.3,
+                                "p95": 11.2,
+                                "min": 2.9000000059604645,
+                                "max": 11.200000002980232
+                            },
+                            "readbackMs": {
+                                "p50": 1381.5,
+                                "p95": 2121.5,
+                                "min": 1240.5999999940395,
+                                "max": 2121.5
+                            },
+                            "calls": {
+                                "p50": 77,
+                                "p95": 78,
+                                "min": 77,
+                                "max": 78
+                            },
+                            "faces": {
+                                "p50": 162377,
+                                "p95": 165339,
+                                "min": 162377,
+                                "max": 165339
+                            }
+                        },
+                        "far": {
+                            "submitMs": {
+                                "p50": 2.5,
+                                "p95": 39.7,
+                                "min": 1.6000000089406967,
+                                "max": 39.70000000298023
+                            },
+                            "readbackMs": {
+                                "p50": 1503.8,
+                                "p95": 1756.5,
+                                "min": 1010,
+                                "max": 1756.5
+                            },
+                            "calls": {
+                                "p50": 98,
+                                "p95": 98,
+                                "min": 98,
+                                "max": 98
+                            },
+                            "faces": {
+                                "p50": 182788,
+                                "p95": 194183,
+                                "min": 182788,
+                                "max": 194183
+                            }
+                        }
+                    },
+                    "released": {
+                        "programs": 0,
+                        "geometries": 0,
+                        "textures": 0
+                    }
+                },
+                {
+                    "id": "present",
+                    "size": "390x844",
+                    "shots": [
+                        {
+                            "key": "opening",
+                            "order": 1,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 83,
+                                    "triangles": 101043
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 90,
+                                    "triangles": 129437
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 92,
+                                "textures": 13
+                            },
+                            "error": 0,
+                            "submitMs": 20.700000002980232,
+                            "readbackMs": 1593.5999999940395,
+                            "faces": 230480,
+                            "calls": 173
+                        },
+                        {
+                            "key": "opening",
+                            "order": 2,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 86,
+                                    "triangles": 100231
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 93,
+                                    "triangles": 126831
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 92,
+                                "textures": 13
+                            },
+                            "error": 0,
+                            "submitMs": 18.700000002980232,
+                            "readbackMs": 1497.2999999970198,
+                            "faces": 227062,
+                            "calls": 179
+                        },
+                        {
+                            "key": "opening",
+                            "order": 3,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 83,
+                                    "triangles": 101043
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 90,
+                                    "triangles": 129437
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 92,
+                                "textures": 13
+                            },
+                            "error": 0,
+                            "submitMs": 12.5,
+                            "readbackMs": 1578.7000000029802,
+                            "faces": 230480,
+                            "calls": 173
+                        },
+                        {
+                            "key": "opening",
+                            "order": 4,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 86,
+                                    "triangles": 100231
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 93,
+                                    "triangles": 126831
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 92,
+                                "textures": 13
+                            },
+                            "error": 0,
+                            "submitMs": 11.299999997019768,
+                            "readbackMs": 1767.5999999940395,
+                            "faces": 227062,
+                            "calls": 179
+                        },
+                        {
+                            "key": "opening",
+                            "order": 5,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 83,
+                                    "triangles": 101043
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 90,
+                                    "triangles": 129437
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 92,
+                                "textures": 13
+                            },
+                            "error": 0,
+                            "submitMs": 11.599999994039536,
+                            "readbackMs": 1815.2000000029802,
+                            "faces": 230480,
+                            "calls": 173
+                        },
+                        {
+                            "key": "opening",
+                            "order": 6,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 86,
+                                    "triangles": 100231
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 93,
+                                    "triangles": 126831
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 92,
+                                "textures": 13
+                            },
+                            "error": 0,
+                            "submitMs": 9,
+                            "readbackMs": 1145.2000000029802,
+                            "faces": 227062,
+                            "calls": 179
+                        },
+                        {
+                            "key": "near",
+                            "order": 1,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 37,
+                                    "triangles": 74305
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 38,
+                                    "triangles": 98061
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 95,
+                                "textures": 14
+                            },
+                            "error": 0,
+                            "submitMs": 58.8999999910593,
+                            "readbackMs": 1104.3999999910593,
+                            "faces": 172366,
+                            "calls": 75
+                        },
+                        {
+                            "key": "near",
+                            "order": 2,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 37,
+                                    "triangles": 73181
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 38,
+                                    "triangles": 98061
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 95,
+                                "textures": 14
+                            },
+                            "error": 0,
+                            "submitMs": 2.1000000089406967,
+                            "readbackMs": 1704.9000000059605,
+                            "faces": 171242,
+                            "calls": 75
+                        },
+                        {
+                            "key": "near",
+                            "order": 3,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 37,
+                                    "triangles": 74305
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 38,
+                                    "triangles": 98061
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 95,
+                                "textures": 14
+                            },
+                            "error": 0,
+                            "submitMs": 2,
+                            "readbackMs": 1142.5999999940395,
+                            "faces": 172366,
+                            "calls": 75
+                        },
+                        {
+                            "key": "near",
+                            "order": 4,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 37,
+                                    "triangles": 73181
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 38,
+                                    "triangles": 98061
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 95,
+                                "textures": 14
+                            },
+                            "error": 0,
+                            "submitMs": 7.199999988079071,
+                            "readbackMs": 755.5999999940395,
+                            "faces": 171242,
+                            "calls": 75
+                        },
+                        {
+                            "key": "near",
+                            "order": 5,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 37,
+                                    "triangles": 74305
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 38,
+                                    "triangles": 98061
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 95,
+                                "textures": 14
+                            },
+                            "error": 0,
+                            "submitMs": 9.399999991059303,
+                            "readbackMs": 991.0999999940395,
+                            "faces": 172366,
+                            "calls": 75
+                        },
+                        {
+                            "key": "near",
+                            "order": 6,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 37,
+                                    "triangles": 73181
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 38,
+                                    "triangles": 98061
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 95,
+                                "textures": 14
+                            },
+                            "error": 0,
+                            "submitMs": 6.5,
+                            "readbackMs": 1132.2000000029802,
+                            "faces": 171242,
+                            "calls": 75
+                        },
+                        {
+                            "key": "opposite",
+                            "order": 1,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 38,
+                                    "triangles": 69236
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 42,
+                                    "triangles": 108368
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 98,
+                                "textures": 15
+                            },
+                            "error": 0,
+                            "submitMs": 2.7999999970197678,
+                            "readbackMs": 1396.5,
+                            "faces": 177604,
+                            "calls": 80
+                        },
+                        {
+                            "key": "opposite",
+                            "order": 2,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 38,
+                                    "triangles": 69236
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 41,
+                                    "triangles": 105406
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 98,
+                                "textures": 15
+                            },
+                            "error": 0,
+                            "submitMs": 3.0999999940395355,
+                            "readbackMs": 1271.3999999910593,
+                            "faces": 174642,
+                            "calls": 79
+                        },
+                        {
+                            "key": "opposite",
+                            "order": 3,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 38,
+                                    "triangles": 69236
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 42,
+                                    "triangles": 108368
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 98,
+                                "textures": 15
+                            },
+                            "error": 0,
+                            "submitMs": 27.899999991059303,
+                            "readbackMs": 1440.8999999910593,
+                            "faces": 177604,
+                            "calls": 80
+                        },
+                        {
+                            "key": "opposite",
+                            "order": 4,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 38,
+                                    "triangles": 69236
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 41,
+                                    "triangles": 105406
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 98,
+                                "textures": 15
+                            },
+                            "error": 0,
+                            "submitMs": 5.600000008940697,
+                            "readbackMs": 1182.4000000059605,
+                            "faces": 174642,
+                            "calls": 79
+                        },
+                        {
+                            "key": "opposite",
+                            "order": 5,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 38,
+                                    "triangles": 69236
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 42,
+                                    "triangles": 108368
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 98,
+                                "textures": 15
+                            },
+                            "error": 0,
+                            "submitMs": 4.5,
+                            "readbackMs": 1075.7000000029802,
+                            "faces": 177604,
+                            "calls": 80
+                        },
+                        {
+                            "key": "opposite",
+                            "order": 6,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 38,
+                                    "triangles": 69236
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 41,
+                                    "triangles": 105406
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 98,
+                                "textures": 15
+                            },
+                            "error": 0,
+                            "submitMs": 13.200000002980232,
+                            "readbackMs": 1383.9000000059605,
+                            "faces": 174642,
+                            "calls": 79
+                        },
+                        {
+                            "key": "far",
+                            "order": 1,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 50,
+                                    "triangles": 85470
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 50,
+                                    "triangles": 111411
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 99,
+                                "textures": 16
+                            },
+                            "error": 0,
+                            "submitMs": 3.7000000029802322,
+                            "readbackMs": 1474.1000000089407,
+                            "faces": 196881,
+                            "calls": 100
+                        },
+                        {
+                            "key": "far",
+                            "order": 2,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 48,
+                                    "triangles": 76654
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 52,
+                                    "triangles": 108832
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 99,
+                                "textures": 16
+                            },
+                            "error": 0,
+                            "submitMs": 3.2000000029802322,
+                            "readbackMs": 1409.2999999970198,
+                            "faces": 185486,
+                            "calls": 100
+                        },
+                        {
+                            "key": "far",
+                            "order": 3,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 50,
+                                    "triangles": 85470
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 50,
+                                    "triangles": 111411
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 99,
+                                "textures": 16
+                            },
+                            "error": 0,
+                            "submitMs": 2.699999988079071,
+                            "readbackMs": 1466.7999999970198,
+                            "faces": 196881,
+                            "calls": 100
+                        },
+                        {
+                            "key": "far",
+                            "order": 4,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 48,
+                                    "triangles": 76654
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 52,
+                                    "triangles": 108832
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 99,
+                                "textures": 16
+                            },
+                            "error": 0,
+                            "submitMs": 1.7000000029802322,
+                            "readbackMs": 1306.7999999970198,
+                            "faces": 185486,
+                            "calls": 100
+                        },
+                        {
+                            "key": "far",
+                            "order": 5,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 50,
+                                    "triangles": 85470
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 50,
+                                    "triangles": 111411
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 99,
+                                "textures": 16
+                            },
+                            "error": 0,
+                            "submitMs": 2.2999999970197678,
+                            "readbackMs": 1142.7999999970198,
+                            "faces": 196881,
+                            "calls": 100
+                        },
+                        {
+                            "key": "far",
+                            "order": 6,
+                            "buffer": [
+                                390,
+                                844
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 48,
+                                    "triangles": 76654
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 52,
+                                    "triangles": 108832
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 99,
+                                "textures": 16
+                            },
+                            "error": 0,
+                            "submitMs": 3.800000011920929,
+                            "readbackMs": 1300.6000000089407,
+                            "faces": 185486,
+                            "calls": 100
+                        }
+                    ],
+                    "summaries": {
+                        "opening": {
+                            "submitMs": {
+                                "p50": 11.6,
+                                "p95": 20.7,
+                                "min": 9,
+                                "max": 20.700000002980232
+                            },
+                            "readbackMs": {
+                                "p50": 1578.7,
+                                "p95": 1815.2,
+                                "min": 1145.2000000029802,
+                                "max": 1815.2000000029802
+                            },
+                            "calls": {
+                                "p50": 173,
+                                "p95": 179,
+                                "min": 173,
+                                "max": 179
+                            },
+                            "faces": {
+                                "p50": 227062,
+                                "p95": 230480,
+                                "min": 227062,
+                                "max": 230480
+                            }
+                        },
+                        "near": {
+                            "submitMs": {
+                                "p50": 6.5,
+                                "p95": 58.9,
+                                "min": 2,
+                                "max": 58.8999999910593
+                            },
+                            "readbackMs": {
+                                "p50": 1104.4,
+                                "p95": 1704.9,
+                                "min": 755.5999999940395,
+                                "max": 1704.9000000059605
+                            },
+                            "calls": {
+                                "p50": 75,
+                                "p95": 75,
+                                "min": 75,
+                                "max": 75
+                            },
+                            "faces": {
+                                "p50": 171242,
+                                "p95": 172366,
+                                "min": 171242,
+                                "max": 172366
+                            }
+                        },
+                        "opposite": {
+                            "submitMs": {
+                                "p50": 4.5,
+                                "p95": 27.9,
+                                "min": 2.7999999970197678,
+                                "max": 27.899999991059303
+                            },
+                            "readbackMs": {
+                                "p50": 1271.4,
+                                "p95": 1440.9,
+                                "min": 1075.7000000029802,
+                                "max": 1440.8999999910593
+                            },
+                            "calls": {
+                                "p50": 79,
+                                "p95": 80,
+                                "min": 79,
+                                "max": 80
+                            },
+                            "faces": {
+                                "p50": 174642,
+                                "p95": 177604,
+                                "min": 174642,
+                                "max": 177604
+                            }
+                        },
+                        "far": {
+                            "submitMs": {
+                                "p50": 2.7,
+                                "p95": 3.8,
+                                "min": 1.7000000029802322,
+                                "max": 3.800000011920929
+                            },
+                            "readbackMs": {
+                                "p50": 1306.8,
+                                "p95": 1474.1,
+                                "min": 1142.7999999970198,
+                                "max": 1474.1000000089407
+                            },
+                            "calls": {
+                                "p50": 100,
+                                "p95": 100,
+                                "min": 100,
+                                "max": 100
+                            },
+                            "faces": {
+                                "p50": 185486,
+                                "p95": 196881,
+                                "min": 185486,
+                                "max": 196881
+                            }
+                        }
+                    },
+                    "released": {
+                        "programs": 0,
+                        "geometries": 0,
+                        "textures": 0
+                    }
+                },
+                {
+                    "id": "previous",
+                    "size": "1120x740",
+                    "shots": [
+                        {
+                            "key": "opening",
+                            "order": 1,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 137,
+                                    "triangles": 132195
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 147,
+                                    "triangles": 180888
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 101,
+                                "textures": 22
+                            },
+                            "error": 0,
+                            "submitMs": 48.29999999701977,
+                            "readbackMs": 3334.2999999970198,
+                            "faces": 313083,
+                            "calls": 284
+                        },
+                        {
+                            "key": "opening",
+                            "order": 2,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 136,
+                                    "triangles": 130187
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 149,
+                                    "triangles": 180892
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 101,
+                                "textures": 22
+                            },
+                            "error": 0,
+                            "submitMs": 98.8999999910593,
+                            "readbackMs": 5368.399999991059,
+                            "faces": 311079,
+                            "calls": 285
+                        },
+                        {
+                            "key": "opening",
+                            "order": 3,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 137,
+                                    "triangles": 132195
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 147,
+                                    "triangles": 180888
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 101,
+                                "textures": 22
+                            },
+                            "error": 0,
+                            "submitMs": 29.099999994039536,
+                            "readbackMs": 5015.79999999702,
+                            "faces": 313083,
+                            "calls": 284
+                        },
+                        {
+                            "key": "opening",
+                            "order": 4,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 136,
+                                    "triangles": 130187
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 149,
+                                    "triangles": 180892
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 101,
+                                "textures": 22
+                            },
+                            "error": 0,
+                            "submitMs": 19.900000005960464,
+                            "readbackMs": 5196,
+                            "faces": 311079,
+                            "calls": 285
+                        },
+                        {
+                            "key": "opening",
+                            "order": 5,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 137,
+                                    "triangles": 132195
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 147,
+                                    "triangles": 180888
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 101,
+                                "textures": 22
+                            },
+                            "error": 0,
+                            "submitMs": 10.099999994039536,
+                            "readbackMs": 3599.7000000029802,
+                            "faces": 313083,
+                            "calls": 284
+                        },
+                        {
+                            "key": "opening",
+                            "order": 6,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 136,
+                                    "triangles": 130187
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 149,
+                                    "triangles": 180892
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 101,
+                                "textures": 22
+                            },
+                            "error": 0,
+                            "submitMs": 14.400000005960464,
+                            "readbackMs": 3204,
+                            "faces": 311079,
+                            "calls": 285
+                        },
+                        {
+                            "key": "near",
+                            "order": 1,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 63,
+                                    "triangles": 95615
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 60,
+                                    "triangles": 112590
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 103,
+                                "textures": 24
+                            },
+                            "error": 0,
+                            "submitMs": 18.100000008940697,
+                            "readbackMs": 1789.4000000059605,
+                            "faces": 208205,
+                            "calls": 123
+                        },
+                        {
+                            "key": "near",
+                            "order": 2,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 56,
+                                    "triangles": 91696
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 56,
+                                    "triangles": 104911
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 103,
+                                "textures": 24
+                            },
+                            "error": 0,
+                            "submitMs": 5.9000000059604645,
+                            "readbackMs": 1538.2000000029802,
+                            "faces": 196607,
+                            "calls": 112
+                        },
+                        {
+                            "key": "near",
+                            "order": 3,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 63,
+                                    "triangles": 95615
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 60,
+                                    "triangles": 112590
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 103,
+                                "textures": 24
+                            },
+                            "error": 0,
+                            "submitMs": 8.599999994039536,
+                            "readbackMs": 1164.5,
+                            "faces": 208205,
+                            "calls": 123
+                        },
+                        {
+                            "key": "near",
+                            "order": 4,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 56,
+                                    "triangles": 91696
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 56,
+                                    "triangles": 104911
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 103,
+                                "textures": 24
+                            },
+                            "error": 0,
+                            "submitMs": 4.9000000059604645,
+                            "readbackMs": 2124.5,
+                            "faces": 196607,
+                            "calls": 112
+                        },
+                        {
+                            "key": "near",
+                            "order": 5,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 63,
+                                    "triangles": 95615
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 60,
+                                    "triangles": 112590
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 103,
+                                "textures": 24
+                            },
+                            "error": 0,
+                            "submitMs": 2.2999999970197678,
+                            "readbackMs": 2920.0999999940395,
+                            "faces": 208205,
+                            "calls": 123
+                        },
+                        {
+                            "key": "near",
+                            "order": 6,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 56,
+                                    "triangles": 91696
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 56,
+                                    "triangles": 104911
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 103,
+                                "textures": 24
+                            },
+                            "error": 0,
+                            "submitMs": 3.1000000089406967,
+                            "readbackMs": 2475.2000000029802,
+                            "faces": 196607,
+                            "calls": 112
+                        },
+                        {
+                            "key": "opposite",
+                            "order": 1,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 48,
+                                    "triangles": 74102
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 52,
+                                    "triangles": 105705
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 107,
+                                "textures": 26
+                            },
+                            "error": 0,
+                            "submitMs": 8.099999994039536,
+                            "readbackMs": 3692,
+                            "faces": 179807,
+                            "calls": 100
+                        },
+                        {
+                            "key": "opposite",
+                            "order": 2,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 50,
+                                    "triangles": 75158
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 53,
+                                    "triangles": 105707
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 107,
+                                "textures": 26
+                            },
+                            "error": 0,
+                            "submitMs": 13.200000002980232,
+                            "readbackMs": 3718.7999999970198,
+                            "faces": 180865,
+                            "calls": 103
+                        },
+                        {
+                            "key": "opposite",
+                            "order": 3,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 48,
+                                    "triangles": 74102
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 52,
+                                    "triangles": 105705
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 107,
+                                "textures": 26
+                            },
+                            "error": 0,
+                            "submitMs": 12,
+                            "readbackMs": 3499,
+                            "faces": 179807,
+                            "calls": 100
+                        },
+                        {
+                            "key": "opposite",
+                            "order": 4,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 50,
+                                    "triangles": 75158
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 53,
+                                    "triangles": 105707
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 107,
+                                "textures": 26
+                            },
+                            "error": 0,
+                            "submitMs": 12.899999991059303,
+                            "readbackMs": 3988.8999999910593,
+                            "faces": 180865,
+                            "calls": 103
+                        },
+                        {
+                            "key": "opposite",
+                            "order": 5,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 48,
+                                    "triangles": 74102
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 52,
+                                    "triangles": 105705
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 107,
+                                "textures": 26
+                            },
+                            "error": 0,
+                            "submitMs": 14.099999994039536,
+                            "readbackMs": 3176.9000000059605,
+                            "faces": 179807,
+                            "calls": 100
+                        },
+                        {
+                            "key": "opposite",
+                            "order": 6,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 50,
+                                    "triangles": 75158
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 53,
+                                    "triangles": 105707
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 107,
+                                "textures": 26
+                            },
+                            "error": 0,
+                            "submitMs": 2.3999999910593033,
+                            "readbackMs": 2002.8999999910593,
+                            "faces": 180865,
+                            "calls": 103
+                        },
+                        {
+                            "key": "far",
+                            "order": 1,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 88,
+                                    "triangles": 112570
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 88,
+                                    "triangles": 147572
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 107,
+                                "textures": 26
+                            },
+                            "error": 0,
+                            "submitMs": 5.399999991059303,
+                            "readbackMs": 4275.899999991059,
+                            "faces": 260142,
+                            "calls": 176
+                        },
+                        {
+                            "key": "far",
+                            "order": 2,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 84,
+                                    "triangles": 111562
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 85,
+                                    "triangles": 146566
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 107,
+                                "textures": 26
+                            },
+                            "error": 0,
+                            "submitMs": 4.799999997019768,
+                            "readbackMs": 3649.4000000059605,
+                            "faces": 258128,
+                            "calls": 169
+                        },
+                        {
+                            "key": "far",
+                            "order": 3,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 88,
+                                    "triangles": 112570
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 88,
+                                    "triangles": 147572
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 107,
+                                "textures": 26
+                            },
+                            "error": 0,
+                            "submitMs": 5.799999997019768,
+                            "readbackMs": 4803.0999999940395,
+                            "faces": 260142,
+                            "calls": 176
+                        },
+                        {
+                            "key": "far",
+                            "order": 4,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 84,
+                                    "triangles": 111562
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 85,
+                                    "triangles": 146566
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 107,
+                                "textures": 26
+                            },
+                            "error": 0,
+                            "submitMs": 6.699999988079071,
+                            "readbackMs": 2912.199999988079,
+                            "faces": 258128,
+                            "calls": 169
+                        },
+                        {
+                            "key": "far",
+                            "order": 5,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 88,
+                                    "triangles": 112570
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 88,
+                                    "triangles": 147572
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 107,
+                                "textures": 26
+                            },
+                            "error": 0,
+                            "submitMs": 45.70000000298023,
+                            "readbackMs": 2833.9000000059605,
+                            "faces": 260142,
+                            "calls": 176
+                        },
+                        {
+                            "key": "far",
+                            "order": 6,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 84,
+                                    "triangles": 111562
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 85,
+                                    "triangles": 146566
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 107,
+                                "textures": 26
+                            },
+                            "error": 0,
+                            "submitMs": 6.5999999940395355,
+                            "readbackMs": 3195.2000000029802,
+                            "faces": 258128,
+                            "calls": 169
+                        }
+                    ],
+                    "summaries": {
+                        "opening": {
+                            "submitMs": {
+                                "p50": 19.9,
+                                "p95": 98.9,
+                                "min": 10.099999994039536,
+                                "max": 98.8999999910593
+                            },
+                            "readbackMs": {
+                                "p50": 3599.7,
+                                "p95": 5368.4,
+                                "min": 3204,
+                                "max": 5368.399999991059
+                            },
+                            "calls": {
+                                "p50": 284,
+                                "p95": 285,
+                                "min": 284,
+                                "max": 285
+                            },
+                            "faces": {
+                                "p50": 311079,
+                                "p95": 313083,
+                                "min": 311079,
+                                "max": 313083
+                            }
+                        },
+                        "near": {
+                            "submitMs": {
+                                "p50": 4.9,
+                                "p95": 18.1,
+                                "min": 2.2999999970197678,
+                                "max": 18.100000008940697
+                            },
+                            "readbackMs": {
+                                "p50": 1789.4,
+                                "p95": 2920.1,
+                                "min": 1164.5,
+                                "max": 2920.0999999940395
+                            },
+                            "calls": {
+                                "p50": 112,
+                                "p95": 123,
+                                "min": 112,
+                                "max": 123
+                            },
+                            "faces": {
+                                "p50": 196607,
+                                "p95": 208205,
+                                "min": 196607,
+                                "max": 208205
+                            }
+                        },
+                        "opposite": {
+                            "submitMs": {
+                                "p50": 12,
+                                "p95": 14.1,
+                                "min": 2.3999999910593033,
+                                "max": 14.099999994039536
+                            },
+                            "readbackMs": {
+                                "p50": 3499,
+                                "p95": 3988.9,
+                                "min": 2002.8999999910593,
+                                "max": 3988.8999999910593
+                            },
+                            "calls": {
+                                "p50": 100,
+                                "p95": 103,
+                                "min": 100,
+                                "max": 103
+                            },
+                            "faces": {
+                                "p50": 179807,
+                                "p95": 180865,
+                                "min": 179807,
+                                "max": 180865
+                            }
+                        },
+                        "far": {
+                            "submitMs": {
+                                "p50": 5.8,
+                                "p95": 45.7,
+                                "min": 4.799999997019768,
+                                "max": 45.70000000298023
+                            },
+                            "readbackMs": {
+                                "p50": 3195.2,
+                                "p95": 4803.1,
+                                "min": 2833.9000000059605,
+                                "max": 4803.0999999940395
+                            },
+                            "calls": {
+                                "p50": 169,
+                                "p95": 176,
+                                "min": 169,
+                                "max": 176
+                            },
+                            "faces": {
+                                "p50": 258128,
+                                "p95": 260142,
+                                "min": 258128,
+                                "max": 260142
+                            }
+                        }
+                    },
+                    "released": {
+                        "programs": 0,
+                        "geometries": 0,
+                        "textures": 0
+                    }
+                },
+                {
+                    "id": "present",
+                    "size": "1120x740",
+                    "shots": [
+                        {
+                            "key": "opening",
+                            "order": 1,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 138,
+                                    "triangles": 133544
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 148,
+                                    "triangles": 182237
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 102,
+                                "textures": 22
+                            },
+                            "error": 0,
+                            "submitMs": 29.399999991059303,
+                            "readbackMs": 3418.199999988079,
+                            "faces": 315781,
+                            "calls": 286
+                        },
+                        {
+                            "key": "opening",
+                            "order": 2,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 137,
+                                    "triangles": 131536
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 150,
+                                    "triangles": 182241
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 102,
+                                "textures": 22
+                            },
+                            "error": 0,
+                            "submitMs": 30.799999997019768,
+                            "readbackMs": 3818.7999999970198,
+                            "faces": 313777,
+                            "calls": 287
+                        },
+                        {
+                            "key": "opening",
+                            "order": 3,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 138,
+                                    "triangles": 133544
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 148,
+                                    "triangles": 182237
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 102,
+                                "textures": 22
+                            },
+                            "error": 0,
+                            "submitMs": 9.899999991059303,
+                            "readbackMs": 4323.5,
+                            "faces": 315781,
+                            "calls": 286
+                        },
+                        {
+                            "key": "opening",
+                            "order": 4,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 137,
+                                    "triangles": 131536
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 150,
+                                    "triangles": 182241
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 102,
+                                "textures": 22
+                            },
+                            "error": 0,
+                            "submitMs": 15.5,
+                            "readbackMs": 4405.899999991059,
+                            "faces": 313777,
+                            "calls": 287
+                        },
+                        {
+                            "key": "opening",
+                            "order": 5,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 138,
+                                    "triangles": 133544
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 148,
+                                    "triangles": 182237
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 102,
+                                "textures": 22
+                            },
+                            "error": 0,
+                            "submitMs": 11.399999991059303,
+                            "readbackMs": 4870.70000000298,
+                            "faces": 315781,
+                            "calls": 286
+                        },
+                        {
+                            "key": "opening",
+                            "order": 6,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 137,
+                                    "triangles": 131536
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 150,
+                                    "triangles": 182241
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 102,
+                                "textures": 22
+                            },
+                            "error": 0,
+                            "submitMs": 5,
+                            "readbackMs": 4281.899999991059,
+                            "faces": 313777,
+                            "calls": 287
+                        },
+                        {
+                            "key": "near",
+                            "order": 1,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 64,
+                                    "triangles": 96964
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 61,
+                                    "triangles": 123506
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 105,
+                                "textures": 24
+                            },
+                            "error": 0,
+                            "submitMs": 3.0999999940395355,
+                            "readbackMs": 2587.2999999970198,
+                            "faces": 220470,
+                            "calls": 125
+                        },
+                        {
+                            "key": "near",
+                            "order": 2,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 57,
+                                    "triangles": 93045
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 57,
+                                    "triangles": 115827
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 105,
+                                "textures": 24
+                            },
+                            "error": 0,
+                            "submitMs": 2.2000000029802322,
+                            "readbackMs": 3065.4000000059605,
+                            "faces": 208872,
+                            "calls": 114
+                        },
+                        {
+                            "key": "near",
+                            "order": 3,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 64,
+                                    "triangles": 96964
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 61,
+                                    "triangles": 123506
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 105,
+                                "textures": 24
+                            },
+                            "error": 0,
+                            "submitMs": 6.5999999940395355,
+                            "readbackMs": 2119.2999999970198,
+                            "faces": 220470,
+                            "calls": 125
+                        },
+                        {
+                            "key": "near",
+                            "order": 4,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 57,
+                                    "triangles": 93045
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 57,
+                                    "triangles": 115827
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 105,
+                                "textures": 24
+                            },
+                            "error": 0,
+                            "submitMs": 2,
+                            "readbackMs": 1894,
+                            "faces": 208872,
+                            "calls": 114
+                        },
+                        {
+                            "key": "near",
+                            "order": 5,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 64,
+                                    "triangles": 96964
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 61,
+                                    "triangles": 123506
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 105,
+                                "textures": 24
+                            },
+                            "error": 0,
+                            "submitMs": 3.300000011920929,
+                            "readbackMs": 3302.300000011921,
+                            "faces": 220470,
+                            "calls": 125
+                        },
+                        {
+                            "key": "near",
+                            "order": 6,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 57,
+                                    "triangles": 93045
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 57,
+                                    "triangles": 115827
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 105,
+                                "textures": 24
+                            },
+                            "error": 0,
+                            "submitMs": 2.9000000059604645,
+                            "readbackMs": 3672.2999999970198,
+                            "faces": 208872,
+                            "calls": 114
+                        },
+                        {
+                            "key": "opposite",
+                            "order": 1,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 49,
+                                    "triangles": 75451
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 53,
+                                    "triangles": 116621
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 109,
+                                "textures": 26
+                            },
+                            "error": 0,
+                            "submitMs": 31.299999997019768,
+                            "readbackMs": 3175.4000000059605,
+                            "faces": 192072,
+                            "calls": 102
+                        },
+                        {
+                            "key": "opposite",
+                            "order": 2,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 51,
+                                    "triangles": 76507
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 54,
+                                    "triangles": 116623
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 109,
+                                "textures": 26
+                            },
+                            "error": 0,
+                            "submitMs": 8.700000002980232,
+                            "readbackMs": 3735.7999999970198,
+                            "faces": 193130,
+                            "calls": 105
+                        },
+                        {
+                            "key": "opposite",
+                            "order": 3,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 49,
+                                    "triangles": 75451
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 53,
+                                    "triangles": 116621
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 109,
+                                "textures": 26
+                            },
+                            "error": 0,
+                            "submitMs": 9.199999988079071,
+                            "readbackMs": 3138.199999988079,
+                            "faces": 192072,
+                            "calls": 102
+                        },
+                        {
+                            "key": "opposite",
+                            "order": 4,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 51,
+                                    "triangles": 76507
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 54,
+                                    "triangles": 116623
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 109,
+                                "textures": 26
+                            },
+                            "error": 0,
+                            "submitMs": 9.200000002980232,
+                            "readbackMs": 2886.4000000059605,
+                            "faces": 193130,
+                            "calls": 105
+                        },
+                        {
+                            "key": "opposite",
+                            "order": 5,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 49,
+                                    "triangles": 75451
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 53,
+                                    "triangles": 116621
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 109,
+                                "textures": 26
+                            },
+                            "error": 0,
+                            "submitMs": 11.400000005960464,
+                            "readbackMs": 2905,
+                            "faces": 192072,
+                            "calls": 102
+                        },
+                        {
+                            "key": "opposite",
+                            "order": 6,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 51,
+                                    "triangles": 76507
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 54,
+                                    "triangles": 116623
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 109,
+                                "textures": 26
+                            },
+                            "error": 0,
+                            "submitMs": 10.900000005960464,
+                            "readbackMs": 2200.7000000029802,
+                            "faces": 193130,
+                            "calls": 105
+                        },
+                        {
+                            "key": "far",
+                            "order": 1,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 89,
+                                    "triangles": 113919
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 89,
+                                    "triangles": 148921
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 109,
+                                "textures": 26
+                            },
+                            "error": 0,
+                            "submitMs": 16.200000002980232,
+                            "readbackMs": 3885,
+                            "faces": 262840,
+                            "calls": 178
+                        },
+                        {
+                            "key": "far",
+                            "order": 2,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 85,
+                                    "triangles": 112911
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 86,
+                                    "triangles": 147915
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 109,
+                                "textures": 26
+                            },
+                            "error": 0,
+                            "submitMs": 2.5,
+                            "readbackMs": 2444.9000000059605,
+                            "faces": 260826,
+                            "calls": 171
+                        },
+                        {
+                            "key": "far",
+                            "order": 3,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 89,
+                                    "triangles": 113919
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 89,
+                                    "triangles": 148921
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 109,
+                                "textures": 26
+                            },
+                            "error": 0,
+                            "submitMs": 2.3999999910593033,
+                            "readbackMs": 3324.199999988079,
+                            "faces": 262840,
+                            "calls": 178
+                        },
+                        {
+                            "key": "far",
+                            "order": 4,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 85,
+                                    "triangles": 112911
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 86,
+                                    "triangles": 147915
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 109,
+                                "textures": 26
+                            },
+                            "error": 0,
+                            "submitMs": 4.799999997019768,
+                            "readbackMs": 2868.4000000059605,
+                            "faces": 260826,
+                            "calls": 171
+                        },
+                        {
+                            "key": "far",
+                            "order": 5,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 89,
+                                    "triangles": 113919
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 89,
+                                    "triangles": 148921
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 109,
+                                "textures": 26
+                            },
+                            "error": 0,
+                            "submitMs": 7.899999991059303,
+                            "readbackMs": 2507.3999999910593,
+                            "faces": 262840,
+                            "calls": 178
+                        },
+                        {
+                            "key": "far",
+                            "order": 6,
+                            "buffer": [
+                                1120,
+                                740
+                            ],
+                            "items": [
+                                {
+                                    "mirror": true,
+                                    "calls": 85,
+                                    "triangles": 112911
+                                },
+                                {
+                                    "mirror": false,
+                                    "calls": 86,
+                                    "triangles": 147915
+                                }
+                            ],
+                            "live": {
+                                "programs": 15,
+                                "geometries": 109,
+                                "textures": 26
+                            },
+                            "error": 0,
+                            "submitMs": 5.699999988079071,
+                            "readbackMs": 3029.2999999970198,
+                            "faces": 260826,
+                            "calls": 171
+                        }
+                    ],
+                    "summaries": {
+                        "opening": {
+                            "submitMs": {
+                                "p50": 11.4,
+                                "p95": 30.8,
+                                "min": 5,
+                                "max": 30.799999997019768
+                            },
+                            "readbackMs": {
+                                "p50": 4281.9,
+                                "p95": 4870.7,
+                                "min": 3418.199999988079,
+                                "max": 4870.70000000298
+                            },
+                            "calls": {
+                                "p50": 286,
+                                "p95": 287,
+                                "min": 286,
+                                "max": 287
+                            },
+                            "faces": {
+                                "p50": 313777,
+                                "p95": 315781,
+                                "min": 313777,
+                                "max": 315781
+                            }
+                        },
+                        "near": {
+                            "submitMs": {
+                                "p50": 2.9,
+                                "p95": 6.6,
+                                "min": 2,
+                                "max": 6.5999999940395355
+                            },
+                            "readbackMs": {
+                                "p50": 2587.3,
+                                "p95": 3672.3,
+                                "min": 1894,
+                                "max": 3672.2999999970198
+                            },
+                            "calls": {
+                                "p50": 114,
+                                "p95": 125,
+                                "min": 114,
+                                "max": 125
+                            },
+                            "faces": {
+                                "p50": 208872,
+                                "p95": 220470,
+                                "min": 208872,
+                                "max": 220470
+                            }
+                        },
+                        "opposite": {
+                            "submitMs": {
+                                "p50": 9.2,
+                                "p95": 31.3,
+                                "min": 8.700000002980232,
+                                "max": 31.299999997019768
+                            },
+                            "readbackMs": {
+                                "p50": 2905,
+                                "p95": 3735.8,
+                                "min": 2200.7000000029802,
+                                "max": 3735.7999999970198
+                            },
+                            "calls": {
+                                "p50": 102,
+                                "p95": 105,
+                                "min": 102,
+                                "max": 105
+                            },
+                            "faces": {
+                                "p50": 192072,
+                                "p95": 193130,
+                                "min": 192072,
+                                "max": 193130
+                            }
+                        },
+                        "far": {
+                            "submitMs": {
+                                "p50": 4.8,
+                                "p95": 16.2,
+                                "min": 2.3999999910593033,
+                                "max": 16.200000002980232
+                            },
+                            "readbackMs": {
+                                "p50": 2868.4,
+                                "p95": 3885,
+                                "min": 2444.9000000059605,
+                                "max": 3885
+                            },
+                            "calls": {
+                                "p50": 171,
+                                "p95": 178,
+                                "min": 171,
+                                "max": 178
+                            },
+                            "faces": {
+                                "p50": 260826,
+                                "p95": 262840,
+                                "min": 260826,
+                                "max": 262840
+                            }
+                        }
+                    },
+                    "released": {
+                        "programs": 0,
+                        "geometries": 0,
+                        "textures": 0
+                    }
+                }
+            ]
+        }
+    }
+}

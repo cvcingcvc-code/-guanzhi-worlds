@@ -6,6 +6,7 @@ import {
 import {counterLight} from './counter-light'
 import {teaKeeper} from './tea-keeper'
 import {egret} from './egret'
+import {punt} from './punt'
 import type {listeningLens} from './echo-lens'
 import type {setOut} from './rice-table'
 import type {Placement} from './rice-place'
@@ -196,6 +197,9 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
     const wader=river?egret(sun.surface):undefined
     delete canvas.dataset.egret
     if(wader)stage.add(wader.group)
+    const worker=river?punt(sun.surface):undefined
+    delete canvas.dataset.punt
+    if(worker)stage.add(worker.group)
     const port=new Vector3(),starboard=new Vector3()
     const guide=trail(land)
     stage.add(char.root,flakes,guide.strip)
@@ -218,6 +222,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       const quick=low&&wasMoving&&!capture
       sun.pass(mirror?quality!=='fine'&&!capture?1:0:quick?2:0)
       kit.focus(eye,range,mirror)
+      worker?.focus(eye,range,mirror)
       const origin=winter?model.position:boat.position
       const far=eye.position.distanceToSquared(origin)>(winter?12*12:5*5)
       if(simplified&&(mirror&&quality!=='fine'&&!capture||quick&&far)){
@@ -504,6 +509,11 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
         wader.show(camera,v||w,!!v,0,reduced.matches)
         const label=wader.bird.flying?'air':wader.bird.post?'east':'west'
         if(canvas.dataset.egret!==label)canvas.dataset.egret=label
+      }
+      if(worker&&river){
+        const label=worker.update(time,v||w,!visit&&!v,reduced.matches,dt)
+        if(canvas.dataset.punt!==label)canvas.dataset.punt=label
+        worker.wake(river.puntAt,river.boatmanWake)
       }
       sun.traces?.update(w,resident.actor,dt,reduced.matches)
       u.clock.value=time
@@ -841,7 +851,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       if(farewell||settling||keeper?.serving||wader&&(wader.bird.flying||canvas.dataset.egret==='air'))return true
       if(!restored&&ratio<1)return elapsed>50
       if(reduced.matches)return false
-      return pace.ready(ms)&&elapsed>(low?124:50)
+      return (worker?.answering()||pace.ready(ms))&&elapsed>(low?124:50)
     }
     return {contact:sun.traces?.contact,setQuality,setHour,keeper,dolly,draw,soundView,mealView,mealPicture,ringView,
       ringPoint:()=>project(doorHinge,doorHinge.y-.085),busy,resume,resident,egret:wader?.bird,

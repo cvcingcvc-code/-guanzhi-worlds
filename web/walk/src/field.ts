@@ -1,5 +1,6 @@
 import {DataTexture,LinearFilter,RGBAFormat} from 'three'
 import {type Glow} from './kit'
+import {berth} from './punt-stroke'
 import {type Land,props,floor} from './places'
 
 /**
@@ -53,6 +54,12 @@ export function illumination(land:Land){
           if(Math.abs(i)>4.1)patch(i,-8,1.51,.76,0,.35)
         }
       }
+    }
+    if(land==='river'){
+      // Soft bounce from the lamp. Its pool includes the short stroke
+      // at this mooring, so no extra light pass or field upload is needed.
+      patch(berth.x+.115,berth.z+1.39,1.65,2.78,1,.609,1.63)
+      patch(berth.x+.175,berth.z+1.09,1.63,2.89,2,.483,1.83)
     }
     for(const l of lamps){
       const [x,y,z]=l.position,r=Math.max(1.3,l.scale*1.47)

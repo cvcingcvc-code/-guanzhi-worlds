@@ -463,3 +463,9 @@
 | 自己写 | [放大后空提交](../evidence/walk/173-errors.jpg) | [继续书写](../evidence/walk/173-correct.jpg)去掉错误。三维[赏景](../evidence/walk/173-real.jpg)与[填写](../evidence/walk/173-end.jpg) |
 
 来宾选择和借景说明同排，简化重复叙述。为句子和典籍留空间。标准竖屏有足够高度时，展开说明只滚动原文区。键盘占高或字号放大后，按剩余可读高度改为连着读，控制区仍然独立。可用键盘聚焦滚动区域。正文滚动在短屏上仍然必要。
+
+### 第 177 轮 · 桥洞里的人会看向你
+
+[旧东岸](../evidence/walk/177-before.jpg)只有柳枝和倒影。沿相同视线[向河中看](../evidence/walk/177-after.jpg)，先见篾筐、鱼篓与湿竹篙，再看见船夫。手机从浣纱埠切到「第一人称」，朝桥下转头，向河边走几步。船夫撑完这一篙，双手握住竹节，[回头看你](../evidence/walk/177-watch.jpg)。走开他继续干活。减少动态时[停在一帧](../evidence/walk/177-quiet.jpg)，不需要等角色转身才能[读漂母的故事](../evidence/walk/177-story.jpg)。船夫是本游境原创人物，不能用作秦汉服饰、船制或淮阴地貌的依据。
+
+[桥上](../evidence/walk/177-bridge.jpg) · [平视](../evidence/walk/177-meet.jpg) · [第三人称](../evidence/walk/177-third.jpg) · [晨](../evidence/walk/177-dawn.jpg) · [夜](../evidence/walk/177-night.jpg) · [靠岸](../evidence/walk/177-close.jpg)。船沿水面起伏，篙梢沾水处才起波。头部和脊背各有转角限制。两臂从篙上的握点反求肘部，驻足时篙脚不随船身漂移。最初帽沿与篙相交约 6.94 厘米，改握姿后仅余 1.11 厘米，最终净距 1.97 厘米。初版游船扫过距离过近，调整泊位后再验。

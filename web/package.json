@@ -164,6 +164,8 @@
     "water-edge:walk": "node walk/tests/water-edge.mjs",
     "water-footprint:walk": "node walk/tests/water-footprint.mjs",
     "egret:walk": "node walk/tests/egret.mjs",
+    "punt:walk": "node walk/tests/punt.mjs && node walk/tests/punt-view.mjs && node walk/tests/punt-game.mjs",
+    "punt-cost:walk": "node walk/tests/punt-cost.mjs",
     "banks:walk": "node walk/tests/banks.mjs",
     "hold-time:walk": "node walk/tests/hold-time.mjs",
     "flyover:walk": "node walk/tests/flyover.mjs",

@@ -1,6 +1,6 @@
 import {
   Box3,Frustum,DataTexture,DoubleSide,LinearFilter,LinearMipmapLinearFilter,Matrix4,Mesh,MeshDepthMaterial,OrthographicCamera,
-  PlaneGeometry,RepeatWrapping,RGBAFormat,Scene,ShaderMaterial,SphereGeometry,Vector3,Vector4,DepthTexture,WebGLRenderTarget,
+  PlaneGeometry,RepeatWrapping,RGBAFormat,Scene,ShaderMaterial,SphereGeometry,Vector2,Vector3,Vector4,DepthTexture,WebGLRenderTarget,
   type WebGLRenderer,PerspectiveCamera,NoBlending,BackSide,LessEqualCompare
 } from 'three'
 import {WaterFootprint,waterWidth} from './reflected-banks'
@@ -569,6 +569,8 @@ void main(){
 }`
 const waterFrag=shared+`
 uniform sampler2D river;
+uniform vec4 boatmanWake;
+uniform vec2 puntAt;
 uniform float stroke;
 uniform mat4 mirror;
 void main(){
@@ -608,6 +610,20 @@ void main(){
     ripple+=rowing*(vec2(.013*sign(hull.x),-.021*way)*rings+.042*at*blade);
     wakes=rowing*(froth*.68+max(0.,rings)*.42+max(0.,blade)*.79);
   }
+  // Follow the second hull and the actual point where the bamboo
+  // crosses the water. Keep the extra wave math local to this mooring.
+  vec2 punt=st-puntAt;
+  float contact=0.;
+  if(abs(punt.x)<1.74 && abs(punt.y)<2.58){
+    float edge=abs(punt.x)+.044*punt.y*punt.y;
+    contact=(1.-smoothstep(.411,.83,edge))*(1.-smoothstep(1.59,2.121,abs(punt.y)));
+    vec2 off=st-boatmanWake.xy;
+    float r=length(off);
+    float strength=(1.-smoothstep(.08,.75,r))*boatmanWake.z;
+    float pulse=sin(37.*r-boatmanWake.w)*strength;
+    ripple+=.144*off*pulse;
+    wakes+=.39*max(0.,pulse);
+  }
   vec2 uv=clamp(pos+ripple*clamp(13./d,.32,1.),.003,.997);
   vec3 ref=texture2D(river,uv).rgb;
   // Previous-camera projection can extend beyond the source during a fast turn.
@@ -630,7 +646,7 @@ void main(){
   // with both the view direction and the water, including from the bank.
   float along=abs(hull.y+.69);
   float wetHull=1.-smoothstep(.442,.927,abs(hull.x)+.049*along*along);
-  c*=1.-.42*wetHull;
+  c*=1.-.42*max(wetHull,contact);
   if(night>.01){
     vec3 moon=normalize(vec3(-.044,.319,-1.));
     vec3 sight=reflect(-v,rippleNormal);
@@ -650,9 +666,10 @@ export function stream(uniforms:ReturnType<typeof lighting>['uniforms'],small:bo
   const frustum=new Frustum(),clip=new Matrix4(),surface=new WaterFootprint()
   const camera=new PerspectiveCamera()
   const mirror=new Matrix4(),aim=new Vector3()
+  const boatmanWake=new Vector4(),puntAt=new Vector2(0,70)
   const mesh=new Mesh(new PlaneGeometry(waterWidth,72),new ShaderMaterial({
     vertexShader:waterVertex,fragmentShader:waterFrag,
-    uniforms:{...uniforms,river:{value:rt.texture},mirror:{value:mirror}}
+    uniforms:{...uniforms,river:{value:rt.texture},mirror:{value:mirror},boatmanWake:{value:boatmanWake},puntAt:{value:puntAt}}
   }))
   mesh.rotation.x=-Math.PI/2
   function draw(renderer:WebGLRenderer,scene:Scene,eye:PerspectiveCamera,before?:(view:PerspectiveCamera)=>void,economy=false){
@@ -671,5 +688,5 @@ export function stream(uniforms:ReturnType<typeof lighting>['uniforms'],small:bo
     finally{renderer.setRenderTarget(null);mesh.visible=true}
     return true
   }
-  return {mesh,draw,dispose(){rt.dispose()}}
+  return {mesh,draw,boatmanWake,puntAt,dispose(){rt.dispose()}}
 }

@@ -549,3 +549,9 @@ REFERENCE=.artifacts/before-grain.ts TRIALS=12 npm run grain:walk
 4. 原 `banks:walk` 两次通过。慢推后距桩 0.75 和 0.65 米，白鹭还在，快步上前才离桩。[改前](../evidence/walk/176-before.jpg) · [改后](../evidence/walk/176-after.jpg) · [地图前](../evidence/walk/176-prior.jpg) · [地图后](../evidence/walk/176-now.jpg) · [起飞](../evidence/walk/176-flight.jpg) · [宽屏](../evidence/walk/176-desk.jpg)。
 
 新用例 `npm run hold-time:walk`，另跑 `PLAY=map npm run hold-time:walk`。起初用无碰撞直线低估贴岸后的耗时，改为同时核坐标误差和净位移，保留原容差。补传测试场景参数。隐藏时应用已清定时器，用单独的探针确认回调确被暂停。两种模式各七项通过。568 × 320 诊断面板与转向取样恢复，软件并发下两个世界各仅 2 个连续间隔，不能用作真机性能报告。
+
+### 第 177 轮 · 岸边回应的代价
+
+[姿态、交互、舟行与成对回读](../evidence/walk/177-mooring.json) · [倒影与覆盖量](../evidence/walk/177-banks.json)。从 `web` 在游戏构建后运行 `npm run punt:walk`，另用 `FROM=/旧工作树/web/walk/src SIZES='390x844 1120x740' SAMPLES=6 npm run punt-cost:walk`。本轮旧树为 `97e72c6`。两档 10,916 / 1,349 三角形，按需生成，镜中用远景。两档合计 10,860 姿态，握点误差小于 10⁻¹⁴ 米，船舷净空至少 8.75 厘米。以原舟和橹外包范围扫 25,119 种行驶、转向和漂移组合，最小 30.37 厘米，计入采样间旋转的保守下界 23.71 厘米。波动与镜头另测。减少动态 36 次重画中船夫保持原姿态。
+
+近岸主景与倒影合计最多增加两次提交、12,265 个三角形，程序与纹理数无新增，释放后计数归零。共享的四核软件渲染环境强制回读，近景手机模拟 747.9 → 1,104.4 ms，桌面模拟 1,789.4 → 2,587.3 ms。近处成本上升，不能当作真机帧时或声称流畅。后续分离顶点上传、片元与队列耗时。44 组倒影替换及 22 组裁切同帧等价，7 次跳过空反射。

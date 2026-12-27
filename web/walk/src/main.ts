@@ -1913,7 +1913,15 @@ window.addEventListener('resize',()=>{
   needsDraw=true
   if(knownDialog==='chat'&&!document.hidden)paintTalk()
 })
-reduced.addEventListener('change',()=>{if(reduced.matches)settlePassage();needsDraw=true})
+let lastMotionPreference=reduced.matches
+function syncMotionPreference(){
+  const next=reduced.matches
+  if(next===lastMotionPreference)return
+  lastMotionPreference=next
+  if(next)settlePassage()
+  needsDraw=true
+}
+reduced.addEventListener('change',syncMotionPreference)
 window.addEventListener('pagehide',()=>{rememberBoat();persist(true);input.reset()})
 function otherTab(){
   if(rehearsal)return
@@ -2014,6 +2022,9 @@ function loop(){
     if(knownDialog==='chat'&&sheet.open)talkFrame()
     return
   }
+  // Some embedded browsers update matches without dispatching change.
+  // A quiet scene otherwise never paints the new motion preference.
+  syncMotionPreference()
   if(encounter){tryChat();if(!enabled())return}
   if(taleOnArrival){arrivedForReading();if(!enabled())return}
   const ms=performance.now(),moving=step(ms)

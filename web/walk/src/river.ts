@@ -1,3 +1,4 @@
+import {guardPunt} from './punt-stroke'
 import {roosts} from './egret-path'
 import {archRing,bridgeHalfWidth,deckStone,pierced} from './arch'
 import {Kit,roof,stone,copper,wood,plaster,wet,tint} from './kit'
@@ -177,6 +178,7 @@ function bankside(k:Kit,side:number){
   }
 }
 export function riverStage(k:Kit){
+  guardPunt(k)
   // Keep the space below the water clear for the reflected camera.
   k.slab(-12,bank-.012,3.4,5.8,6.1,0x966c42,wood)
   for(let i=0;i<13;i++)k.slab(-12.336,bank+.008,3.4+.443*(i-6),4.51,.433,tint(0x906042,.83+.26*k.random()),wood)
