@@ -1,8 +1,9 @@
 import {
-  CanvasTexture,CylinderGeometry,DoubleSide,Group,IcosahedronGeometry,InstancedMesh,LatheGeometry,
-  Mesh,MeshBasicMaterial,MeshPhysicalMaterial,MeshStandardMaterial,Object3D,SRGBColorSpace,TorusGeometry,
+  CanvasTexture,CylinderGeometry,Group,IcosahedronGeometry,InstancedMesh,LatheGeometry,
+  Mesh,MeshBasicMaterial,Object3D,SRGBColorSpace,TorusGeometry,
   Vector2,Vector3,type Material,type PerspectiveCamera
 } from 'three'
+import {wareLight} from './ware-light'
 import {clamp,TAU} from './places'
 import {seeded} from './kit'
 import {foam,portion,ready,type Seat,type TableFrame} from './tea-table'
@@ -14,7 +15,7 @@ type Profile=[number,number][]
 const glazes=['#67ac96','#e9dfbe','#2d5c73']
 const stripe=['#133f41','#75452d','#78babc']
 const gold=0xf5c978
-const finish=(color:number,roughness=.38,metalness=.14)=>new MeshStandardMaterial({color,roughness,metalness,side:DoubleSide})
+const finish=wareLight
 const place=(g:Group,shape:LatheGeometry|TorusGeometry|CylinderGeometry,m:Material,x=0,y=0,z=0)=>{
   const mesh=new Mesh(shape,m);mesh.position.set(x,y,z);g.add(mesh)
   return mesh
@@ -29,7 +30,7 @@ const rim=(g:Group,m:Material,y:number,r:number,w:number)=>{
 function wood(){
   const page=document.createElement('canvas')
   page.width=512;page.height=192
-  const ctx=page.getContext('2d')!,rng=seeded(904)
+  const ctx=page.getContext('2d',{willReadFrequently:true})!,rng=seeded(904)
   const shade=ctx.createRadialGradient(256,96,37,256,96,278)
   shade.addColorStop(0,'#6c3120');shade.addColorStop(1,'#421f17')
   ctx.fillStyle=shade
@@ -46,11 +47,11 @@ function wood(){
     ctx.stroke()
   }
   const map=new CanvasTexture(page);map.colorSpace=SRGBColorSpace
-  return new MeshStandardMaterial({map,roughness:.78,metalness:.05})
+  return wareLight(map,.78,.05)
 }
 function porcelain(i:number){
   const page=document.createElement('canvas')
-  const ctx=page.getContext('2d')!
+  const ctx=page.getContext('2d',{willReadFrequently:true})!
   page.width=512;page.height=256
   ctx.fillStyle=glazes[i];ctx.fillRect(0,0,512,256)
   const rng=seeded(409+i)
@@ -76,7 +77,7 @@ function porcelain(i:number){
     ctx.beginPath();ctx.arc(x,164,3.5,0,TAU);ctx.fill()
   }
   const map=new CanvasTexture(page);map.colorSpace=SRGBColorSpace
-  return new MeshStandardMaterial({map,side:DoubleSide,roughness:.29,metalness:.09})
+  return wareLight(map,.29,.09)
 }
 function flecks(parent:Group,m:Material,seed:number){
   // Up to six separate patches of froth. Each one includes irregular
@@ -104,9 +105,13 @@ function flecks(parent:Group,m:Material,seed:number){
 function tea(parent:Group,seed:number,m:Material){
   const page=document.createElement('canvas')
   page.width=page.height=256
-  const ctx=page.getContext('2d')!
+  const ctx=page.getContext('2d',{willReadFrequently:true})!
   const map=new CanvasTexture(page);map.colorSpace=SRGBColorSpace
-  place(parent,new CylinderGeometry(1,1,.006,56),new MeshPhysicalMaterial({map,roughness:.269,metalness:0,specularIntensity:.117,ior:1.333}))
+  // Keep the liquid's former IOR and subdued grazing reflection. A full
+  // white specular rim can otherwise hide the foam on a lifted cup.
+  const ior=1.333,strength=.117
+  const f0=strength*((ior-1)/(ior+1))**2
+  place(parent,new CylinderGeometry(1,1,.006,56),wareLight(map,.269,0,f0,strength))
   const highlights=flecks(parent,m,seed)
   let units=-1
   return (amount:number)=>{

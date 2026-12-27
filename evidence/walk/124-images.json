@@ -1,0 +1,213 @@
+{
+  "images": {
+    "empty": {
+      "trial": {
+        "pixels": 99360,
+        "mae": 1.0556,
+        "over8": 1544,
+        "over32": 523,
+        "peak": 85
+      },
+      "final": {
+        "pixels": 99360,
+        "mae": 0.6486,
+        "over8": 751,
+        "over32": 4,
+        "peak": 48
+      }
+    },
+    "even": {
+      "trial": {
+        "pixels": 99360,
+        "mae": 0.999,
+        "over8": 3183,
+        "over32": 8,
+        "peak": 48
+      },
+      "final": {
+        "pixels": 99360,
+        "mae": 0.5427,
+        "over8": 922,
+        "over32": 9,
+        "peak": 48
+      }
+    },
+    "first": {
+      "trial": {
+        "pixels": 99360,
+        "mae": 0.8068,
+        "over8": 795,
+        "over32": 2,
+        "peak": 38
+      },
+      "final": {
+        "pixels": 99360,
+        "mae": 0.6229,
+        "over8": 827,
+        "over32": 2,
+        "peak": 40
+      }
+    },
+    "froth": {
+      "trial": {
+        "pixels": 99360,
+        "mae": 0.0,
+        "over8": 0,
+        "over32": 0,
+        "peak": 0
+      },
+      "final": {
+        "pixels": 99360,
+        "mae": 0.0,
+        "over8": 0,
+        "over32": 0,
+        "peak": 0
+      }
+    },
+    "guest": {
+      "trial": {
+        "pixels": 99360,
+        "mae": 1.8413,
+        "over8": 5162,
+        "over32": 1872,
+        "peak": 84
+      },
+      "final": {
+        "pixels": 99360,
+        "mae": 0.586,
+        "over8": 1148,
+        "over32": 13,
+        "peak": 84
+      }
+    },
+    "half": {
+      "trial": {
+        "pixels": 99360,
+        "mae": 0.9966,
+        "over8": 2517,
+        "over32": 14,
+        "peak": 46
+      },
+      "final": {
+        "pixels": 99360,
+        "mae": 0.5873,
+        "over8": 872,
+        "over32": 14,
+        "peak": 48
+      }
+    },
+    "left-1280x800": {
+      "trial": {
+        "pixels": 172200,
+        "mae": 2.6658,
+        "over8": 11046,
+        "over32": 5276,
+        "peak": 100
+      },
+      "final": {
+        "pixels": 172200,
+        "mae": 0.653,
+        "over8": 2431,
+        "over32": 14,
+        "peak": 42
+      }
+    },
+    "left-360x740": {
+      "trial": {
+        "pixels": 72332,
+        "mae": 2.6816,
+        "over8": 4647,
+        "over32": 2252,
+        "peak": 99
+      },
+      "final": {
+        "pixels": 72332,
+        "mae": 0.6499,
+        "over8": 891,
+        "over32": 7,
+        "peak": 44
+      }
+    },
+    "left-844x390": {
+      "trial": {
+        "pixels": 80220,
+        "mae": 2.3231,
+        "over8": 4425,
+        "over32": 2173,
+        "peak": 100
+      },
+      "final": {
+        "pixels": 80220,
+        "mae": 0.5612,
+        "over8": 807,
+        "over32": 9,
+        "peak": 46
+      }
+    },
+    "read-1280x800": {
+      "trial": {
+        "pixels": 172200,
+        "mae": 1.0447,
+        "over8": 5624,
+        "over32": 14,
+        "peak": 49
+      },
+      "final": {
+        "pixels": 172200,
+        "mae": 0.5985,
+        "over8": 2065,
+        "over32": 14,
+        "peak": 49
+      }
+    },
+    "read-360x740": {
+      "trial": {
+        "pixels": 72332,
+        "mae": 1.0483,
+        "over8": 2226,
+        "over32": 5,
+        "peak": 42
+      },
+      "final": {
+        "pixels": 72332,
+        "mae": 0.5992,
+        "over8": 738,
+        "over32": 5,
+        "peak": 42
+      }
+    },
+    "read-844x390": {
+      "trial": {
+        "pixels": 80220,
+        "mae": 0.9072,
+        "over8": 2077,
+        "over32": 9,
+        "peak": 47
+      },
+      "final": {
+        "pixels": 80220,
+        "mae": 0.519,
+        "over8": 650,
+        "over32": 10,
+        "peak": 46
+      }
+    },
+    "uneven": {
+      "trial": {
+        "pixels": 99360,
+        "mae": 0.9991,
+        "over8": 3213,
+        "over32": 8,
+        "peak": 43
+      },
+      "final": {
+        "pixels": 99360,
+        "mae": 0.5393,
+        "over8": 909,
+        "over32": 9,
+        "peak": 43
+      }
+    }
+  },
+  "unit": "sRGB code values, 8 bits per channel; clip to .artifact via Playwright; MAE on all channels, over8 every pixel with at least one absolute channel delta > 8; original PNG before lossy publication. 390x844 for named steps unless dimensions appended after name."
+}

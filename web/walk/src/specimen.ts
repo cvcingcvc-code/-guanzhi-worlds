@@ -330,6 +330,8 @@ function release(scene:Scene){
   })
   for(const m of materials){
     if('map' in m&&m.map instanceof Texture)textures.add(m.map)
+    if(m instanceof ShaderMaterial)for(const u of Object.values(m.uniforms))
+      if(u.value instanceof Texture)textures.add(u.value)
     m.dispose()
   }
   for(const tex of textures)tex.dispose()

@@ -1,6 +1,6 @@
 # 观止·山河 · V3.0 接续点
 
-**2026-12-27 · 问境 · 观止山河**　[验收 40 项](docs/acceptance.md) · [性能与实机操作](docs/performance.md) · [改进与证据](docs/walk-iterations.md)。第 123 轮[个人茶记](docs/decisions.md)与[现场选盏](docs/art-direction.md)联动，继续查首次绘制。 [当前待办](docs/backlog.md)。个人试玩第 10 次交付来自 `9623487`，已核对版本与仅本人权限。后续开发另记。竞赛与商业试点在同一游戏分支继续，原作与独立问境站不动。
+**2026-12-27 · 问境 · 观止山河**　[验收 40 项](docs/acceptance.md) · [性能与实机操作](docs/performance.md) · [改进与证据](docs/walk-iterations.md)。第 124 轮[分盏首绘](docs/performance.md)完成交叉复测，对照[器物高光](docs/art-direction.md)。 [当前待办](docs/backlog.md)。个人试玩第 10 次交付来自 `9623487`，已核对版本与仅本人权限。后续开发另记。竞赛与商业试点在同一游戏分支继续，原作与独立问境站不动。
 
 **2026-12-23 · 行记长期优化**　[33–37 漫游、人物、建筑、遮挡与光景](docs/walk-iterations.md)已完成本组五轮复核。第 38 至 40 轮已复核江南天气、斜枝避让、船上按钮、十处双角度观物和书案展读。
 

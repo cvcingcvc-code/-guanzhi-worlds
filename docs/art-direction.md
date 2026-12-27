@@ -69,3 +69,13 @@
 [原来统一的青盏](../evidence/walk/121-zoom.jpg)变成玩家刚才选中的一盏。[家人](../evidence/walk/123-cup0.jpg) / [过客](../evidence/walk/123-cup1.jpg) / [自己](../evidence/walk/123-cup2.jpg)分别对应青、白、蓝三种釉色。三处为 390×844 同机位近看，操作员统一分成 5、2、5 份汤花。高精度网格的泡沫按首盏的份数疏密排列。颜色并非古代礼制含义，远景只保留釉色和汤面。用同一网格中的材质颜色和现有骨架承接选择，不为每个客人再建一个人物。
 
 选择页的[原底栏](../evidence/walk/122-guest.jpg)与[现底栏](../evidence/walk/123-offer.jpg)。进入奉茶、保存和返回锅边是分开的三个操作。[手机茶记](../evidence/walk/123-phone.jpg)可展开看六勺顺序，[桌面回读](../evidence/walk/123-desk.jpg)同时给出人物选择、原典和当代问题。
+
+## 第 124 轮　提起茶盏也能看清一圈浮沫
+
+|同机位 · 家人先接茶，1280 × 800|改动|
+|---|---|
+|[原有材质](../evidence/walk/124-original.jpg)|盏中光点与茶色相间，茶汤仍能看清|
+|[快速初稿](../evidence/walk/124-highlight.jpg)|斜对灯光时液面中上部发白，吞掉细泡|
+|[恢复液面反射强度](../evidence/walk/124-corrected.jpg)|保留釉面反光、木纹和泡沫，降低液面掠射反光|
+
+在 web 目录对三种独立构建运行 `PLATE=1 SIZES="1280x800 844x390 360x740" npm run share-tea:walk`。以未再压缩的器物区 PNG 对读，各状态和尺寸共 [13 组](../evidence/walk/124-images.json)。上图初稿相对旧版每通道平均绝对差为 2.666 / 255，校正后 0.653。任一通道相差超过 32 的像素由 5276 减至 14。仍有纹理抗锯齿与光照差异，不要求像素完全一致。另查[空盏](../evidence/walk/124-open.jpg)、[过客](../evidence/walk/124-guest.jpg)、[窄横屏](../evidence/walk/124-low.jpg)，动态下复走倒茶、收勺和奉茶。

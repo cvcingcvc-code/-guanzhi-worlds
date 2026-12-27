@@ -47,6 +47,10 @@ async function inspect(key,settle=motion?980:115){
   logs.push({key,...r})
   console.log(key,r)
   await shot(key)
+  if(process.env.PLATE==='1'&&!map&&!motion&&!loss){
+    const clip=await l('.artifact').boundingBox()
+    await page.screenshot({path:out+'/'+key+'.png',clip})
+  }
 }
 async function gesture(finish=false){
   const box=await l('.artifact').boundingBox()
