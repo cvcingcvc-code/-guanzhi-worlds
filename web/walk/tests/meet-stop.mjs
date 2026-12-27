@@ -31,7 +31,7 @@ const states=async(label='')=>{
     return {
       now:Math.round(performance.now()),visible:!upper.hidden,
       route:upper.textContent.trim(),distance:upper.hidden?null:parseInt(upper.querySelector('strong')?.textContent)||null,
-      action:action.innerText.split('\n')[0],composed:document.querySelector('#game')?.dataset.composed,
+      action:action.innerText.split('\n')[0],composed:document.querySelector('#game')?.dataset.composed,near:document.querySelector('#game')?.dataset.near,
       chat:!!document.querySelector('dialog.sheet-chat[open]'),dialog:document.querySelector('dialog[open]')?.className||null,
       hit:!!at&&upper.contains(at),upper:bounds(upper),lower:bounds(action)
     }
@@ -113,7 +113,15 @@ const check=async()=>{
   }
   await snap('03-settled')
   console.log(JSON.stringify({width,height,land,first,opera,final:state,hiddenDuringHold:seen.filter(x=>x.label==='hold'&&!x.visible).length}))
-  assert.equal(state.chat,opera==='abort'||opera==='nothing','only a released cancel is a stop')
+  // Only a rendezvous opens chat. The atlas routes to an ordinary pin
+  // leave the player free to press Read when they arrive.
+  if(ordinary){
+    assert.equal(state.chat,false,'ordinary destinations never summon a resident')
+    if(opera==='abort'||opera==='nothing'){
+      assert.equal(state.near,ordinary,'aborting the stop must finish the original trip')
+      assert.equal(state.action,'读故事','the player can open the story after arrival')
+    }
+  }else assert.equal(state.chat,opera==='abort'||opera==='nothing','only a released cancel is a stop')
   if(!state.chat)assert.equal(state.dialog,null,'releasing Stop must never open a story')
   assert.equal(state.visible,false,'retire the route after interruption or a settled conversation')
   assert(!await page.isVisible('#lead[data-go=street-call]'))

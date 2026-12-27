@@ -393,3 +393,7 @@
 | 1280 × 800 | [台阶挡住伞下的人](../evidence/walk/163-beforepc.jpg) | [抬起的前臂与斗笠](../evidence/walk/163-shade.jpg) |
 
 补看[傍晚](../evidence/walk/163-slope.jpg)、[夜色](../evidence/walk/163-night.jpg)、[仰视伞骨](../evidence/walk/163-glance.jpg)、[握柄](../evidence/walk/163-hand.jpg)、[指路](../evidence/walk/163-tell.jpg)和[换个去处](../evidence/walk/163-tea.jpg)。近景允许视野边缘出现伞柄和手。对准头部的光路与贴近眼睛的距离另用三维几何检查。
+
+### 第 167 轮 · 看见路与停下读字
+
+同一茶寮入口，第一张三维画布在负载较高的自动档从 [桌面 1280×800](../evidence/walk/167-before.jpg) 变为 [736×459](../evidence/walk/167-after.jpg)，从 [触屏 390×844](../evidence/walk/167-before-touch.jpg) 变为 [224×485](../evidence/walk/167-after-touch.jpg)。图按长边上限保存，[原始像素及恢复尺寸](../evidence/walk/167-frames.json)另记。旅人斗笠与栏杆仍可辨，檐角细节牺牲明显。文字与操作键由独立界面绘制。[停步](../evidence/walk/167-touch.jpg)、[倒退](../evidence/walk/167-step.jpg)、[到场](../evidence/walk/167-place.jpg)都核过恢复尺寸。看细节可选精细档。

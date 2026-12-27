@@ -461,3 +461,9 @@
 改后从[按住](../evidence/walk/166-held.jpg)到[模型就绪](../evidence/walk/166-fixed.jpg)保留原按钮，按正常方式完成点击才[进入游览图](../evidence/walk/166-map.jpg)。在设置中[重开三维](../evidence/walk/166-again.jpg)，原图形上下文释放，新建一个活动上下文。按下期间没有三维提交。手指滑开、系统取消、鼠标移出均不主动选择。模型本身损坏时仍有[自动回退](../evidence/walk/166-fail.jpg)与重试。
 
 共 12 组专项通过。九组共 13 次持按，包括[390 触屏](../evidence/walk/166-phone.json)、[1280 桌面](../evidence/walk/166-mouse.json)、[空格](../evidence/walk/166-space.json)、[360 损坏](../evidence/walk/166-broken.json)、[横向 844](../evidence/walk/166-wide.json)、[1920 键盘](../evidence/walk/166-desk.json)、[768 平板](../evidence/walk/166-pad.json)、[1440 笔记本](../evidence/walk/166-notebook.json)、[鼠标遇到损坏](../evidence/walk/166-failed-model.json)。另验原预加载、模型流与四种缺少脚本或样式的恢复。只测 Chromium 及触屏模拟。待核实机长按、系统中断与浏览器手势。
+
+### 第 167 轮 · 第 5、18、20、22 项局部复查
+
+`build:walk` 含类型检查。改后首批 4/4 含原参数 `SIZE=1280x800 LOSS=1 npm run share-tea:walk`，按原时限到站、[分客](../evidence/walk/167-pour.jpg)、[图形中断](../evidence/walk/167-recover.jpg)与[布局记录](../evidence/walk/167-tea.json)。交替八次到站均通过，[先后两次旧包迟到](../evidence/walk/167-late.jpg)与[各段时长](performance.md)保留。
+
+抽帧首组 3/4，首次桌面停步未满足远离茶寮的断言。增录输入与命中后再试 2/2，另 7/7 涵盖手机与桌面打断、平板、横屏、144 档预算和 DPR 3 切换。390×844、768×1024、844×390、1280×800 都检查了移动和停留。最后一米首组 2/3，区分站点与街坊后 6/6，[按住、松开、取消的轨迹](../evidence/walk/167-stop.json)和[普通到站](../evidence/walk/167-cancel.jpg)、[街坊约见](../evidence/walk/167-chat.jpg)可对照。[失败原因与保留条件](decisions.md)。较早归档的全量检查仍在跑，横屏刘海机的故事页底部按钮裁切未过，不能把这项改动等同于发布通过。

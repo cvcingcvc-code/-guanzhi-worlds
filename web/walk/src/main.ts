@@ -1344,7 +1344,7 @@ async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
   canvas.hidden=true
   wasMoving=renderingMotion=false;turningUntil=0
   audio.land=land;flat=mode
-  let warning=''
+  let warning='',guided=false
   if(!mode){
     const links=document.querySelector<HTMLTemplateElement>('#engine-files')
     if(links){document.head.append(links.content);links.remove()}
@@ -1363,6 +1363,7 @@ async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
       if(signal.aborted)return
       canvas.hidden=false
       canvas.dataset.active='true'
+      const assembly=performance.now()
       device??=createDevice(canvas,warm?.take())
       const world=await createView(canvas,land,source,signal,quality,hour,device)
       if(signal.aborted){world.dispose();return}
@@ -1373,7 +1374,16 @@ async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
           void enter(land,undefined,true).then(()=>message('三维画面中断，已转为游览图。设置中可重试。',4600))
         }
       },{signal})
-      view.draw(walker,0,true,trip,progress.data.pier,false,visiting())
+      // A long, immediate approach on a slow build was submitting the
+      // full resting view right before the first motion draw. Set up the
+      // actual path first. Loading/network time alone cannot trigger this.
+      if(pin&&pin.land===land&&!trip&&!visiting()&&!rehearsal&&!paused&&visible&&!document.hidden&&
+        quality!=='fine'&&distance(walker,pin.pos)>=5&&(quality==='smooth'||performance.now()-assembly>=140)){
+        guide(pin)
+        guided=true
+        renderingMotion=walker.route.length>0
+      }
+      view.draw(walker,0,true,trip,progress.data.pier,renderingMotion,visiting())
     }catch{
       warm?.release()
       await released()
@@ -1396,7 +1406,7 @@ async function enter(land:Land,pin?:Landmark,mode=paperOnly,home=false){
   flatStage.hidden=!flat;canvas.hidden=flat;slower.hidden=skip.hidden=true
   if(!flat)flatStage.replaceChildren()
   initHUD()
-  if(pin&&pin.land===land)guide(pin)
+  if(pin&&pin.land===land&&!guided)guide(pin)
   pendingPin=undefined
   updateHUD()
   loading=false;splash.hidden=true;lastTime=lastDraw=performance.now();needsDraw=false

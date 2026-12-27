@@ -462,3 +462,19 @@ REFERENCE=.artifacts/before-grain.ts TRIALS=12 npm run grain:walk
 另用 `SOFTWARE_INK=1 npm run shade-passes:walk` 记录旧版，再用新构建与 `BASELINE` 指向原 JSON 重跑。在固定二维墨迹后端下，七处机位实绘的[改前](../evidence/walk/165-old.json)和[改后](../evidence/walk/165-now.json)共 42 对 PNG、画布贴图、缓冲尺寸、批次与面数相同。可对看渡口[前](../evidence/walk/165-previous.jpg)与[后](../evidence/walk/165-after.jpg)、行舟[前](../evidence/walk/165-beforenight.jpg)与[后](../evidence/walk/165-night.jpg)。
 
 **整页仍慢**。[手机模拟](../evidence/walk/165-cold.json)与[桌面](../evidence/walk/165-wide.json)分别冷启，20 Mbps、40 ms。并行软件渲染重载下，390 × 844 江南的加载层在 13,793 ms 撤下，首批图形完成信号 14,396 ms。游览图分别为 680 ms 与无图形信号，两次动画回调直至 7,181 ms。1280 × 800 诗旅入口撤层 21,402 ms。[江南](../evidence/walk/165-river.json)与[京华](../evidence/walk/165-snow.json)分项显示建图形上下文和读取着色器信息可能阻塞数百乃至数千毫秒。纹理改善只是其中一小部分。
+
+### 第 167 轮 · 已知远目的地，第一步之前少交一张大图
+
+第 159 轮归档连续两次跑分茶时，28.5 秒内未到茶寮。超时图还能看到剩余距离。加 `npm run approach:walk`，保留截止点，超时后另等以分辨慢到和走不通。等待值从 `goto` 完成算，若超时则还含迟到截图。前测四组两组失约，[159、166 及改后逐次记录](../evidence/walk/167-attempts.json)。详绘档、原地与短途继续使用原分辨率。仅在明确同境目的地至少 5 米、前台、非行舟和非特殊演示时，流畅档或装配耗时至少 140 ms 的自动档先规划真实路线，沿用移动分辨率。网络等待本身不能触发。行速、抵达阈值与分茶截止点未改。
+
+1280×800，DPR 1，Chromium 软件绘制，关动效。相同脚本分别指定 `BUILD` 为第 166 轮、候选构建，串行 ABBA BAAB，每次新浏览器，另有回归进程并跑。[8 份原始记录](../evidence/walk/167-route.json)均按时。以下为各四次中位数，单位 ms。
+
+| 事件 | 166 | 167 |
+|---|---:|---:|
+| 导航起点至路线出现 | 3498.5 | 6518 |
+| 前两次主画布 fenceSync 调用间隔 | 14560 | 2641.5 |
+| 路线出现至可读故事 | 18610 | 10140.5 |
+| 导航起点至可读故事 | 22540.5 | 16774.5 |
+| goto 完成至定位器返回 | 22056 | 16512 |
+
+路线出现更晚，首次停顿及抵达中位时间较短。不能据此称整体冷启变快。fenceSync 的调用间隔不等于 GPU 完成时间。开启动效时另一次等待已达 27768 ms，不能保证慢机必然按时。`approach-frame:walk` 同步读像素，另测画面和输入，绝不拿这组报帧率。

@@ -306,7 +306,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       }
       if(!still&&!reduced.matches)time+=Math.min(dt,.1)
       if(!moving)late=0
-      if(moving&&!wasMoving&&pace.constrained&&quality!=='fine'){
+      if(moving&&!wasMoving&&(still||pace.constrained)&&quality!=='fine'){
         low=true
         ratio=Math.min(ratio,quality==='smooth'?.5:.575)
       }
