@@ -13,6 +13,7 @@ export function prepareVisit(game:ReturnType<typeof mountWalk>,view:{show():void
   const plan=get<HTMLDialogElement>('tailoring')
   const form=get<HTMLFormElement>('brief-form')
   const send=get<HTMLButtonElement>('present')
+  const reconnect=get<HTMLButtonElement>('retry-plan')
   const fields=['target','lens','audience','language'].map(key=>get<HTMLSelectElement>(key))
   const [target,lens,who,language]=fields
   const warning=get('plan-error')
@@ -69,36 +70,48 @@ export function prepareVisit(game:ReturnType<typeof mountWalk>,view:{show():void
     get('offer').textContent='player.present('+JSON.stringify(data.offer,null,2)+')'
   }
   function showError(text:string){
-    send.disabled=true
+    supported=false;send.disabled=send.hidden=true
     warning.textContent=text;warning.hidden=false
+    reconnect.hidden=false
   }
-  get('tailor').onclick=async()=>{
+  async function verify(){
     const ticket=++epoch
     supported=false;warning.hidden=true
-    get<HTMLDetailsElement>('handoff').open=false
+    reconnect.hidden=true;send.hidden=false
     get('versions').textContent='正在核对版本…'
     send.textContent='正在核对版本…'
     preview()
-    view.show()
     const [reply,copy]=await Promise.all([game.discover(),import('./brief').catch(()=>undefined)])
-    make=copy?.briefData
     if(!plan.open||ticket!==epoch)return
+    make=copy?.briefData
     send.textContent='预览行前导读'
     if(!reply.ok||!make){
       get('versions').textContent='本次未连接'
-      showError('导读接口暂不可用。请返回后重试，或从页首独立游玩。')
+      showError('导读暂未连上。选项已保留，可重新连接或独立游玩。')
       return
     }
     const f=reply.features
     get('versions').textContent=f.contract+'　/　'+f.routes.length+' 条路线，'+f.stories.length+' 个故事。仅传公开代号。'
     supported=true;preview()
   }
+  get('tailor').onclick=()=>{
+    get<HTMLDetailsElement>('handoff').open=false
+    view.show()
+    void verify()
+  }
+  reconnect.onclick=()=>{
+    if(!plan.open||reconnect.hidden)return
+    void verify().then(()=>{
+      if(plan.open&&supported)send.focus({preventScroll:true})
+    })
+  }
   form.addEventListener('change',preview)
   form.addEventListener('submit',event=>{
     event.preventDefault()
     const choice=selection()
-    if(!supported||!choice.ok||!game.present(choice.offer).ok){
-      showError('暂未送达，请返回后重新选择。')
+    if(!supported)return
+    if(!choice.ok||!game.present(choice.offer).ok){
+      showError('暂未送达。请重新连接，确认选项后再预览。')
       return
     }
     view.start()

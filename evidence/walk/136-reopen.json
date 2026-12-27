@@ -1,0 +1,45 @@
+[
+{"count":6,"faults":[],"checks":[
+{"test": "tea", "width": 390, "height": 844, "mode": "map", "requests": 1, "direct": false, "reopenedButNoNewRequest": true},
+{"test": "family", "width": 390, "height": 844, "mode": "map", "requests": 1, "direct": false},
+{"test": "history", "width": 390, "height": 844, "mode": "map", "requests": 1, "direct": false},
+{"test": "css", "width": 390, "height": 844, "mode": "map", "requests": 1, "direct": false},
+{"test": "brief", "width": 390, "height": 844, "mode": "map", "requests": 1, "direct": false},
+{"test": "parent", "width": 390, "height": 844, "mode": "map", "direct": false, "requests": 1}
+]},
+{"count":6,"faults":[],"checks":[
+{"test": "tea", "width": 390, "height": 844, "mode": "map", "requests": 1, "direct": true, "control": {"w": 76.265625, "h": 46, "reachable": true}, "recovered": 2},
+{"test": "family", "width": 390, "height": 844, "mode": "map", "requests": 1, "direct": true, "control": {"w": 330, "h": 48, "reachable": true}, "recovered": 2},
+{"test": "history", "width": 390, "height": 844, "mode": "map", "requests": 1, "direct": true, "control": {"w": 330, "h": 48, "reachable": true}, "recovered": 2},
+{"test": "css", "width": 390, "height": 844, "mode": "map", "requests": 1, "direct": true, "control": {"w": 330, "h": 48, "reachable": true}, "recovered": 2},
+{"test": "brief", "width": 390, "height": 844, "mode": "map", "requests": 1, "direct": true, "control": {"w": 312, "h": 48, "reachable": true}, "recovered": 2},
+{"test": "parent", "width": 390, "height": 844, "mode": "map", "direct": true, "requests": 1, "recovered": 3}
+]},
+{"count":6,"faults":[],"checks":[
+{"test": "tea", "width": 568, "height": 320, "mode": "map", "requests": 1, "direct": true, "control": {"w": 76.265625, "h": 46, "reachable": true}, "recovered": 2},
+{"test": "family", "width": 568, "height": 320, "mode": "map", "requests": 1, "direct": true, "control": {"w": 508, "h": 48, "reachable": true}, "recovered": 2},
+{"test": "history", "width": 568, "height": 320, "mode": "map", "requests": 1, "direct": true, "control": {"w": 508, "h": 48, "reachable": true}, "recovered": 2},
+{"test": "css", "width": 568, "height": 320, "mode": "map", "requests": 1, "direct": true, "control": {"w": 508, "h": 48, "reachable": true}, "recovered": 2},
+{"test": "brief", "width": 568, "height": 320, "mode": "map", "requests": 1, "direct": true, "control": {"w": 393, "h": 48, "reachable": true}, "recovered": 2},
+{"test": "parent", "width": 568, "height": 320, "mode": "map", "direct": true, "requests": 1, "errorGap": 70.84375, "recovered": 3}
+]},
+{"count":6,"faults":[],"checks":[
+{"test": "tea", "width": 1280, "height": 800, "mode": "map", "requests": 1, "direct": true, "control": {"w": 76.265625, "h": 46, "reachable": true}, "recovered": 2},
+{"test": "family", "width": 1280, "height": 800, "mode": "map", "requests": 1, "direct": true, "control": {"w": 532, "h": 48, "reachable": true}, "recovered": 2},
+{"test": "history", "width": 1280, "height": 800, "mode": "map", "requests": 1, "direct": true, "control": {"w": 532, "h": 48, "reachable": true}, "recovered": 2},
+{"test": "css", "width": 1280, "height": 800, "mode": "map", "requests": 1, "direct": true, "control": {"w": 492.8125, "h": 48, "reachable": true}, "recovered": 2},
+{"test": "brief", "width": 1280, "height": 800, "mode": "map", "requests": 1, "direct": true, "control": {"w": 510.40625, "h": 48, "reachable": true}, "recovered": 2},
+{"test": "parent", "width": 1280, "height": 800, "mode": "map", "direct": true, "requests": 1, "recovered": 3}
+]},
+{"count":6,"faults":[],"checks":[
+{"test": "tea", "width": 393, "height": 852, "mode": "map", "requests": 1, "direct": true, "control": {"w": 76.265625, "h": 46, "reachable": true}, "recovered": 2},
+{"test": "family", "width": 393, "height": 852, "mode": "map", "requests": 1, "direct": true, "control": {"w": 333, "h": 48, "reachable": true}, "recovered": 2},
+{"test": "history", "width": 393, "height": 852, "mode": "map", "requests": 1, "direct": true, "control": {"w": 333, "h": 48, "reachable": true}, "recovered": 2},
+{"test": "css", "width": 393, "height": 852, "mode": "map", "requests": 1, "direct": true, "control": {"w": 333, "h": 48, "reachable": true}, "recovered": 2},
+{"test": "brief", "width": 393, "height": 852, "mode": "map", "requests": 1, "direct": true, "control": {"w": 315, "h": 48, "reachable": true}, "recovered": 2},
+{"test": "parent", "width": 393, "height": 852, "mode": "map", "direct": true, "requests": 1, "recovered": 3}
+]},
+{"count":1,"faults":[],"checks":[
+{"test": "parent", "width": 844, "height": 390, "mode": "map", "direct": true, "requests": 1, "errorGap": 82.5, "recovered": 3}
+]}
+]

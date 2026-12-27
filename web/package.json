@@ -110,6 +110,7 @@
     "sockets:walk": "node walk/tests/sockets.mjs",
     "read-along:walk": "node walk/tests/read-along.mjs",
     "english-tools:walk": "node walk/tests/english-tools.mjs",
+    "reopen:walk": "node walk/tests/reopen.mjs",
     "graph:walk": "node walk/tests/knowledge.mjs && node walk/tests/graph.mjs && node walk/tests/graph-game.mjs && node walk/tests/links.mjs",
     "library:walk": "node walk/tests/fan-texts.mjs && node walk/tests/library.mjs && node walk/tests/witness.mjs",
     "traces:walk": "node walk/tests/imprints.mjs && node walk/tests/traces.mjs && node walk/tests/tracks-game.mjs",

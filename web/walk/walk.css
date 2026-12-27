@@ -2239,3 +2239,12 @@ details a svg{width:15px}
   .toolroom .heats i{width:14px;height:14px}
   .toolroom .inscription span{font-size:16px}
 }
+
+#sheet .optional-page h2{padding-right:44px;letter-spacing:.04em}
+#sheet:has(.optional-page) .close{width:44px;height:44px}
+.optional-page [role=status]{line-height:1.6;color:#553b29}
+.optional-page [data-retry-reading]{display:flex;width:100%;margin-top:18px;min-height:48px}
+#sheet .reading-error{margin-bottom:13px}
+@media(min-width:520px) and (max-height:550px){
+  #sheet .reading-error{padding-right:50px}
+}

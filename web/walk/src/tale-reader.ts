@@ -53,17 +53,19 @@ export function storyReader(initial:boolean){
     function fail(){
       if(!root?.isConnected||!sheet.open)return
       english=false
-      button.disabled=true
-      button.textContent='No English'
+      loading=undefined
+      button.disabled=false
+      button.textContent='Retry EN'
       button.lang='en'
       const warning=document.createElement('p')
       warning.className='reading-error';warning.lang='en'
       warning.setAttribute('role','status')
-      warning.textContent='English notes could not load. Continue in Chinese or reopen this page when connected.'
+      warning.textContent='English notes could not load. Try again or keep reading in Chinese.'
       root.querySelector('.story-text')?.prepend(warning)
     }
     function show(){
       if(english&&!bundle){
+        root?.querySelector('.reading-error')?.remove()
         title(true)
         void load().then(()=>render(true)).catch(fail)
       }else render(english)

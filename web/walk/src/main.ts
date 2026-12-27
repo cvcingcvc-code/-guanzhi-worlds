@@ -752,19 +752,34 @@ function routeStyles(){
     document.head.append(link)
   })
 }
+// Keep the intent (including a private lens) in this open sheet only.
+function retryPrompt(gate:HTMLElement,retry:()=>void,en=false){
+  if(!gate.isConnected||!sheet.open)return
+  gate.textContent=en?'Guide unavailable. Check the connection and try again.':'这页暂未取到。检查网络后可在这里重试。'
+  const button=document.createElement('button')
+  button.className='primary'
+  button.dataset.retryReading=''
+  button.textContent=en?'Try again':'重新打开'
+  button.onclick=()=>{
+    if(paused||!sheet.open||!gate.isConnected||button.disabled)return
+    button.disabled=true
+    retry()
+  }
+  gate.after(button)
+}
 async function openRecords(page:PathPage,index=0,book=chronicle){
   const inherited=book===family
   opened=book
   let present=pathCodes.get(book)
   if(!present){
-    display('records','<div class="pad"><h2 id="heading">'+book.spec.title+'</h2><p id="open-records" role="status">正在取简…</p></div>')
+    display('records','<div class="pad optional-page"><h2 id="heading">'+book.spec.title+'</h2><p id="open-records" role="status">正在取简…</p></div>')
     const gate=get('open-records')
     try{
       const module=inherited?import('./family-route').then(m=>m.familyRoute):import('./history-route').then(m=>m.historyRoute)
       ;[present]=await Promise.all([module,routeStyles()])
       pathCodes.set(book,present)
     }catch{
-      if(gate.isConnected)gate.innerHTML='内容暂未取到。请检查网络，关闭后从行记重试。'
+      retryPrompt(gate,()=>void openRecords(page,index,book))
       return
     }
     if(!gate.isConnected||!sheet.open)return
@@ -1158,8 +1173,9 @@ function setPaused(state:boolean){
 }
 async function offerGuide(brief:Brief){
   const en=brief.lang==='en'
-  display('brief',`<div class="pad"><h2 id="heading">${en?'Guide':'行前导读'}</h2><p id="loading-guide" role="status">${en?'Opening…':'正在展开…'}</p></div>`)
+  display('brief',`<div class="pad optional-page" lang="${en?'en':'zh-Hans'}"><h2 id="heading">${en?'Guide':'行前导读'}</h2><p id="loading-guide" role="status">${en?'Opening…':'正在展开…'}</p></div>`)
   const gate=get('loading-guide')
+  if(en)sheet.querySelector('.close')?.setAttribute('aria-label','Close')
   try{
     const {briefPage}=await import('./brief')
     if(!gate.isConnected||!sheet.open)return
@@ -1174,7 +1190,7 @@ async function offerGuide(brief:Brief){
     }
     show(brief)
   }catch{
-    if(gate.isConnected)gate.textContent=en?'Guide unavailable. Close and retry after checking your connection.':'导读暂未取到。请检查网络后重新选择。'
+    retryPrompt(gate,()=>void offerGuide(brief),en)
   }
 }
 function command(cmd:Command,lens?:Lens){

@@ -137,8 +137,8 @@ dialog::backdrop{background:#09232499;backdrop-filter:blur(5px)}
 .plan-error{color:#942c20}
 #handoff summary{cursor:pointer;min-height:44px;padding:10px 1px;color:#75411f}
 #handoff pre{margin:9px 0 16px;background:#fff9ed;border-left:3px solid #a37942;padding:12px;font:14px/1.56 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
-#present{width:100%;min-height:48px;font-size:1.05rem;background:#163d35;color:#fff2da}
-#present:disabled{opacity:.65}
+:is(#present,#retry-plan){width:100%;min-height:48px;font-size:1.05rem;background:#163d35;color:#fff2da}
+:is(#present,#retry-plan):disabled{opacity:.65}
 @media(max-width:380px){
  .launches button{font-size:15px;gap:6px}
  #brief-cover{padding:13px 15px}
@@ -150,13 +150,13 @@ dialog::backdrop{background:#09232499;backdrop-filter:blur(5px)}
  #brief-form{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);column-gap:21px}
  #brief-form .bar{grid-column:1/-1;margin:0 0 10px}
  #brief-cover{grid-column:1;grid-row:2/6;padding:15px;background-position:34% 67%;align-self:stretch}
- #brief-form>.plan-field,.plan-two,#handoff,#present,.plan-error,.plan-note{grid-column:2}
+ #brief-form>.plan-field,.plan-two,#handoff,:is(#present,#retry-plan),.plan-error,.plan-note{grid-column:2}
  .plan-field{margin:0 0 8px;gap:2px}
  .plan-two{gap:5px}
  .plan-two select{padding-inline:4px}
  .plan-note{grid-column:1;grid-row:6;margin-top:0}
  #handoff{grid-row:5}
- #present{grid-row:6;align-self:start}
+ :is(#present,#retry-plan){grid-row:6;align-self:start}
 }
 @media(min-width:940px) and (min-height:550px){
  #tailoring{width:min(902px,calc(100vw - 48px));padding:4px 26px 26px}
@@ -182,9 +182,10 @@ dialog::backdrop{background:#09232499;backdrop-filter:blur(5px)}
  #brief-form .plan-field select{min-height:44px;padding:5px;font-size:15px}
  .plan-note{grid-area:4/1/5/2;font-size:13px;margin:4px 0;line-height:1.45}
  #handoff{grid-area:5/1/6/2}
- #present{grid-area:5/2/6/3;min-height:44px}
+ :is(#present,#retry-plan){grid-area:5/2/6/3;min-height:44px}
  .plan-two{grid-area:4/2/5/3}
- .plan-error{grid-area:6/1/7/3}
+ #brief-form:has(.plan-error:not([hidden])) .plan-note{display:none}
+ .plan-error{grid-area:4/1/5/2;align-self:center;margin:0;font-size:.875rem;line-height:1.45}
 }
 @media(max-height:370px) and (orientation:landscape){
  #brief-cover{padding:9px 12px}

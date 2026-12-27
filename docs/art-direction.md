@@ -151,3 +151,17 @@
 | ![只能看见碗和问题，分盏操作在屏幕以下](../evidence/walk/135-old.jpg) | ![图和提示在左，碗与问题在右，底部可选是否保存](../evidence/walk/135-new.jpg) |
 
 [三沸后](../evidence/walk/135-fire.jpg) · [汤花不匀](../evidence/walk/135-quote.jpg) · [确认覆盖](../evidence/walk/135-change.jpg) · [六勺回读](../evidence/walk/135-note.jpg) · [初次击缶](../evidence/walk/135-wrong.jpg) · [完成记事](../evidence/walk/135-drum.jpg)。以上是轻量模式的可操作示意图。器物继续独立接收拖动，小屏上的提示和动作跟着人读的方向排列。英文回顾分两排，每排三勺，避免人名挤断。
+
+### 第 136 轮 · 给失败留一个能用的出口
+
+| 390 宽，英文分包第一次返回 503 | 同样断开，只等读者点一次 |
+|---|---|
+| ![旧版禁用英文入口](../evidence/walk/136-old.jpg) | ![保留中文并给出重试入口](../evidence/walk/136-new.jpg) |
+
+[恢复后仍有中文原文](../evidence/walk/136-yes.jpg)。家书不再要求从行记重找，[旧提示](../evidence/walk/136-before.jpg)换成[就地恢复](../evidence/walk/136-retry.jpg)，仍按[各自的选择](../evidence/walk/136-after.jpg)排列。
+
+| 568 × 320 试版，错误提示贴底 | 同尺寸同配置，提示移到动作旁 |
+|---|---|
+| ![错误提示抵住弹窗底边](../evidence/walk/136-parent-old.jpg) | ![提示在左，重新连接在右](../evidence/walk/136-parent-new.jpg) |
+
+连上后[恢复导读和说明](../evidence/walk/136-parent-finish.jpg)，仍等用户主动预览。[桌面网页接入](../evidence/walk/136-desk.jpg)沿用左侧常驻选择，窄屏才用下方入口。
