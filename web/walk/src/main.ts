@@ -2,7 +2,7 @@ import type {Tour} from './curation/tour'
 import {atTea,placeInBook,type Prompt} from './rice-note'
 import {storyReader,soundCaption} from './tale-reader'
 import {type Land,type Landmark,lands,landmarks,findPin,nearPin,wrap,floor,distance,heading,TAU} from './places'
-import {meet,placeCall,streetTalk,callName} from './encounter'
+import {meet,placeCall,besideCall,streetTalk,callName} from './encounter'
 import {directions as describeWay,type Directions,type Gesture} from './directions'
 import {placeBeacon} from './beacons'
 import {Walker,walkingMetres} from './navigation'
@@ -1082,6 +1082,8 @@ function updateHUD(){
   const margin=Math.max(9,head.offsetLeft-6)
   const bounds={left:margin,right:wid-margin,top:low,bottom:h-(h<=540?110:mobile.matches?158:94)}
   const used:typeof bounds[]=[]
+  const residentHere=w.framed&&w.arrived?.id==='street-call'&&view.resident?.group.visible?view.resident.actor:undefined
+  const speaker=residentHere&&view.project(residentHere,residentHere.y+1.57)
   const order=displayedPins().map((s,i)=>({s,i,d:distance(s.pos,w)})).sort((a,b)=>a.d-b.d)
   for(const {s,i,d} of order){
     const btn=pinNodes[i],close=s.id===nearby?.id
@@ -1091,9 +1093,9 @@ function updateHUD(){
     }
     const alt=s.id==='boat'?(exhibit?s.height+.25:2.39):floor(w.land,s.pos.x,s.pos.z)+s.height
     const host=s.id==='tea'&&close&&view.keeper?.group.visible?view.keeper.counter:undefined
-    const face=host&&view.project(host,floor(w.land,host.x,host.z)+1.599)
-    const pad=Math.max(19,h*.053)
-    const portrait=face?{left:face.x-pad,right:face.x+pad,top:face.y-pad,bottom:face.y+pad}:undefined
+    const face=speaker||host&&view.project(host,floor(w.land,host.x,host.z)+1.599)
+    const pad=speaker?Math.max(30,h*.092):Math.max(19,h*.053)
+    const portrait=face?{includeEdge:!!speaker,left:face.x-pad,right:face.x+pad,top:face.y-pad,bottom:face.y+pad}:undefined
     placeBeacon(btn,s,w,view.project(s.marker,alt),close,bounds,used,h*.395,close&&(exhibit||chronicle.active&&chronicle.pin===s.id)?label:'',portrait)
   }
   if(!exhibit&&view.resident&&!w.route.length&&!w.turning){
@@ -1102,7 +1104,7 @@ function updateHUD(){
       const p=resident.actor
       const shown=resident.group.visible&&!p.invited&&distance(w,p)<4.68
       const crown=shown?view?.project(p,p.y+(p.land==='river'?2.57:2.04))??null:null
-      if(!shown||!w.eyes){placeCall(streetButton,crown,bounds,used);return}
+      if(!shown||!w.eyes&&!residentHere){placeCall(streetButton,crown,bounds,used);return}
       // At 2.3× a fixed fraction of the screen can be narrower than
       // the face. Measure the projected head instead of covering the brow.
       const face=view?.project(p,p.y+1.57)
@@ -1122,6 +1124,17 @@ function updateHUD(){
       }
       // The close-up can occupy the whole row. Leave the player's eyes alone.
       if(streetButton.hidden)placeCall(streetButton,{x:face.x,y:face.y+pad+65},bounds,keep)
+      if(streetButton.hidden&&residentHere){
+        // Reserve the invitation and the player's own hat. Coordinates
+        // must stay local to the embedded game, even inside a page.
+        if(!lead.hidden){
+          const box=game.getBoundingClientRect(),r=lead.getBoundingClientRect()
+          keep.push({left:r.left-box.left,right:r.right-box.left,top:r.top-box.top,bottom:r.bottom-box.top})
+        }
+        const hat=!w.eyes&&view?.project(w,w.y+1.68)
+        if(hat)keep.push({left:hat.x-pad*1.42,right:hat.x+pad*1.42,top:hat.y-pad,bottom:hat.y+pad})
+        besideCall(streetButton,face,bounds,keep)
+      }
     }
     reproject()
   }

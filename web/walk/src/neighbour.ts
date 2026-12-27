@@ -1,4 +1,4 @@
-import {Group,type Material,type PerspectiveCamera,Vector3} from 'three'
+import {Group,Matrix4,type Material,type PerspectiveCamera,Vector3} from 'three'
 import {type Land,type Point,TAU} from './places'
 import {Kit,complexion,copper,robe,wood,tint,type V} from './kit'
 import {jacket} from './mantle'
@@ -229,7 +229,39 @@ function costume(material:Material,near:boolean,winter:boolean){
     }
     sync()
   }
-  return {mesh,pose}
+  return {mesh,pose,cane}
+}
+
+// A person can be behind the lens while the paper and ribs are still
+// between the lens and the traveller. Intersect the sight segment with
+// a short cylinder in the moving handle's own coordinates. A sphere
+// at the chest would miss the paper and hide the resident at eye level.
+function canopyGuard(){
+  const inverse=new Matrix4(),a=new Vector3(),v=new Vector3()
+  let held=false
+  return (figure:ReturnType<typeof costume>,eye:Vector3,target:Vector3)=>{
+    const margin=held?.14:.082
+    held=false
+    figure.mesh.updateMatrix()
+    // The skeleton is detached from the single dynamic mesh.
+    inverse.multiplyMatrices(figure.mesh.matrix,figure.cane.matrixWorld).invert()
+    a.copy(eye).applyMatrix4(inverse)
+    v.copy(target).applyMatrix4(inverse).sub(a)
+    let begin=0,end=1
+    const bottom=.91-margin,top=1.361+margin
+    if(Math.abs(v.y)<1e-6){
+      if(a.y<bottom||a.y>top)return false
+    }else{
+      const s=(bottom-a.y)/v.y,t=(top-a.y)/v.y
+      begin=Math.max(0,Math.min(s,t))
+      end=Math.min(1,Math.max(s,t))
+      if(begin>end)return false
+    }
+    const nearest=-(a.x*v.x+a.z*v.z)/Math.max(1e-9,v.x*v.x+v.z*v.z)
+    const u=Math.max(begin,Math.min(end,nearest))
+    held=(a.x+v.x*u)**2+(a.z+v.z*u)**2<(.698+margin)**2
+    return held
+  }
 }
 
 export function neighbour(material:Material,land:Land){
@@ -237,6 +269,7 @@ export function neighbour(material:Material,land:Land){
   const far=costume(material,false,land==='snow')
   let near:ReturnType<typeof costume>|undefined
   const target=new Vector3(),line=new Vector3(),offset=new Vector3()
+  const cover=land==='river'?canopyGuard():undefined
   group.name='street-resident'
   group.add(far.mesh,shadow.mesh)
   let level=0
@@ -264,6 +297,9 @@ export function neighbour(material:Material,land:Land){
     const face=actor.face+(sign?.turn??0)
     figure.mesh.position.set(x,y,z);figure.mesh.rotation.y=-face
     figure.pose(actor,gait,sign)
+    if(cover&&d<line.length()+2&&cover(figure,eye.position,target)){
+      group.visible=false;level=0;return
+    }
     shadow.place(land,x,z,face,gait.left,gait.right)
   }
   return {actor,group,show,level:()=>level}

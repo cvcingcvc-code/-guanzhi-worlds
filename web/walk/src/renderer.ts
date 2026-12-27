@@ -11,7 +11,7 @@ import type {setOut} from './rice-table'
 import type {Placement} from './rice-place'
 import type {Ripple} from './echo-bank'
 import {neighbour} from './neighbour'
-import {frameSpeaker} from './speaker-view'
+import {frameSpeaker,pairBearing} from './speaker-view'
 import type {Gesture} from './directions'
 import {doorway} from './doorway'
 import type {PassageNote} from './night'
@@ -29,12 +29,12 @@ import {stern} from './scull'
 import {followBoat,seatView,docks,type Pier,type Skiff} from './boat'
 import {riverStage} from './river'
 import {palaceStage} from './palace'
-import {type Land,type Point,walkable,blend} from './places'
+import {type Land,type Point,walkable,blend,distance} from './places'
 import type {Observation} from './culture'
 import type {ModelSource} from './assets'
 import type {Hour} from './hour'
 import {cameraClear,unobstructed,groundTarget} from './sight'
-import {type Walker} from './navigation'
+import {type Walker,streetAngle} from './navigation'
 export type Frame={
   yaw:number; pitch:number; zoom:number; figure:boolean
   x:number;y:number;width:number;height:number
@@ -199,7 +199,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
     const guide=trail(land)
     stage.add(char.root,flakes,guide.strip)
     const ray=new Raycaster(),vector=new Vector3(),tgt=new Vector3()
-    let frameBlend=0,trailBlend=0,settling=true
+    let frameBlend=0,trailBlend=0,returnYaw=0,returnInset=0,settling=true
     let lensScale=1,targetScale=1
     function dolly(factor:number){
       targetScale=factor===0?1:Math.max(.74,Math.min(2.3,targetScale*factor))
@@ -429,9 +429,20 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
         const gate=w.arrived?.id==='lamplight'
         const framingDistance=sideReply?3.18:gate?2.92:tea?3.34:bell?3.56:3.94
         const reach=(follow+(framingDistance-follow)*frameBlend)/push
+        const side=gate?(portrait?.61:.92):portrait?.49:tea?.74:.65
+        const focus=!conversation&&pose&&w.arrived?.id==='street-call'
+          ?pairBearing(reach,camera.aspect*Math.tan(camera.fov*Math.PI/360)/optics,
+            distance(w,w.arrived.marker),side,streetAngle):undefined
+        const shift=focus?.yaw??0,inset=focus?.inset??0
+        const ease=dt&&!reduced.matches&&!conversation&&!w.eyes
+        returnYaw=ease?blend(returnYaw,shift,12,dt):shift
+        returnInset=ease?blend(returnInset,inset,12,dt):inset
+        if(Math.abs(returnYaw-shift)<.002)returnYaw=shift
+        if(Math.abs(returnInset-inset)<.002)returnInset=inset
+        yaw+=returnYaw
         const fwdX=Math.sin(yaw),fwdZ=-Math.cos(yaw)
         const dx=-fwdX*Math.cos(pitch),dy=Math.sin(pitch),dz=-fwdZ*Math.cos(pitch)
-        const shoulder=(gate?(portrait?.61:.92):portrait?.49:tea?.74:.65)*frameBlend+(portrait?.52:.65)*trailBlend
+        const shoulder=(side-returnInset)*frameBlend+(portrait?.52:.65)*trailBlend
         tgt.set(w.x+shoulder*Math.cos(yaw),w.y+(winter?1.611:1.488)+(bell?.13:-.12)*frameBlend,w.z+shoulder*Math.sin(yaw))
         let clear=kit.safeReach(tgt,dx,dy,dz,reach)
         for(let t=.15;t<=clear;t+=.12){
@@ -442,7 +453,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
         }
         arm=dt&&!reduced.matches?Math.min(clear,blend(arm,clear,8,dt)):clear
         if(Math.abs(arm-clear)<.009)arm=clear
-        settling=Math.abs(arm-clear)>.01||Math.abs(frameBlend-pose)>.01||Math.abs(trailBlend-guiding)>.01
+        settling=returnYaw!==shift||returnInset!==inset||Math.abs(arm-clear)>.01||Math.abs(frameBlend-pose)>.01||Math.abs(trailBlend-guiding)>.01
         const eyes=w.eyes||arm<1.95
         camera.position.copy(tgt)
         if(eyes){

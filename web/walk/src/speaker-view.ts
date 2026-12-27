@@ -27,3 +27,13 @@ export function frameSpeaker(camera:PerspectiveCamera,centre:Vector3,width:numbe
   const y=.5-p.y*camera.zoom/(2*depth*lens)-dy
   camera.setViewOffset(width,height,width*x,height*y,width,height)
 }
+// A returned conversation at a high zoom needs room for both heads.
+// Solve horizontal separation in the view plane without changing the
+// zoom, the walker, the meeting point or the camera's collision bounds.
+export function pairBearing(reach:number,slope:number,gap:number,side:number,angle:number){
+  const left=Math.min(.57*reach*slope,side)
+  const k=.49*slope
+  // gap * (sin(a) - k*cos(a)) <= left + k*reach
+  const limit=Math.atan(k)+Math.asin(Math.min(1,(left+k*reach)/(Math.max(.01,gap)*Math.hypot(1,k))))
+  return {inset:side-left,yaw:Math.max(0,angle-limit)}
+}

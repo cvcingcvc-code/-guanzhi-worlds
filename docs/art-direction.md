@@ -274,3 +274,16 @@
 | [![关闭按钮挡到行末](../evidence/walk/146-before.jpg)](../evidence/walk/146-before.jpg) | [![关闭按钮移至图文分界](../evidence/walk/146-after.jpg)](../evidence/walk/146-after.jpg) |
 
 展开[一茶一饭](../evidence/walk/146-pair.jpg)，仍可以回到故事取景。要更换时先[核对上次的摆法](../evidence/walk/146-replace.jpg)。若另一页已改动，提供[返回行记](../evidence/walk/146-stale.jpg)。小横屏图文分栏都为关闭控件留出净空。
+
+### 第 148 轮 · 伞缘与二次问路
+
+长测转身时一条红色遮住了半个身子。最初推测是船桨。重载同一位置，取实际行人的三角形投射，复现伞沿与伞骨。过去只考虑到路人的胸口，镜头可能还在伞下。现在按手柄的姿态求镜头到人物与伞面所占短圆柱的交点。目标是让人和道具同进同出，避免只剩一把伞。近遮挡时整位路人和影子暂不画，离开后恢复，人物行走状态不变。进出边界留有差值，仍可能看到突然显隐。
+
+| 同机位原图 | 此轮复验 |
+|---|---|
+| [![手机穿伞](../evidence/walk/148-parasol.jpg)](../evidence/walk/148-parasol.jpg) | [![手机转身](../evidence/walk/148-pier.jpg)](../evidence/walk/148-pier.jpg) |
+| [原电脑画面](../evidence/walk/148-covered.jpg) | [同角度的渡口](../evidence/walk/148-free.jpg) |
+| [第三人称局部出画](../evidence/walk/148-edge.jpg) | [保持 2.3 倍缩放与交谈距离](../evidence/walk/148-both.jpg) |
+| [短横屏缺少问路](../evidence/walk/148-crowd.jpg) | [568 × 320](../evidence/walk/148-recall.jpg) 与 [440 × 320](../evidence/walk/148-small.jpg) |
+
+调节跟随镜头角度与越肩距离，计算余量让两个人都在画面里。对话框不强制回到初始倍率。问路优先放在伞上，放不下再找离说话人最近、躲开脸、斗笠、路线提示和故事标记的空白。第一人称保留原来的应答构图。

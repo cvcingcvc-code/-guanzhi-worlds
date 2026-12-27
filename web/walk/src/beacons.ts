@@ -6,7 +6,7 @@ type Viewer=Point&{yaw:number}
 
 /** Hide distant hit areas as a whole. Keep a nearby story operable when looking away. */
 export function placeBeacon(button:HTMLButtonElement,pin:Landmark,viewer:Viewer,p:Pixel|null,
-  near:boolean,bounds:Bounds,occupied:Bounds[],horizon:number,action='',portrait?:Bounds){
+  near:boolean,bounds:Bounds,occupied:Bounds[],horizon:number,action='',portrait?:Bounds&{includeEdge?:boolean}){
   const {left,right,top,bottom}=bounds
   const width=right-left,mid=left+width/2
   if(!near&&(!p||p.x<left+24||p.x>right-24||p.y<top+54||p.y>bottom)){
@@ -38,7 +38,7 @@ export function placeBeacon(button:HTMLButtonElement,pin:Landmark,viewer:Viewer,
   // Keep the local action available without pinning a label to a face.
   // Prefer the original pointer, then move it just high enough or to
   // the nearest free side. The pin's actual walking target never moves.
-  if(portrait&&!edge&&x+half>portrait.left&&x-half<portrait.right&&y>portrait.top&&y-height<portrait.bottom){
+  if(portrait&&(!edge||portrait.includeEdge)&&x+half>portrait.left&&x-half<portrait.right&&y>portrait.top&&y-height<portrait.bottom){
     if(portrait.top>=top+height)y=portrait.top
     else{
       const a=portrait.left-half,b=portrait.right+half

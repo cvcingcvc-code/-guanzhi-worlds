@@ -71,4 +71,28 @@ export function placeCall(button:HTMLButtonElement,point:Point2|null,b:Bounds,us
   }
   button.hidden=true
 }
+// Short split screens may have no free space directly above the
+// umbrella. A nearest available rectangle must be flush with a blocker
+// or centred on the requested point along each axis.
+export function besideCall(button:HTMLButtonElement,face:Point2,b:Bounds,used:Bounds[]){
+  if(!button.hidden)return
+  button.hidden=false
+  const w=button.offsetWidth,h=button.offsetHeight
+  const xs=[Math.round(face.x-w/2),b.left,b.right-w]
+  const ys=[Math.round(face.y-h/2),b.top,b.bottom-h]
+  for(const rect of used){
+    xs.push(Math.ceil(rect.right+8),Math.floor(rect.left-w-8))
+    ys.push(Math.ceil(rect.bottom+8),Math.floor(rect.top-h-8))
+  }
+  let best=Math.max(150,(b.bottom-b.top)*.34)**2,at=''
+  for(const x of xs)for(const y of ys){
+    if(x<b.left||x+w>b.right||y<b.top||y+h>b.bottom)continue
+    const cost=(x+w/2-face.x)**2+(y+h/2-face.y)**2
+    if(cost>=best||used.some(m=>m.left<x+w+8&&m.right>x-8&&m.top<y+h+8&&m.bottom>y-8))continue
+    best=cost
+    at=`translate3d(${x}px,${y}px,0)`
+  }
+  if(at)button.style.transform=at
+  else button.hidden=true
+}
 type Point2={x:number;y:number}
