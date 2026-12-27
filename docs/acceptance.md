@@ -386,3 +386,18 @@
 - 最终候选 13 个分项通过。固定底本校对、原摆饭和桥景存储各一项，图文和模型错误恢复各一项，三组轻量读案、两组三维读案，既有故事答题两组各 26 个状态及页面语言约定。触屏双页拿旧题覆盖被[拒绝](../evidence/walk/155-conflict.jpg)，主动改题需二次确认，刷新后可从行记重读。[拖动、回拨和强制丢失图形上下文](../evidence/walk/155-rotate.json)后原文和行记仍可用。[电脑英文](../evidence/walk/155-english.json)原句始终中文。
 - [故事脚本延迟和 503、禁用存储、另一页重置](../evidence/walk/155-recovery.json)，[模型 503 和晚到](../evidence/walk/155-chunk.json)。第一版测试脚本误在单页上下文里开第二页，改用独立浏览器上下文后重跑全组。[复测入口](../web/walk/tests/law-load.mjs)为 `npm run law:walk`，`SWEEP=1 CONFLICT=1 PLAY=map` 查跨页与旋转，`TURN=1 LOSE=1 TEST_MODEL=1` 查三维。
 - [引文与创作范围](cultural-audit.md)仍待专家复核。体验判断需真实访客。
+
+## 第 153、155 轮后续验收
+
+- 23 · [35 分钟换境](performance.md)40 次，在旧地图检测中 41 个采点均为 0。保留初次异常记录与后续堆增长待查。
+- 7–15、18 · 第 155 轮候选在本地固定抄本目录上以 `npm run test:walk` 跑完全部 13 个脚本。含史料核字、踏勘与桥拱、掌橹、煮水、击缶、风雪、行记相册、双页存档和嵌入。该结果不覆盖下一轮停步逻辑。
+
+## 旧候选第 145 轮 · 追完两个失败点
+
+从 `cd4589a` 的独立归档执行双构建、类型检查、游戏与展厅回归及 [193 项分组试验](../evidence/walk/145-release.json)。第 18 项[拖动后触摸](../evidence/walk/149-attempt.json)与第 169 项[问路停步](../evidence/walk/145-late-attempt.json)各首次失败，同一归档续跑通过。保留两次失败的日志摘要和当时的[触屏模拟数据](../evidence/walk/145-runtime.json)。该旧包没有用来更新个人试玩。复现后的修复另在第 149、156 轮。
+
+## 156 · 按下时想停，松开时仍能停
+
+5、6、18、19 · 旧逻辑下，第一人称 360×740 与桌面 1280×800 最后一米按住顶栏，释放前控件消失。[旧时序](../evidence/walk/156-attempt.json)。390×844 按住右下停步又会[误开《雪夜访戴》](../evidence/walk/156-before-boat.json)。还测到了横放触区不足。先延长问路取消到镜头就位，再在同一段路按住时暂停前进。第一次处置移开鼠标时[七帧没有恢复交谈](../evidence/walk/156-drag.json)，[继续观察至第八帧才开口](../evidence/walk/156-retry.json)。调整移出后释放的时机，原七帧断言保持。
+
+最终同一候选 15 项运行通过。13 次 `meet-stop:walk` 覆盖两境、顶栏与底部、步行去乌篷渡和御道、长按 13 帧、触屏取消、鼠标拖出、Esc、W 接管和不拦截的自然抵达。另以原 `meet.mjs` 的 `CANCEL=1`、`REPEAT=1` 走江南，雪中重访，含手机、平板、横屏和桌面换向。[问路](../evidence/walk/156-corrected.json) · [渡口](../evidence/walk/156-boat.json) · [鼠标移出](../evidence/walk/156-resume.json)。受控时钟触发临界情况，不能作为手势延迟测量。实体机上的长按系统菜单仍待核。

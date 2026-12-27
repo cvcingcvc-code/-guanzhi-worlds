@@ -613,6 +613,10 @@ details a svg{width:15px}
 .beacon.near[data-edge=up] .target{transform:rotate(90deg)}
 .beacon.near[data-edge=down] .target{transform:rotate(-90deg)}
 #route:active{transform:translateX(-50%) scale(.97)}
+/* A walking stop remains under the finger through the last step and turn. */
+#game[data-view="3d"]:not(.sailing) #route{min-height:46px}
+#game[data-view="3d"]:not(.sailing) #route:active{transform:translateX(-50%);background:#102824}
+#game[data-view="3d"]:not(.sailing) #route strong{min-width:2.45em}
 @media(min-width:641px) and (max-height:895px) and (min-height:551px){
   .tale:not(:has(.boarding)) .story-art{height:clamp(138px,calc(100dvh - 658px),214px);padding-block:17px}
   .tale:not(:has(.study-entry)) .story-text{padding-block:19px}

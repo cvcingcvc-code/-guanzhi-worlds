@@ -731,7 +731,16 @@ function sailStep(delta:number,lateral:number,forward:number,sprint:boolean){
     }
   }
 }
+// A caller's approach finishes only when the two people face each other.
+// The walker can be on the last stone before the framing has settled.
+function walkingToCaller(){
+  return !!encounter&&walker.route===encounter.route&&
+    (walker.target===encounter.pin||walker.arrived===encounter.pin)
+}
+let holdingStop:{id:number;course:Walker['route'];button:Element}|undefined
+const releaseStop=()=>{holdingStop=undefined}
 function releaseCaller(){
+  releaseStop()
   if(view?.resident)view.resident.actor.invited=false
   encounter=undefined
 }
@@ -798,9 +807,9 @@ function tryChat(){
   if(trip||visiting()||walker.route!==route||walker.target!==pin&&walker.arrived!==pin){
     releaseCaller();return
   }
-  if(route.length||walker.turning||view?.settling())return
+  if(route.length||walker.turning||view?.settling()||holdingStop?.course===route)return
   releaseCaller()
-  if(distance(actor,walker)>2.7){message('对方让开了路，可再靠近一些');return}
+  if(distance(actor,walker)>2.7){updateHUD();message('对方让开了路，可再靠近一些');return}
   // Freeze a settled full-resolution picture behind the conversation.
   paintTalk()
   // The last walking paint can still be queued. A dialog suspends the loop,
@@ -834,6 +843,7 @@ function arrivedForReading(){
   if(!taleOnArrival||!enabled())return
   const {pin,lang}=taleOnArrival
   if(pin.land!==walker.land)return
+  if(holdingStop?.course===walker.route)return
   if(trip){
     if(pin.id!=='bell'||!atBridge())return
   }else if(nearby!==pin||walker.route.length||walker.turning||view?.settling())return
@@ -982,6 +992,7 @@ async function openRecords(page:PathPage,index=0,book=chronicle){
 }
 function nextPin(){return progress.next(walker.land,nearby?.id)}
 function updateLead(){
+  if(walkingToCaller()){lead.hidden=true;return}
   if(exhibit){exhibit.hud();return}
   if(resumePin===nearby)resumePin=undefined
   if(chronicle.active&&!walker.route.length&&!trip?.auto){
@@ -1096,7 +1107,8 @@ function updateHUD(){
   if(w.arrived&&w.arrived!==lastArrival){
     lastArrival=w.arrived;audio.chime('arrive');persist()
   }
-  nearby=exhibit?(exhibit.ready()?exhibit.pin:undefined):w.route.length?undefined:nearPin(w.land,w)
+  const caller=walkingToCaller(),guided=!!w.route.length||caller
+  nearby=exhibit?(exhibit.ready()?exhibit.pin:undefined):guided?undefined:nearPin(w.land,w)
   const night=visiting()
   if(night){
     const destination=w.destination
@@ -1121,22 +1133,25 @@ function updateHUD(){
     }
     perform.hidden=false
   }else if(!perform.hidden)perform.hidden=true
-  const label=w.route.length?'停步':exhibit?(exhibit.done?'回看':nearby?'到场读':'引路'):chronicle.active&&nearby&&task===chronicle.pin?chronicle.pending===undefined?chronicle===family?'理书':'执笔':'对读':nearby?progress.has(nearby.id)?'重读':'读故事':nextPin()?'寻故事':'看行记'
+  const label=guided?'停步':exhibit?(exhibit.done?'回看':nearby?'到场读':'引路'):chronicle.active&&nearby&&task===chronicle.pin?chronicle.pending===undefined?chronicle===family?'理书':'执笔':'对读':nearby?progress.has(nearby.id)?'重读':'读故事':nextPin()?'寻故事':'看行记'
   if(label!==lastLabel||lastProximity!==(nearby?.id||'')){
     action.classList.toggle('live',!!nearby)
-    action.innerHTML=icon(w.route.length?'close':nearby?'star':nextPin()?'route':'journal')+
+    action.innerHTML=icon(guided?'close':nearby?'star':nextPin()?'route':'journal')+
       `<span>${label}</span><kbd>E</kbd>`
     action.setAttribute('aria-label',label+(nearby?' · '+nearby.name:''))
     lastLabel=label;lastProximity=game.dataset.near=nearby?.id||''
   }
   const next=w.destination
-  route.hidden=!next
-  if(next){
-    const rem=Math.max(1,walkingMetres(w,w.route))
-    const title=approaching?.route===w.route?'走向跳板':w.target?.name||'正在前往'
-    if(lastGuide!==title+rem){
-      route.innerHTML=icon('route')+title+` <strong>${rem} m</strong> `+icon('close')
-      lastGuide=title+rem
+  route.hidden=!guided
+  if(guided){
+    const note=next?Math.max(1,walkingMetres(w,w.route))+' m':'取消'
+    const title=caller?encounter!.pin.name:approaching?.route===w.route?'走向跳板':w.target?.name||'正在前往'
+    if(lastGuide!==title+note){
+      // Retain the same hit target (including its children) on pointer down/up.
+      const digit=route.querySelector('strong')
+      if(digit&&lastGuide.startsWith(title))digit.textContent=note
+      else route.innerHTML=icon('route')+title+` <strong>${note}</strong> `+icon('close')
+      lastGuide=title+note
     }
   }
   if(flat){updateFlatPosition();return}
@@ -1149,7 +1164,7 @@ function updateHUD(){
   const wid=game.clientWidth,h=game.clientHeight
   const head=get('head')
   const headerBottom=head.offsetTop+head.offsetHeight+10
-  const low=next?route.offsetTop+route.offsetHeight+10:headerBottom
+  const low=guided?route.offsetTop+route.offsetHeight+10:headerBottom
   const margin=Math.max(9,head.offsetLeft-6)
   const bounds={left:margin,right:wid-margin,top:low,bottom:h-(h<=540?110:mobile.matches?158:94)}
   const used:typeof bounds[]=[]
@@ -1348,7 +1363,7 @@ function setPaused(state:boolean){
   studio?.pause(paused||!visible||document.hidden)
   routeScreen?.pause(paused||!visible||document.hidden)
   camera?.pause(paused||!visible||document.hidden)
-  if(state){input.reset();rememberBoat();persist()}
+  if(state){releaseStop();input.reset();rememberBoat();persist()}
   lastTime=lastDraw=0
   void audio.pause(paused||!visible||document.hidden).catch(()=>{})
 }
@@ -1405,6 +1420,7 @@ function command(cmd:Command,lens?:Lens,lang?:Lang){
 }
 const notify=rehearsal?()=>{}:connect(command)
 function interact(){
+  if(!trip&&!visiting()&&(!route.hidden||walkingToCaller())){void act('cancel');return}
   if(readyToWrite()){recordStep();return}
   if(visiting()){visitNext();return}
   if(trip){
@@ -1535,7 +1551,7 @@ async function act(name:string){
       else panel('journal')
       break
     }
-    case 'cancel':resumePin=undefined;trip?.stop();afterDock=undefined;walker.cancel();needsDraw=true;updateHUD();break
+    case 'cancel':releaseCaller();resumePin=undefined;trip?.stop();afterDock=undefined;walker.cancel();needsDraw=true;updateHUD();break
     case 'listen':{
       const btn=sheet.querySelector<HTMLButtonElement>('[data-do=listen]')
       const id=active?.id
@@ -1611,6 +1627,7 @@ const input=controls(game,{
     if(trip?.auto){trip.auto=undefined;afterDock=undefined}
     taleOnArrival=pair=undefined
     if(walker.target&&walker.target!==encounter?.pin)resumePin=walker.target
+    releaseCaller()
     walker.cancel();hideTips();needsDraw=true
     if(guided)updateHUD()
   },
@@ -1631,8 +1648,25 @@ const input=controls(game,{
 // Let a thumb reach a HUD action before submitting another weather
 // frame. No changes to the stick, camera gestures or keyboard movement.
 game.addEventListener('pointerdown',event=>{
-  if(!sheet.open&&event.target instanceof Element&&event.target.closest('button'))view?.intent()
+  if(sheet.open||!(event.target instanceof Element))return
+  const button=event.target.closest('button')
+  if(button)view?.intent()
+  if(event.isPrimary&&event.button===0&&(button===route||button===action)&&!trip&&!visiting()&&
+    (!route.hidden||walkingToCaller()))holdingStop={id:event.pointerId,course:walker.route,button}
 },{capture:true,passive:true})
+// Do not open a modal over the pending click. Pointer cancellation or a
+// departure from the page releases the guard without synthesizing a click.
+window.addEventListener('pointerup',event=>{
+  const held=holdingStop
+  if(held?.id!==event.pointerId)return
+  // A mouse released outside the original button cannot click it. Resume
+  // the course on this tick, even if the next paint will arrive late.
+  if(!(event.target instanceof Node)||!held.button.contains(event.target))releaseStop()
+  else requestAnimationFrame(()=>{if(holdingStop===held)releaseStop()})
+},true)
+window.addEventListener('pointercancel',event=>{if(holdingStop?.id===event.pointerId)releaseStop()},true)
+window.addEventListener('blur',releaseStop)
+document.addEventListener('visibilitychange',releaseStop)
 game.addEventListener('click',event=>{
   if(paused||!(event.target instanceof Element))return
   const btn=event.target.closest<HTMLButtonElement>('button')
@@ -1807,6 +1841,10 @@ function step(ms:number){
     if(animating)needsDraw=true
     return animating
   }
+  // A press on Stop suspends the automatic leg immediately. Only a
+  // completed click cancels it. Do not let the button turn into Read
+  // between a pointer's down and up at a neighbouring story.
+  if(holdingStop?.course===walker.route&&walker.route.length&&!lateral&&!forward)return false
   let x=lateral,z=forward
   if(flat){
     x=lateral*Math.cos(walker.yaw)-forward*Math.sin(walker.yaw)
