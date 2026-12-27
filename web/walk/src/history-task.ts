@@ -17,7 +17,7 @@ export function activity(i:number,picks:readonly number[],flat:boolean,cb:Callba
     ['上一页，你先看见了缇萦的家。这一页，把目光放到十户人家。','上一页，你留下了改过的可能。这一页，你想留下谁的日后？','上一页，你记下了一个人的代价。这一页，要衡量十户的分量。'][picks[1]]
   cb.display(`<article class="h-stage" data-page="activity" data-site="${i}" data-mode="loading">
     <div class="h-stage-art">
-      <p>${'一二三'[i]}　/　${row.where}　·　虚构借景</p>
+      <p>${'一二三'[i]} / ${row.where}<span><i aria-hidden="true"> · </i>虚构借景</span></p>
       <button class="h-object" aria-label="${label}" disabled><canvas aria-hidden="true"></canvas><span hidden></span></button>
       <div class="h-motion">正在取出器物…</div>
     </div>

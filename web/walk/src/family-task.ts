@@ -15,7 +15,7 @@ export function familyTask(book:PathMemory,cb:PathControls,flat:boolean):PathAct
   const clue=send?'来目有'+tags.filter((_,n)=>n!==gap).join('、')+'。选出对方缺少的题签。':marker
   cb.display(`<article class="h-stage f-stage" data-page="activity" data-site="${site}" data-mode="loading">
     <div class="h-stage-art">
-      <p>${'一二三'[i]} / ${place(site)} · 虚构借景</p>
+      <p>${'一二三'[i]} / ${place(site)}<span><i aria-hidden="true"> · </i>虚构借景</span></p>
       <button class="h-object" aria-label="${marker}拖动转动道具" disabled><canvas aria-hidden="true"></canvas><span hidden></span></button>
       <div class="h-motion">正在取出书具…</div>
     </div>

@@ -150,3 +150,28 @@
 .h-print-head{display:flex;gap:14px;align-items:center;min-height:62px;padding:6px 46px 9px 0;text-align:left}
 .h-print-head .secondary{min-height:44px;flex:none}
 #h-art img{display:block}
+
+/* Keep the object within reach as its questions scroll on smaller landscape displays. */
+@media (max-height:550px) and (orientation:landscape){
+  @container (min-width:460px) and (max-width:642px){
+    #sheet.sheet-records:has(.h-stage) .close{float:left;margin:7px -54px -60px 7px;top:7px}
+    .h-stage{display:grid;grid-template-columns:41% 59%}
+    .h-stage-art{position:sticky;align-self:start;top:0;min-height:0;max-height:none;justify-content:center;height:min(calc(94dvh - 2px),calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 2px))}
+    .h-stage-art>p{padding:12px 14px 5px 58px;line-height:1.4;min-height:53px;letter-spacing:normal;text-wrap:balance}
+    .h-stage-art>p span{display:block;color:#ddd0af}
+    .h-stage-art>p span i{display:none}
+    .h-stage-art button.h-object{height:clamp(118px,calc(100dvh - 147px),330px);min-height:0;flex:1 1 auto}
+    .h-stage .h-motion{padding:3px 12px 14px;line-height:1.5;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+    .h-stage .h-body{padding:14px 16px 18px;min-width:0}
+    .h-console>.eyebrow{display:none}
+    #sheet .h-stage h2{margin:0 0 7px;font-size:22px}
+    .h-stage .h-invite,.h-stage .h-echo,.h-stage .h-result{padding-right:0;line-height:1.55}
+    .h-stage .h-options{gap:5px}
+    .h-stage .h-actions{gap:8px}
+    .h-stage .h-actions button{padding-inline:7px}
+    .h-stage .h-count i{width:clamp(30px,6.6cqw,39px);height:39px}
+    .h-stage .h-paper{flex-direction:column;padding:12px 6px;gap:4px;font-size:21px;line-height:1.35}
+    .h-stage .f-paper{gap:5px}
+    .h-stage .f-paper b{padding:8px 10px;font-size:1.1rem}
+  }
+}

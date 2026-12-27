@@ -187,6 +187,7 @@ try{
     await settled()
     const chosen=await page.innerText('.h-note')
     await shot(id+'-choice',true)
+    if(process.env.SHORT==='1')await (await import('./compact-stage.mjs')).compactStage(page,id,out)
     await tap('[data-seal]');await stage('compare')
     assert.equal(await page.innerText('.h-my p'),chosen)
     const raw=await page.innerText('.h-quote blockquote')

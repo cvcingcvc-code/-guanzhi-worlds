@@ -94,3 +94,12 @@
 从问境选定雪夜后，[原先又问要走哪条线](../evidence/walk/126-before.jpg)。改为[先看水路与三站动作](../evidence/walk/126-after.jpg)，再[决定要不要自己掌橹](../evidence/walk/126-cta.jpg)。不先公布王子猷的答案。[换旅程](../evidence/walk/126-switch.jpg)仍能看原来的三线图。
 
 [1440 桌面](../evidence/walk/126-wide.jpg) / [568 横屏](../evidence/walk/126-compact.jpg) / [同宽放大字体](../evidence/walk/126-type.jpg)。窄横屏压缩站点之间的空白，桥景顺着标题拉开，主按钮与标题分栏。[引路](../evidence/walk/126-resume.jpg)与[抵达](../evidence/walk/126-ashore.jpg)明确区分。复核轻量版发现已站在渡口时[仍显示听雨桥](../evidence/walk/126-map-a.jpg)，修为[最近可读地点](../evidence/walk/126-map-b.jpg)，路上显示所属游境。
+
+## 第 127 轮 · 小横屏也能边看边选
+
+| 568×320 | 原先只能看到题头 | 现在能直接操作 |
+|---|---|---|
+| 家书 | [书匣](../evidence/walk/125-short.jpg) | [按下一步开匣](../evidence/walk/127-box.jpg) · [选谁守书](../evidence/walk/127-tea.jpg) |
+| 记史 | [上书](../evidence/walk/125-short2.jpg) | [展读](../evidence/walk/127-letter.jpg) · [写下改过的追问](../evidence/walk/127-scroll.jpg) |
+
+左侧器物与关闭键固定，拇指可以转动、点题签。上下来回读右侧的文字时，器物保持在同一高度。初稿的「虚构借景」[最后一字挤到下一行](../evidence/walk/127-bad.jpg)，现独立成行，动作提示也优先保留词组。模拟屏幕两侧各 36、底部 18 像素不可用，文字再放大 25%，对照[理书](../evidence/walk/127-cards.jpg)、[选段](../evidence/walk/127-read.jpg)、[滚到最下](../evidence/walk/127-decision.jpg)与[轻量十户](../evidence/walk/127-ink.jpg)。较长的题目仍需滚动。普通[竖屏](../evidence/walk/127-family.jpg)和[电脑](../evidence/walk/127-1280.jpg)保留原来的布局。
