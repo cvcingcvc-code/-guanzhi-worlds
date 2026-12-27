@@ -1,3 +1,5 @@
+import {inEnglish} from './rice-note'
+import {places} from './rice-place'
 import {practiceEn} from './archive/practice-english'
 import {even,mixLine} from './tea-table'
 export {practiceEn}
@@ -34,6 +36,8 @@ export function view(root:HTMLElement,sheet:HTMLDialogElement,step:Reading){
   label('.listen span',id==='bell'?'Hear the bell':'Strike the jar')
   if(!answer||review)label('.prose',a.scene)
   if(!answer){
+    label('.meal-entry b','Where would you put the rice?')
+    label('.meal-entry small','Try placing the bowl · Imagined')
     label('.night-invitation b',step.resume?'Resume the night visit':'Try the night visit')
     label('.night-invitation small','Make your own choice · Chinese controls')
     label('.story-text h3',a.question)
@@ -54,6 +58,13 @@ export function view(root:HTMLElement,sheet:HTMLDialogElement,step:Reading){
       const zh=link.textContent
       edits.push(on=>link.textContent=on?'Source'+(refs.length===1?'':' '+(index+1))+' ↗':zh)
     })
+    const meal=places.find(key=>key===root.querySelector<HTMLElement>('.meal-note')?.dataset.setting)
+    if(id==='rice'&&meal){
+      const {note,question}=inEnglish(meal)
+      label('.meal-note b','My choice · Imagined today')
+      label('.meal-note p',note)
+      label('.meal-note em',question)
+    }
     if(id==='tea'&&step.tea){
       const {order,guest}=step.tea
       const first=practiceEn.offering(guest)

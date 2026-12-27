@@ -118,7 +118,7 @@ export function story(pin:Landmark,p:Progress,choice?:number,review=false,fresh=
   const afloat=sailing&&pin.id==='bell'
   const pier=pin.id==='boat'||pin.id==='canal'
   const sound=pin.id==='bell'?'听一声钟':pin.id==='drum'&&!answer?'击一次缶':''
-  return `<div class="tale">
+  return `<div class="tale" lang="zh-Hans">
     <div class="story-art" style="background-image:url(./art/${s.art}.webp)">
       <div><span class="tag">${s.period}　·　${s.genre}</span>${heading(s.title)}</div>
       <span class="art-place">${pin.name} · 虚构借景</span>

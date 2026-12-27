@@ -1,4 +1,6 @@
 import type {Tour} from './curation/tour'
+import type {Setting} from './rice-place'
+import {mealNote} from './rice-note'
 import {storyReader,soundCaption} from './tale-reader'
 import {type Land,type Landmark,lands,landmarks,findPin,nearPin,wrap,floor,distance,heading,TAU} from './places'
 import {meet,placeCall,streetTalk,callName} from './encounter'
@@ -154,7 +156,7 @@ function persist(passive=false){
   if(!loading)progress.checkpoint(walker.land,walker.pose(),passive)
 }
 function disposeStudio(){
-  if(knownDialog==='listening')needsDraw=true
+  if(knownDialog==='listening'||knownDialog==='meal')needsDraw=true
   routeScreen?.dispose();routeScreen=undefined
   folio?.dispose();folio=undefined
   studio?.dispose();studio=undefined
@@ -251,7 +253,7 @@ function closeSheet(retake=false){
 }
 function display(type:string,html:string){
   if(knownDialog==='chat'&&type!=='chat')resetGesture()
-  if(type!=='story'&&type!=='practice')setVisitor()
+  if(type!=='story'&&type!=='practice'&&type!=='meal')setVisitor()
   taleOnArrival=undefined
   disposeStudio()
   input.reset()
@@ -427,7 +429,28 @@ function listenByBoat(){
       '<p role="status">暂时无法看水纹，仍可读诗或直接听钟。</p>')
   })
 }
-function openTale(pin:Landmark,review=false,fromBoat=false){
+function openMeal(){
+  const pin=active
+  if(pin?.id!=='rice'||knownDialog!=='story'||!sheet.querySelector('[data-do="meal"]')||rehearsal||trip)return
+  const en=!!sheet.querySelector('.tale[lang=en]')
+  const back=()=>openTale(pin,false,false,true)
+  display('meal',`<div id="rice-prep" class="pad"><h2 id="heading">${en?'Setting the table…':'摆好碗筷…'}</h2></div>`)
+  const pending=get('rice-prep')
+  const here=()=>sheet.open&&knownDialog==='meal'&&active===pin
+  void import('./rice-supper').then(({supper})=>{
+    if(!pending.isConnected||!here())return
+    studio=supper(sheet,pending,en,flat?undefined:view,{
+      back,compare:key=>{if(here())reveal(2,key)}
+    })
+    if(paused||!visible||document.hidden)studio.pause(true)
+  }).catch(()=>{
+    if(!pending.isConnected||!here())return
+    back()
+    const line=sheet.querySelector('[data-do="meal"]')
+    line?.insertAdjacentHTML('afterend',`<p role="status">${en?'The table could not load. Retry or read the passage.':'未能摆好饭桌，请重试或继续读原文。'}</p>`)
+  })
+}
+function openTale(pin:Landmark,review=false,fromBoat=false,returning=false){
   if(trip&&!review&&pin.id==='bell'&&trip.bell){
     trip.stop();afterDock=undefined
   }else if(!review&&(nearPin(walker.land,walker)?.id!==pin.id||!!walker.route.length)){
@@ -452,7 +475,11 @@ function openTale(pin:Landmark,review=false,fromBoat=false){
     }
     heardHere(sheet,guided?journey.reach:progress.data.reach,review,progress.local&&(!guided||journey.local))
   }
-  if(!fromBoat&&(!wantsBell()||pin.id!=='bell'))audio.chime(pin.id==='bell'?'bell':pin.id==='drum'?'drum':'open')
+  if(!review&&!rehearsal&&!trip&&pin.id==='rice'){
+    sheet.querySelector('.story-text .prose')?.insertAdjacentHTML('afterend',
+      `<button class="boarding meal-entry" data-do="meal">${icon('rice')}<span><b>把饭放在哪里？</b><small>先摆一碗饭 · 当代设想</small></span></button>`)
+  }
+  if(!returning&&!fromBoat&&(!wantsBell()||pin.id!=='bell'))audio.chime(pin.id==='bell'?'bell':pin.id==='drum'?'drum':'open')
   if(!review&&!pair&&pin.id==='boat'&&!trip&&(!journey.phase||journey.phase==='boat'||journey.phase==='finished')){
     sheet.querySelector('.story-text .prose')?.insertAdjacentHTML('afterend',inviteNight(flat,journey.night))
     const alternate=sheet.querySelector('.story-text h3')
@@ -461,15 +488,17 @@ function openTale(pin:Landmark,review=false,fromBoat=false){
   if(!rehearsal&&!pair&&!trip&&(review||!inStory(pin.id)))readTale(sheet,{
     id:pin.id,review,total:progress.total(pin.land),resume:!!journey.night,tea:progress.data.tea
   })
-  if(!review&&!fromBoat)notify({type:'visit',...details(),id:pin.id})
+  if(!returning&&!review&&!fromBoat)notify({type:'visit',...details(),id:pin.id})
 }
-function reveal(value:number){
-  if(!active||knownDialog!=='story'||!sheet.querySelector('[data-choice]'))return
+function reveal(value:number,setting?:Setting){
+  const served=!!setting&&knownDialog==='meal'&&active?.id==='rice'
+  if(!active||!served&&(knownDialog!=='story'||!sheet.querySelector('[data-choice]')))return
   const guided=!pair&&inStory(active.id)
   if(guided&&(value!==0&&value!==1||active.id==='bell'&&!journey.hearing))return
   const fresh=progress.award(active.id)
   if(guided)journey.read(active.id,value,atBridge())
   display('story',screen.story(active,progress,value,false,fresh,!!trip))
+  if(served&&setting)sheet.querySelector('blockquote')?.insertAdjacentHTML('afterend',mealNote(setting))
   if(pair)pairedReading(sheet,pair)
   else if(guided)storyStep(sheet,journey,active.id,true)
   if(!pair&&active.id==='bell')heardHere(sheet,guided?journey.reach:progress.data.reach,true,progress.local&&(!guided||journey.local))
@@ -1367,6 +1396,7 @@ async function act(name:string){
     case 'zoom-reset':
       if(sheet.open)closeSheet()
       zoom(0);break
+    case 'meal':openMeal();break
     case 'tea-host':{
       const host=view?.keeper,words=practiceWords(sheet)
       if(knownDialog!=='practice'||!sheet.querySelector('.studio[data-brew=froth]'))return

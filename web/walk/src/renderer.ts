@@ -7,6 +7,8 @@ import {counterLight} from './counter-light'
 import {teaKeeper} from './tea-keeper'
 import {egret} from './egret'
 import type {listeningLens} from './echo-lens'
+import type {setOut} from './rice-table'
+import type {Placement} from './rice-place'
 import type {Ripple} from './echo-bank'
 import {neighbour} from './neighbour'
 import {frameSpeaker} from './speaker-view'
@@ -689,6 +691,48 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       }
       return {render,dispose(){release();lens.dispose();lastMirror=-1}}
     }
+    // The table is borrowed for this conversation only. Keep the river's
+    // water, sky, light, basket and buildings, even at the closest setting.
+    function mealView(make:typeof setOut){
+      if(!river)throw Error('A riverside view is required')
+      const lens=make(sun.surface),eye=lens.camera,water=river
+      lens.table.visible=false;stage.add(lens.table)
+      let refresh=true,last=''
+      function aim(above:number,below:number){
+        if(width!==canvas.clientWidth||height!==canvas.clientHeight)resize()
+        const framing=[width,height,above,below].join('/')
+        if(framing!==last){refresh=true;last=framing;resolution(true);restored=true}
+        return lens.aim(width,height,above,below)
+      }
+      function render(frame:Placement){
+        if(signal.aborted||gl.isContextLost())throw Error('Stage unavailable')
+        if(!refresh&&busy(performance.now(),false))return false
+        const u=sun.uniforms,person=u.hero.value.clone()
+        const hero=char.root.visible,path=guide.strip.visible,air=flakes.visible
+        release()
+        try{
+          char.root.visible=guide.strip.visible=flakes.visible=false
+          u.hero.value.set(300,0,300)
+          if(refresh){
+            water.draw(renderer,stage,eye,waterView)
+            focus(eye,detail(),false,true)
+            refresh=false
+          }
+          lens.place(frame)
+          lens.table.visible=true
+          renderer.render(stage,eye)
+          pending=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0)
+          submitted=performance.now();ambient=false
+          return true
+        }finally{
+          lens.table.visible=false
+          char.root.visible=hero;guide.strip.visible=path;flakes.visible=air
+          u.hero.value.copy(person)
+          lastMirror=-1;frozenMirror=''
+        }
+      }
+      return {aim,render,dispose(){release();lens.dispose()}}
+    }
     function project(p:Point,altitude:number){
       vector.set(p.x,altitude,p.z).project(camera)
       if(vector.z>1||vector.z< -1||!unobstructed(land,camera.position,p,altitude))return null
@@ -706,7 +750,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       if(reduced.matches)return false
       return pace.ready(ms)&&elapsed>(low?124:50)
     }
-    return {setQuality,setHour,keeper,dolly,draw,soundView,busy,resume,resident,egret:wader?.bird,
+    return {setQuality,setHour,keeper,dolly,draw,soundView,mealView,busy,resume,resident,egret:wader?.bird,
       lensScale:(factor:number)=>{canvas.style.scale=factor>1?String(factor):''},ambientDue,project,detailView,studyPoint,ground,
       intent:()=>pace.intent(performance.now()),calm:()=>pace.calm,blossoms:kit.blossoms,dispose:()=>{release();dispose()},resize,photograph,figureVisible:()=>char.root.visible,settling:()=>settling}
   }catch(err){dispose();throw err}

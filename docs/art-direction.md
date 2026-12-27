@@ -244,3 +244,15 @@
 沿用相遇时的眼位。交谈期间根据肩部外的手臂活动范围、近大远小与答话区域，临时调整视角和画面中心。两次答话之间不追着手来回摆。退出后恢复原放大倍数，根据投影头高避让。横屏最窄时人有些小，平板下摆和扫帚尖仍可能落到答话框后。不给回答加图形替身。
 
 [江南竖屏](../evidence/walk/143-rain.jpg) · [568 × 320](../evidence/walk/143-side.jpg) · [平板](../evidence/walk/143-tablet.jpg) · [宽屏](../evidence/walk/143-desktop.jpg) · [真实模型顶点投影](../evidence/walk/143-poses.json) · [缩放恢复操作](../evidence/walk/143-zoom.json)
+
+## 第 144 轮 · 热饭放多近
+
+[旧入口](../evidence/walk/144-old.jpg)沿用原有史传问答。[新入口](../evidence/walk/144-in.jpg)可先试一碗饭，也能直读原典。屋檐下没有替陌生人设定一句回答。只让客人决定自己离对方多近。以下均为运行时画面。
+
+| 第一稿，另一双筷子被碗挡住 | 改用靠前的两副碗筷 |
+|---|---|
+| ![初次共坐](../evidence/walk/144-alpha.jpg) | ![同一机位尺寸调整桌面](../evidence/walk/144-middle.jpg) |
+
+[先问一声](../evidence/walk/144-near.jpg) · [一起吃](../evidence/walk/144-both.jpg) · [留出距离](../evidence/walk/144-away.jpg) · [原文和个人选择](../evidence/walk/144-proof.jpg) · [纸上示意](../evidence/walk/144-fallback.jpg) · [离开后](../evidence/walk/144-back.jpg)。
+
+同一河岸、竹篮与光照。用三维近景摆一张临时矮桌，桌上有空陶碗、釉碗、编席、米粒、箸、木盖。沿桌面滑，左端留一双、中间摆两双、另一端加盖。投影算出拖动的起止点。桌面没有独立的 WebGL 实例，退出收起。纸上版也可拖动，明确标示意。桌面和动作都是当代设想，不能当作饮食史、器物断代或漂母事迹的物证。
