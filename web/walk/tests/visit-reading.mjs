@@ -51,10 +51,13 @@ async function layout(key,snap=true){
       if(b.left<box.left-1||b.right>box.right+1||node.scrollWidth>node.clientWidth+1)clipped.push(tag(node))
       if(v&&!node.contains(v)&&v.closest('button,summary,a'))blocked.push([tag(node),tag(v)])
     }
-    return {w:innerWidth,h:innerHeight,small,blocked,clipped,over:Math.max(sheet.scrollWidth-sheet.clientWidth,document.documentElement.scrollWidth-innerWidth)}
+    const tool=sheet.querySelector('.toolroom')
+    const scroll=tool?Math.max(sheet.scrollHeight-sheet.clientHeight,...[...tool.querySelectorAll('.lesson')].map(n=>n.scrollHeight-n.clientHeight)):0
+    const hidden=tool?controls.filter(n=>{const b=n.getBoundingClientRect();return !n.contains(document.elementFromPoint(b.left+b.width/2,b.top+b.height/2))}).map(tag):[]
+    return {w:innerWidth,h:innerHeight,small,blocked,clipped,scroll,hidden,over:Math.max(sheet.scrollWidth-sheet.clientWidth,document.documentElement.scrollWidth-innerWidth)}
   })
   report.push({key,width,height,mode,...row})
-  const bad=row.over>1||row.small.length||row.blocked.length||row.clipped.length
+  const bad=row.over>1||row.scroll>1||row.hidden.length||row.small.length||row.blocked.length||row.clipped.length
   if(bad)faults.push(report.at(-1))
   if(snap||bad)await screenshot(key)
 }
@@ -107,6 +110,26 @@ async function present(id,lang,change=false){
       assert.match(await button('.result').innerText(),/第二沸.*set one ladle/)
     }else assert.match(await button('.rubbing p').first().innerText(),/令赵王鼓瑟/)
     await layout('practise-'+id)
+    if(id==='tea'){
+      for(let i=0;i<2;i++)await tap('[data-tool=scoop]')
+      await tap('[data-tool=divide]')
+      for(const seat of [0,1,2,0,1,2])await tap('[data-seat="'+seat+'"]')
+      await tap('[data-seat="1"]')
+      await wait('[data-serving=offer]')
+      await layout('serve-'+id)
+      if(process.env.ROTATE){
+        const same=await button('.serving .tea-turn').innerText()
+        for(const size of [...process.env.ROTATE.split(' '),width+'x'+height]){
+          const [w,h]=size.split('x').map(Number)
+          await page.setViewportSize({width:w,height:h})
+          await layout('rotate-'+size)
+          await wait('[data-serving=offer]')
+          assert.equal(await button('.serving .tea-turn').innerText(),same)
+          assert.equal(await button('[data-seat="1"]').getAttribute('aria-pressed'),'true')
+        }
+      }
+      await tap('[data-cup=back]')
+    }
     await tap('[data-review='+id+']')
     await wait('.tale[lang=en] .verdict')
   }

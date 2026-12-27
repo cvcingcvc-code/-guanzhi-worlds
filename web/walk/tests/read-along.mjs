@@ -60,6 +60,15 @@ async function measure(key,save){
         const top=document.elementFromPoint(x,y)
         if(top&&!v.contains(top)&&top.closest('button,a,summary'))blocked.push([tag(v),tag(top)])
       }
+      // Padding counts towards the block, so check actual lines against the dismiss target.
+      const close=sheet.querySelector('.close').getBoundingClientRect()
+      for(const first of seen('.story-text .prose:first-child')){
+        const text=document.createRange()
+        text.selectNodeContents(first)
+        for(const line of text.getClientRects()){
+          if(line.top<close.bottom&&line.bottom>close.top&&line.right>close.x-4&&line.x<close.right)overlap.push(['line','close',Math.round(close.x-line.right)])
+        }
+      }
       const targets=seen('.close,.story-tools .art-place,.tale-language,.tag,h2,.study-entry,.story-art .tag,.verdict,.night-invitation')
       for(const [index,v] of targets.entries())for(const t of targets.slice(index+1)){
         const b=v.getBoundingClientRect(),c=t.getBoundingClientRect()

@@ -174,3 +174,15 @@
 | ![到场后突然出现中文](../evidence/walk/137-cn.jpg) | ![到场后延续英文提问](../evidence/walk/137-en.jpg) |
 
 [茶寮练习](../evidence/walk/137-tool.jpg) · [改选中文](../evidence/walk/137-zh.jpg) · [360 宽东廊](../evidence/walk/137-turn.jpg) · [桌面击缶](../evidence/walk/137-drum.jpg)。轻量示意图与三维证据分开。截图发现[嵌入小横屏](../evidence/walk/137-embed.jpg)在外页留出侧栏后，游戏实际宽 453，锅和按钮要分屏找。另查 342 × 597 的实际内页。
+
+## 第 138 轮 · 侧栏挤掉了锅
+
+嵌入外页保留带团人需要的暂停与改选。568 × 320 的内页实际只有 453 × 320。原来点完舀水，自动滚到按钮，下一步加茶时锅在画外。现在把器物留在左侧，右边只放这一步要读和做的事。竖屏收紧的是托盘、说明与留白，继续露出回读和退出。下面是同尺寸同进度的轻量版。
+
+| 原画面 | 调整后 |
+| --- | --- |
+| ![原嵌入页操作后](../evidence/walk/138-original.jpg) | ![嵌入页操作后仍能看到气泡](../evidence/walk/138-now.jpg) |
+| ![453 宽初态缺少动作](../evidence/walk/138-old.jpg) | ![舀水与锅同屏](../evidence/walk/138-new.jpg) |
+| ![342 宽回读在下面](../evidence/walk/138-up.jpg) | ![回读、再击与史料都可见](../evidence/walk/138-fix.jpg) |
+
+[440 宽故事](../evidence/walk/138-story.jpg)保留标题、双语切换与进入器物的邀请。长文右栏可滚读，关闭键只占首行附近的空间。另看[320 宽止沸](../evidence/walk/138-mini.jpg)、[三倍像素比先奉行人](../evidence/walk/138-touch.jpg)、[换到大屏仍选中行人](../evidence/walk/138-after.jpg)。第一版把重置和关闭挤到一处，缩短竖屏后又发现器物与关闭相碰。现在分别给标题与出处留位。

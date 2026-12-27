@@ -2137,7 +2137,7 @@ details a svg{width:15px}
   #sheet .tale:has(.boarding) .story-tools{margin-right:-6px}
   #sheet .tale:has(.boarding):has(.story-tools) .story-text .verdict{margin-right:41px;padding-right:5px}
 }
-@media(min-width:520px) and (max-height:550px){
+@media(min-width:520px) and (max-height:550px),(min-width:440px) and (max-height:400px){
   #sheet.sheet-story:has(.tale:not([hidden]) .story-tools){width:min(936px,calc(100vw - 22px));height:94dvh}
   #sheet .tale:not([hidden]):has(.story-tools){
     display:grid;grid-template-columns:38% 62%;position:relative;height:100%;grid-template-rows:100%
@@ -2146,8 +2146,8 @@ details a svg{width:15px}
   #sheet .tale:has(.story-tools) .story-tools{margin-inline:0;gap:4px}
   #sheet .tale:has(.story-tools) .story-art h2{font-size:clamp(19px,3.18cqw,25px);letter-spacing:0}
   #sheet .tale:has(.story-tools) .story-text{overflow:auto;padding:14px 16px 17px;scrollbar-width:thin}
-  #sheet .tale:has(.story-tools) .verdict{margin-right:48px;padding-right:0}
-  #sheet .tale:has(.story-tools) .story-text .prose:first-child{padding-right:44px}
+  #sheet .tale:has(.story-tools) .verdict{margin-right:52px;padding-right:0}
+  #sheet .tale:has(.story-tools) .story-text .prose:first-child::before{content:"";float:right;width:54px;height:46px}
   #sheet .tale:has(.story-tools) .story-bottom{position:static;margin:10px 0 0;padding:0;border:0;box-shadow:none}
   #sheet .tale:has(.story-tools) .study-entry{position:absolute;left:12px;bottom:13px;width:calc(38% - 24px);padding:12px 10px;gap:8px}
   #sheet .tale:has(.story-tools):has(.study-entry) .story-art{padding-bottom:118px}
@@ -2196,7 +2196,7 @@ details a svg{width:15px}
   .toolroom[lang=en] .rubbing{padding:6px 11px}
   #sheet .toolroom[lang=en] .rubbing p{line-height:1.38}
 }
-@media(min-width:520px) and (max-height:550px){
+@media(min-width:520px) and (max-height:550px),(min-width:440px) and (max-height:400px){
   #sheet.sheet-practice:has(.toolroom){width:min(970px,calc(100vw - 20px))}
   .toolroom{
     display:grid;grid-template-columns:40% minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;
@@ -2229,7 +2229,7 @@ details a svg{width:15px}
   .toolroom .cup-list b{font-size:16px}
   .toolroom .tea-reading a{font-size:13px}
 }
-@media(min-width:520px) and (max-width:740px) and (max-height:550px){
+@media(min-width:520px) and (max-width:740px) and (max-height:550px),(min-width:440px) and (max-width:519px) and (max-height:400px){
   .toolroom .credited{font-size:12px}
   .toolroom .practice-head .again svg{display:none}
   .toolroom .practice-head .again{font-size:13px;padding-inline:1px}
@@ -2246,5 +2246,60 @@ details a svg{width:15px}
 .optional-page [data-retry-reading]{display:flex;width:100%;margin-top:18px;min-height:48px}
 #sheet .reading-error{margin-bottom:13px}
 @media(min-width:520px) and (max-height:550px){
+  #sheet .reading-error{padding-right:50px}
+}
+
+/* Small landscape iframe. Keep the working surface beside the actions. */
+@media(min-width:440px) and (max-width:519px) and (max-height:400px){
+  #sheet.sheet-practice:has(.toolroom){width:calc(100vw - 12px);max-height:calc(100dvh - max(5px,env(safe-area-inset-top)) - max(5px,env(safe-area-inset-bottom)))}
+  .toolroom{grid-template-columns:36% minmax(0,1fr);height:calc(100dvh - max(6px,env(safe-area-inset-top)) - max(6px,env(safe-area-inset-bottom)))}
+  .toolroom .tray .provenance{margin:0;min-height:36px;justify-content:center;line-height:1.28}
+  .toolroom .lesson{padding:5px 9px}
+  .toolroom .practice-head{padding-right:53px;gap:4px}
+  #sheet .toolroom[lang] .practice-head h2{font-size:19px}
+  #sheet.sheet-practice .toolroom .practice-head .again{font-size:13px;letter-spacing:0;min-width:44px;white-space:nowrap}
+  .toolroom .practice-head .again{padding:0}
+  .toolroom .knobs,.toolroom .hands{gap:5px}
+  .toolroom .hands button,.toolroom .knobs button{padding:4px;line-height:1.3}
+  .toolroom .result,.toolroom[lang=en] .result{margin:2px 0 6px;line-height:1.38;min-height:0}
+  .toolroom .explain{margin:4px 0 0;line-height:1.38}
+  .toolroom .rubbing .inscription{gap:6px}
+  .toolroom .rubbing{padding:5px 7px}
+  .toolroom .rubbing p{font-size:14px}
+  .toolroom .tea-reading{font-size:14px;line-height:1.37}
+  .toolroom .cup-list{gap:5px}
+  .toolroom .tea-turn,.toolroom .tea-reading{margin:2px 0}
+  .toolroom .studio-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #sheet .toolroom .studio-nav button{font-size:13px;line-height:1.36;padding:3px 0}
+  .toolroom[data-serving=offer] .studio-nav button:last-child{grid-column:1/-1}
+  .toolroom[data-serving=offer] .studio-nav button{white-space:normal}
+}
+/* A narrow frame still has a page heading and footer outside the game. */
+@media(max-width:519px) and (min-height:510px) and (max-height:665px){
+  #sheet.sheet-practice:has(.toolroom){width:calc(100vw - 18px);max-height:calc(100dvh - max(8px,env(safe-area-inset-top)) - max(8px,env(safe-area-inset-bottom)))}
+  #sheet.sheet-practice:has(.toolroom) .close{top:7px;margin:7px 9px -60px -60px}
+  .toolroom .tray .provenance{min-height:53px;padding:4px 0 0;margin:0 57px 0 14px}
+  #sheet.sheet-practice .toolroom .artifact{height:clamp(106px,calc(93dvh - 426px),153px)}
+  #sheet.sheet-practice .toolroom .bench{padding:4px 12px 7px}
+  #sheet.sheet-practice .toolroom .explain{margin:4px 0}
+  #sheet .toolroom .studio-nav{padding-top:5px}
+  #sheet .toolroom .rubbing{padding:5px 9px;margin:3px 0 5px}
+  .toolroom .rubbing .inscription{margin-top:3px}
+  .toolroom .result{line-height:1.39;min-height:2.78em}
+  .toolroom .serving .tea-reading{line-height:1.42}
+}
+/* The bilingual reading can sit in a smaller frame than the host page. */
+@media(min-width:440px) and (max-width:519px) and (max-height:400px){
+  #sheet .tale:has(.story-tools) .story-art{padding:8px 9px 12px;gap:5px}
+  #sheet .tale .story-tools .art-place{font-size:12.5px;padding:4px}
+  #sheet .tale .tale-language{font-size:13px;min-width:45px;padding-inline:6px}
+  #sheet .tale:has(.story-tools) .story-text{padding:13px}
+  #sheet .tale:has(.story-tools) .tag{font-size:13px;margin-bottom:4px;letter-spacing:0}
+  #sheet .tale:has(.story-tools) .study-entry{left:8px;bottom:9px;width:calc(38% - 16px);gap:3px;padding:9px 7px}
+  #sheet .tale:has(.story-tools) .study-entry svg{display:none}
+  #sheet .tale:has(.story-tools) .study-entry b{font-size:16px;line-height:1.25}
+  #sheet .tale:has(.story-tools) .study-entry small{line-height:1.34;font-size:12px;text-wrap:balance}
+  #sheet .tale:has(.story-tools):has(.study-entry) .story-art{padding-bottom:105px}
+  #sheet .tale:has(.story-tools) .observation span{overflow-wrap:anywhere}
   #sheet .reading-error{padding-right:50px}
 }
