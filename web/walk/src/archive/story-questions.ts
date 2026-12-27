@@ -54,7 +54,7 @@ export const questions:Record<GameKey,EnglishStory>={
   },
   law:{
     time:'Western Han',kind:'Historical biography',
-    scene:'A passer-by frightened the emperor’s horses. Zhang Shizhi imposed a fine. Emperor Wen was angry. What if a horse had thrown him?',
+    scene:'A man stepped out from under a bridge and startled Emperor Wen’s horse. Zhang Shizhi imposed a fine. The emperor was angry. What if he had been hurt?',
     question:'How did Zhang respond?',
     answers:['He defended the fine under the law.','He increased the penalty to calm the emperor.'],
     reading:'Zhang stood by the fine. If a ruling changed with the emperor’s mood, who could rely on the law? After a long silence, the emperor accepted the ruling.',

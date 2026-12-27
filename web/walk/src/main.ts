@@ -1,4 +1,5 @@
 import type {Tour} from './curation/tour'
+import {bridgeNote,type Hearing} from './bridge-note'
 import {setting} from './rice-place'
 import {atTea,placeInBook,type Prompt} from './rice-note'
 import {storyReader,soundCaption} from './tale-reader'
@@ -239,7 +240,7 @@ function closeSheet(retake=false){
   if(!retake&&camera)leaveFinder()
   disposeStudio()
   if(sheet.open)sheet.close()
-  if(knownDialog==='photo'||knownDialog==='album'||sheet.querySelector('#meal-copy'))sheet.replaceChildren()
+  if(knownDialog==='photo'||knownDialog==='album'||knownDialog==='hearing'||sheet.querySelector('#meal-copy'))sheet.replaceChildren()
   game.dataset.dialog=''
   knownDialog=''
   active=undefined
@@ -253,7 +254,7 @@ function closeSheet(retake=false){
 }
 function display(type:string,html:string){
   if(knownDialog==='chat'&&type!=='chat')resetGesture()
-  if(type!=='story'&&type!=='practice'&&type!=='meal')setVisitor()
+  if(type!=='story'&&type!=='practice'&&type!=='meal'&&type!=='hearing')setVisitor()
   taleOnArrival=undefined
   disposeStudio()
   input.reset()
@@ -461,6 +462,33 @@ async function copyTable(){
     if(root.isConnected)root.querySelector('.caption')!.textContent='制笺暂时不可用。两次选择仍可在行记查看，请回行记重试。'
   }
 }
+type CourtPick={code:Hearing;epoch?:string;expected?:Hearing}
+function lookFromBridge(){
+  const pin=active
+  if(pin?.id!=='law'||knownDialog!=='story'||!sheet.querySelector('[data-do="hearing"]')||rehearsal||trip||pair)return
+  const en=!!sheet.querySelector('.tale[lang=en]')
+  const {epoch,hearing:expected}=progress.data
+  const back=()=>openTale(pin,false,false,true)
+  display('hearing',`<div id="hearing-prep" class="pad"><h2 id="heading">${en?'Unfolding the bridge…':'展开桥景…'}</h2></div>`)
+  const pending=get('hearing-prep')
+  const here=()=>sheet.open&&knownDialog==='hearing'&&active===pin
+  void import('./bridge-study').then(({bridgeStudy})=>{
+    if(!pending.isConnected||!here())return
+    studio=bridgeStudy(sheet,pending,en,flat,expected,back,code=>{
+      if(!here())return
+      if(progress.sync()==='reset'||progress.data.epoch!==epoch){
+        closeSheet()
+        message(en?'Journal reset. Nothing saved.':'行记已清空，本次没有写入。')
+      }else reveal(2,undefined,{code,expected,epoch})
+    })
+    if(paused||!visible||document.hidden)studio.pause(true)
+  }).catch(()=>{
+    if(!pending.isConnected||!here())return
+    back()
+    sheet.querySelector('[data-do="hearing"]')?.insertAdjacentHTML('afterend',
+      `<p role="status" class="bridge-error">${en?'Could not open the model. Retry or read the passage.':'桥景暂时打不开，可重试或直接读原文。'}</p>`)
+  })
+}
 function openMeal(){
   const pin=active
   if(pin?.id!=='rice'||knownDialog!=='story'||!sheet.querySelector('[data-do="meal"]')||rehearsal||trip)return
@@ -508,6 +536,11 @@ function openTale(pin:Landmark,review=false,fromBoat=false,returning=false){
     }
     heardHere(sheet,guided?journey.reach:progress.data.reach,review,progress.local&&(!guided||journey.local))
   }
+  if(!rehearsal&&!trip&&!pair&&pin.id==='law'){
+    if(!review)sheet.querySelector('.story-text .prose')?.insertAdjacentHTML('afterend',
+      `<button class="boarding bridge-entry" data-do="hearing">${icon('law')}<span><b>同一刻，桥下与车上</b><small>拨动桥景 · 当代演绎</small></span></button>`)
+    else if(progress.data.hearing)sheet.querySelector('blockquote')?.insertAdjacentHTML('afterend',bridgeNote(progress.data.hearing))
+  }
   if(!review&&!rehearsal&&!trip&&pin.id==='rice'){
     sheet.querySelector('.story-text .prose')?.insertAdjacentHTML('afterend',
       `<button class="boarding meal-entry" data-do="meal">${icon('rice')}<span><b>把饭放在哪里？</b><small>先摆一碗饭 · 当代设想</small></span></button>`)
@@ -527,15 +560,20 @@ function openTale(pin:Landmark,review=false,fromBoat=false,returning=false){
   })
   if(!returning&&!review&&!fromBoat)notify({type:'visit',...details(),id:pin.id})
 }
-function reveal(value:number,answer?:Prompt){
+function reveal(value:number,answer?:Prompt,witness?:CourtPick){
+  const compared=witness&&knownDialog==='hearing'&&active?.id==='law'
   const served=!!answer&&knownDialog==='meal'&&active?.id==='rice'
-  if(!active||!served&&(knownDialog!=='story'||!sheet.querySelector('[data-choice]')))return
+  if(!active||!served&&!compared&&(knownDialog!=='story'||!sheet.querySelector('[data-choice]')))return
   const guided=!pair&&inStory(active.id)
   if(guided&&(value!==0&&value!==1||active.id==='bell'&&!journey.hearing))return
   const fresh=progress.award(active.id)
   if(guided)journey.read(active.id,value,atBridge())
   display('story',screen.story(active,progress,value,false,fresh,!!trip))
   if(served)placeInBook(sheet,progress,answer)
+  if(witness&&compared){
+    const status=progress.keepHearing(witness.code,witness.expected,witness.epoch)
+    sheet.querySelector('blockquote')?.insertAdjacentHTML('afterend',bridgeNote(witness.code,status))
+  }
   if(!rehearsal&&!guided&&!pair&&!trip&&active.id==='tea'&&progress.data.meal!==undefined){
     sheet.querySelector('blockquote')?.insertAdjacentHTML('afterend',atTea(progress.data.meal,progress.data.tea?.guest))
   }
@@ -1451,6 +1489,7 @@ async function act(name:string){
     case 'zoom-reset':
       if(sheet.open)closeSheet()
       zoom(0);break
+    case 'hearing':lookFromBridge();break
     case 'meal':openMeal();break
     case 'tea-host':{
       const host=view?.keeper,words=practiceWords(sheet)

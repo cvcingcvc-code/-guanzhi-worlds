@@ -321,3 +321,16 @@
 [手机原图](../evidence/walk/154-old.jpg)与[合并后](../evidence/walk/154-new.jpg)江南仍有 252 根瓦垄、36 组水波，[京华](../evidence/walk/154-hall.jpg)仍有 267 根瓦垄。屋顶与路面层级、红印与未读地点、人物和船位分别看图。点开故事后[回到满印图](../evidence/walk/154-end.jpg)。底部另有可滚动的操作。
 
 两境各含游览图与轻量模式，十尺寸共 40 组同条件原尺寸 PNG。比对每个 RGB 通道的 [0–255 级差值](../evidence/walk/154-optical.json)，最大全图均方根差 0.362 以内，单通道最大差 5。合并后细线抗锯齿略变，不能声称字节相等。[之前](../evidence/walk/154-before.json)和[之后](../evidence/walk/154-first.json)的图尺寸、按钮、引线、当前位置、路线与船位数据均相符。保留合并版以[减少重复解析](performance.md)。
+
+## 155 · 一盏灯照向谁
+
+[原来的御道](../evidence/walk/155-open-old.jpg)有故事和推测题，读者很难看到两种说法如何并存。[保留原入口](../evidence/walk/155-open.jpg)，在故事里可先摆弄一座掌中桥。[顺着灯看](../evidence/walk/155-first-pass.jpg)或[转到斜侧](../evidence/walk/155-turn-pc.jpg)，让行人、车驾、马首和车轮共用一段可倒拨的时间。灯光只帮人转移注意，具体视线和步数为创作。桥不是汉代复原。模型由[自写几何](../web/walk/src/bridge-model.ts)逐块成形。逐段拱石、窄岸、阶梯、榫接色带和车盖分层，车轮随路程转，马腿用两节连杆解足端位置，视角按所有活动部件范围收放。
+
+| 回看 | 问题 | 改后 |
+|---|---|---|
+| 桥下等候 | [初稿](../evidence/walk/155-shore-old.jpg)像踩在水上，发光覆盖深衣和发髻 | [同为 390 × 844 的新版](../evidence/walk/155-shore-match.jpg)补出石岸，减弱自发光，保留脚边明暗 |
+| 手机英文 | [320 × 568](../evidence/walk/155-olden.jpg)首步操作在下缘被截 | [同一尺寸](../evidence/walk/155-smallen.jpg)压缩标题与空隙，仍能让出按钮高度 |
+| 窄横屏 | [568 × 320](../evidence/walk/155-short-old.jpg)选后找不到保存键 | [保持桥景](../evidence/walk/155-short-zh.jpg)，右页独立滚动，看完问题能[直接保存](../evidence/walk/155-short.jpg) |
+| 转动与故障 | [手指转看](../evidence/walk/155-turn.jpg)时若三维中断 | [改用同步示意图](../evidence/walk/155-paper.jpg)，视点、进度和问题由页面持有 |
+
+[先看哪里](../evidence/walk/155-choice.jpg)决定[重读先听谁](../evidence/walk/155-compare.jpg)。用固定六种组合，避免生成虚构台词。人物是可动小景里的雕像，只表达出桥、走阶与回身。衣褶、关节写实和实地可见性都不在这处演绎的结论内。

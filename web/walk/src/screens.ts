@@ -11,6 +11,7 @@ import {stories} from './stories'
 import {line} from './verse'
 import {reachText} from './echo-bank'
 import {icon} from './icons'
+import {bridgeEntry} from './bridge-note'
 import {mealEntry,mealLeaf} from './rice-note'
 import {seats,foam,reflection,servingLine,mixLine,type TeaNote} from './tea-table'
 import {isStudy,studied,studyNames,studyQuotes} from './practice'
@@ -99,7 +100,7 @@ export function journal(land:Land,p:Progress,book:SnowBell){
       ${landmarks[land].map(s=>{
         const yes=p.has(s.id)
         const hearing=s.id==='bell'&&p.data.reach?'听位 · '+reachText[p.data.reach].tag:''
-        const detail=s.id==='rice'&&p.data.meal!==undefined?mealEntry(p.data.meal):hearing?hearing:s.id==='catkin'&&p.data.verse?'题句 · '+line(p.data.verse):isStudy(s.id)&&p.data.studied.includes(s.id)?studied[s.id]:stories[s.id].period+' · '+stories[s.id].genre
+        const detail=s.id==='law'&&p.data.hearing?bridgeEntry(p.data.hearing):s.id==='rice'&&p.data.meal!==undefined?mealEntry(p.data.meal):hearing?hearing:s.id==='catkin'&&p.data.verse?'题句 · '+line(p.data.verse):isStudy(s.id)&&p.data.studied.includes(s.id)?studied[s.id]:stories[s.id].period+' · '+stories[s.id].genre
         return `<button class="journal-row" ${yes?'data-review':'data-go'}="${s.id}">
           <span class="seal ${yes?'stamped':''}">${yes?s.token:'未'}</span>
           <span><b>${yes?stories[s.id].title:s.name}</b><small>${yes?s.name+' · '+detail:hearing?hearing+' · 待读诗':s.hint}</small></span>

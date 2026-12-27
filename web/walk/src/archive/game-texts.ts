@@ -39,7 +39,7 @@ export const gameTexts={
   law:{
     title:'After the horse shied',people:'汉文帝·张释之',place:'中渭桥',objects:'宫灯·御道',
     event:'惊马案',themes:'共同生活·公正·权力',action:'站在宫灯中间，分别从车上与桥下想象惊马一刻。',
-    point:'At the Zhongwei Bridge, a passer-by startles the emperor’s horses. The historian recounts how Zhang Shizhi insists on the legal penalty. Our avenue is only a stage.',
+    point:'At Zhongwei Bridge, a passer-by startles the emperor’s horse. The historian recounts how Zhang Shizhi insists on the legal penalty. Our avenue is only a stage.',
     watch:'Use the two lamps to imagine two viewpoints. Compare the emperor’s reaction and the official’s ruling.',
     today:'Whose side do you usually hear first?'
   },

@@ -377,3 +377,12 @@
 ## 第 154 轮 · 轻量游览与地图导航
 
 4、5、7、19、20。两次构建各检查十尺寸 40 图，按键中央、四个边部和引线落点实际命中，热区至少 44 CSS 像素，标点偏差不超过 0.35 像素。[图形逐对比较](art-direction.md)，[局部计时](performance.md)。另以鼠标和触屏模拟各从江南走五站、从京华走五站，再交换按钮和落点。[第一组](../evidence/walk/154-run.json) 28 图、[第二组](../evidence/walk/154-second.json) 36 图，含 40 次实际到站、阅读原典与回地图确认印记，0 项异常。运行 `cd web && PROOF=1 npm run cartography:walk`，另用 `ROUTE=1` 和 `POINT=1 ROUTE=1` 验证两种触发方式。本轮导航跑在轻量模式。
+
+## 155 · 9–15、19　御道双面读案
+
+首页进入京华，走到御道，读《惊马之后》后点「同一刻，桥下与车上」。也可在本机以 `/?story=law`、`/?story=law&lang=en` 回归。自由单篇可选，既有两题选项、直读原文、三条主线和借景说明保留。先看哪边影响原文顺序，问题决定当代追问。只留一个本地代号，不上传或推断人的立场。
+
+- [首次手机失败](../evidence/walk/155-failure.json)是按压缩到 44 px 以下。调整后 [15 种尺寸与文字增大](../evidence/walk/155-screen.json)、[英文换向](../evidence/walk/155-screen-en.json)无检测出的横向越界、按钮中心被别的控件盖住或可用按钮偏小。另查 DPR 3、非减动桌面和小横屏。长文上下滚动。均为 Chromium 模拟。
+- 最终候选 13 个分项通过。固定底本校对、原摆饭和桥景存储各一项，图文和模型错误恢复各一项，三组轻量读案、两组三维读案，既有故事答题两组各 26 个状态及页面语言约定。触屏双页拿旧题覆盖被[拒绝](../evidence/walk/155-conflict.jpg)，主动改题需二次确认，刷新后可从行记重读。[拖动、回拨和强制丢失图形上下文](../evidence/walk/155-rotate.json)后原文和行记仍可用。[电脑英文](../evidence/walk/155-english.json)原句始终中文。
+- [故事脚本延迟和 503、禁用存储、另一页重置](../evidence/walk/155-recovery.json)，[模型 503 和晚到](../evidence/walk/155-chunk.json)。第一版测试脚本误在单页上下文里开第二页，改用独立浏览器上下文后重跑全组。[复测入口](../web/walk/tests/law-load.mjs)为 `npm run law:walk`，`SWEEP=1 CONFLICT=1 PLAY=map` 查跨页与旋转，`TURN=1 LOSE=1 TEST_MODEL=1` 查三维。
+- [引文与创作范围](cultural-audit.md)仍待专家复核。体验判断需真实访客。

@@ -4,11 +4,11 @@ import {fileURLToPath} from 'node:url'
 import {build} from 'esbuild'
 import {join} from 'node:path'
 const result=await build({
-  stdin:{contents:"export * from './places';export * from './stories';export * from './practice';export * from './petition';export * from './culture'",resolveDir:fileURLToPath(new URL('../src/',import.meta.url))},
+  stdin:{contents:"export * from './places';export * from './stories';export * from './practice';export * from './petition';export * from './culture';export {account} from './bridge-note'",resolveDir:fileURLToPath(new URL('../src/',import.meta.url))},
   format:'esm',bundle:true,write:false
 })
 const src='data:text/javascript;base64,'+Buffer.from(result.outputFiles[0].contents).toString('base64')
-const {allPins,stories,walkable,landmarks,studyQuotes,notes,passages,scrollText,mountainReading}=await import(src)
+const {allPins,stories,walkable,landmarks,studyQuotes,notes,passages,scrollText,mountainReading,account}=await import(src)
 assert.equal(passages.length,3)
 assert.equal(scrollText,passages.map(p=>p.text).join('').replace(/[，。]/g,''))
 assert.deepEqual(Object.keys(notes).sort(),allPins.map(p=>p.id).sort())
@@ -27,7 +27,7 @@ const normalized=t=>t.replace(/<pb:[^>]+>/g,'').normalize('NFKC').replace(/[^\p{
   .replace(/復/g,'复').replace(/過/g,'过').replace(/無/g,'无').replace(/鹽/g,'盐').replace(/擬/g,'拟').replace(/栁/g,'柳').replace(/風/g,'风').replace(/騰/g,'腾').replace(/華/g,'华')
   .replace(/齊/g,'齐').replace(/稱/g,'称').replace(/當/g,'当').replace(/傷/g,'伤').replace(/屬/g,'属')
   .replace(/諸/g,'诸').replace(/盌/g,'碗').replace(/餑/g,'饽').replace(/湯/g,'汤')
-  .replace(/願/g,'愿').replace(/沒/g,'没').replace(/贖/g,'赎')
+  .replace(/願/g,'愿').replace(/馬/g,'马').replace(/敗/g,'败').replace(/沒/g,'没').replace(/贖/g,'赎')
 let lines=0
 assert(!stories.catkin.links.includes(mountainReading.passage))
 assert(stories.boat.turn.includes('造门不前而返'))
@@ -76,6 +76,12 @@ for(const s of allPins){
     }
   }
   if(path&&s.id==='boat')assert(normalized(primary).includes('造門不前而返'))
+  if(path&&s.id==='law'){
+    const lines=Object.values(account).map(x=>normalized(x[2]))
+    assert.equal(new Set(lines).size,2)
+    for(const phrase of lines)assert(phrase.length>=8&&normalized(primary).includes(phrase),'unbroken testimony in Zhang Shizhi')
+    console.log('OK bridge study',lines.length,'excerpts',lines.join(' / '))
+  }
   if(path&&s.id==='letter'){
     assert(normalized(primary).includes(normalized(scrollText)),'in-world text must be continuous in the pinned Shiji')
     console.log('OK petition',passages.length,'passages',scrollText.length,'characters')
