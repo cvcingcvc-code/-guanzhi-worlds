@@ -243,10 +243,10 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       if(pending)gl.deleteSync(pending)
       pending=null
     }
-    function busy(ms:number,measure=true){
+    function busy(ms:number,measure=true,retain=false){
       if(!pending)return false
       const cost=Math.max(0,ms-submitted)
-      if(cost<2300&&gl.clientWaitSync(pending,0,0)===gl.TIMEOUT_EXPIRED)return true
+      if((retain||cost<2300)&&gl.clientWaitSync(pending,0,0)===gl.TIMEOUT_EXPIRED)return true
       release()
       if(measure)pace.sample(cost,ms,ambient)
       return false
@@ -285,9 +285,13 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
     }
     resize()
     let lamp:ReturnType<typeof doorway>|undefined
-    const draw=(w:Walker,dt:number,still=false,v?:Skiff,pier:Pier='boat',moving=false,episode?:PassageNote,conversation=false,gesture?:Gesture)=>{
+    const draw=(w:Walker,dt:number,still=false,v?:Skiff,pier:Pier='boat',movement:boolean|'hold'=false,episode?:PassageNote,conversation=false,gesture?:Gesture)=>{
       release()
       frozenMirror=''
+      // With a missing animation callback, switching programs or
+      // reallocating the drawing buffer here can stall the input clock.
+      // Reuse the active pass until the regular render loop resumes.
+      const hold=movement==='hold',moving=hold?wasMoving:movement
       const started=still?performance.now():0
       if(width!==canvas.clientWidth||height!==canvas.clientHeight)resize()
       // In landscape the reply is at the right. Shift the projection,
@@ -316,7 +320,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
         low=true
         ratio=Math.min(ratio,quality==='smooth'?.5:.575)
       }
-      if(!still&&moving&&wasMoving&&dt>0&&quality!=='fine'){
+      if(!hold&&!still&&moving&&wasMoving&&dt>0&&quality!=='fine'){
         // Idle animation is intentionally capped at 20 Hz. Only sample continuous
         // input when adapting quality so that the cap, menus and pauses are not GPU stalls.
         if(dt>.046)slow++;else if(dt<.022)fast++
@@ -336,9 +340,9 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       }
       // Movement may temporarily lower resolution on slower devices. Never leave a
       // settled composition at the walking resolution just because snow is falling.
-      idle=moving?0:idle+dt
+      idle=hold||moving?0:idle+dt
       if(moving&&(restored||!wasMoving&&ratio<1)){restored=false;resolution()}
-      if(!moving&&!restored&&ratio<1&&(reduced.matches||idle>=.64||w.arrived?.id==='street-call')){
+      if(!hold&&!moving&&!restored&&ratio<1&&(reduced.matches||idle>=.64||w.arrived?.id==='street-call')){
         restored=true;resolution(true);lastMirror=-1
       }
       wasMoving=moving
@@ -541,8 +545,8 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       focus(camera,detail())
       if(!v)guide.follow(w,gesture?.way.route??w.route,time)
       renderer.render(stage,camera)
-      if(quality!=='fine'&&(!moving||low)){
-        ambient=!moving
+      if(hold||quality!=='fine'&&(!moving||low)){
+        ambient=!hold&&!moving
         pending=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0)
         submitted=performance.now()
         if(still)pace.arrive(submitted-started,submitted)

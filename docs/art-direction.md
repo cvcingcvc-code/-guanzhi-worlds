@@ -469,3 +469,7 @@
 [旧东岸](../evidence/walk/177-before.jpg)只有柳枝和倒影。沿相同视线[向河中看](../evidence/walk/177-after.jpg)，先见篾筐、鱼篓与湿竹篙，再看见船夫。手机从浣纱埠切到「第一人称」，朝桥下转头，向河边走几步。船夫撑完这一篙，双手握住竹节，[回头看你](../evidence/walk/177-watch.jpg)。走开他继续干活。减少动态时[停在一帧](../evidence/walk/177-quiet.jpg)，不需要等角色转身才能[读漂母的故事](../evidence/walk/177-story.jpg)。船夫是本游境原创人物，不能用作秦汉服饰、船制或淮阴地貌的依据。
 
 [桥上](../evidence/walk/177-bridge.jpg) · [平视](../evidence/walk/177-meet.jpg) · [第三人称](../evidence/walk/177-third.jpg) · [晨](../evidence/walk/177-dawn.jpg) · [夜](../evidence/walk/177-night.jpg) · [靠岸](../evidence/walk/177-close.jpg)。船沿水面起伏，篙梢沾水处才起波。头部和脊背各有转角限制。两臂从篙上的握点反求肘部，驻足时篙脚不随船身漂移。最初帽沿与篙相交约 6.94 厘米，改握姿后仅余 1.11 厘米，最终净距 1.97 厘米。初版游船扫过距离过近，调整泊位后再验。
+
+### 第 178 轮 · 拖延的画面会让人误以为没有按下
+
+相同按住操作，动画回调延迟。[桌面原来](../evidence/walk/178-before.jpg)还在看桥，现在能看到[视角右转](../evidence/walk/178-after.jpg)，[松手后](../evidence/walk/178-rest.jpg)恢复常规绘制。[手机原来](../evidence/walk/178-phone-before.jpg)与[现在](../evidence/walk/178-phone.jpg)比较脚步和木桩位置。[打断](../evidence/walk/178-stop.jpg)也能打开地图。此组模拟同一操作，截图按浏览器实际时刻获取，不用于逐像素比对。

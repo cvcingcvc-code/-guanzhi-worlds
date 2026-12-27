@@ -29,8 +29,8 @@ export function controls(game:HTMLElement,actions:Actions){
   let start=0,ax=0,ay=0
   const isButton=(target:EventTarget|null)=>target instanceof Element&&!!target.closest('button,a,summary,dialog')
   // A held control can otherwise lose most of a gentle push when the
-  // compositor withholds animation frames. This never requests a draw or
-  // accumulates missed time. Keep a single watchdog for all input sources.
+  // compositor withholds animation frames. Never accumulate missed time.
+  // One watchdog covers all input sources and stops with the last hold.
   let sample:number|undefined
   function releaseSample(){
     if(sample!==undefined)window.clearInterval(sample)
@@ -43,7 +43,7 @@ export function controls(game:HTMLElement,actions:Actions){
     if(sample===undefined)sample=window.setInterval(()=>{
       if(actions.allowed())actions.step(true)
       else reset()
-    },110)
+    },96)
   }
   function reset(){
     releaseSample()

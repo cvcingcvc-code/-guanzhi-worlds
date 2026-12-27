@@ -133,7 +133,7 @@ function zoom(factor:number){
   return true
 }
 let flat=params.get('mode')==='map',paperOnly=flat,loading=true,paused=false,visible=true
-let toastTimer=0,lastTime=0,lastDraw=0,lastSave=0,skipTimer=0,hintTimer=0
+let toastTimer=0,lastTime=0,lastDraw=0,lastAnimation=0,lastSave=0,skipTimer=0,hintTimer=0
 let nearby:Landmark|undefined,active:Landmark|undefined,lastArrival:Landmark|undefined
 let lastLabel='',lastGuide='',lastProximity='',needsDraw=false,waitFor:Command|undefined
 let pinNodes:HTMLButtonElement[]=[]
@@ -1728,7 +1728,12 @@ const input=controls(game,{
   step(lateOnly){
     if(!enabled())return
     const now=performance.now()
-    if(!lateOnly||now-lastTime>92)step(now)
+    // Most ticks never enter the renderer. If the window is visible but
+    // the animation loop has stalled, leave at least 180 ms between
+    // repeated motion submissions. The normal loop remains the only RAF owner.
+    if(lateOnly&&view&&lastDraw&&now-lastAnimation>90&&now-lastDraw>(renderingMotion?180:90)&&!encounter&&!trip?.passage){
+      play(now,true)
+    }else if(!lateOnly||now-lastTime>92)step(now)
   },
   turn(dx,dy){if(!flat&&!trip?.passage){turningUntil=performance.now()+157;(trip||walker).turn(dx,dy);needsDraw=true;hideTips()}},
   manual(){
@@ -2027,12 +2032,19 @@ function loop(){
   syncMotionPreference()
   if(encounter){tryChat();if(!enabled())return}
   if(taleOnArrival){arrivedForReading();if(!enabled())return}
-  const ms=performance.now(),moving=step(ms)
+  lastAnimation=performance.now()
+  play(lastAnimation,false)
+}
+function play(ms:number,assisted:boolean){
+  const moving=step(ms)
   audio.update(walker.steps,trip)
   const active=moving||ms<turningUntil||!lensScale.hidden
+  // The held-control path is allowed to submit only real motion to
+  // an available renderer. Do not drop a fence or play idle animation.
+  if(assisted&&(!active||view?.busy(ms,true,true)))return
   const settled=wasMoving&&!moving||renderingMotion&&!active
   wasMoving=moving
-  const pending=view?.busy(ms)
+  const pending=!assisted&&view?.busy(ms)
   if(pending&&!settled&&(active&&renderingMotion||!active&&!needsDraw))return
   if(moving||settled||needsDraw||!lastDraw||view?.ambientDue(ms,ms-lastDraw)){
     const frameTime=lastDraw?Math.min((ms-lastDraw)*.001,.34):0
@@ -2042,9 +2054,10 @@ function loop(){
     if(!moving&&!trip&&!visiting())view?.resident?.actor.update(Math.min(.18,frameTime),walker,reduced.matches)
     const reframing=view?.settling()
     renderingMotion=active
+    const mode=assisted?'hold':active
     if(monitor&&device&&view)monitor.frame(walker.land,quality,device,active,
-      ()=>view!.draw(walker,frameTime,false,trip,progress.data.pier,active,visiting()))
-    else view?.draw(walker,frameTime,false,trip,progress.data.pier,active,visiting())
+      ()=>view!.draw(walker,frameTime,false,trip,progress.data.pier,mode,visiting()),assisted)
+    else view?.draw(walker,frameTime,false,trip,progress.data.pier,mode,visiting())
     if(moving||settled||needsDraw||reframing)updateHUD()
     else reproject?.()
     needsDraw=false
