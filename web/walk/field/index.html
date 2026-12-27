@@ -43,11 +43,11 @@
     </figure>
     <article>
       <div class="row"><span class="number" id="knot"></span><span id="interval"></span></div>
-      <h2 id="title"></h2>
+      <h2 id="title" tabindex="-1"></h2>
       <p id="line"></p>
       <div class="action"><b>操作</b><p id="action"></p></div>
       <div class="timing">
-        <div class="row"><span id="clock" role="timer">00:00</span><span id="pace"></span></div>
+        <div class="row"><span id="clock" role="timer">00:00</span><div class="remaining"><span id="part"></span><span id="pace"></span></div></div>
         <div id="watch"><i></i></div>
         <div class="buttons">
           <button id="tick">开始计时</button><button id="zero">归零</button>
@@ -70,10 +70,17 @@
   <nav id="links"></nav>
 </dialog>
 <dialog id="finished" aria-labelledby="end-title">
-  <h2 id="end-title">这一遍讲完了</h2>
+  <div class="row"><h2 id="end-title">这一遍讲完了</h2><button data-dismiss aria-label="关闭，回到最后一段">关闭</button></div>
   <p id="result"></p>
-  <p>停一下，换个听众的角度。刚才哪一步需要解释？哪些结论还缺证据？</p>
-  <div class="row"><button data-dismiss>看最后一段</button><button class="primary" id="again">从头再练</button></div>
+  <p id="pinpoint" hidden></p>
+  <button id="review" hidden>回看该段</button>
+  <table id="splits" hidden>
+    <caption>按整秒显示。回翻累计，暂停不计。</caption>
+    <thead><tr><th scope="col">讲述段落</th><th scope="col">本次</th><th scope="col">建议</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p id="question">停一下，换个听众的角度。刚才哪一步需要解释？哪些结论还缺证据？</p>
+  <button class="primary" id="again">从头再练</button>
 </dialog>
 <dialog id="manual" aria-labelledby="instructions">
   <div class="row"><h2 id="instructions">现场怎么用</h2><button data-dismiss>关闭</button></div>
@@ -81,6 +88,7 @@
     <li>先用独立的演示浏览器资料打开本机地址。切换端口、浏览器或设备不共享存档，隐私窗口关闭后记录可能消失。</li>
     <li>按讲述方向选择段落，点「打开这一步」另开真实页面。同一条路线在原页面接着走。切换讲稿不会替玩家作选择。</li>
     <li>准备好再开始计时。用左右键翻段，空格启停，Esc 关闭大图。时间建议来自内部演练，手动翻页，超时也能讲完。</li>
+    <li>在最后一段点「讲完了」看每段用时。回翻时继续累计，暂停时可以单独看稿。归零会清除本次计时，当前段落保留。数据只在本页，关闭后不保存。</li>
     <li>三维不可用时先试游览图。本机服务无法启动时可直接看截图。截图包括开发过程中公开保留的旧版界面，静态讲述不能当成实操。</li>
     <li>原典摘句和导读在本机，查外部底本需联网。问境使用本地规则。演示例句均为虚构输入，请勿输入客户姓名和隐私。</li>
   </ol>

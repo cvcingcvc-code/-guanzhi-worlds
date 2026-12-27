@@ -17,17 +17,70 @@
   let step=0,started,stored=0,task,previous=0
   const elapsed=()=>stored+(started===undefined?0:performance.now()-started)
   function time(){
-    const tick=Math.floor(elapsed()/1000),total=route().at(-1)[0],to=route()[step][0]
-    const remaining=total-tick
+    const running=started===undefined?0:performance.now()-started
+    const tick=Math.floor((stored+running)/1000),total=route().at(-1)[0]
+    const position=Math.floor(((slices[step]||0)+running)/1000)
+    const allowance=route()[step][0]-(route()[step-1]?.[0]||0)
     el('clock').textContent=display(tick)
-    el('pace').textContent=remaining<0?'超时 '+display(-remaining):tick>to?'本段超时 '+display(tick-to):'全程剩余 '+display(remaining)
+    el('pace').textContent=tick>total?'全程超时 '+display(tick-total):'全程剩余 '+display(total-tick)
+    el('part').textContent='本段 '+display(position)+(position>allowance?'　超 '+display(position-allowance):' / '+display(allowance))
+    el('part').toggleAttribute('data-late',position>allowance)
     watch.style.width=Math.min(100,tick/total*100)+'%'
-    timing.toggleAttribute('data-late',tick>to)
+    timing.toggleAttribute('data-late',tick>total)
     el('tick').textContent=started!==undefined?'暂停计时':stored?'继续计时':'开始计时'
+  }
+  // Attribute only running intervals to the page that was actually on
+  // screen. Pausing, revisiting and closing the report never reset a visit.
+  const slices=[]
+  function account(){
+    if(started===undefined)return
+    const now=performance.now(),spent=now-started
+    stored+=spent
+    slices[step]=(slices[step]||0)+spent
+    started=now
+  }
+  function recap(){
+    const body=el('splits').tBodies[0]
+    body.replaceChildren()
+    el('splits').hidden=!stored
+    el('review').hidden=true
+    el('pinpoint').hidden=!stored
+    el('question').hidden=!!stored
+    if(!stored)return
+    let slowest=-1,over=0,late=0
+    for(const [i,[end,title]] of route().entries()){
+      const plan=end-(route()[i-1]?.[0]||0)
+      const actual=Math.floor((slices[i]||0)/1000)
+      const row=body.insertRow(),topic=document.createElement('th')
+      topic.scope='row';topic.textContent=title
+      row.append(topic)
+      row.insertCell().textContent=slices[i]?display(actual):'未计'
+      row.insertCell().textContent=display(plan)
+      if(actual>plan){
+        late++
+        const extra=actual-plan
+        const hint=document.createElement('small')
+        hint.textContent='多 '+extra+' 秒'
+        topic.append(hint)
+        row.dataset.late=''
+        if(extra>over){over=extra;slowest=i}
+      }
+    }
+    el('pinpoint').textContent=over?late+' 段超时，最长超出 '+over+' 秒。已暂停，继续时会累加。':
+      slices.filter(Boolean).length<route().length?'有些段落未计时。可以从头再练一次。':stored/1000>route().at(-1)[0]?'全程超过建议时长。各段显示整秒，零头也计入全程。':'每段都在建议时长内。哪一步值得多给来宾留一点时间？'
+    if(over){
+      el('review').hidden=false
+      el('review').textContent='回看「'+route()[slowest][1]+'」'
+      el('review').onclick=()=>{
+        el('finished').close()
+        step=slowest;render()
+        el('title').focus()
+      }
+    }
   }
   function pause(){
     clearInterval(task)
-    stored=elapsed();started=undefined
+    account();started=undefined
     time()
   }
   function toggle(){
@@ -36,7 +89,7 @@
     task=setInterval(time,220)
     time()
   }
-  function reset(){pause();stored=0;time()}
+  function reset(){pause();stored=0;slices.length=0;time()}
   function render(){
     const script=route(),[to,title,words,action,shot,caption,way]=script[step]
     const from=script[step-1]?.[0]||0
@@ -64,13 +117,16 @@
     if(dir>0&&step===route().length-1){
       pause()
       el('result').textContent=stored?'实际计时 '+display(Math.floor(stored/1000))+'，建议 '+display(route().at(-1)[0])+'。':'本次未计时。'
+      recap()
       el('finished').showModal()
+      el('finished').scrollTop=0
       return
     }
+    account()
     step=Math.max(0,step+dir)
     render()
   }
-  function again(){step=0;render();reset()}
+  function again(){step=0;reset();render()}
   el('programme').selectedIndex=0
   el('programme').onchange=()=>{
     const next=el('programme').selectedIndex

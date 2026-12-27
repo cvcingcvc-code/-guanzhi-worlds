@@ -1,0 +1,171 @@
+{
+    "engine": "156.0.8078.79",
+    "method": "Local cold navigation, then preloaded introduction. Actual monotonic clock. Automated gestures. Two animation frames at milestones, not measured display latency. No speakers or participants.",
+    "track": "night",
+    "mode": "map",
+    "touch": true,
+    "width": 390,
+    "height": 844,
+    "turn": "knock",
+    "pace": true,
+    "capture": true,
+    "goal": 90,
+    "lines": [
+        {
+            "key": "aboard",
+            "section": "\u5148\u95ee\u81ea\u5df1",
+            "budget": 14,
+            "end": 0.697,
+            "spare": 13.303
+        },
+        {
+            "key": "door",
+            "section": "\u628a\u8239\u4ea4\u5230\u624b\u4e0a",
+            "budget": 33,
+            "end": 24.418,
+            "spare": 8.582
+        },
+        {
+            "key": "decision",
+            "section": "\u5230\u4e86\u95e8\u524d\uff0c\u505a\u4ec0\u4e48",
+            "budget": 51,
+            "end": 38.132,
+            "spare": 12.868
+        },
+        {
+            "key": "source",
+            "section": "\u628a\u4e66\u7ffb\u5f00",
+            "budget": 70,
+            "end": 55.84,
+            "spare": 14.16
+        },
+        {
+            "key": "bridge",
+            "section": "\u628a\u8bb0\u5fc6\u5e26\u5230\u4e0b\u4e00\u7ad9",
+            "budget": 90,
+            "end": 76.166,
+            "spare": 13.834
+        }
+    ],
+    "taps": [
+        {
+            "s": "#sheet [data-do=follow]",
+            "at": 0,
+            "accepted": 0.237
+        },
+        {
+            "s": "[data-do=night-cast]",
+            "at": 0.304,
+            "accepted": 0.576
+        },
+        {
+            "s": "#act",
+            "at": 15.108,
+            "accepted": 15.297
+        },
+        {
+            "s": "#act",
+            "at": 23.01,
+            "accepted": 23.174
+        },
+        {
+            "s": "#act",
+            "at": 23.238,
+            "accepted": 23.562
+        },
+        {
+            "s": "#act",
+            "at": 33.004,
+            "accepted": 33.17
+        },
+        {
+            "s": "button[data-turn=\"knock\"]",
+            "at": 37.895,
+            "accepted": 38.032
+        },
+        {
+            "s": "#act",
+            "at": 51.004,
+            "accepted": 51.183
+        },
+        {
+            "s": ".night-comparison details summary",
+            "at": 51.421,
+            "accepted": 51.773
+        },
+        {
+            "s": "[data-thought=\"2\"]",
+            "at": 54.501,
+            "accepted": 54.823
+        },
+        {
+            "s": "#book",
+            "at": 54.997,
+            "accepted": 55.329
+        },
+        {
+            "s": ".journal-title .route-link",
+            "at": 55.329,
+            "accepted": 55.733
+        },
+        {
+            "s": "#sheet [data-do=follow]",
+            "at": 70.01,
+            "accepted": 70.372
+        },
+        {
+            "s": "#act",
+            "at": 75.464,
+            "accepted": 75.673
+        },
+        {
+            "s": "[data-do=audition]",
+            "at": 75.728,
+            "accepted": 76.061
+        }
+    ],
+    "pauses": [
+        {
+            "name": "speaking",
+            "start": 0.809,
+            "end": 14.002
+        },
+        {
+            "name": "rowing",
+            "start": 14.168,
+            "end": 15.018
+        },
+        {
+            "name": "speaking",
+            "start": 24.498,
+            "end": 33.004
+        },
+        {
+            "name": "choice",
+            "start": 33.394,
+            "end": 37.895
+        },
+        {
+            "name": "speaking",
+            "start": 38.225,
+            "end": 51.004
+        },
+        {
+            "name": "read",
+            "start": 51.797,
+            "end": 54.501
+        },
+        {
+            "name": "speaking",
+            "start": 55.965,
+            "end": 70.009
+        }
+    ],
+    "errors": [],
+    "load": 1.274,
+    "manual": {
+        "at": 14.002,
+        "end": 15.108
+    },
+    "within": true
+}

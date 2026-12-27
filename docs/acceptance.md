@@ -46,8 +46,8 @@
 
 | 条件 | 当前判定及可复查证据 |
 |---|---|
-| 31 90 秒创新演示 | 部分。[90 秒片与镜头清单](competition.md)已验。现场实操时长另计 |
-| 32 三分钟产品 | 部分。[三线成片](competition.md)与[单线实操稿](walk-demo.md)可用。待现场计时 |
+| 31 90 秒创新演示 | 部分。[90 秒片与镜头清单](competition.md)已验。游览图自动操作有余量，三维出现超时，待现场实操 |
+| 32 三分钟产品 | 部分。[三线成片](competition.md)与[单线实操稿](walk-demo.md)可用。模拟自动输入已到制笺，待真人计时 |
 | 33 技术解释 | 部分。[游戏说明](walk.md)、测量账本、可读源码 |
 | 34 前后证据 | 已测。第 86 轮近景、87 轮地图、88 轮手势，见[逐轮对照](walk-iterations.md) |
 | 35 原创与 AI | 部分。[工程记录](assets.md)、[63 条台账与复建核对](walk-rights.md)。权属、比赛资格与贡献需当事人核认 |
@@ -441,3 +441,9 @@
 ## 163 · 5、6、18–21、34　桥坡相遇
 
 构建与 22 组定向检查已过。[两境 44,138 个机位](performance.md)未测到人物遮帽或 0.22 米内近碰。[390 × 844 问路](../evidence/walk/163-meet.json)、1280 × 800 改口再问、[844 × 390 问扫雪人](../evidence/walk/163-sweep.json)、[360 × 740 第一视角和七种窗口](../evidence/walk/163-tight.json)能问路、改道、抵达并开篇。另看过 768 × 1024 黄昏与 844 × 390 夜景。[前后取景](art-direction.md)已留。浏览器模拟与分支专项，待真机和大组回归。
+
+## 164 · 18、19、31、32、37、38　按时演到哪一步
+
+[分段计时检查](../evidence/walk/164-split.json)用受控时钟在 12 种窗口验暂停、回翻、未计、超时最多的段落和清空。另验整秒边界与五份稿。独立运行[离线包](../evidence/walk/164-kit.json)，检查 36 种布局、29 张讲稿、13 个入口、回环与静态视图、异常包拒绝，走完游览图三站。另测[四图](../evidence/walk/164-figures.json)和权属核对。文件直开受环境限制。
+
+[现场稿](walk-demo.md)与[实际操作表](performance.md)需一起读。触屏游览图可在 90 秒内从[门前选择](../evidence/walk/164-guide.jpg)到[听位](../evidence/walk/164-echo.jpg)。桌面游览图已从[行记](../evidence/walk/164-record.jpg)走到[隐去随想](../evidence/walk/164-print.jpg)和[成图](../evidence/walk/164-picture.jpg)。三维也能完成[一次三站制笺](../evidence/walk/164-journey.jpg)。三维短稿的[触屏回船](../evidence/walk/164-return.jpg)、[抵桥](../evidence/walk/164-link.jpg)与[桌面抵桥](../evidence/walk/164-bell.jpg)均已到场，但两次都超时。保留失败，待轻载复测和现场真人验证。
