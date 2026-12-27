@@ -174,6 +174,8 @@
     "volumes:walk": "node walk/tests/volumes.mjs",
     "family:walk": "node walk/tests/family-state.mjs && node walk/tests/family.mjs",
     "history:walk": "node walk/tests/history-state.mjs && node walk/tests/history.mjs",
+    "door-model:walk": "node walk/tests/door-model.mjs",
+    "door-detail:walk": "node walk/tests/door-detail.mjs",
     "night:walk": "node walk/tests/night-state.mjs && node walk/tests/trail-state.mjs && node walk/tests/night.mjs",
     "trail:walk": "node walk/tests/trail-state.mjs && node walk/tests/trail-entry.mjs",
     "measure:walk": "node walk/tests/motion-sizes.mjs && node walk/tests/measure.mjs",

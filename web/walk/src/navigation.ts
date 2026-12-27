@@ -148,9 +148,11 @@ export class Walker implements Pose {
     // Stand clear of the tea room lantern. The observer's eye points to
     // the object itself instead of inheriting the shoulder offset.
     const offset=item==='street-call'?streetAngle:item==='snow-bank'?.136:item==='back-to-boat'?.23:item==='lamplight'?.069:item==='tea'?.49:item==='boat'||item==='terrace'?.34:.597
-    const focus=direction-(framing?offset:0)
+    // At the door, look between the lantern and the left knocker.
+    // An exact bearing to the lamp hid both rings on portrait phones.
+    const focus=direction-(framing?offset:0)+(item==='lamplight'&&this.eyes?.12:0)
     const lookDown=item==='street-call'?.051:item==='lamplight'?.009:item==='rice'||item==='letter'||item==='tea'?.395:item==='drum'?.306:item==='bell'?.275:.141
-    const eyePitch=item==='street-call'?.119:item==='lamplight'?-.136:item==='tea'?.37:item==='letter'?.365:item==='catkin'?-.195:lookDown*.63
+    const eyePitch=item==='street-call'?.119:item==='lamplight'?-.018:item==='tea'?.37:item==='letter'?.365:item==='catkin'?-.195:lookDown*.63
     const pitch=this.eyes?this.arrived?eyePitch:.049:this.arrived?lookDown:.206
     return {focus,pitch}
   }

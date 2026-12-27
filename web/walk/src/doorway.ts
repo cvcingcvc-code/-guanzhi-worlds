@@ -1,4 +1,5 @@
-import {AdditiveBlending,CanvasTexture,PlaneGeometry,Group,Mesh,MeshBasicMaterial,Sprite,SpriteMaterial,TorusGeometry,type Material,type Texture} from 'three'
+import {AdditiveBlending,CanvasTexture,PlaneGeometry,Group,Mesh,MeshBasicMaterial,Sprite,SpriteMaterial,type Material,type Texture} from 'three'
+import {knockers} from './knockers'
 import {bank} from './places'
 import {Kit,wood,copper} from './kit'
 import {lantern,dark,brass} from './craft'
@@ -39,21 +40,11 @@ export function doorway(surface:Material,map:Texture){
     k.bar([-.998,y-.361,.263],[-.998,y-.019,.776],.038,dark,wood)
     k.box(-.998,y,.994,.115,.119,.044,brass,copper)
     lantern(k,-.998,y-.737,.91,.239,false,.699)
-    for(const sign of [-1,1]){
-      k.box(.32*sign,1.062,.282,.156,.242,.039,0x84532c,copper)
-      k.ball(.32*sign,1.122,.317,.051,.052,.062,brass,copper,10,6)
-    }
   })
   k.finish()
   group.add(k.group)
-  const rings=[-1,1].map(sign=>{
-    const pivot=new Group()
-    pivot.position.set(9.627,1.802,doorstep+.32*sign)
-    const hoop=new Mesh(new TorusGeometry(.083,.016,7,24),new MeshBasicMaterial({color:0xce8e49}))
-    hoop.rotation.y=-Math.PI/2;hoop.position.y=-.072
-    pivot.add(hoop);group.add(pivot)
-    return pivot
-  })
+  const {pair,swing}=knockers()
+  group.add(pair)
   function pool(x:number,y:number,z:number,color:number,size:number){
     const spot=new Sprite(new SpriteMaterial({map,blending:AdditiveBlending,color,opacity:.6,transparent:true,depthWrite:false}))
     spot.position.set(x,y,z)
@@ -72,7 +63,7 @@ export function doorway(surface:Material,map:Texture){
     const waiting=turn==='wait'
     const pulse=Math.min(1,elapsed/1.72)
     const stroke=knocking&&!reduced&&elapsed<1.56?Math.max(0,Math.sin(elapsed*2*Math.PI/.52))**.78:0
-    rings[0].rotation.z=-(knocking&&reduced?.57:stroke*.91)
+    swing.value=knocking&&reduced?.57:stroke*.91
     const flame=reduced?0:.049*Math.sin(elapsed*5.52)+.027*Math.sin(elapsed*9.64)
     poolLight.visible=waiting
     if(waiting)poolLight.material.opacity=reduced?.83:.22+.66*pulse+flame

@@ -200,7 +200,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
     stage.add(char.root,flakes,guide.strip)
     const ray=new Raycaster(),vector=new Vector3(),tgt=new Vector3()
     let frameBlend=0,trailBlend=0,returnYaw=0,returnInset=0,settling=true
-    let lensScale=1,targetScale=1
+    let lensScale=1,targetScale=1,gateLens=1
     function dolly(factor:number){
       targetScale=factor===0?1:Math.max(.74,Math.min(2.3,targetScale*factor))
       canvas.dataset.zoom=targetScale.toFixed(3)
@@ -342,7 +342,17 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       const framing=conversation?1:lensScale
       const push=v||w.eyes?1:Math.pow(framing,.63)
       const passage=v?.passage
-      const optics=passage?1:framing/push
+      // Opening the field avoids cropping the hanging lantern on a
+      // portrait display. The visitor's focal-length control is relative
+      // to this view. A manual pan blends back to the usual first person.
+      const atGate=!!episode&&w.eyes&&w.framed&&w.arrived?.id==='lamplight'&&!v&&!conversation
+      const gateTarget=atGate?(camera.aspect<.78?.736:.691):1
+      // The cut from shoulder to eyes starts from the real standing
+      // position, even when there is only time for one frame.
+      if(atGate){frameBlend=0;trailBlend=0}
+      gateLens=atGate||!dt||reduced.matches||!w.eyes||v||conversation?gateTarget:blend(gateLens,gateTarget,10,Math.min(dt,.15))
+      if(Math.abs(gateLens-gateTarget)<.004)gateLens=gateTarget
+      const optics=passage?1:framing*gateLens/push
       if(camera.zoom!==optics){
         camera.zoom=optics;camera.updateProjectionMatrix()
         lastMirror=-1
@@ -472,7 +482,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       }
       if(char.root.visible)char.lamp(u.carried.value).sub(u.hero.value)
       else u.carried.value.set(.12,.77,-.12)
-      settling=settling||scale0!==lensScale||targetScale!==lensScale
+      settling=settling||scale0!==lensScale||targetScale!==lensScale||gateTarget!==gateLens
       camera.updateMatrixWorld()
       if(eyesReply){
         const p=resident.actor

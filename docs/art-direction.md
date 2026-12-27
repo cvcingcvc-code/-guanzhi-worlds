@@ -405,3 +405,21 @@
 ### 第 169 轮 · 看得见五个地点，也看得见返回
 
 收下第一枚印后，[390 宽原画面](../evidence/walk/169-before.jpg)下方的世界切换和返回只有半截。将问路与两项操作放在同一行，保留“虚构人物”，地图不挤进按钮行。[同尺寸复测](../evidence/walk/169-after.jpg)，小竖屏将图例排在地图右侧，见[360 宽上下均有系统留白](../evidence/walk/169-narrow.jpg)与[京华 393 宽](../evidence/walk/169-notched.jpg)。横屏把三项操作都带到标题栏，原[短横屏裁切](../evidence/walk/169-crop.jpg)改为[首屏可达](../evidence/walk/169-short.jpg)。另核[侧边缺口](../evidence/walk/169-landscape.jpg)、[教室投影](../evidence/walk/169-class.jpg)、[桌面](../evidence/walk/169-desktop.jpg)。
+
+## 第 170 轮 · 灯下这扇门，第一眼见到什么
+
+390 × 844，从船上到东岸，停在同一点切第一人称。旧版左环转轴已落到屏幕右边之外。右转补偿过大又裁了灯，提示还压在灯笼纸上。最终保留一盏完整灯和左环，第一人称提示让到右上，回到肩后仍看得到衣袖和两个门环。只在雪夜到门前且自动取景时启用，拖动和推拉仍由玩家接管。
+
+| 实际游玩 | 第一次调整 | 再次调整 | 回到肩后 |
+|---|---|---|---|
+| ![旧版](../evidence/walk/170-before.jpg) | ![灯在画外](../evidence/walk/170-left.jpg) | ![手机](../evidence/walk/170-eye.jpg) | ![肩后](../evidence/walk/170-shoulder.jpg) |
+
+[横屏](../evidence/walk/170-wide.jpg) · [电脑](../evidence/walk/170-land.jpg) · [游览图四种选择](../evidence/walk/170-paper.jpg)。天暗后门与人物同框，近物要有辨认度，又不能让铜饰比灯更像光源。将旧环、暗色方垫与球形铆钉改成原创八出花形底板，阴槽留青，轴带切边，环下缘增厚，环背静止时落在承击圆面。原作没有这处真实建筑，造型仅用作借景。
+
+| 同一渲染器、机位与模型检查条件 | 之前 | 之后 |
+|---|---|---|
+| 到达姿态 | ![旧肩后](../evidence/walk/170-old-visitor.jpg) | ![现肩后](../evidence/walk/170-cast-visitor.jpg) |
+| 正面观察镜头 | ![旧局部](../evidence/walk/170-old-lock.jpg) | ![轴和环](../evidence/walk/170-cast-lock.jpg) |
+| 斜侧观察镜头 | ![旧侧面](../evidence/walk/170-old-side.jpg) | ![离门距离](../evidence/walk/170-cast-side.jpg) |
+
+下两行是专用镜头的真实三维渲染，非普通操作截图。入口视线另看[手机旧眼位](../evidence/walk/170-old-eye.jpg)、[新眼位](../evidence/walk/170-new-eye.jpg)。[面数和批次](performance.md)与[校核](acceptance.md)分开记录。

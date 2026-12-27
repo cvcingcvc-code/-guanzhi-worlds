@@ -145,7 +145,28 @@ try{
         await wait('#game[data-near=lamplight]');await settle()
         await page.waitForTimeout(1150)
       }
-      await capture('07-light-'+record.filter(row=>row.key.startsWith('07-light')).length)
+      const index=record.filter(row=>row.key.startsWith('07-light')).length
+      await capture('07-light-'+index)
+      if(process.env.DOOR_EYES&&mode==='3d'&&index===0){
+        await wait('#game[data-composed=lamplight]')
+        const eyes='[data-do=eyes]'
+        assert.equal(await page.getAttribute(eyes,'aria-pressed'),'false')
+        await tap(eyes)
+        await wait(eyes+'[aria-pressed=true]')
+        await page.waitForTimeout(840)
+        await capture('07-eyes')
+        await wait('#game[data-composed=lamplight]')
+        await page.waitForSelector('#toast',{state:'hidden'})
+        await capture('07-view')
+        assert(await page.locator('#night-hint').evaluate(n=>n.getBoundingClientRect().x>innerWidth*.51))
+        assert.equal(await page.getAttribute('#game','data-near'),'lamplight')
+        await tap(eyes)
+        await wait(eyes+'[aria-pressed=false]')
+        await page.waitForTimeout(840)
+        await capture('07-shoulder')
+        assert.equal((await night()).night.stage,'ashore')
+        assert.equal((await night()).night.turn,undefined)
+      }
       await tap('#act')
       await wait('.night-question')
     }

@@ -2867,3 +2867,9 @@ details a svg{width:15px}
   #sheet.sheet-atlas .stop-list .caption{line-height:1.4}
   #sheet.sheet-atlas .map-row{padding-block:2px}
 }
+
+/* The lantern occupies the upper left of the player's eye line. */
+#game[data-near=lamplight]:has([data-do=eyes][aria-pressed=true]) #night-hint{
+  left:auto;right:max(12px,env(safe-area-inset-right));transform:none;min-width:0;
+  max-width:min(41vw,280px);padding:7px 10px;text-align:left;line-height:1.5
+}
