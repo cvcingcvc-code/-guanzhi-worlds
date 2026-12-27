@@ -1,0 +1,1506 @@
+{
+    "context": "Generated browser sessions. Force delayed callbacks without changing real input or WebGL; hold-time uses its separate control harness.",
+    "samples": {
+        "Views": {
+            "land": "snow",
+            "dpr": 1,
+            "engine": "156.0.8078.79",
+            "setup": "Delayed animation callbacks only while holding and immediately after release, normal input and timers. WebGL draw timestamps are submissions, not presentation.",
+            "rows": [
+                {
+                    "kind": "key",
+                    "width": 1024,
+                    "height": 702,
+                    "startSize": [
+                        1024,
+                        702
+                    ],
+                    "settled": [
+                        1024,
+                        702
+                    ],
+                    "atHold": 1,
+                    "flags": [],
+                    "stats": {
+                        "input": [
+                            [
+                                "keydown",
+                                6.5
+                            ],
+                            [
+                                "keyup",
+                                5002.1
+                            ]
+                        ],
+                        "draws": [
+                            {
+                                "at": 107.3,
+                                "size": [
+                                    1024,
+                                    702
+                                ],
+                                "calls": 123,
+                                "region": "666x458"
+                            },
+                            {
+                                "at": 3189,
+                                "size": [
+                                    1024,
+                                    702
+                                ],
+                                "calls": 107,
+                                "region": "666x458"
+                            }
+                        ],
+                        "timer": [
+                            103.3,
+                            199.3,
+                            295.3,
+                            391.2,
+                            487.7,
+                            584.5,
+                            679.6,
+                            775.2,
+                            871.1,
+                            968.6,
+                            1063.3,
+                            1159.3,
+                            1256.4,
+                            1351.9,
+                            1451.7,
+                            1548.3,
+                            1662.7,
+                            1751.5,
+                            1848,
+                            1954.1,
+                            2023.2,
+                            2124.8,
+                            2216.4,
+                            2311.5,
+                            2411,
+                            2504.9,
+                            2604.8,
+                            2695.4,
+                            2791.2,
+                            2888.9,
+                            2983.2,
+                            3080.8,
+                            3178.6,
+                            3271.3,
+                            3367.2,
+                            3508,
+                            3562.3,
+                            3655.2,
+                            3753.8,
+                            3849.7,
+                            3953.3,
+                            4061,
+                            4161.4,
+                            4246.4,
+                            4345.9,
+                            4423.2,
+                            4524.3,
+                            4615.1,
+                            4711.1,
+                            4807.2,
+                            4903.2,
+                            4999.2
+                        ],
+                        "lost": 1,
+                        "links": [],
+                        "blocked": 0
+                    },
+                    "motion": {
+                        "scene": "snow",
+                        "quality": "auto",
+                        "frameMs": {
+                            "total": 1,
+                            "n": 1,
+                            "mean": 3074.8,
+                            "p50": 3074.8,
+                            "p95": 3074.8,
+                            "max": 3074.8
+                        },
+                        "fps": 0.3,
+                        "buffer": {
+                            "n": 2,
+                            "distinct": 1,
+                            "common": {
+                                "width": 1024,
+                                "height": 702,
+                                "frames": 2
+                            },
+                            "minPixels": 718848,
+                            "maxPixels": 718848
+                        },
+                        "heldWindows": {
+                            "n": 2,
+                            "distinct": 1,
+                            "common": {
+                                "width": 666,
+                                "height": 458,
+                                "frames": 2
+                            },
+                            "minPixels": 305028,
+                            "maxPixels": 305028
+                        },
+                        "assistedSubmissions": 2,
+                        "gapsOver100ms": 1,
+                        "cpuSubmitMs": {
+                            "total": 2,
+                            "n": 2,
+                            "mean": 14.1,
+                            "p50": 9.7,
+                            "p95": 18.6,
+                            "max": 18.6
+                        },
+                        "gpuMs": {
+                            "total": 1,
+                            "n": 1,
+                            "mean": 2786.6,
+                            "p50": 2786.6,
+                            "p95": 2786.6,
+                            "max": 2786.6
+                        },
+                        "draws": {
+                            "total": 2,
+                            "n": 2,
+                            "mean": 116,
+                            "p50": 108,
+                            "p95": 124,
+                            "max": 124
+                        },
+                        "triangles": {
+                            "total": 2,
+                            "n": 2,
+                            "mean": 137386,
+                            "p50": 125765,
+                            "p95": 149007,
+                            "max": 149007
+                        }
+                    }
+                },
+                {
+                    "kind": "pause",
+                    "width": 1024,
+                    "height": 702,
+                    "startSize": [
+                        1024,
+                        702
+                    ],
+                    "settled": [
+                        1024,
+                        702
+                    ],
+                    "atHold": 1,
+                    "flags": [],
+                    "stats": {
+                        "input": [
+                            [
+                                "keydown",
+                                3.8
+                            ],
+                            [
+                                "keyup",
+                                6686.6
+                            ]
+                        ],
+                        "draws": [
+                            {
+                                "at": 112.3,
+                                "size": [
+                                    1024,
+                                    702
+                                ],
+                                "calls": 123,
+                                "region": "666x458"
+                            }
+                        ],
+                        "timer": [
+                            100.4,
+                            197.2,
+                            292.8,
+                            392.9,
+                            488,
+                            581.5,
+                            680.4
+                        ],
+                        "lost": 1,
+                        "links": [],
+                        "blocked": 0
+                    },
+                    "motion": {
+                        "scene": "snow",
+                        "quality": "auto",
+                        "frameMs": null,
+                        "fps": null,
+                        "buffer": {
+                            "n": 1,
+                            "distinct": 1,
+                            "common": {
+                                "width": 1024,
+                                "height": 702,
+                                "frames": 1
+                            },
+                            "minPixels": 718848,
+                            "maxPixels": 718848
+                        },
+                        "heldWindows": {
+                            "n": 1,
+                            "distinct": 1,
+                            "common": {
+                                "width": 666,
+                                "height": 458,
+                                "frames": 1
+                            },
+                            "minPixels": 305028,
+                            "maxPixels": 305028
+                        },
+                        "assistedSubmissions": 1,
+                        "gapsOver100ms": 0,
+                        "cpuSubmitMs": {
+                            "total": 1,
+                            "n": 1,
+                            "mean": 16.4,
+                            "p50": 16.4,
+                            "p95": 16.4,
+                            "max": 16.4
+                        },
+                        "gpuMs": {
+                            "total": 1,
+                            "n": 1,
+                            "mean": 3307.4,
+                            "p50": 3307.4,
+                            "p95": 3307.4,
+                            "max": 3307.4
+                        },
+                        "draws": {
+                            "total": 1,
+                            "n": 1,
+                            "mean": 124,
+                            "p50": 124,
+                            "p95": 124,
+                            "max": 124
+                        },
+                        "triangles": {
+                            "total": 1,
+                            "n": 1,
+                            "mean": 149007,
+                            "p50": 149007,
+                            "p95": 149007,
+                            "max": 149007
+                        }
+                    }
+                },
+                {
+                    "kind": "fence",
+                    "width": 1024,
+                    "height": 702,
+                    "startSize": [
+                        1024,
+                        702
+                    ],
+                    "settled": [
+                        1024,
+                        702
+                    ],
+                    "atHold": 1,
+                    "flags": [],
+                    "stats": {
+                        "input": [
+                            [
+                                "keydown",
+                                7.5
+                            ],
+                            [
+                                "keyup",
+                                4019.8
+                            ]
+                        ],
+                        "draws": [
+                            {
+                                "at": 119.9,
+                                "size": [
+                                    1024,
+                                    702
+                                ],
+                                "calls": 123,
+                                "region": "666x458"
+                            }
+                        ],
+                        "timer": [
+                            104.2,
+                            200.3,
+                            298.5,
+                            394.7,
+                            490.4,
+                            597.7,
+                            693.5,
+                            789.1,
+                            888,
+                            990.3,
+                            1064.1,
+                            1160.4,
+                            1256.2,
+                            1352.5,
+                            1448.2,
+                            1545.6,
+                            1640.3,
+                            1736.3,
+                            1833.4,
+                            1929.3,
+                            2029.6,
+                            2120.1,
+                            2216,
+                            2315.5,
+                            2408.1,
+                            2504.1,
+                            2600.2,
+                            2696.1,
+                            2792.1,
+                            2888.5,
+                            2988.5,
+                            3089.6,
+                            3188.3,
+                            3290.5,
+                            3386.8,
+                            3464.2,
+                            3561.4,
+                            3660,
+                            3757.9,
+                            3848.2,
+                            3967.2
+                        ],
+                        "lost": 1,
+                        "links": [],
+                        "blocked": 39
+                    },
+                    "motion": {
+                        "scene": "snow",
+                        "quality": "auto",
+                        "frameMs": null,
+                        "fps": null,
+                        "buffer": {
+                            "n": 1,
+                            "distinct": 1,
+                            "common": {
+                                "width": 1024,
+                                "height": 702,
+                                "frames": 1
+                            },
+                            "minPixels": 718848,
+                            "maxPixels": 718848
+                        },
+                        "heldWindows": {
+                            "n": 1,
+                            "distinct": 1,
+                            "common": {
+                                "width": 666,
+                                "height": 458,
+                                "frames": 1
+                            },
+                            "minPixels": 305028,
+                            "maxPixels": 305028
+                        },
+                        "assistedSubmissions": 1,
+                        "gapsOver100ms": 0,
+                        "cpuSubmitMs": {
+                            "total": 1,
+                            "n": 1,
+                            "mean": 24.6,
+                            "p50": 24.6,
+                            "p95": 24.6,
+                            "max": 24.6
+                        },
+                        "gpuMs": {
+                            "total": 1,
+                            "n": 1,
+                            "mean": 1565.1,
+                            "p50": 1565.1,
+                            "p95": 1565.1,
+                            "max": 1565.1
+                        },
+                        "draws": {
+                            "total": 1,
+                            "n": 1,
+                            "mean": 124,
+                            "p50": 124,
+                            "p95": 124,
+                            "max": 124
+                        },
+                        "triangles": {
+                            "total": 1,
+                            "n": 1,
+                            "mean": 149007,
+                            "p50": 149007,
+                            "p95": 149007,
+                            "max": 149007
+                        }
+                    }
+                }
+            ]
+        },
+        "Ext": {
+            "land": "river",
+            "dpr": 2,
+            "engine": "156.0.8078.79",
+            "setup": "Delayed animation callbacks only while holding and immediately after release, normal input and timers. WebGL draw timestamps are submissions, not presentation.",
+            "rows": [
+                {
+                    "kind": "stick",
+                    "width": 844,
+                    "height": 390,
+                    "startSize": [
+                        1434,
+                        663
+                    ],
+                    "settled": [
+                        1434,
+                        663
+                    ],
+                    "atHold": 1,
+                    "flags": [],
+                    "stats": {
+                        "input": [
+                            [
+                                "pointerdown",
+                                367
+                            ],
+                            [
+                                "pointerup",
+                                6188.8
+                            ]
+                        ],
+                        "draws": [
+                            {
+                                "at": 478.4,
+                                "size": [
+                                    1434,
+                                    663
+                                ],
+                                "calls": 302,
+                                "region": "934x431"
+                            },
+                            {
+                                "at": 2301.2,
+                                "size": [
+                                    1434,
+                                    663
+                                ],
+                                "calls": 286,
+                                "region": "934x431"
+                            }
+                        ],
+                        "timer": [
+                            474.9,
+                            560.4,
+                            656.3,
+                            752.4,
+                            848.3,
+                            944.4,
+                            1040.4,
+                            1136.3,
+                            1234.9,
+                            1333.1,
+                            1435.5,
+                            1542.5,
+                            1658.8,
+                            1716.4,
+                            1835,
+                            1906.7,
+                            2000.3,
+                            2096.5,
+                            2193.1,
+                            2288.3,
+                            2384.6,
+                            2481.7,
+                            2581.5,
+                            2672.4,
+                            2768.3,
+                            2864.9,
+                            2960.4,
+                            3057.6,
+                            3152.3,
+                            3248.3,
+                            3344.9,
+                            3440.3,
+                            3552.6,
+                            3658,
+                            3734.3,
+                            3835.4,
+                            3984,
+                            4119.9,
+                            4156.2,
+                            4212.6,
+                            4349.3,
+                            4403.9,
+                            4496.7,
+                            4596.5,
+                            4688.6,
+                            4784.6,
+                            4880.4,
+                            4977.9,
+                            5072.3,
+                            5169.1,
+                            5266.6,
+                            5360.5,
+                            5456.4,
+                            5552.4,
+                            5648.4,
+                            5744.3,
+                            5840.8,
+                            5936.3,
+                            6033.2,
+                            6133.4
+                        ],
+                        "lost": 1,
+                        "links": [],
+                        "blocked": 0
+                    },
+                    "motion": {
+                        "scene": "river",
+                        "quality": "auto",
+                        "frameMs": {
+                            "total": 2,
+                            "n": 2,
+                            "mean": 3544.6,
+                            "p50": 1813,
+                            "p95": 5276.2,
+                            "max": 5276.2
+                        },
+                        "fps": 0.3,
+                        "buffer": {
+                            "n": 3,
+                            "distinct": 2,
+                            "common": {
+                                "width": 1434,
+                                "height": 663,
+                                "frames": 2
+                            },
+                            "minPixels": 314325,
+                            "maxPixels": 950742
+                        },
+                        "heldWindows": {
+                            "n": 2,
+                            "distinct": 1,
+                            "common": {
+                                "width": 934,
+                                "height": 431,
+                                "frames": 2
+                            },
+                            "minPixels": 402554,
+                            "maxPixels": 402554
+                        },
+                        "assistedSubmissions": 2,
+                        "gapsOver100ms": 2,
+                        "cpuSubmitMs": {
+                            "total": 3,
+                            "n": 3,
+                            "mean": 235.3,
+                            "p50": 19.9,
+                            "p95": 676.8,
+                            "max": 676.8
+                        },
+                        "gpuMs": {
+                            "total": 1,
+                            "n": 1,
+                            "mean": 1753.6,
+                            "p50": 1753.6,
+                            "p95": 1753.6,
+                            "max": 1753.6
+                        },
+                        "draws": {
+                            "total": 3,
+                            "n": 3,
+                            "mean": 277.3,
+                            "p50": 287,
+                            "p95": 303,
+                            "max": 303
+                        },
+                        "triangles": {
+                            "total": 3,
+                            "n": 3,
+                            "mean": 245782,
+                            "p50": 274056,
+                            "p95": 286583,
+                            "max": 286583
+                        }
+                    }
+                },
+                {
+                    "kind": "background",
+                    "width": 844,
+                    "height": 390,
+                    "startSize": [
+                        1434,
+                        663
+                    ],
+                    "settled": [
+                        1434,
+                        663
+                    ],
+                    "atHold": 1,
+                    "flags": [],
+                    "stats": {
+                        "input": [
+                            [
+                                "pointerdown",
+                                146
+                            ],
+                            [
+                                "visibilitychange",
+                                824.4
+                            ],
+                            [
+                                "pointerup",
+                                5303
+                            ],
+                            [
+                                "visibilitychange",
+                                5978.9
+                            ]
+                        ],
+                        "draws": [
+                            {
+                                "at": 282.3,
+                                "size": [
+                                    1434,
+                                    663
+                                ],
+                                "calls": 302,
+                                "region": "934x431"
+                            }
+                        ],
+                        "timer": [
+                            253.9,
+                            341.7,
+                            435.7,
+                            531.5,
+                            627.7,
+                            725.2,
+                            819.6
+                        ],
+                        "lost": 1,
+                        "links": [],
+                        "blocked": 0
+                    },
+                    "motion": {
+                        "scene": "river",
+                        "quality": "auto",
+                        "frameMs": {
+                            "total": 1,
+                            "n": 1,
+                            "mean": 1158.8,
+                            "p50": 1158.8,
+                            "p95": 1158.8,
+                            "max": 1158.8
+                        },
+                        "fps": 0.9,
+                        "buffer": {
+                            "n": 3,
+                            "distinct": 2,
+                            "common": {
+                                "width": 825,
+                                "height": 381,
+                                "frames": 2
+                            },
+                            "minPixels": 314325,
+                            "maxPixels": 950742
+                        },
+                        "heldWindows": {
+                            "n": 1,
+                            "distinct": 1,
+                            "common": {
+                                "width": 934,
+                                "height": 431,
+                                "frames": 1
+                            },
+                            "minPixels": 402554,
+                            "maxPixels": 402554
+                        },
+                        "assistedSubmissions": 1,
+                        "gapsOver100ms": 1,
+                        "cpuSubmitMs": {
+                            "total": 3,
+                            "n": 3,
+                            "mean": 62.1,
+                            "p50": 46.8,
+                            "p95": 137.4,
+                            "max": 137.4
+                        },
+                        "gpuMs": {
+                            "total": 1,
+                            "n": 1,
+                            "mean": 2080.9,
+                            "p50": 2080.9,
+                            "p95": 2080.9,
+                            "max": 2080.9
+                        },
+                        "draws": {
+                            "total": 3,
+                            "n": 3,
+                            "mean": 252,
+                            "p50": 298,
+                            "p95": 303,
+                            "max": 303
+                        },
+                        "triangles": {
+                            "total": 3,
+                            "n": 3,
+                            "mean": 204024,
+                            "p50": 208862,
+                            "p95": 286583,
+                            "max": 286583
+                        }
+                    }
+                }
+            ]
+        },
+        "Fine": {
+            "land": "snow",
+            "dpr": 1.5,
+            "engine": "156.0.8078.79",
+            "setup": "Delayed animation callbacks only while holding and immediately after release, normal input and timers. WebGL draw timestamps are submissions, not presentation.",
+            "rows": [
+                {
+                    "kind": "stick",
+                    "width": 390,
+                    "height": 844,
+                    "startSize": [
+                        585,
+                        1266
+                    ],
+                    "settled": [
+                        585,
+                        1266
+                    ],
+                    "atHold": 1,
+                    "flags": [],
+                    "stats": {
+                        "input": [
+                            [
+                                "pointerdown",
+                                839.4
+                            ],
+                            [
+                                "pointerup",
+                                4931.2
+                            ]
+                        ],
+                        "draws": [
+                            {
+                                "at": 975.8,
+                                "size": [
+                                    585,
+                                    1266
+                                ],
+                                "calls": 85,
+                                "region": null
+                            },
+                            {
+                                "at": 2476.6,
+                                "size": [
+                                    585,
+                                    1266
+                                ],
+                                "calls": 83,
+                                "region": null
+                            }
+                        ],
+                        "timer": [
+                            948.2,
+                            1032.4,
+                            1128.7,
+                            1224.5,
+                            1320.4,
+                            1416.5,
+                            1512.5,
+                            1608.5,
+                            1704.5,
+                            1800.5,
+                            1896.6,
+                            1992.5,
+                            2088.8,
+                            2186.9,
+                            2282.5,
+                            2376.5,
+                            2472.5,
+                            2572.4,
+                            2672.8,
+                            2772.7,
+                            2872.1,
+                            2955,
+                            3048.6,
+                            3145.2,
+                            3240.5,
+                            3339.6,
+                            3434.9,
+                            3530.9,
+                            3626.9,
+                            3720.5,
+                            3816.5,
+                            3912.5,
+                            4008.4,
+                            4104.6,
+                            4200.5,
+                            4296.6,
+                            4392.5,
+                            4488.5,
+                            4587.2,
+                            4680.8,
+                            4776.5,
+                            4873
+                        ],
+                        "lost": 1,
+                        "links": [],
+                        "blocked": 0
+                    },
+                    "motion": {
+                        "scene": "snow",
+                        "quality": "fine",
+                        "frameMs": {
+                            "total": 2,
+                            "n": 2,
+                            "mean": 2332.3,
+                            "p50": 1523.8,
+                            "p95": 3140.8,
+                            "max": 3140.8
+                        },
+                        "fps": 0.4,
+                        "buffer": {
+                            "n": 3,
+                            "distinct": 1,
+                            "common": {
+                                "width": 585,
+                                "height": 1266,
+                                "frames": 3
+                            },
+                            "minPixels": 740610,
+                            "maxPixels": 740610
+                        },
+                        "heldWindows": null,
+                        "assistedSubmissions": 2,
+                        "gapsOver100ms": 2,
+                        "cpuSubmitMs": {
+                            "total": 3,
+                            "n": 3,
+                            "mean": 34.2,
+                            "p50": 29.2,
+                            "p95": 68.1,
+                            "max": 68.1
+                        },
+                        "gpuMs": {
+                            "total": 1,
+                            "n": 1,
+                            "mean": 1241.6,
+                            "p50": 1241.6,
+                            "p95": 1241.6,
+                            "max": 1241.6
+                        },
+                        "draws": {
+                            "total": 3,
+                            "n": 3,
+                            "mean": 84,
+                            "p50": 84,
+                            "p95": 86,
+                            "max": 86
+                        },
+                        "triangles": {
+                            "total": 3,
+                            "n": 3,
+                            "mean": 101005.7,
+                            "p50": 97915,
+                            "p95": 107315,
+                            "max": 107315
+                        }
+                    }
+                }
+            ]
+        },
+        "Small": {
+            "land": "river",
+            "dpr": 1,
+            "engine": "156.0.8078.79",
+            "setup": "Delayed animation callbacks only while holding and immediately after release, normal input and timers. WebGL draw timestamps are submissions, not presentation.",
+            "rows": [
+                {
+                    "kind": "stick",
+                    "width": 360,
+                    "height": 740,
+                    "startSize": [
+                        360,
+                        740
+                    ],
+                    "settled": [
+                        360,
+                        740
+                    ],
+                    "atHold": 1,
+                    "flags": [],
+                    "stats": {
+                        "input": [
+                            [
+                                "pointerdown",
+                                26.5
+                            ],
+                            [
+                                "pointerup",
+                                3901.6
+                            ]
+                        ],
+                        "draws": [
+                            {
+                                "at": 152,
+                                "size": [
+                                    360,
+                                    740
+                                ],
+                                "calls": 180,
+                                "region": null
+                            },
+                            {
+                                "at": 2101.4,
+                                "size": [
+                                    360,
+                                    740
+                                ],
+                                "calls": 163,
+                                "region": null
+                            }
+                        ],
+                        "timer": [
+                            134.2,
+                            220.6,
+                            321.3,
+                            412.1,
+                            509.2,
+                            607.9,
+                            702.2,
+                            801.4,
+                            892.1,
+                            988.1,
+                            1086.6,
+                            1190.4,
+                            1293.3,
+                            1386.4,
+                            1492.8,
+                            1564.4,
+                            1660.1,
+                            1756,
+                            1852.8,
+                            1948.2,
+                            2045.8,
+                            2140.1,
+                            2236.7,
+                            2332.1,
+                            2428,
+                            2529.3,
+                            2620.2,
+                            2716.7,
+                            2812,
+                            2909.3,
+                            3004.1,
+                            3101.3,
+                            3198.2,
+                            3292.1,
+                            3388.1,
+                            3489.5,
+                            3588,
+                            3695.6,
+                            3789.6,
+                            3886.5
+                        ],
+                        "lost": 1,
+                        "links": [],
+                        "blocked": 0
+                    },
+                    "motion": {
+                        "scene": "river",
+                        "quality": "auto",
+                        "frameMs": {
+                            "total": 2,
+                            "n": 2,
+                            "mean": 2231.2,
+                            "p50": 1910.9,
+                            "p95": 2551.5,
+                            "max": 2551.5
+                        },
+                        "fps": 0.4,
+                        "buffer": {
+                            "n": 3,
+                            "distinct": 2,
+                            "common": {
+                                "width": 360,
+                                "height": 740,
+                                "frames": 2
+                            },
+                            "minPixels": 87550,
+                            "maxPixels": 266400
+                        },
+                        "heldWindows": null,
+                        "assistedSubmissions": 2,
+                        "gapsOver100ms": 2,
+                        "cpuSubmitMs": {
+                            "total": 3,
+                            "n": 3,
+                            "mean": 125,
+                            "p50": 66.5,
+                            "p95": 252.8,
+                            "max": 252.8
+                        },
+                        "gpuMs": {
+                            "total": 1,
+                            "n": 1,
+                            "mean": 1337,
+                            "p50": 1337,
+                            "p95": 1337,
+                            "max": 1337
+                        },
+                        "draws": {
+                            "total": 3,
+                            "n": 3,
+                            "mean": 166.7,
+                            "p50": 164,
+                            "p95": 181,
+                            "max": 181
+                        },
+                        "triangles": {
+                            "total": 3,
+                            "n": 3,
+                            "mean": 169168.7,
+                            "p50": 171953,
+                            "p95": 192677,
+                            "max": 192677
+                        }
+                    }
+                }
+            ]
+        },
+        "Smooth": {
+            "land": "river",
+            "dpr": 1,
+            "engine": "156.0.8078.79",
+            "setup": "Delayed animation callbacks only while holding and immediately after release, normal input and timers. WebGL draw timestamps are submissions, not presentation.",
+            "rows": [
+                {
+                    "kind": "key",
+                    "width": 1080,
+                    "height": 710,
+                    "startSize": [
+                        947,
+                        622
+                    ],
+                    "settled": [
+                        947,
+                        622
+                    ],
+                    "atHold": 1,
+                    "flags": [],
+                    "stats": {
+                        "input": [
+                            [
+                                "keydown",
+                                4
+                            ],
+                            [
+                                "keyup",
+                                2503.5
+                            ]
+                        ],
+                        "draws": [
+                            {
+                                "at": 140.4,
+                                "size": [
+                                    947,
+                                    622
+                                ],
+                                "calls": 273,
+                                "region": "475x312"
+                            },
+                            {
+                                "at": 1761.5,
+                                "size": [
+                                    947,
+                                    622
+                                ],
+                                "calls": 99,
+                                "region": "475x312"
+                            }
+                        ],
+                        "timer": [
+                            106,
+                            198.2,
+                            294.8,
+                            397.4,
+                            495.3,
+                            594.4,
+                            693.6,
+                            798.4,
+                            894.1,
+                            966.1,
+                            1062.2,
+                            1158.2,
+                            1254.3,
+                            1350.4,
+                            1446.4,
+                            1568.8,
+                            1640,
+                            1734.3,
+                            1830.1,
+                            1928.8,
+                            2022.1,
+                            2119.2,
+                            2215.1,
+                            2311.6,
+                            2411.9,
+                            2502.2
+                        ],
+                        "lost": 1,
+                        "links": [],
+                        "blocked": 0
+                    },
+                    "motion": {
+                        "scene": "river",
+                        "quality": "smooth",
+                        "frameMs": {
+                            "total": 1,
+                            "n": 1,
+                            "mean": 1628,
+                            "p50": 1628,
+                            "p95": 1628,
+                            "max": 1628
+                        },
+                        "fps": 0.6,
+                        "buffer": {
+                            "n": 2,
+                            "distinct": 1,
+                            "common": {
+                                "width": 947,
+                                "height": 622,
+                                "frames": 2
+                            },
+                            "minPixels": 589034,
+                            "maxPixels": 589034
+                        },
+                        "heldWindows": {
+                            "n": 2,
+                            "distinct": 1,
+                            "common": {
+                                "width": 475,
+                                "height": 312,
+                                "frames": 2
+                            },
+                            "minPixels": 148200,
+                            "maxPixels": 148200
+                        },
+                        "assistedSubmissions": 2,
+                        "gapsOver100ms": 1,
+                        "cpuSubmitMs": {
+                            "total": 2,
+                            "n": 2,
+                            "mean": 40.4,
+                            "p50": 34,
+                            "p95": 46.9,
+                            "max": 46.9
+                        },
+                        "gpuMs": {
+                            "total": 1,
+                            "n": 1,
+                            "mean": 1097.1,
+                            "p50": 1097.1,
+                            "p95": 1097.1,
+                            "max": 1097.1
+                        },
+                        "draws": {
+                            "total": 2,
+                            "n": 2,
+                            "mean": 187,
+                            "p50": 100,
+                            "p95": 274,
+                            "max": 274
+                        },
+                        "triangles": {
+                            "total": 2,
+                            "n": 2,
+                            "mean": 190038,
+                            "p50": 143175,
+                            "p95": 236901,
+                            "max": 236901
+                        }
+                    }
+                }
+            ]
+        },
+        "controls": {
+            "engine": "156.0.8078.79",
+            "view": "3d",
+            "condition": "Delayed animation callbacks while holding, real input and clocks. Read positions from map in game.",
+            "rows": [
+                {
+                    "kind": "stick",
+                    "width": 390,
+                    "held": 2550,
+                    "events": [
+                        {
+                            "type": "pointerdown",
+                            "at": 17658.79999999702,
+                            "sent": 15748.59999999404
+                        },
+                        {
+                            "type": "pointerup",
+                            "at": 20208.79999999702,
+                            "sent": 19648.70000000298
+                        }
+                    ],
+                    "missed": 1,
+                    "suppressed": 0,
+                    "started": 1,
+                    "active": 0,
+                    "retained": false,
+                    "metres": 2.3415432944961774,
+                    "distance": 0.6541100824784777,
+                    "walk": 2.71733175,
+                    "expected": 2.3400252459735547,
+                    "target": {
+                        "x": -5.52,
+                        "z": 10.981636595482078
+                    },
+                    "pos": {
+                        "x": -5.524000000000001,
+                        "z": 10.976999999999997
+                    },
+                    "west": "west",
+                    "flags": [],
+                    "errors": []
+                },
+                {
+                    "kind": "key",
+                    "width": 1080,
+                    "held": 763.8999999910593,
+                    "events": [
+                        {
+                            "type": "keydown",
+                            "at": 19965.20000000298,
+                            "sent": 19964
+                        },
+                        {
+                            "type": "keyup",
+                            "at": 20729.09999999404,
+                            "sent": 20728.20000000298
+                        }
+                    ],
+                    "missed": 1,
+                    "suppressed": 0,
+                    "started": 1,
+                    "active": 0,
+                    "retained": false,
+                    "metres": 2.3120971000371093,
+                    "distance": 1.008671403381697,
+                    "walk": 2.2960349999718366,
+                    "expected": 2.2960349999718357,
+                    "target": {
+                        "x": -5.8737265603222575,
+                        "z": 10.826587010920907
+                    },
+                    "pos": {
+                        "x": -5.867000000000001,
+                        "z": 10.811999999999998
+                    },
+                    "west": "air",
+                    "flags": [],
+                    "errors": []
+                },
+                {
+                    "kind": "blur",
+                    "width": 1080,
+                    "held": 490.70000000298023,
+                    "events": [
+                        {
+                            "type": "keydown",
+                            "at": 17691.79999999702,
+                            "sent": 17690.59999999404
+                        },
+                        {
+                            "type": "blur",
+                            "at": 18182.5,
+                            "sent": 18182.40000000596
+                        },
+                        {
+                            "type": "keyup",
+                            "at": 18859.59999999404,
+                            "sent": 18859
+                        }
+                    ],
+                    "missed": 1,
+                    "suppressed": 0,
+                    "started": 1,
+                    "active": 0,
+                    "retained": false,
+                    "metres": 1.4505960843735908,
+                    "distance": 1.5031014603146386,
+                    "walk": 1.4354550000093877,
+                    "expected": 1.4354550000093866,
+                    "target": {
+                        "x": -6.243393049156813,
+                        "z": 11.603725752310178
+                    },
+                    "pos": {
+                        "x": -6.236999999999998,
+                        "z": 11.590000000000003
+                    },
+                    "west": "air",
+                    "flags": [],
+                    "errors": []
+                },
+                {
+                    "kind": "cancel",
+                    "width": 390,
+                    "held": 1966.7999999970198,
+                    "events": [
+                        {
+                            "type": "pointerdown",
+                            "at": 13663.79999999702,
+                            "sent": 13544.09999999404
+                        },
+                        {
+                            "type": "pointercancel",
+                            "at": 15630.59999999404,
+                            "sent": 14323.29999999702
+                        }
+                    ],
+                    "missed": 1,
+                    "suppressed": 0,
+                    "started": 1,
+                    "active": 0,
+                    "retained": false,
+                    "metres": 1.9895773420503142,
+                    "distance": 0.800882638093749,
+                    "walk": 2.0872133099967805,
+                    "expected": 1.9916956033802373,
+                    "target": {
+                        "x": -5.52,
+                        "z": 11.426483330082702
+                    },
+                    "pos": {
+                        "x": -5.527000000000001,
+                        "z": 11.423000000000002
+                    },
+                    "west": "west",
+                    "flags": [],
+                    "errors": []
+                },
+                {
+                    "kind": "busy",
+                    "width": 390,
+                    "held": 2581.5999999940395,
+                    "events": [
+                        {
+                            "type": "pointerdown",
+                            "at": 8647.79999999702,
+                            "sent": 8337
+                        },
+                        {
+                            "type": "pointerup",
+                            "at": 11229.39999999106,
+                            "sent": 10626.79999999702
+                        }
+                    ],
+                    "missed": 1,
+                    "suppressed": 9,
+                    "started": 1,
+                    "active": 0,
+                    "retained": false,
+                    "metres": 2.3621176939348314,
+                    "distance": 0.6541291921325643,
+                    "walk": 2.7514739699935604,
+                    "expected": 2.3598257660065136,
+                    "target": {
+                        "x": -5.52,
+                        "z": 10.957533103008387
+                    },
+                    "pos": {
+                        "x": -5.524000000000001,
+                        "z": 10.951999999999998
+                    },
+                    "west": "west",
+                    "flags": [],
+                    "errors": []
+                },
+                {
+                    "kind": "frozen",
+                    "width": 390,
+                    "held": 2122.5,
+                    "events": [
+                        {
+                            "type": "pointerdown",
+                            "at": 12037.70000000298,
+                            "sent": 11999.20000000298
+                        },
+                        {
+                            "type": "pointerup",
+                            "at": 14160.20000000298,
+                            "sent": 13997.10000000894
+                        }
+                    ],
+                    "missed": 1,
+                    "suppressed": 22,
+                    "started": 1,
+                    "active": 0,
+                    "retained": false,
+                    "metres": 1.1667270460566184,
+                    "distance": 1.609104409291081,
+                    "walk": 1.15918425,
+                    "expected": 1.15918425,
+                    "target": {
+                        "x": -6.039021035652769,
+                        "z": 12.081646979875183
+                    },
+                    "pos": {
+                        "x": -6.033999999999999,
+                        "z": 12.076
+                    },
+                    "west": "west",
+                    "flags": [],
+                    "errors": []
+                },
+                {
+                    "kind": "hidden",
+                    "width": 390,
+                    "held": 2685.2999999970198,
+                    "events": [
+                        {
+                            "type": "pointerdown",
+                            "at": 9367.70000000298,
+                            "sent": 9208.60000000894
+                        },
+                        {
+                            "type": "pointerup",
+                            "at": 12053,
+                            "sent": 10886.60000000894
+                        }
+                    ],
+                    "missed": 1,
+                    "suppressed": 4,
+                    "started": 2,
+                    "active": 0,
+                    "retained": false,
+                    "metres": 0.7014513525541168,
+                    "distance": 2.0742827676090845,
+                    "walk": null,
+                    "expected": [
+                        0.3,
+                        0.76
+                    ],
+                    "target": null,
+                    "pos": {
+                        "x": -6.3629999999999995,
+                        "z": 12.405000000000001
+                    },
+                    "west": "west",
+                    "flags": [],
+                    "errors": []
+                }
+            ]
+        }
+    }
+}

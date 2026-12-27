@@ -487,3 +487,7 @@
 ### 第 181 轮 · 横过来，再转回去
 
 同一帧的轮廓、伞骨和瓦垄都要对得上。[江南之前](../evidence/walk/181-before.jpg)与[之后](../evidence/walk/181-after.jpg)、[京华之前](../evidence/walk/181-palace-before.jpg)与[之后](../evidence/walk/181-palace.jpg)原始画布摘要一致。再看[手机横向](../evidence/walk/181-side.jpg)、[平板](../evidence/walk/181-tablet.jpg)、[转回竖向](../evidence/walk/181-return.jpg)、[高像素密度](../evidence/walk/181-high.jpg)。缩小后的 JPEG 仅供查构图。专测固定 2D 字纹写入方式，另在普通发布构建试提环、看船夫、短屏靠近和三档画质，未见闪回上一个尺寸或裁掉操作位。
+
+### 第 182 轮 · 留住停止时的瓦线
+
+[江南原图](../evidence/walk/182-wide-before.jpg)、[延迟转身](../evidence/walk/182-wide.jpg)、[复原](../evidence/walk/182-wide-rest.jpg)。同一视锥里，转动时远瓦和柳梢临时变软，初版自动档 0.575 提至 0.65。短边不足 248 绘制像素时保留原尺寸。复核[雪景之前](../evidence/walk/182-snow-before.jpg)及[补绘](../evidence/walk/182-snow.jpg)、[高密横屏](../evidence/walk/182-side.jpg)与[小屏](../evidence/walk/182-edge.jpg)。实际游戏中看[键盘环视](../evidence/walk/182-turn.jpg)、[按住摇杆](../evidence/walk/182-press.jpg)和[松手](../evidence/walk/182-release.jpg)，人物、建筑、飘雪仍在同一空间，前景操作和文字保持原密度。

@@ -1,0 +1,5478 @@
+{
+    "basedOn": "d1817d47655e88fcc398351ec209b86e02f00b9e",
+    "scope": "SwiftShader in a shared software environment. Six paired readbacks, two for the full-size controls. Timings include a synchronous read of a central pixel in this probe. Not presentation or FPS.",
+    "controls": "Original fine and short-edge fallback should not shrink. Per-pose comparisons are about work and fidelity. Small timing differences alone are not evidence of an improvement.",
+    "rejected": "aHand and aWide: test compared Set to Array after checks. First draft too soft. bSide and bFast: GL viewport one pixel larger on restoration. These failed, excluded above.",
+    "samples": {
+        "Fast": {
+            "engine": "156.0.8078.79",
+            "width": 1080,
+            "height": 710,
+            "dpr": 1,
+            "scene": "snow",
+            "quality": "smooth",
+            "count": 6,
+            "trials": [
+                {
+                    "name": "before",
+                    "label": "start",
+                    "i": 0,
+                    "hold": false,
+                    "ms": 1772.5,
+                    "submit": 28.7,
+                    "rgba": [
+                        35,
+                        33,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        947,
+                        622
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        947,
+                        622
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        947,
+                        622
+                    ],
+                    "calls": 125,
+                    "triangles": 136215,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "57709522dac417be2bc63eab0761707011fd77ceb775fae3dd49ade3759d3c14"
+                },
+                {
+                    "name": "after",
+                    "label": "start",
+                    "i": 0,
+                    "hold": false,
+                    "ms": 2325.3,
+                    "submit": 14.2,
+                    "rgba": [
+                        35,
+                        33,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        947,
+                        622
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        947,
+                        622
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        947,
+                        622
+                    ],
+                    "calls": 125,
+                    "triangles": 136215,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "57709522dac417be2bc63eab0761707011fd77ceb775fae3dd49ade3759d3c14"
+                },
+                {
+                    "name": "after",
+                    "label": "turn",
+                    "i": 1,
+                    "hold": true,
+                    "ms": 784.2,
+                    "submit": 22.3,
+                    "rgba": [
+                        37,
+                        34,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        947,
+                        622
+                    ],
+                    "port": [
+                        236,
+                        155,
+                        475,
+                        312
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        947,
+                        622
+                    ],
+                    "calls": 121,
+                    "triangles": 132115,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "475x312",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "9a13bc23e483df4d86480d5e53f7683ad41b9749b52651d6fb9296a2be1a9cf1"
+                },
+                {
+                    "name": "before",
+                    "label": "turn",
+                    "i": 1,
+                    "hold": true,
+                    "ms": 2504.9,
+                    "submit": 19.1,
+                    "rgba": [
+                        37,
+                        34,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        947,
+                        622
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        947,
+                        622
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        947,
+                        622
+                    ],
+                    "calls": 121,
+                    "triangles": 132115,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "27d6ba680480241dc6b90b6f58c5c9dfc5e7a3ad46ca0b7f28997fc545ced73e"
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 2,
+                    "hold": true,
+                    "ms": 1778.3,
+                    "submit": 4.2,
+                    "rgba": [
+                        35,
+                        33,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        947,
+                        622
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        947,
+                        622
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        947,
+                        622
+                    ],
+                    "calls": 127,
+                    "triangles": 140351,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 2,
+                    "hold": true,
+                    "ms": 675.7,
+                    "submit": 13.6,
+                    "rgba": [
+                        35,
+                        33,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        947,
+                        622
+                    ],
+                    "port": [
+                        236,
+                        155,
+                        475,
+                        312
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        947,
+                        622
+                    ],
+                    "calls": 127,
+                    "triangles": 140351,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "475x312",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 3,
+                    "hold": true,
+                    "ms": 752.7,
+                    "submit": 2,
+                    "rgba": [
+                        37,
+                        34,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        947,
+                        622
+                    ],
+                    "port": [
+                        236,
+                        155,
+                        475,
+                        312
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        947,
+                        622
+                    ],
+                    "calls": 121,
+                    "triangles": 132115,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "475x312",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 3,
+                    "hold": true,
+                    "ms": 1405,
+                    "submit": 2.6,
+                    "rgba": [
+                        37,
+                        34,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        947,
+                        622
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        947,
+                        622
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        947,
+                        622
+                    ],
+                    "calls": 121,
+                    "triangles": 132115,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 4,
+                    "hold": true,
+                    "ms": 1676.1,
+                    "submit": 16,
+                    "rgba": [
+                        35,
+                        33,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        947,
+                        622
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        947,
+                        622
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        947,
+                        622
+                    ],
+                    "calls": 125,
+                    "triangles": 136235,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 4,
+                    "hold": true,
+                    "ms": 771.8,
+                    "submit": 2,
+                    "rgba": [
+                        35,
+                        33,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        947,
+                        622
+                    ],
+                    "port": [
+                        236,
+                        155,
+                        475,
+                        312
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        947,
+                        622
+                    ],
+                    "calls": 125,
+                    "triangles": 136235,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "475x312",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 5,
+                    "hold": true,
+                    "ms": 811.9,
+                    "submit": 2.5,
+                    "rgba": [
+                        35,
+                        33,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        947,
+                        622
+                    ],
+                    "port": [
+                        236,
+                        155,
+                        475,
+                        312
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        947,
+                        622
+                    ],
+                    "calls": 123,
+                    "triangles": 137829,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "475x312",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 5,
+                    "hold": true,
+                    "ms": 1860.3,
+                    "submit": 2.8,
+                    "rgba": [
+                        35,
+                        33,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        947,
+                        622
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        947,
+                        622
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        947,
+                        622
+                    ],
+                    "calls": 123,
+                    "triangles": 137829,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 6,
+                    "hold": true,
+                    "ms": 1408.1,
+                    "submit": 18.7,
+                    "rgba": [
+                        35,
+                        33,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        947,
+                        622
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        947,
+                        622
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        947,
+                        622
+                    ],
+                    "calls": 125,
+                    "triangles": 132521,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 6,
+                    "hold": true,
+                    "ms": 598.8,
+                    "submit": 3.9,
+                    "rgba": [
+                        35,
+                        33,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        947,
+                        622
+                    ],
+                    "port": [
+                        236,
+                        155,
+                        475,
+                        312
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        947,
+                        622
+                    ],
+                    "calls": 125,
+                    "triangles": 132521,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "475x312",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 7,
+                    "hold": true,
+                    "ms": 587.8,
+                    "submit": 2.1,
+                    "rgba": [
+                        37,
+                        34,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        947,
+                        622
+                    ],
+                    "port": [
+                        236,
+                        155,
+                        475,
+                        312
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        947,
+                        622
+                    ],
+                    "calls": 121,
+                    "triangles": 132115,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "475x312",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 7,
+                    "hold": true,
+                    "ms": 1564,
+                    "submit": 1.9,
+                    "rgba": [
+                        37,
+                        34,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        947,
+                        622
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        947,
+                        622
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        947,
+                        622
+                    ],
+                    "calls": 121,
+                    "triangles": 132115,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "rest",
+                    "i": 1,
+                    "hold": false,
+                    "ms": 1448.5,
+                    "submit": 2.4,
+                    "rgba": [
+                        37,
+                        34,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        947,
+                        622
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        947,
+                        622
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        947,
+                        622
+                    ],
+                    "calls": 121,
+                    "triangles": 132115,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "27d6ba680480241dc6b90b6f58c5c9dfc5e7a3ad46ca0b7f28997fc545ced73e"
+                },
+                {
+                    "name": "before",
+                    "label": "rest",
+                    "i": 1,
+                    "hold": false,
+                    "ms": 1491.2,
+                    "submit": 1.4,
+                    "rgba": [
+                        37,
+                        34,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        947,
+                        622
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        947,
+                        622
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        947,
+                        622
+                    ],
+                    "calls": 121,
+                    "triangles": 132115,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "27d6ba680480241dc6b90b6f58c5c9dfc5e7a3ad46ca0b7f28997fc545ced73e"
+                }
+            ]
+        },
+        "Side": {
+            "engine": "156.0.8078.79",
+            "width": 844,
+            "height": 390,
+            "dpr": 2,
+            "scene": "river",
+            "quality": "auto",
+            "count": 6,
+            "trials": [
+                {
+                    "name": "before",
+                    "label": "start",
+                    "i": 0,
+                    "hold": false,
+                    "ms": 3598.4,
+                    "submit": 44.9,
+                    "rgba": [
+                        36,
+                        32,
+                        34,
+                        255
+                    ],
+                    "px": [
+                        1434,
+                        663
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        1434,
+                        663
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1434,
+                        663
+                    ],
+                    "calls": 155,
+                    "triangles": 173743,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "7f75df043c5cbd334aa3bc36e10be7f65f244e34a1fad79586541acb4a48752f"
+                },
+                {
+                    "name": "after",
+                    "label": "start",
+                    "i": 0,
+                    "hold": false,
+                    "ms": 4966.6,
+                    "submit": 66.3,
+                    "rgba": [
+                        36,
+                        32,
+                        34,
+                        255
+                    ],
+                    "px": [
+                        1434,
+                        663
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        1434,
+                        663
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1434,
+                        663
+                    ],
+                    "calls": 155,
+                    "triangles": 173743,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "7f75df043c5cbd334aa3bc36e10be7f65f244e34a1fad79586541acb4a48752f"
+                },
+                {
+                    "name": "after",
+                    "label": "turn",
+                    "i": 1,
+                    "hold": true,
+                    "ms": 2461.1,
+                    "submit": 56,
+                    "rgba": [
+                        37,
+                        32,
+                        34,
+                        255
+                    ],
+                    "px": [
+                        1434,
+                        663
+                    ],
+                    "port": [
+                        250,
+                        116,
+                        934,
+                        431
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1434,
+                        663
+                    ],
+                    "calls": 148,
+                    "triangles": 169661,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "934x431",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "0b34be93e0a14c22564b514a3b0d9c042caead49a451987f990b738461290bae"
+                },
+                {
+                    "name": "before",
+                    "label": "turn",
+                    "i": 1,
+                    "hold": true,
+                    "ms": 3774.3,
+                    "submit": 59,
+                    "rgba": [
+                        37,
+                        32,
+                        34,
+                        255
+                    ],
+                    "px": [
+                        1434,
+                        663
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        1434,
+                        663
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1434,
+                        663
+                    ],
+                    "calls": 148,
+                    "triangles": 169661,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "580a94a5c5c05a175366dcffe2b20a3854e6c12c7a81e315d154c30f282603bf"
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 2,
+                    "hold": true,
+                    "ms": 4170.6,
+                    "submit": 33.6,
+                    "rgba": [
+                        36,
+                        32,
+                        34,
+                        255
+                    ],
+                    "px": [
+                        1434,
+                        663
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        1434,
+                        663
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1434,
+                        663
+                    ],
+                    "calls": 152,
+                    "triangles": 171345,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 2,
+                    "hold": true,
+                    "ms": 2384.4,
+                    "submit": 17,
+                    "rgba": [
+                        36,
+                        32,
+                        34,
+                        255
+                    ],
+                    "px": [
+                        1434,
+                        663
+                    ],
+                    "port": [
+                        250,
+                        116,
+                        934,
+                        431
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1434,
+                        663
+                    ],
+                    "calls": 152,
+                    "triangles": 171345,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "934x431",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 3,
+                    "hold": true,
+                    "ms": 1877.8,
+                    "submit": 13.7,
+                    "rgba": [
+                        37,
+                        32,
+                        34,
+                        255
+                    ],
+                    "px": [
+                        1434,
+                        663
+                    ],
+                    "port": [
+                        250,
+                        116,
+                        934,
+                        431
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1434,
+                        663
+                    ],
+                    "calls": 152,
+                    "triangles": 170721,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "934x431",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 3,
+                    "hold": true,
+                    "ms": 2243.9,
+                    "submit": 13.3,
+                    "rgba": [
+                        37,
+                        32,
+                        34,
+                        255
+                    ],
+                    "px": [
+                        1434,
+                        663
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        1434,
+                        663
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1434,
+                        663
+                    ],
+                    "calls": 152,
+                    "triangles": 170721,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 4,
+                    "hold": true,
+                    "ms": 4415.8,
+                    "submit": 3.6,
+                    "rgba": [
+                        36,
+                        33,
+                        35,
+                        255
+                    ],
+                    "px": [
+                        1434,
+                        663
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        1434,
+                        663
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1434,
+                        663
+                    ],
+                    "calls": 159,
+                    "triangles": 192422,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 4,
+                    "hold": true,
+                    "ms": 2580.9,
+                    "submit": 9.1,
+                    "rgba": [
+                        36,
+                        33,
+                        35,
+                        255
+                    ],
+                    "px": [
+                        1434,
+                        663
+                    ],
+                    "port": [
+                        250,
+                        116,
+                        934,
+                        431
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1434,
+                        663
+                    ],
+                    "calls": 159,
+                    "triangles": 192422,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "934x431",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 5,
+                    "hold": true,
+                    "ms": 3310.4,
+                    "submit": 43.8,
+                    "rgba": [
+                        36,
+                        33,
+                        35,
+                        255
+                    ],
+                    "px": [
+                        1434,
+                        663
+                    ],
+                    "port": [
+                        250,
+                        116,
+                        934,
+                        431
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1434,
+                        663
+                    ],
+                    "calls": 154,
+                    "triangles": 182990,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "934x431",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 5,
+                    "hold": true,
+                    "ms": 3222.5,
+                    "submit": 17.3,
+                    "rgba": [
+                        36,
+                        33,
+                        35,
+                        255
+                    ],
+                    "px": [
+                        1434,
+                        663
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        1434,
+                        663
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1434,
+                        663
+                    ],
+                    "calls": 154,
+                    "triangles": 182990,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 6,
+                    "hold": true,
+                    "ms": 4577.7,
+                    "submit": 18.3,
+                    "rgba": [
+                        36,
+                        32,
+                        34,
+                        255
+                    ],
+                    "px": [
+                        1434,
+                        663
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        1434,
+                        663
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1434,
+                        663
+                    ],
+                    "calls": 155,
+                    "triangles": 173649,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 6,
+                    "hold": true,
+                    "ms": 1901.8,
+                    "submit": 11,
+                    "rgba": [
+                        36,
+                        32,
+                        34,
+                        255
+                    ],
+                    "px": [
+                        1434,
+                        663
+                    ],
+                    "port": [
+                        250,
+                        116,
+                        934,
+                        431
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1434,
+                        663
+                    ],
+                    "calls": 155,
+                    "triangles": 173649,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "934x431",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 7,
+                    "hold": true,
+                    "ms": 2692.6,
+                    "submit": 4.7,
+                    "rgba": [
+                        37,
+                        32,
+                        34,
+                        255
+                    ],
+                    "px": [
+                        1434,
+                        663
+                    ],
+                    "port": [
+                        250,
+                        116,
+                        934,
+                        431
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1434,
+                        663
+                    ],
+                    "calls": 148,
+                    "triangles": 167731,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "934x431",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 7,
+                    "hold": true,
+                    "ms": 5032,
+                    "submit": 17,
+                    "rgba": [
+                        37,
+                        32,
+                        34,
+                        255
+                    ],
+                    "px": [
+                        1434,
+                        663
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        1434,
+                        663
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1434,
+                        663
+                    ],
+                    "calls": 148,
+                    "triangles": 167731,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "rest",
+                    "i": 1,
+                    "hold": false,
+                    "ms": 3103,
+                    "submit": 5,
+                    "rgba": [
+                        37,
+                        32,
+                        34,
+                        255
+                    ],
+                    "px": [
+                        1434,
+                        663
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        1434,
+                        663
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1434,
+                        663
+                    ],
+                    "calls": 148,
+                    "triangles": 167731,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "75d2dcde26c6c475ee230255203f787d55770bad54a39c07c00a7827cad0dc7e"
+                },
+                {
+                    "name": "before",
+                    "label": "rest",
+                    "i": 1,
+                    "hold": false,
+                    "ms": 3944.2,
+                    "submit": 9.8,
+                    "rgba": [
+                        37,
+                        32,
+                        34,
+                        255
+                    ],
+                    "px": [
+                        1434,
+                        663
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        1434,
+                        663
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1434,
+                        663
+                    ],
+                    "calls": 148,
+                    "triangles": 167731,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "75d2dcde26c6c475ee230255203f787d55770bad54a39c07c00a7827cad0dc7e"
+                }
+            ]
+        },
+        "Wide": {
+            "engine": "156.0.8078.79",
+            "width": 1280,
+            "height": 800,
+            "dpr": 1,
+            "scene": "river",
+            "quality": "auto",
+            "count": 6,
+            "trials": [
+                {
+                    "name": "before",
+                    "label": "start",
+                    "i": 0,
+                    "hold": false,
+                    "ms": 3826.2,
+                    "submit": 55.2,
+                    "rgba": [
+                        34,
+                        30,
+                        32,
+                        255
+                    ],
+                    "px": [
+                        1280,
+                        800
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "calls": 147,
+                    "triangles": 171311,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "7305165908462b61b9d5bff5dfd6daa7b154e388f1e95faba421138d3174d72f"
+                },
+                {
+                    "name": "after",
+                    "label": "start",
+                    "i": 0,
+                    "hold": false,
+                    "ms": 4958.7,
+                    "submit": 183,
+                    "rgba": [
+                        34,
+                        30,
+                        32,
+                        255
+                    ],
+                    "px": [
+                        1280,
+                        800
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "calls": 147,
+                    "triangles": 171311,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "7305165908462b61b9d5bff5dfd6daa7b154e388f1e95faba421138d3174d72f"
+                },
+                {
+                    "name": "after",
+                    "label": "turn",
+                    "i": 1,
+                    "hold": true,
+                    "ms": 3236.7,
+                    "submit": 62.6,
+                    "rgba": [
+                        35,
+                        30,
+                        32,
+                        255
+                    ],
+                    "px": [
+                        1280,
+                        800
+                    ],
+                    "port": [
+                        224,
+                        140,
+                        832,
+                        520
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "calls": 147,
+                    "triangles": 169659,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "832x520",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "f299176cdd20631fa999b07faa300a94df1eb583022644c41b305942f108afc8"
+                },
+                {
+                    "name": "before",
+                    "label": "turn",
+                    "i": 1,
+                    "hold": true,
+                    "ms": 4518.3,
+                    "submit": 57.2,
+                    "rgba": [
+                        35,
+                        30,
+                        32,
+                        255
+                    ],
+                    "px": [
+                        1280,
+                        800
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "calls": 147,
+                    "triangles": 169659,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "e64f6730752c4cc5d1947b7eff061ba738c3bf3b09b306a9a715c4f648711231"
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 2,
+                    "hold": true,
+                    "ms": 2291,
+                    "submit": 26,
+                    "rgba": [
+                        34,
+                        30,
+                        32,
+                        255
+                    ],
+                    "px": [
+                        1280,
+                        800
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "calls": 150,
+                    "triangles": 176229,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 2,
+                    "hold": true,
+                    "ms": 1619.2,
+                    "submit": 17.2,
+                    "rgba": [
+                        34,
+                        30,
+                        32,
+                        255
+                    ],
+                    "px": [
+                        1280,
+                        800
+                    ],
+                    "port": [
+                        224,
+                        140,
+                        832,
+                        520
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "calls": 150,
+                    "triangles": 176229,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "832x520",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 3,
+                    "hold": true,
+                    "ms": 1507.2,
+                    "submit": 8.8,
+                    "rgba": [
+                        35,
+                        30,
+                        32,
+                        255
+                    ],
+                    "px": [
+                        1280,
+                        800
+                    ],
+                    "port": [
+                        224,
+                        140,
+                        832,
+                        520
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "calls": 142,
+                    "triangles": 169649,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "832x520",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 3,
+                    "hold": true,
+                    "ms": 2675.2,
+                    "submit": 12.9,
+                    "rgba": [
+                        35,
+                        30,
+                        32,
+                        255
+                    ],
+                    "px": [
+                        1280,
+                        800
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "calls": 142,
+                    "triangles": 169649,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 4,
+                    "hold": true,
+                    "ms": 2857.3,
+                    "submit": 3.3,
+                    "rgba": [
+                        34,
+                        31,
+                        33,
+                        255
+                    ],
+                    "px": [
+                        1280,
+                        800
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "calls": 150,
+                    "triangles": 172749,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 4,
+                    "hold": true,
+                    "ms": 2033,
+                    "submit": 25.6,
+                    "rgba": [
+                        34,
+                        31,
+                        33,
+                        255
+                    ],
+                    "px": [
+                        1280,
+                        800
+                    ],
+                    "port": [
+                        224,
+                        140,
+                        832,
+                        520
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "calls": 150,
+                    "triangles": 172749,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "832x520",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 5,
+                    "hold": true,
+                    "ms": 1705.4,
+                    "submit": 4.4,
+                    "rgba": [
+                        34,
+                        31,
+                        33,
+                        255
+                    ],
+                    "px": [
+                        1280,
+                        800
+                    ],
+                    "port": [
+                        224,
+                        140,
+                        832,
+                        520
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "calls": 150,
+                    "triangles": 174476,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "832x520",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 5,
+                    "hold": true,
+                    "ms": 3719.2,
+                    "submit": 5.9,
+                    "rgba": [
+                        34,
+                        31,
+                        33,
+                        255
+                    ],
+                    "px": [
+                        1280,
+                        800
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "calls": 150,
+                    "triangles": 174476,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 6,
+                    "hold": true,
+                    "ms": 2769.4,
+                    "submit": 15.4,
+                    "rgba": [
+                        34,
+                        30,
+                        32,
+                        255
+                    ],
+                    "px": [
+                        1280,
+                        800
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "calls": 147,
+                    "triangles": 171217,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 6,
+                    "hold": true,
+                    "ms": 1564.4,
+                    "submit": 8.4,
+                    "rgba": [
+                        34,
+                        30,
+                        32,
+                        255
+                    ],
+                    "px": [
+                        1280,
+                        800
+                    ],
+                    "port": [
+                        224,
+                        140,
+                        832,
+                        520
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "calls": 147,
+                    "triangles": 171217,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "832x520",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 7,
+                    "hold": true,
+                    "ms": 2328.6,
+                    "submit": 10.4,
+                    "rgba": [
+                        35,
+                        30,
+                        32,
+                        255
+                    ],
+                    "px": [
+                        1280,
+                        800
+                    ],
+                    "port": [
+                        224,
+                        140,
+                        832,
+                        520
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "calls": 147,
+                    "triangles": 167729,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "832x520",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 7,
+                    "hold": true,
+                    "ms": 3810.2,
+                    "submit": 18.3,
+                    "rgba": [
+                        35,
+                        30,
+                        32,
+                        255
+                    ],
+                    "px": [
+                        1280,
+                        800
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "calls": 147,
+                    "triangles": 167729,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "rest",
+                    "i": 1,
+                    "hold": false,
+                    "ms": 2702.4,
+                    "submit": 5.7,
+                    "rgba": [
+                        35,
+                        30,
+                        32,
+                        255
+                    ],
+                    "px": [
+                        1280,
+                        800
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "calls": 147,
+                    "triangles": 167729,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "33e18d320826a5fa4e4e8ac8fa317af46ecfcd5cc4c7be76a9427c57041ad55b"
+                },
+                {
+                    "name": "before",
+                    "label": "rest",
+                    "i": 1,
+                    "hold": false,
+                    "ms": 2683.8,
+                    "submit": 2.1,
+                    "rgba": [
+                        35,
+                        30,
+                        32,
+                        255
+                    ],
+                    "px": [
+                        1280,
+                        800
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "calls": 147,
+                    "triangles": 167729,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "33e18d320826a5fa4e4e8ac8fa317af46ecfcd5cc4c7be76a9427c57041ad55b"
+                }
+            ]
+        },
+        "Hand": {
+            "engine": "156.0.8078.79",
+            "width": 390,
+            "height": 844,
+            "dpr": 1.5,
+            "scene": "snow",
+            "quality": "auto",
+            "count": 6,
+            "trials": [
+                {
+                    "name": "before",
+                    "label": "start",
+                    "i": 0,
+                    "hold": false,
+                    "ms": 2406.1,
+                    "submit": 6.4,
+                    "rgba": [
+                        34,
+                        32,
+                        38,
+                        255
+                    ],
+                    "px": [
+                        585,
+                        1266
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "calls": 94,
+                    "triangles": 110391,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "93ed75a7aea11d2a875e214f164d92df15aaf82e32b3d83782a1004ff07d867c"
+                },
+                {
+                    "name": "after",
+                    "label": "start",
+                    "i": 0,
+                    "hold": false,
+                    "ms": 1651.3,
+                    "submit": 17,
+                    "rgba": [
+                        34,
+                        32,
+                        38,
+                        255
+                    ],
+                    "px": [
+                        585,
+                        1266
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "calls": 94,
+                    "triangles": 110391,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "93ed75a7aea11d2a875e214f164d92df15aaf82e32b3d83782a1004ff07d867c"
+                },
+                {
+                    "name": "after",
+                    "label": "turn",
+                    "i": 1,
+                    "hold": true,
+                    "ms": 1161.4,
+                    "submit": 17.2,
+                    "rgba": [
+                        36,
+                        33,
+                        38,
+                        255
+                    ],
+                    "px": [
+                        585,
+                        1266
+                    ],
+                    "port": [
+                        102,
+                        221,
+                        381,
+                        824
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "calls": 90,
+                    "triangles": 117717,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "381x824",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "ae4c6cdda604717ec594ad5414f00988d3d0891f894aa5cbf47e9bc9b1039b3b"
+                },
+                {
+                    "name": "before",
+                    "label": "turn",
+                    "i": 1,
+                    "hold": true,
+                    "ms": 2092.3,
+                    "submit": 33.9,
+                    "rgba": [
+                        36,
+                        33,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        585,
+                        1266
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "calls": 90,
+                    "triangles": 117717,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "fbd80db7840c01119116e64562380a68c81d9a8b9160ec35c4eda36f7a93406e"
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 2,
+                    "hold": true,
+                    "ms": 1542.8,
+                    "submit": 5.4,
+                    "rgba": [
+                        34,
+                        32,
+                        38,
+                        255
+                    ],
+                    "px": [
+                        585,
+                        1266
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "calls": 95,
+                    "triangles": 112729,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 2,
+                    "hold": true,
+                    "ms": 826.9,
+                    "submit": 6.5,
+                    "rgba": [
+                        34,
+                        32,
+                        38,
+                        255
+                    ],
+                    "px": [
+                        585,
+                        1266
+                    ],
+                    "port": [
+                        102,
+                        221,
+                        381,
+                        824
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "calls": 95,
+                    "triangles": 112729,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "381x824",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 3,
+                    "hold": true,
+                    "ms": 702.9,
+                    "submit": 2.7,
+                    "rgba": [
+                        36,
+                        33,
+                        38,
+                        255
+                    ],
+                    "px": [
+                        585,
+                        1266
+                    ],
+                    "port": [
+                        102,
+                        221,
+                        381,
+                        824
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "calls": 87,
+                    "triangles": 115817,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "381x824",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 3,
+                    "hold": true,
+                    "ms": 1593.1,
+                    "submit": 20.4,
+                    "rgba": [
+                        36,
+                        33,
+                        38,
+                        255
+                    ],
+                    "px": [
+                        585,
+                        1266
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "calls": 87,
+                    "triangles": 115817,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 4,
+                    "hold": true,
+                    "ms": 1606.2,
+                    "submit": 9.1,
+                    "rgba": [
+                        34,
+                        32,
+                        38,
+                        255
+                    ],
+                    "px": [
+                        585,
+                        1266
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "calls": 87,
+                    "triangles": 88781,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 4,
+                    "hold": true,
+                    "ms": 726.9,
+                    "submit": 5.6,
+                    "rgba": [
+                        34,
+                        32,
+                        38,
+                        255
+                    ],
+                    "px": [
+                        585,
+                        1266
+                    ],
+                    "port": [
+                        102,
+                        221,
+                        381,
+                        824
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "calls": 87,
+                    "triangles": 88781,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "381x824",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 5,
+                    "hold": true,
+                    "ms": 1098.3,
+                    "submit": 2.2,
+                    "rgba": [
+                        34,
+                        32,
+                        38,
+                        255
+                    ],
+                    "px": [
+                        585,
+                        1266
+                    ],
+                    "port": [
+                        102,
+                        221,
+                        381,
+                        824
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "calls": 88,
+                    "triangles": 113699,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "381x824",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 5,
+                    "hold": true,
+                    "ms": 1706.6,
+                    "submit": 2.4,
+                    "rgba": [
+                        34,
+                        32,
+                        38,
+                        255
+                    ],
+                    "px": [
+                        585,
+                        1266
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "calls": 88,
+                    "triangles": 113699,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 6,
+                    "hold": true,
+                    "ms": 1629.7,
+                    "submit": 23.1,
+                    "rgba": [
+                        34,
+                        32,
+                        38,
+                        255
+                    ],
+                    "px": [
+                        585,
+                        1266
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "calls": 94,
+                    "triangles": 110391,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 6,
+                    "hold": true,
+                    "ms": 624.4,
+                    "submit": 8.3,
+                    "rgba": [
+                        34,
+                        32,
+                        38,
+                        255
+                    ],
+                    "px": [
+                        585,
+                        1266
+                    ],
+                    "port": [
+                        102,
+                        221,
+                        381,
+                        824
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "calls": 94,
+                    "triangles": 110391,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "381x824",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 7,
+                    "hold": true,
+                    "ms": 768.8,
+                    "submit": 3,
+                    "rgba": [
+                        36,
+                        33,
+                        38,
+                        255
+                    ],
+                    "px": [
+                        585,
+                        1266
+                    ],
+                    "port": [
+                        102,
+                        221,
+                        381,
+                        824
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "calls": 90,
+                    "triangles": 117717,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "381x824",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 7,
+                    "hold": true,
+                    "ms": 1221.2,
+                    "submit": 6.6,
+                    "rgba": [
+                        36,
+                        33,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        585,
+                        1266
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "calls": 90,
+                    "triangles": 117717,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "rest",
+                    "i": 1,
+                    "hold": false,
+                    "ms": 1777,
+                    "submit": 3.3,
+                    "rgba": [
+                        36,
+                        33,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        585,
+                        1266
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "calls": 90,
+                    "triangles": 117717,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "fbd80db7840c01119116e64562380a68c81d9a8b9160ec35c4eda36f7a93406e"
+                },
+                {
+                    "name": "before",
+                    "label": "rest",
+                    "i": 1,
+                    "hold": false,
+                    "ms": 1476,
+                    "submit": 1.8,
+                    "rgba": [
+                        36,
+                        33,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        585,
+                        1266
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "calls": 90,
+                    "triangles": 117717,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "fbd80db7840c01119116e64562380a68c81d9a8b9160ec35c4eda36f7a93406e"
+                }
+            ]
+        },
+        "Fine": {
+            "engine": "156.0.8078.79",
+            "width": 393,
+            "height": 852,
+            "dpr": 1.2,
+            "scene": "river",
+            "quality": "fine",
+            "count": 2,
+            "trials": [
+                {
+                    "name": "before",
+                    "label": "start",
+                    "i": 0,
+                    "hold": false,
+                    "ms": 2854.1,
+                    "submit": 11.5,
+                    "rgba": [
+                        37,
+                        33,
+                        35,
+                        255
+                    ],
+                    "px": [
+                        471,
+                        1022
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        471,
+                        1022
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        471,
+                        1022
+                    ],
+                    "calls": 89,
+                    "triangles": 128380,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "cd50d1d9994a165bfffb2546ff843ab774800570683732e07f52f8511b373f25"
+                },
+                {
+                    "name": "after",
+                    "label": "start",
+                    "i": 0,
+                    "hold": false,
+                    "ms": 2149.8,
+                    "submit": 65,
+                    "rgba": [
+                        37,
+                        33,
+                        35,
+                        255
+                    ],
+                    "px": [
+                        471,
+                        1022
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        471,
+                        1022
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        471,
+                        1022
+                    ],
+                    "calls": 89,
+                    "triangles": 128380,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "cd50d1d9994a165bfffb2546ff843ab774800570683732e07f52f8511b373f25"
+                },
+                {
+                    "name": "after",
+                    "label": "turn",
+                    "i": 1,
+                    "hold": true,
+                    "ms": 3301,
+                    "submit": 42.1,
+                    "rgba": [
+                        38,
+                        33,
+                        35,
+                        255
+                    ],
+                    "px": [
+                        471,
+                        1022
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        471,
+                        1022
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        471,
+                        1022
+                    ],
+                    "calls": 82,
+                    "triangles": 113004,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "f9ffed7b4eb811f3682662fb37398967c202f850179a2000dd72b8bfe9dfc64d"
+                },
+                {
+                    "name": "before",
+                    "label": "turn",
+                    "i": 1,
+                    "hold": true,
+                    "ms": 2559.1,
+                    "submit": 78.9,
+                    "rgba": [
+                        38,
+                        33,
+                        35,
+                        255
+                    ],
+                    "px": [
+                        471,
+                        1022
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        471,
+                        1022
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        471,
+                        1022
+                    ],
+                    "calls": 82,
+                    "triangles": 113004,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "f9ffed7b4eb811f3682662fb37398967c202f850179a2000dd72b8bfe9dfc64d"
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 2,
+                    "hold": true,
+                    "ms": 3316.3,
+                    "submit": 4.4,
+                    "rgba": [
+                        37,
+                        33,
+                        35,
+                        255
+                    ],
+                    "px": [
+                        471,
+                        1022
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        471,
+                        1022
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        471,
+                        1022
+                    ],
+                    "calls": 87,
+                    "triangles": 124548,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 2,
+                    "hold": true,
+                    "ms": 2640.6,
+                    "submit": 34.2,
+                    "rgba": [
+                        37,
+                        33,
+                        35,
+                        255
+                    ],
+                    "px": [
+                        471,
+                        1022
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        471,
+                        1022
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        471,
+                        1022
+                    ],
+                    "calls": 87,
+                    "triangles": 124548,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 3,
+                    "hold": true,
+                    "ms": 2032.4,
+                    "submit": 11.1,
+                    "rgba": [
+                        38,
+                        33,
+                        35,
+                        255
+                    ],
+                    "px": [
+                        471,
+                        1022
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        471,
+                        1022
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        471,
+                        1022
+                    ],
+                    "calls": 81,
+                    "triangles": 114010,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 3,
+                    "hold": true,
+                    "ms": 3168.9,
+                    "submit": 16.2,
+                    "rgba": [
+                        38,
+                        33,
+                        35,
+                        255
+                    ],
+                    "px": [
+                        471,
+                        1022
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        471,
+                        1022
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        471,
+                        1022
+                    ],
+                    "calls": 81,
+                    "triangles": 114010,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "rest",
+                    "i": 1,
+                    "hold": false,
+                    "ms": 2663.5,
+                    "submit": 9.7,
+                    "rgba": [
+                        38,
+                        33,
+                        35,
+                        255
+                    ],
+                    "px": [
+                        471,
+                        1022
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        471,
+                        1022
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        471,
+                        1022
+                    ],
+                    "calls": 82,
+                    "triangles": 113004,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "f9ffed7b4eb811f3682662fb37398967c202f850179a2000dd72b8bfe9dfc64d"
+                },
+                {
+                    "name": "before",
+                    "label": "rest",
+                    "i": 1,
+                    "hold": false,
+                    "ms": 3468.7,
+                    "submit": 3.5,
+                    "rgba": [
+                        38,
+                        33,
+                        35,
+                        255
+                    ],
+                    "px": [
+                        471,
+                        1022
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        471,
+                        1022
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        471,
+                        1022
+                    ],
+                    "calls": 82,
+                    "triangles": 113004,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "f9ffed7b4eb811f3682662fb37398967c202f850179a2000dd72b8bfe9dfc64d"
+                }
+            ]
+        },
+        "Small": {
+            "engine": "156.0.8078.79",
+            "width": 360,
+            "height": 740,
+            "dpr": 1,
+            "scene": "snow",
+            "quality": "auto",
+            "count": 2,
+            "trials": [
+                {
+                    "name": "before",
+                    "label": "start",
+                    "i": 0,
+                    "hold": false,
+                    "ms": 1383.2,
+                    "submit": 16.7,
+                    "rgba": [
+                        35,
+                        33,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        360,
+                        740
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        360,
+                        740
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        360,
+                        740
+                    ],
+                    "calls": 94,
+                    "triangles": 110391,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "3fa65103e4fd7d1158e5f507642e1e66acb911be8ea43205733a912658a3b4c1"
+                },
+                {
+                    "name": "after",
+                    "label": "start",
+                    "i": 0,
+                    "hold": false,
+                    "ms": 659.7,
+                    "submit": 27.7,
+                    "rgba": [
+                        35,
+                        33,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        360,
+                        740
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        360,
+                        740
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        360,
+                        740
+                    ],
+                    "calls": 94,
+                    "triangles": 110391,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "3fa65103e4fd7d1158e5f507642e1e66acb911be8ea43205733a912658a3b4c1"
+                },
+                {
+                    "name": "after",
+                    "label": "turn",
+                    "i": 1,
+                    "hold": true,
+                    "ms": 1305.9,
+                    "submit": 12.9,
+                    "rgba": [
+                        37,
+                        34,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        360,
+                        740
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        360,
+                        740
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        360,
+                        740
+                    ],
+                    "calls": 91,
+                    "triangles": 117719,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "0fe6e6b23f2a44508611b7532ee8f621adf3054a181cf98ff56f164b4df9de9c"
+                },
+                {
+                    "name": "before",
+                    "label": "turn",
+                    "i": 1,
+                    "hold": true,
+                    "ms": 1366.9,
+                    "submit": 18.6,
+                    "rgba": [
+                        37,
+                        34,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        360,
+                        740
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        360,
+                        740
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        360,
+                        740
+                    ],
+                    "calls": 91,
+                    "triangles": 117719,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "0fe6e6b23f2a44508611b7532ee8f621adf3054a181cf98ff56f164b4df9de9c"
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 2,
+                    "hold": true,
+                    "ms": 1151.9,
+                    "submit": 36.9,
+                    "rgba": [
+                        35,
+                        33,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        360,
+                        740
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        360,
+                        740
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        360,
+                        740
+                    ],
+                    "calls": 95,
+                    "triangles": 112729,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 2,
+                    "hold": true,
+                    "ms": 1222.5,
+                    "submit": 13,
+                    "rgba": [
+                        35,
+                        33,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        360,
+                        740
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        360,
+                        740
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        360,
+                        740
+                    ],
+                    "calls": 95,
+                    "triangles": 112729,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 3,
+                    "hold": true,
+                    "ms": 1279.4,
+                    "submit": 3.2,
+                    "rgba": [
+                        37,
+                        34,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        360,
+                        740
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        360,
+                        740
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        360,
+                        740
+                    ],
+                    "calls": 88,
+                    "triangles": 115819,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 3,
+                    "hold": true,
+                    "ms": 1502.5,
+                    "submit": 5.3,
+                    "rgba": [
+                        37,
+                        34,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        360,
+                        740
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        360,
+                        740
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        360,
+                        740
+                    ],
+                    "calls": 88,
+                    "triangles": 115819,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "rest",
+                    "i": 1,
+                    "hold": false,
+                    "ms": 992.6,
+                    "submit": 38.5,
+                    "rgba": [
+                        37,
+                        34,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        360,
+                        740
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        360,
+                        740
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        360,
+                        740
+                    ],
+                    "calls": 91,
+                    "triangles": 117719,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "0fe6e6b23f2a44508611b7532ee8f621adf3054a181cf98ff56f164b4df9de9c"
+                },
+                {
+                    "name": "before",
+                    "label": "rest",
+                    "i": 1,
+                    "hold": false,
+                    "ms": 1451.7,
+                    "submit": 10.8,
+                    "rgba": [
+                        37,
+                        34,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        360,
+                        740
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        360,
+                        740
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        360,
+                        740
+                    ],
+                    "calls": 91,
+                    "triangles": 117719,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "0fe6e6b23f2a44508611b7532ee8f621adf3054a181cf98ff56f164b4df9de9c"
+                }
+            ]
+        },
+        "rejectedaHand": {
+            "engine": "156.0.8078.79",
+            "width": 390,
+            "height": 844,
+            "dpr": 1.5,
+            "scene": "snow",
+            "quality": "auto",
+            "count": 6,
+            "trials": [
+                {
+                    "name": "before",
+                    "label": "start",
+                    "i": 0,
+                    "hold": false,
+                    "ms": 1545.7,
+                    "submit": 8,
+                    "rgba": [
+                        34,
+                        32,
+                        38,
+                        255
+                    ],
+                    "px": [
+                        585,
+                        1266
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "calls": 94,
+                    "triangles": 110391,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "93ed75a7aea11d2a875e214f164d92df15aaf82e32b3d83782a1004ff07d867c"
+                },
+                {
+                    "name": "after",
+                    "label": "start",
+                    "i": 0,
+                    "hold": false,
+                    "ms": 2310.9,
+                    "submit": 31.8,
+                    "rgba": [
+                        34,
+                        32,
+                        38,
+                        255
+                    ],
+                    "px": [
+                        585,
+                        1266
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "calls": 94,
+                    "triangles": 110391,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "93ed75a7aea11d2a875e214f164d92df15aaf82e32b3d83782a1004ff07d867c"
+                },
+                {
+                    "name": "after",
+                    "label": "turn",
+                    "i": 1,
+                    "hold": true,
+                    "ms": 906.3,
+                    "submit": 5,
+                    "rgba": [
+                        36,
+                        33,
+                        38,
+                        255
+                    ],
+                    "px": [
+                        585,
+                        1266
+                    ],
+                    "port": [
+                        124,
+                        269,
+                        337,
+                        728
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "calls": 90,
+                    "triangles": 117717,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "337x728",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "00b5e760772002c6da7a47c39c319022da27a8f85c91751da82659516b9d6617"
+                },
+                {
+                    "name": "before",
+                    "label": "turn",
+                    "i": 1,
+                    "hold": true,
+                    "ms": 1691.2,
+                    "submit": 5.6,
+                    "rgba": [
+                        36,
+                        33,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        585,
+                        1266
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "calls": 90,
+                    "triangles": 117717,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "fbd80db7840c01119116e64562380a68c81d9a8b9160ec35c4eda36f7a93406e"
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 2,
+                    "hold": true,
+                    "ms": 2628.8,
+                    "submit": 3,
+                    "rgba": [
+                        34,
+                        32,
+                        38,
+                        255
+                    ],
+                    "px": [
+                        585,
+                        1266
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "calls": 95,
+                    "triangles": 112729,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 2,
+                    "hold": true,
+                    "ms": 1035.5,
+                    "submit": 28.6,
+                    "rgba": [
+                        34,
+                        32,
+                        38,
+                        255
+                    ],
+                    "px": [
+                        585,
+                        1266
+                    ],
+                    "port": [
+                        124,
+                        269,
+                        337,
+                        728
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "calls": 95,
+                    "triangles": 112729,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "337x728",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 3,
+                    "hold": true,
+                    "ms": 924.1,
+                    "submit": 11.2,
+                    "rgba": [
+                        36,
+                        33,
+                        38,
+                        255
+                    ],
+                    "px": [
+                        585,
+                        1266
+                    ],
+                    "port": [
+                        124,
+                        269,
+                        337,
+                        728
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "calls": 87,
+                    "triangles": 115817,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "337x728",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 3,
+                    "hold": true,
+                    "ms": 1643.5,
+                    "submit": 2.4,
+                    "rgba": [
+                        36,
+                        33,
+                        38,
+                        255
+                    ],
+                    "px": [
+                        585,
+                        1266
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "calls": 87,
+                    "triangles": 115817,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 4,
+                    "hold": true,
+                    "ms": 2030.4,
+                    "submit": 2.8,
+                    "rgba": [
+                        34,
+                        32,
+                        38,
+                        255
+                    ],
+                    "px": [
+                        585,
+                        1266
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "calls": 87,
+                    "triangles": 88781,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 4,
+                    "hold": true,
+                    "ms": 1093.2,
+                    "submit": 2.6,
+                    "rgba": [
+                        34,
+                        32,
+                        38,
+                        255
+                    ],
+                    "px": [
+                        585,
+                        1266
+                    ],
+                    "port": [
+                        124,
+                        269,
+                        337,
+                        728
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "calls": 87,
+                    "triangles": 88781,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "337x728",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 5,
+                    "hold": true,
+                    "ms": 789.2,
+                    "submit": 4.9,
+                    "rgba": [
+                        34,
+                        32,
+                        38,
+                        255
+                    ],
+                    "px": [
+                        585,
+                        1266
+                    ],
+                    "port": [
+                        124,
+                        269,
+                        337,
+                        728
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "calls": 88,
+                    "triangles": 113699,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "337x728",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 5,
+                    "hold": true,
+                    "ms": 2074.6,
+                    "submit": 5.5,
+                    "rgba": [
+                        34,
+                        32,
+                        38,
+                        255
+                    ],
+                    "px": [
+                        585,
+                        1266
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "calls": 88,
+                    "triangles": 113699,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 6,
+                    "hold": true,
+                    "ms": 2281.3,
+                    "submit": 13.2,
+                    "rgba": [
+                        34,
+                        32,
+                        38,
+                        255
+                    ],
+                    "px": [
+                        585,
+                        1266
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "calls": 94,
+                    "triangles": 110391,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 6,
+                    "hold": true,
+                    "ms": 1074.7,
+                    "submit": 20.7,
+                    "rgba": [
+                        34,
+                        32,
+                        38,
+                        255
+                    ],
+                    "px": [
+                        585,
+                        1266
+                    ],
+                    "port": [
+                        124,
+                        269,
+                        337,
+                        728
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "calls": 94,
+                    "triangles": 110391,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "337x728",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 7,
+                    "hold": true,
+                    "ms": 1528.9,
+                    "submit": 3.1,
+                    "rgba": [
+                        36,
+                        33,
+                        38,
+                        255
+                    ],
+                    "px": [
+                        585,
+                        1266
+                    ],
+                    "port": [
+                        124,
+                        269,
+                        337,
+                        728
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "calls": 90,
+                    "triangles": 117717,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "337x728",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 7,
+                    "hold": true,
+                    "ms": 2103.4,
+                    "submit": 2.1,
+                    "rgba": [
+                        36,
+                        33,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        585,
+                        1266
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "calls": 90,
+                    "triangles": 117717,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "rest",
+                    "i": 1,
+                    "hold": false,
+                    "ms": 1783.7,
+                    "submit": 7.4,
+                    "rgba": [
+                        36,
+                        33,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        585,
+                        1266
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "calls": 90,
+                    "triangles": 117717,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "fbd80db7840c01119116e64562380a68c81d9a8b9160ec35c4eda36f7a93406e"
+                },
+                {
+                    "name": "before",
+                    "label": "rest",
+                    "i": 1,
+                    "hold": false,
+                    "ms": 2226.7,
+                    "submit": 1.6,
+                    "rgba": [
+                        36,
+                        33,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        585,
+                        1266
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        585,
+                        1266
+                    ],
+                    "calls": 90,
+                    "triangles": 117717,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "fbd80db7840c01119116e64562380a68c81d9a8b9160ec35c4eda36f7a93406e"
+                }
+            ]
+        },
+        "rejectedaWide": {
+            "engine": "156.0.8078.79",
+            "width": 1280,
+            "height": 800,
+            "dpr": 1,
+            "scene": "river",
+            "quality": "auto",
+            "count": 6,
+            "trials": [
+                {
+                    "name": "before",
+                    "label": "start",
+                    "i": 0,
+                    "hold": false,
+                    "ms": 4217,
+                    "submit": 30,
+                    "rgba": [
+                        34,
+                        30,
+                        32,
+                        255
+                    ],
+                    "px": [
+                        1280,
+                        800
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "calls": 147,
+                    "triangles": 171311,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "7305165908462b61b9d5bff5dfd6daa7b154e388f1e95faba421138d3174d72f"
+                },
+                {
+                    "name": "after",
+                    "label": "start",
+                    "i": 0,
+                    "hold": false,
+                    "ms": 4000.7,
+                    "submit": 33.6,
+                    "rgba": [
+                        34,
+                        30,
+                        32,
+                        255
+                    ],
+                    "px": [
+                        1280,
+                        800
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "calls": 147,
+                    "triangles": 171311,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "7305165908462b61b9d5bff5dfd6daa7b154e388f1e95faba421138d3174d72f"
+                },
+                {
+                    "name": "after",
+                    "label": "turn",
+                    "i": 1,
+                    "hold": true,
+                    "ms": 2187.2,
+                    "submit": 18.4,
+                    "rgba": [
+                        35,
+                        30,
+                        32,
+                        255
+                    ],
+                    "px": [
+                        1280,
+                        800
+                    ],
+                    "port": [
+                        272,
+                        170,
+                        736,
+                        460
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "calls": 147,
+                    "triangles": 169659,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "736x460",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "32ce40e9ab772e1e834349df1891fcaf5e440ec9cd5751e6dbe8a0a9a8fb7bb9"
+                },
+                {
+                    "name": "before",
+                    "label": "turn",
+                    "i": 1,
+                    "hold": true,
+                    "ms": 3309.1,
+                    "submit": 38.9,
+                    "rgba": [
+                        35,
+                        30,
+                        32,
+                        255
+                    ],
+                    "px": [
+                        1280,
+                        800
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "calls": 147,
+                    "triangles": 169659,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "e64f6730752c4cc5d1947b7eff061ba738c3bf3b09b306a9a715c4f648711231"
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 2,
+                    "hold": true,
+                    "ms": 3313.4,
+                    "submit": 27.2,
+                    "rgba": [
+                        34,
+                        30,
+                        32,
+                        255
+                    ],
+                    "px": [
+                        1280,
+                        800
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "calls": 150,
+                    "triangles": 176229,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 2,
+                    "hold": true,
+                    "ms": 2655.4,
+                    "submit": 21.1,
+                    "rgba": [
+                        34,
+                        30,
+                        32,
+                        255
+                    ],
+                    "px": [
+                        1280,
+                        800
+                    ],
+                    "port": [
+                        272,
+                        170,
+                        736,
+                        460
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "calls": 150,
+                    "triangles": 176229,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "736x460",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 3,
+                    "hold": true,
+                    "ms": 1711.9,
+                    "submit": 10.2,
+                    "rgba": [
+                        35,
+                        30,
+                        32,
+                        255
+                    ],
+                    "px": [
+                        1280,
+                        800
+                    ],
+                    "port": [
+                        272,
+                        170,
+                        736,
+                        460
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "calls": 142,
+                    "triangles": 169649,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "736x460",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 3,
+                    "hold": true,
+                    "ms": 3394,
+                    "submit": 20.2,
+                    "rgba": [
+                        35,
+                        30,
+                        32,
+                        255
+                    ],
+                    "px": [
+                        1280,
+                        800
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "calls": 142,
+                    "triangles": 169649,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 4,
+                    "hold": true,
+                    "ms": 4385.8,
+                    "submit": 7.5,
+                    "rgba": [
+                        34,
+                        31,
+                        33,
+                        255
+                    ],
+                    "px": [
+                        1280,
+                        800
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "calls": 150,
+                    "triangles": 172749,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 4,
+                    "hold": true,
+                    "ms": 2173.4,
+                    "submit": 8.4,
+                    "rgba": [
+                        34,
+                        31,
+                        33,
+                        255
+                    ],
+                    "px": [
+                        1280,
+                        800
+                    ],
+                    "port": [
+                        272,
+                        170,
+                        736,
+                        460
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "calls": 150,
+                    "triangles": 172749,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "736x460",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 5,
+                    "hold": true,
+                    "ms": 2117.7,
+                    "submit": 11.5,
+                    "rgba": [
+                        34,
+                        31,
+                        33,
+                        255
+                    ],
+                    "px": [
+                        1280,
+                        800
+                    ],
+                    "port": [
+                        272,
+                        170,
+                        736,
+                        460
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "calls": 150,
+                    "triangles": 174476,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "736x460",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 5,
+                    "hold": true,
+                    "ms": 3302.1,
+                    "submit": 33.7,
+                    "rgba": [
+                        34,
+                        31,
+                        33,
+                        255
+                    ],
+                    "px": [
+                        1280,
+                        800
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "calls": 150,
+                    "triangles": 174476,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 6,
+                    "hold": true,
+                    "ms": 4103.1,
+                    "submit": 20.8,
+                    "rgba": [
+                        34,
+                        30,
+                        32,
+                        255
+                    ],
+                    "px": [
+                        1280,
+                        800
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "calls": 147,
+                    "triangles": 171217,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 6,
+                    "hold": true,
+                    "ms": 2317.4,
+                    "submit": 8.7,
+                    "rgba": [
+                        34,
+                        30,
+                        32,
+                        255
+                    ],
+                    "px": [
+                        1280,
+                        800
+                    ],
+                    "port": [
+                        272,
+                        170,
+                        736,
+                        460
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "calls": 147,
+                    "triangles": 171217,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "736x460",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "",
+                    "i": 7,
+                    "hold": true,
+                    "ms": 2608.2,
+                    "submit": 16.5,
+                    "rgba": [
+                        35,
+                        30,
+                        32,
+                        255
+                    ],
+                    "px": [
+                        1280,
+                        800
+                    ],
+                    "port": [
+                        272,
+                        170,
+                        736,
+                        460
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "calls": 147,
+                    "triangles": 167729,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "736x460",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "before",
+                    "label": "",
+                    "i": 7,
+                    "hold": true,
+                    "ms": 3342.4,
+                    "submit": 37.4,
+                    "rgba": [
+                        35,
+                        30,
+                        32,
+                        255
+                    ],
+                    "px": [
+                        1280,
+                        800
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "calls": 147,
+                    "triangles": 167729,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0
+                },
+                {
+                    "name": "after",
+                    "label": "rest",
+                    "i": 1,
+                    "hold": false,
+                    "ms": 3697,
+                    "submit": 2.1,
+                    "rgba": [
+                        35,
+                        30,
+                        32,
+                        255
+                    ],
+                    "px": [
+                        1280,
+                        800
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "calls": 147,
+                    "triangles": 167729,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "33e18d320826a5fa4e4e8ac8fa317af46ecfcd5cc4c7be76a9427c57041ad55b"
+                },
+                {
+                    "name": "before",
+                    "label": "rest",
+                    "i": 1,
+                    "hold": false,
+                    "ms": 3307.3,
+                    "submit": 6.7,
+                    "rgba": [
+                        35,
+                        30,
+                        32,
+                        255
+                    ],
+                    "px": [
+                        1280,
+                        800
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1280,
+                        800
+                    ],
+                    "calls": 147,
+                    "triangles": 167729,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "33e18d320826a5fa4e4e8ac8fa317af46ecfcd5cc4c7be76a9427c57041ad55b"
+                }
+            ]
+        },
+        "rejectedbSide": {
+            "engine": "156.0.8078.79",
+            "width": 844,
+            "height": 390,
+            "dpr": 2,
+            "scene": "river",
+            "quality": "auto",
+            "count": 6,
+            "trials": [
+                {
+                    "name": "before",
+                    "label": "start",
+                    "i": 0,
+                    "hold": false,
+                    "ms": 4085.3,
+                    "submit": 37.2,
+                    "rgba": [
+                        36,
+                        32,
+                        34,
+                        255
+                    ],
+                    "px": [
+                        1434,
+                        663
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        1434,
+                        663
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1434,
+                        663
+                    ],
+                    "calls": 155,
+                    "triangles": 173743,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "7f75df043c5cbd334aa3bc36e10be7f65f244e34a1fad79586541acb4a48752f"
+                },
+                {
+                    "name": "after",
+                    "label": "start",
+                    "i": 0,
+                    "hold": false,
+                    "ms": 3829.7,
+                    "submit": 81.5,
+                    "rgba": [
+                        36,
+                        32,
+                        34,
+                        255
+                    ],
+                    "px": [
+                        1434,
+                        663
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        1434,
+                        663
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1434,
+                        663
+                    ],
+                    "calls": 155,
+                    "triangles": 173743,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "7f75df043c5cbd334aa3bc36e10be7f65f244e34a1fad79586541acb4a48752f"
+                },
+                {
+                    "name": "after",
+                    "label": "turn",
+                    "i": 1,
+                    "hold": true,
+                    "ms": 2210.7,
+                    "submit": 47.5,
+                    "rgba": [
+                        37,
+                        32,
+                        34,
+                        255
+                    ],
+                    "px": [
+                        1434,
+                        663
+                    ],
+                    "port": [
+                        250,
+                        116,
+                        934,
+                        431
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1435,
+                        663
+                    ],
+                    "calls": 148,
+                    "triangles": 169661,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "934x431",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "0b34be93e0a14c22564b514a3b0d9c042caead49a451987f990b738461290bae"
+                },
+                {
+                    "name": "before",
+                    "label": "turn",
+                    "i": 1,
+                    "hold": true,
+                    "ms": 4542.7,
+                    "submit": 76.8,
+                    "rgba": [
+                        37,
+                        32,
+                        34,
+                        255
+                    ],
+                    "px": [
+                        1434,
+                        663
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        1434,
+                        663
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        1434,
+                        663
+                    ],
+                    "calls": 148,
+                    "triangles": 169661,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "580a94a5c5c05a175366dcffe2b20a3854e6c12c7a81e315d154c30f282603bf"
+                }
+            ]
+        },
+        "rejectedbFast": {
+            "engine": "156.0.8078.79",
+            "width": 1080,
+            "height": 710,
+            "dpr": 1,
+            "scene": "snow",
+            "quality": "smooth",
+            "count": 6,
+            "trials": [
+                {
+                    "name": "before",
+                    "label": "start",
+                    "i": 0,
+                    "hold": false,
+                    "ms": 2695.7,
+                    "submit": 9.3,
+                    "rgba": [
+                        35,
+                        33,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        947,
+                        622
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        947,
+                        622
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        947,
+                        622
+                    ],
+                    "calls": 125,
+                    "triangles": 136215,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "57709522dac417be2bc63eab0761707011fd77ceb775fae3dd49ade3759d3c14"
+                },
+                {
+                    "name": "after",
+                    "label": "start",
+                    "i": 0,
+                    "hold": false,
+                    "ms": 2194.7,
+                    "submit": 45.6,
+                    "rgba": [
+                        35,
+                        33,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        947,
+                        622
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        947,
+                        622
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        947,
+                        622
+                    ],
+                    "calls": 125,
+                    "triangles": 136215,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "57709522dac417be2bc63eab0761707011fd77ceb775fae3dd49ade3759d3c14"
+                },
+                {
+                    "name": "after",
+                    "label": "turn",
+                    "i": 1,
+                    "hold": true,
+                    "ms": 1689.4,
+                    "submit": 33.2,
+                    "rgba": [
+                        37,
+                        34,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        947,
+                        622
+                    ],
+                    "port": [
+                        236,
+                        155,
+                        475,
+                        312
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        947,
+                        623
+                    ],
+                    "calls": 121,
+                    "triangles": 132115,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "475x312",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "9a13bc23e483df4d86480d5e53f7683ad41b9749b52651d6fb9296a2be1a9cf1"
+                },
+                {
+                    "name": "before",
+                    "label": "turn",
+                    "i": 1,
+                    "hold": true,
+                    "ms": 2256.8,
+                    "submit": 51.6,
+                    "rgba": [
+                        37,
+                        34,
+                        39,
+                        255
+                    ],
+                    "px": [
+                        947,
+                        622
+                    ],
+                    "port": [
+                        0,
+                        0,
+                        947,
+                        622
+                    ],
+                    "after": [
+                        0,
+                        0,
+                        947,
+                        622
+                    ],
+                    "calls": 121,
+                    "triangles": 132115,
+                    "links": 0,
+                    "changes": 0,
+                    "hit": true,
+                    "overflow": false,
+                    "scaled": "",
+                    "scissor": false,
+                    "err": 0,
+                    "png": "27d6ba680480241dc6b90b6f58c5c9dfc5e7a3ad46ca0b7f28997fc545ced73e"
+                }
+            ]
+        }
+    }
+}

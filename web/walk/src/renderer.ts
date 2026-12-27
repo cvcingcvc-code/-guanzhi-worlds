@@ -24,6 +24,7 @@ import {lighting,stream} from './light'
 import {motionPixels,type Quality} from './quality'
 import {trail} from './trail'
 import {Pace} from './pacing'
+import {heldView,stepScale} from './held-view'
 import {traveller} from './wanderer'
 import {gangway} from './jetty'
 import {transit,edge} from './landing'
@@ -121,7 +122,7 @@ export function createDevice(canvas:HTMLCanvasElement,context=graphics(canvas)){
     console.error('Unable to render this stage',gl.getProgramInfoLog(program),gl.getShaderInfoLog(vs),gl.getShaderInfoLog(fs))
     throw Error('Shader compilation failed')
   }
-  return {renderer,context,close(){
+  return {renderer,context,region:{width:0,height:0},close(){
     renderer.dispose()
     if(!context.isContextLost())context.getExtension('WEBGL_lose_context')?.loseContext()
   }}
@@ -129,13 +130,15 @@ export function createDevice(canvas:HTMLCanvasElement,context=graphics(canvas)){
 export type Device=ReturnType<typeof createDevice>
 export async function createView(canvas:HTMLCanvasElement,land:Land,source:ModelSource,signal:AbortSignal,quality:Quality='auto',hour:Hour='scene',device?:Device){
   const winter=land==='snow',small=canvas.clientWidth<850||Math.min(screen.width,screen.height)<800
-  const {renderer,context}=device||createDevice(canvas)
+  const {renderer,context,region}=device||createDevice(canvas)
   if(context.canvas!==canvas||context.isContextLost())throw Error('Graphics device unavailable')
   const stage=new Scene(),camera=new PerspectiveCamera(53,1,.065,158)
   const sun=lighting(land,small)
   const kit=new Kit(sun.surface,12,sun.closed)
   const river=winter?undefined:stream(sun.uniforms,small)
+  const held=heldView(canvas,renderer,region)
   const dispose=()=>{
+    held.normal()
     free(stage);sun.dispose();river?.dispose()
     if(!device)renderer.dispose()
     else if(!context.isContextLost()){
@@ -325,7 +328,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       if(!moving)late=0
       if(moving&&!wasMoving&&(still||pace.constrained)&&quality!=='fine'){
         low=true
-        ratio=Math.min(ratio,quality==='smooth'?.5:.575)
+        ratio=Math.min(ratio,stepScale(quality))
       }
       if(!hold&&!still&&moving&&wasMoving&&dt>0&&quality!=='fine'){
         // Idle animation is intentionally capped at 20 Hz. Only sample continuous
@@ -335,7 +338,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
         if(late===2&&!overloaded){
           // Require consecutive slow movement frames. Loading a new
           // world or standing still in a heavy view cannot trigger this.
-          ratio=Math.min(ratio,quality==='smooth'?.5:.575)
+          ratio=Math.min(ratio,stepScale(quality))
           overloaded=low=needsSize=true
         }
         if(++frame%55===0){
@@ -555,7 +558,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
       }
       focus(camera,detail())
       if(!v)guide.follow(w,gesture?.way.route??w.route,time)
-      renderer.render(stage,camera)
+      held.submit(stage,camera,quality,small,width,height,hold&&pace.calm&&!moving,flakes.material.uniforms.scale)
       if(hold||quality!=='fine'&&(!moving||low)){
         ambient=!hold&&!moving
         pending=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0)
@@ -655,6 +658,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
         focus(lens,Math.max(1.15,detail()),false,true)
         try{
           if(f.viewport)renderer.setViewport(f.x,vh-f.y-f.height,f.width,f.height)
+          held.normal()
           renderer.render(stage,lens)
           if(f.viewport&&quality!=='fine'){
             release()
@@ -726,6 +730,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
           lens.place(pulse)
           flakes.visible=air
           u.clock.value=before+(pulse.still?0:pulse.seconds)
+          held.normal()
           renderer.render(stage,eye)
           pending=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0)
           submitted=performance.now();ambient=false
@@ -775,6 +780,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
             refresh=false
           }
           entry.swing.value=angle
+          held.normal()
           renderer.render(stage,eye)
           pending=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0)
           submitted=performance.now();ambient=false
@@ -816,6 +822,7 @@ export async function createView(canvas:HTMLCanvasElement,land:Land,source:Model
           }
           lens.place(frame)
           lens.table.visible=true
+          held.normal()
           renderer.render(stage,eye)
           pending=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0)
           submitted=performance.now();ambient=false

@@ -21,7 +21,7 @@ class Series{
   }
 }
 function group(scene:Land,quality:Quality){
-  return {scene,quality,assisted:0,sizes:new MotionSizes(),frames:new Series(),calls:new Series(),triangles:new Series(),submission:new Series(),gpu:new Series()}
+  return {scene,quality,assisted:0,windows:new MotionSizes(),sizes:new MotionSizes(),frames:new Series(),calls:new Series(),triangles:new Series(),submission:new Series(),gpu:new Series()}
 }
 type Group=ReturnType<typeof group>
 type Timer={TIME_ELAPSED_EXT:number;GPU_DISJOINT_EXT:number}
@@ -143,6 +143,9 @@ export function measure(choice:string){
       draw()
       bucket.submission.push(now()-started)
       if(assisted)bucket.assisted++
+      // Keep the physical buffer count comparable with old reports and
+      // record the actual smaller viewports separately.
+      if(stage.region.width)bucket.windows.push(stage.region.width,stage.region.height)
       bucket.sizes.push(stage.context.drawingBufferWidth,stage.context.drawingBufferHeight)
       bucket.calls.push(info.render.calls);bucket.triangles.push(info.render.triangles)
       live={geometries:info.memory.geometries,textures:info.memory.textures,programs:info.programs?.length??null}
@@ -163,7 +166,7 @@ export function measure(choice:string){
       motion:[...groups.values()].map(g=>{
         const frame=g.frames.result()
         return {scene:g.scene,quality:g.quality,frameMs:frame,fps:frame?.mean?tenth(1000/frame.mean):null,
-          buffer:g.sizes.result(),assistedSubmissions:g.assisted,gapsOver100ms:g.frames.over(100),
+          buffer:g.sizes.result(),heldWindows:g.windows.result(),assistedSubmissions:g.assisted,gapsOver100ms:g.frames.over(100),
           cpuSubmitMs:g.submission.result(),gpuMs:g.gpu.result(),draws:g.calls.result(),triangles:g.triangles.result()}
       })
     }
@@ -177,14 +180,14 @@ export function measure(choice:string){
       return `<section class="report-sample">
         <b>${m.scene==='river'?'江南':'京华'} · ${qualityLabels[m.quality]}</b><strong>${value(m.fps,' FPS')}</strong>
         <small>${n} 次连续间隔，超过 100 ms 的有 ${m.gapsOver100ms} 次</small>
-        <small>${common?`常用绘制尺寸 ${common.width} × ${common.height}　${common.frames} / ${buffer.n} 帧`:'未取得绘制尺寸'}</small>
+        <small>${common?`常用画布尺寸 ${common.width} × ${common.height}　${common.frames} / ${buffer.n} 帧`:'未取得绘制尺寸'}</small>
         ${hint?`<small class="measure-hint">${hint}</small>`:''}
       </section>`
     }).join('')
     const advanced=r.motion.map(m=>`<small><b>${m.scene==='river'?'江南':'京华'} · ${qualityLabels[m.quality]}</b><br>
       P50 ${value(m.frameMs?.p50)}　P95 ${value(m.frameMs?.p95)}<br>
       CPU 提交中位 ${value(m.cpuSubmitMs?.p50)}　GPU 计时中位 ${value(m.gpuMs?.p50)}<br>
-      ${m.assistedSubmissions?`动画回调延后，累计补绘 ${m.assistedSubmissions} 次<br>`:''}平均绘制 ${value(m.draws?.mean,' 次/帧')}　${value(m.triangles?.mean,' 面/帧')}</small>`).join('')
+      ${m.assistedSubmissions?`动画回调延后，累计补绘 ${m.assistedSubmissions} 次<br>`:''}${m.heldWindows?.common?`其中 ${m.heldWindows?.n} 次在画布内缩小绘制，常用 ${m.heldWindows.common.width} × ${m.heldWindows.common.height}<br>`:''}平均绘制 ${value(m.draws?.mean,' 次/帧')}　${value(m.triangles?.mean,' 面/帧')}</small>`).join('')
     return `<div class="pad device-report"><div class="prefix">本机测量 · 自述设备 <span>${labels[device]}</span></div><h2 id="heading">游境表现</h2>
     <p><span>可操作 ${value(r.uiReadyMs)}</span>　<span>首次内容绘制 ${value(r.fcpMs)}</span></p>
     <div class="measure-stats">${items||'<p>尚无移动样本。回到三维，持续转身或走动约 20 秒，再来看这里。</p>'}
