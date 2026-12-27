@@ -1,5 +1,6 @@
 import {type PassageNote,type Turn,type Wake,type Memory,isTurn,isThought,memory,parseNote} from './night'
 import {isReach,type Reach} from './echo-bank'
+import {isTrail,type Trail} from './poem-trail'
 import {isLine} from './verse'
 import type {Progress} from './progress'
 
@@ -9,7 +10,17 @@ export const stops=['boat','bell','catkin'] as const
 export type Hearing='sound'|'silent'
 const stages=['boat','board','bell','catkin','verse','finished'] as const
 export type Stage=typeof stages[number]
-export type Edition={verse:string;memory?:Memory;reach?:Reach}
+type Reading={reach?:Reach;from?:Reach;trail?:Trail}
+export type Edition=Reading&{verse:string;memory?:Memory}
+function reading(row:Reading):Reading{
+  const out:Reading={}
+  if(isTrail(row.trail))out.trail=row.trail
+  if(isReach(row.reach)){
+    out.reach=row.reach
+    if(out.trail&&isReach(row.from)&&row.from!==row.reach)out.from=row.from
+  }
+  return out
+}
 function editions(rows:unknown[],lines:readonly string[]):Edition[]{
   const available=new Set(lines),seen=new Set<string>(),bound=new Set<string>()
   const result:Edition[]=[]
@@ -20,7 +31,7 @@ function editions(rows:unknown[],lines:readonly string[]):Edition[]{
     const echo=memory(row.memory)
     if(row.memory!==undefined&&!echo)continue
     const page:Edition=echo?{verse:row.verse,memory:echo}:{verse:row.verse}
-    if(isReach(row.reach))page.reach=row.reach
+    Object.assign(page,reading(row))
     const key=JSON.stringify(page)
     if(seen.has(key))continue
     seen.add(key);bound.add(row.verse)
@@ -29,7 +40,7 @@ function editions(rows:unknown[],lines:readonly string[]):Edition[]{
   for(const verse of lines)if(!bound.has(verse))result.push({verse})
   return result
 }
-type Log={phase?:Stage;reach?:Reach;paused?:boolean;heard?:Hearing;verse?:string;lines:string[];night?:PassageNote;echo?:Memory;works?:Edition[]}
+type Log=Reading&{phase?:Stage;paused?:boolean;heard?:Hearing;verse?:string;lines:string[];night?:PassageNote;echo?:Memory;works?:Edition[]}
 export const journeyKey='guanzhi.walk.snow-bell.v1'
 
 /** A stamp records a single reading. The curated route needs a second, independent
@@ -84,7 +95,8 @@ export class SnowBell {
         }else if(pos>=2)this.state.echo=memory(raw.echo)
         this.state.paused=raw.paused===true
         if(pos>=2)this.state.heard=heard
-        if(pos>=2&&heard&&isReach(raw.reach))this.state.reach=raw.reach
+        if(isTrail(raw.trail))this.state.trail=raw.trail
+        if(pos>=2&&heard)Object.assign(this.state,reading(raw))
         if(pos===5)this.state.verse=raw.verse
         if(earlier.some(line=>!lines.includes(line))&&this.state.lines.length)this.save()
       }
@@ -147,6 +159,8 @@ export class SnowBell {
     this.state.phase='bell'
     return this.save()
   }
+  get trail(){return this.state.trail}
+  get from(){return this.state.from}
   get reach(){return this.state.reach}
   get hearing(){return this.state.heard}
   get verse(){return this.state.verse}
@@ -177,9 +191,13 @@ export class SnowBell {
     if(this.progress.temporary)return
     try{localStorage.removeItem(journeyKey);this.local=this.progress.local}catch{this.local=false}
   }
-  start(){
+  start(trail?:Trail){
     this.sync()
-    if(!this.phase||this.phase==='finished')this.state={phase:'boat',lines:this.state.lines,works:this.state.works}
+    // Opening a different question in another tab cannot rewrite a trip.
+    if(!this.phase||this.phase==='finished'){
+      this.state={phase:'boat',lines:this.state.lines,works:this.state.works}
+      if(isTrail(trail))this.state.trail=trail
+    }
     this.state.paused=false
     this.save()
   }
@@ -195,12 +213,13 @@ export class SnowBell {
     this.state.phase='bell'
     return this.save()
   }
-  listen(method:Hearing,atBridge:boolean,reach?:Reach){
+  listen(method:Hearing,atBridge:boolean,reach?:Reach,from?:Reach){
     this.sync()
     if(!this.active||this.phase!=='bell'||!atBridge||!['sound','silent'].includes(method))return false
     if(reach!==undefined){
-      if(!isReach(reach))return false
+      if(!isReach(reach)||from!==undefined&&(!isReach(from)||from===reach))return false
       this.state.reach=reach
+      this.state.from=this.trail?from:undefined
     }
     this.state.heard=method
     return this.save()
@@ -226,7 +245,7 @@ export class SnowBell {
     this.state.phase='finished'
     this.state.verse=verse
     this.state.lines=[verse,...this.state.lines.filter(id=>id!==verse)]
-    this.state.works=editions([{verse,memory:this.echo,reach:this.reach},...this.editions],this.state.lines)
+    this.state.works=editions([{verse,memory:this.echo,...reading(this.state)},...this.editions],this.state.lines)
     return this.save()
   }
 }

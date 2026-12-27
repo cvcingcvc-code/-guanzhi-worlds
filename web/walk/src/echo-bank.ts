@@ -16,8 +16,10 @@ export const reachText={
 export class Listening {
   readonly visited=new Set<Reach>()
   focus?:Reach
+  previous?:Reach
   pick(reach:Reach){
     if(!isReach(reach))return false
+    if(this.focus!==reach)this.previous=this.focus
     this.focus=reach
     this.visited.add(reach)
     return true

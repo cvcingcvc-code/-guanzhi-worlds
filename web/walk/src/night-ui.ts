@@ -1,3 +1,4 @@
+import {trails,type Trail} from './poem-trail'
 import {icon} from './icons'
 import {stories} from './stories'
 import {responses,thoughts,threshold,closeToLight,type Turn,type Memory,type PassageNote} from './night'
@@ -17,7 +18,8 @@ export function chooseNight(paper:boolean){
     <p>先凭心意走一步。你的选择会写进自己的行记。</p>
   </article>`
 }
-export function compareNight(key:Turn,paper:boolean){
+export const ideas=(trail?:Trail)=>trail?trails[trail].ideas:thoughts
+export function compareNight(key:Turn,paper:boolean,trail?:Trail){
   const tale=stories.boat
   return `<article class="pad night-comparison">
     <div class="prefix">乌篷渡　·　东晋人物轶事</div>
@@ -29,8 +31,8 @@ export function compareNight(key:Turn,paper:boolean){
     <details><summary>核对原典与场景</summary><p>${tale.note} 书中没有写门内的情形。灯火、门环与四种行动是游戏创作。古籍据 Kanripo 电子本，字形转简，标点为编者所加。</p>
     <a class="plain" href="${tale.links[0]}" target="_blank" rel="noopener noreferrer">对读任诞篇原文 ↗</a></details>
     <h3>如果一段旅程没有达到最初的目的，它是否仍然有意义？</h3>
-    <p>没有标准答案。点选一句，或写给自己。</p>
-    <div class="thought-options">${thoughts.map((v,i)=>`<button class="secondary" data-thought="${i}">${v}</button>`).join('')}</div>
+    <p>${trail?trails[trail].reflection+' ':''}没有标准答案。点选一句，或写给自己。</p>
+    <div class="thought-options">${ideas(trail).map((v,i)=>`<button class="secondary" data-thought="${i}">${v}</button>`).join('')}</div>
     <label for="thought">当代随想 · 24 字内 · 仅存本机</label>
     <input id="thought" type="text" autocomplete="off" maxlength="24" placeholder="我想把这段路记成……">
     <p id="thought-status" role="status"></p>

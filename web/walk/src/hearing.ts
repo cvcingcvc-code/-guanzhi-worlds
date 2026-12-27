@@ -1,3 +1,4 @@
+import {trails,comparison,type Trail} from './poem-trail'
 import {Listening,nameplates,reaches,isReach,reachText,paperMarks,type WakeMarks,type Reach} from './echo-bank'
 import {inkRiver} from './echo-paper'
 import {icon} from './icons'
@@ -5,7 +6,7 @@ import type {Skiff} from './boat'
 import type {CourtyardSound} from './sound'
 import type {View} from './renderer'
 
-type Actions={back:()=>void;keep:(reach:Reach,audible:boolean)=>void}
+type Actions={back:()=>void;trail?:Trail;keep:(reach:Reach,audible:boolean,from?:Reach)=>void}
 
 export const soundscape=`<section id="ear" data-view="waiting">
   <div id="echo-print"></div>
@@ -39,6 +40,7 @@ export function audition(sheet:HTMLDialogElement,trip:Skiff,view:View|undefined,
   const sound=root.querySelector<HTMLButtonElement>('[data-sound]')!
   const keep=root.querySelector<HTMLButtonElement>('[data-keep]')!
   const buttons=reaches.map(k=>points.querySelector<HTMLButtonElement>(`[data-hear="${k}"]`)!)
+  const task=actions.trail&&trails[actions.trail]
   const reading=new Listening(),reduced=matchMedia('(prefers-reduced-motion: reduce)')
   let surface:ReturnType<View['soundView']>|undefined
   let paused=false,audible=false,blocked=false,serial=0,sounded=0
@@ -105,7 +107,11 @@ export function audition(sheet:HTMLDialogElement,trip:Skiff,view:View|undefined,
       b.setAttribute('aria-pressed',String(focus===k))
     }
     count.textContent=focus?visited.size+' / 3':''
-    status.textContent=focus?reachText[focus].sense+(kept?'':' 再选一处。'):'点两处水纹，比较钟声远近。可静看。'
+    const aim=task&&(focus===task.next?task.first:task.next)
+    status.textContent=task&&aim?(!focus?task.start:
+      reading.previous?comparison(reading.previous,focus)+'，留在'+reachText[focus].tag+'？':
+      reachText[focus].sense+' 再试'+reachText[aim].tag+'。'):
+      focus?reachText[focus].sense+(kept?'':' 再选一处。'):'点两处水纹，比较钟声远近。可静看。'
     keep.textContent=kept?'留下 · '+reachText[kept].tag:'留下听位'
     keep.disabled=!kept
     sound.setAttribute('aria-pressed',String(audible))
@@ -142,7 +148,7 @@ export function audition(sheet:HTMLDialogElement,trip:Skiff,view:View|undefined,
     else{serial++;audio.hush()}
   },{signal})
   keep.addEventListener('click',()=>{
-    if(!paused&&reading.kept)actions.keep(reading.kept,audible&&sounded===serial)
+    if(!paused&&reading.kept)actions.keep(reading.kept,audible&&sounded===serial,reading.previous)
   },{signal})
   root.querySelector('[data-back]')!.addEventListener('click',()=>{if(!paused)actions.back()},{signal})
   window.addEventListener('resize',()=>{lastMarks=undefined;if(root.dataset.view==='paper')position(paperMarks);else request()},{signal})

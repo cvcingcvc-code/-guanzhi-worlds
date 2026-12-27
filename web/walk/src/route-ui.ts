@@ -1,10 +1,11 @@
+import {trails,comparison,type Trail} from './poem-trail'
 import {reachText,type Reach} from './echo-bank'
 import {responses} from './night'
 import {icon} from './icons'
 import {memoryNote,stageName,cue as bellCue} from './night-ui'
 import {findPin} from './places'
 import {stories} from './stories'
-import {stops,type SnowBell} from './route'
+import {stops,type SnowBell,type Edition} from './route'
 import type {PathMemory} from './path-memory'
 import {line,isInk} from './verse'
 
@@ -27,6 +28,13 @@ export function routeLink(book:SnowBell){
   return `<button class="route-link" data-do="journey" aria-label="${text} · 雪夜、记史、家书">${icon('route')}${text}</button>`
 }
 
+function readingNote(item:Pick<Edition,'trail'|'from'|'reach'>,done=false){
+  if(!item.trail)return ''
+  const prompt=trails[item.trail]
+  const shift=item.from&&item.reach?'　'+reachText[item.from].tag+' → '+reachText[item.reach].tag+'，'+comparison(item.from,item.reach):''
+  return `<p class="trail-note" data-trail="${item.trail}"><b>${prompt.name}</b>${shift}<span>${done?prompt.last:prompt.prompt}</span></p>`
+}
+
 function keepsake(place?:Reach){
   if(!place)return ''
   const text=reachText[place]
@@ -44,7 +52,7 @@ export function heardHere(sheet:HTMLDialogElement,place:Reach|undefined,read:boo
 export function previewImprint(root:HTMLElement,book:SnowBell,index:number){
   const holder=root.querySelector<HTMLElement>('[data-archive-note]')
   const item=book.editions[index]
-  if(holder&&item)holder.innerHTML=(item.memory?memoryNote(item.memory):'')+keepsake(item.reach)
+  if(holder&&item)holder.innerHTML=readingNote(item,true)+(item.memory?memoryNote(item.memory):'')+keepsake(item.reach)
 }
 
 function anthology(book:SnowBell){
@@ -98,7 +106,13 @@ function volumes(book:SnowBell,flat:boolean,history:PathMemory,family:PathMemory
   </article>`
 }
 
-function overture(flat:boolean,local:boolean,atPier:boolean){
+function trailSwitch(trail:Trail,next=false){
+  return `<label class="trail-switch">
+    <span>${next?'再走一遍时':'这次想读'}</span>
+    <select id="poem-trail">${Object.entries(trails).map(([key,t])=>`<option value="${key}"${trail===key?' selected':''}>${t.name}</option>`).join('')}</select>
+  </label>`
+}
+function overture(flat:boolean,local:boolean,atPier:boolean,trail?:Trail){
   const actions=[
     flat?'沿水路寻灯，自己决定去留。':'掌橹寻灯，自己决定去留。',
     flat?'看钟声的波纹，补一字入诗。':'停舟听钟，替张继的诗补个字。',
@@ -110,11 +124,11 @@ function overture(flat:boolean,local:boolean,atPier:boolean){
       <h2 id="heading"><span>一场雪，</span><span>一声钟，</span><br><span>一句自己的诗</span></h2>
     </header>
     <div class="route-body">
-      <p class="route-note">一夜水路，已到故人门前。<br>这一步，你想怎么走？</p>
+      ${trail?trailSwitch(trail):'<p class="route-note">一夜水路，已到故人门前。<br>这一步，你想怎么走？</p>'}
       <ol class="route-stops">
         ${stops.map((id,i)=>`<li><span class="seal">${'一二三'[i]}</span><div>
           <h3>${findPin(id)!.name}<small>${stories[id].title}</small></h3>
-          <p>${actions[i]}</p>
+          <p>${trail?trails[trail].stops[i]:actions[i]}</p>
         </div></li>`).join('')}
       </ol>
       <div class="route-actions">
@@ -127,8 +141,8 @@ function overture(flat:boolean,local:boolean,atPier:boolean){
 }
 
 export function routeSheet(book:SnowBell,flat:boolean,history:PathMemory,family:PathMemory,
-    {specific,atPier}:{specific:boolean;atPier:boolean}){
-  if(!book.phase)return specific?overture(flat,book.local,atPier):volumes(book,flat,history,family)
+    {specific,atPier,trail}:{specific:boolean;atPier:boolean;trail?:Trail}){
+  if(!book.phase)return specific?overture(flat,book.local,atPier,trail):volumes(book,flat,history,family)
   const complete=book.phase==='finished'
   const action=book.night?stageName(book.night):book.phase==='boat'&&!atPier?'引路到乌篷渡':guidance[book.phase]
   const status=book.paused?'暂歇':complete?'三站已收齐':'正在跟游'
@@ -140,6 +154,7 @@ export function routeSheet(book:SnowBell,flat:boolean,history:PathMemory,family:
     <div class="route-body">
       <nav class="more-routes" aria-label="选择旅程"><button data-do="history">${icon('journal')} 如果由你来记录历史 ${icon('down')}</button><button data-do="family">${icon('tea')} 家族，传承什么？ ${icon('down')}</button><a ${question(flat)}>问境 · 从问题出发 ${icon('down')}</a></nav>
       <p class="route-note">从一时兴起，到听见远方，再到自己题诗。借两处虚构景致，串起不同时地的东晋轶事与唐诗。</p>
+      ${trail&&!complete?'<p class="guide-support">上次的旅程尚未走完，继续时保留原进度与读法。</p>':''}
       <ol class="route-stops">
         ${stops.map((id,i)=>{
           const place=findPin(id)!,s=stories[id]
@@ -148,13 +163,14 @@ export function routeSheet(book:SnowBell,flat:boolean,history:PathMemory,family:
             <span class="seal ${passed?'stamped':''}">${passed?place.token:'一二三'[i]}</span>
             <div>
               <h3>${place.name} <small>${s.title} · ${s.period}</small></h3>
-              <p>${passed?s.quote:current&&book.phase==='board'?'已读访戴。现在唤舟或登舟，出发时可自己掌橹。':current&&book.phase==='verse'?'已读咏雪。比较撒盐和柳絮后，题一句当代拟句。':descriptions[i]}</p>
+              <p>${passed?s.quote:current&&book.phase==='board'?'已读访戴。现在唤舟或登舟，出发时可自己掌橹。':current&&book.phase==='verse'?'已读咏雪。比较撒盐和柳絮后，题一句当代拟句。':book.trail?trails[book.trail].stops[i]:descriptions[i]}</p>
             </div>
           </li>`
         }).join('')}
       </ol>
-      <div${complete?' data-archive-note':''}>${book.echo?memoryNote(book.echo):''}${keepsake(book.reach)}</div>
+      <div${complete?' data-archive-note':''}>${readingNote(book,complete)}${book.echo?memoryNote(book.echo):''}${keepsake(book.reach)}</div>
       ${complete?anthology(book):''}
+      ${complete&&trail?trailSwitch(trail,true):''}
       ${flat?'<p class="guide-support">本次为游览图与文字体验，未进行三维取景。</p>':''}
       ${!book.local?'<p class="guide-support" role="status">暂时无法保存，离开本页会失去本次跟游进度。</p>':''}
       <div class="route-actions">
@@ -180,10 +196,27 @@ export function storyStep(sheet:HTMLDialogElement,book:SnowBell,id:string,answer
   if(top)top.textContent=`第${'一二三'[index]}站 · ${findPin(id)!.name} · 虚构借景`
   if(!answer){
     tale.querySelector('[data-choice="2"]')?.remove()
+    const task=book.trail&&trails[book.trail]
+    if(task){
+      // Guessing the old account remains available, but do not preview its
+      // answers while the player is still deciding whether to go ashore.
+      if(id==='boat'){
+        const h=tale.querySelector('.story-text h3'),answers=tale.querySelector('.choices')
+        if(h&&answers){
+          const more=document.createElement('details')
+          more.className='read-instead'
+          more.innerHTML='<summary>暂不登舟，猜猜书中怎么写</summary>'
+          h.replaceWith(more);more.append(h,answers)
+        }
+      }
+      const words=id==='boat'?task.prompt:id==='bell'?task.bell:task.write
+      tale.querySelector('.story-text .prose')?.insertAdjacentHTML('afterend',
+        `<p class="trail-hint"><b>${task.name}</b>${words}</p>`)
+    }
     if(id==='catkin'&&book.reach){
       const here=reachText[book.reach]
       tale.querySelector('.story-text .prose')?.insertAdjacentHTML('afterend',
-        `<p class="night-link">在听雨桥，你留下的是「${here.tag}」。${here.prompt}</p>`)
+        `<p class="night-link">在听雨桥，你留下的是「${here.tag}」。${task?(book.from?'回想从'+reachText[book.from].tag+'移向这里的一瞬。':''):here.prompt}</p>`)
     }
     if(id!=='bell')return
     if(book.echo)tale.querySelector('.story-text .prose')?.insertAdjacentHTML('afterend',`<p class="night-link">${bellCue(book.echo)}</p>`)

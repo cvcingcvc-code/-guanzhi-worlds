@@ -2047,3 +2047,15 @@ details a svg{width:15px}
   .overture .route-stops p{font-size:13px;line-height:1.32}
   .overture .caption{margin-top:5px}
 }
+
+.trail-switch{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-right:38px;font-size:16px;color:#244139}
+.trail-switch select{border-radius:5px;background:transparent;color:inherit;min-height:44px;padding-inline:11px;font:600 16px/1.4 var(--serif);border:1px solid #ae9060}
+.trail-note{font:500 16px/1.68 var(--serif);padding:8px 0 13px;color:#30483d}
+.trail-note span{display:block}
+.trail-hint,.trail-hint b,.trail-note b{font:600 16px/1.65 var(--serif)}
+.trail-hint{margin-top:9px}
+.trail-hint b,.trail-note b{color:#864329;margin-right:9px}
+@media(max-height:440px){.trail-switch{gap:6px;padding-right:50px;font-size:14px}.trail-switch select{font-size:14px;padding-inline:5px}}
+.read-instead{margin-top:13px;border-top:1px solid #b7996d66}
+.read-instead summary{cursor:pointer;padding:12px 0;font:500 15px/1.55 var(--serif);color:#713b25;min-height:48px}
+.read-instead h3{margin:2px 0 8px}

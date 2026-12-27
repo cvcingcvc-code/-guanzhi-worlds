@@ -84,20 +84,24 @@ function plan(subject:Subject){
   const label=t(a.name,a.en.name),where=a.leaf?t('宁波 · 天一阁读本','Ningbo · Tianyi reader'):t('虚构借景 · '+a.stage.name,'Fictional setting · '+a.stage.name)
   const content=t(a.look,a.en.watch)
   const to=focus?localHref('./?route=family')+'#lens='+focus:track&&!(subject==='history'&&a.stage.pin!=='drum')?localHref('./?route='+track):''
+  const trail=track==='snow-bell'?(subject==='restart'?'step':'distance'):undefined
+  const journey=trail?to+'#trail='+trail:to
   const short=user.time==='short'
   const routeName=focus?t('理书写家信','Begin the letter'):t('进入三站旅程','Begin three stops')
   const shortName=a.leaf?t('去圈读原文','Read the passage'):t('去现场体验','Visit the scene')
-  const go=to&&!short?to:direct(lead)
+  const go=to&&!short?journey:direct(lead)
   const context=focus?(short?t('分家一事据传闻记述，读时留意开头二字。','The account of the family division is hearsay. Look at the first two characters.'):text(reasons.legacy)):''
   const languages=isEn()&&(to||!a.leaf||list.some(r=>!r.item.leaf))?'<p class="note">This guide is in English. The game is in Chinese.</p>':''
   const head=to&&!short?routeName:shortName
+  const angle=trail?(trail==='step'?t('再出发','Setting out again'):t('何为抵达','What counts as arriving?')):''
   const alternative=short?routeName:focus?t('先读原文','Read first'):t('只看这一篇','Only this story')
   return '<div class="cue">'+text(titles[subject])+'</div>'+heading(label)+
     '<p class="where">'+where+' · '+t(a.kind,a.en.kind)+'</p>'+
     '<p class="reply">'+(focus?text(bridge[focus]):text(reasons[subject]))+'</p>'+
+    (angle?'<p class="note">'+t('三站读法 · ','Reading · ')+angle+t('　启程前可换',' · Change before starting')+'</p>':'')+
     (context?'<p class="note">'+context+'</p>':'')+languages+
     '<a class="primary" data-start href="'+go+'">'+head+' →</a>'+
-    (to?'<a class="direct" href="'+(short?to:direct(lead))+'">'+alternative+'</a>':'')+
+    (to?'<a class="direct" href="'+(short?journey:direct(lead))+'">'+alternative+'</a>':'')+
     '<div class="brief"><h3>'+t('现场留心','Look for')+'</h3>'+(short&&focus?'':'<p>'+content+'</p>')+
     '<p>'+text(roleTasks[user.audience])+'</p></div>'+
     references(lead)+

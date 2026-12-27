@@ -1,3 +1,4 @@
+import {trail,origin,fromQuestion,checkReading} from './trail-checks.mjs'
 import {launch,local,diagnostics} from '../../tests/serve.mjs'
 import {fileURLToPath} from 'node:url'
 import {mkdir,writeFile,readFile} from 'node:fs/promises'
@@ -71,9 +72,19 @@ try{
       await page.bringToFront()
     }
     await tap('#lead[data-home]');await wait('.route-page')
+    if(trail)await fromQuestion(page,tap,capture,out)
     assert.doesNotMatch(await page.innerText('.route-page'),/不叩|而返|兴尽|何必见戴/)
     await tap('#sheet[open] [data-do=follow]')
     await wait('[data-do=night-cast]')
+    if(trail){
+      assert.equal((await night()).trail,trail)
+      await checkReading(page,'boat')
+      await hidden('.choices')
+      await tap('.read-instead summary')
+      await wait('.choices [data-choice="0"]')
+      await tap('.read-instead summary')
+      await hidden('.choices')
+    }
     await capture('01-invite')
     await tap('[data-do=night-cast]')
     await phase('sailing');await settle()
@@ -166,6 +177,7 @@ try{
       }
       await tap('#act')
       await wait('#thought')
+      if(trail)await checkReading(page,'read')
       assert.match(await page.innerText('.personal-turn'),new RegExp(names[choice]))
       assert.match(await page.textContent('.night-comparison blockquote'),/吾本乘兴而行，兴尽而返，何必见戴/)
       await page.locator('.night-comparison summary').click()
@@ -214,13 +226,18 @@ try{
     if(process.env.ECHO){
       await tap('[data-do=audition]')
       await wait('#ear[data-view='+(mode==='map'?'paper':'river')+'] [data-hear=far]')
-      await tap('[data-hear=far]')
+      if(trail){
+        await checkReading(page,'ear')
+        await capture('13-start')
+      }
+      await tap(trail?'[data-hear='+origin+']':'[data-hear=far]')
       assert(await page.isDisabled('[data-keep]'))
       await tap('[data-hear=crossing]')
       await capture('13-water')
       await tap('[data-keep]')
       await wait('.echo-saved')
       assert.equal((await night()).reach,'crossing')
+      if(trail)assert.equal((await night()).from,origin)
       assert.equal((await night()).heard,'silent')
       assert(!(await page.isDisabled('[data-choice="1"]')))
       await capture('13-picked')
@@ -242,6 +259,7 @@ try{
       if(process.env.ECHO){
         await wait('.tale .night-link')
         assert.match(await page.textContent('.tale .night-link'),/水上/)
+        if(trail)await checkReading(page,'wind')
         await capture('14-echo')
       }
       await tap('[data-choice="0"]')
@@ -255,6 +273,14 @@ try{
       assert.equal((await night()).works[0].memory.turn,paths.at(-1))
       assert.equal((await night()).works[0].verse,'line21')
       assert.equal(await page.locator('.route-page .passed').count(),3)
+      if(trail){
+        const work=(await night()).works[0]
+        assert.equal(work.trail,trail)
+        if(process.env.ECHO){
+          assert.equal(work.from,origin)
+          await checkReading(page,'end')
+        }
+      }
       await capture('15-finished')
       const expected=(await night()).works[0].memory
       await tap('[data-do=edition]');await wait('#edition img')
@@ -303,6 +329,10 @@ try{
       await wait('#edition img')
       assert((await page.getAttribute('#edition img','alt')).includes(expected.thought))
       await capture('17-previous')
+      if(trail){
+        assert.equal((await night()).trail,undefined)
+        assert.equal((await night()).works[0].trail,trail)
+      }
     }
     console.log('OK night',mode,paths,'separate memory, verified quotation, bridge, resume')
     assert.deepEqual(errors,[])

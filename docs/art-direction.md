@@ -107,3 +107,9 @@
 ## 第 128 轮　把读者的决定留在答案里
 
 同一条交接顾虑的[旧排序](../evidence/walk/128-start-before.jpg)和[新排序](../evidence/walk/128-start.jpg)。取舍在于让「或许」只表示推荐，不替来访者选。改成英文短读后，原来[回到了选题](../evidence/walk/128-lost.jpg)，现在[保留原问题和学生任务](../evidence/walk/128-kept.jpg)，先读原字或进入[家书三站](../evidence/walk/128-begin.jpg)。[桌面](../evidence/walk/128-desk.jpg)借景也随选择保持。截图采用测试语句，无真实用户提问。
+
+## 第 129 轮　带着自己的读法去访戴
+
+同一条水路，原先从两个不同问题进来，[三个动作和标题完全相同](../evidence/walk/129-identical.jpg)。现在可以在[再出发](../evidence/walk/129-step.jpg)和[何为抵达](../evidence/walk/129-distance.jpg)间切换，观察顺序也会换。原问不放在游戏标题上。首稿还[提前露出猜题选项](../evidence/walk/129-spoiler.jpg)，换成[先登舟](../evidence/walk/129-play.jpg)，也可[自己展开](../evidence/walk/129-optional.jpg)。旧入口保持原状。
+
+同样在水上留下钟声，从船边来，玩家在[拉开距离](../evidence/walk/129-echo.jpg)，从桥外来，玩家在[靠近船身](../evidence/walk/129-meaning.jpg)。[对读](../evidence/walk/129-compare.jpg)与[下一步的回望](../evidence/walk/129-resume.jpg)都是当代提问。以上为本轮轻量模式截图。水纹用于比拟诗意，不代表声学测量。

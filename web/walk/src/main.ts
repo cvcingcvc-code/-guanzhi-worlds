@@ -34,9 +34,10 @@ import type {Device,View} from './renderer'
 import type {LocalMeasurement} from './measure'
 import {loadModel} from './assets'
 import {prime} from './context'
+import {isTrail} from './poem-trail'
 import {SnowBell,routeId,journeyKey,type Edition} from './route'
-import {threshold,closeToLight,recordWake,driftwood,thoughts,isThought,isTurn,type Turn} from './night'
-import {inviteNight,chooseNight,compareNight,nightHUD} from './night-ui'
+import {threshold,closeToLight,recordWake,driftwood,isThought,isTurn,type Turn} from './night'
+import {inviteNight,chooseNight,compareNight,nightHUD,ideas} from './night-ui'
 import {routeSheet,resonance,storyStep,previewImprint,heardHere} from './route-ui'
 
 const get=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T
@@ -70,9 +71,18 @@ let routeScreen:PathActivity|undefined
 const pathCodes=new Map<PathMemory,Presenter>()
 const sharedLens=params.get('route')==='family'?new URLSearchParams(location.hash.slice(1)).get('lens'):null
 let givenLens=isLens(sharedLens)?sharedLens:undefined
-if(sharedLens!==null){
+function clearFragment(){
   try{history.replaceState(history.state,'',location.pathname+location.search)}catch{ /* optional in a restricted embed */ }
 }
+if(sharedLens!==null)clearFragment()
+function readTrail(){
+  const hash=new URLSearchParams(location.hash.slice(1))
+  const key=hash.get('trail')
+  if(key===null||params.get('route')!==routeId)return
+  clearFragment()
+  if(hash.size===1&&isTrail(key))return key
+}
+let givenTrail=readTrail()
 let journalEpoch=progress.data.epoch
 const selected=params.get('scene')
 const theme=getTheme(params.get('theme'))
@@ -264,7 +274,7 @@ function panel(name:string,specific=false){
     case 'journey':
       journey.sync();records.sync();family.sync()
       display(name,routeSheet(journey,flat,records,family,{
-        specific,atPier:!trip&&!walker.route.length&&nearPin(walker.land,walker)?.id==='boat'
+        specific,trail:specific?givenTrail:undefined,atPier:!trip&&!walker.route.length&&nearPin(walker.land,walker)?.id==='boat'
       }));break
     case 'album':
       if(camera)leaveFinder()
@@ -310,7 +320,7 @@ function resumeVisit(){
     boardAction();return
   }
   if(note.stage==='read'&&note.turn){
-    display('compare',compareNight(note.turn,note.paper))
+    display('compare',compareNight(note.turn,note.paper,journey.trail))
   }
   needsDraw=true;updateHUD()
 }
@@ -349,7 +359,7 @@ function visitNext(){
       notify({type:'stamp',...details(),id:'boat'})
       if(progress.total('river')===5)notify({type:'complete',...details()})
     }
-    display('compare',compareNight(note.turn,note.paper))
+    display('compare',compareNight(note.turn,note.paper,journey.trail))
   }
   needsDraw=true;updateHUD()
 }
@@ -393,12 +403,12 @@ function listenByBoat(){
   void import('./hearing').then(({soundscape,audition})=>{
     if(!pending.isConnected||!sheet.open||knownDialog!=='listening'||trip!==boat)return
     pending.outerHTML=soundscape
-    studio=audition(sheet,boat,flat?undefined:view,audio,{back,keep(reach,audible){
+    studio=audition(sheet,boat,flat?undefined:view,audio,{back,trail:guided?journey.trail:undefined,keep(reach,audible,from){
       otherTab()
       if(knownDialog!=='listening')return
       if(epoch!==progress.data.epoch||trip!==boat||!atBridge()||
          guided!==inStory('bell')||otherHearing!==revision||
-         (guided&&!journey.listen(audible?'sound':'silent',true,reach))||
+         (guided&&!journey.listen(audible?'sound':'silent',true,reach,from))||
          !progress.keepSound(reach)){
         closeSheet();message('行记已在别处更新，请重新停舟听钟。',3600);return
       }
@@ -678,7 +688,11 @@ function follow(){
   chronicle.pause()
   const resuming=journey.paused||nightElsewhere
   nightElsewhere=false
-  if(!journey.active)journey.start()
+  if(!journey.active){
+    const angle=knownDialog==='journey'?sheet.querySelector<HTMLSelectElement>('#poem-trail')?.value:undefined
+    journey.start(isTrail(angle)?angle:undefined)
+  }
+  givenTrail=undefined
   closeSheet()
   if(journey.night){
     if(walker.land!=='river'){void enter('river');return}
@@ -1369,7 +1383,7 @@ async function act(name:string){
       await enter(walker.land,loading?pendingPin:walker.target,paperOnly);break
     case 'home':await enter(walker.land,undefined,flat,true);persist();break
     case 'confirm':
-      if(knownDialog==='reset'){progress.clear();journey.clear();records.clear();family.clear();void clearCardArchive().catch(()=>{});printEntry=undefined;journalEpoch=progress.data.epoch;await enter('river',undefined,flat,true);message('已回到江南渡口')}
+      if(knownDialog==='reset'){progress.clear();journey.clear();givenTrail=undefined;records.clear();family.clear();void clearCardArchive().catch(()=>{});printEntry=undefined;journalEpoch=progress.data.epoch;await enter('river',undefined,flat,true);message('已回到江南渡口')}
       break
     default:panel(name)
   }
@@ -1420,7 +1434,7 @@ game.addEventListener('click',event=>{
   }
   if(d.ask&&knownDialog==='chat'){display('chat',streetTalk(walker.land,flat,progress,d.ask));return}
   if(isTurn(d.turn)){decideNight(d.turn);return}
-  if(d.thought!==undefined){writeNight(thoughts[Number(d.thought)]||'');return}
+  if(d.thought!==undefined){writeNight(ideas(journey.trail)[Number(d.thought)]||'');return}
   if(loading)return
   if(knownDialog==='themes'){
     if(d.theme&&getTheme(d.theme)){display('themes',themePage(d.theme,progress,false,journey.active));return}
@@ -1486,6 +1500,12 @@ game.addEventListener('click',event=>{
   }else walkTo(item)
 })
 sheet.addEventListener('change',e=>{
+  if(!paused&&e.target instanceof HTMLSelectElement&&e.target.id==='poem-trail'&&knownDialog==='journey'&&isTrail(e.target.value)){
+    givenTrail=e.target.value
+    panel('journey',true)
+    sheet.querySelector<HTMLSelectElement>('#poem-trail')?.focus({preventScroll:true})
+    return
+  }
   if(!paused&&e.target instanceof HTMLSelectElement&&e.target.id==='archive')
     previewImprint(sheet,journey,e.target.selectedIndex)
   if(!paused&&e.target instanceof HTMLSelectElement&&e.target.id==='caption'&&exposure){
@@ -1534,7 +1554,7 @@ function otherTab(){
   if(!reset&&visiblePathChanged&&knownDialog==='records'){pathConflict();return}
   if(!recordChanged&&!reset&&!guideChanged&&(!change||change==='location'))return
   if(reset){
-    lamplight.clear();printEntry=undefined
+    givenTrail=undefined;lamplight.clear();printEntry=undefined
     if(sheet.open&&knownDialog!=='album'&&!(knownDialog==='photo'&&sheet.querySelector('#album-entry')))closeSheet()
     message('另一页已清空行记，留影仍在本机相册中。',3700)
   }else if(knownDialog==='journey'&&(guideChanged||recordChanged)||knownDialog==='journal'&&change==='collection'){
@@ -1643,6 +1663,14 @@ function launch(){
   })
   requestAnimationFrame(loop)
 }
+// Opening another guide link can be a same-document navigation. Consume
+// the fragment without disturbing a game, comparison or draft in progress.
+if(params.get('route')===routeId)window.addEventListener('hashchange',()=>{
+  const next=readTrail()
+  if(!next||knownDialog!=='journey'||!sheet.querySelector('.overture'))return
+  givenTrail=next
+  panel('journey',true)
+})
 const measureChoice=params.get('measure')
 // No instrumentation, object counts or additional download for normal
 // sessions or embeds. Diagnostics are never required to enter the world.

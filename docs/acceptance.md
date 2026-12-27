@@ -194,3 +194,9 @@
 ## 第 128 轮　3、8、11、15、18、33
 
 [离线分项与 UI 记录](../evidence/walk/128-comparison.json)已回归。390×844、360×740、844×390、1280×800 的 [Playwright 真实提交](../web/walk/tests/guide-focus.mjs)均确认换语言、改长短、后退、换主题和持角度进入轻量游境。检查了请求、地址、历史状态和本机两种网页存储均未写入测试问题。另复测 69 个问境画面，390 触控「接班」和 1280 桌面「自由」各从问境游至家书、出笺与重游。英注覆盖导读，场景名、古文和游戏可见中文。实体机、真实对话和译文外审仍缺。
+
+## 第 129 轮　3、8–12、15、18、19
+
+- 进入游戏的[两条旧链接](../evidence/walk/129-original.json)曾指向同一份任务。新读法完成[两组各 13 档轮转](../evidence/walk/129-trails.json)，检查按钮和读法选择的位置、44 像素、中心命中与水平溢出。重复参数、无效片段、同页换链接、另一页暂停、禁存和保留猜读均已测。早期测试发现同一页面只换网址片段时未再清理标记，修正后复测通过。
+- [390 轻量，静候后从船边听到水上](../evidence/walk/129-step-map.json)及[1280 轻量，赏景后从桥外听到水上](../evidence/walk/129-distance-map.json)两次完整路径都从首页自由输入测试句开始。核对不同随想、听位、回看和出笺，隐去随想后检查下载，重开相册核对图片字节。换读法不跳站，不修改已有旅程。三维全线另测，实体机待测。
+- `npm --prefix web run build:walk` 之后运行 `npm --prefix web run trail:walk`。从 web 目录可用 `PLAY=map TRAIL=step ECHO=1 FULL=1 PATHS=wait REFRESH=1 node walk/tests/night.mjs` 复走。替换成 `TRAIL=distance` 测另一条读法，去掉 `PLAY=map` 使用三维环境。
