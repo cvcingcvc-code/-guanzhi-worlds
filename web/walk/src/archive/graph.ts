@@ -21,6 +21,10 @@ function aliasesFor(type:Facet,label:string){
 }
 const weights:Record<Facet,number>={person:8,place:2,object:5,period:1,event:9,theme:6}
 const normal=(value:string)=>value.normalize('NFKC').replaceAll('’',"'").toLowerCase().replace(/[\s·—、,.，。?!！？]/gu,'')
+export function sameLabel(node:Entity,term:string){
+  const q=normal(term)
+  return !!q&&[node.label,...node.aliases].some(alias=>normal(alias)===q)
+}
 const key=(type:Facet,label:string)=>type+'/'+label
 function facetsFor(item:Entry){
   return facets.flatMap(type=>item.nodes[type].map(label=>({type,label})))

@@ -166,3 +166,42 @@ dialog::backdrop{background:#051f1eb3}
   dialog{padding-block:9px}
   .fields{margin:7px 0}
 }
+
+/* Let a visitor change language before opening the first source. */
+.mast .inner{flex-wrap:wrap;row-gap:0}
+.mast #library,.mast #home{min-width:44px;justify-content:center}
+.language-note{font-size:.94rem;color:var(--muted);margin:0 0 10px}
+html:lang(en) h1,html:lang(en) #entry h2,html:lang(en) .pivot span{letter-spacing:0}
+html:lang(en) .layout,html:lang(en) dialog{overflow-wrap:anywhere;hyphens:auto}
+html:lang(en) .pivot{padding:1.4em .6em;max-width:88%;border-radius:50% / 32%}
+html:lang(en) .pivot h2{font-size:clamp(1.14rem,1.82vw,1.62rem);line-height:1.24}
+html:lang(en) .node strong{font-size:clamp(1rem,1.4vw,1.22rem)}
+html:lang(en) .rows button span,html:lang(en) #results button span{min-width:0}
+html:lang(en) .node small{flex-wrap:wrap;justify-content:center}
+html:lang(en) .stamp,html:lang(en) .arrow,html:lang(en) .action svg,html:lang(en) #quick svg{flex:none}
+html:lang(en) .language-note+.action a{text-align:center;line-height:1.35}
+html:lang(en) .action .primary{min-width:0}
+html:lang(en) #graph :is(button,h2){min-width:0}
+html:lang(en) #entry .subject{gap:12px}
+html:lang(en) .edge-title h3{font-size:1.39rem}
+html:lang(en) .chips button{max-width:100%}
+html:lang(en) .record cite,html:lang(en) .record blockquote{hyphens:none}
+@media(max-width:650px){
+  html:lang(en) h1{font-size:1.51rem}
+  html:lang(en) .top{position:relative;padding-right:48px;min-height:48px}
+  html:lang(en) #search{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+  html:lang(en) #graph{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto repeat(3,1fr);padding:18px 9px 9px;min-height:0}
+  html:lang(en) .pivot{grid-area:1/1/2/-1;display:block;min-height:0;min-width:78%;max-width:94%;padding:9px 10px 12px;border-radius:5px;margin-bottom:14px;position:relative}
+  html:lang(en) .pivot h2{font-size:1.16rem;margin:3px 3px 0}
+  html:lang(en) .pivot .diamond,html:lang(en) .twigs{display:none}
+  html:lang(en) #graph:before{content:"";z-index:-1;position:absolute;left:50%;top:42px;bottom:36px;width:1px;background:#cbb07ad9}
+  html:lang(en) .node{width:100%;margin:2px 0;padding:9px 6px;min-height:68px}
+  html:lang(en) .node:nth-of-type(odd){padding-right:14px}
+  html:lang(en) .node:nth-of-type(even){padding-left:14px}
+  html:lang(en) .node:nth-of-type(even):before{left:-5px}
+  html:lang(en) .node:nth-of-type(odd):before{display:none}
+  html:lang(en) .node[aria-pressed=true]{z-index:1}
+  html:lang(en) .node small{font-size:.83rem}
+  html:lang(en) #quick > *{line-height:1.32;text-align:center;min-width:0;padding:8px 2px;gap:5px}
+  html:lang(en) .fields{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+}

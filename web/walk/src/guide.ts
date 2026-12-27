@@ -74,7 +74,7 @@ function references(r:Recommendation){
     '<blockquote lang="zh">'+a.source.quote+'</blockquote><p lang="zh">'+a.source.title+' · '+a.source.edition+'</p>'+
     '<p class="note">'+t(a.limit,'The Chinese passage is the source. The English notes are modern interpretations awaiting review.')+'</p>'+
     '<a href="'+a.source.links[0]+'" target="_blank" rel="noopener noreferrer">'+t('核对原文','Check the text')+' ↗</a>'+
-    '<a href="./graph.html?entry='+a.id+(isEn()?'&amp;lang=en':'')+'">'+t('看关系','Explore links')+' →</a></details>'
+    '<a href="./graph.html?entry='+a.id+(isEn()?'&amp;lang=en':'')+(map?'&amp;mode=map':'')+'">'+t('看关系','Explore links')+' →</a></details>'
 }
 function direct(r:Recommendation){
   return r.item.leaf?'./library.html?leaf='+r.item.leaf+(isEn()?'&amp;lang=en':''):localHref('./?story='+r.item.id)
