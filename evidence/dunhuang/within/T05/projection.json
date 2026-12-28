@@ -1,0 +1,77 @@
+{
+  "shot": "revel",
+  "project_sha256": "8ef3352219273864c395f7df627f299c12180a1294064140574a8560d2895549",
+  "frames": 288,
+  "camera": "乐舞 · 近看反弹",
+  "note": "normalised lower-left origin, triangle occlusion excluded",
+  "projections": {
+    "face": {
+      "min_frame_margin": 0.23119,
+      "at": 123,
+      "clipped": [],
+      "peak_centre_speed_px_per_frame_1080": 3.961
+    },
+    "eyes": {
+      "min_frame_margin": 0.30345,
+      "at": 110,
+      "clipped": [],
+      "peak_centre_speed_px_per_frame_1080": 4.746
+    },
+    "crown": {
+      "min_frame_margin": 0.20213,
+      "at": 122,
+      "clipped": [],
+      "peak_centre_speed_px_per_frame_1080": 6.029
+    },
+    "lute": {
+      "min_frame_margin": 0.15509,
+      "at": 121,
+      "clipped": [],
+      "peak_centre_speed_px_per_frame_1080": 14.665
+    },
+    "ribbon": {
+      "min_frame_margin": -0.27367,
+      "at": 128,
+      "clipped": [
+        [
+          107,
+          143
+        ]
+      ],
+      "peak_centre_speed_px_per_frame_1080": 19.923
+    },
+    "hands": {
+      "min_frame_margin": 0.20668,
+      "at": 176,
+      "clipped": [],
+      "peak_centre_speed_px_per_frame_1080": 10.112
+    },
+    "ankle_L": {
+      "min_frame_margin": -0.30681,
+      "at": 127,
+      "clipped": [
+        [
+          101,
+          144
+        ]
+      ],
+      "peak_centre_speed_px_per_frame_1080": 26.533
+    },
+    "ankle_R": {
+      "min_frame_margin": -0.33913,
+      "at": 124,
+      "clipped": [
+        [
+          98,
+          143
+        ]
+      ],
+      "peak_centre_speed_px_per_frame_1080": 26.071
+    }
+  },
+  "max_bone_origin_error_mm": 0.000959,
+  "support_z_mm": [
+    -0.00036,
+    0.00024
+  ]
+}

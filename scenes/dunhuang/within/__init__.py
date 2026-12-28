@@ -1,7 +1,7 @@
 """Inside the mural. The camera and foreground exist in the same space as the distant gallery."""
 from math import sin,cos,pi
 from ..stage import V,Mesh,group,camera,track
-from . import court,pool,horizon,birds,blossom,cranes
+from . import court,pool,horizon,birds,blossom,cranes,music
 from .colour import setup,Palette,X,Y,Z,TWO,path,ease
 
 
@@ -17,18 +17,27 @@ def across(sc,g):
 
 def build(sc,shot,*,preview=False):
     setup(sc)
-    sc.frame_end=144 if shot=='bloom' else 216
+    sc.frame_end={'bloom':144,'revel':288,'procession':168}.get(shot,216)
     m=Palette(preview)
     g=group('莲池 · 微风')
     horizon.build(sc,m)
     pool.pool(sc,m,g)
-    pool.platform(m,g)
+    pool.platform(m,g,decor=shot!='bloom')
     pool.flowers(sc,g,m)
     birds.swim(sc,m,shot)
     court.court(m,preview)
     if shot=='bloom':
         blossom.bloom(sc,m)
         blossom.close(sc,g)
+    elif shot=='revel':
+        music.place(sc,m,preview)
+        music.solo(sc,g)
     else:
-        cranes.pass_over(sc,m)
-        across(sc,g)
+        from . import procession
+        music.place(sc,m,preview)
+        procession.across(sc,m)
+        if shot=='procession':
+            procession.along(sc,g)
+        else:
+            cranes.pass_over(sc,m)
+            across(sc,g)

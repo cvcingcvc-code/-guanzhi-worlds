@@ -164,7 +164,22 @@ def flowers(sc,g,m):
                  rng.uniform(.164,.432),angle,sc,near=i<7,moving=j==0 and i<5)
 
 
-def causeway(k,m,a,b,width=2.,rise=.54):
+def finial(k,m,p):
+    k.turn(p,[(.041,0),(.057,.014),(.057,.033),(.036,.05),(.048,.068),
+              (.02,.093),(.009,.118)],m['brown'],8)
+    k.rod(p+Z*.013,p+Z*.023,.058,m['gold'],8)
+    for i in range(6):
+        rad=V((cos(i*TWO/6),sin(i*TWO/6),0))
+        side=Z.cross(rad)
+        a=p+rad*.031+Z*.041
+        b=p+rad*.054+Z*.072
+        c=p+rad*.016+Z*.118
+        k.strip([[a-.004*side,a+.004*side],[b-.025*side,b+.025*side],
+                 [c-.002*side,c+.002*side]],m['plaster' if i%2 else 'gold'])
+    k.ball(p+Z*.127,.018,m['sun'],7,4)
+
+
+def causeway(k,m,a,b,width=2.,rise=.54,decor=False):
     a,b=V(a),V(b)
     unit=(b-a).normalized()
     side=V((unit.y,-unit.x,0.)).normalized()
@@ -183,18 +198,26 @@ def causeway(k,m,a,b,width=2.,rise=.54):
                 k.rod(pt(t,x,-.174),pt(t,x,-2.94),.092,m['dark'],7)
             for h,rad,col in ((-.31,.039,'dark'),(-.163,.029,'gold'),(.04,.084,'ink'),
                               (.09,.067,'amber'),(.41,.047,'red'),(.668,.068,'wine'),(.718,.036,'gold')):
+                if decor and h>.2:
+                    h*=.846
+                    rad*=.766
                 k.rod(pt(t,x,h),pt(q,x,h),rad,m[col],6)
-            k.rod(pt(t,x,.07),pt(t,x,.78),.058,m['wine'],6)
-            k.ball(pt(t,x,.838),(.086,.087,.122),m['ivory'],8,4)
+            if decor:
+                k.rod(pt(t,x,.07),pt(t,x,.634),.044,m['wine'],7)
+                k.rod(pt(t,x-.034,.1),pt(t,x-.034,.624),.013,m['earth'],5)
+                finial(k,m,pt(t,x,.629))
+            else:
+                k.rod(pt(t,x,.07),pt(t,x,.78),.058,m['wine'],6)
+                k.ball(pt(t,x,.838),(.086,.087,.122),m['ivory'],8,4)
 
 
-def platform(m,g):
+def platform(m,g,decor=False):
     k=Mesh()
     terrace(k,m,(0.,2.29,1.25),4.54,3.175,1.344,above='plaster')
     for sign in (-1.,1.):
-        causeway(k,m,(sign*4.5,2.11,1.25),(sign*10.76,.08,.87),1.689)
-        causeway(k,m,(sign*4.52,4.64,1.25),(sign*8.96,7.48,1.5),1.86)
-        causeway(k,m,(sign*11.69,6.31,1.5),(sign*13.04,1.79,.873),2.012,.19)
+        causeway(k,m,(sign*4.5,2.11,1.25),(sign*10.76,.08,.87),1.689,decor=decor)
+        causeway(k,m,(sign*4.52,4.64,1.25),(sign*8.96,7.48,1.5),1.86,decor=decor)
+        causeway(k,m,(sign*11.69,6.31,1.5),(sign*13.04,1.79,.873),2.012,.19,decor)
         fence(k,m,(sign*4.58,-.93,1.25),(sign*4.58,1.29,1.25),.61)
         fence(k,m,(sign*4.58,-.93,1.25),(sign*1.64,-.93,1.25),.61)
         for j in range(4):

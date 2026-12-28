@@ -31,7 +31,7 @@ def fan(k,m,s):
         t=(j+.39)/11.
         q=span(t*.945,.57)
         d=V((-.259+.086*t,s*(.037+.135*t),-.098))
-        leaf(k,q,d,V((.025,t*0+s*.061,0)),.013*s,m['white'],m['brown'],None,m['rose'])
+        leaf(k,q,d,V((.025,s*.061,0)),.013*s,m['white'],m['brown'],None,m['rose'])
     path(k,[r[-2]+Z*.004 for r in rows],.0046,m['gold'],.881,3)
 
 
@@ -109,14 +109,14 @@ def pass_over(sc,m):
         root.scale=(1.25-.114*j,)*3
         for f in frames(sc,2):
             t=(f-1.)/24
-            delay=t-.839*j
+            delay=t-(0.,1.367,2.132)[j]
             u=(delay-2.5)*.697
             flap=1.173*j+6.34*t+.448*sin(1.512*t+j)
             glide=1.-.814*ease((cos(1.349*delay+.637*j)-.366)/.586)
             bank=.22*cos(.84*delay)-.15+.096*j
             x=-17.77+4.91*delay-.28*j
-            y=-9.62+1.142*delay+1.525*sin(u)+j*2.059
-            z=5.971+.721*delay+.89*cos(.85*delay)-.074*cos(flap)*glide-.559*j
+            y=-15.24+1.142*delay+1.525*sin(u)+j*3.855
+            z=4.893+.857*delay+.885*sin(.63*delay)+.53*j-.101*cos(flap)*glide
             root.location=(x,y,z)
             root.rotation_euler=(bank,-.136+.046*sin(flap)*glide+.047*sin(.4*t),
                                  .223+.193*cos(u))

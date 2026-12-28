@@ -182,3 +182,35 @@ python scripts/dunhuang_review.py build/dunhuang/motion/B05 build/dunhuang/inspe
 ```
 
 B04 4.308–14.81 秒，峰值 594.6 MiB。B05 加密水面，调抬镜曲线，同尺寸同样本对角度复看，5.238–15.619 秒，峰值 700.2 MiB。两次新建时角度、周边荷叶和池面网格稍有差异。B05 连拍[原始回执](../../evidence/dunhuang/within/B05/motion/frames.jsonl)与[解码记录](../../evidence/dunhuang/within/B05/motion/inspection.json)来自原件，入库前对比字节。144 帧原生画幅尚未拍完。
+
+## 桥与水台 · M06、P01–05、T01–05
+
+以下均在本分支的云端根目录运行。M06 为 pond，其余 P 是 procession、T 是 revel。全套试拍的[基线与模块索引](../../evidence/dunhuang/within/sources-stage.json)和[源快照](../../evidence/dunhuang/within/sources-stage.zip)按开拍前复制时间追溯当时提交，记录工作树里实际的 within 文件。按文件名取索引中的摘要，压缩包内同名 `.txt` 是原字节。M01 另有入口脚本。索引未包含每次同步修改的外部模块，例如 T02 失败时的角色临时文件。可复建的正式舞者为 `7bef555`，T05 与 P05 组景在首次含本段的提交中。T05 之后 players.py 的面部加笔仅在 procession 启用。试拍回执的原件摘要在每个目录的 run.json，完整帧序和耗时在 frames.jsonl。
+
+```sh
+python scripts/dunhuang.py "$shot" "build/dunhuang/within/$take/$shot" --save $detail --width "$width" --samples 4 --bounces 1 --threads 1 --frames "$frames"
+```
+
+|镜 |焦距 mm|宽|帧序|单帧秒|峰值 MiB|
+|---|---:|---:|---|---:|---:|
+|M06|23.9|768|108,72,48,1,145,216|7.677–15.134|777.9|
+|T01|43|672|177,1,53,105,245,288|6.160–18.553|735.0|
+|T02|43|672|同上|4.030–9.272|752.6|
+|T03|41|672|177,1,53,105,245,288,157,196|4.698–11.178|753.7|
+|T04|41|672|177,1,128,157,53,196,245,288|3.543–5.042|762.2|
+|T05|41|672|1,53,128,157,177,196,245,288|3.492–11.841|878.7|
+|P01|38|672|1,84,168,43,125,148|8.838–10.401|792.3|
+|P02|38|672|同上|3.877–7.890|795.5|
+|P03|38|672|1,84,168,43,125,148,107|3.909–8.268|802.8|
+|P04|38|672|同上|6.530–16.636|799.7|
+|P05|38|672|1,84,168,43,125,148,107,158|3.951–11.130|913.4|
+
+T05 与 P05 省略 detail，其余取 `--preview`。每张 16:9，CPU Cycles，固定 407 种子，不作线条降噪。随后从同一工程拍连续 24 帧，T05 为 151:174，P05 为 112:135。motion 子目录留[舞](../../evidence/dunhuang/within/T05/motion/)与[桥](../../evidence/dunhuang/within/P05/motion/)的原始记录、解码摘要、样片及帧表。
+
+```sh
+python scripts/dunhuang.py "$shot" "build/dunhuang/motion/$take" --blend "showcase/dunhuang/projects/$shot.blend" --frames "$range" --width 448 --samples 4 --bounces 1 --threads 1 --film
+python scripts/dunhuang_review.py "build/dunhuang/motion/$take" "build/dunhuang/inspect/$take-new" --project "showcase/dunhuang/projects/$shot.blend" --proof 448 --thumbs 24
+python -m scenes.dunhuang.within.check "showcase/dunhuang/projects/$shot.blend" "$take-new"
+```
+
+复开 `--record` 再检 T05 和 P05，各核 9 帧，无外部依赖。两支连续试片中位 3.723 和 3.091 秒。原生整段仍排在云端 S06 实例后。

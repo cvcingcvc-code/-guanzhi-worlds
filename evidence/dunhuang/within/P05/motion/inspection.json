@@ -1,0 +1,80 @@
+{
+  "bounces": 1,
+  "cost_s": [
+    2.672,
+    3.091,
+    7.764
+  ],
+  "first": 112,
+  "fps": 24,
+  "frames": 24,
+  "largest_changes": [
+    {
+      "change": 25.87792,
+      "frame": 120,
+      "luma": 109.916,
+      "p01": 40.635,
+      "p99": 228.931
+    },
+    {
+      "change": 25.86271,
+      "frame": 119,
+      "luma": 110.426,
+      "p01": 41.097,
+      "p99": 229.227
+    },
+    {
+      "change": 25.75139,
+      "frame": 129,
+      "luma": 109.686,
+      "p01": 36.559,
+      "p99": 227.722
+    },
+    {
+      "change": 25.74065,
+      "frame": 130,
+      "luma": 109.486,
+      "p01": 37.066,
+      "p99": 228.65
+    },
+    {
+      "change": 25.66986,
+      "frame": 118,
+      "luma": 110.822,
+      "p01": 41.097,
+      "p99": 229.44
+    },
+    {
+      "change": 25.6587,
+      "frame": 128,
+      "luma": 109.719,
+      "p01": 36.066,
+      "p99": 228.65
+    }
+  ],
+  "largest_step_m": 0.037041,
+  "last": 135,
+  "master": "4f3d556ec76ec6de370b09c286e435b7691969220730d66b520c6e7dddeac686",
+  "mean_luma_bounds": [
+    109.486,
+    111.34
+  ],
+  "peak_mib": 817.0,
+  "render_s": 79.878,
+  "samples": 4,
+  "seconds": 1.0,
+  "shot": "procession",
+  "size": [
+    448,
+    252
+  ],
+  "unique": 24,
+  "video": {
+    "avg_frame_rate": "24/1",
+    "codec_name": "h264",
+    "height": 252,
+    "nb_read_frames": "24",
+    "sha256": "db2d71f36be5c45cc52c43c04b1a0af046b07529f2691bbf01df20a2e2cbffcc",
+    "width": 448
+  }
+}
