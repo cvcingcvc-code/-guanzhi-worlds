@@ -30,3 +30,17 @@ done
 python scripts/dunhuang.py clay-b4 build/dunhuang/D04-track --blend build/dunhuang/D04/clay-b4.blend --width 448 --samples 3 --frames 85:132
 ffmpeg -framerate 24 -start_number 85 -i build/dunhuang/D04-track/clay-b4-%04d.png -frames:v 48 -c:v libx264 -crf 14 -pix_fmt yuv420p -movflags +faststart build/dunhuang/D04-track/rail.mp4
 ```
+
+### D06 · 单间起版
+
+组内 D06b，源码以首次包含 `joinery.py` 的本分支提交为准。各场单独保存复开，800 × 450，5 样，2 反弹，3 线程，第 1 帧。joinery 11.288 秒 / 787.8 MiB，bay 19.935 秒 / 779.1 MiB，bay-near 19.588 秒 / 793.6 MiB。[回执与原图](../../evidence/dunhuang/D06/)。先前仅保存失败的签名测试不计帧。
+
+```sh
+for shot in joinery bay bay-near; do
+  python scripts/dunhuang.py "$shot" "build/dunhuang/D06b/$shot" --save --width 800 --samples 5 --threads 3
+done
+```
+
+### 日沙与归夜
+
+详见[逐版](LANDSCAPE.md)。S06 在 `build/dunhuang/dailies/S06-motion` 以 448 × 252、3 样、2 反弹、平衡去噪实拍 97–120。N04 已试 1 / 60 / 130 / 216。A0 在同一 S06 工程上先试 108 帧，随后在原生 1920 × 1080、6 样、2 反弹、平衡去噪目录先拍 1、216、97–104，用原参数复核 108，再决定是否续拍，不重算已核帧。

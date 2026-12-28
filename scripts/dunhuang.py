@@ -28,7 +28,7 @@ def signature(sc):
     cam = sc.camera
     return dict(name=sc.name, shot=sc["dh_shot"], objects=len(sc.objects),
                 camera=cam.name, lens=cam.data.lens, frames=[sc.frame_start, sc.frame_end],
-                fps=sc.render.fps, engine=sc.render.engine, materials=len(bpy.data.materials),
+                fps=sc.render.fps, engine=sc.render.engine, materials=sum(m.users > 0 for m in bpy.data.materials),
                 actions=len(bpy.data.actions), meshes=len(bpy.data.meshes),
                 vertices=sum(len(m.vertices) for m in bpy.data.meshes),
                 textures=len([i for i in bpy.data.images if i.packed_file]),
@@ -50,6 +50,16 @@ def create(shot, preview=False):
     sc = stage.fresh(shot, 1 if shot == "probe" else 216)
     if shot == "probe":
         stage.probe(sc)
+    elif shot in ('dunes', 'oasis', 'night'):
+        from scenes.dunhuang import landscape
+        landscape.build(sc, shot, preview=preview)
+    elif shot=='flight':
+        from scenes.dunhuang import flight
+        sc.frame_end = 288
+        flight.build(sc, shot, preview=preview)
+    elif shot in ('joinery','cliff','eaves') or shot.startswith('bay'):
+        from scenes.dunhuang import tower
+        tower.build(sc, shot, preview=preview)
     else:
         from scenes.dunhuang import clay
         clay.build(sc, shot)
@@ -152,6 +162,8 @@ def main():
     ap.add_argument('--samples', default=4, type=int)
     ap.add_argument('--bounces', default=2, type=int)
     ap.add_argument('--threads', default=4, type=int)
+    ap.add_argument('--film', action='store_true',
+                    help='Balanced CPU denoising and fast prefilter for motion')
     args = ap.parse_args()
     if bpy.app.version != (4, 5, 17):
         ap.error("Use the project's bpy 4.5.17 environment")
@@ -178,12 +190,17 @@ def main():
         sc = reopen(path)
         assert signature(sc) == sig, "Reopened scene has changed"
     configure(sc, args.width, args.samples, args.bounces, args.threads)
+    if args.film:
+        sc.cycles.denoising_prefilter = 'FAST'
+        sc.cycles.denoising_quality = 'BALANCED'
     meta = dict(**signature(sc), build=bpy.app.build_hash.decode(), blender=bpy.app.version_string,
                 width=args.width, height=sc.render.resolution_y, samples=args.samples, bounces=args.bounces,
                 seed=sc.cycles.seed, colour=[sc.view_settings.view_transform, sc.view_settings.look,
                                             sc.view_settings.exposure],
                 blend_sha256=sha(path) if path else None, threads=args.threads,
                 denoiser=sc.cycles.denoiser)
+    if args.film:
+        meta.update(prefilter=sc.cycles.denoising_prefilter, quality=sc.cycles.denoising_quality)
     print('Prepared', json.dumps(meta, ensure_ascii=False), round(time.monotonic()-start, 2), 's')
     output(out, sc, seq, meta)
 

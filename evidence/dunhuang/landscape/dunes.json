@@ -1,0 +1,562 @@
+[
+  {
+    "name": "敦煌 · dunes",
+    "shot": "dunes",
+    "objects": 10,
+    "camera": "DH_dunes",
+    "lens": 40.0,
+    "frames": [
+      1,
+      216
+    ],
+    "fps": 24,
+    "engine": "CYCLES",
+    "materials": 3,
+    "actions": 1,
+    "meshes": 8,
+    "vertices": 440352,
+    "textures": 1,
+    "armatures": 0,
+    "source": "c7b0f11b9a466e834c872ffc238f76f7cc6ce2d3a194101f53eda4a512308ec6",
+    "width": 640,
+    "samples": 4,
+    "preview": 1,
+    "threads": 2,
+    "bounces": 2,
+    "seed": 407,
+    "exposure": 0.0,
+    "version": "S01",
+    "samples_read": [
+      {
+        "frame": 1,
+        "file": "dunes-0001.png",
+        "sha256": "caa77a6968ead520c41a0c0cfb78f377e54c96dd65cf0f7a32dbae69acbf8c82",
+        "rgb": "2b29e242a697057309be5d12927407d57451704ed6ef79778de91315b8b935de",
+        "seconds": 5.601,
+        "peak_mib": 777.1,
+        "camera": "DH_dunes",
+        "eye": [
+          -3.549999952316284,
+          -12.25,
+          1.2890000343322754
+        ],
+        "euler": [
+          1.6269891262054443,
+          4.340638515287765e-09,
+          -0.17551656067371368
+        ],
+        "focus": 33.66960906982422,
+        "lens": 40.0,
+        "evidence": "S01-dunes-0001.png"
+      },
+      {
+        "frame": 108,
+        "file": "dunes-0108.png",
+        "sha256": "e1e7e1794337f779e956b0967fe3f795d1b82955ffee3fb47d7adb0ee5a09fe6",
+        "rgb": "c007f418bb564648cb7ad3e2ffd8897a4f3ac78fdbe3061b04e42a0f59a4eb87",
+        "seconds": 4.647,
+        "peak_mib": 791.5,
+        "camera": "DH_dunes",
+        "eye": [
+          -1.7185581922531128,
+          -9.970651626586914,
+          2.9423837661743164
+        ],
+        "euler": [
+          1.5935336351394653,
+          9.621651919644592e-09,
+          -0.052348289638757706
+        ],
+        "focus": 30.870908737182617,
+        "lens": 40.0
+      },
+      {
+        "frame": 216,
+        "file": "dunes-0216.png",
+        "sha256": "bc35e4d893f98a7ee4d86aab483420e4b11515cdf6aa3f066c45c052a93c87f9",
+        "rgb": "8e70d7847515ff5a51931a8f03bc055538a26d7d87b29cf18102e018f9fafe05",
+        "seconds": 3.773,
+        "peak_mib": 795.2,
+        "camera": "DH_dunes",
+        "eye": [
+          0.12999999523162842,
+          -7.670000076293945,
+          4.61899995803833
+        ],
+        "euler": [
+          1.55320405960083,
+          -1.0308695230776266e-08,
+          0.09369402378797531
+        ],
+        "focus": 28.650075912475586,
+        "lens": 40.0
+      }
+    ]
+  },
+  {
+    "name": "敦煌 · dunes",
+    "shot": "dunes",
+    "objects": 111,
+    "camera": "DH_dunes",
+    "lens": 40.0,
+    "frames": [
+      1,
+      216
+    ],
+    "fps": 24,
+    "engine": "CYCLES",
+    "materials": 19,
+    "actions": 102,
+    "meshes": 109,
+    "vertices": 474970,
+    "textures": 1,
+    "armatures": 0,
+    "source": "3f75f3dd5b1db6ed63430ae509420848e899d78effcb580de4bf3d1c0e192951",
+    "width": 640,
+    "samples": 4,
+    "preview": 1,
+    "threads": 2,
+    "bounces": 2,
+    "seed": 407,
+    "exposure": 0.0,
+    "version": "S02",
+    "samples_read": [
+      {
+        "frame": 1,
+        "file": "dunes-0001.png",
+        "sha256": "4f2f8fdba730b8a2e3b11cea9850b066bac6362628bf3f2aa71b62a218cd90fc",
+        "rgb": "184fd71a6e1d582711a86d4acca727e5f0b5db68220c2bc338ca4c27b23dd6ff",
+        "seconds": 9.724,
+        "peak_mib": 844.9,
+        "camera": "DH_dunes",
+        "eye": [
+          -3.549999952316284,
+          -12.25,
+          1.2890000343322754
+        ],
+        "euler": [
+          1.6269891262054443,
+          4.340638515287765e-09,
+          -0.17551656067371368
+        ],
+        "focus": 33.66960906982422,
+        "lens": 40.0,
+        "evidence": "S02-dunes-0001.png"
+      },
+      {
+        "frame": 108,
+        "file": "dunes-0108.png",
+        "sha256": "3ea84da374c1f8161dfe3390f850df2332556ab252064b53bca9300f7358cc4b",
+        "rgb": "e0d13a5e7f2f90e832c11c019f54a8096eba2a9a9e151961ebefd40928fa8805",
+        "seconds": 9.613,
+        "peak_mib": 858.7,
+        "camera": "DH_dunes",
+        "eye": [
+          -1.7185581922531128,
+          -9.970651626586914,
+          2.9423837661743164
+        ],
+        "euler": [
+          1.5935336351394653,
+          9.621651919644592e-09,
+          -0.052348289638757706
+        ],
+        "focus": 30.870908737182617,
+        "lens": 40.0
+      },
+      {
+        "frame": 216,
+        "file": "dunes-0216.png",
+        "sha256": "5ef1edb13447d3e0ec6a42b49cdd281d72ad46dd618e43bc80d9c1f6596c238e",
+        "rgb": "c49dd02400be6013cd54ccb9a15b708d7cd2220a3e5c998d6a886bdedb135968",
+        "seconds": 9.217,
+        "peak_mib": 859.6,
+        "camera": "DH_dunes",
+        "eye": [
+          0.12999999523162842,
+          -7.670000076293945,
+          4.61899995803833
+        ],
+        "euler": [
+          1.55320405960083,
+          -1.0308695230776266e-08,
+          0.09369402378797531
+        ],
+        "focus": 28.650075912475586,
+        "lens": 40.0
+      }
+    ]
+  },
+  {
+    "name": "敦煌 · dunes",
+    "shot": "dunes",
+    "objects": 111,
+    "camera": "DH_dunes",
+    "lens": 40.0,
+    "frames": [
+      1,
+      216
+    ],
+    "fps": 24,
+    "engine": "CYCLES",
+    "materials": 19,
+    "actions": 102,
+    "meshes": 109,
+    "vertices": 474970,
+    "textures": 1,
+    "armatures": 0,
+    "source": "5df0c7166def438ff97fb4f980d04003118b00ba3162325501e3ed8ba8cdb00a",
+    "width": 640,
+    "samples": 4,
+    "preview": 1,
+    "threads": 2,
+    "bounces": 2,
+    "seed": 407,
+    "exposure": 0.0,
+    "version": "S03",
+    "samples_read": [
+      {
+        "frame": 1,
+        "file": "dunes-0001.png",
+        "sha256": "e4585941880e71117c976bf509a9788f04f310f33978ef0d7aea8d608d63db63",
+        "rgb": "bca1a4974aa1b0b4a3bb3ea044fb531f7d53512dd426b19dfc6f8f9f9e2eee5c",
+        "seconds": 7.177,
+        "peak_mib": 846.8,
+        "camera": "DH_dunes",
+        "eye": [
+          -3.549999952316284,
+          -12.25,
+          1.2890000343322754
+        ],
+        "euler": [
+          1.6269891262054443,
+          4.340638515287765e-09,
+          -0.17551656067371368
+        ],
+        "focus": 33.66960906982422,
+        "lens": 40.0,
+        "evidence": "S03-dunes-0001.png"
+      },
+      {
+        "frame": 2,
+        "file": "dunes-0002.png",
+        "sha256": "2932dfff04cb79a183bc293322c9d83099ba7256f181034cd827cb4fe41dd45f",
+        "rgb": "77a8aa70a8777ae3c19be70d477eddc4f96a105f4a6be07022d91d9db83e3351",
+        "seconds": 7.145,
+        "peak_mib": 861.0,
+        "camera": "DH_dunes",
+        "eye": [
+          -3.5415101051330566,
+          -12.239434242248535,
+          1.2892154455184937
+        ],
+        "euler": [
+          1.6270108222961426,
+          4.340638515287765e-09,
+          -0.17499281466007233
+        ],
+        "focus": 33.655792236328125,
+        "lens": 40.0
+      }
+    ]
+  },
+  {
+    "name": "敦煌 · dunes",
+    "shot": "dunes",
+    "objects": 112,
+    "camera": "DH_dunes",
+    "lens": 40.0,
+    "frames": [
+      1,
+      216
+    ],
+    "fps": 24,
+    "engine": "CYCLES",
+    "materials": 19,
+    "actions": 102,
+    "meshes": 109,
+    "vertices": 474970,
+    "textures": 1,
+    "armatures": 0,
+    "source": "b013cc745be14b4866de877d7177e1c9b13856d25d490a02a2d79e22c21ebef6",
+    "width": 640,
+    "samples": 4,
+    "preview": 1,
+    "threads": 2,
+    "bounces": 2,
+    "seed": 407,
+    "exposure": 0.0,
+    "version": "S04",
+    "samples_read": [
+      {
+        "frame": 1,
+        "file": "dunes-0001.png",
+        "sha256": "b8764cd46df3053aee8c7971915bd7d0ac0fefa360907845936263cf4763f01e",
+        "rgb": "53c4f60fad6eaf3876b139de952fb0c30d96bb34282b4d812747ced9ea63236f",
+        "seconds": 5.62,
+        "peak_mib": 846.5,
+        "camera": "DH_dunes",
+        "eye": [
+          -3.509999990463257,
+          -12.3100004196167,
+          1.4119999408721924
+        ],
+        "euler": [
+          1.5787622928619385,
+          -1.3480105920393726e-08,
+          -0.16964438557624817
+        ],
+        "focus": 33.64401626586914,
+        "lens": 40.0,
+        "evidence": "S04-dunes-0001.png"
+      },
+      {
+        "frame": 108,
+        "file": "dunes-0108.png",
+        "sha256": "d90f7d93438fab360bcda3909737d9c6e1d591f366c9b9a56838f8748bc85645",
+        "rgb": "85ba6b8f03133f339178645da2bc3990f743f4b5e0b371f1e947a92c24ccc6d5",
+        "seconds": 5.644,
+        "peak_mib": 859.8,
+        "camera": "DH_dunes",
+        "eye": [
+          -2.519627809524536,
+          -11.085721015930176,
+          2.99338960647583
+        ],
+        "euler": [
+          1.5683531761169434,
+          -2.136970156385587e-09,
+          -0.03151655197143555
+        ],
+        "focus": 31.951684951782227,
+        "lens": 40.0
+      },
+      {
+        "frame": 216,
+        "file": "dunes-0216.png",
+        "sha256": "f19ba9b350b31d26137168bf8e76c720aaab195bd6ac5072db57df4cb065dd65",
+        "rgb": "c5f4b7d0b061cf6dd4ccc9562fc91b428c6560c0850dad0ac20ef7a599f6991c",
+        "seconds": 5.877,
+        "peak_mib": 860.5,
+        "camera": "DH_dunes",
+        "eye": [
+          -1.5199999809265137,
+          -9.850000381469727,
+          4.5970001220703125
+        ],
+        "euler": [
+          1.5569242238998413,
+          2.6203337277763694e-09,
+          0.1202637329697609
+        ],
+        "focus": 30.926334381103516,
+        "lens": 40.0
+      }
+    ]
+  },
+  {
+    "name": "敦煌 · dunes",
+    "shot": "dunes",
+    "objects": 126,
+    "camera": "DH_dunes",
+    "lens": 40.0,
+    "frames": [
+      1,
+      216
+    ],
+    "fps": 24,
+    "engine": "CYCLES",
+    "materials": 21,
+    "actions": 107,
+    "meshes": 123,
+    "vertices": 508810,
+    "textures": 1,
+    "armatures": 0,
+    "source": "d7b74341951d379f4381004fe6c13f34a68d7b505069e57ead76b015351d6106",
+    "width": 640,
+    "samples": 4,
+    "preview": 1,
+    "threads": 2,
+    "bounces": 2,
+    "seed": 407,
+    "exposure": 0.0,
+    "version": "S05",
+    "samples_read": [
+      {
+        "frame": 1,
+        "file": "dunes-0001.png",
+        "sha256": "b9e143362a8422eecb2a6da17b864b74eb9ed8dfc25e61c921ea58c7d18e3db9",
+        "rgb": "10056319164bfdfd5b583cb8d143b12e7ac6a74dc50f839bc9cef59c5351094e",
+        "seconds": 8.953,
+        "peak_mib": 855.1,
+        "camera": "DH_dunes",
+        "eye": [
+          -3.509999990463257,
+          -12.3100004196167,
+          1.4119999408721924
+        ],
+        "euler": [
+          1.5787622928619385,
+          -1.3480105920393726e-08,
+          -0.16964438557624817
+        ],
+        "focus": 33.64401626586914,
+        "lens": 40.0,
+        "evidence": "S05-dunes-0001.png"
+      },
+      {
+        "frame": 108,
+        "file": "dunes-0108.png",
+        "sha256": "0f4b372e683aebd83d50c36657d650c437909d101d7ab307f10b7b3f2937bc22",
+        "rgb": "342051476ed9d2880af666060f5770826f5110bd019325d5246db16cc1630290",
+        "seconds": 6.672,
+        "peak_mib": 869.5,
+        "camera": "DH_dunes",
+        "eye": [
+          -2.519627809524536,
+          -11.085721015930176,
+          2.99338960647583
+        ],
+        "euler": [
+          1.5683531761169434,
+          -2.136970156385587e-09,
+          -0.03151655197143555
+        ],
+        "focus": 31.951684951782227,
+        "lens": 40.0
+      },
+      {
+        "frame": 216,
+        "file": "dunes-0216.png",
+        "sha256": "12bcce6eda5a7126eab56078c3e8d07ba5a0808758a1001e4f9ca04cd3403d51",
+        "rgb": "efc1e379e45eb0701b8d2719909214fe61a5820eb1567c762b387ff4183f68bc",
+        "seconds": 5.962,
+        "peak_mib": 870.9,
+        "camera": "DH_dunes",
+        "eye": [
+          -1.5199999809265137,
+          -9.850000381469727,
+          4.5970001220703125
+        ],
+        "euler": [
+          1.5569242238998413,
+          2.6203337277763694e-09,
+          0.1202637329697609
+        ],
+        "focus": 30.926334381103516,
+        "lens": 40.0
+      }
+    ]
+  },
+  {
+    "name": "敦煌 · dunes",
+    "shot": "dunes",
+    "objects": 131,
+    "camera": "DH_dunes",
+    "lens": 40.0,
+    "frames": [
+      1,
+      216
+    ],
+    "fps": 24,
+    "engine": "CYCLES",
+    "materials": 21,
+    "actions": 112,
+    "meshes": 128,
+    "vertices": 878344,
+    "textures": 1,
+    "armatures": 0,
+    "source": "7bb221a065f4f60dd40e269b8b6efcf2d13a89022a8987ced71f4b663f1aef5c",
+    "width": 960,
+    "samples": 4,
+    "preview": 0,
+    "threads": 2,
+    "bounces": 2,
+    "seed": 407,
+    "exposure": 0.0,
+    "version": "S06",
+    "samples_read": [
+      {
+        "frame": 108,
+        "file": "dunes-0108.png",
+        "sha256": "1960cdd4e29f9fdb5c5a46b2a5f4662cb8b34fdbd9c589698acccfb21163d298",
+        "rgb": "3a7c8165a204952f4a3ac385c5dc873ccc22ffedd4fc2a7364062a096fb67540",
+        "seconds": 20.436,
+        "peak_mib": 1274.7,
+        "camera": "DH_dunes",
+        "eye": [
+          -2.519627809524536,
+          -11.085721015930176,
+          2.99338960647583
+        ],
+        "euler": [
+          1.5683531761169434,
+          -2.136970156385587e-09,
+          -0.03151655197143555
+        ],
+        "focus": 31.951684951782227,
+        "lens": 40.0,
+        "evidence": "S06-dunes-0108.png"
+      },
+      {
+        "frame": 1,
+        "file": "dunes-0001.png",
+        "sha256": "5ecb4feb9df79f638603b57cd2879dee4541c6527b4aaa6a0cdcc4e6c8488e09",
+        "rgb": "b2c0f63f01d77edd9d42ff5cd1746c86408d69bba4447c76035666bcfd65b1df",
+        "seconds": 12.133,
+        "peak_mib": 1284.5,
+        "camera": "DH_dunes",
+        "eye": [
+          -3.509999990463257,
+          -12.3100004196167,
+          1.4119999408721924
+        ],
+        "euler": [
+          1.5787622928619385,
+          -1.3480105920393726e-08,
+          -0.16964438557624817
+        ],
+        "focus": 33.64401626586914,
+        "lens": 40.0,
+        "evidence": "S06-dunes-0001.png"
+      },
+      {
+        "frame": 216,
+        "file": "dunes-0216.png",
+        "sha256": "d1c32c883f8fd64005c7672764fbd27e37a8056e1bf9a641bade4811f864776c",
+        "rgb": "2db302ad6b070a102ef6577ce05c06ca6497ef8a69d8820e7f6363d818c31aac",
+        "seconds": 12.9,
+        "peak_mib": 1284.5,
+        "camera": "DH_dunes",
+        "eye": [
+          -1.5199999809265137,
+          -9.850000381469727,
+          4.5970001220703125
+        ],
+        "euler": [
+          1.5569242238998413,
+          2.6203337277763694e-09,
+          0.1202637329697609
+        ],
+        "focus": 30.926334381103516,
+        "lens": 40.0,
+        "evidence": "S06-dunes-0216.png"
+      }
+    ],
+    "geometry_check": {
+      "shot": "dunes",
+      "frames": 216,
+      "feet": 20,
+      "min_camera_clearance_m": 0.5844793319702148,
+      "stance_samples": 2634,
+      "max_sole_error_m": 0.0008270740509033203,
+      "max_burial_m": 0.0006475448608398438,
+      "max_ankle_gap_m": 1.966049969490843e-06,
+      "max_slide_m": 0.0,
+      "max_rope_error_m": 2.0921145409088427e-06,
+      "max_step_advance_m": 0.16859200847365283,
+      "min_nose_frame_margin": 0.1248249039053917,
+      "blend_bytes": 28332439
+    }
+  }
+]
