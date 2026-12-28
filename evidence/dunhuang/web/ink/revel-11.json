@@ -1,0 +1,472 @@
+{
+  "sha256": "a30cd870502b60ba35d3837278da21494d20e8b7241b75e506f713d7ddacb92c",
+  "blend": "8ef3352219273864c395f7df627f299c12180a1294064140574a8560d2895549",
+  "triangles": 1393912,
+  "animations": 1,
+  "duration": 11.958333333333334,
+  "checks": {
+    "sampled": {
+      "frames": 288,
+      "projected": 1152,
+      "points": 186624,
+      "maxPixelError": 0.00047777003683763204,
+      "maxPointErrorM": 0.00020164505876521586
+    },
+    "interpolated": {
+      "frames": 0,
+      "projected": 0,
+      "points": 0,
+      "maxPixelError": 0,
+      "maxPointErrorM": 0
+    }
+  },
+  "nodes": {
+    "1": {
+      "name": "云尾 · 0",
+      "method": "TRS",
+      "sampled": 0.0000020926929688659466,
+      "interpolated": 0
+    },
+    "2": {
+      "name": "云尾 · 1",
+      "method": "TRS",
+      "sampled": 0.000002066259467793825,
+      "interpolated": 0
+    },
+    "3": {
+      "name": "云尾 · 2",
+      "method": "TRS",
+      "sampled": 0.0000010618817905353705,
+      "interpolated": 0
+    },
+    "4": {
+      "name": "云尾 · 3",
+      "method": "TRS",
+      "sampled": 1.1534135435480157e-7,
+      "interpolated": 0
+    },
+    "5": {
+      "name": "云尾 · 4",
+      "method": "TRS",
+      "sampled": 5.620192642356844e-7,
+      "interpolated": 0
+    },
+    "6": {
+      "name": "云尾 · 5",
+      "method": "TRS",
+      "sampled": 0.00000201702558028813,
+      "interpolated": 0
+    },
+    "7": {
+      "name": "分波 · 鸯",
+      "method": "TRS",
+      "sampled": 0.0000016502790550078516,
+      "interpolated": 0
+    },
+    "8": {
+      "name": "分波 · 鸳",
+      "method": "TRS",
+      "sampled": 0.0000015204110038023444,
+      "interpolated": 0
+    },
+    "9": {
+      "name": "双游 · 鸯",
+      "method": "TRS",
+      "sampled": 0.0000021551047914800767,
+      "interpolated": 0
+    },
+    "10": {
+      "name": "双游 · 鸳",
+      "method": "TRS",
+      "sampled": 0.000001618603134652867,
+      "interpolated": 0
+    },
+    "11": {
+      "name": "反弹 · 云绾",
+      "method": "skin",
+      "sampled": 6.314786640820663e-7,
+      "interpolated": 0
+    },
+    "12": {
+      "name": "反弹 · 交领与束腰",
+      "method": "skin",
+      "sampled": 7.053219561320495e-7,
+      "interpolated": 0
+    },
+    "13": {
+      "name": "反弹 · 四弦曲项",
+      "method": "skin",
+      "sampled": 0.000001086523594170575,
+      "interpolated": 0
+    },
+    "14": {
+      "name": "反弹 · 回眸",
+      "method": "skin+morph",
+      "sampled": 0.00004076664921865346,
+      "interpolated": 0
+    },
+    "15": {
+      "name": "反弹 · 垂衣",
+      "method": "morph",
+      "sampled": 0.00010312654459447913,
+      "interpolated": 0
+    },
+    "16": {
+      "name": "反弹 · 宝花行缠 L",
+      "method": "skin",
+      "sampled": 5.466527365089764e-7,
+      "interpolated": 0
+    },
+    "17": {
+      "name": "反弹 · 宝花行缠 R",
+      "method": "skin",
+      "sampled": 4.999549968321884e-7,
+      "interpolated": 0
+    },
+    "18": {
+      "name": "反弹 · 披帛 金霞",
+      "method": "morph",
+      "sampled": 0.00015957268116382093,
+      "interpolated": 0
+    },
+    "19": {
+      "name": "反弹 · 披帛 青鸾",
+      "method": "morph",
+      "sampled": 0.0001471981948033777,
+      "interpolated": 0
+    },
+    "20": {
+      "name": "反弹 · 捻弦 L",
+      "method": "skin+morph",
+      "sampled": 0.000057388234721748365,
+      "interpolated": 0
+    },
+    "21": {
+      "name": "反弹 · 捻弦 R",
+      "method": "skin+morph",
+      "sampled": 0.00005328072252022396,
+      "interpolated": 0
+    },
+    "22": {
+      "name": "反弹 · 朱唇与花钿",
+      "method": "skin",
+      "sampled": 7.013818144483573e-7,
+      "interpolated": 0
+    },
+    "23": {
+      "name": "反弹 · 点趾 L",
+      "method": "skin",
+      "sampled": 6.508490954530196e-7,
+      "interpolated": 0
+    },
+    "24": {
+      "name": "反弹 · 点趾 R",
+      "method": "skin",
+      "sampled": 7.192094123554665e-7,
+      "interpolated": 0
+    },
+    "25": {
+      "name": "反弹 · 皓腕 L",
+      "method": "skin",
+      "sampled": 7.007620010918646e-7,
+      "interpolated": 0
+    },
+    "26": {
+      "name": "反弹 · 皓腕 R",
+      "method": "skin",
+      "sampled": 7.359899403386215e-7,
+      "interpolated": 0
+    },
+    "27": {
+      "name": "反弹 · 缀珠花冠",
+      "method": "skin",
+      "sampled": 7.735744325132355e-7,
+      "interpolated": 0
+    },
+    "28": {
+      "name": "反弹 · 耳珰 L",
+      "method": "skin",
+      "sampled": 0.000021834920680738687,
+      "interpolated": 0
+    },
+    "29": {
+      "name": "反弹 · 耳珰 R",
+      "method": "skin",
+      "sampled": 7.08658582239182e-7,
+      "interpolated": 0
+    },
+    "30": {
+      "name": "反弹 · 臂钏 L",
+      "method": "skin",
+      "sampled": 7.821328460777222e-7,
+      "interpolated": 0
+    },
+    "31": {
+      "name": "反弹 · 臂钏 R",
+      "method": "skin",
+      "sampled": 6.692007266482815e-7,
+      "interpolated": 0
+    },
+    "32": {
+      "name": "反弹 · 蛤粉面",
+      "method": "skin",
+      "sampled": 6.981165016405254e-7,
+      "interpolated": 0
+    },
+    "33": {
+      "name": "反弹 · 裙绦 绿",
+      "method": "morph",
+      "sampled": 0.00012180044589545858,
+      "interpolated": 0
+    },
+    "34": {
+      "name": "反弹 · 裙绦 金",
+      "method": "morph",
+      "sampled": 0.00020164505876521586,
+      "interpolated": 0
+    },
+    "35": {
+      "name": "反弹 · 足弓 L",
+      "method": "skin",
+      "sampled": 7.69533770863221e-7,
+      "interpolated": 0
+    },
+    "36": {
+      "name": "反弹 · 足弓 R",
+      "method": "skin",
+      "sampled": 6.831019653174833e-7,
+      "interpolated": 0
+    },
+    "37": {
+      "name": "回望 · 鸯",
+      "method": "TRS",
+      "sampled": 0.0000031744868181062155,
+      "interpolated": 0
+    },
+    "38": {
+      "name": "回望 · 鸳",
+      "method": "TRS",
+      "sampled": 0.0000020573857562281216,
+      "interpolated": 0
+    },
+    "39": {
+      "name": "横笛 · 倾听",
+      "method": "TRS",
+      "sampled": 5.764518259633658e-7,
+      "interpolated": 0
+    },
+    "40": {
+      "name": "横笛 · 合奏",
+      "method": "TRS",
+      "sampled": 5.505306898569243e-7,
+      "interpolated": 0
+    },
+    "41": {
+      "name": "池面 · 殿影",
+      "method": "morph",
+      "sampled": 9.739488366841687e-9,
+      "interpolated": 0
+    },
+    "42": {
+      "name": "笙 · 倾听",
+      "method": "TRS",
+      "sampled": 8.265557771593552e-7,
+      "interpolated": 0
+    },
+    "43": {
+      "name": "笙 · 倾听.001",
+      "method": "TRS",
+      "sampled": 8.876899476502661e-7,
+      "interpolated": 0
+    },
+    "44": {
+      "name": "笙 · 合奏",
+      "method": "TRS",
+      "sampled": 6.719673206020938e-7,
+      "interpolated": 0
+    },
+    "45": {
+      "name": "笙 · 合奏.001",
+      "method": "TRS",
+      "sampled": 6.771949066699275e-7,
+      "interpolated": 0
+    },
+    "46": {
+      "name": "箫 · 倾听",
+      "method": "TRS",
+      "sampled": 5.880289131786569e-7,
+      "interpolated": 0
+    },
+    "47": {
+      "name": "箫 · 合奏",
+      "method": "TRS",
+      "sampled": 5.354936149964569e-7,
+      "interpolated": 0
+    },
+    "48": {
+      "name": "荷盖 · 0.77",
+      "method": "TRS",
+      "sampled": 0.0000029902408658409687,
+      "interpolated": 0
+    },
+    "49": {
+      "name": "荷盖 · 1.13",
+      "method": "TRS",
+      "sampled": 0.0000017369841463814608,
+      "interpolated": 0
+    },
+    "50": {
+      "name": "荷盖 · 2.1",
+      "method": "TRS",
+      "sampled": 0.00000291624716435124,
+      "interpolated": 0
+    },
+    "51": {
+      "name": "荷盖 · 5.33",
+      "method": "TRS",
+      "sampled": 0.000003100256306795852,
+      "interpolated": 0
+    },
+    "52": {
+      "name": "荷盖 · 6.25",
+      "method": "TRS",
+      "sampled": 0.0000018439128166434623,
+      "interpolated": 0
+    },
+    "53": {
+      "name": "莲华 · 0.0",
+      "method": "TRS",
+      "sampled": 0.0000025923158106108663,
+      "interpolated": 0
+    },
+    "54": {
+      "name": "莲华 · 1.22",
+      "method": "TRS",
+      "sampled": 0.000002956880269546207,
+      "interpolated": 0
+    },
+    "55": {
+      "name": "莲华 · 2.43",
+      "method": "TRS",
+      "sampled": 0.0000024408561995986065,
+      "interpolated": 0
+    },
+    "56": {
+      "name": "莲华 · 3.65",
+      "method": "TRS",
+      "sampled": 0.0000021010228286479837,
+      "interpolated": 0
+    },
+    "57": {
+      "name": "莲华 · 4.86",
+      "method": "TRS",
+      "sampled": 0.0000018906928256957682,
+      "interpolated": 0
+    },
+    "58": {
+      "name": "莲华 · 6.08",
+      "method": "TRS",
+      "sampled": 0.0000017527147846832827,
+      "interpolated": 0
+    },
+    "59": {
+      "name": "莲华 · 7.3",
+      "method": "TRS",
+      "sampled": 0.0000014567127462994044,
+      "interpolated": 0
+    },
+    "60": {
+      "name": "莲华 · 8.51",
+      "method": "TRS",
+      "sampled": 0.0000014618215833952732,
+      "interpolated": 0
+    },
+    "61": {
+      "name": "莲华 · 9.73",
+      "method": "TRS",
+      "sampled": 0.0000013934733073684495,
+      "interpolated": 0
+    },
+    "62": {
+      "name": "足影 · L",
+      "method": "TRS",
+      "sampled": 5.446255482730374e-7,
+      "interpolated": 0
+    },
+    "63": {
+      "name": "足影 · R",
+      "method": "TRS",
+      "sampled": 5.003743636872969e-7,
+      "interpolated": 0
+    },
+    "64": {
+      "name": "风过 · 水纹皴线",
+      "method": "morph",
+      "sampled": 1.2028949308851011e-8,
+      "interpolated": 0
+    },
+    "65": {
+      "name": "鼓 · 倾听",
+      "method": "TRS",
+      "sampled": 8.08384598776677e-7,
+      "interpolated": 0
+    },
+    "66": {
+      "name": "鼓 · 倾听.001",
+      "method": "TRS",
+      "sampled": 5.86671539664113e-7,
+      "interpolated": 0
+    },
+    "67": {
+      "name": "鼓 · 合奏",
+      "method": "TRS",
+      "sampled": 6.058787744059312e-7,
+      "interpolated": 0
+    },
+    "68": {
+      "name": "鼓 · 合奏.001",
+      "method": "TRS",
+      "sampled": 5.424243735643714e-7,
+      "interpolated": 0
+    },
+    "69": {
+      "name": "鼓槌 · -1",
+      "method": "TRS",
+      "sampled": 7.328099902780549e-7,
+      "interpolated": 0
+    },
+    "70": {
+      "name": "鼓槌 · -1.001",
+      "method": "TRS",
+      "sampled": 6.320740925352093e-7,
+      "interpolated": 0
+    },
+    "71": {
+      "name": "鼓槌 · 1",
+      "method": "TRS",
+      "sampled": 6.757168370354605e-7,
+      "interpolated": 0
+    },
+    "72": {
+      "name": "鼓槌 · 1.001",
+      "method": "TRS",
+      "sampled": 6.853925092123656e-7,
+      "interpolated": 0
+    }
+  },
+  "originalSamplesFor": "fb2508853f891c81d36df802e90520a7055d80f452fbbea3cfeafc6de82f1a38",
+  "clocks": {
+    "pathTracks": 18,
+    "ambient": true,
+    "onPath": {
+      "parts": 6,
+      "movedM": 9.174317657791425,
+      "heldDriftM": 0
+    },
+    "atRest": {
+      "parts": 66,
+      "movedM": 3.038273459794964,
+      "heldDriftM": 0
+    }
+  }
+}

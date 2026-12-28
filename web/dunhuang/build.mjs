@@ -51,6 +51,19 @@ for (const entry of entries) {
       assert.ok(!report.scene.mural.visibility,'A taller view requires the untrimmed set')
       assert.ok(Number.isFinite(entry.minimumWidth) && entry.minimumWidth>0 && entry.minimumWidth<=1)
     }
+    const first=trail[0][0],last=trail.at(-1)[0]
+    entry.opening??=first
+    assert.ok(Number.isInteger(entry.opening) && entry.opening>=first && entry.opening<=last)
+    entry.at=(entry.opening-first)/(last-first)
+    if (entry.at) {
+      entry.arrival=key+'-arrival.webp'
+      add('assets/'+entry.arrival,await readFile(join(input,entry.arrival)),receipt.posters[key+'-arrival'].sha256)
+    }
+    if (report.scene.mural.rounding) {
+      const grid=report.scene.mural.rounding
+      assert.equal(grid.limitM,report.scene.mural.toleranceM)
+      assert.ok(grid.maxCombinedBoundM<grid.limitM && grid.objects.length>0)
+    }
     assert.equal(report.raw.issues.numWarnings,0)
   }
   if (entry.offsets) {
@@ -86,10 +99,11 @@ const bundle = async (name,define)=>{
 const {scenes,study,scope} = catalog
 await bundle('folio',{__FOLIO__:JSON.stringify({scenes,study,scope,hasMural:paintings.length>0})})
 if (paintings.length) {
-  assert.ok(catalog.muralScope && paintings[0].key==='pond')
+  const entrance=catalog.entrance??'pond'
+  assert.ok(catalog.muralScope && paintings.some(item=>item.key===entrance))
   add('index.html',await readFile(join(source,'mural.html')))
   add('mural.css',await readFile(join(source,'mural.css')))
-  await bundle('mural',{__MURAL__:JSON.stringify({paintings,scope:catalog.muralScope})})
+  await bundle('mural',{__MURAL__:JSON.stringify({paintings,entrance,scope:catalog.muralScope})})
 }
 await mkdir(resolve(out),{recursive:false})
 await mkdir(join(out,'assets'))

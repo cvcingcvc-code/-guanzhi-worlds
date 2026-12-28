@@ -22,8 +22,10 @@ INPUTS = {
     'f': ('flight', 'flight/flight-0085.png', 85, ['--flight']),
     'river': ('river', 'river/R11-0001.png', 1, ['--mural','--stride','1']),
     'bloom': ('bloom', 'within/B05/bloom-0001.png', 1, ['--mural','--stride','1','--crop']),
-    'revel': ('revel', 'within/T05/revel-0001.png', 1, ['--mural','--stride','1','--tolerance','.00025']),
-    'procession': ('procession', 'within/P05/procession-0001.png', 1, ['--mural','--stride','1','--crop']),
+    'revel': ('revel', 'within/T05/revel-0001.png', 1, ['--mural','--grid','--stride','1','--tolerance','.00025']),
+    'procession': ('procession', 'within/P05/procession-0001.png', 1, ['--mural','--grid','--stride','1','--crop']),
+    'pond': ('pond', 'within/M10/pond-0108.png', 1, ['--mural','--grid','--stride','1','--crop']),
+    'dusk': ('dusk', 'within/N04/dusk-0001.png', 1, ['--mural','--stride','1','--crop']),
     'study': ('joinery', 'J10/joinery-0001.png', 1,
               ['--study','--rays','24','--radius','.55']),
 }
@@ -47,6 +49,10 @@ def sources(assets):
         record = json.loads((assets/(key+'.json')).read_text())
         if frame != record['scene']['frame']:
             raise ValueError('Wrong frame for '+key)
+        if entry.get('opening',1)>1:
+            first = still.with_name(f'{key}-{frame:04}.png')
+            if digest(first)!=receipt['posters'][key+'-arrival']['source']:
+                raise ValueError('First view changed: '+str(first))
         for path, expected in [(blend,record['source']['blend']),
                                (still,receipt['posters'][key]['source']),
                                (assets/(key+'.glb'),record['sha256'])]:
@@ -77,13 +83,19 @@ def build(assets, output, only):
             full = raw/(key+'-raw.glb')
             exporter = 'mural.py' if '--mural' in options else 'export.py'
             run(sys.executable, HERE/exporter, blend, full, '--frame', str(frame),
-                *(opt for opt in options if opt!='--mural'))
+                *(opt for opt in options if opt not in ('--mural','--grid')))
+            if '--grid' in options:
+                rounded = raw/(key+'-rounded.glb')
+                run(sys.executable, HERE/'round_morphs.py', full, rounded)
+                full = rounded
             if '--flight' in options:
                 pose = raw/(key+'-pose.glb')
                 run('node', HERE/'pose.mjs', full, pose)
                 full = pose
             run('node', HERE/'pack.mjs', full, raw/(key+'.glb'))
         shutil.copyfile(still, raw/(key+'.png'))
+        if (assets/(key+'-arrival.webp')).is_file():
+            shutil.copyfile(still.with_name(f'{key}-{frame:04}.png'),raw/(key+'-arrival.png'))
     result = output/'assets'
     run(sys.executable, HERE/'prepare.py', assets/'catalog.json', raw, result)
     # Differences are reported, never silently copied into the tracked release.

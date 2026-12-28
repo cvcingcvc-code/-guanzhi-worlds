@@ -107,10 +107,10 @@ async function visit(options,iteration) {
       for(const key of ['idle','travel']) {
         const rows=run[key]
         assert.equal(rows.length,frames)
-        assert.ok(rows.every((r,i)=>!i || (r.intervalMs>0 && (key==='idle'?r.at===0:r.at>rows[i-1].at))))
+        assert.ok(rows.every((r,i)=>!i || (r.intervalMs>0 && (key==='idle'?r.at===rows[0].at:r.at>rows[i-1].at))))
         report[key+'Fps']=1000*(rows.length-1)/(rows.at(-1).readyMs-rows[0].readyMs)
       }
-      assert.ok(run.state.time>0 && run.state.position.at>0)
+      assert.ok(run.state.time>0 && run.state.position.at>run.idle[0].at)
     }
     readout.runs.push(report)
     await save()

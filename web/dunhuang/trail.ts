@@ -1,4 +1,4 @@
-import { AnimationClip, AnimationMixer, MathUtils, PerspectiveCamera, Quaternion, Vector3,
+import { AnimationClip, AnimationMixer, BufferAttribute, DynamicDrawUsage, MathUtils, Mesh, PerspectiveCamera, Quaternion, Vector3,
   type AnimationAction, type Object3D } from 'three'
 import type { GLTF } from 'three/addons/loaders/GLTFLoader.js'
 
@@ -10,6 +10,8 @@ export type Mural = {
   sky:[number,number,number], fps:number, trail:number[][], pigments:number,
   palette:string, motion:MotionPart[], toleranceM:number
   horizon?:{steps:[number,number,number,number][],scale:number,low:number,high:number}
+  glow?:{near:number,far:number,tint:[number,number,number],samples:[number,number,number,number][],
+    brightness:number[],petals:string[]}
   grains?:boolean
 }
 export type Subject = [frame:number,horizontal:number,velocity?:number]
@@ -70,20 +72,62 @@ export class Playhead {
 // clock would carry them out of frame while a visitor stops to look around.
 const onPath=/^(绽|莲房|双游|回望|分波|丹顶|鹤羽|履|后帛|彩裙|远听|捧莲|持盖|执扇|团扇|白鹿|饮水)( · |\.|$)/
 
+// Software WebGL drivers can spend a long time compiling a separate shader
+// for every number of cloth targets. Evaluate those same glTF coefficients
+// once on the CPU, then use the shared position buffer for both camera passes.
+function cloth(mesh:Mesh) {
+  const g=mesh.geometry
+  const weights=mesh.morphTargetInfluences
+  const positions=g.morphAttributes.position
+  const original=g.attributes.position
+  if (!weights || !positions || positions.length<7 || !g.morphTargetsRelative ||
+      Object.keys(g.morphAttributes).length!==1 || !(original instanceof BufferAttribute) ||
+      !positions.every(p=>p instanceof BufferAttribute && p.count===original.count)) return
+  const arrays=positions.map(p=>p.array)
+  const target=new Float32Array(original.array)
+  const buffer=new BufferAttribute(target,3).setUsage(DynamicDrawUsage)
+  const previous=new Float64Array(weights.length).fill(NaN)
+  const sum=new Float64Array(target.length)
+  g.setAttribute('_dh_rest',original)
+  g.setAttribute('position',buffer)
+  delete g.morphAttributes.position
+  mesh.frustumCulled=false
+  return ()=>{
+    if (weights.every((v,i)=>v===previous[i])) return
+    previous.set(weights)
+    sum.fill(0)
+    for (let i=0;i<weights.length;i++) {
+      const w=weights[i]
+      if (!w) continue
+      const delta=arrays[i]
+      for(let j=0;j<target.length;j++) sum[j]+=w*delta[j]
+    }
+    for(let j=0;j<target.length;j++) target[j]=original.array[j]+sum[j]
+    buffer.needsUpdate=true
+  }
+}
+
 /** Use the same explicit clip time in the browser and the offline vertex checks.
  * Paused actions stay enabled, including when the last pose is visited twice. */
 export class Poses {
   private mixer:AnimationMixer
+  private deform:(()=>void)[]=[]
+  get cpuCloth(){return this.deform.length}
   private actions:{clip:AnimationAction,route:boolean}[]=[]
   readonly linked=new Set<Object3D>()
   readonly moving:boolean
   readonly pathTracks:number
-  constructor({scene,animations,parser}:GLTF) {
+  constructor({scene,animations,parser}:GLTF,software=false) {
     this.mixer=new AnimationMixer(scene)
     const mural:Mural=scene.userData.mural
-    const ids=new Set(mural.motion.filter(p=>onPath.test(p.name)).map(p=>p.node))
+    const ids=new Set(mural.motion.filter(p=>onPath.test(p.name) ||
+      /^触水 · |^(莲灯|心焰) · 掌中莲/.test(p.name)).map(p=>p.node))
     const names=new Set<string>()
     scene.traverse(node=>{
+      if(software && node instanceof Mesh) {
+        const update=cloth(node)
+        if(update) this.deform.push(update)
+      }
       const id=parser.associations.get(node)?.nodes
       if(id===undefined || !ids.has(id)) return
       this.linked.add(node)
@@ -107,11 +151,13 @@ export class Poses {
   setTime(time:number,path=time) {
     for (const {clip,route} of this.actions) clip.time=bounded(route?path:time,0,clip.getClip().duration)
     this.mixer.update(0)
+    for (const update of this.deform) update()
   }
   dispose() {
     this.mixer.stopAllAction()
     this.mixer.uncacheRoot(this.mixer.getRoot())
     this.linked.clear()
+    this.deform.length=0
     this.actions=[]
   }
 }

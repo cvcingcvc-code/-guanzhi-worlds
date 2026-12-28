@@ -21,10 +21,20 @@ for i in range(0,len(keys)-1,7):
     frames.add((keys[i]+keys[i+1])//2)
 result = dict(blend=doc['asset']['extras']['blend'],sha256=hashlib.sha256(raw).hexdigest(),
               dimensions=[1920,1080],frames=[])
+if 'glow' in mural:
+    result['lampSamples']=[]
+    surface=sc.objects['池面 · 殿影'].data.materials
+    light,=[m for m in surface if any(n.label=='灯影' for n in m.node_tree.nodes)]
 for number in sorted(frames):
     sc.frame_set(number)
     deps = bpy.context.evaluated_depsgraph_get()
     cam = sc.camera.evaluated_get(deps)
+    if 'glow' in mural:
+        nodes={n.label:n for n in light.evaluated_get(deps).node_tree.nodes}
+        centre=list(nodes['距盏底'].inputs[1].default_value)
+        energy=nodes['灯影'].inputs['To Min'].default_value
+        target=list(sc.objects['掌中莲'].evaluated_get(deps).matrix_world.translation)
+        result['lampSamples'].append(dict(frame=number,centre=centre,energy=energy,target=target))
     clip = cam.calc_matrix_camera(deps,x=1920,y=1080) @ cam.matrix_world.normalized().inverted()
     points = []
     for p in [(-1.,-.61,-4.),(.33,.28,-3.5),(0.,0.,-15.3),(3.23,-1.47,-11.2)]:

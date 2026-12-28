@@ -71,7 +71,23 @@ def transform(points, matrix):
     return points @ matrix[:3,:3].T+matrix[:3,3]
 
 
-def base(obj, motion, palette, counts):
+def lit_petal(material):
+    return (material.name.startswith('入夜 · ') and material.node_tree.animation_data and
+            material.node_tree.animation_data.action is not None)
+
+
+def petal_gain(material):
+    nodes=material.node_tree.nodes
+    gain=next((n for n in nodes if n.label=='灯明'),None)
+    if gain:
+        assert gain.operation=='MULTIPLY'
+        return gain.inputs[1].default_value
+    glow=next(n for n in nodes if n.type=='EMISSION')
+    assert not glow.inputs[1].is_linked
+    return glow.inputs[1].default_value
+
+
+def base(obj, motion, palette, counts, dusk=False):
     mesh = obj.to_mesh()
     try:
         if not mesh or not mesh.polygons:
@@ -93,7 +109,9 @@ def base(obj, motion, palette, counts):
         xyz = transform(points, matrix)
         # One vertex per position/colour/wash. Keep distinct source IDs on animated parts.
         dye = mesh.color_attributes.get('Dye')
-        raw = np.zeros((len(loops),15 if dye else 8), dtype='<f4')
+        if dusk and dye:
+            raise ValueError('Unsupported portrait in the lamp scene')
+        raw = np.zeros((len(loops),15 if dye else (9 if dusk else 8)), dtype='<f4')
         raw[:,:3] = xyz[loops]
         if dye:
             if dye.domain!='POINT':
@@ -129,6 +147,8 @@ def base(obj, motion, palette, counts):
                         elif not shader.inputs[0].is_linked:
                             raw[where,12]=shader.inputs[0].default_value
             raw[where,6] = gain if light is None else gain + normal[where] @ light
+            if dusk and lit_petal(material):
+                raw[where,8]=1.
         if not np.isfinite(raw).all():
             raise ValueError('Nonfinite vertices on '+obj.name)
         corners = raw[tris,:3]
@@ -171,6 +191,8 @@ def add_piece(model, counts, name, parts):
                  _DH_WASH=model.attribute(data[:,6],'_DH_WASH'))
     if data.shape[1]==14:
         attrs.update(NORMAL=model.attribute(data[:,7:10],'NORMAL'),_DH_INK=model.attribute(data[:,10:14],'_DH_INK'))
+    if data.shape[1]==8:
+        attrs['_DH_GLOW']=model.attribute(data[:,7],'_DH_GLOW')
     prim = dict(attributes=attrs,indices=model.attribute(idx,'indices'),material=0)
     item = dict(name=name,primitives=[prim])
     mesh = len(model.doc['meshes'])
@@ -199,6 +221,10 @@ def shape_deltas(ob,part):
     if not keys or not keys.use_relative or ob.modifiers or len(keys.key_blocks)<2:
         return
     if any(key.vertex_group or key.mute for key in keys.key_blocks):
+        return
+    # The lamp's first flame is only one thousandth of its later size. Avoid
+    # amplifying the float32 bind coordinates by restoring a huge world TRS.
+    if np.linalg.norm(part['basis'][:3,:3],axis=0).min()<.01:
         return
     def coords(key):
         p = np.empty((len(key.data),3),dtype='<f4')
@@ -363,6 +389,23 @@ class Motion:
         return dict(**report,method='morph',targets=len(basis),keys=len(points),maxSampleErrorM=worst)
 
 
+def glow_controls(material):
+    nodes={n.label:n for n in material.node_tree.nodes}
+    fall=nodes['灯影']
+    assert fall.interpolation_type=='SMOOTHSTEP' and not fall.inputs['To Max'].default_value
+    near,far=(float(fall.inputs[k].default_value) for k in ('From Min','From Max'))
+    tint=list(nodes['朱砂与泥金'].inputs[0].default_value[:3])
+    assert 0<=near<far and all(0<=v<=1 for v in tint)
+    return dict(near=near,far=far,tint=tint,samples=[])
+
+
+def sample_glow(material,deps):
+    nodes={n.label:n for n in material.evaluated_get(deps).node_tree.nodes}
+    x,y,z=nodes['距盏底'].inputs[1].default_value
+    gain=nodes['灯影'].inputs['To Min'].default_value
+    return [x,z,-y,gain]
+
+
 def extract(blend, output, frame, stride, tolerance, crop=False):
     if bpy.app.version != (4,5,17):
         raise ValueError('Requires Blender 4.5.17')
@@ -413,7 +456,7 @@ def extract(blend, output, frame, stride, tolerance, crop=False):
             continue
         rig = armature(ob)
         dynamic = bool(rig) or moving(ob)
-        part = base(ob.evaluated_get(deps),dynamic,palette,counts)
+        part = base(ob.evaluated_get(deps),dynamic,palette,counts,sc.get('dh_shot')=='dusk')
         if part is None:
             continue
         if bounds:
@@ -447,11 +490,25 @@ def extract(blend, output, frame, stride, tolerance, crop=False):
     frames = sorted(set(range(frame,sc.frame_end,stride)) | {sc.frame_end,(frame+sc.frame_end)//2})
     fps = sc.render.fps/sc.render.fps_base
     animation = Motion(model,frames,fps)
+    lamp=None
+    if sc.get('dh_shot')=='dusk':
+        light,=[m for m in palette if m.use_nodes and any(n.label=='灯影' for n in m.node_tree.nodes)]
+        lamp=glow_controls(light)
+        petals=[m for m in palette if lit_petal(m)]
+        if not petals:
+            raise ValueError('No dynamic material in the lamp scene')
+        lamp.update(petals=[m.name for m in petals],brightness=[])
     trail = []
     for number in range(frame,sc.frame_end+1):
         sc.frame_set(number)
         deps = bpy.context.evaluated_depsgraph_get()
         trail.append(sample_camera(deps,sc.camera,number))
+        if lamp:
+            lamp['samples'].append(sample_glow(light,deps))
+            values=[petal_gain(mat.evaluated_get(deps)) for mat in petals]
+            if max(values)-min(values)>1.e-6:
+                raise ValueError('Lighting now uses independent material curves')
+            lamp['brightness'].append(values[0])
         if number not in frames:
             continue
         for skin in rigs.values():
@@ -483,6 +540,13 @@ def extract(blend, output, frame, stride, tolerance, crop=False):
         mural['visibility']=bounds.record
     if horizon:
         mural['horizon']=horizon
+    if lamp:
+        if max(p[3] for p in lamp['samples'])<.1 or min(p[3] for p in lamp['samples'])>.001:
+            raise ValueError('Lamp gain no longer follows its transition')
+        if frame==1 and not np.allclose([lamp['brightness'][n-1] for n in (1,23,46,64,77)],
+                                        [.412,.574,.75,1.064,1.]):
+            raise ValueError('Check the light-up sequence on the petals')
+        mural['glow']=lamp
     if any(m.use_nodes and any(n.label=='矿粉与脱色' for n in m.node_tree.nodes) for m in palette):
         mural['grains']=True
     model.scene['extras'].update(study=False,layers=1,counts=counts,mural=mural)

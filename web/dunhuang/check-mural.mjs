@@ -7,15 +7,30 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'meshoptimizer/decoder'
 import {Poses,Trail,start} from './trail.ts'
 
-const [asset,samples,out] = process.argv.slice(2)
+const [asset,samples,out,beforeRounding] = process.argv.slice(2)
 const bytes = await readFile(asset)
 const truth = JSON.parse(await readFile(samples))
-assert.equal(truth.sha256,createHash('sha256').update(bytes).digest('hex'))
+const sha256=createHash('sha256').update(bytes).digest('hex')
+const head=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)))
+assert.equal(head.asset.extras.blend,truth.blend)
+if (!beforeRounding) assert.equal(truth.sha256,sha256)
+else {
+  // Blender's independent samples remain valid for a strictly linked grid
+  // derivative. Check the source digest, original raw stream and all node/time IDs.
+  const record=JSON.parse(await readFile(beforeRounding))
+  const {rounding,...mural}=head.scenes[0].extras.mural
+  assert.equal(truth.sha256,record.sha256)
+  assert.equal(record.source.blend,truth.blend)
+  assert.equal(record.raw.sha256,rounding.sourceRaw)
+  assert.deepEqual(record.scene.mural,mural)
+  assert.equal(record.raw.issues.numErrors,0)
+  assert.ok(rounding.maxCombinedBoundM<mural.toleranceM)
+}
 const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
   .parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'')
 const mural = gltf.scene.userData.mural
 const trail = new Trail(mural)
-const mixer = new Poses(gltf)
+const mixer = new Poses(gltf,process.env.DH_CPU_SHAPES==='1')
 const camera = gltf.cameras[0].clone()
 const objects = new Map()
 let triangles=0
@@ -23,6 +38,7 @@ gltf.scene.traverse(node=>{
   if (!node.isMesh) return
   assert.ok(node.material instanceof MeshBasicMaterial)
   assert.ok(node.geometry.attributes.color && node.geometry.attributes._dh_wash)
+  if (mural.glow) assert.ok(node.geometry.attributes._dh_glow)
   triangles+=node.geometry.index.count/3
   objects.set(gltf.parser.associations.get(node).nodes,node)
 })
@@ -40,8 +56,30 @@ function nearest(mesh,point) {
   return index
 }
 const maximum=()=>({frames:0,projected:0,points:0,maxPixelError:0,maxPointErrorM:0})
-const info = {sha256:truth.sha256,blend:truth.blend,triangles,animations:gltf.animations.length,
+const info = {sha256,blend:truth.blend,triangles,animations:gltf.animations.length,
   duration:trail.seconds,checks:{sampled:maximum(),interpolated:maximum()},nodes:{}}
+if (beforeRounding) info.originalSamplesFor=truth.sha256
+if (mixer.cpuCloth) info.cpuCloth=mixer.cpuCloth
+if (mural.glow) {
+  const lamp=info.lamp={frames:truth.lampSamples.length,peakGain:0,shaderDriftM:0,distanceToCupM:0}
+  assert.equal(lamp.frames,mural.glow.samples.length)
+  assert.equal(lamp.frames,mural.glow.brightness.length)
+  lamp.materials=mural.glow.petals
+  lamp.surfaces=[...objects.values()].reduce((n,node)=>n+
+    node.geometry.attributes._dh_glow.array.reduce((s,v)=>s+v,0),0)
+  assert.ok(lamp.surfaces>0 && lamp.materials.length>0)
+  lamp.brightness=[1,23,46,64,77].map(frame=>mural.glow.brightness[frame-1])
+  assert.deepEqual(lamp.brightness.map(b=>Number(b.toFixed(3))),[.412,.574,.75,1.064,1])
+  for(const sample of truth.lampSamples) {
+    const [x,y,z,power]=mural.glow.samples[sample.frame-trail.first]
+    const point=new Vector3(x,y,z)
+    assert.equal(sample.energy,power)
+    lamp.peakGain=Math.max(lamp.peakGain,power)
+    lamp.shaderDriftM=Math.max(lamp.shaderDriftM,point.distanceTo(convert(sample.centre)))
+    lamp.distanceToCupM=Math.max(lamp.distanceToCupM,point.distanceTo(convert(sample.target)))
+  }
+  assert.ok(lamp.peakGain>.1 && lamp.shaderDriftM<1e-6)
+}
 const matches = new Map()
 for (const sample of truth.frames) {
   const group=sample.key?'sampled':'interpolated'

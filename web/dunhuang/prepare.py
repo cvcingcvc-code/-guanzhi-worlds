@@ -18,6 +18,17 @@ def digest(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
+def poster(source,out):
+    with Image.open(source) as im:
+        if im.width*9 != im.height*16:
+            raise ValueError('Use original 16:9 stills')
+        im.thumbnail((1152,648),Image.Resampling.LANCZOS)
+        im.convert('RGB').save(out,quality=86,method=6)
+    with Image.open(out) as result:
+        result.load()
+        return dict(source=digest(source),sha256=digest(out),size=result.size,bytes=out.stat().st_size)
+
+
 def title(book, dest):
     face = Path('/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc')
     font = TTFont(face, fontNumber=2, recalcTimestamp=False)
@@ -75,15 +86,8 @@ def prepare(book, raw, output):
             raise ValueError('Model differs from round-trip check')
         for suffix in ['.glb', '.json']:
             shutil.copyfile(raw/(key+suffix), output/(key+suffix))
-        source, out = raw/(key+'.png'), output/(key+'.webp')
-        with Image.open(source) as im:
-            if im.width*9 != im.height*16:
-                raise ValueError('Use original 16:9 stills')
-            im.thumbnail((1152,648),Image.Resampling.LANCZOS)
-            im.convert('RGB').save(out,quality=86,method=6)
-        with Image.open(out) as result:
-            result.load()
-            receipt['posters'][key] = dict(source=digest(source), sha256=digest(out), size=result.size, bytes=out.stat().st_size)
+        for name in ([key,key+'-arrival'] if item.get('opening',1)>1 else [key]):
+            receipt['posters'][name]=poster(raw/(name+'.png'),output/(name+'.webp'))
     shutil.copyfile(book, output/'catalog.json')
     (output/'sources.json').write_text(json.dumps(receipt, ensure_ascii=False,indent=2)+'\n')
 

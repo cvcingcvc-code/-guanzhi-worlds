@@ -1,8 +1,8 @@
 import { Gallery, type Painting } from './painting'
 import { bounded, ease, gate, start, subjectAt } from './trail'
 
-declare const __MURAL__:{paintings:Painting[],scope:string}
-const {paintings,scope} = __MURAL__
+declare const __MURAL__:{paintings:Painting[],entrance:string,scope:string}
+const {paintings,entrance,scope} = __MURAL__
 const element = <T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T
 const book=element('mural'), world=element('world')
 const poster=element<HTMLImageElement>('cover')
@@ -20,7 +20,8 @@ const hands = new Map<number,{x:number,y:number}>()
 const icon=(button:HTMLElement,name:string)=>button.querySelector('use')!.setAttribute('href','#'+name)
 const label=(button:HTMLElement,text:string)=>{button.title=text;button.setAttribute('aria-label',text)}
 const request=new URL(location.href)
-let painting=paintings.find(item=>item.key===request.searchParams.get('shot')) ?? paintings[0]
+let painting=paintings.find(item=>item.key===request.searchParams.get('shot')) ??
+  paintings.find(item=>item.key===entrance)!
 let gallery:Gallery|undefined, loading:AbortController|undefined
 let position=start()
 let walking=false, alive=!reduced.matches
@@ -133,10 +134,14 @@ async function select(item:Painting,continueWalk=false) {
   painting=item
   walking=continueWalk
   resume=undefined
-  position=start()
+  position={...start(),at:continueWalk?0:item.at}
   poster.alt=painting.title+'静帧'
-  poster.style.objectPosition=gate(subjectAt(painting.subjects,1),world.clientWidth/world.clientHeight*9/16)*100+'% 50%'
-  poster.src='./assets/'+painting.poster
+  // While the next model is loading keep the matching first frame visible.
+  // The pond is entered on the lotus during a walk and on the cranes from the menu.
+  const arrival=continueWalk && item.arrival
+  const anchor=subjectAt(painting.subjects,arrival?1:item.opening)
+  poster.style.objectPosition=gate(anchor,world.clientWidth/world.clientHeight*9/16)*100+'% 50%'
+  poster.src='./assets/'+(arrival||item.poster)
   element('guide').textContent=painting.title+'　'+painting.caption
   element('essay').textContent=painting.essay
   for(const button of chapters.querySelectorAll('button'))
@@ -149,8 +154,8 @@ async function select(item:Painting,continueWalk=false) {
     })
     if (ok && !signal.aborted) {
       gallery.draw(painting,position,0,false)
-      range.value='0'
-      range.setAttribute('aria-valuetext',painting.title+'，0%')
+      range.value=String(Math.round(position.at*1000))
+      range.setAttribute('aria-valuetext',painting.title+'，'+Math.round(position.at*100)+'%')
       phase('ready')
       if(clean) showText(false)
       sync()
@@ -218,6 +223,10 @@ element('back').addEventListener('click',reset,listener)
 element('retry').addEventListener('click',()=>void select(painting),listener)
 element('clean').addEventListener('click',()=>showText(false),listener)
 element('help').addEventListener('click',()=>{cancel();guide.showModal()},listener)
+element('fromFirst').addEventListener('click',()=>{
+  guide.close()
+  void select(paintings[0],true)
+},listener)
 guide.addEventListener('close',()=>revise(),listener)
 if(!document.fullscreenEnabled) full.hidden=true
 full.addEventListener('click',async()=>{

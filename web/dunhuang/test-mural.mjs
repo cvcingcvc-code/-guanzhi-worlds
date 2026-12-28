@@ -33,7 +33,7 @@ const compact={width:640,height:360}
 const wide={width:1440,height:900}
 const narrow={width:390,height:844}
 const landmarks={
-  pond:[84,186], bloom:[52,118], river:[89,172], procession:[93,151], revel:[128,177]
+  pond:[84,186], bloom:[52,118], river:[89,172], procession:[93,151], revel:[128,177], dusk:[46,77,168]
 }
 const supports=key=>modes.length?modes.includes(key):['desktop','touch','fallback','recovery'].includes(key)
 const report=()=>writeFile(join(output,'tests.json'),JSON.stringify(data,null,2)+'\n')
@@ -69,21 +69,24 @@ async function check(key,viewport,options={}) {
       const screen=document.getElementById('world').getBoundingClientRect()
       const buttons=[...shell.querySelectorAll('button,a,input')].filter(b=>b.getClientRects().length && getComputedStyle(b).visibility==='visible')
       const bounds=buttons.map(b=>b.getBoundingClientRect())
-      const clipped=[],overlapping=[]
+      const clipped=[],overlapping=[],overflowing=[]
       const name=i=>buttons[i].id||buttons[i].dataset.key
       bounds.forEach((r,i)=>{
         if(r.x<-.5 || r.right>innerWidth+.5 || r.y<-.5 || r.bottom>innerHeight+.5) clipped.push(name(i))
+        if(buttons[i].matches('button,a') && buttons[i].scrollWidth>buttons[i].clientWidth+1)
+          overflowing.push(name(i))
         for(let j=i+1;j<bounds.length;j++) {
           const q=bounds[j]
           if(Math.min(q.right,r.right)-Math.max(q.x,r.x)>1 && Math.min(q.bottom,r.bottom)-Math.max(q.y,r.y)>1)
             overlapping.push([name(i),name(j)])
         }
       })
-      return {width:innerWidth,height:innerHeight,box:[screen.width,screen.height],clipped,overlapping}
+      return {width:innerWidth,height:innerHeight,box:[screen.width,screen.height],clipped,overlapping,overflowing}
     })
     assert.deepEqual(result.box,[result.width,result.height])
-    assert.deepEqual(result.clipped,[])
-    assert.deepEqual(result.overlapping,[])
+    assert.deepEqual(result.clipped,[],JSON.stringify(result))
+    assert.deepEqual(result.overlapping,[],JSON.stringify(result))
+    assert.deepEqual(result.overflowing,[],JSON.stringify(result))
     return result
   }
   try {
@@ -108,34 +111,13 @@ async function check(key,viewport,options={}) {
       })
     },key==='fallback')
     if(key==='recovery') server.missing.add(prefix+'assets/pond.glb')
-    const initial=/^(sample|score|upright)-/.test(key)?key.split('-')[1]:'pond'
+    const initial=/^(sample|portrait|score|upright)-/.test(key)?key.split('-')[1]:'pond'
     await page.goto(path+(initial==='pond'?'':'?shot='+initial))
     await page.evaluate(async()=>{window.dh=await import('./mural.js');await document.fonts.ready})
     if(key==='fallback' || key==='recovery') {
       await page.waitForSelector('#mural[data-phase=failed]')
       await page.locator('#cover').evaluate(img=>img.decode())
       await snap(key)
-      if (key.startsWith('score-') || key.startsWith('upright-')) {
-        await page.click('#clean')
-        assert.ok((await state(page)).hidden)
-        for(const frame of landmarks[initial]) {
-          // Follow the real input path. Its one-thousand divisions correspond
-          // to the nearest fraction of a frame on these short scenes.
-          const step=Math.round((frame-1)/(models[initial].frames-1)*1000)
-          await page.locator('#route').evaluate((r,v)=>{
-            r.value=String(v)
-            r.dispatchEvent(new Event('input',{bubbles:true}))
-          },step)
-          await page.waitForFunction(n=>Math.abs(window.dh.inspect().frame-n)<.2,frame)
-          await wait(page)
-          const pose=await state(page)
-          assert.ok(!pose.walking && !pose.alive)
-          assert.equal(pose.pathSeconds,step/1000*pose.seconds)
-          if (initial==='revel') assert.equal(pose.poseSeconds,pose.pathSeconds)
-          evidence.samples.push(pose)
-          await snap(key+'-'+frame)
-        }
-      }
       if(key==='fallback') {
         evidence.sizes=[]
         for (const width of [320,390,640,768,844,1120,1440]) {
@@ -175,6 +157,42 @@ async function check(key,viewport,options={}) {
       evidence.transfer=await page.evaluate(()=>[...performance.getEntriesByType('navigation'),...performance.getEntriesByType('resource')]
         .reduce((sum,i)=>sum+i.transferSize,0))
       await snap(key)
+      if (key.startsWith('score-') || key.startsWith('upright-')) {
+        await page.click('#clean')
+        assert.ok((await state(page)).hidden)
+        for(const frame of landmarks[initial]) {
+          // Follow the real input path. Its one-thousand divisions correspond
+          // to the nearest fraction of a frame on these short scenes.
+          const step=Math.round((frame-1)/(models[initial].frames-1)*1000)
+          await page.locator('#route').evaluate((r,v)=>{
+            r.value=String(v)
+            r.dispatchEvent(new Event('input',{bubbles:true}))
+          },step)
+          await page.waitForFunction(n=>Math.abs(window.dh.inspect().frame-n)<.2,frame)
+          await wait(page)
+          const pose=await state(page)
+          assert.ok(!pose.walking && !pose.alive)
+          assert.equal(pose.pathSeconds,step/1000*pose.seconds)
+          if (initial==='revel') assert.equal(pose.poseSeconds,pose.pathSeconds)
+          evidence.samples.push(pose)
+          await snap(key+'-'+frame)
+        }
+      }
+      if(key==='typeset') {
+        // Opening the guide pauses actual rendering while leaving the
+        // controls in place. Measure the layout at the responsive breakpoints.
+        await page.click('#help')
+        await page.waitForSelector('dialog[open]')
+        evidence.sizes=[]
+        for(const width of [320,360,370,390,412,549,550,640,768,770,771,900,971,1024,1150,1151,1280,1440,1920]) {
+          await page.setViewportSize({width,height:844})
+          evidence.sizes.push(await layout())
+        }
+        for(const width of [568,626,627,640,736,768,812,844,932]) {
+          await page.setViewportSize({width,height:360})
+          evidence.sizes.push(await layout())
+        }
+      }
       if(key==='desktop') {
         await page.locator('canvas').focus()
         await page.keyboard.press('ArrowUp')
@@ -182,14 +200,18 @@ async function check(key,viewport,options={}) {
         await page.keyboard.press('=')
         await wait(page)
         evidence.keyed=await state(page)
-        assert.ok(evidence.keyed.position.at>0 && evidence.keyed.position.pan>0 && evidence.keyed.position.zoom>1)
+        assert.ok(evidence.keyed.position.at>evidence.initial.position.at &&
+          evidence.keyed.position.pan>0 && evidence.keyed.position.zoom>1)
         assert.equal(evidence.keyed.pathSeconds,evidence.keyed.position.at*evidence.keyed.seconds)
-        assert.equal(evidence.keyed.poseSeconds,0)
+        assert.equal(evidence.keyed.poseSeconds,evidence.initial.poseSeconds)
         assert.ok(Number.isFinite(evidence.keyed.position.anchor))
         assert.notDeepEqual(evidence.keyed.eye,evidence.initial.eye)
         await page.keyboard.press('Home')
         await wait(page)
-        assert.deepEqual((await state(page)).eye,evidence.initial.eye)
+        evidence.home=await state(page)
+        assert.equal(evidence.home.frame,1)
+        assert.deepEqual(evidence.home.position,{at:0,pan:0,zoom:1})
+        if(evidence.initial.frame===1) assert.deepEqual(evidence.home.eye,evidence.initial.eye)
         await page.mouse.move(400,320)
         await page.mouse.wheel(0,315)
         await page.waitForFunction(()=>window.dh.inspect().position.at>.1)
@@ -210,6 +232,12 @@ async function check(key,viewport,options={}) {
         await page.click('#help')
         await page.waitForSelector('dialog[open]')
         await page.keyboard.press('Escape')
+        await page.click('#help')
+        await page.click('#fromFirst')
+        evidence.fromFirst=await valid(Object.keys(models)[0])
+        assert.ok(evidence.fromFirst.walking)
+        await page.click('#cruise')
+        assert.ok(!(await state(page)).walking)
         for (const id of [...Object.keys(models).filter(id=>id!==initial),initial]) {
           await page.click('#chapters [data-key="'+id+'"]')
           evidence.samples.push(await valid(id))
@@ -237,7 +265,7 @@ async function check(key,viewport,options={}) {
         evidence.gestures=await state(page)
         assert.ok(Number.isFinite(evidence.gestures.position.anchor))
         const {at,pan,zoom}=evidence.gestures.position
-        assert.ok(at>.1 && pan>.3 && zoom>1.1)
+        assert.ok(at>evidence.initial.position.at+.1 && pan>.3 && zoom>1.1)
         assert.ok(!(await page.locator('#swipe').isVisible()))
         await page.locator('#clean').tap()
         assert.ok((await state(page)).hidden)
@@ -277,11 +305,13 @@ async function check(key,viewport,options={}) {
 try {
   await check('sample',compact)
   for (const name of Object.keys(models)) await check('sample-'+name,compact)
+  for (const name of Object.keys(models)) await check('portrait-'+name,narrow,{isMobile:true,hasTouch:true})
   for (const name of Object.keys(models).filter(k=>landmarks[k])) {
     await check('score-'+name,compact)
     await check('upright-'+name,narrow,{isMobile:true,hasTouch:true})
   }
   await check('fallback',narrow)
+  await check('typeset',narrow)
   await check('desktop',wide)
   await check('touch',narrow,{deviceScaleFactor:2,isMobile:true,hasTouch:true})
   await check('recovery',compact)
