@@ -1,7 +1,7 @@
 """Inside the mural. The camera and foreground exist in the same space as the distant gallery."""
 from math import sin,cos,pi
 from ..stage import V,Mesh,group,camera,track
-from . import court,pool
+from . import court,pool,horizon,birds
 from .colour import setup,Palette,X,Y,Z,TWO,path,ease
 
 
@@ -20,8 +20,10 @@ def build(sc,shot,*,preview=False):
     sc.frame_end=216
     m=Palette(preview)
     g=group('莲池 · 微风')
+    horizon.build(sc,m)
     pool.pool(sc,m,g)
     pool.platform(m,g)
     pool.flowers(sc,g,m)
+    birds.swim(sc,m,shot)
     court.court(m,preview)
     across(sc,g)
