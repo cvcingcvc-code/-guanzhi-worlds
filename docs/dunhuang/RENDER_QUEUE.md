@@ -161,3 +161,13 @@ python scripts/dunhuang.py bloom build/dunhuang/within/B03/bloom --save --previe
 ```
 
 [复开实收](../../evidence/dunhuang/within/B03/frames.jsonl)。每帧 9.139–13.917 秒，峰值 591.2 MiB。首尾焦距 43 和 65 mm，中途 39 和 48 mm。
+
+## R11 · 白鹿定稿复验
+
+```sh
+python scripts/dunhuang.py river build/dunhuang/master/R11/river --save --width 800 --samples 7 --bounces 0 --threads 1 --frames 1,108,216
+python scripts/dunhuang_audit.py river
+python -m scenes.dunhuang.river.audit showcase/dunhuang/projects/river.blend
+```
+
+A1 的 13 次试拍见[山水记录](RIVER.md)。A0 从同一组源码在独立目录使用出片入口，得到 [800 像素复验](../../evidence/dunhuang/master/R11/river-0108.png) 和[出片工程](../../showcase/dunhuang/projects/river.blend)。三帧 10.047、6.48、6.363 秒，峰值 594.2 MiB。原试拍与复建文件的保存分辨率和附加属性不同，分别保留摘要。两次的物件、网格、顶点、材质、动作数量以及三帧的机位、欧拉角、焦距和对焦距离逐值相同。A0 再从归档文件检查全段白鹿、固定机位范围和曲流，见[复验数据](../../evidence/dunhuang/projects/river-contact.json)。正式段待 S06 结束后分开测成本。

@@ -1,0 +1,2467 @@
+{
+  "bpy": "4.5.17",
+  "render": "Cycles CPU, one thread, zero bounces, no denoising, Standard / None / 0 EV",
+  "trials": [
+    {
+      "version": "R01b",
+      "base": "8dafaed9a091bf9c1e8416fd689b0e4c59a0b765",
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m scenes.dunhuang.river.study R01b --frames 1,108,216 --width 512 --samples 4 --save",
+      "run": {
+        "name": "敦煌 · river",
+        "shot": "river",
+        "objects": 10,
+        "camera": "DH_青绿游春",
+        "lens": 35.0,
+        "frames": [
+          1,
+          216
+        ],
+        "fps": 24,
+        "engine": "CYCLES",
+        "materials": 125,
+        "actions": 5,
+        "meshes": 9,
+        "vertices": 75923,
+        "textures": 0,
+        "armatures": 0,
+        "source": "91fcb61b7c32b82784e661bb6e304219160f3a68424d456f7ce315455bbd364f",
+        "width": 512,
+        "samples": 4,
+        "preview": false,
+        "threads": 1,
+        "seed": 407,
+        "bounces": 0,
+        "triangles": 134192,
+        "colour": [
+          "Standard",
+          "None",
+          0.0
+        ],
+        "blend_sha256": "fcf881fca1794858470059bc1f9b34462e1d2bb5af59006a2c403b15b797351b",
+        "blend_bytes": 2287752,
+        "build_seconds": 3.926
+      },
+      "frames": [
+        {
+          "frame": 1,
+          "file": "river-0001.png",
+          "sha256": "58e58c07cb731e00a1c288d598056632f10c7721906fcb467ff55929300a3260",
+          "rgb": "65acb0cea9b7ae1303c9355a90425dd1314601393308a90a24c790210e118d70",
+          "seconds": 3.083,
+          "peak_mib": 443.8,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -2.55720853805542,
+            -16.0,
+            2.7239999771118164
+          ],
+          "euler": [
+            1.5193265676498413,
+            1.6726904306096912e-09,
+            -0.00988840777426958
+          ],
+          "focus": 11.215399742126465,
+          "lens": 35.0,
+          "evidence": "evidence/dunhuang/river/R01b-0001.png"
+        },
+        {
+          "frame": 108,
+          "file": "river-0108.png",
+          "sha256": "072d265edcdafdbd03c822e15aad8d8f33fa64ceb4556c80ce08dd98dc0312c9",
+          "rgb": "01a5eac72cadab6725ad905f1421d6158f64852fd1b545cb78050821dfd9112e",
+          "seconds": 2.391,
+          "peak_mib": 454.4,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -0.04125025495886803,
+            -0.07441860437393188,
+            2.168464422225952
+          ],
+          "euler": [
+            1.574855089187622,
+            -1.0856656018631838e-08,
+            -0.30882492661476135
+          ],
+          "focus": 11.756265640258789,
+          "lens": 35.0
+        },
+        {
+          "frame": 216,
+          "file": "river-0216.png",
+          "sha256": "8e8e404a44a15d5655aa344c277d4239ccbbd5e453a07eeb09565b63746555e3",
+          "rgb": "326306088d734b794af0eb8ae618ee62389ca766d88460ed814b66f29e62f134",
+          "seconds": 3.966,
+          "peak_mib": 454.8,
+          "camera": "DH_青绿游春",
+          "eye": [
+            2.55720853805542,
+            16.0,
+            2.9619998931884766
+          ],
+          "euler": [
+            1.5134549140930176,
+            -1.3588723923874113e-08,
+            0.31407371163368225
+          ],
+          "focus": 11.79543685913086,
+          "lens": 35.0
+        }
+      ]
+    },
+    {
+      "version": "R02",
+      "base": "8dafaed9a091bf9c1e8416fd689b0e4c59a0b765",
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m scenes.dunhuang.river.study R02 --frames 1,108,216 --width 512 --samples 4 --save",
+      "run": {
+        "name": "敦煌 · river",
+        "shot": "river",
+        "objects": 16,
+        "camera": "DH_青绿游春",
+        "lens": 35.0,
+        "frames": [
+          1,
+          216
+        ],
+        "fps": 24,
+        "engine": "CYCLES",
+        "materials": 133,
+        "actions": 10,
+        "meshes": 15,
+        "vertices": 128225,
+        "textures": 0,
+        "armatures": 0,
+        "source": "4ae56ac5df3c9210522305217815e84dd7a592c29630c22d6043987451248b39",
+        "width": 512,
+        "samples": 4,
+        "preview": false,
+        "threads": 1,
+        "seed": 407,
+        "bounces": 0,
+        "triangles": 236776,
+        "colour": [
+          "Standard",
+          "None",
+          0.0
+        ],
+        "blend_sha256": "6543623e5b2fb3eccfc66179f0b80db73a81b3c2af8ab1de07c057db78a4ed2e",
+        "blend_bytes": 3689314,
+        "build_seconds": 5.053
+      },
+      "frames": [
+        {
+          "frame": 1,
+          "file": "river-0001.png",
+          "sha256": "656152cfb5d66c6e6c6ff1a3a9ac9be9273fefa4305a072f4cdc8aad8a0f706c",
+          "rgb": "b7b68df06bd10e4ead7180e23eb8d62d5f6ec76bc7ab60d7a2f328a7de02414a",
+          "seconds": 5.351,
+          "peak_mib": 498.3,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -2.55720853805542,
+            -16.0,
+            2.7239999771118164
+          ],
+          "euler": [
+            1.5193265676498413,
+            1.6726904306096912e-09,
+            -0.00988840777426958
+          ],
+          "focus": 11.215399742126465,
+          "lens": 35.0,
+          "evidence": "evidence/dunhuang/river/R02-0001.png"
+        },
+        {
+          "frame": 108,
+          "file": "river-0108.png",
+          "sha256": "8f28ea052281bedf6d9a5d50b5add10bb9706e7735214c80fcc83a4a2bf9a2d7",
+          "rgb": "b15d9322657f8a15aee98feaa26413e0cd95ebb7ffac12337225429ed0ff1eaf",
+          "seconds": 6.895,
+          "peak_mib": 510.9,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -0.04125025495886803,
+            -0.07441860437393188,
+            2.168464422225952
+          ],
+          "euler": [
+            1.574855089187622,
+            -1.0856656018631838e-08,
+            -0.30882492661476135
+          ],
+          "focus": 11.756265640258789,
+          "lens": 35.0
+        },
+        {
+          "frame": 216,
+          "file": "river-0216.png",
+          "sha256": "aad954f9fee6ba31a5d4793d76bd10ac15b9ecadd69c866fefdd627440bbb534",
+          "rgb": "f52fa338d768afe37ac5e56200e9874318bf2f191aa7cf71e41489980fdc18c5",
+          "seconds": 6.977,
+          "peak_mib": 510.9,
+          "camera": "DH_青绿游春",
+          "eye": [
+            2.55720853805542,
+            16.0,
+            2.9619998931884766
+          ],
+          "euler": [
+            1.5134549140930176,
+            -1.3588723923874113e-08,
+            0.31407371163368225
+          ],
+          "focus": 11.79543685913086,
+          "lens": 35.0
+        }
+      ]
+    },
+    {
+      "version": "R03",
+      "base": "8dafaed9a091bf9c1e8416fd689b0e4c59a0b765",
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m scenes.dunhuang.river.study R03 --frames 1,108,216 --width 512 --samples 4 --save",
+      "run": {
+        "name": "敦煌 · river",
+        "shot": "river",
+        "objects": 32,
+        "camera": "DH_青绿游春",
+        "lens": 35.0,
+        "frames": [
+          1,
+          216
+        ],
+        "fps": 24,
+        "engine": "CYCLES",
+        "materials": 170,
+        "actions": 10,
+        "meshes": 31,
+        "vertices": 156485,
+        "textures": 0,
+        "armatures": 0,
+        "source": "7f0444503f6c1cce986583e37e09eb7e629b846b7c15fa628cf8553ed5748dfe",
+        "width": 512,
+        "samples": 4,
+        "preview": false,
+        "threads": 1,
+        "seed": 407,
+        "bounces": 0,
+        "triangles": 289592,
+        "colour": [
+          "Standard",
+          "None",
+          0.0
+        ],
+        "blend_sha256": "d1a40536dbfab0d3c322f54d151b90ea7853298936dce2d19ae23fed3c2de4cc",
+        "blend_bytes": 4286655,
+        "build_seconds": 2.884
+      },
+      "frames": [
+        {
+          "frame": 1,
+          "file": "river-0001.png",
+          "sha256": "8f9e492cb659b894c63981ae24e5795e6ef517bd903e6c1f85fcba46c3ff20fd",
+          "rgb": "0dcf6a02e04724b2b4f3773b812d6feed56b1f51341a50d2f2c88f8bd71d6dc7",
+          "seconds": 6.607,
+          "peak_mib": 524.6,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -2.55720853805542,
+            -16.0,
+            2.7239999771118164
+          ],
+          "euler": [
+            1.5193265676498413,
+            1.6726904306096912e-09,
+            -0.00988840777426958
+          ],
+          "focus": 11.215399742126465,
+          "lens": 35.0,
+          "evidence": "evidence/dunhuang/river/R03-0001.png"
+        },
+        {
+          "frame": 108,
+          "file": "river-0108.png",
+          "sha256": "64367cf981468a8075eb4084618e6589fc7ce16bd0ffdf5c170da23cb39dc075",
+          "rgb": "2e81266376cbe1c0d88284a8190d813bbbf9f0d0c7c96b91d2d057ab4bd5c04d",
+          "seconds": 6.37,
+          "peak_mib": 537.2,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -0.04125025495886803,
+            -0.07441860437393188,
+            2.168464422225952
+          ],
+          "euler": [
+            1.574855089187622,
+            -1.0856656018631838e-08,
+            -0.30882492661476135
+          ],
+          "focus": 11.756265640258789,
+          "lens": 35.0
+        },
+        {
+          "frame": 216,
+          "file": "river-0216.png",
+          "sha256": "d8f6771a6a7c352c69e6d70df14369dd60905cff06b8dd20ce805fd9a3207931",
+          "rgb": "fce985c765bea2e82251213f4d8f692b52e54451ea850a517d69f732946bbc2e",
+          "seconds": 6.191,
+          "peak_mib": 537.9,
+          "camera": "DH_青绿游春",
+          "eye": [
+            2.55720853805542,
+            16.0,
+            2.9619998931884766
+          ],
+          "euler": [
+            1.5628955364227295,
+            7.1063910311863765e-09,
+            0.17817537486553192
+          ],
+          "focus": 14.428871154785156,
+          "lens": 35.0
+        }
+      ]
+    },
+    {
+      "version": "R04",
+      "base": "1ca9c3c3a494a6fbf4f2c27e965c2c4f665059b2",
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m scenes.dunhuang.river.study R04 --frames 1,64,108,156,216 --width 512 --samples 4 --save",
+      "run": {
+        "name": "敦煌 · river",
+        "shot": "river",
+        "objects": 42,
+        "camera": "DH_青绿游春",
+        "lens": 35.0,
+        "frames": [
+          1,
+          216
+        ],
+        "fps": 24,
+        "engine": "CYCLES",
+        "materials": 193,
+        "actions": 13,
+        "meshes": 41,
+        "vertices": 187797,
+        "textures": 0,
+        "armatures": 0,
+        "source": "612416bbadd8f8222224484cba151227663a893302961ddacb38893fe98dc029",
+        "width": 512,
+        "samples": 4,
+        "preview": false,
+        "threads": 1,
+        "seed": 407,
+        "bounces": 0,
+        "triangles": 325190,
+        "colour": [
+          "Standard",
+          "None",
+          0.0
+        ],
+        "blend_sha256": "ee61d16d5e30bdcbc78111cd4c706db2d3e7be75fd458db59e853a11d2a3d4c8",
+        "blend_bytes": 4965953,
+        "build_seconds": 5.783
+      },
+      "frames": [
+        {
+          "frame": 1,
+          "file": "river-0001.png",
+          "sha256": "255f683c22e5a5b07aa8eb327899baa1867e0fafa69fd0078a9e88c19f5441bc",
+          "rgb": "dac04ce977d17101a11de5063694f6ece7dc382aa20b8e293bee59357c165a3b",
+          "seconds": 5.373,
+          "peak_mib": 540.7,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -2.55720853805542,
+            -16.0,
+            2.7239999771118164
+          ],
+          "euler": [
+            1.5193265676498413,
+            1.6726904306096912e-09,
+            -0.00988840777426958
+          ],
+          "focus": 11.215399742126465,
+          "lens": 35.0
+        },
+        {
+          "frame": 64,
+          "file": "river-0064.png",
+          "sha256": "3c80010325f436ceb727dd1da5e71088714190c169cf821e862e221566f58919",
+          "rgb": "ef51c46bcc6ac79005e593183319fce2e5860de9db18671c4ce02d52d04f3348",
+          "seconds": 6.215,
+          "peak_mib": 550.9,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -2.9985218048095703,
+            -6.623256206512451,
+            2.2572755813598633
+          ],
+          "euler": [
+            1.5651942491531372,
+            -2.013837629988302e-08,
+            -0.4458972215652466
+          ],
+          "focus": 12.413960456848145,
+          "lens": 35.0
+        },
+        {
+          "frame": 108,
+          "file": "river-0108.png",
+          "sha256": "5505212c43c37db73ad1a93d8e8fd6ba30d65245ff6aa14c5a85a8018a0140ca",
+          "rgb": "2ceb8c18709b332c2a8592324818483d0669440c8263b93cf3fbe53b6935c185",
+          "seconds": 5.771,
+          "peak_mib": 551.8,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -0.04125025495886803,
+            -0.07441860437393188,
+            2.168464422225952
+          ],
+          "euler": [
+            1.574855089187622,
+            -1.0856656018631838e-08,
+            -0.30882492661476135
+          ],
+          "focus": 11.756265640258789,
+          "lens": 35.0,
+          "evidence": "evidence/dunhuang/river/R04-0108.png"
+        },
+        {
+          "frame": 156,
+          "file": "river-0156.png",
+          "sha256": "cd1cb96cc11a67651b76af074fb1916f32c811a7638d2f15db4cb7bee2d6f269",
+          "rgb": "a89c2b689b1ab9830f9a6f6b3db8bcbf97af7fbef99b086b380faa6b34c5d5bf",
+          "seconds": 5.503,
+          "peak_mib": 551.9,
+          "camera": "DH_青绿游春",
+          "eye": [
+            3.110917568206787,
+            7.069767475128174,
+            2.3775131702423096
+          ],
+          "euler": [
+            1.5633103847503662,
+            -9.6679499961283e-09,
+            0.11679957062005997
+          ],
+          "focus": 11.514239311218262,
+          "lens": 35.0
+        },
+        {
+          "frame": 216,
+          "file": "river-0216.png",
+          "sha256": "0b09965695a7a3500b36fb986214ef053713a3ee79fcbc373fd112dfb1d67672",
+          "rgb": "57022e737d41f53fdca81f89bac26653898bcca6dfbe1f883904d1032d8f5bae",
+          "seconds": 3.504,
+          "peak_mib": 551.9,
+          "camera": "DH_青绿游春",
+          "eye": [
+            2.55720853805542,
+            16.0,
+            2.9619998931884766
+          ],
+          "euler": [
+            1.5628955364227295,
+            7.1063910311863765e-09,
+            0.17817537486553192
+          ],
+          "focus": 14.428871154785156,
+          "lens": 35.0
+        }
+      ]
+    },
+    {
+      "version": "R05",
+      "base": "1ca9c3c3a494a6fbf4f2c27e965c2c4f665059b2",
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m scenes.dunhuang.river.study R05 --frames 1,64,108,156,216 --width 512 --samples 4 --save",
+      "run": {
+        "name": "敦煌 · river",
+        "shot": "river",
+        "objects": 46,
+        "camera": "DH_青绿游春",
+        "lens": 35.0,
+        "frames": [
+          1,
+          216
+        ],
+        "fps": 24,
+        "engine": "CYCLES",
+        "materials": 217,
+        "actions": 16,
+        "meshes": 45,
+        "vertices": 193203,
+        "textures": 0,
+        "armatures": 0,
+        "source": "59fc84d2c23db15f07655d5e79fb04f4fc6fffc20cae80c6df3022de59741229",
+        "width": 512,
+        "samples": 4,
+        "preview": false,
+        "threads": 1,
+        "seed": 407,
+        "bounces": 0,
+        "triangles": 331984,
+        "colour": [
+          "Standard",
+          "None",
+          0.0
+        ],
+        "blend_sha256": "7b1fe7f94a5dd72d2f82a8d3e2ef53ad3a69fde6869090b35f80a25d92416b09",
+        "blend_bytes": 5112654,
+        "build_seconds": 6.41
+      },
+      "frames": [
+        {
+          "frame": 1,
+          "file": "river-0001.png",
+          "sha256": "e3c095b62e27c63ecbc313b1e97a94c662890f2959adbf984d98074266acf267",
+          "rgb": "05a2a77eeee473d83749d9468741b52f211927fcdccf013619d9adec686a2009",
+          "seconds": 6.228,
+          "peak_mib": 542.3,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -2.55720853805542,
+            -16.0,
+            2.7239999771118164
+          ],
+          "euler": [
+            1.5193265676498413,
+            1.6726904306096912e-09,
+            -0.00988840777426958
+          ],
+          "focus": 11.215399742126465,
+          "lens": 35.0
+        },
+        {
+          "frame": 64,
+          "file": "river-0064.png",
+          "sha256": "a64f392b42554b1b24c9a85e1ff92904049b30b7b66f772df57c03fb617dfbd6",
+          "rgb": "cf88a801f8ab0a8c09dc30a975d0e13b805fd3ae8cfda6debf4a915982bc2859",
+          "seconds": 5.403,
+          "peak_mib": 554.4,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -2.9985218048095703,
+            -6.623256206512451,
+            2.2572755813598633
+          ],
+          "euler": [
+            1.5651350021362305,
+            7.757704167943302e-08,
+            -0.42333534359931946
+          ],
+          "focus": 12.28459358215332,
+          "lens": 35.0
+        },
+        {
+          "frame": 108,
+          "file": "river-0108.png",
+          "sha256": "6b933467f907a46baae450dfa0ef97d4f6bd61dfa8ed5dea445b4a9be9e92c87",
+          "rgb": "6877330de873417c2d373d1d3868c47d28fc0a5373815babf6e5030a2c88e146",
+          "seconds": 5.367,
+          "peak_mib": 555.0,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -0.04125025495886803,
+            -0.07441860437393188,
+            2.168464422225952
+          ],
+          "euler": [
+            1.5749255418777466,
+            -1.4762931321854467e-08,
+            -0.24868768453598022
+          ],
+          "focus": 11.55558967590332,
+          "lens": 35.0,
+          "evidence": "evidence/dunhuang/river/R05-0108.png"
+        },
+        {
+          "frame": 156,
+          "file": "river-0156.png",
+          "sha256": "fc95afc259d44d8575b41c3d702d77319b7a2fede59e745703f2a756db9ed337",
+          "rgb": "41306c8b6c4d2769d863db85441917888b489053507120c52ac0b0b34c278d47",
+          "seconds": 5.212,
+          "peak_mib": 555.2,
+          "camera": "DH_青绿游春",
+          "eye": [
+            3.110917568206787,
+            7.069767475128174,
+            2.3775131702423096
+          ],
+          "euler": [
+            1.5633281469345093,
+            -6.456917223118808e-09,
+            0.13536740839481354
+          ],
+          "focus": 11.541370391845703,
+          "lens": 35.0
+        },
+        {
+          "frame": 216,
+          "file": "river-0216.png",
+          "sha256": "7a77980254515241520fc516d9aafe096bfd4fe97bcbf007b8c1f88e06ab7f6e",
+          "rgb": "5dc664885926e9b619d74aeb6c7b29485df7244ddcf0ebe83afedb88af67aeb8",
+          "seconds": 5.039,
+          "peak_mib": 555.2,
+          "camera": "DH_青绿游春",
+          "eye": [
+            2.55720853805542,
+            16.0,
+            2.9619998931884766
+          ],
+          "euler": [
+            1.5628955364227295,
+            7.1063910311863765e-09,
+            0.17817537486553192
+          ],
+          "focus": 14.428871154785156,
+          "lens": 35.0
+        }
+      ]
+    },
+    {
+      "version": "R06",
+      "base": "1ca9c3c3a494a6fbf4f2c27e965c2c4f665059b2",
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m scenes.dunhuang.river.study R06 --frames 216,156,108,1 --width 512 --samples 4 --save",
+      "run": {
+        "name": "敦煌 · river",
+        "shot": "river",
+        "objects": 48,
+        "camera": "DH_青绿游春",
+        "lens": 35.0,
+        "frames": [
+          1,
+          216
+        ],
+        "fps": 24,
+        "engine": "CYCLES",
+        "materials": 238,
+        "actions": 16,
+        "meshes": 47,
+        "vertices": 220333,
+        "textures": 0,
+        "armatures": 0,
+        "source": "972b13bc28c7ab3893ea97656e554370acd19519822aa195c67ab6ed27d1dc1f",
+        "width": 512,
+        "samples": 4,
+        "preview": false,
+        "threads": 1,
+        "seed": 407,
+        "bounces": 0,
+        "triangles": 377384,
+        "colour": [
+          "Standard",
+          "None",
+          0.0
+        ],
+        "blend_sha256": "df80d79946576f316ee0bfd9164f71d3533221617e9f3a911a93c13427281a6c",
+        "blend_bytes": 5939223,
+        "build_seconds": 9.607
+      },
+      "frames": [
+        {
+          "frame": 216,
+          "file": "river-0216.png",
+          "sha256": "cab0e759e87d5ed422dfb9e1dc5902ad4863b1d9dad16b95c6442f81fda48eaf",
+          "rgb": "a17e0290b0d6bc5029594357765b9a29eb7552a2c8cf4275a8726279b053a2ee",
+          "seconds": 5.22,
+          "peak_mib": 525.5,
+          "camera": "DH_青绿游春",
+          "eye": [
+            2.55720853805542,
+            16.0,
+            2.9619998931884766
+          ],
+          "euler": [
+            1.5628955364227295,
+            7.1063910311863765e-09,
+            0.17817537486553192
+          ],
+          "focus": 14.428871154785156,
+          "lens": 35.0,
+          "evidence": "evidence/dunhuang/river/R06-0216.png"
+        },
+        {
+          "frame": 156,
+          "file": "river-0156.png",
+          "sha256": "e2809edbd19e23096306e57057a225b13aa22e9123c489fadf6a057b5b6d20b6",
+          "rgb": "ba63951678235965bdce5fdd936f5d7254a8b4b8a88ad489b4fec8256c9bf960",
+          "seconds": 4.997,
+          "peak_mib": 533.6,
+          "camera": "DH_青绿游春",
+          "eye": [
+            3.110917568206787,
+            7.069767475128174,
+            2.3775131702423096
+          ],
+          "euler": [
+            1.5633281469345093,
+            -6.456917223118808e-09,
+            0.13536740839481354
+          ],
+          "focus": 11.541370391845703,
+          "lens": 35.0
+        },
+        {
+          "frame": 108,
+          "file": "river-0108.png",
+          "sha256": "2893c783fe4e4678afda528903e6ec6d7acd650f71c99641e69ab538c04d1f1f",
+          "rgb": "9c209476586a84340aa7ea9fa09aff9008afaa6cf937450531078a3179b63b79",
+          "seconds": 3.229,
+          "peak_mib": 533.9,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -0.04125025495886803,
+            -0.07441860437393188,
+            2.168464422225952
+          ],
+          "euler": [
+            1.5749255418777466,
+            -1.4762931321854467e-08,
+            -0.24868768453598022
+          ],
+          "focus": 11.55558967590332,
+          "lens": 35.0
+        },
+        {
+          "frame": 1,
+          "file": "river-0001.png",
+          "sha256": "3ea630ee9a2a71f7fe8bbe7140615c02cbeabd4ce6d375e5c4d7b33208ccc996",
+          "rgb": "5e783750f872bab2a8a3bf06967d1ee247271c33194a893907918afaca2d6611",
+          "seconds": 2.472,
+          "peak_mib": 534.0,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -2.55720853805542,
+            -16.0,
+            2.7239999771118164
+          ],
+          "euler": [
+            1.5193265676498413,
+            1.6726904306096912e-09,
+            -0.00988840777426958
+          ],
+          "focus": 11.215399742126465,
+          "lens": 35.0
+        }
+      ]
+    },
+    {
+      "version": "R07",
+      "base": "1ca9c3c3a494a6fbf4f2c27e965c2c4f665059b2",
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m scenes.dunhuang.river.study R07 --frames 56,82,108,121,132 --width 512 --samples 4 --save",
+      "run": {
+        "name": "敦煌 · river",
+        "shot": "river",
+        "objects": 50,
+        "camera": "DH_青绿游春",
+        "lens": 35.0,
+        "frames": [
+          1,
+          216
+        ],
+        "fps": 24,
+        "engine": "CYCLES",
+        "materials": 260,
+        "actions": 17,
+        "meshes": 49,
+        "vertices": 223635,
+        "textures": 0,
+        "armatures": 0,
+        "source": "b02c8266a296d3a67ac7b1cfc8b455afd9c8574c5d793af1355197844700dbae",
+        "width": 512,
+        "samples": 4,
+        "preview": false,
+        "threads": 1,
+        "seed": 407,
+        "bounces": 0,
+        "triangles": 383304,
+        "colour": [
+          "Standard",
+          "None",
+          0.0
+        ],
+        "blend_sha256": "37b744113998a80d97b4b8a1181e8abe1b7f6f286321b8c25b7c981dfebb69d5",
+        "blend_bytes": 6363816,
+        "build_seconds": 10.46
+      },
+      "frames": [
+        {
+          "frame": 56,
+          "file": "river-0056.png",
+          "sha256": "eaf50ca933e56564d3a945bd79566b7a9dfed948ce7a3e71545bb5dea42bc777",
+          "rgb": "f2104fb91b4b0c2fb714f618da5b5b1b69dea404ffd183451372ae3731d97aa3",
+          "seconds": 5.117,
+          "peak_mib": 531.2,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -3.2652196884155273,
+            -7.813953399658203,
+            2.299668788909912
+          ],
+          "euler": [
+            1.5612142086029053,
+            4.817027843273536e-08,
+            -0.4117230176925659
+          ],
+          "focus": 12.22186279296875,
+          "lens": 35.0
+        },
+        {
+          "frame": 82,
+          "file": "river-0082.png",
+          "sha256": "86755b55371eba96b438206295c712a7889c512c567415025c0ac5738455909d",
+          "rgb": "65d351c6ebd64ed74e4f108f4078c0d32129114be1af7dbe37c7829782b73c6d",
+          "seconds": 2.849,
+          "peak_mib": 540.5,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -2.035487174987793,
+            -3.944185972213745,
+            2.1895663738250732
+          ],
+          "euler": [
+            1.571603536605835,
+            -5.21175635981308e-09,
+            -0.39646095037460327
+          ],
+          "focus": 12.141801834106445,
+          "lens": 35.0
+        },
+        {
+          "frame": 108,
+          "file": "river-0108.png",
+          "sha256": "1601987a37d230c93c65afcf5a851c86beebdf95191c89847b1c9cdd93656f22",
+          "rgb": "6b9714210c80bb0251d00c091a88369f78008dd6d5eeda85faf07b865a648963",
+          "seconds": 2.063,
+          "peak_mib": 540.8,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -0.04125025495886803,
+            -0.07441860437393188,
+            2.168464422225952
+          ],
+          "euler": [
+            1.5749255418777466,
+            -1.4762931321854467e-08,
+            -0.24868768453598022
+          ],
+          "focus": 11.55558967590332,
+          "lens": 35.0,
+          "evidence": "evidence/dunhuang/river/R07-0108.png"
+        },
+        {
+          "frame": 121,
+          "file": "river-0121.png",
+          "sha256": "fc7ba73765896401cb8d5e44b354e60d96e3d1d39f468a5629fdfbfb97ecabc0",
+          "rgb": "461f62e860a47fb0d06ab4639265980463778fcc24b9c4f6a161640e6f362c35",
+          "seconds": 1.89,
+          "peak_mib": 544.7,
+          "camera": "DH_青绿游春",
+          "eye": [
+            1.0150381326675415,
+            1.860465168952942,
+            2.1940486431121826
+          ],
+          "euler": [
+            1.5734940767288208,
+            -1.1198354243902031e-08,
+            -0.14436696469783783
+          ],
+          "focus": 11.317777633666992,
+          "lens": 35.0
+        },
+        {
+          "frame": 132,
+          "file": "river-0132.png",
+          "sha256": "65c97dbbb61f2f280530f259055d854fcc6875dfa3e4c2a5b6b8b5baedf24e91",
+          "rgb": "0425736ffa485dfb9ab5ffaf413a9cb99b3d8d4b44145f41f952635b14a2a491",
+          "seconds": 2.674,
+          "peak_mib": 544.7,
+          "camera": "DH_青绿游春",
+          "eye": [
+            1.8328773975372314,
+            3.497673988342285,
+            2.234361171722412
+          ],
+          "euler": [
+            1.570557713508606,
+            -7.584412209382663e-09,
+            -0.0521283857524395
+          ],
+          "focus": 11.2146577835083,
+          "lens": 35.0
+        }
+      ]
+    },
+    {
+      "version": "R08",
+      "base": "031e72257f3b05800a02cd16c7be908550f954d0",
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m scenes.dunhuang.river.study R08 --frames 1,56,82,108,121,156,216 --width 512 --samples 4 --save",
+      "run": {
+        "name": "敦煌 · river",
+        "shot": "river",
+        "objects": 91,
+        "camera": "DH_青绿游春",
+        "lens": 35.0,
+        "frames": [
+          1,
+          216
+        ],
+        "fps": 24,
+        "engine": "CYCLES",
+        "materials": 269,
+        "actions": 37,
+        "meshes": 90,
+        "vertices": 274501,
+        "textures": 0,
+        "armatures": 0,
+        "source": "0e23c13a4b51eff18419faf1fc1e22fb599c8336dd524ea930f073c67d121f41",
+        "width": 512,
+        "samples": 4,
+        "preview": false,
+        "threads": 1,
+        "seed": 407,
+        "bounces": 0,
+        "triangles": 462432,
+        "colour": [
+          "Standard",
+          "None",
+          0.0
+        ],
+        "blend_sha256": "db5555088dcf6d38dc45a82f2f466218ebfe8e550d302e2d78b5e75a8c218fec",
+        "blend_bytes": 7154783,
+        "build_seconds": 6.209
+      },
+      "frames": [
+        {
+          "frame": 1,
+          "file": "river-0001.png",
+          "sha256": "b2108d87df7c7759ba1f26ec468b793934bd97ec067b8a0230f2b6974e4ba5a0",
+          "rgb": "c68153e8e2cbcc786bd2807ca1c66de265689b5a8397dc8f4194a1b8f3367f13",
+          "seconds": 4.607,
+          "peak_mib": 549.0,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -2.55720853805542,
+            -16.0,
+            2.7239999771118164
+          ],
+          "euler": [
+            1.5193265676498413,
+            1.6726904306096912e-09,
+            -0.00988840777426958
+          ],
+          "focus": 11.215399742126465,
+          "lens": 35.0
+        },
+        {
+          "frame": 56,
+          "file": "river-0056.png",
+          "sha256": "4cdf689048af58069884b6c8967ef3f6fbe0c677ca2be9b2d8fc3877e1d2f39f",
+          "rgb": "d043415f7d0f6892b95ab1f88fafc6483290db263a7c399a8aeeea336f7b5ab1",
+          "seconds": 3.807,
+          "peak_mib": 561.8,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -3.2652196884155273,
+            -7.813953399658203,
+            2.299668788909912
+          ],
+          "euler": [
+            1.5612142086029053,
+            4.817027843273536e-08,
+            -0.4117230176925659
+          ],
+          "focus": 12.22186279296875,
+          "lens": 35.0
+        },
+        {
+          "frame": 82,
+          "file": "river-0082.png",
+          "sha256": "0f0f99632e2f485d2164eaac996453562ba178d809d178fd3f1eda18a4f91326",
+          "rgb": "47cda26b8a8191ddcce2fe6c40365f7ab5208f3a27e30f22dce7242eee8b9ee3",
+          "seconds": 3.191,
+          "peak_mib": 561.8,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -2.035487174987793,
+            -3.944185972213745,
+            2.1895663738250732
+          ],
+          "euler": [
+            1.571603536605835,
+            -5.21175635981308e-09,
+            -0.39646095037460327
+          ],
+          "focus": 12.141801834106445,
+          "lens": 35.0
+        },
+        {
+          "frame": 108,
+          "file": "river-0108.png",
+          "sha256": "d3962e63a23f7b4ab0907f84068901103b3c4f700f546769d66c3b16a35f45f5",
+          "rgb": "d369708ce9c342341987b7f8db3c3193799068535552a67bc53e31feaf8a72b9",
+          "seconds": 3.046,
+          "peak_mib": 561.8,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -0.04125025495886803,
+            -0.07441860437393188,
+            2.168464422225952
+          ],
+          "euler": [
+            1.5749255418777466,
+            -1.4762931321854467e-08,
+            -0.24868768453598022
+          ],
+          "focus": 11.55558967590332,
+          "lens": 35.0,
+          "evidence": "evidence/dunhuang/river/R08-0108.png"
+        },
+        {
+          "frame": 121,
+          "file": "river-0121.png",
+          "sha256": "c5e7e483e7e2f544a0a258c2b9f4cbe2293ad42432a4eb2938f668d5c84b3fb6",
+          "rgb": "72a2423e87b24185a6604b2b250147903a6744159becb4c76b40f514f11a16bd",
+          "seconds": 3.132,
+          "peak_mib": 561.8,
+          "camera": "DH_青绿游春",
+          "eye": [
+            1.0150381326675415,
+            1.860465168952942,
+            2.1940486431121826
+          ],
+          "euler": [
+            1.5734940767288208,
+            -1.1198354243902031e-08,
+            -0.14436696469783783
+          ],
+          "focus": 11.317777633666992,
+          "lens": 35.0
+        },
+        {
+          "frame": 156,
+          "file": "river-0156.png",
+          "sha256": "85fb8f9a6c460ed7cffa7cf354b893c81cfb44387ec71431f93121d698869639",
+          "rgb": "43d5d2ad532fdf3a433186094cae8a9cdfb2ea29edb457fe00a6f7b8c5b57476",
+          "seconds": 3.208,
+          "peak_mib": 561.8,
+          "camera": "DH_青绿游春",
+          "eye": [
+            3.110917568206787,
+            7.069767475128174,
+            2.3775131702423096
+          ],
+          "euler": [
+            1.5633281469345093,
+            -6.456917223118808e-09,
+            0.13536740839481354
+          ],
+          "focus": 11.541370391845703,
+          "lens": 35.0
+        },
+        {
+          "frame": 216,
+          "file": "river-0216.png",
+          "sha256": "3a12b05a9b9e6c2146d33b0388e09f685cfb4ac23de8a93026f4342daac64acf",
+          "rgb": "09d28f53f5624f80841a5d879a34c58bcba0e49f84fed702b82bb763dc25e957",
+          "seconds": 2.942,
+          "peak_mib": 561.8,
+          "camera": "DH_青绿游春",
+          "eye": [
+            2.55720853805542,
+            16.0,
+            2.9619998931884766
+          ],
+          "euler": [
+            1.5628955364227295,
+            7.1063910311863765e-09,
+            0.17817537486553192
+          ],
+          "focus": 14.428871154785156,
+          "lens": 35.0
+        }
+      ]
+    },
+    {
+      "version": "R09",
+      "base": "81c905884216c5190ed3ebb32249992d381128c9",
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m scenes.dunhuang.river.study R09 --frames 1,56,108,216 --width 512 --samples 4 --save",
+      "run": {
+        "name": "敦煌 · river",
+        "shot": "river",
+        "objects": 94,
+        "camera": "DH_青绿游春",
+        "lens": 35.0,
+        "frames": [
+          1,
+          216
+        ],
+        "fps": 24,
+        "engine": "CYCLES",
+        "materials": 272,
+        "actions": 39,
+        "meshes": 93,
+        "vertices": 281460,
+        "textures": 0,
+        "armatures": 0,
+        "source": "a5f85ac16e8f98cd3e981542bd5e2bfeb3803f21a9d58f044442a86c51af65c2",
+        "width": 512,
+        "samples": 4,
+        "blend_sha256": "02df2f9f0ac2e0ea77df35fb4fdb5566d64ab8f41eb2df70324c22d2bbda14a6",
+        "preview": false,
+        "threads": 1,
+        "seed": 407,
+        "bounces": 0,
+        "triangles": 471882,
+        "colour": [
+          "Standard",
+          "None",
+          0.0
+        ],
+        "blend_bytes": 7344185,
+        "build_seconds": 7.999
+      },
+      "frames": [
+        {
+          "frame": 1,
+          "file": "river-0001.png",
+          "sha256": "bf1bffa429a1435cbda6e690758206ae7a52b79c66303ff935bb9c8e6c5a35cc",
+          "rgb": "600d7a3fa38c02a4ecf41a1d51d476e5a7cf57a042a03ddf9c3746dc16bdb8f4",
+          "seconds": 6.051,
+          "peak_mib": 558.5,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -2.55720853805542,
+            -16.0,
+            2.7239999771118164
+          ],
+          "euler": [
+            1.5193265676498413,
+            1.6726904306096912e-09,
+            -0.00988840777426958
+          ],
+          "focus": 11.215399742126465,
+          "lens": 35.0
+        },
+        {
+          "frame": 56,
+          "file": "river-0056.png",
+          "sha256": "c5dd9fa7a57b7a2a850b7f7e8bedae8724343641b138baffbf3c3afd7b135ae0",
+          "rgb": "9bc3a21d86a5ec5c60cd352041503f1dd33842191e8341ac63b74b0bbd5eeed2",
+          "seconds": 4.639,
+          "peak_mib": 571.0,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -3.2652196884155273,
+            -7.813953399658203,
+            2.299668788909912
+          ],
+          "euler": [
+            1.5612142086029053,
+            4.817027843273536e-08,
+            -0.4117230176925659
+          ],
+          "focus": 12.22186279296875,
+          "lens": 35.0,
+          "evidence": "evidence/dunhuang/river/R09-0056.png"
+        },
+        {
+          "frame": 108,
+          "file": "river-0108.png",
+          "sha256": "46cc25edac59a1ab77923d7fcca2e4ce0c99558aa6ea9d4ed4f39240e2afde68",
+          "rgb": "37895ceb26d758e7c0619174a87eb647190dc1bc23c5730f9796baf7be8ae8af",
+          "seconds": 4.501,
+          "peak_mib": 571.3,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -0.04125025495886803,
+            -0.07441860437393188,
+            2.168464422225952
+          ],
+          "euler": [
+            1.5749255418777466,
+            -1.4762931321854467e-08,
+            -0.24868768453598022
+          ],
+          "focus": 11.55558967590332,
+          "lens": 35.0
+        },
+        {
+          "frame": 216,
+          "file": "river-0216.png",
+          "sha256": "dad4b1f21affca368f2f658ea9c283293dd50e9a086afda57e5ec7fe1beb071f",
+          "rgb": "63424abe2987dc63503e6a32af3a0d3266513a667ac69dc572d58b1ac5052ad5",
+          "seconds": 4.861,
+          "peak_mib": 571.3,
+          "camera": "DH_青绿游春",
+          "eye": [
+            2.55720853805542,
+            16.0,
+            2.9619998931884766
+          ],
+          "euler": [
+            1.5628955364227295,
+            7.1063910311863765e-09,
+            0.17817537486553192
+          ],
+          "focus": 14.428871154785156,
+          "lens": 35.0
+        }
+      ]
+    },
+    {
+      "version": "R10",
+      "base": "81c905884216c5190ed3ebb32249992d381128c9",
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m scenes.dunhuang.river.study R10 --frames 1,56,86,108,156,216 --width 512 --samples 4 --save",
+      "run": {
+        "name": "敦煌 · river",
+        "shot": "river",
+        "objects": 94,
+        "camera": "DH_青绿游春",
+        "lens": 35.0,
+        "frames": [
+          1,
+          216
+        ],
+        "fps": 24,
+        "engine": "CYCLES",
+        "materials": 272,
+        "actions": 39,
+        "meshes": 93,
+        "vertices": 281460,
+        "textures": 0,
+        "armatures": 0,
+        "source": "7314982d1761d1af21229fe34fb90f5574f81ee5ae081aff0d61fec1c75b1be3",
+        "entry_source": "7314982d1761d1af21229fe34fb90f5574f81ee5ae081aff0d61fec1c75b1be3",
+        "width": 512,
+        "samples": 4,
+        "blend_sha256": "17730333778587d76ea864f6209a3a46e515143cb13e78718c25ab28004d752d",
+        "preview": false,
+        "threads": 1,
+        "seed": 407,
+        "bounces": 0,
+        "triangles": 471882,
+        "colour": [
+          "Standard",
+          "None",
+          0.0
+        ],
+        "blend_bytes": 7362323,
+        "build_seconds": 8.201
+      },
+      "frames": [
+        {
+          "frame": 1,
+          "file": "river-0001.png",
+          "sha256": "7fb916c0052b0185ce26465dacbc75b7ff1305918d4de1909a05a146dd0726a2",
+          "rgb": "ca557217973b4fae2b834b47393513f94f027cce56ffc85da16f36cb4af99a7d",
+          "seconds": 3.373,
+          "peak_mib": 562.9,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -2.55720853805542,
+            -16.0,
+            2.7239999771118164
+          ],
+          "euler": [
+            1.5193265676498413,
+            1.6726904306096912e-09,
+            -0.00988840777426958
+          ],
+          "focus": 11.215399742126465,
+          "lens": 35.0
+        },
+        {
+          "frame": 56,
+          "file": "river-0056.png",
+          "sha256": "de6556344eb8b484bce243350bce1cdeccff14a6441e11cadbd93f7e7fd001ec",
+          "rgb": "b22a1aac5079eb592539257e612b30fa96510d32be75c58fb20bf1378307901f",
+          "seconds": 2.909,
+          "peak_mib": 575.0,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -3.2652196884155273,
+            -7.813953399658203,
+            2.299668788909912
+          ],
+          "euler": [
+            1.5612142086029053,
+            4.817027843273536e-08,
+            -0.4117230176925659
+          ],
+          "focus": 12.22186279296875,
+          "lens": 35.0,
+          "evidence": "evidence/dunhuang/river/R10-0056.png"
+        },
+        {
+          "frame": 86,
+          "file": "river-0086.png",
+          "sha256": "0bb066e732206d92af73b87791b5b083062c20b19de5d1292531f4325bbc9d5b",
+          "rgb": "04ee320454dfee4fab66fb6117200214dbe7c6c71df6122b6b76811d123207d1",
+          "seconds": 2.574,
+          "peak_mib": 575.4,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -1.7631293535232544,
+            -3.34883713722229,
+            2.180192708969116
+          ],
+          "euler": [
+            1.57260000705719,
+            -9.12581654688438e-09,
+            -0.38123390078544617
+          ],
+          "focus": 12.066303253173828,
+          "lens": 35.0
+        },
+        {
+          "frame": 108,
+          "file": "river-0108.png",
+          "sha256": "dc098611452cc789da446ce5552ae688f345d7d3f51e3cee8632ee27611dea34",
+          "rgb": "1688ca438e9faf41f6a540d1fc516a674f4d398400e43329ad3ec967bf45f791",
+          "seconds": 2.585,
+          "peak_mib": 575.4,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -0.04125025495886803,
+            -0.07441860437393188,
+            2.168464422225952
+          ],
+          "euler": [
+            1.5749255418777466,
+            -1.4762931321854467e-08,
+            -0.24868768453598022
+          ],
+          "focus": 11.55558967590332,
+          "lens": 35.0
+        },
+        {
+          "frame": 156,
+          "file": "river-0156.png",
+          "sha256": "10e1912a3363281dde5eaeeb9960ab2e635c0716435c862150c4c448e31c7b41",
+          "rgb": "2badb2cdc1e342e3a853772ee43855c6ba666e3592e39b187a1db705d519422e",
+          "seconds": 2.124,
+          "peak_mib": 576.9,
+          "camera": "DH_青绿游春",
+          "eye": [
+            3.110917568206787,
+            7.069767475128174,
+            2.3775131702423096
+          ],
+          "euler": [
+            1.5633281469345093,
+            -6.456917223118808e-09,
+            0.13536740839481354
+          ],
+          "focus": 11.541370391845703,
+          "lens": 35.0,
+          "evidence": "evidence/dunhuang/river/R10-0156.png"
+        },
+        {
+          "frame": 216,
+          "file": "river-0216.png",
+          "sha256": "21962ed19c24c89a72a7d4ade6453c2b1996b75a0a4b5a81c5e9fa86349bb358",
+          "rgb": "e6cc45f15c26e552afedafa88c2ff7b9fa7e251b8432a5d72c503c93b65b1cde",
+          "seconds": 1.981,
+          "peak_mib": 576.9,
+          "camera": "DH_青绿游春",
+          "eye": [
+            2.55720853805542,
+            16.0,
+            2.9619998931884766
+          ],
+          "euler": [
+            1.5628955364227295,
+            7.1063910311863765e-09,
+            0.17817537486553192
+          ],
+          "focus": 14.428871154785156,
+          "lens": 35.0
+        }
+      ]
+    },
+    {
+      "version": "R10a",
+      "base": "81c905884216c5190ed3ebb32249992d381128c9",
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m scenes.dunhuang.river.study R10a --frames 188,195,200,204,209,212 --width 416 --samples 3 --blend build/dunhuang/river/R10/river.blend",
+      "run": {
+        "name": "敦煌 · river",
+        "shot": "river",
+        "objects": 94,
+        "camera": "DH_青绿游春",
+        "lens": 35.0,
+        "frames": [
+          1,
+          216
+        ],
+        "fps": 24,
+        "engine": "CYCLES",
+        "materials": 272,
+        "actions": 39,
+        "meshes": 93,
+        "vertices": 281460,
+        "textures": 0,
+        "armatures": 0,
+        "source": "7314982d1761d1af21229fe34fb90f5574f81ee5ae081aff0d61fec1c75b1be3",
+        "entry_source": "7314982d1761d1af21229fe34fb90f5574f81ee5ae081aff0d61fec1c75b1be3",
+        "width": 416,
+        "samples": 3,
+        "blend_sha256": "17730333778587d76ea864f6209a3a46e515143cb13e78718c25ab28004d752d",
+        "preview": false,
+        "threads": 1,
+        "seed": 407,
+        "bounces": 0,
+        "triangles": 471882,
+        "colour": [
+          "Standard",
+          "None",
+          0.0
+        ],
+        "blend_bytes": 7362323,
+        "build_seconds": 1.49
+      },
+      "frames": [
+        {
+          "frame": 188,
+          "file": "river-0188.png",
+          "sha256": "a4b5b3a1c6387da70d714647c13c7affa626d1aa8c3b560ab3859da706a2dcd6",
+          "rgb": "10342bcf72f8171f1eb687d84fa344202a0a32bc36ade5b732379bcbbf57e662",
+          "seconds": 4.606,
+          "peak_mib": 534.3,
+          "camera": "DH_青绿游春",
+          "eye": [
+            3.397909641265869,
+            11.832419395446777,
+            2.662864923477173
+          ],
+          "euler": [
+            1.5693467855453491,
+            -9.748641005558056e-09,
+            0.244529128074646
+          ],
+          "focus": 13.606678009033203,
+          "lens": 35.0
+        },
+        {
+          "frame": 195,
+          "file": "river-0195.png",
+          "sha256": "6adf0252e27c4811ff9b5e8ac2495cd46f70ca986669da0482e748f5eb98a590",
+          "rgb": "e2bea1e15cbbe721c21f25aafcfcba4b1f4761ebcc0d4619ec0d89885a17f2d9",
+          "seconds": 2.429,
+          "peak_mib": 540.5,
+          "camera": "DH_青绿游春",
+          "eye": [
+            3.260878801345825,
+            12.874942779541016,
+            2.735203504562378
+          ],
+          "euler": [
+            1.5696948766708374,
+            1.3917893504356016e-08,
+            0.23583170771598816
+          ],
+          "focus": 13.976907730102539,
+          "lens": 35.0,
+          "evidence": "evidence/dunhuang/river/R10a-0195.png"
+        },
+        {
+          "frame": 200,
+          "file": "river-0200.png",
+          "sha256": "0fcc167e1919e2b7e937ac79b618c01306255222a1d243234f621725c5e5cb58",
+          "rgb": "ff3fd6e19ce48e7f73baec395ef4bc73f7f6067c8dbf67463c4d89d50803df27",
+          "seconds": 2.362,
+          "peak_mib": 540.5,
+          "camera": "DH_青绿游春",
+          "eye": [
+            3.1293540000915527,
+            13.616649627685547,
+            2.7879996299743652
+          ],
+          "euler": [
+            1.5693647861480713,
+            -6.1575535781344115e-09,
+            0.22494196891784668
+          ],
+          "focus": 14.183255195617676,
+          "lens": 35.0
+        },
+        {
+          "frame": 204,
+          "file": "river-0204.png",
+          "sha256": "027f35e69fd7d4a9f32937da3df0ec633cb659c83db26dbd658bed78c00dbcc7",
+          "rgb": "87835b5f303619072e5f1878aaf809b33bf903788c26ffcaf67c3169cdf8cd8c",
+          "seconds": 2.402,
+          "peak_mib": 540.5,
+          "camera": "DH_青绿游春",
+          "eye": [
+            3.00260591506958,
+            14.223021507263184,
+            2.831806182861328
+          ],
+          "euler": [
+            1.5685070753097534,
+            1.0758959945178503e-08,
+            0.21393273770809174
+          ],
+          "focus": 14.30558967590332,
+          "lens": 35.0
+        },
+        {
+          "frame": 209,
+          "file": "river-0209.png",
+          "sha256": "e8657bb72028e6543ca28db2dd7dee53ab8baadfd74081c9ead7c5f102fb2e68",
+          "rgb": "aff58d50964c55e67214d7d95c68c0de75d5c8569adefaa93e46748571fad598",
+          "seconds": 2.498,
+          "peak_mib": 546.2,
+          "camera": "DH_青绿游春",
+          "eye": [
+            2.8404130935668945,
+            14.924296379089355,
+            2.8829407691955566
+          ],
+          "euler": [
+            1.567026972770691,
+            2.3032553642110543e-08,
+            0.19979268312454224
+          ],
+          "focus": 14.411908149719238,
+          "lens": 35.0
+        },
+        {
+          "frame": 212,
+          "file": "river-0212.png",
+          "sha256": "c1fe4c0dfc7de05da63107272e15695124a9a1f8563b7b9be0820fa277f033c5",
+          "rgb": "abfdd869d744a4d161807aef4d38f6074cd7d11f172e6b3a7367aac78a7ec478",
+          "seconds": 2.19,
+          "peak_mib": 546.2,
+          "camera": "DH_青绿游春",
+          "eye": [
+            2.7038731575012207,
+            15.453988075256348,
+            2.9218320846557617
+          ],
+          "euler": [
+            1.5651718378067017,
+            -7.188916129052814e-11,
+            0.18902823328971863
+          ],
+          "focus": 14.428008079528809,
+          "lens": 35.0
+        }
+      ]
+    },
+    {
+      "version": "R11",
+      "base": "81c905884216c5190ed3ebb32249992d381128c9",
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m scenes.dunhuang.river.study R11 --frames 1,56,86,108,156,195,216 --width 640 --samples 5 --save",
+      "run": {
+        "name": "敦煌 · river",
+        "shot": "river",
+        "objects": 94,
+        "camera": "DH_青绿游春",
+        "lens": 35.0,
+        "frames": [
+          1,
+          216
+        ],
+        "fps": 24,
+        "engine": "CYCLES",
+        "materials": 272,
+        "actions": 39,
+        "meshes": 93,
+        "vertices": 281460,
+        "textures": 0,
+        "armatures": 0,
+        "source": "ccb61a4c29a61b1f3409d2ac8dff206d4771db846945c11e27b9e61a617a4711",
+        "entry_source": "ccb61a4c29a61b1f3409d2ac8dff206d4771db846945c11e27b9e61a617a4711",
+        "width": 640,
+        "samples": 5,
+        "blend_sha256": "fa5c5655f03b950104c22435ecd72ae7ada2b32a125011fb99c183f7c7f9d322",
+        "preview": false,
+        "threads": 1,
+        "seed": 407,
+        "bounces": 0,
+        "triangles": 471882,
+        "colour": [
+          "Standard",
+          "None",
+          0.0
+        ],
+        "blend_bytes": 7362616,
+        "build_seconds": 10.148
+      },
+      "frames": [
+        {
+          "frame": 1,
+          "file": "river-0001.png",
+          "sha256": "6c7724992a7ae5b018fd7a7275e7dab176d17bacf3087f8dc7dc6a0e3e78ce38",
+          "rgb": "de27d8571c0842ff2b27437a000c67e7617e74903a963aac3bb986a32cd543ad",
+          "seconds": 7.476,
+          "peak_mib": 565.2,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -2.55720853805542,
+            -16.0,
+            2.7239999771118164
+          ],
+          "euler": [
+            1.5193265676498413,
+            1.6726904306096912e-09,
+            -0.00988840777426958
+          ],
+          "focus": 11.215399742126465,
+          "lens": 35.0,
+          "evidence": "evidence/dunhuang/river/R11-0001.png"
+        },
+        {
+          "frame": 56,
+          "file": "river-0056.png",
+          "sha256": "f039cb1809a4607865f3d48c053f968e261177ec30677d0638420049515ced40",
+          "rgb": "1a1e7694622ed6568cfd063fa2c96fa0707835dc87a817fbfd0e06ee525a980b",
+          "seconds": 8.662,
+          "peak_mib": 581.4,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -3.2652196884155273,
+            -7.813953399658203,
+            2.299668788909912
+          ],
+          "euler": [
+            1.5612142086029053,
+            4.817027843273536e-08,
+            -0.4117230176925659
+          ],
+          "focus": 12.22186279296875,
+          "lens": 35.0,
+          "evidence": "evidence/dunhuang/river/R11-0056.png"
+        },
+        {
+          "frame": 86,
+          "file": "river-0086.png",
+          "sha256": "d06e6c490f772a271baae0d6d426428acc27209fe8b5379fb7128b7e79eba4c8",
+          "rgb": "c1aa22dd8697ec129d221903eee3960a35c75271d51080dae66e7f8450580108",
+          "seconds": 6.238,
+          "peak_mib": 581.4,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -1.7631293535232544,
+            -3.34883713722229,
+            2.180192708969116
+          ],
+          "euler": [
+            1.57260000705719,
+            -9.12581654688438e-09,
+            -0.38123390078544617
+          ],
+          "focus": 12.066303253173828,
+          "lens": 35.0,
+          "evidence": "evidence/dunhuang/river/R11-0086.png"
+        },
+        {
+          "frame": 108,
+          "file": "river-0108.png",
+          "sha256": "4b6a602f0e38fbdfc566bb9e4e30bb2603c82d1ce77e218ac11ff329dcd864f3",
+          "rgb": "691e587f6a933e9a5121b606c8a413b7599fe94f7e0c5f3046ff3e4bfb87bc13",
+          "seconds": 5.475,
+          "peak_mib": 581.4,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -0.04125025495886803,
+            -0.07441860437393188,
+            2.168464422225952
+          ],
+          "euler": [
+            1.5749255418777466,
+            -1.4762931321854467e-08,
+            -0.24868768453598022
+          ],
+          "focus": 11.55558967590332,
+          "lens": 35.0,
+          "evidence": "evidence/dunhuang/river/R11-0108.png"
+        },
+        {
+          "frame": 156,
+          "file": "river-0156.png",
+          "sha256": "17a483bedf1eb9cf8f30da139a0b44731a73e332e081b5e8a76d549aaa65eaf8",
+          "rgb": "323c8c3f7f8249ca6d404c7584b52c9fb6b0449014fffca666a2a197c0cbdea1",
+          "seconds": 7.857,
+          "peak_mib": 581.4,
+          "camera": "DH_青绿游春",
+          "eye": [
+            3.110917568206787,
+            7.069767475128174,
+            2.3775131702423096
+          ],
+          "euler": [
+            1.5633281469345093,
+            -6.456917223118808e-09,
+            0.13536740839481354
+          ],
+          "focus": 11.541370391845703,
+          "lens": 35.0,
+          "evidence": "evidence/dunhuang/river/R11-0156.png"
+        },
+        {
+          "frame": 195,
+          "file": "river-0195.png",
+          "sha256": "eefa2aa8d169963f536148612d92228f24d5e362adc028aa0fbc4d9f8db1c73c",
+          "rgb": "a47bc43bebccf6ccbce509c0ac30325a88eadb07b2ff487501829edc7d2228c7",
+          "seconds": 7.326,
+          "peak_mib": 581.4,
+          "camera": "DH_青绿游春",
+          "eye": [
+            3.260878801345825,
+            12.874942779541016,
+            2.735203504562378
+          ],
+          "euler": [
+            1.5696948766708374,
+            1.3917893504356016e-08,
+            0.23583170771598816
+          ],
+          "focus": 13.976907730102539,
+          "lens": 35.0,
+          "evidence": "evidence/dunhuang/river/R11-0195.png"
+        },
+        {
+          "frame": 216,
+          "file": "river-0216.png",
+          "sha256": "b08c854622189b48602a4e0538077f1a2a96b118a23f4a0939a4c9f56424c964",
+          "rgb": "965a7787a402a641012654dea6cb45c60d3bae598f8b0f4e3db7165df283b41a",
+          "seconds": 6.638,
+          "peak_mib": 581.4,
+          "camera": "DH_青绿游春",
+          "eye": [
+            2.55720853805542,
+            16.0,
+            2.9619998931884766
+          ],
+          "euler": [
+            1.5628955364227295,
+            7.1063910311863765e-09,
+            0.17817537486553192
+          ],
+          "focus": 14.428871154785156,
+          "lens": 35.0,
+          "evidence": "evidence/dunhuang/river/R11-0216.png"
+        }
+      ]
+    },
+    {
+      "version": "R11m",
+      "base": "c728becef83dd5e16124c27b61a86e61795d1556",
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m scenes.dunhuang.river.study R11m --frames 75:98 --width 416 --samples 3 --blend build/dunhuang/river/R11/river.blend",
+      "run": {
+        "name": "敦煌 · river",
+        "shot": "river",
+        "objects": 94,
+        "camera": "DH_青绿游春",
+        "lens": 35.0,
+        "frames": [
+          1,
+          216
+        ],
+        "fps": 24,
+        "engine": "CYCLES",
+        "materials": 272,
+        "actions": 39,
+        "meshes": 93,
+        "vertices": 281460,
+        "textures": 0,
+        "armatures": 0,
+        "source": "ccb61a4c29a61b1f3409d2ac8dff206d4771db846945c11e27b9e61a617a4711",
+        "entry_source": "ccb61a4c29a61b1f3409d2ac8dff206d4771db846945c11e27b9e61a617a4711",
+        "width": 416,
+        "samples": 3,
+        "blend_sha256": "fa5c5655f03b950104c22435ecd72ae7ada2b32a125011fb99c183f7c7f9d322",
+        "preview": false,
+        "threads": 1,
+        "seed": 407,
+        "bounces": 0,
+        "triangles": 471882,
+        "colour": [
+          "Standard",
+          "None",
+          0.0
+        ],
+        "blend_bytes": 7362616,
+        "build_seconds": 1.979
+      },
+      "frames": [
+        {
+          "frame": 75,
+          "file": "river-0075.png",
+          "sha256": "947c86d3bb2087aaef2c2e8bbcb23b8228baa57a36907e115f941bd020a601c9",
+          "rgb": "7bcab29dfc81a39fc0fc21b159d339ff65d35dff9d5ad1b566477125039572ea",
+          "seconds": 3.936,
+          "peak_mib": 535.6,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -2.465080499649048,
+            -4.98604679107666,
+            2.211066484451294
+          ],
+          "euler": [
+            1.569470763206482,
+            -2.6749027881578513e-08,
+            -0.415274441242218
+          ],
+          "focus": 12.24036979675293,
+          "lens": 35.0
+        },
+        {
+          "frame": 76,
+          "file": "river-0076.png",
+          "sha256": "613b8c1e58738a2cf395a3efbd4989b141f99c10f285c5c03d575c81deec2cd9",
+          "rgb": "86ee6e8b243f242c0c42d0a919d801075acdc54e8df3bb2ddaaf15f5169aa476",
+          "seconds": 3.637,
+          "peak_mib": 542.9,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -2.4076969623565674,
+            -4.837209224700928,
+            2.207606554031372
+          ],
+          "euler": [
+            1.569805383682251,
+            -5.25228678327494e-08,
+            -0.41321462392807007
+          ],
+          "focus": 12.229287147521973,
+          "lens": 35.0
+        },
+        {
+          "frame": 77,
+          "file": "river-0077.png",
+          "sha256": "6671bd6e70f7c781faae3e35664969bebf26cf3bc2c376253fa5af1b3d67cc43",
+          "rgb": "61f4b603eda8c23171a7ab1f63c67d23cca49c65d39185a5b897e6b14f615a58",
+          "seconds": 3.105,
+          "peak_mib": 545.9,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -2.348933696746826,
+            -4.688371658325195,
+            2.2042746543884277
+          ],
+          "euler": [
+            1.5701299905776978,
+            -5.25228678327494e-08,
+            -0.4109429717063904
+          ],
+          "focus": 12.217146873474121,
+          "lens": 35.0
+        },
+        {
+          "frame": 78,
+          "file": "river-0078.png",
+          "sha256": "2b5c5b89836be89b04eb51b0c2a66e367687f3e84428522414ea27b60a880380",
+          "rgb": "76e31338dc102919adf35649fdaccf0a7ab4fa7f9e8dde23ff13fefff957b937",
+          "seconds": 3.027,
+          "peak_mib": 546.0,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -2.288821220397949,
+            -4.539534568786621,
+            2.2010717391967773
+          ],
+          "euler": [
+            1.5704448223114014,
+            -5.25228678327494e-08,
+            -0.4084613025188446
+          ],
+          "focus": 12.203983306884766,
+          "lens": 35.0
+        },
+        {
+          "frame": 79,
+          "file": "river-0079.png",
+          "sha256": "b529493703206bb8209f2b45cbec2cccaed77fc3b619fa9710e1017255586276",
+          "rgb": "bfe014028c7eb84d57e0368dd15a4cbca10a48805403f381d62d2180c7387397",
+          "seconds": 3.646,
+          "peak_mib": 547.1,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -2.227389335632324,
+            -4.390697956085205,
+            2.197998285293579
+          ],
+          "euler": [
+            1.5707494020462036,
+            -5.25228678327494e-08,
+            -0.4057708978652954
+          ],
+          "focus": 12.18983268737793,
+          "lens": 35.0
+        },
+        {
+          "frame": 80,
+          "file": "river-0080.png",
+          "sha256": "b568dd0ce728eae69d4a20ef776f1ad5304556ec37951c17f80788366ac9d5e7",
+          "rgb": "18fc77bb553739ccafed0be617fdbcdc90df8da727802d8a10fe6308ed0d2dcc",
+          "seconds": 2.487,
+          "peak_mib": 547.5,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -2.1646690368652344,
+            -4.241860866546631,
+            2.1950559616088867
+          ],
+          "euler": [
+            1.5710442066192627,
+            -5.25228678327494e-08,
+            -0.402873158454895
+          ],
+          "focus": 12.174729347229004,
+          "lens": 35.0
+        },
+        {
+          "frame": 81,
+          "file": "river-0081.png",
+          "sha256": "48f6e2e8b68165c2be03d696f45c9a28a612dc53347fa4c70557956b29aac1ac",
+          "rgb": "95216c154318fdb12a1f14566203c373527e180c167113feb36ac3b7f104f48d",
+          "seconds": 1.454,
+          "peak_mib": 547.5,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -2.100691080093384,
+            -4.093023300170898,
+            2.1922447681427
+          ],
+          "euler": [
+            1.57132887840271,
+            -5.21175635981308e-09,
+            -0.39976930618286133
+          ],
+          "focus": 12.158705711364746,
+          "lens": 35.0
+        },
+        {
+          "frame": 82,
+          "file": "river-0082.png",
+          "sha256": "605a70bda170b49aee78f6b0c0576453a9de7f111147ed5819195bb90ef246dc",
+          "rgb": "2b6a33fef507b3f0e4439c2cf750b64f0d0001971a2a0110a17a0c099bc554c4",
+          "seconds": 1.277,
+          "peak_mib": 547.5,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -2.035487174987793,
+            -3.944185972213745,
+            2.1895663738250732
+          ],
+          "euler": [
+            1.571603536605835,
+            -5.21175635981308e-09,
+            -0.39646095037460327
+          ],
+          "focus": 12.141801834106445,
+          "lens": 35.0
+        },
+        {
+          "frame": 83,
+          "file": "river-0083.png",
+          "sha256": "c4e31fc8ac3349eb807e33d9064edd4c9723806cdbcc354f4cd7480b04478daa",
+          "rgb": "a8e53afc5228f8eb3696022f3a9533ce217bfac3e30e75af6b2c4599576ac56f",
+          "seconds": 1.207,
+          "peak_mib": 547.5,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -1.9690927267074585,
+            -3.795348644256592,
+            2.187020778656006
+          ],
+          "euler": [
+            1.5718680620193481,
+            -5.21175635981308e-09,
+            -0.39295056462287903
+          ],
+          "focus": 12.124061584472656,
+          "lens": 35.0
+        },
+        {
+          "frame": 84,
+          "file": "river-0084.png",
+          "sha256": "50b51b61ea2b0a83f0efdeef012bfa67788a134b0ef642f98f9a86e98e710f32",
+          "rgb": "88d5ea94f7917df9042b5f8dae8b883b1bcb8fbd2e9c04cd3cc598776b2c9df1",
+          "seconds": 1.298,
+          "peak_mib": 547.5,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -1.9015440940856934,
+            -3.6465115547180176,
+            2.1846096515655518
+          ],
+          "euler": [
+            1.57212233543396,
+            -5.21175635981308e-09,
+            -0.38924074172973633
+          ],
+          "focus": 12.105533599853516,
+          "lens": 35.0
+        },
+        {
+          "frame": 85,
+          "file": "river-0085.png",
+          "sha256": "2e978e5c89dc4fafdaf90b87c19903965203cae24dafcb68c5c842ad491b2a3c",
+          "rgb": "2c8fca1a5d6feade6785bd683cd99b9502d8bcbd056239df64c3277311bac582",
+          "seconds": 1.274,
+          "peak_mib": 547.5,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -1.8328776359558105,
+            -3.4976744651794434,
+            2.18233323097229
+          ],
+          "euler": [
+            1.5723663568496704,
+            -5.21175635981308e-09,
+            -0.385334312915802
+          ],
+          "focus": 12.086264610290527,
+          "lens": 35.0
+        },
+        {
+          "frame": 86,
+          "file": "river-0086.png",
+          "sha256": "fd6e31b809a75caa74b856cc5de3a5a2d97423555f501be2a8f92a6b29d969a8",
+          "rgb": "cb6410acd7a6898da44474138992185cd255b0ea1cb6494533ac0dcc09d74b0b",
+          "seconds": 1.553,
+          "peak_mib": 547.9,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -1.7631293535232544,
+            -3.34883713722229,
+            2.180192708969116
+          ],
+          "euler": [
+            1.57260000705719,
+            -9.12581654688438e-09,
+            -0.38123390078544617
+          ],
+          "focus": 12.066303253173828,
+          "lens": 35.0
+        },
+        {
+          "frame": 87,
+          "file": "river-0087.png",
+          "sha256": "7680c46965e9111cd23a63391908e68f25ab37540191c40aaf7fac166541f054",
+          "rgb": "858fd919e25d49a0c36bfd6249f47df39605e86766e1f0d5c1fe13b7c1e2cce1",
+          "seconds": 1.622,
+          "peak_mib": 547.9,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -1.6923367977142334,
+            -3.1999998092651367,
+            2.1781888008117676
+          ],
+          "euler": [
+            1.572823166847229,
+            -9.12581654688438e-09,
+            -0.3769422769546509
+          ],
+          "focus": 12.045698165893555,
+          "lens": 35.0
+        },
+        {
+          "frame": 88,
+          "file": "river-0088.png",
+          "sha256": "c2beb1377dc5ebb9dcbbb369c829ceadbe32df1c7cabac1a028e5d9a83f114d2",
+          "rgb": "8b226b20b367b92fb466b86adfdcb408af1c1a5227622b7e1526d01d2b8f8240",
+          "seconds": 1.128,
+          "peak_mib": 548.8,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -1.6205401420593262,
+            -3.0511627197265625,
+            2.176321506500244
+          ],
+          "euler": [
+            1.573035717010498,
+            -9.12581654688438e-09,
+            -0.3724623918533325
+          ],
+          "focus": 12.02449893951416,
+          "lens": 35.0
+        },
+        {
+          "frame": 89,
+          "file": "river-0089.png",
+          "sha256": "d3fb4774b2d9f8457da57f0578808d3a9c7e0776782a66322e7e51b40680df99",
+          "rgb": "5d9289c4c0cf2e4f650434ed1bc3f41ad6a742f96c0cff61825004f4d264c274",
+          "seconds": 1.599,
+          "peak_mib": 548.8,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -1.5477806329727173,
+            -2.9023256301879883,
+            2.174591541290283
+          ],
+          "euler": [
+            1.573237657546997,
+            -9.12581654688438e-09,
+            -0.36779719591140747
+          ],
+          "focus": 12.002758026123047,
+          "lens": 35.0
+        },
+        {
+          "frame": 90,
+          "file": "river-0090.png",
+          "sha256": "1bed101ce4473b2ec82a1931e23e06cfec5df6d41bbc7903c6aa80ce93d4ab98",
+          "rgb": "f2db4f3da32546a728c924ce2beb9dd01cce13f3e89754db22fa92aafef8d6be",
+          "seconds": 1.756,
+          "peak_mib": 548.8,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -1.4740992784500122,
+            -2.753488540649414,
+            2.1729989051818848
+          ],
+          "euler": [
+            1.573428988456726,
+            -9.12581654688438e-09,
+            -0.3629497289657593
+          ],
+          "focus": 11.980525970458984,
+          "lens": 35.0
+        },
+        {
+          "frame": 91,
+          "file": "river-0091.png",
+          "sha256": "9312698f0c01e8d8087e12f7365cbed0d7986041ccd39cb6557567abb05f1f0c",
+          "rgb": "c5bb50b9260b008e1130f3ab8c8746de30c8b9fbb2066864fde43dd781681301",
+          "seconds": 1.216,
+          "peak_mib": 548.8,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -1.3995370864868164,
+            -2.6046512126922607,
+            2.171543836593628
+          ],
+          "euler": [
+            1.5736095905303955,
+            2.1927851534542242e-08,
+            -0.3579229712486267
+          ],
+          "focus": 11.957856178283691,
+          "lens": 35.0
+        },
+        {
+          "frame": 92,
+          "file": "river-0092.png",
+          "sha256": "39405cfebdfcfeb8ebb7f15600ec8082af09a6d0e6d9b3eebc0d075efb616306",
+          "rgb": "7483774c36f1a4799592df154dcba82f8c1e4f44c02b212ed627f0f72535f57a",
+          "seconds": 1.698,
+          "peak_mib": 549.4,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -1.3241361379623413,
+            -2.4558138847351074,
+            2.170226812362671
+          ],
+          "euler": [
+            1.5737793445587158,
+            2.1927851534542242e-08,
+            -0.3527199923992157
+          ],
+          "focus": 11.934798240661621,
+          "lens": 35.0
+        },
+        {
+          "frame": 93,
+          "file": "river-0093.png",
+          "sha256": "35771fa670dc9b7ef2511d67cf34404b38c32eb495fee3e96ab675d607c5c321",
+          "rgb": "8a66c15eb3d290a7228b96159030a8ff298d84a6ecaf6248866fd0989e46c522",
+          "seconds": 1.718,
+          "peak_mib": 549.4,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -1.2479406595230103,
+            -2.306976795196533,
+            2.1690495014190674
+          ],
+          "euler": [
+            1.573938250541687,
+            2.1927851534542242e-08,
+            -0.34734436869621277
+          ],
+          "focus": 11.911404609680176,
+          "lens": 35.0
+        },
+        {
+          "frame": 94,
+          "file": "river-0094.png",
+          "sha256": "09bc2824dd890ac48bb01968f5217e096dbed905b808d7f4635dd7793e7b41c5",
+          "rgb": "aa315fee8816089c9071b3d489900457451f9722a1546e8a8f3b83f27ae17b2b",
+          "seconds": 1.343,
+          "peak_mib": 549.4,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -1.170995831489563,
+            -2.158139705657959,
+            2.16801381111145
+          ],
+          "euler": [
+            1.5740858316421509,
+            2.1927851534542242e-08,
+            -0.3417997658252716
+          ],
+          "focus": 11.887731552124023,
+          "lens": 35.0
+        },
+        {
+          "frame": 95,
+          "file": "river-0095.png",
+          "sha256": "3b4cc91b950e993d149de695bce1ed66ea2f42c441e7580994626814b1aa75d8",
+          "rgb": "934152c724f7cb932b8fde24faaffa73a85825f82e9a61eb8175acb553723a9b",
+          "seconds": 2.889,
+          "peak_mib": 549.4,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -1.0933467149734497,
+            -2.0093026161193848,
+            2.167121171951294
+          ],
+          "euler": [
+            1.574222445487976,
+            2.1927851534542242e-08,
+            -0.33608976006507874
+          ],
+          "focus": 11.863829612731934,
+          "lens": 35.0
+        },
+        {
+          "frame": 96,
+          "file": "river-0096.png",
+          "sha256": "0fd0b2b58e36fb612bc850cbc8f5ca50a259de97965583e77bfda0e78cd757ad",
+          "rgb": "87e1275d6da04007129ca07684369e4c4008302630d454f8b24e9bcc9e75ba63",
+          "seconds": 2.963,
+          "peak_mib": 549.4,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -1.0150381326675415,
+            -1.860465168952942,
+            2.1663742065429688
+          ],
+          "euler": [
+            1.5743476152420044,
+            -5.761823018701762e-09,
+            -0.33021804690361023
+          ],
+          "focus": 11.839752197265625,
+          "lens": 35.0
+        },
+        {
+          "frame": 97,
+          "file": "river-0097.png",
+          "sha256": "54d484c8a576cc2d1d4000f1f75e92c0a8f8778dfb20a0d69acde35dbf61c6a9",
+          "rgb": "d07ae03718e2d93e7285a338b9afb6bef66fb847cca8de9658ff0119bb699d3d",
+          "seconds": 2.512,
+          "peak_mib": 549.4,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -0.9361158609390259,
+            -1.7116278409957886,
+            2.1657731533050537
+          ],
+          "euler": [
+            1.5744614601135254,
+            -5.761823018701762e-09,
+            -0.32418835163116455
+          ],
+          "focus": 11.815552711486816,
+          "lens": 35.0
+        },
+        {
+          "frame": 98,
+          "file": "river-0098.png",
+          "sha256": "c2829e689503af66465ed89144bb58d8a3043f96c4f287ec74ebbb6fa6bd4ce3",
+          "rgb": "a672a24ad70d8b3e2925cd2982fe56008496323f5681acb8f33bf31742784de2",
+          "seconds": 2.756,
+          "peak_mib": 549.4,
+          "camera": "DH_青绿游春",
+          "eye": [
+            -0.8566274642944336,
+            -1.5627906322479248,
+            2.165314197540283
+          ],
+          "euler": [
+            1.5745636224746704,
+            -5.761823018701762e-09,
+            -0.31800487637519836
+          ],
+          "focus": 11.791282653808594,
+          "lens": 35.0
+        }
+      ]
+    }
+  ],
+  "R11_audit": {
+    "midline_endpoints": [
+      0.0,
+      4.053580905177739e-16
+    ],
+    "largest_midline_offset_m": 4.5619540393957445,
+    "min_nominal_width_m": 7.502205320166405,
+    "max_nominal_width_m": 11.006764843931556,
+    "moving": [
+      "长风 · 卷云 1",
+      "长风 · 卷云 2",
+      "长风 · 卷云 3",
+      "长风 · 卷云 4",
+      "长风 · 卷云 5",
+      "长风 · 卷云 6",
+      "水行 · 涌波 1",
+      "水行 · 涌波 2",
+      "水行 · 涌波 3",
+      "饮水 · 回漪 1",
+      "饮水 · 回漪 2",
+      "白鹿 · 饮水闻声",
+      "柳丝 · 0",
+      "柳丝 · 8",
+      "柳丝 · 13",
+      "银波 · 1",
+      "银波 · 2",
+      "银波 · 3",
+      "莲华 · 0.27",
+      "荷盖 · -0.32",
+      "莲华 · 1.4",
+      "荷盖 · 0.81",
+      "莲华 · 2.52",
+      "荷盖 · 1.93",
+      "莲华 · 3.65",
+      "荷盖 · 3.06",
+      "莲华 · 4.78",
+      "荷盖 · 4.19",
+      "莲华 · 5.9",
+      "荷盖 · 5.31",
+      "莲华 · 7.03",
+      "荷盖 · 6.44",
+      "莲华 · 8.16",
+      "荷盖 · 7.57",
+      "莲华 · 9.29",
+      "荷盖 · 8.7",
+      "莲华 · 10.41",
+      "荷盖 · 9.82"
+    ],
+    "feet": [
+      {
+        "landing": [
+          -0.6029999930858612,
+          10.03000008392334,
+          0.3427600860595703
+        ],
+        "height_error_m": 1.1920928955078125e-07,
+        "near_hoof_surface_m": 0.0037261145189404488
+      },
+      {
+        "landing": [
+          -0.8809999930858612,
+          9.71300008392334,
+          0.3410611152648926
+        ],
+        "height_error_m": 5.960464477539063e-08,
+        "near_hoof_surface_m": 0.005245339125394821
+      },
+      {
+        "landing": [
+          0.13800000691413877,
+          10.03400008392334,
+          0.33507418632507324
+        ],
+        "height_error_m": 5.960464477539063e-08,
+        "near_hoof_surface_m": 0.0014171651564538479
+      },
+      {
+        "landing": [
+          0.5060000069141388,
+          9.73400008392334,
+          0.3318755626678467
+        ],
+        "height_error_m": 5.960464477539063e-08,
+        "near_hoof_surface_m": 0.0026890148874372244
+      }
+    ],
+    "frames": 216,
+    "triangles": 471882,
+    "camera_start": [
+      -2.55720853805542,
+      -16.0,
+      2.7239999771118164
+    ],
+    "camera_end": [
+      2.55720853805542,
+      16.0,
+      2.9619998931884766
+    ],
+    "camera_z_range_m": [
+      2.164741039276123,
+      2.9619998931884766
+    ],
+    "max_camera_step_m": 0.2071579889862682,
+    "max_euler_step_degrees": 0.7087847384280904,
+    "camera_sample_min_m": 0.4949643909931183,
+    "nearest_part": "柳丝 · 8",
+    "nearest_frame": 209,
+    "head_mesh_sizes": [
+      1837
+    ],
+    "head_bank_contact_frames": 0,
+    "min_neck_body_contact_pairs": 65,
+    "lowest_mouth_height_m": 0.0007830969989299774,
+    "lowest_head_point_108_m": 1.004597544670105,
+    "lowest_head_point_56_m": 0.0007830969989299774,
+    "last_hall_target": [
+      0.5,
+      0.3701118528842926
+    ]
+  },
+  "R11_shared_sha256": {
+    "scenes/dunhuang/within/__init__.py": "7c7cdba6d3768dba9160afbaac30b51c62ece796308fbe0e867f9dfdf895d3e0",
+    "scenes/dunhuang/within/colour.py": "525e358e2074bab24c3a961f13b2dc25c3ef37d60eb02648af78236f5d1089bc",
+    "scenes/dunhuang/within/court.py": "05f0edae4ceaf6ff6d7007026f4fe2af84da0a629445ad88f3b3c15d1f036f15",
+    "scenes/dunhuang/within/pool.py": "be42792997f3c69e81e8ccf6ff20746795c9592899068c4487767cca366c00a5",
+    "scenes/dunhuang/within/horizon.py": "8eb8f71e1b0c476d8c05c0cd962fe0722448878a7e097822593cc70788496b20",
+    "scenes/dunhuang/earth.py": "c7e0a47b8f6dccb088a572a2365701706e47c975325de6adf60a0ae49188eff7",
+    "scenes/dunhuang/stage.py": "161682df6ff710a782565087cdc3acdfcc4cc01d91c88bebaae20902b785126b",
+    "scenes/dunhuang/access.py": "08b0139593e8714f474859ab2fc87d1f0c1e1d476d8f6f87945e8734b025ec36",
+    "scenes/snow/meshkit.py": "a9b8928de47b5addaaec9103bf1f84a9196996cc1037d415df9e488a5bdcc667",
+    "scripts/dunhuang.py": "244e6f97183e039210350e20b0cb648b215f7817b506eb4b5def56e63645a4e1"
+  },
+  "movement": {
+    "file": "evidence/dunhuang/river/R11m-doe.mp4",
+    "sha256": "eec9a2ff20ea66412fa9db7f17642adf4cce965af7c85b1e2b0a8752a5e0e82b",
+    "size_bytes": 470038,
+    "frames": 24,
+    "start": 75,
+    "end": 98,
+    "distinct_rgb": 24,
+    "frame_delta_mad_8bit": [
+      12.494925213675213,
+      12.859645518299365,
+      13.395699786324787,
+      13.778462634231865,
+      14.013864918912995,
+      14.420286133026517,
+      14.738419077361385,
+      15.054391299583607,
+      15.16261574074074,
+      15.38418392504931,
+      15.445321060705677,
+      15.457299200087661,
+      15.701806651325882,
+      15.819851934034626,
+      16.084781804733726,
+      16.232936801446417,
+      16.41935472824896,
+      16.767467263861494,
+      16.988580018628095,
+      17.165567472057855,
+      17.28947512601359,
+      17.47605056980057,
+      17.595746356563666
+    ],
+    "render_seconds": 51.10100000000001,
+    "minimum": 1.128,
+    "maximum": 3.936,
+    "peak_mib": 549.4
+  }
+}

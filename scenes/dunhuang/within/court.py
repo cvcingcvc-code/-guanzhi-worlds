@@ -165,12 +165,13 @@ def storey(k,m,at,hx,hy,h,bays,closed=True,fine=True):
                     sz=(w,depth,height) if j%2==0 else (depth,w,height)
                     k.block(back+normal*off+Z*z,sz,m[colour])
                 plank(step,.086,h*.872,0,h*.446,'brown')
-                plank(step-.24*s,.091,h*.53,.045,h*.528,'plaster' if i%2 else 'ivory')
+                pane='lake' if i%2 else 'blue'
+                plank(step-.24*s,.091,h*.53,.045,h*.528,pane)
                 for q in range(1,8 if fine else 4):
                     at=back+axis*((q/(8 if fine else 4)-.5)*(step-.22*s))+normal*.105
-                    k.rod(at+Z*.237*h,at+Z*.794*h,.028*s,m['dark'],4)
+                    k.rod(at+Z*.237*h,at+Z*.794*h,.023*s,m['pine'],4)
                 for q in range(4):
-                    plank(step-.174*s,.053,.057*s,.11,h*(.26+q*.182),'wine')
+                    plank(step-.174*s,.053,.043*s,.11,h*(.26+q*.182),'pine')
                 plank(step-.18*s,.058,h*.146,.065,h*.13,'red')
             if j==0:
                 center=a+axis*.5*step+Z*(h-.253*s)+normal*.239*s

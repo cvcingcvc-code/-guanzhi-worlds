@@ -63,3 +63,7 @@ D5-F 交回。A0 独立重开随卷 F19，在 1、37、73、109、145、180、21
 A7 于 09:02 UTC 交还独立的画外备查包。A0 逐件核对六个 GLB 的模型、原 Cycles 画格与 GLB 摘要，打开 W11 桌面、木构拆件、窄屏和 W12 飞天边缘实拍。从仓库根运行 `python web/dunhuang/rebuild.py` 做同源检查，`web/node_modules/.bin/tsc --noEmit -p web/dunhuang/tsconfig.json` 和 `node web/dunhuang/build.mjs build/dunhuang/web/a0-check-W12` 通过，19 个包内文件共 31,887,328 字节。后续同一构建入口接入画中正式几何后把原页移到画外。此提交仅保存历史试作与可复用组件。
 
 [W11 记录](../../evidence/dunhuang/web/w11/test.json)和[W12 机位边界](../../evidence/dunhuang/web/w12/edges.json)由 A7 在云端 Chromium 156.0.8078.79 软件渲染中采集。W11 有并行 Cycles 负载，桌面 1440 × 900 首次就绪实测约 60 秒，缓存、无并发负载与实际移动硬件的表现要分开看。画内包、首屏和旧六镜仍需最终复测。未公开部署。
+
+## 09:05 UTC 回收与独立复查
+
+A1 交还 R11 源码、13 次试拍登记和[抬头段](../../evidence/dunhuang/river/R11m-doe.mp4)。A0 复读依赖摘要和 12 个原件后单独重建。09:04 追加 D9-R2，请 A1 在交清山水后以只读方式审 B03、T03 和协调协议，关注矿彩、动作、授权与去重。A7 和 A4 仍在原任务。画外 6 个 GLB 的 GitHub 回读均匹配，见[回读表](../../evidence/dunhuang/projects/remote.jsonl)。
