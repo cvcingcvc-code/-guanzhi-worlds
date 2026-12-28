@@ -97,3 +97,12 @@ python scripts/dunhuang.py cliff build/dunhuang/D13/cliff --save --width 640 --s
 ### F19 预演
 
 飞天终选动作 288 帧，核对静帧 1、60、85、100、145、288，另拍第 16–63、78–93、248–279 帧。24 fps，320 × 180，2 样，2 反弹，2 线程，共 96 帧，实渲合计 294.837 秒。A0 复开随卷工程并另行解码试片。三段均为测试，正式原生 1080p 尚未开渲。[离壁](../../evidence/dunhuang/flight/depart.mp4) · [降腕](../../evidence/dunhuang/flight/pass.mp4) · [归壁](../../evidence/dunhuang/flight/return.mp4) · [复现](FLIGHT.md)。
+
+### D14 与 E01
+
+D14 延用 D13 命令，输出目录改为 D14，帧顺序 1、108、216。三帧实测 66.357 / 21.952 / 30.120 秒，最高 931.2 MiB。[回执](../../evidence/dunhuang/D14/frames.jsonl)。E01 风铎 53 mm，60、1、120 帧实测 48.405 / 31.039 / 43.526 秒，峰值 650.2 MiB。均已看，E01 碰撞与底边测试如预期返回非零。
+
+```sh
+python scripts/dunhuang.py eaves build/dunhuang/E01/eaves --save --preview --width 640 --samples 4 --bounces 2 --threads 1 --frames 60,1,120
+python -m scenes.dunhuang.bell_check build/dunhuang/E01/eaves/eaves.blend --record build/dunhuang/E01/bell.json
+```

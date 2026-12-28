@@ -81,7 +81,8 @@ def terrace(x, z, cut=False):
             + np.maximum(0,-x-38)*.051)
 
 
-def escarpment(g, stone, dark=None, *, step=.33, eroded=False, name="三危 · 砾岩层与窟龛"):
+def escarpment(g, stone, dark=None, *, step=.33, eroded=False, name="三危 · 砾岩层与窟龛",
+               distant=False):
     dark = dark or stone
     m = Mesh()
     xs = np.arange(-84, 194, step)
@@ -91,10 +92,21 @@ def escarpment(g, stone, dark=None, *, step=.33, eroded=False, name="三危 · �
     # Vary the rim by compressing the upper rows only.
     height = 39.4+1.64*np.sin(.084*x)+.76*np.cos(.257*x)+.37*np.sin(.76*x)+.27*np.cos(1.55*x)
     height -= np.minimum(14., np.maximum(x-77, 0.)*.14)
-    z = z+(height-44)*np.clip((z-32)/12, 0., 1.)
+    if distant:
+        # At the last, lower buttress the crown can lie BELOW the former 32 m
+        # datum. Keep the remaining caves full height and all grid rows ordered.
+        drop = np.minimum(12.6,np.maximum(x-124,0.)*.313)
+        height = np.maximum(height,37.6-drop)
+        start = 32.-drop
+        z = z+(height-44)*np.clip((z-start)/(44-start),0.,1.)
+    else:
+        z = z+(height-44)*np.clip((z-32)/12, 0., 1.)
     rng = np.random.default_rng(SEED)
     x = x+rng.uniform(-.19*step, .19*step, size=x.shape)
-    z = z+rng.uniform(-.16*step, .16*step, size=x.shape)
+    jitter = rng.uniform(-.16*step, .16*step, size=x.shape)
+    z = z+jitter*(np.where(z>start-.36,.39,1.) if distant else 1.)
+    if distant and np.min(np.diff(z,axis=0)) <= 0:
+        raise ValueError('Folded escarpment')
     if eroded:
         y = terrace(x, np.maximum(0,z), eroded==2)+rng.normal(0,.012 if eroded==2 else .022,x.shape)
     else:
@@ -151,6 +163,20 @@ def escarpment(g, stone, dark=None, *, step=.33, eroded=False, name="三危 · �
     # Crown with a real return surface so skylight doesn't leak along the ridge.
     m.strip([xyz[-1], xyz[-1]+np.array([0,6.,.47]), xyz[-1]+np.array([0,48.,.2])],
             stone, smooth=True)
+    if distant:
+        # Continue the exact cut edge into a tapering ridge. Wind and slope take
+        # the rock below the horizon, avoiding a visible vertical end on frame 1.
+        edge=xyz[:,-1,:]
+        rows=[]
+        for d in np.linspace(0.,1.,104):
+            u = d*(.515+.485*d)
+            t = np.minimum(1.,18*u)
+            side = edge.copy()
+            side[:,0] += 222.*u
+            side[:,1] += t*(3.*np.sin(19*u)+.87*np.sin(63*u+edge[:,2]*.3))-22.*u
+            side[:,2] += (edge[:,2]+.28)*(.083*np.sin(17*u)+.02*np.sin(98*u)-1.14*u)
+            rows.append(side)
+        m.strip(list(zip(*rows)),stone,smooth=True)
     obj = m.finish(name, g, center=False)
     obj["洞门数"] = len(tunnels)
     return sockets

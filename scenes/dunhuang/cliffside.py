@@ -105,7 +105,7 @@ def galleries(g, m, sockets):
 
 def rocks(g,m,preview):
     sockets=escarpment(g,m['bed'],m['back'],step=.33 if preview else .218,
-                       eroded=2,name='断面 · 砂砾岩和负形窟门')
+                       eroded=2,distant=True,name='断面 · 砂砾岩和负形窟门')
     doors(g,m,sockets)
     galleries(g,m,sockets)
     return sockets
@@ -113,7 +113,7 @@ def rocks(g,m,preview):
 
 def courtyard(g, m):
     k = Mesh()
-    k.block((0,-12,-.48),(510,376,.913),m['paving'])
+    k.block((0,-12,-.48),(940,412,.913),m['paving'])
     for j in range(5):
         k.block((0,-12.96-j*.384,.068*(5-j)-.008),
                 (15.39+.22*j,.395,.136*(5-j)+.016),m['plinth'])
@@ -129,7 +129,7 @@ def courtyard(g, m):
         y = -15.32-.889*j
         for i in range(-10,10):
             x=.979*(i+.5*(j%2))
-            k.block((x,y,-.061+rng.uniform(-.009,.008)),(.964,.877,.121),
+            k.block((x,y,-.049+rng.uniform(-.009,.008)),(.953,.862,.121),
                     m[rng.choice(['paving','paving','plinth'])])
     for side in (-1,1):
         for j in range(29):
@@ -169,12 +169,15 @@ def pilgrim(g, m, pos, height, robe, label):
 
 
 def grove(m, *, simple=False):
-    """Reuse two poplar genotypes and bend each prototype only once per frame."""
+    """Bend each poplar prototype only once per frame, even for a large grove."""
     from .landscape.plants import tree, pigments, gust
     from scenes.snow.meshkit import attach
     g = group('绿荫 · 杨树和柏影')
     rng = Random(333)
     dyes = pigments()
+    if not simple:
+        from .earth import grains
+        dyes['皮']=grains('白杨 · 裂皮','543724','post',rough=.83,detail=1)
     colours=['61724b','78773b','a19950','c1953e']
     for mark, shade in zip('苍柳杨金',colours):
         mat=dyes[mark]
