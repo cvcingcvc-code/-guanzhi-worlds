@@ -1,0 +1,1273 @@
+{
+  "bpy": "4.5.17",
+  "studio": "Additive figures with an independent test camera, platform, walls, world and lights.",
+  "trials": [
+    {
+      "version": "P01b",
+      "base_commit": "e2299d21750142f45a109d4f81ce119d2809d7cc",
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m scenes.dunhuang.sculpture.study P01b --frames 2 --width 544 --samples 4",
+      "run": {
+        "name": "敦煌 · sculpture",
+        "shot": "sculpture",
+        "objects": 8,
+        "camera": "DH_塑像小样",
+        "lens": 33.5,
+        "frames": [
+          1,
+          6
+        ],
+        "fps": 24,
+        "engine": "CYCLES",
+        "materials": 16,
+        "actions": 1,
+        "meshes": 4,
+        "vertices": 16102,
+        "textures": 0,
+        "armatures": 0,
+        "source": "b02b3b4681523d4ef2f973e4d9e802d84cad5993bec77693a5a1425d2767bdd1",
+        "width": 544,
+        "samples": 4,
+        "preview": false,
+        "threads": 1,
+        "seed": 407,
+        "bounces": 2,
+        "clay_objects": 3,
+        "clay_triangles": 31328,
+        "clay_faces": 15277,
+        "build_seconds": 0.879
+      },
+      "images": [
+        {
+          "frame": 2,
+          "file": "sculpture-0002.png",
+          "sha256": "3390c2cff06999c31031669e0ff6bf14e8bb0013501afea4702b87dbe6f9197c",
+          "rgb": "a4db44a83c1ddb499b1717ecda56631e141b798a14fb28ca6dbe759c281d908c",
+          "seconds": 28.559,
+          "peak_mib": 575.8,
+          "camera": "DH_塑像小样",
+          "eye": [
+            0.8240000009536743,
+            5.380000114440918,
+            3.121000051498413
+          ],
+          "euler": [
+            1.7080888748168945,
+            3.936267134463378e-08,
+            0.43354734778404236
+          ],
+          "focus": 1.9801050424575806,
+          "lens": 44.0,
+          "evidence": "evidence/dunhuang/sculpture/P01b-0002.png"
+        }
+      ]
+    },
+    {
+      "version": "P02",
+      "base_commit": "e2299d21750142f45a109d4f81ce119d2809d7cc",
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m scenes.dunhuang.sculpture.study P02 --frames 2,6 --width 544 --samples 3",
+      "run": {
+        "name": "敦煌 · sculpture",
+        "shot": "sculpture",
+        "objects": 11,
+        "camera": "DH_塑像小样",
+        "lens": 33.5,
+        "frames": [
+          1,
+          6
+        ],
+        "fps": 24,
+        "engine": "CYCLES",
+        "materials": 20,
+        "actions": 1,
+        "meshes": 7,
+        "vertices": 30622,
+        "textures": 0,
+        "armatures": 0,
+        "source": "9ae95f6f93c8c2e3f1e82111dd8237bde7afad328380313780ad9c973afdc663",
+        "width": 544,
+        "samples": 3,
+        "preview": false,
+        "threads": 1,
+        "seed": 407,
+        "bounces": 2,
+        "clay_objects": 6,
+        "clay_triangles": 59798,
+        "clay_faces": 29370,
+        "build_seconds": 0.605
+      },
+      "images": [
+        {
+          "frame": 2,
+          "file": "sculpture-0002.png",
+          "sha256": "f20709313a02a9c18c73c60adc2dca87aecb0283fe8960eadd1b482608d06e74",
+          "rgb": "d44dfd0fa30e3cdf474f8a309a007ecbfc7c2f8d134ffb3e6eacdaeb98746b80",
+          "seconds": 13.431,
+          "peak_mib": 582.7,
+          "camera": "DH_塑像小样",
+          "eye": [
+            0.8240000009536743,
+            5.380000114440918,
+            3.121000051498413
+          ],
+          "euler": [
+            1.7080888748168945,
+            3.936267134463378e-08,
+            0.43354734778404236
+          ],
+          "focus": 1.9801050424575806,
+          "lens": 39.5,
+          "evidence": "evidence/dunhuang/sculpture/P02-0002.png"
+        },
+        {
+          "frame": 6,
+          "file": "sculpture-0006.png",
+          "sha256": "9b3e16bac9017c25585c927c62a8f54a61ac0ee7c2d4518f4fbe234f50d62eca",
+          "rgb": "43c51f709b65a007619a221a00187d23698566e049895f5fd55048e2fabfba6b",
+          "seconds": 11.949,
+          "peak_mib": 595.9,
+          "camera": "DH_塑像小样",
+          "eye": [
+            -0.6669999957084656,
+            4.610000133514404,
+            3.180000066757202
+          ],
+          "euler": [
+            1.4813154935836792,
+            4.05095512689968e-08,
+            -0.21273179352283478
+          ],
+          "focus": 2.4395322799682617,
+          "lens": 34.0
+        }
+      ]
+    },
+    {
+      "version": "P03",
+      "base_commit": "e2299d21750142f45a109d4f81ce119d2809d7cc",
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m scenes.dunhuang.sculpture.study P03 --frames 6,5 --width 512 --samples 3",
+      "run": {
+        "name": "敦煌 · sculpture",
+        "shot": "sculpture",
+        "objects": 17,
+        "camera": "DH_塑像小样",
+        "lens": 33.5,
+        "frames": [
+          1,
+          6
+        ],
+        "fps": 24,
+        "engine": "CYCLES",
+        "materials": 21,
+        "actions": 1,
+        "meshes": 13,
+        "vertices": 36372,
+        "textures": 0,
+        "armatures": 0,
+        "source": "3e150fbaa8fff7a4c83246bb80143fc24a93a1becebd19722c9ab0cd827d6fe1",
+        "width": 512,
+        "samples": 3,
+        "preview": false,
+        "threads": 1,
+        "seed": 407,
+        "bounces": 2,
+        "clay_objects": 12,
+        "clay_triangles": 70930,
+        "clay_faces": 34686,
+        "build_seconds": 0.572
+      },
+      "images": [
+        {
+          "frame": 6,
+          "file": "sculpture-0006.png",
+          "sha256": "5eef43e7c100a09b9820f9a7739c72e860b5ff733c4ef34663e98511521357e1",
+          "rgb": "b4adaeb1b764deb3d8e9039ce79b3dad55e0467f4d31eecfe095a61ef889184f",
+          "seconds": 25.85,
+          "peak_mib": 569.5,
+          "camera": "DH_塑像小样",
+          "eye": [
+            -0.6669999957084656,
+            4.610000133514404,
+            3.180000066757202
+          ],
+          "euler": [
+            1.4813154935836792,
+            4.05095512689968e-08,
+            -0.21273179352283478
+          ],
+          "focus": 2.4395322799682617,
+          "lens": 34.0
+        },
+        {
+          "frame": 5,
+          "file": "sculpture-0005.png",
+          "sha256": "7e50b35b13460ee3b8323a6b12a9f38940873f2aba0d9f4d3e77daafbe1a364c",
+          "rgb": "8fda1e25e7b2bf43596d7cd6f6dcc3c7fa5b970800c99252c5fdaad61a1989fc",
+          "seconds": 30.024,
+          "peak_mib": 583.3,
+          "camera": "DH_塑像小样",
+          "eye": [
+            -1.1670000553131104,
+            5.211999893188477,
+            2.2799999713897705
+          ],
+          "euler": [
+            1.6630178689956665,
+            6.410713737636797e-09,
+            -0.37517213821411133
+          ],
+          "focus": 1.4333657026290894,
+          "lens": 50.0,
+          "evidence": "evidence/dunhuang/sculpture/P03-0005.png"
+        }
+      ]
+    },
+    {
+      "version": "P04b",
+      "base_commit": "e2299d21750142f45a109d4f81ce119d2809d7cc",
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m scenes.dunhuang.sculpture.study P04b --frames 1 --width 544 --samples 3",
+      "run": {
+        "name": "敦煌 · sculpture",
+        "shot": "sculpture",
+        "objects": 20,
+        "camera": "DH_塑像小样",
+        "lens": 33.5,
+        "frames": [
+          1,
+          6
+        ],
+        "fps": 24,
+        "engine": "CYCLES",
+        "materials": 24,
+        "actions": 1,
+        "meshes": 16,
+        "vertices": 43544,
+        "textures": 0,
+        "armatures": 0,
+        "source": "f1e3669a97bb6044905f90473c0cdc4ea2a894dc776b2db46ff2c6fb3e5560fb",
+        "width": 544,
+        "samples": 3,
+        "preview": false,
+        "threads": 1,
+        "seed": 407,
+        "bounces": 2,
+        "clay_objects": 15,
+        "clay_triangles": 84174,
+        "clay_faces": 41329,
+        "build_seconds": 2.02
+      },
+      "images": [
+        {
+          "frame": 1,
+          "file": "sculpture-0001.png",
+          "sha256": "1191d8dbf3e2183503f6f0af575546610c7d8efd0c16477812c0ef4b8e805d5a",
+          "rgb": "67a2f294d5599e239d4f214c067c4fff55c3d80b194788dd0bacd7564151f660",
+          "seconds": 28.238,
+          "peak_mib": 589.1,
+          "camera": "DH_塑像小样",
+          "eye": [
+            -0.5600000023841858,
+            1.0800000429153442,
+            2.1700000762939453
+          ],
+          "euler": [
+            1.5834895372390747,
+            4.1926924154722656e-09,
+            -0.09245093166828156
+          ],
+          "focus": 6.0663933753967285,
+          "lens": 33.5,
+          "evidence": "evidence/dunhuang/sculpture/P04b-0001.png"
+        }
+      ]
+    },
+    {
+      "version": "P05",
+      "base_commit": "e2299d21750142f45a109d4f81ce119d2809d7cc",
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m scenes.dunhuang.sculpture.study P05 --frames 5,1 --width 512 --samples 3",
+      "run": {
+        "name": "敦煌 · sculpture",
+        "shot": "sculpture",
+        "objects": 20,
+        "camera": "DH_塑像小样",
+        "lens": 33.5,
+        "frames": [
+          1,
+          6
+        ],
+        "fps": 24,
+        "engine": "CYCLES",
+        "materials": 24,
+        "actions": 1,
+        "meshes": 16,
+        "vertices": 64080,
+        "textures": 0,
+        "armatures": 0,
+        "source": "b1eaa72f1f6f305c0fd16f128b43a22fc13691cdb19879df59965aee6d9c8f80",
+        "width": 512,
+        "samples": 3,
+        "preview": false,
+        "threads": 1,
+        "seed": 407,
+        "bounces": 2,
+        "clay_objects": 15,
+        "clay_triangles": 125606,
+        "clay_faces": 62207,
+        "build_seconds": 6.764
+      },
+      "images": [
+        {
+          "frame": 5,
+          "file": "sculpture-0005.png",
+          "sha256": "2733cf554915426dc49e14bf5c09cef855889d86d71091204393df41afa1b742",
+          "rgb": "1a09c19794c296c1e4af82bda37f094a03fac4cfa8469ac0cc9942142b089a12",
+          "seconds": 17.515,
+          "peak_mib": 580.7,
+          "camera": "DH_塑像小样",
+          "eye": [
+            -1.1670000553131104,
+            5.211999893188477,
+            2.2799999713897705
+          ],
+          "euler": [
+            1.6630178689956665,
+            6.410713737636797e-09,
+            -0.37517213821411133
+          ],
+          "focus": 1.4333657026290894,
+          "lens": 50.0,
+          "evidence": "evidence/dunhuang/sculpture/P05-0005.png"
+        },
+        {
+          "frame": 1,
+          "file": "sculpture-0001.png",
+          "sha256": "f44cf0c9c23f1ba772b6a54e723b4374f331d8406534b9e27ef03c2d204e5258",
+          "rgb": "71ff02cfcae3378f8be4a478ae4804cd018262a7b3deb55d7bebe22058d67059",
+          "seconds": 17.643,
+          "peak_mib": 594.7,
+          "camera": "DH_塑像小样",
+          "eye": [
+            -0.5600000023841858,
+            1.0800000429153442,
+            2.1700000762939453
+          ],
+          "euler": [
+            1.5834895372390747,
+            4.1926924154722656e-09,
+            -0.09245093166828156
+          ],
+          "focus": 6.0663933753967285,
+          "lens": 33.5,
+          "evidence": "evidence/dunhuang/sculpture/P05-0001.png"
+        }
+      ]
+    },
+    {
+      "version": "P06",
+      "base_commit": "bf263b12186109c6820a92f567252fbca440d730",
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m scenes.dunhuang.sculpture.study P06 --frames 3,4 --width 576 --samples 3 --save",
+      "run": {
+        "name": "敦煌 · sculpture",
+        "shot": "sculpture",
+        "objects": 86,
+        "camera": "DH_塑像小样",
+        "lens": 33.5,
+        "frames": [
+          1,
+          6
+        ],
+        "fps": 24,
+        "engine": "CYCLES",
+        "materials": 27,
+        "actions": 1,
+        "meshes": 82,
+        "vertices": 135867,
+        "textures": 0,
+        "armatures": 0,
+        "source": "2ec143f15c76d8364f1a552c100d6a3aa6ff0b5a740378772142df1abaa9c6f7",
+        "width": 576,
+        "samples": 3,
+        "preview": false,
+        "threads": 1,
+        "seed": 407,
+        "bounces": 2,
+        "clay_objects": 81,
+        "clay_triangles": 264598,
+        "clay_faces": 129881,
+        "build_seconds": 6.011,
+        "study_blend_sha256": "453317742a237780c871b9c0ce5f801ec5a95e3221258aea7c0f784306abc8fe",
+        "study_blend_bytes": 3573924
+      },
+      "images": [
+        {
+          "frame": 3,
+          "file": "sculpture-0003.png",
+          "sha256": "73a3288be2e44e1fbd043844b9cfdc627c6cd80e881d59b9f02c622911c754a0",
+          "rgb": "dffa345c0d7817e20bf86403466c68281cfe1de45d7321ff26546ac5999c37fb",
+          "seconds": 17.994,
+          "peak_mib": 657.8,
+          "camera": "DH_塑像小样",
+          "eye": [
+            0.0,
+            -3.490000009536743,
+            2.440000057220459
+          ],
+          "euler": [
+            1.557706356048584,
+            -0.0,
+            0.0
+          ],
+          "focus": 10.160870552062988,
+          "lens": 41.0,
+          "evidence": "evidence/dunhuang/sculpture/P06-0003.png"
+        },
+        {
+          "frame": 4,
+          "file": "sculpture-0004.png",
+          "sha256": "1cefb25f838f931f8f3c5471a126c9d16a20494ac46d2251b99ffc2031d6713c",
+          "rgb": "a43b1b29e98806040aeaf84554f70f6abf5786db9eda9e8ae25eb1ae14aa82c6",
+          "seconds": 20.601,
+          "peak_mib": 673.2,
+          "camera": "DH_塑像小样",
+          "eye": [
+            -2.2799999713897705,
+            -2.3299999237060547,
+            2.197000026702881
+          ],
+          "euler": [
+            1.5774930715560913,
+            3.363645362242096e-08,
+            -0.2617722153663635
+          ],
+          "focus": 8.810334205627441,
+          "lens": 36.400001525878906
+        }
+      ]
+    },
+    {
+      "version": "P07",
+      "base_commit": "b1f9d25d22d82f4de7b8e7cb57f64a5c6a73d272",
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m scenes.dunhuang.sculpture.study P07 --frames 7,8,9 --width 512 --samples 3 --save",
+      "run": {
+        "name": "敦煌 · sculpture",
+        "shot": "sculpture",
+        "objects": 86,
+        "camera": "DH_塑像小样",
+        "lens": 33.5,
+        "frames": [
+          1,
+          9
+        ],
+        "fps": 24,
+        "engine": "CYCLES",
+        "materials": 27,
+        "actions": 1,
+        "meshes": 82,
+        "vertices": 135858,
+        "textures": 0,
+        "armatures": 0,
+        "source": "17553fcfc616f822e94f20af6c9f15ad80023ffc1ee2705c4cc894a70904741d",
+        "width": 512,
+        "samples": 3,
+        "preview": false,
+        "threads": 1,
+        "seed": 407,
+        "bounces": 2,
+        "clay_objects": 81,
+        "clay_triangles": 264506,
+        "clay_faces": 129835,
+        "build_seconds": 9.328,
+        "study_blend_sha256": "fdd5f3d5b5db9d5c980bc114dea7137471a9fd030443d56acce233f4d5ddec7a",
+        "study_blend_bytes": 3573564
+      },
+      "images": [
+        {
+          "frame": 7,
+          "file": "sculpture-0007.png",
+          "sha256": "dd226b9981363cc06fab1bb718dd9ba6cfe53220cba402a8ccc98f680eb23cbf",
+          "rgb": "4db552967489a1abee9b1b89012af54cc1195c43d4dcae32936a83d5d63148fc",
+          "seconds": 27.069,
+          "peak_mib": 627.7,
+          "camera": "DH_塑像小样",
+          "eye": [
+            -1.1369999647140503,
+            3.375999927520752,
+            2.4570000171661377
+          ],
+          "euler": [
+            1.5609952211380005,
+            -7.13203007762786e-09,
+            0.4408859312534332
+          ],
+          "focus": 2.6527912616729736,
+          "lens": 39.0,
+          "evidence": "evidence/dunhuang/sculpture/P07-0007.png"
+        },
+        {
+          "frame": 8,
+          "file": "sculpture-0008.png",
+          "sha256": "53d70d70807025c9904898f996e07c4e94458944f4e009a94a1982edb13f8acb",
+          "rgb": "99d02a4baab309a3fffc118dafa2a9148a42eec0e49703664097e62d5b2c620c",
+          "seconds": 18.495,
+          "peak_mib": 642.0,
+          "camera": "DH_塑像小样",
+          "eye": [
+            0.4620000123977661,
+            4.810999870300293,
+            2.1760001182556152
+          ],
+          "euler": [
+            1.5817142724990845,
+            -1.5993251167856215e-10,
+            -0.4599432349205017
+          ],
+          "focus": 2.6561782360076904,
+          "lens": 42.0,
+          "evidence": "evidence/dunhuang/sculpture/P07-0008.png"
+        },
+        {
+          "frame": 9,
+          "file": "sculpture-0009.png",
+          "sha256": "1fa329fd7d81291726ff0f5c94d63411ddb134392761cedcb3122b3890dce2a1",
+          "rgb": "7b56e583517c149812d7487b2fcdab83ed060c6202bbdee336881a0b708e922e",
+          "seconds": 21.766,
+          "peak_mib": 642.1,
+          "camera": "DH_塑像小样",
+          "eye": [
+            1.8070000410079956,
+            5.1519999504089355,
+            2.078000068664551
+          ],
+          "euler": [
+            1.5116560459136963,
+            5.518866785791943e-08,
+            0.6231994032859802
+          ],
+          "focus": 2.013334035873413,
+          "lens": 46.0
+        }
+      ]
+    },
+    {
+      "version": "P08",
+      "base_commit": "4d9701b14dd21eaec89c97e90e3b29c18057f979",
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m scenes.dunhuang.sculpture.study P08 --frames 7,8,3 --width 512 --samples 3 --save",
+      "run": {
+        "name": "敦煌 · sculpture",
+        "shot": "sculpture",
+        "objects": 86,
+        "camera": "DH_塑像小样",
+        "lens": 33.5,
+        "frames": [
+          1,
+          9
+        ],
+        "fps": 24,
+        "engine": "CYCLES",
+        "materials": 27,
+        "actions": 1,
+        "meshes": 82,
+        "vertices": 151635,
+        "textures": 0,
+        "armatures": 0,
+        "source": "17d3523c72306c7ff7318c164b352086d0f5a9b1387b921a3980f321d7f910d8",
+        "width": 512,
+        "samples": 3,
+        "preview": false,
+        "threads": 1,
+        "seed": 407,
+        "bounces": 2,
+        "clay_objects": 81,
+        "clay_triangles": 294896,
+        "clay_faces": 144873,
+        "build_seconds": 12.798,
+        "study_blend_sha256": "580173d9bd30ec5e5dff6f9d6143a0a59adedf05aac81aeab2bbc3954c6820c9",
+        "study_blend_bytes": 4006729
+      },
+      "images": [
+        {
+          "frame": 7,
+          "file": "sculpture-0007.png",
+          "sha256": "4b4abd061279e28286eb343714ba1ae678daf53713425ad654c04c6f9d8d194b",
+          "rgb": "85c87265a1b003dfd682630d9bf0e4cdf4b29d409788f621819933da05932604",
+          "seconds": 15.185,
+          "peak_mib": 633.2,
+          "camera": "DH_塑像小样",
+          "eye": [
+            -1.1369999647140503,
+            3.375999927520752,
+            2.4570000171661377
+          ],
+          "euler": [
+            1.5609952211380005,
+            -7.13203007762786e-09,
+            0.4408859312534332
+          ],
+          "focus": 2.6527912616729736,
+          "lens": 39.0,
+          "evidence": "evidence/dunhuang/sculpture/P08-0007.png"
+        },
+        {
+          "frame": 8,
+          "file": "sculpture-0008.png",
+          "sha256": "27ee36b350d30838ee2f6e1858051643106a47e96c9e882e94ba46368b698abf",
+          "rgb": "25a1f26e423593d92080bd0bbf27cb397147d6a32bb5e34dd171b0b327cae5f4",
+          "seconds": 23.629,
+          "peak_mib": 647.3,
+          "camera": "DH_塑像小样",
+          "eye": [
+            0.4620000123977661,
+            4.810999870300293,
+            2.1760001182556152
+          ],
+          "euler": [
+            1.5817142724990845,
+            -1.5993251167856215e-10,
+            -0.4599432349205017
+          ],
+          "focus": 2.6561782360076904,
+          "lens": 42.0,
+          "evidence": "evidence/dunhuang/sculpture/P08-0008.png"
+        },
+        {
+          "frame": 3,
+          "file": "sculpture-0003.png",
+          "sha256": "1cbb6b62e6f352180810d6953e72e08c01d61adb422699f4d6ec6586be894845",
+          "rgb": "ef4a14b11fc2eaff8ab72c38de57dd51bf1e562fe93307a7f03d7974edd6cf6d",
+          "seconds": 22.066,
+          "peak_mib": 648.0,
+          "camera": "DH_塑像小样",
+          "eye": [
+            0.0,
+            -3.490000009536743,
+            2.440000057220459
+          ],
+          "euler": [
+            1.557706356048584,
+            -0.0,
+            0.0
+          ],
+          "focus": 10.160870552062988,
+          "lens": 41.0
+        }
+      ]
+    },
+    {
+      "version": "P09",
+      "base_commit": "4d9701b14dd21eaec89c97e90e3b29c18057f979",
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m scenes.dunhuang.sculpture.study P09 --frames 10,11,9 --width 512 --samples 3 --save",
+      "run": {
+        "name": "敦煌 · sculpture",
+        "shot": "sculpture",
+        "objects": 86,
+        "camera": "DH_塑像小样",
+        "lens": 33.5,
+        "frames": [
+          1,
+          11
+        ],
+        "fps": 24,
+        "engine": "CYCLES",
+        "materials": 27,
+        "actions": 1,
+        "meshes": 82,
+        "vertices": 152882,
+        "textures": 0,
+        "armatures": 0,
+        "source": "239b4a2ae517a9a6db0cf919036a075c9f7e0f224c63d111f3246d1f31042a39",
+        "width": 512,
+        "samples": 3,
+        "preview": false,
+        "threads": 1,
+        "seed": 407,
+        "bounces": 2,
+        "clay_objects": 81,
+        "clay_triangles": 296692,
+        "clay_faces": 145727,
+        "build_seconds": 15.676,
+        "study_blend_sha256": "361e0b3ad3ae088b723c481187f4482fb52e2cb63078b9a743c1295c5e4b12fd",
+        "study_blend_bytes": 4064390
+      },
+      "images": [
+        {
+          "frame": 10,
+          "file": "sculpture-0010.png",
+          "sha256": "ee979d39494a4818569e15b08dcd68ecee0be8fd6c743c6c9dd972a050636caf",
+          "rgb": "ed84861735ceecd3d75f9f63b6e94825af6abb7b6c7ec3b549ba314c80a5428a",
+          "seconds": 26.018,
+          "peak_mib": 633.2,
+          "camera": "DH_塑像小样",
+          "eye": [
+            -0.7710000276565552,
+            4.3470001220703125,
+            1.2660000324249268
+          ],
+          "euler": [
+            1.5311570167541504,
+            5.566785787891604e-08,
+            -0.28434720635414124
+          ],
+          "focus": 2.750520944595337,
+          "lens": 36.0,
+          "evidence": "evidence/dunhuang/sculpture/P09-0010.png"
+        },
+        {
+          "frame": 11,
+          "file": "sculpture-0011.png",
+          "sha256": "115097e420240d6844d81482843641c6cbc038b173a36b4a5d0872f8821593d2",
+          "rgb": "00fa4621a34406009c48a9c6fcdc9d40eb7c791c97b7452763417991618743d1",
+          "seconds": 25.766,
+          "peak_mib": 647.2,
+          "camera": "DH_塑像小样",
+          "eye": [
+            0.8730000257492065,
+            2.7880001068115234,
+            2.5269999504089355
+          ],
+          "euler": [
+            1.5386208295822144,
+            4.9251294598207096e-08,
+            -0.47571176290512085
+          ],
+          "focus": 3.2639029026031494,
+          "lens": 38.0,
+          "evidence": "evidence/dunhuang/sculpture/P09-0011.png"
+        },
+        {
+          "frame": 9,
+          "file": "sculpture-0009.png",
+          "sha256": "8ce32e9c66d78e3ed04271caef76bdb3fca6573cfb78ad1b6f47f56e11c51e5a",
+          "rgb": "034cee85e3c5542e44323eafe283e5f159c4b0314909807c2dd43a930a9fc491",
+          "seconds": 30.021,
+          "peak_mib": 647.3,
+          "camera": "DH_塑像小样",
+          "eye": [
+            1.8070000410079956,
+            5.1519999504089355,
+            2.078000068664551
+          ],
+          "euler": [
+            1.5116560459136963,
+            5.518866785791943e-08,
+            0.6231994032859802
+          ],
+          "focus": 2.013334035873413,
+          "lens": 46.0,
+          "evidence": "evidence/dunhuang/sculpture/P09-0009.png"
+        }
+      ]
+    },
+    {
+      "version": "P10",
+      "base_commit": "8dafaed9a091bf9c1e8416fd689b0e4c59a0b765",
+      "command": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m scenes.dunhuang.sculpture.study P10 --frames 10,11,3 --width 512 --samples 3 --save",
+      "run": {
+        "name": "敦煌 · sculpture",
+        "shot": "sculpture",
+        "objects": 86,
+        "camera": "DH_塑像小样",
+        "lens": 33.5,
+        "frames": [
+          1,
+          11
+        ],
+        "fps": 24,
+        "engine": "CYCLES",
+        "materials": 27,
+        "actions": 1,
+        "meshes": 82,
+        "vertices": 154411,
+        "textures": 0,
+        "armatures": 0,
+        "source": "50d908d5eb2de1809a8873789b1b655e7c20e83fa079b4a159dc36c1734fa9df",
+        "width": 512,
+        "samples": 3,
+        "preview": false,
+        "threads": 1,
+        "seed": 407,
+        "bounces": 2,
+        "clay_objects": 81,
+        "clay_triangles": 299686,
+        "clay_faces": 147226,
+        "build_seconds": 20.373,
+        "study_blend_sha256": "0357861fe44b3e84e1955313266dfb8cf94eb9ac353f308e5e719d42a13ec017",
+        "study_blend_bytes": 4088619
+      },
+      "images": [
+        {
+          "frame": 10,
+          "file": "sculpture-0010.png",
+          "sha256": "3116a1b1c9d419727e5825ae2809cc095da70a9085203181190df13eb60eaf15",
+          "rgb": "4302c6cf614c2aa52dbf90767ab27ea5a99880ba895da7eb6a28f7828a048513",
+          "seconds": 25.122,
+          "peak_mib": 637.2,
+          "camera": "DH_塑像小样",
+          "eye": [
+            -0.7710000276565552,
+            4.3470001220703125,
+            1.2660000324249268
+          ],
+          "euler": [
+            1.5311570167541504,
+            5.566785787891604e-08,
+            -0.28434720635414124
+          ],
+          "focus": 2.750520944595337,
+          "lens": 36.0,
+          "evidence": "evidence/dunhuang/sculpture/P10-0010.png"
+        },
+        {
+          "frame": 11,
+          "file": "sculpture-0011.png",
+          "sha256": "9e2b1755972bade097484fbf43204b86e8ef7f520b7c75ecc252b9565f13f9d4",
+          "rgb": "fc902060dbae730cd048b5323e6918c5d10aa75fff910c27de0eb73870866952",
+          "seconds": 16.13,
+          "peak_mib": 651.0,
+          "camera": "DH_塑像小样",
+          "eye": [
+            0.8730000257492065,
+            2.7880001068115234,
+            2.5269999504089355
+          ],
+          "euler": [
+            1.5386208295822144,
+            4.9251294598207096e-08,
+            -0.47571176290512085
+          ],
+          "focus": 3.2639029026031494,
+          "lens": 38.0,
+          "evidence": "evidence/dunhuang/sculpture/P10-0011.png"
+        },
+        {
+          "frame": 3,
+          "file": "sculpture-0003.png",
+          "sha256": "dbd9ed76cc8f3c45fc777e3dac1910814680c7d82391f86e750b1075b3ce8380",
+          "rgb": "b9d61728b3b79d5151f6c384624d4dfdc7d74bc1ef7153a80814df5f4f1d5b46",
+          "seconds": 16.422,
+          "peak_mib": 651.2,
+          "camera": "DH_塑像小样",
+          "eye": [
+            0.0,
+            -3.490000009536743,
+            2.440000057220459
+          ],
+          "euler": [
+            1.557706356048584,
+            -0.0,
+            0.0
+          ],
+          "focus": 10.160870552062988,
+          "lens": 41.0,
+          "evidence": "evidence/dunhuang/sculpture/P10-0003.png"
+        }
+      ]
+    }
+  ],
+  "P10_inspection": {
+    "statues": {
+      "主尊": {
+        "head": [
+          0.0,
+          7.239999771118164,
+          3.359999895095825
+        ],
+        "min": [
+          -1.0460000038146973,
+          6.333322644233704,
+          0.6000000238418579
+        ],
+        "max": [
+          1.0460000038146973,
+          8.037999987602234,
+          3.9102549955204613
+        ],
+        "triangles": 130612,
+        "clearance_m": 0.03974500447953888,
+        "sole_z_error_m": 2.384185793236071e-08,
+        "hands": {
+          "右掌 · 施无畏": {
+            "euler": 2,
+            "border_edges": 0,
+            "overfull_edges": 0,
+            "winding_mismatches": 0,
+            "volume_m3": 0.010268015132655147,
+            "islands": 1,
+            "arm": {
+              "intersecting_triangle_pairs": 187
+            },
+            "knee": {
+              "closest_sampled_vertex_m": 0.164715975522995
+            }
+          },
+          "左掌 · 垂覆": {
+            "euler": 2,
+            "border_edges": 0,
+            "overfull_edges": 0,
+            "winding_mismatches": 0,
+            "volume_m3": 0.01091165199515217,
+            "islands": 1,
+            "arm": {
+              "intersecting_triangle_pairs": 348
+            },
+            "knee": {
+              "intersecting_triangle_pairs": 68,
+              "depth_estimate_m": 0.005243739113211632
+            }
+          }
+        }
+      },
+      "左 · 弟子": {
+        "head": [
+          -1.5713551044464111,
+          7.224221229553223,
+          2.493000030517578
+        ],
+        "min": [
+          -1.8920163077978245,
+          6.959531868271585,
+          0.6000000238418579
+        ],
+        "max": [
+          -1.2891676801957992,
+          7.509545932744718,
+          2.646464113077584
+        ],
+        "triangles": 24264,
+        "clearance_m": 0.5079836922021754,
+        "sole_z_error_m": 2.384185793236071e-08,
+        "hands": {
+          "右掌": {
+            "euler": 2,
+            "border_edges": 0,
+            "overfull_edges": 0,
+            "winding_mismatches": 0,
+            "volume_m3": 0.0003443381898624372,
+            "islands": 1,
+            "arm": {
+              "intersecting_triangle_pairs": 204
+            }
+          },
+          "左掌": {
+            "euler": 2,
+            "border_edges": 0,
+            "overfull_edges": 0,
+            "winding_mismatches": 0,
+            "volume_m3": 0.00034435756022399414,
+            "islands": 1,
+            "arm": {
+              "intersecting_triangle_pairs": 230
+            }
+          }
+        },
+        "palm_pair": {
+          "intersecting_triangle_pairs": 85,
+          "depth_estimate_m": 0.0064770933240652084
+        }
+      },
+      "右 · 弟子": {
+        "head": [
+          1.5650913715362549,
+          7.2049031257629395,
+          2.5260000228881836
+        ],
+        "min": [
+          1.2132675497401815,
+          6.84802918016734,
+          0.6000000238418579
+        ],
+        "max": [
+          1.945992069651122,
+          7.497406113236004,
+          2.6821619072418996
+        ],
+        "triangles": 24884,
+        "clearance_m": 0.454007930348878,
+        "sole_z_error_m": 2.384185793236071e-08,
+        "hands": {
+          "右掌": {
+            "euler": 2,
+            "border_edges": 0,
+            "overfull_edges": 0,
+            "winding_mismatches": 0,
+            "volume_m3": 0.0003633838539002282,
+            "islands": 1,
+            "arm": {
+              "intersecting_triangle_pairs": 171
+            },
+            "offering": {
+              "intersecting_triangle_pairs": 43,
+              "depth_estimate_m": 0.004227757453918457
+            }
+          },
+          "左掌": {
+            "euler": 2,
+            "border_edges": 0,
+            "overfull_edges": 0,
+            "winding_mismatches": 0,
+            "volume_m3": 0.00036331222703592627,
+            "islands": 1,
+            "arm": {
+              "intersecting_triangle_pairs": 169
+            },
+            "offering": {
+              "intersecting_triangle_pairs": 35,
+              "depth_estimate_m": 0.004228711128234863
+            }
+          }
+        },
+        "palm_pair": {
+          "closest_sampled_vertex_m": 0.03576909750699997
+        }
+      },
+      "左 · 内胁侍": {
+        "head": [
+          -2.0222949981689453,
+          5.85452938079834,
+          2.6659998893737793
+        ],
+        "min": [
+          -2.4017134430990223,
+          5.5466013432607735,
+          0.6000000238418579
+        ],
+        "max": [
+          -1.7077037476039458,
+          6.156787332122837,
+          2.9048073016495715
+        ],
+        "triangles": 29726,
+        "clearance_m": 0.123212667877163,
+        "sole_z_error_m": 2.384185793236071e-08,
+        "hands": {
+          "右掌": {
+            "euler": 2,
+            "border_edges": 0,
+            "overfull_edges": 0,
+            "winding_mismatches": 0,
+            "volume_m3": 0.00044924007417141364,
+            "islands": 1,
+            "arm": {
+              "intersecting_triangle_pairs": 415
+            },
+            "offering": {
+              "closest_sampled_vertex_m": 0.22609947621822357
+            }
+          },
+          "左掌": {
+            "euler": 2,
+            "border_edges": 0,
+            "overfull_edges": 0,
+            "winding_mismatches": 0,
+            "volume_m3": 0.00045135106008164686,
+            "islands": 1,
+            "arm": {
+              "intersecting_triangle_pairs": 573
+            },
+            "offering": {
+              "intersecting_triangle_pairs": 72,
+              "depth_estimate_m": 0.005444512236863375
+            }
+          }
+        },
+        "palm_pair": {
+          "closest_sampled_vertex_m": 0.25087377429008484
+        }
+      },
+      "右 · 内胁侍": {
+        "head": [
+          2.0204362869262695,
+          5.871425628662109,
+          2.6469998359680176
+        ],
+        "min": [
+          1.7473958954014162,
+          5.598002894284767,
+          0.6000000238418579
+        ],
+        "max": [
+          2.375155531891936,
+          6.16517579957911,
+          2.8830390487383672
+        ],
+        "triangles": 29232,
+        "clearance_m": 0.11482420042089014,
+        "sole_z_error_m": 2.384185793236071e-08,
+        "hands": {
+          "右掌": {
+            "euler": 2,
+            "border_edges": 0,
+            "overfull_edges": 0,
+            "winding_mismatches": 0,
+            "volume_m3": 0.00043539843314573616,
+            "islands": 1,
+            "arm": {
+              "intersecting_triangle_pairs": 480
+            }
+          },
+          "左掌": {
+            "euler": 2,
+            "border_edges": 0,
+            "overfull_edges": 0,
+            "winding_mismatches": 0,
+            "volume_m3": 0.0004354229374818512,
+            "islands": 1,
+            "arm": {
+              "intersecting_triangle_pairs": 468
+            }
+          }
+        },
+        "palm_pair": {
+          "intersecting_triangle_pairs": 86,
+          "depth_estimate_m": 0.007004273124039173
+        }
+      },
+      "左 · 外胁侍": {
+        "head": [
+          -2.593623399734497,
+          5.420773506164551,
+          2.9609999656677246
+        ],
+        "min": [
+          -3.0230063309203636,
+          4.95585073306442,
+          0.6000000238418579
+        ],
+        "max": [
+          -2.2982880271171577,
+          5.73058639301053,
+          3.233534918194517
+        ],
+        "triangles": 30998,
+        "clearance_m": 0.055850733064419344,
+        "sole_z_error_m": 2.384185793236071e-08,
+        "hands": {
+          "右掌": {
+            "euler": 2,
+            "border_edges": 0,
+            "overfull_edges": 0,
+            "winding_mismatches": 0,
+            "volume_m3": 0.0006737771491173339,
+            "islands": 1,
+            "arm": {
+              "intersecting_triangle_pairs": 652
+            },
+            "offering": {
+              "intersecting_triangle_pairs": 606,
+              "depth_estimate_m": 0.004612836055457592
+            }
+          },
+          "左掌": {
+            "euler": 2,
+            "border_edges": 0,
+            "overfull_edges": 0,
+            "winding_mismatches": 0,
+            "volume_m3": 0.0006703399588462261,
+            "islands": 1,
+            "arm": {
+              "intersecting_triangle_pairs": 528
+            },
+            "offering": {
+              "closest_sampled_vertex_m": 0.610174834728241
+            }
+          }
+        },
+        "palm_pair": {
+          "closest_sampled_vertex_m": 0.5142185091972351
+        }
+      },
+      "右 · 外胁侍": {
+        "head": [
+          2.5927789211273193,
+          5.429767608642578,
+          2.9210000038146973
+        ],
+        "min": [
+          2.2823636672361873,
+          5.0115465121439655,
+          0.6000000238418579
+        ],
+        "max": [
+          3.013111445403723,
+          5.743284641337908,
+          3.189469937272408
+        ],
+        "triangles": 29970,
+        "clearance_m": 0.11154651214396516,
+        "sole_z_error_m": 2.384185793236071e-08,
+        "hands": {
+          "右掌": {
+            "euler": 2,
+            "border_edges": 0,
+            "overfull_edges": 0,
+            "winding_mismatches": 0,
+            "volume_m3": 0.0006359489553713586,
+            "islands": 1,
+            "arm": {
+              "intersecting_triangle_pairs": 538
+            },
+            "offering": {
+              "intersecting_triangle_pairs": 43,
+              "depth_estimate_m": 0.005094766616821289
+            }
+          },
+          "左掌": {
+            "euler": 2,
+            "border_edges": 0,
+            "overfull_edges": 0,
+            "winding_mismatches": 0,
+            "volume_m3": 0.0006358235865489426,
+            "islands": 1,
+            "arm": {
+              "intersecting_triangle_pairs": 490
+            },
+            "offering": {
+              "intersecting_triangle_pairs": 35,
+              "depth_estimate_m": 0.005095720291137695
+            }
+          }
+        },
+        "palm_pair": {
+          "closest_sampled_vertex_m": 0.04310471564531326
+        }
+      }
+    },
+    "intersections": [],
+    "triangles": 299686,
+    "objects": 81
+  },
+  "P10_contracts": [
+    {
+      "additive": true,
+      "preview": false,
+      "preserved_camera": "原有 · 摄影机",
+      "objects": 81,
+      "triangles": 299686,
+      "figures": [
+        "主尊",
+        "左 · 弟子",
+        "右 · 弟子",
+        "左 · 内胁侍",
+        "右 · 内胁侍",
+        "左 · 外胁侍",
+        "右 · 外胁侍"
+      ],
+      "frame": 88
+    },
+    {
+      "additive": true,
+      "preview": true,
+      "preserved_camera": "原有 · 摄影机",
+      "objects": 81,
+      "triangles": 248908,
+      "figures": [
+        "主尊",
+        "左 · 弟子",
+        "右 · 弟子",
+        "左 · 内胁侍",
+        "右 · 内胁侍",
+        "左 · 外胁侍",
+        "右 · 外胁侍"
+      ],
+      "frame": 88
+    }
+  ]
+}

@@ -25,6 +25,7 @@ def project(raw):
 def study(area, take):
     stem=str(take)
     directory=BUILD/area/stem
-    require(area in ('flight','sculpture','ornament','foley') and stem not in ('','.','..')
+    require(area in ('flight','sculpture','ornament','foley','within','river','revel')
+            and stem not in ('','.','..')
             and Path(stem).name==stem and directory.resolve()==directory,'invalid study directory')
     return directory.relative_to(ROOT)

@@ -2,31 +2,6 @@
   "schema": 1,
   "active": [
     {
-      "id": "D3-B",
-      "owner": "A0",
-      "targets": [
-        "shrine",
-        "lotus"
-      ],
-      "kinds": [
-        "model"
-      ],
-      "record": "docs/dunhuang/VISUAL_REVIEW.md",
-      "scope": "grotto, ceiling, light and camera"
-    },
-    {
-      "id": "D3-P",
-      "owner": "A1",
-      "targets": [
-        "shrine"
-      ],
-      "kinds": [
-        "model"
-      ],
-      "scope": "sculpture only",
-      "record": "docs/dunhuang/AGENT_TASKS.md"
-    },
-    {
       "id": "D8-W",
       "owner": "A7",
       "targets": [
@@ -49,15 +24,56 @@
       "record": "docs/dunhuang/RENDER_QUEUE.md"
     },
     {
-      "id": "D7-A",
+      "id": "M1-A",
+      "owner": "A0",
+      "targets": [
+        "bloom",
+        "pond",
+        "procession",
+        "revel",
+        "dusk"
+      ],
+      "kinds": [
+        "model"
+      ],
+      "scope": "lotus pond, birds, bridges, halls, ensemble and camera",
+      "record": "docs/dunhuang/AGENT_TASKS.md"
+    },
+    {
+      "id": "M1-L",
+      "owner": "A1",
+      "targets": [
+        "river"
+      ],
+      "kinds": [
+        "model"
+      ],
+      "scope": "mountain passage, river, deer and camera",
+      "record": "docs/dunhuang/AGENT_TASKS.md"
+    },
+    {
+      "id": "M1-D",
       "owner": "A4",
       "targets": [
-        "film"
+        "revel"
+      ],
+      "kinds": [
+        "model"
+      ],
+      "scope": "original pipa dancer and instrument",
+      "record": "docs/dunhuang/AGENT_TASKS.md"
+    },
+    {
+      "id": "M1-E",
+      "owner": "A0",
+      "targets": [
+        "film",
+        "making"
       ],
       "kinds": [
         "edit"
       ],
-      "scope": "foley and ambience",
+      "scope": "new mural timing, score, story and grade",
       "record": "docs/dunhuang/AGENT_TASKS.md"
     }
   ],
@@ -127,6 +143,51 @@
         "cliff": "showcase/dunhuang/projects/cliff.blend",
         "eaves": "showcase/dunhuang/projects/eaves.blend"
       }
+    },
+    {
+      "id": "D3-B",
+      "owner": "A0",
+      "targets": [
+        "shrine",
+        "lotus"
+      ],
+      "kinds": [
+        "model"
+      ],
+      "record": "docs/dunhuang/VISUAL_REVIEW.md",
+      "scope": "grotto, ceiling, light and camera",
+      "state": "study",
+      "projects": {
+        "shrine": "showcase/dunhuang/projects/shrine.blend",
+        "lotus": "showcase/dunhuang/projects/lotus.blend"
+      }
+    },
+    {
+      "id": "D3-P",
+      "owner": "A1",
+      "targets": [
+        "shrine"
+      ],
+      "kinds": [
+        "model"
+      ],
+      "scope": "sculpture only",
+      "record": "docs/dunhuang/SCULPTURE.md",
+      "state": "study"
+    },
+    {
+      "id": "D7-A",
+      "owner": "A4",
+      "targets": [
+        "film"
+      ],
+      "kinds": [
+        "edit"
+      ],
+      "scope": "foley and ambience",
+      "record": "docs/dunhuang/FOLEY.md",
+      "state": "study"
     }
-  ]
+  ],
+  "direction": "Enter the painted world. Retain the earlier architecture and cave studies separately."
 }

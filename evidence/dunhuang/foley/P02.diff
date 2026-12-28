@@ -1,0 +1,70 @@
+--- sources.py
++++ sources.py
+@@ -4 +3,0 @@
+-from scipy.ndimage import uniform_filter1d
+@@ -42 +41 @@
+-    put(a, tick, fall*(dust+.31*surface), amount, pan)
++    put(a, tick, fall*(dust+.38*surface), amount, pan)
+@@ -89 +88 @@
+-                put(a,e['arrive']+offset,liquid,rng.uniform(.003,.0101)*wet,side+rng.uniform(-.08,.08))
++                put(a,e['arrive']+offset,liquid,rng.uniform(.0032,.012)*wet,side+rng.uniform(-.08,.08))
+@@ -101 +100 @@
+-    t = seconds(.36)
++    t = seconds(.432)
+@@ -104 +103 @@
+-    while x < .225:
++    while x < .341:
+@@ -106 +105 @@
+-        x += rng.uniform(.0042,.0191)*(1.+x*4.3)
++        x += rng.uniform(.0042,.0136)*(1.+x*4.3)
+@@ -129,2 +128,2 @@
+-            gain = .0092*(2.76/e['range_m'])**.57
+-            strength = .19+1.96*abs(e['angular_speed_rad_s'])
++            gain = .0155*(2.76/e['range_m'])**.57
++            strength = .53+abs(e['angular_speed_rad_s'])
+@@ -156 +155 @@
+-        duration = rng.uniform(.61,1.12) if e['source'] in ('绯霞','碧烟','檀金') else rng.uniform(.352,.587)
++        duration = rng.uniform(.56,1.16) if e['source'] in ('绯霞','碧烟','檀金') else rng.uniform(.29,.49)
+@@ -159 +158 @@
+-        folds = wandering(rng,t,.047,.18)
++        folds = wandering(rng,t,.041,.25)
+@@ -162,7 +161,5 @@
+-        catch = grains(rng,t,352,1.2*hi,4690,.00209)
+-        # A moving contact patch changes the area exciting the fabric.
+-        # Smooth the contact density so individual grains don't sound like clicks.
+-        rub = uniform_filter1d(np.abs(catch), size=round(.0087*RATE))
+-        patch = np.exp(-.5*((t-.343*duration)/(.127*duration))**2)
+-        flutter += .23*band(rng,len(t),3115,5572)+.16*slip+.14*patch*catch
+-        flutter *= env*folds*(.83+.43*patch*rub)
++        rub = grains(rng,t,156,1.2*hi,4690,.00237)
++        # Fibres catch briefly as the fold first opens, then resolve to air.
++        rub *= np.exp(-.5*((t-.33*duration)/(.126*duration))**2)
++        flutter += .21*band(rng,len(t),3115,5572)+.22*slip+.73*rub
++        flutter *= env*folds
+@@ -195,2 +192,2 @@
+-    for factor, amplitude, decay in ((.664,.515,.842),(1.,.732,1.53),(1.378,.27,.861),
+-                                     (2.572,.515,.592),(3.177,.18,.39),(4.961,.238,.196),
++    for factor, amplitude, decay in ((.664,.37,.489),(1.,.77,1.36),(1.378,.32,.964),
++                                     (2.572,.66,.74),(3.177,.2,.42),(4.961,.27,.238),
+@@ -200 +197 @@
+-        phase = TAU*f*(t+.000032*(1.-np.exp(-t/.038)))
++        phase = TAU*f*t
+@@ -208,2 +205,2 @@
+-    signal[:len(contact)] += .48*contact*np.exp(-t[:len(contact)]*154)
+-    signal *= gate(t, .00275, .42)
++    signal[:len(contact)] += .55*contact*np.exp(-t[:len(contact)]*173)
++    signal *= gate(t, .00163, .34)
+@@ -220 +217 @@
+-            amount = .0176*(2.78/distance)**.69*(speed/.26)**1.03
++            amount = .0193*(2.78/distance)**.693*(speed/.26)**.811
+@@ -222 +219 @@
+-                amount *= .42
++                amount *= .58
+@@ -224,2 +221 @@
+-            bounce = round((.018+.0097*pan)*RATE)
+-            put(a,event['arrive']+bounce,signal,.156*amount,-.61*pan)
++            put(a,event['arrive']+round(.023*RATE),signal,.16*amount,-.61*pan)
+@@ -227,2 +223 @@
+-    room(a,rng,26.63,34.14,4.8,8.5,6.4,.749,.36)
+-
++

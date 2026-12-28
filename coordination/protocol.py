@@ -16,8 +16,11 @@ MAX_BYTES = 4096
 MAX_ATTEMPTS = 3
 ID = re.compile(r"DH-[0-9]{6}")
 SHA = re.compile(r"[0-9a-f]{40}")
+MURAL = dict(river=216, bloom=144, pond=216, procession=168, revel=288,
+             flight=288, dusk=168)
 SHOTS = dict(dunes=216, oasis=216, cliff=216, eaves=120, shrine=144, lotus=144,
-             flight=288, night=216, joinery=1)
+             night=216, joinery=1, **MURAL)
+RIGS = ('dunes','flight','revel','procession')
 GOALS = {
     "model": ("geometry", "materials", "lighting", "camera", "rig"),
     "render": ("preview", "still", "uhd", "sequence"),
@@ -86,7 +89,7 @@ def parse(raw, filename_id, parent):
     else:
         targets = SHOTS
     require(t in targets, "target")
-    require(not (g=='rig' and t not in ('dunes','flight')), "rig target")
+    require(not (g=='rig' and t not in RIGS), "rig target")
     f = req['frames']
     if k=='render':
         require(type(f) is list and len(f)==2 and all(type(i) is int for i in f)

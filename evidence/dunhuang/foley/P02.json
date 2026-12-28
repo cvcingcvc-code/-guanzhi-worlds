@@ -1,0 +1,284 @@
+{
+  "after": {
+    "i": -28.0,
+    "lra": 11.8,
+    "thresh": -38.38,
+    "tp": -11.16
+  },
+  "before": {
+    "i": -43.91,
+    "lra": 11.8,
+    "thresh": -54.25,
+    "tp": -27.07
+  },
+  "channels": 2,
+  "draft": false,
+  "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "file": "foley.wav",
+  "format": "pcm_f32le",
+  "fps": 24,
+  "frames": 1632,
+  "gaindb": 15.91,
+  "groups_before_gain": {
+    "architecture": {
+      "corr": 0.81057,
+      "mono_dbfs": -54.463,
+      "peak": 0.022063,
+      "rms_dbfs": [
+        -54.091,
+        -53.971
+      ]
+    },
+    "caravan": {
+      "corr": 0.64414,
+      "mono_dbfs": -60.755,
+      "peak": 0.023434,
+      "rms_dbfs": [
+        -59.661,
+        -60.155
+      ]
+    },
+    "cast": {
+      "corr": 0.95974,
+      "mono_dbfs": -57.183,
+      "peak": 0.046799,
+      "rms_dbfs": [
+        -57.964,
+        -56.306
+      ]
+    },
+    "chamber": {
+      "corr": 0.80029,
+      "mono_dbfs": -62.492,
+      "peak": 0.009032,
+      "rms_dbfs": [
+        -62.185,
+        -61.889
+      ]
+    },
+    "costumes": {
+      "corr": 0.55257,
+      "mono_dbfs": -59.376,
+      "peak": 0.029336,
+      "rms_dbfs": [
+        -59.289,
+        -57.395
+      ]
+    },
+    "pooling": {
+      "corr": 0.66596,
+      "mono_dbfs": -55.105,
+      "peak": 0.030158,
+      "rms_dbfs": [
+        -54.171,
+        -54.455
+      ]
+    },
+    "return": {
+      "corr": 0.82631,
+      "mono_dbfs": -53.849,
+      "peak": 0.031489,
+      "rms_dbfs": [
+        -53.543,
+        -53.366
+      ]
+    },
+    "ridge": {
+      "corr": 0.78804,
+      "mono_dbfs": -53.118,
+      "peak": 0.041834,
+      "rms_dbfs": [
+        -52.635,
+        -52.629
+      ]
+    }
+  },
+  "meter": "FFmpeg loudnorm input, i LUFS, lra LU, tp dBTP, thresh LUFS",
+  "nbytes": 26112058,
+  "numpy": "1.26.4",
+  "pcm_sha256": "92d41b2a865a5d771e0022a96f06aee5899b31222f8a5c9990ece9ccf6634252",
+  "per_channel": 3264000,
+  "rate": 48000,
+  "readback": "SciPy and FFmpeg matched PCM",
+  "samples": {
+    "corr": 0.77111,
+    "mono_dbfs": -31.069,
+    "peak": 0.276381,
+    "rms_dbfs": [
+      -30.672,
+      -30.413
+    ]
+  },
+  "samples_per_frame": 2000,
+  "scipy": "1.17.1",
+  "script_sha256": {
+    "__init__.py": "2680f869a718b4ed9b9336a1072ce77fd10ec36dbd3287fb37c1bbd64f7e55a6",
+    "__main__.py": "c7fdb91bed97911bdd6a3939eef046bb963404409ed40fda455c4ad3ab660677",
+    "acoustics.py": "1680433c16fbd020feb4e96408755fb5f6d0fd1c7c181ab2c1bde9707560cf2e",
+    "motion.py": "101647fc52dac41b6df9c2744710a1190c0103a9f0fe8eca6d8bd96f159aa30b",
+    "sources.py": "4653bf8e71c354dcad808b43a4dafaaddb023e60050410a01cb5039bd747aa0d"
+  },
+  "seconds": 68,
+  "seed": 407192,
+  "sha256": "319d1e26976f98da0e898a7ff7f38059f6d92973925d2b4ad1ea9e6d16f0256d",
+  "shots": {
+    "cliff": {
+      "corr": 0.79972,
+      "cut_abs_diff": [
+        0.015994679182767868,
+        0.006061859894543886
+      ],
+      "first_frame": 433,
+      "first_sample": 864000,
+      "frames": 216,
+      "mono_dbfs": -31.349,
+      "peak": 0.145139,
+      "rms_dbfs": [
+        -30.869,
+        -30.912
+      ],
+      "samples": 432000
+    },
+    "dunes": {
+      "corr": 0.76712,
+      "first_frame": 1,
+      "first_sample": 0,
+      "frames": 216,
+      "mono_dbfs": -27.727,
+      "peak": 0.256921,
+      "rms_dbfs": [
+        -27.154,
+        -27.225
+      ],
+      "samples": 432000
+    },
+    "eaves": {
+      "corr": 0.90091,
+      "cut_abs_diff": [
+        0.0004267999902367592,
+        0.00045731000136584044
+      ],
+      "first_frame": 649,
+      "first_sample": 1296000,
+      "frames": 120,
+      "mono_dbfs": -27.93,
+      "peak": 0.276381,
+      "rms_dbfs": [
+        -28.302,
+        -27.156
+      ],
+      "samples": 240000
+    },
+    "flight": {
+      "corr": 0.56465,
+      "cut_abs_diff": [
+        0.000582900014705956,
+        0.00016993000463116914
+      ],
+      "first_frame": 1057,
+      "first_sample": 2112000,
+      "frames": 288,
+      "mono_dbfs": -35.675,
+      "peak": 0.187486,
+      "rms_dbfs": [
+        -35.585,
+        -33.756
+      ],
+      "samples": 576000
+    },
+    "lotus": {
+      "corr": 0.79904,
+      "cut_abs_diff": [
+        0.00010699999984353781,
+        6.946000212337822e-05
+      ],
+      "first_frame": 913,
+      "first_sample": 1824000,
+      "frames": 144,
+      "mono_dbfs": -39.367,
+      "peak": 0.055286,
+      "rms_dbfs": [
+        -39.135,
+        -38.685
+      ],
+      "samples": 288000
+    },
+    "niche": {
+      "corr": 0.80874,
+      "cut_abs_diff": [
+        0.0004747800121549517,
+        0.0002849999873433262
+      ],
+      "first_frame": 769,
+      "first_sample": 1536000,
+      "frames": 144,
+      "mono_dbfs": -39.54,
+      "peak": 0.057571,
+      "rms_dbfs": [
+        -39.226,
+        -38.983
+      ],
+      "samples": 288000
+    },
+    "night": {
+      "corr": 0.82355,
+      "cut_abs_diff": [
+        0.00038189999759197235,
+        0.00046181000652723014
+      ],
+      "first_frame": 1345,
+      "first_sample": 2688000,
+      "frames": 216,
+      "mono_dbfs": -29.716,
+      "peak": 0.171102,
+      "rms_dbfs": [
+        -29.387,
+        -29.243
+      ],
+      "samples": 432000
+    },
+    "oasis": {
+      "corr": 0.67208,
+      "cut_abs_diff": [
+        0.005808230023831129,
+        0.003937889821827412
+      ],
+      "first_frame": 217,
+      "first_sample": 432000,
+      "frames": 216,
+      "mono_dbfs": -30.49,
+      "peak": 0.186278,
+      "rms_dbfs": [
+        -29.575,
+        -29.852
+      ],
+      "samples": 432000
+    },
+    "title": {
+      "corr": 0.8342,
+      "cut_abs_diff": [
+        0.0013457100139930844,
+        0.00018550999811850488
+      ],
+      "first_frame": 1561,
+      "first_sample": 3120000,
+      "frames": 72,
+      "mono_dbfs": -34.502,
+      "peak": 0.145365,
+      "rms_dbfs": [
+        -34.321,
+        -33.936
+      ],
+      "samples": 144000
+    }
+  },
+  "sound_speed_m_s": 343.0,
+  "source_sha256": {
+    "cliff": "8e789f82e584ed071f131e56f5d9158d74fb250c5a180741896ae1bfbc92227f",
+    "dunes": "5dcd321e202dc3b63137a03ae3ccd2e8541386f1534922a155da0943a1261713",
+    "eaves": "dbeb19ea554c04069345e877015d8890867f68e8686675be9df60a1230d8ee1d",
+    "flight": "dab77d4c39a5f0d807492aea6856c180778c21afdf044e196a7913599613f841",
+    "night": "9917541fdc112d40b36361310fed69dda7bf7752e7215e1a9b8f502169515010",
+    "oasis": "2d21fe9f30d71d409b358fe9fe38958433c789fb63b06a8a8195e61822d718a5"
+  }
+}

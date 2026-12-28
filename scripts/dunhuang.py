@@ -63,6 +63,12 @@ def create(shot, preview=False):
         from scenes.dunhuang import flight
         sc.frame_end = 288
         flight.build(sc, shot, preview=preview)
+    elif shot in ('shrine','lotus'):
+        from scenes.dunhuang import cavern
+        cavern.build(sc, shot, preview=preview)
+    elif shot=='pond':
+        from scenes.dunhuang import within
+        within.build(sc,shot,preview=preview)
     elif shot in ('joinery','cliff','eaves') or shot.startswith('bay'):
         from scenes.dunhuang import tower
         tower.build(sc, shot, preview=preview)
@@ -246,8 +252,8 @@ def shoot(args, out):
                 seed=sc.cycles.seed, colour=[sc.view_settings.view_transform, sc.view_settings.look,
                                             sc.view_settings.exposure],
                 blend_sha256=sha(path) if path else None, threads=args.threads,
-                denoiser=sc.cycles.denoiser)
-    if args.film:
+                denoiser=sc.cycles.denoiser if sc.cycles.use_denoising else 'NONE')
+    if args.film and sc.cycles.use_denoising:
         meta.update(prefilter=sc.cycles.denoising_prefilter, quality=sc.cycles.denoising_quality)
     print('Prepared', json.dumps(meta, ensure_ascii=False), round(time.monotonic()-start, 2), 's')
     output(out, sc, seq, meta)

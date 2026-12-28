@@ -1,0 +1,38 @@
+--- a/scenes/dunhuang/sculpture/attendants.py
++++ b/scenes/dunhuang/sculpture/attendants.py
+@@ -119,7 +119,7 @@
+     head = V((p.lean,-.051,HEIGHT))
+     k=Mesh()
+     k.tube([shift-Z*.134,shift-Z*.076,shift+Z*.011,shift+Z*.069,head-Z*.096,head-Z*.049],
+-           [.093,.095,.084,.078,.082,.091],m['粉壁'],15)
++           [.126,.137,.102,.078,.082,.091],m['粉壁'],15)
+     for z,r in ((1.981,.013),(1.997,.008)):
+         work.tube([at(a,z,.008) for a in an+[3*pi]],r,m[p.hem],6)
+     if not monk:
+--- a/scenes/dunhuang/sculpture/seated.py
++++ b/scenes/dunhuang/sculpture/seated.py
+@@ -193,17 +193,19 @@
+         y = -.895+.041*cos(a*4.48)*sin(pi*t)+.025*cos(a*11.)
+         y += (.152+.573*abs(x)**3)*max(0.,(z-1.258)/.164)**1.8
+         return V((.947*x,y,z))
+-    grid = list(np.linspace(-1.,1.,117))
+-    fold.strip([[hem(x,t) for x in grid] for t in sample(13)],m['朱砂'],smooth=True)
++    grid = list(np.linspace(-1.,1.,86))
++    fold.strip([[hem(x,t) for x in grid] for t in sample(8)],m['朱砂'],smooth=True)
+     for t,r,paint in ((.0,.016,'藤黄'),(.089,.008,'绛'),(.169,.006,'土黄')):
+         fold.tube([hem(x,t) for x in grid],r,m[paint],5)
++    for j in range(6):
++        mid = (j-2.5)*.354
++        for side in (-1.,1.):
++            line = [hem(mid+side*(.084*sin(t*pi)-.028*t),.17+.68*t)-Y*.004 for t in sample(9)]
++            fold.tube(line,[.003+.012*sin(pi*t) for t in sample(9)],m['赭'],5)
+     # Pale leaf-shaped reserves of pigment mark the five high points of the hem.
+     # The centre and side leaflets use the very same surface as the drapery.
+     for j in range(-2,3):
+         mid = j/2.24
+-        for side in (-1.,1.):
+-            line = [hem(mid+side*(.012+.076*sin(t*pi)),.165+.513*t)-Y*.004 for t in sample(15)]
+-            fold.tube(line,[.003+.011*sin(pi*t) for t in sample(15)],m['赭'],5)
+         for side in (0.,-1.,1.):
+             rows = []
+             for t in sample(10):

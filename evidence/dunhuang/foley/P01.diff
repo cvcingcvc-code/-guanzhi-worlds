@@ -1,0 +1,138 @@
+--- acoustics.py
++++ acoustics.py
+@@ -31,9 +30,0 @@
+-    if len(t) > 4096:
+-        # Slow envelopes have no audio-rate content. Evaluate the Hermite
+-        # interpolant every 32 samples and linearly interpolate the remainder.
+-        grid = np.r_[t[:-1:32], t[-1]]
+-        return np.interp(t, grid, curve_compact(grid, knots, values))
+-    return curve_compact(t, knots, values)
+-
+-
+-def curve_compact(t, knots, values):
+--- sources.py
++++ sources.py
+@@ -4 +3,0 @@
+-from scipy.ndimage import uniform_filter1d
+@@ -22,2 +21,2 @@
+-        profile = [(0.,.84), (1.32,1.14), (3.43,.73), (5.91,.86), (8.21,1.1), (10.,.55)]
+-        bands = [(52,143,.0037), (123,340,.0043), (324,831,.0026),
++        profile = [(0.,.84), (1.32,1.23), (3.43,.73), (5.91,.86), (8.21,1.1), (10.,.55)]
++        bands = [(52,143,.0049), (123,340,.0055), (324,831,.0032),
+@@ -25 +24 @@
+-        gusts = [(.12,3.05,-.42,372,.0029), (1.3,2.39,.33,526,.0024),
++        gusts = [(.12,3.05,-.42,372,.0039), (1.3,2.39,.33,526,.0024),
+@@ -40 +39 @@
+-    dust = band(rng,len(t),767,2673) + .41*band(rng,len(t),2840,6150)
++    dust = band(rng,len(t),767,2673) + .49*band(rng,len(t),2840,6150)
+@@ -42 +41 @@
+-    put(a, tick, fall*(dust+.31*surface), amount, pan)
++    put(a, tick, fall*(dust+.38*surface), amount, pan)
+@@ -46 +45 @@
+-    for t, pan, length, v in ((.03,-.63,2.21,.0028), (.83,.31,1.84,.0021),
++    for t, pan, length, v in ((.03,-.63,2.21,.0028), (.83,.31,1.84,.0024),
+@@ -58,2 +57,2 @@
+-        wave = (load+.51*squeeze+.74*shear)*gate(t,.019,.119)
+-        put(a, e['arrive'], wave, .0097*gain*rng.uniform(.62,1.15), e['pan'])
++        wave = (load+.71*squeeze+.61*shear)*gate(t,.012,.119)
++        put(a, e['arrive'], wave, .0104*gain*rng.uniform(.62,1.15), e['pan'])
+@@ -64 +63 @@
+-        [(87,221,.0034), (214,690,.0027), (772,1831,.001)],
++        [(87,221,.0048), (214,690,.0036), (772,1831,.0013)],
+@@ -68 +67 @@
+-        [(8.6,.18),(11.,.23),(13.6,.63),(16.78,.92),(18.9,.81)], .67)
++        [(8.6,.18),(11.,.23),(13.6,.59),(16.78,1.08),(18.9,.81)], .67)
+@@ -70 +69 @@
+-        gain = min(1.14, (36./e['range_m'])**.89)
++        gain = min(1.14, (38./e['range_m'])**1.18)
+@@ -78 +77 @@
+-            put(a, e['arrive']-round(.17*RATE), wash, .0046*wet, side)
++            put(a, e['arrive']-round(.17*RATE), wash, .0059*wet, side)
+@@ -89 +88 @@
+-                put(a,e['arrive']+offset,liquid,rng.uniform(.003,.0101)*wet,side+rng.uniform(-.08,.08))
++                put(a,e['arrive']+offset,liquid,rng.uniform(.004,.017)*wet,side+rng.uniform(-.08,.08))
+@@ -96 +95 @@
+-                .00256*gain*(.58+1.5*e['value']), side)
++                .0037*gain*(.55+1.6*e['value']), side)
+@@ -101 +100 @@
+-    t = seconds(.36)
++    t = seconds(.432)
+@@ -104 +103 @@
+-    while x < .225:
++    while x < .341:
+@@ -106 +105 @@
+-        x += rng.uniform(.0042,.0191)*(1.+x*4.3)
++        x += rng.uniform(.0042,.0136)*(1.+x*4.3)
+@@ -117,2 +116,2 @@
+-        [(64,144,.0036), (125,411,.0034), (364,1201,.00174), (1171,3524,.00074)],
+-        [(16.9,.71),(20.6,1.03),(22.81,.62),(25.67,.85),(27.21,.66),(28.31,1.01),
++        [(64,144,.0044), (125,411,.0039), (364,1201,.0019), (1171,3524,.00074)],
++        [(16.9,.71),(20.6,1.2),(22.81,.78),(25.67,.85),(27.21,.69),(28.31,1.22),
+@@ -129,2 +128,2 @@
+-            gain = .0092*(2.76/e['range_m'])**.57
+-            strength = .19+1.96*abs(e['angular_speed_rad_s'])
++            gain = .013*(2.76/e['range_m'])**.58
++            strength = .53+abs(e['angular_speed_rad_s'])
+@@ -137 +136 @@
+-        [(64,117,.0021),(131,292,.00224),(337,771,.00112),(1181,2201,.00028)],
++        [(64,117,.0021),(131,292,.002),(337,771,.00094),(1181,2201,.00028)],
+@@ -156 +155 @@
+-        duration = rng.uniform(.61,1.12) if e['source'] in ('绯霞','碧烟','檀金') else rng.uniform(.352,.587)
++        duration = rng.uniform(.91,1.59) if e['source'] in ('绯霞','碧烟','檀金') else rng.uniform(.48,.87)
+@@ -159 +158 @@
+-        folds = wandering(rng,t,.047,.18)
++        folds = wandering(rng,t,.052,.16)
+@@ -161,10 +160,5 @@
+-        flutter = band(rng,len(t),.75*lo,.87*hi)+.39*band(rng,len(t),hi,3180)
+-        catch = grains(rng,t,352,1.2*hi,4690,.00209)
+-        # A moving contact patch changes the area exciting the fabric.
+-        # Smooth the contact density so individual grains don't sound like clicks.
+-        rub = uniform_filter1d(np.abs(catch), size=round(.0087*RATE))
+-        patch = np.exp(-.5*((t-.343*duration)/(.127*duration))**2)
+-        flutter += .23*band(rng,len(t),3115,5572)+.16*slip+.14*patch*catch
+-        flutter *= env*folds*(.83+.43*patch*rub)
+-        gain = amount*(.29+1.78*speed)*(3.4/e['range_m'])**.73
+-        put(a,e['arrive']-round(.41*len(t)),flutter,.00425*gain,e['pan'])
++        flutter = band(rng,len(t),lo,hi)+.58*band(rng,len(t),hi,3861)
++        flutter += .31*band(rng,len(t),3115,5572)+.27*slip
++        flutter *= env*folds
++        gain = amount*(.46+1.44*speed)*(3.4/e['range_m'])**.73
++        put(a,e['arrive']-round(.41*len(t)),flutter,.0045*gain,e['pan'])
+@@ -195,4 +189,3 @@
+-    for factor, amplitude, decay in ((.664,.515,.842),(1.,.732,1.53),(1.378,.27,.861),
+-                                     (2.572,.515,.592),(3.177,.18,.39),(4.961,.238,.196),
+-                                     (6.883,.165,.169),(8.096,.14,.14),(10.237,.09,.125),
+-                                     (15.71,.073,.05)):
++    for factor, amplitude, decay in ((1.,.82,1.086),(1.378,.46,.83),(2.572,.73,.554),
++                                     (3.177,.26,.416),(4.961,.43,.327),(6.883,.25,.241),
++                                     (8.096,.24,.194),(10.237,.18,.146),(15.71,.121,.067)):
+@@ -200,7 +193,4 @@
+-        phase = TAU*f*(t+.000032*(1.-np.exp(-t/.038)))
+-        split = .0017+.0041*np.sin(f*.007)**2
+-        mode = np.sin(phase)+.351*np.sin(phase*(1.+split))
+-        hardness = .87+.39*np.tanh((energy-.2)*5.4)
+-        loss = np.exp(-(.000072*d+.0035/hardness)*factor**2)
+-        excitation = rng.uniform(.825,1.08)*(hardness if factor > 2. else 1.)
+-        signal += excitation*amplitude*loss*mode*np.exp(-t/(decay*scale))
++        phase = TAU*f*t
++        mode = np.sin(phase)+.247*np.sin(phase*1.00457)
++        loss = np.exp(-.000058*d*factor**2)
++        signal += amplitude*loss*mode*np.exp(-t/(decay*scale))
+@@ -208,2 +198,2 @@
+-    signal[:len(contact)] += .48*contact*np.exp(-t[:len(contact)]*154)
+-    signal *= gate(t, .00275, .42)
++    signal[:len(contact)] += .79*contact*np.exp(-t[:len(contact)]*216)
++    signal *= gate(t, .00091, .34)
+@@ -220,3 +210 @@
+-            amount = .0176*(2.78/distance)**.69*(speed/.26)**1.03
+-            if shot == 'eaves' and not event['primary']:
+-                amount *= .42
++            amount = .031*(2.78/distance)**.79*(speed/.26)**.83
+@@ -224,2 +212 @@
+-            bounce = round((.018+.0097*pan)*RATE)
+-            put(a,event['arrive']+bounce,signal,.156*amount,-.61*pan)
++            put(a,event['arrive']+round(.023*RATE),signal,.16*amount,-.61*pan)
+@@ -227,2 +214 @@
+-    room(a,rng,26.63,34.14,4.8,8.5,6.4,.749,.36)
+-
++

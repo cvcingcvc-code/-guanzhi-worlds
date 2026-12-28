@@ -1,5 +1,7 @@
 # 第三卷 · 千年敦煌 · 一梦飞天
 
+**现行主线 · 观众身处壁画**　用户于 08:37 UTC 明确采用画中人物、楼阁与山水共同活动的方向，并保留矿彩与勾线。见[创作方向](ART_DIRECTION.md)、[当前分工](AGENT_TASKS.md)、[云端任务占用](../../coordination/production.json)。以下按时间记录试拍。早期建筑与外景研究独立留存。
+
 2026-12-28 07:26 UTC。Codex Cloud 首次接管，空工作区内检出指定分支，起点和远端同为 `e3d4134`。初始工作树干净，第三卷此前只有任务书。未发现已开渲染或遗留子任务，起点的 push、workflow_dispatch、pull_request 三类运行查询均空。已读根入口与 V4 分支规则。根进度留给旧作。
 
 - D00 完成。云端 Python 3.11.18，bpy 4.5.17 LTS 构建 `2f5ec98689b8`，Cycles CPU。第一次保存再打开和第二个进程复开实渲，480 × 270 RGB 相同。见[原图](../../evidence/dunhuang/D00/probe-0001.png)、[首次](../../evidence/dunhuang/D00/frames.jsonl)及[复开](../../evidence/dunhuang/D00/reopened.jsonl)。
@@ -38,3 +40,7 @@ build/dh-env/bin/python scripts/dunhuang.py probe build/dunhuang/check00b --widt
 ## 08:34 UTC 更新
 
 已核对 `bf263b1`、`b1f9d25`、`4d9701b` 的工程和证据。飞天工程 23,259,689 字节，GitHub 回读吻合。A0 独立复开 D15、E03 和供交互使用的轻量崖楼。S06 先导与正式共 67 帧以上，继续原进程。D15 第 10–33 帧已解码，E03 运动在拍。A0 制作双龛、四披与三兔藻井，A1 精修彩塑，A4 继续采集物体动作做拟音，A7 在实网页中复核崖楼。暂无本地协调端工单。
+
+## 08:45 UTC 更新
+
+`8dafaed` 的崖楼、风铎、轻量崖楼均已在 GitHub 回读。A0 已验证原有 E03m、C01。S06 保留原实例，已有 81 帧以上，不续排其他画外高清段。现按[画中路线](ART_DIRECTION.md)制作，M01、M02 和 R01b 已出图。后续 M1-A 先补画内云山、莲池生灵和台上群像，M1-L、M1-D、D8-W 同时进行。收件箱仍空。

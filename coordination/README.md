@@ -13,7 +13,7 @@
 
 | kind | target | goal |
 | --- | --- | --- |
-| model | 镜头 | geometry、materials、lighting、camera、rig（仅 dunes、flight） |
+| model | 镜头 | geometry、materials、lighting、camera、rig（仅 dunes、flight、revel、procession） |
 | render | 镜头 | preview、still、uhd、sequence |
 | review | 镜头 | composition、movement、contact、lighting |
 | test | web | desktop、touch、retry、release、legacy |
@@ -22,7 +22,7 @@
 | verify | delivery | manifest |
 | edit | film、making | timing、titles、sound |
 
-镜头从 1 起算。dunes、oasis、cliff、night 各 216 帧，eaves 120，shrine、lotus 各 144，flight 288，joinery 1。结构定义用于预检，精确范围、依赖顺序、父提交与证据由 [protocol.py](protocol.py) 和 [relay.py](relay.py) 核对。
+镜头从 1 起算。**主线在画内**。river 山水、pond 池台各 216 帧，bloom 莲间 144，procession 水廊、dusk 入暮各 168，revel 乐舞、flight 飞天各 288。已保留的画外项目 dunes、oasis、cliff、night 各 216 帧，eaves 120，shrine、lotus 各 144，joinery 1。结构定义用于预检，精确范围、依赖顺序、父提交与证据由 [protocol.py](protocol.py) 和 [relay.py](relay.py) 核对。有随卷工程时，渲染、审图与复开优先按目标工程 Git blob 识别相同输入，避免无关代码变化导致重拍。
 
 ## 来源与执行边界
 

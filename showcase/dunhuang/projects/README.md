@@ -10,11 +10,13 @@
 | [D15 · cliff](cliff.blend) | 1–216 帧，百窟门、九重木构、栈道、树阵与悬铎 | [摘要与相机](../../../evidence/dunhuang/projects/cliff.json) | [连续段](../../../evidence/dunhuang/D15/move.mp4) |
 | [D15 实时几何 · cliff-web](cliff-web.blend) | 第 108 帧为导出位。取景和树位不变，低密度崖面与木构 | [几何](../../../evidence/dunhuang/D15/proxy.json) | 仅作 GLB 源，不进入离线出片 |
 | [E03 · eaves](eaves.blend) | 1–120 帧，檐角风铎。铜壳与铎舌独立动画 | [摘要与相机](../../../evidence/dunhuang/projects/eaves.json) | [框边和碰撞](../../../evidence/dunhuang/E03/bell.json) |
+| [C01 · shrine](shrine.blend) | 1–144 帧，画外研究，甬道与双层方龛 | [摘要](../../../evidence/dunhuang/projects/shrine.json) | [实拍](../../../evidence/dunhuang/C01/study.jpg) |
+| [C01 · lotus](lotus.blend) | 1–144 帧，画外研究，仰望藻井 | [摘要](../../../evidence/dunhuang/projects/lotus.json) | [实拍](../../../evidence/dunhuang/C01/study.jpg) |
 | [F19 · flight](flight.blend) | 1–288 帧，25 骨、莲花、三条披帛、四张内嵌图案 | [摘要与相机](../../../evidence/dunhuang/projects/flight.json) | [全段](../../../evidence/dunhuang/flight/fit-288.json) · [三段试拍](../../../docs/dunhuang/FLIGHT.md) |
 | [N04 · night](night.blend) | 1–216 帧，形态键填平蹄印、夜色与月牙 | [摘要与相机](../../../evidence/dunhuang/projects/night.json) | [回填](../../../evidence/dunhuang/projects/night-contact.json) |
 
 ```sh
-python scripts/dunhuang_audit.py joinery dunes oasis cliff eaves flight night
+python scripts/dunhuang_audit.py joinery dunes oasis cliff eaves flight night shrine lotus
 python -m scenes.dunhuang.bell_check showcase/dunhuang/projects/eaves.blend
 python -m scenes.dunhuang.assembly_check showcase/dunhuang/projects/joinery.blend
 python -m scenes.dunhuang.landscape.check showcase/dunhuang/projects/dunes.blend

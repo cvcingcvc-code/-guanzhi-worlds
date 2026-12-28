@@ -141,12 +141,24 @@ def blob_at(ref, path, limit=MAX_BYTES):
 def revision(req):
     """Ignore queue/docs churn when deciding whether work is identical."""
     target = req['target']
+    if req['kind'] in ('render','review') or req['goal']=='reopen':
+        archive='showcase/dunhuang/projects/'+target+'.blend'
+        entries=list(tree(req['base'],archive))
+        if entries:
+            require(len(entries)==1 and entries[0][:3]==(archive,'100644','blob'),
+                    'expected an archived scene')
+            return digest(canonical([archive,entries[0][3],"cycles-4.5.17"]))
     paths = ['scripts/dunhuang.py', 'scenes/snow/meshkit.py', 'scenes/dunhuang/stage.py',
              'scenes/dunhuang/requirements.txt']
     if target in ('oasis','dunes','night'):
         paths += ['scenes/dunhuang/landscape/']
     elif target=='flight':
         paths += ['scenes/dunhuang/flight/']
+    elif target in ('river','pond','bloom','procession','revel','dusk'):
+        paths += ['scenes/dunhuang/within/','scenes/dunhuang/river/',
+                  'scenes/dunhuang/earth.py','scenes/dunhuang/ornament/']
+        if target in ('revel','dusk','pond','procession'):
+            paths += ['scenes/dunhuang/revel/']
     elif target=='web':
         paths += ['web/dunhuang/','web/package-lock.json']
     elif target in ('film','making','delivery'):

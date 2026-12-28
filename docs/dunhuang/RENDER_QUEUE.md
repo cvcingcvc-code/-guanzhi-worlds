@@ -119,3 +119,16 @@ python scripts/dunhuang_proxy.py build/dunhuang/D15-web
 ```
 
 最后一项只创建 GLB 导出用工程。正式渲染入口会拒绝带有 `dh_geometry_proxy` 标记的输入。
+
+### 画外研究完结和画内首稿
+
+E03m 直接用随卷风铎，352 × 198、2 样、2 反弹、1 线程、film。第 7–30 和 65–72 共 32 帧实测 261.597 秒，峰值 801.6 MiB。两段独立回读 24、8 帧，[原速](../../evidence/dunhuang/E03/motion/)。C01 用周边合景时的彩塑版本，保留[与 P10 的差异](../../evidence/dunhuang/C01/P10-to-C01.diff)、两套已复开的 .blend 和[帧记录](../../evidence/dunhuang/C01/)。第 72、1、144、108 帧实测合计 168.175 和 198.212 秒，最高 774.3 和 786.8 MiB。M01 第 108 帧 32.648 秒，峰值 712.5 MiB。下列为拍摄时参数，已有文件时先查记录。
+
+```sh
+python scripts/dunhuang.py eaves build/dunhuang/E03m/eaves --blend showcase/dunhuang/projects/eaves.blend --width 352 --samples 2 --bounces 2 --film --threads 1 --frames 7:30,65:72
+for s in shrine lotus
+do
+    python scripts/dunhuang.py "$s" build/dunhuang/C01/"$s" --save --preview --width 608 --samples 4 --bounces 2 --threads 1 --frames 72,1,144,108
+done
+python scripts/dunhuang.py pond build/dunhuang/within/M01/pond --save --preview --width 768 --samples 3 --bounces 1 --threads 1 --frames 108
+```
