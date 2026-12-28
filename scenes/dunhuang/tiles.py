@@ -122,7 +122,7 @@ def roof(a, t=STUDY, *, independent=False, broad=False):
     return pitch
 
 
-def bell(mesh, pos, m, scale=1., *, elaborate=False):
+def bell(mesh, pos, m, scale=1., *, elaborate=False, pendant=None):
     """The hook is at pos. A variable-lobed lip and a leaf hang below it."""
     p = V(pos)
     s = scale
@@ -140,15 +140,22 @@ def bell(mesh, pos, m, scale=1., *, elaborate=False):
     for rad,h in ((.132,.364),(.151,.484),(.156,.516)):
         mesh.tube([p+s*V((rad*cos(j*2*pi/segments),rad*sin(j*2*pi/segments),-h))
                    for j in range(segments+1)],.009*s,m['gold'],5,True,False)
-    mesh.rod(p-UP*.366*s,p-UP*.77*s,.011*s,m['copper'],6)
-    mesh.ball(p-UP*.674*s,.044*s,m['dark'],10,7)
+    leaf = mesh if pendant is None else pendant
+    leaf.rod(p-UP*.366*s,p-UP*.77*s,.011*s,m['copper'],6)
+    leaf.ball(p-UP*.674*s,.044*s,m['dark'],10,7)
     blade = [(-.009,0),(-.107,.087),(-.111,.147),(-.076,.26),
              (0,.379),(.083,.253),(.118,.116),(.094,.081),(.01,0)]
-    prism(mesh,[p+s*V((u, .47*u, -.75-v)) for u,v in blade],-OUT*.011*s,m['copper'])
+    prism(leaf,[p+s*V((u, .47*u, -.75-v)) for u,v in blade],-OUT*.011*s,m['copper'])
     if elaborate:
-        mesh.tube([p+s*V((0,-.005,-h)) for h in (.759,.99,1.106)],.009*s,m['gold'],6)
+        leaf.tube([p+s*V((0,-.005,-h)) for h in (.759,.99,1.106)],.009*s,m['gold'],6)
+        for sign in (-1,1):
+            line=[p+s*V((sign*x,sign*x*.47-.003,-z)) for x,z in
+                  ((.004,.824),(.066,.884),(.059,.957),(.004,1.053))]
+            leaf.tube(line,[.005*s,.008*s,.006*s,.004*s],m['gold'],6)
         for j in range(12):
             q = j*2*pi/12
             vec = V((cos(q),sin(q),0))
             mesh.ball(p+(.149*vec-.445*UP)*s,.013*s,m['gold'],8,5)
+            cross=UP.cross(vec)
+            florets(mesh,p+(.162*vec-.551*UP)*s,cross,vec,.035*s,m['gold'],6)
     return p-UP*(s*1.13)

@@ -1,0 +1,71 @@
+{
+  "blend": "f35a00b75a437434623436af8923278fb6642b7cc3a2d5b5f14fe72d715fae95",
+  "parts": [
+    {
+      "index": 0,
+      "name": "须弥台与柱础",
+      "vertices": 2520,
+      "faces": 2074
+    },
+    {
+      "index": 1,
+      "name": "檐柱",
+      "vertices": 1232,
+      "faces": 808
+    },
+    {
+      "index": 2,
+      "name": "格扇",
+      "vertices": 3564,
+      "faces": 2812
+    },
+    {
+      "index": 3,
+      "name": "额枋与雀替",
+      "vertices": 4264,
+      "faces": 3334
+    },
+    {
+      "index": 4,
+      "name": "斗栱",
+      "vertices": 2424,
+      "faces": 1818
+    },
+    {
+      "index": 5,
+      "name": "檩椽",
+      "vertices": 7111,
+      "faces": 6213
+    },
+    {
+      "index": 6,
+      "name": "筒板瓦",
+      "vertices": 19600,
+      "faces": 9979
+    },
+    {
+      "index": 7,
+      "name": "脊饰与风铎",
+      "vertices": 5982,
+      "faces": 5392
+    }
+  ],
+  "screen_clearance_fraction": 0.08847494152323743,
+  "tolerance_m": 0.003,
+  "triangle_contacts": {
+    "0-1": 167,
+    "0-2": 377,
+    "0-3": 214,
+    "1-2": 136,
+    "1-3": 1007,
+    "2-3": 110,
+    "3-4": 99,
+    "3-5": 279,
+    "5-6": 75,
+    "5-7": 563,
+    "6-7": 824
+  },
+  "missing_contacts": [
+    "4-5"
+  ]
+}

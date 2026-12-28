@@ -190,9 +190,9 @@ def capital(a, t, x, head=True):
             mesh.rod(p(0,end+.08,h+.059),p(0,end+.095,h+.059),.05*s,m['gold'],8)
             if a.lod>1:
                 for side in (-1,1):
-                    center = p(side*(span-.147),f-.1,h+.091)+OUT*.207*s
-                    mesh.rod(center,center+OUT*.007*s,.062*s,m['jade'],12)
-                    florets(mesh,center+OUT*.008*s,RIGHT,OUT,.055*s,m['cream'],6)
+                    center = p(side*(span-.147),f-.1,h+.091)+OUT*.096*s
+                    mesh.rod(center,center+OUT*.012*s,.061*s,m['jade'],12)
+                    florets(mesh,center+OUT*.011*s,RIGHT,OUT,.05*s,m['cream'],6)
 
 
 def honeysuckle(mesh, c, sign, span, s, m):
@@ -205,7 +205,7 @@ def honeysuckle(mesh, c, sign, span, s, m):
         f = .115+.127*j
         side = (-1. if sin(3*pi*f)>0 else 1.)
         for turn in (-1.,1.):
-            axis = [pt(f+turn*(.014+.06*u),side*(.104*u),.006)
+            axis = [pt(f+turn*(.014+.06*u),side*(.104*u),.001)
                     for u in (0.,.17,.36,.56,.79,.91,1.)]
             widths = (.002,.009,.018,.024,.015,.006,.0008)
             leaf = []
@@ -244,12 +244,14 @@ def lintel(a, t, x, at, rear=False):
             mesh.block((x,at-.161*s,z+s*dz),(w,.025*s,.026*s),m['gold'])
         for sign in (-1,1):
             mesh.block((x+.337*sign*w,at-.167*s,z-1.358*s),(.86*s,.032*s,.222*s),m['indigo'])
-        p = V((x,at-.162*s,z-1.36*s))
-        mesh.rod(p,p+OUT*.046,.147*s,m['jade'],16)
-        florets(mesh,p+OUT*.047,RIGHT,OUT,.114*s,m['gold'])
+        p = V((x,at-.151*s,z-1.36*s))
+        mesh.rod(p,p+OUT*.052,.147*s,m['jade'],16)
+        florets(mesh,p+OUT*.051,RIGHT,OUT,.114*s,m['gold'])
     if a.lod>=2:
+        # The carved veneer is let into the timber. Each stem meets its support.
+        mesh.block((x,at-.172*s,z-1.36*s),(.81*w+.197*s,.05*s,.227*s),m['indigo'])
         for sign in (-1,1):
-            honeysuckle(mesh,V((x,at-.197*s,z-1.36*s)),sign,w*.405-.18*s,s,m)
+            honeysuckle(mesh,V((x,at-.196*s,z-1.36*s)),sign,w*.405-.18*s,s,m)
 
 
 def balcony(a, t, x):
