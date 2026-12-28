@@ -144,3 +144,9 @@ M04 [入池](../../evidence/dunhuang/within/M04/pond-0001.png)和[升起](../../
 ## B03 · 水里露珠
 
 同采样实拍[起](../../evidence/dunhuang/within/B03/bloom-0001.png)、[前接](../../evidence/dunhuang/within/B03/bloom-0062.png)、[后接](../../evidence/dunhuang/within/B03/bloom-0088.png)、[止](../../evidence/dunhuang/within/B03/bloom-0144.png)，另看了 36、72、108 帧。中途退至 39 mm，水窗高光细下来，眼睛和侧脸转动连住了。石色和浅赭缺口固定在花瓣与羽枝坐标，盖叶上的水珠同叶片摆动。62 帧主花后有一朵次花叠在花心上方，前墙横线仍很醒目，88 帧的回首跟下沿相切。保留粒度，调整后花与墙，后续查完整出画速度。
+
+## B04、B05 与莲间五轮复盘
+
+A1 提出的前叶与鸳鸟青冠粘连、前后莲花叠合、长水线拖动问题，分别改动近叶与次花位置，并按过去的游迹弯折羽尾的分水笔。对看 B04 [62](../../evidence/dunhuang/within/B04/bloom-0062.png)和[88](../../evidence/dunhuang/within/B04/bloom-0088.png)时，莲心已独立，雄鸟仍在第 88 帧贴下沿。B05 抬高半程视点，早一点推向花心。[同帧花](../../evidence/dunhuang/within/B05/bloom-0088.png)下方仅余羽尖，留给水面一段余波。
+
+[连拍检查](../../evidence/dunhuang/within/B05/motion/selected.jpg)覆盖 65–88，24 张像素均不同，已看[一秒动作](../../evidence/dunhuang/within/B05/motion/motion.mp4)的逐帧取样。两只先后出画，花蕊逐步向中央靠拢，叶上露珠随叶摆动。B01 到 B05 由遮眼和断羽改为可跟随的完整双鸟姿态，水面线宽收敛，四层花瓣保持描线。小样仍有细线毛边，高处外缘略紧，抬镜约第 73 帧从雌鸟额头越过，高清复审时留意。

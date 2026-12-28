@@ -1,5 +1,6 @@
 """Waterfowl and crossing cranes. Location in metres, feathers specified in local wing axes."""
 from math import sin,cos,pi
+import numpy as np
 from .colour import V,Mesh,TWO,X,Y,Z,path,bez,ease
 from ..stage import group
 
@@ -101,10 +102,39 @@ def duck(m,g,male):
             a=V((.439-j*.174,.057*s,.022))
             b=V((.288-j*.172,s*(.434+j*.121),.024))
             c=V((-.575-j*.291,s*(.247+j*.079),.023))
-            d=V((-1.34-j*.464,s*(.698+j*.172),.025))
-            path(k,bez([a,b,c,d]),.0078-.0012*j,m[['white','green','sun'][j]],.956,3)
+            d=V((-1.143-j*.383,s*(.641+j*.113),.025))
+            pen=m[['white','green','malachite'][j]]
+            pts=bez([a,b,c,d],24)
+            if j:
+                path(k,pts[:16],.0067-.0009*j,pen,.978,3)
+                path(k,pts[18:23],.0041-.0006*j,pen,.984,3)
+            else:
+                path(k,pts,.0074,pen,.956,3)
     wake=k.finish('分波 · '+label,g,center=False)
     return root,head,wake
+
+
+def trail(sc,ob,j,size):
+    """Draw the far end of the wake along the earlier swimming path, in local space."""
+    basis=ob.shape_key_add(name='分水',from_mix=False)
+    a=np.empty(len(basis.data)*3,'f')
+    basis.data.foreach_get('co',a)
+    a=a.reshape(-1,3)
+    back=np.maximum(0.,-a[:,0]*size-.096)
+    times=frames(sc,6)
+    for i,f in enumerate(times):
+        t=(f-1)/24.
+        yaw=.337*cos(.94*t)-.086*j
+        before=t-back*cos(yaw)/.722
+        delta=.268*(np.sin(.84*before)-sin(.84*t))+back*sin(yaw)
+        pts=a.copy()
+        pts[:,1]+=.84*delta/size
+        key=ob.shape_key_add(name=f'洄 · {f}',from_mix=False)
+        key.data.foreach_set('co',pts.ravel())
+        for n,v in ((i-1,0.),(i,1.),(i+1,0.)):
+            if 0<=n<len(times):
+                key.value=v
+                key.keyframe_insert('value',frame=times[n])
 
 
 def pair(sc,g,m,*,bloom=False):
@@ -112,6 +142,8 @@ def pair(sc,g,m,*,bloom=False):
         body_,head,wake=duck(m,g,j==0)
         size=1.13-.166*j
         body_.scale=wake.scale=(size,)*3
+        if bloom:
+            trail(sc,wake,j,size)
         for ob in [body_,head,wake]:
             ob['dh_motion']=1
         for f in frames(sc):

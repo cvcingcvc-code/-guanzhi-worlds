@@ -37,6 +37,9 @@ def petal(m,shades,g,layer,j):
 
 def bloom(sc,m,*,mini=False):
     g=group('一朵初开')
+    for ob in sc.objects:
+        if ob.name.startswith('莲华') and -3.61<ob.location.y<-3.17:
+            ob.location.x+=2.35 if ob.location.x>0. else -1.76
     rng=Random(112)
     k=Mesh()
     stem=bez([(0,0,-.13),(-.079,-.042,.22),(.091,.071,.462),TIP])
@@ -81,22 +84,22 @@ def bloom(sc,m,*,mini=False):
                 lift=1.372-((1.218-.271*l)+accent)*opened+.018*sin(11.23*t+angle)
                 ob.rotation_euler=(.146*sin(l*3.11+j*.86)+.042*sin(angle-12.48*t),-lift,angle)
                 ob.keyframe_insert('rotation_euler',frame=f)
-    for j,(x,y,h,r) in enumerate(((-.244,-6.754,.224,.677),(1.66,-6.18,.178,.868),
-                                  (.505,-5.785,.378,.759),(1.355,-7.08,.117,.488))):
+    for j,(x,y,h,r) in enumerate(((-.408,-6.417,.173,.598),(1.66,-6.18,.178,.868),
+                                  (.505,-5.785,.378,.759),(1.884,-6.71,.146,.466))):
         lily(m,g,(x,y,0.),r,h,.329+j*2.63,sc,near=True,moving=True)
 
 
 def close(sc,g):
     def rail(t):
-        a=ease(t*1.42-.103)
-        b=ease((t-.36)*1.58)
-        eye=(-1.934+3.065*t,-11.836+.912*t+.719*b,1.769+1.342*b)
+        a=ease(t*1.691-.141)
+        b=ease((t-.29)*1.893)
+        eye=(-1.934+3.065*t,-11.836+.912*t+.719*b,1.769+1.342*b+.512*sin(b*pi))
         target=(-2.552+1.268*t+1.966*a+.281*sin(pi*t),-8.15+1.655*a,
                 .29+.397*a+.122*b-.047*sin(pi*t))
         return eye,target,.021*sin(4.53*t-.79)
     cam=camera(sc,g,'花底 · 随双鸳',*rail(0.)[:2],49)
     track(sc,cam,rail,step=3)
-    for f in (1,47,96,144):
-        cam.data.lens={1:43.,47:39.,96:48.,144:65.}[f]
+    for f in (1,47,94,144):
+        cam.data.lens={1:43.,47:39.,94:53.,144:65.}[f]
         cam.data.keyframe_insert('lens',frame=f)
     sc.frame_set(1)

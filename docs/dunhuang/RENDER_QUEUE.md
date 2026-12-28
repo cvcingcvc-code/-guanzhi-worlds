@@ -171,3 +171,14 @@ python -m scenes.dunhuang.river.audit showcase/dunhuang/projects/river.blend
 ```
 
 A1 的 13 次试拍见[山水记录](RIVER.md)。A0 从同一组源码在独立目录使用出片入口，得到 [800 像素复验](../../evidence/dunhuang/master/R11/river-0108.png) 和[出片工程](../../showcase/dunhuang/projects/river.blend)。三帧 10.047、6.48、6.363 秒，峰值 594.2 MiB。原试拍与复建文件的保存分辨率和附加属性不同，分别保留摘要。两次的物件、网格、顶点、材质、动作数量以及三帧的机位、欧拉角、焦距和对焦距离逐值相同。A0 再从归档文件检查全段白鹿、固定机位范围和曲流，见[复验数据](../../evidence/dunhuang/projects/river-contact.json)。正式段待 S06 结束后分开测成本。
+
+## B04 和 B05 · 同角度水面与 65–88 连拍
+
+```sh
+python scripts/dunhuang.py bloom build/dunhuang/within/B04/bloom --save --preview --width 672 --samples 4 --bounces 1 --threads 1 --frames 62,88,1,144,72,108,36
+python scripts/dunhuang.py bloom build/dunhuang/within/B05/bloom --save --width 672 --samples 4 --bounces 1 --threads 1 --frames 1,62,88,144,72,108,36
+python scripts/dunhuang.py bloom build/dunhuang/motion/B05 --blend showcase/dunhuang/projects/bloom.blend --frames 65:88 --width 448 --samples 4 --bounces 1 --threads 1 --film
+python scripts/dunhuang_review.py build/dunhuang/motion/B05 build/dunhuang/inspect/B05-new --project showcase/dunhuang/projects/bloom.blend --proof 448 --thumbs 24
+```
+
+B04 4.308–14.81 秒，峰值 594.6 MiB。B05 加密水面，调抬镜曲线，同尺寸同样本对角度复看，5.238–15.619 秒，峰值 700.2 MiB。两次新建时角度、周边荷叶和池面网格稍有差异。B05 连拍[原始回执](../../evidence/dunhuang/within/B05/motion/frames.jsonl)与[解码记录](../../evidence/dunhuang/within/B05/motion/inspection.json)来自原件，入库前对比字节。144 帧原生画幅尚未拍完。
