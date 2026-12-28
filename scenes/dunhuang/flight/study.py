@@ -11,6 +11,7 @@ import sys
 import bpy
 from . import build, pose
 from .form import aim, V
+from ..access import check_cloud, project as checked_project, study
 
 
 def main():
@@ -26,9 +27,12 @@ def main():
     ap.add_argument('--clay',action='store_true')
     ap.add_argument('--reopen',type=Path)
     a=ap.parse_args()
-    if a.width>960:
+    check_cloud()
+    if a.reopen:
+        checked_project(a.reopen)
+    if not 16<=a.width<=960 or a.samples<1:
         ap.error('Use the production renderer for full resolution.')
-    out=Path('build/dunhuang/flight')/a.take
+    out=study('flight',a.take)
     out.mkdir(parents=True,exist_ok=False)
     t0=perf_counter()
     code=Path(__file__).parent

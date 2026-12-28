@@ -1,5 +1,6 @@
 """Check the deformed meshes, how they fit the wall and the camera gate."""
 import argparse
+from ..access import check_cloud, project, study
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -224,8 +225,11 @@ def main():
     ap.add_argument('--step', type=int, default=6)
     ap.add_argument('--reopen', type=Path)
     args = ap.parse_args()
+    check_cloud()
+    dest = study('flight',args.take)
     start = perf_counter()
     if args.reopen:
+        project(args.reopen)
         bpy.ops.wm.open_mainfile(filepath=str(args.reopen.resolve()), load_ui=False, use_scripts=False)
     else:
         bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -245,7 +249,6 @@ def main():
     summary['libraries'] = len(bpy.data.libraries)
     summary['packed_images'] = sorted(i.name for i in bpy.data.images if i.packed_file)
     print(summary)
-    dest = Path('build/dunhuang/flight') / args.take
     dest.mkdir(exist_ok=True, parents=True)
     with (dest / 'fit.json').open('x') as fp:
         json.dump({'summary': summary, 'samples': marks}, fp, ensure_ascii=False)

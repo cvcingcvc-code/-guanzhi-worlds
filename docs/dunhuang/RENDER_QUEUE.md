@@ -106,3 +106,16 @@ D14 延用 D13 命令，输出目录改为 D14，帧顺序 1、108、216。三�
 python scripts/dunhuang.py eaves build/dunhuang/E01/eaves --save --preview --width 640 --samples 4 --bounces 2 --threads 1 --frames 60,1,120
 python -m scenes.dunhuang.bell_check build/dunhuang/E01/eaves/eaves.blend --record build/dunhuang/E01/bell.json
 ```
+
+### E02、E03 与 D15
+
+E02 用 E01 的预演参数，帧序 112、60、1、120，实测 42.040 / 49.687 / 67.857 / 62.592 秒，峰值 649.0 MiB。E03 去掉 `--preview`，顺序 60、112、1、120，实测 40.693 / 39.059 / 63.169 / 43.165 秒，峰值 1,083.3 MiB。[前](../../evidence/dunhuang/E02/) · [后](../../evidence/dunhuang/E03/)。D15 实测首中尾耗时 20.663 / 5.241 / 5.838 秒，短段 240.115 秒，峰值 738.1 MiB。24 帧以 BT.709、H.264 CRF 14 编码，回读 352 × 198、24/1、1 秒。
+
+```sh
+python scripts/dunhuang.py eaves build/dunhuang/E02/eaves --save --preview --width 640 --samples 4 --bounces 2 --threads 1 --frames 112,60,1,120
+python scripts/dunhuang.py eaves build/dunhuang/E03/eaves --save --width 640 --samples 4 --bounces 2 --threads 1 --frames 60,112,1,120
+python scripts/dunhuang.py cliff build/dunhuang/D15/cliff --save --width 352 --samples 2 --bounces 2 --film --threads 1 --frames 1,108,216,10:33
+python scripts/dunhuang_proxy.py build/dunhuang/D15-web
+```
+
+最后一项只创建 GLB 导出用工程。正式渲染入口会拒绝带有 `dh_geometry_proxy` 标记的输入。

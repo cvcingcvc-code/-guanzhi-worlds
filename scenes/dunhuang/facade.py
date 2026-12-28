@@ -105,7 +105,7 @@ def tower(sc, m, *, near=False, preview=False):
     return hooks[0]
 
 
-def setting(sc, *, macro, preview):
+def setting(sc, *, macro, preview, proxy=False):
     # Medium-frequency wear at a distance, full wood grain for the bell close-up.
     m=palette(0 if preview else 2 if macro else 1)
     m['cheek']=grains('覆土 · 耳墙','c19468',detail=int(not preview),rough=.9)
@@ -119,13 +119,13 @@ def setting(sc, *, macro, preview):
         k.block((0.,9.,19.85),(243.,14.,40.),m['bed'])
         k.finish('窟前 · 景深外的反照墙',g)
     else:
-        sockets=cliffside.rocks(g,m,preview)
+        sockets=cliffside.rocks(g,m,preview or proxy)
         sc['dh_portals']=len(sockets)
         cliffside.courtyard(g,m)
         cliffside.pilgrim(g,m,(-3.88,-21.6,.005),1.71,'silk','香客 · 青')
         cliffside.pilgrim(g,m,(-4.83,-21.12,.005),1.61,'red','香客 · 绛')
         cliffside.grove(m,simple=preview)
-    hook=tower(sc,m,near=macro,preview=preview)
+    hook=tower(sc,m,near=macro,preview=preview or proxy)
     g=group('光 · 立面')
     sunwash.outdoor(sc,g,macro=macro)
     return hook, g
@@ -146,16 +146,16 @@ def below(sc,g,hook):
     def rail(t):
         s=t*t*(3-2*t)
         eye=hook+V((-2.07+1.78*t,-1.978-.701*t,-.961+.701*t))
-        aim=hook+V((.11-.411*t,.05,-.572+.142*s))
+        aim=hook+V((.11-.337*t,.05,-.572+.031*s))
         return eye,aim,-.021+.037*s
     cam = camera(sc,g,'B · 风铎',*rail(0.)[:2],53.,stop=5.6)
     track(sc,cam,rail,step=3)
 
 
-def build(sc,shot,preview):
+def build(sc,shot,preview,*,proxy=False):
     macro=shot=='eaves'
     sc.frame_end=120 if macro else 216
-    anchor,g=setting(sc,macro=macro,preview=preview)
+    anchor,g=setting(sc,macro=macro,preview=preview,proxy=proxy)
     if macro:
         below(sc,g,anchor)
     else:

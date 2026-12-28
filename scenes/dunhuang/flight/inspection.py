@@ -4,6 +4,7 @@ Use after fit.py. An overlap of two projected masks is different from mesh
 intersection. This measurement is camera-dependent and has no visibility test.
 """
 import argparse
+from ..access import check_cloud, project, study
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -149,9 +150,11 @@ def main():
     ap.add_argument('--reopen', type=Path, required=True)
     ap.add_argument('--images-only', action='store_true')
     args = ap.parse_args()
+    check_cloud()
+    project(args.reopen)
     if Path(args.take).name != args.take or args.take in ('', '.', '..'):
         ap.error('Supply a take name without slashes.')
-    output = Path('build/dunhuang/flight') / args.take
+    output = study('flight',args.take)
     output.mkdir(exist_ok=True, parents=True)
     cv2.setNumThreads(1)
     bpy.ops.wm.open_mainfile(filepath=str(args.reopen.resolve()), load_ui=False, use_scripts=False)

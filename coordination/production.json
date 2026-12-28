@@ -5,8 +5,6 @@
       "id": "D3-B",
       "owner": "A0",
       "targets": [
-        "cliff",
-        "eaves",
         "shrine",
         "lotus"
       ],
@@ -14,7 +12,7 @@
         "model"
       ],
       "record": "docs/dunhuang/VISUAL_REVIEW.md",
-      "scope": "tower, grotto, ceiling, light and camera"
+      "scope": "grotto, ceiling, light and camera"
     },
     {
       "id": "D3-P",
@@ -111,6 +109,23 @@
       "state": "verified",
       "projects": {
         "flight": "showcase/dunhuang/projects/flight.blend"
+      }
+    },
+    {
+      "id": "D3-C",
+      "owner": "A0",
+      "targets": [
+        "cliff",
+        "eaves"
+      ],
+      "kinds": [
+        "model"
+      ],
+      "record": "docs/dunhuang/VISUAL_REVIEW.md",
+      "state": "verified",
+      "projects": {
+        "cliff": "showcase/dunhuang/projects/cliff.blend",
+        "eaves": "showcase/dunhuang/projects/eaves.blend"
       }
     }
   ]

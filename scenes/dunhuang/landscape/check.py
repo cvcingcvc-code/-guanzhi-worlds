@@ -1,5 +1,6 @@
 """Reopen an exterior .blend and check its evaluated transforms, ground and animation."""
 import argparse
+from ..access import check_cloud, project
 import json
 from pathlib import Path
 
@@ -186,6 +187,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('file', type=Path)
     args = p.parse_args()
+    check_cloud()
+    project(args.file)
     bpy.ops.wm.open_mainfile(filepath=str(args.file.resolve()), load_ui=False, use_scripts=False)
     assert not bpy.utils.blend_paths(absolute=True, packed=False)
     scene = bpy.context.scene

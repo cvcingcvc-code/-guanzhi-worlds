@@ -40,6 +40,8 @@ def signature(sc):
 
 
 def reopen(path):
+    from scenes.dunhuang.access import project
+    project(path)
     bpy.ops.wm.open_mainfile(filepath=str(path.resolve()), load_ui=False, use_scripts=False)
     sc = bpy.context.scene
     missing = list(bpy.utils.blend_paths(absolute=True, packed=False))
@@ -222,6 +224,8 @@ def shoot(args, out):
         if path.exists():
             raise FileExistsError('Use --blend to resume')
     sc = reopen(path) if args.blend else create(args.shot, args.preview)
+    if sc.get("dh_geometry_proxy"):
+        raise ValueError("Web geometry proxy cannot be rendered as a film shot")
     if sc["dh_shot"] != args.shot:
         raise ValueError('Mismatched shot')
     seq = frames(args.frames, sc)
