@@ -1,3 +1,13 @@
+# 《观止·山河》V4.0 · 千年敦煌分支规则
+
+本节适用于 `codex/millennium-dunhuang`。先读 [DUNHUANG-START.md](DUNHUANG-START.md) 和[第三卷制作任务书](docs/dunhuang/MASTER_PLAN.md)，按 A0 提示词执行。当前唯一目标为第三卷。下方 V3.0 规则仅为双景历史，旧制作分支、阶段、进度写入和草稿 PR 流程不适用于本卷。
+
+- 使用已核实的云端或已授权远端及现有检出。不得使用用户本机或新增付费资源。先实测 Orca 调度，再按可用能力分工。持续进行真实建模、渲染、审图、修改和复验。
+- 第三卷状态放在 `docs/dunhuang/PROJECT_STATE.md`，首次运行创建。根目录旧进度及前两卷成品保持原样。中断后核对已完成的提交、产物与活动任务再续做。
+- 仅普通推送到本分支，保护现有改动。不触发旧制作流水线，不写旧归档分支，不绕过环境和权限检查。不强推、不合并、不发布、不公开部署。
+
+---
+
 # 《观止·山河》长期项目规则 V3.0
 
 2026-12-15 起执行[自主持续制作总纲](docs/roadmap.md)。先看 [PROJECT_STATE.md](PROJECT_STATE.md)、[创作方向](docs/vision.md)、[恢复入口](docs/handoff.md)，核对未提交改动、分支、版本、相关 PR、云端身份和授权。作品入口为 `main` 的 [README](README.md)，制作分支为 `codex/snow-courtyard`。使用现有检出，不自行另建 worktree。
