@@ -14,3 +14,6 @@ node "$base/build.mjs" "$out/site" "$assets"
 "$python" "$base/package.py" "$out/site" "$out/duplicate.zip" "$out/duplicate"
 cmp "$out/dunhuang.zip" "$out/duplicate.zip"
 node "$base/test.mjs" "$out/readback/dunhuang" "$out/checks"
+if test -f "$out/readback/dunhuang/mural.js"; then
+    node "$base/test-mural.mjs" "$out/readback/dunhuang" "$out/mural"
+fi

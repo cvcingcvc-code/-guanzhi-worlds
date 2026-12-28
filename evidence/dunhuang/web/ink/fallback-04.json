@@ -1,0 +1,267 @@
+{
+  "started": "2026-12-28T08:57:49.337Z",
+  "browser": "156.0.8078.79",
+  "node": "v24.22.3",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "platform": [
+    "linux",
+    "6.18.64"
+  ],
+  "manifest": "c82aad96f3956919752d55a875518ded80c391feec65e6621f23d9e9a3b83707",
+  "models": {
+    "pond": {
+      "bytes": 7984684,
+      "triangles": 570572,
+      "parts": 16,
+      "frames": 216
+    },
+    "river": {
+      "bytes": 1610448,
+      "triangles": 236776,
+      "parts": 9,
+      "frames": 216
+    }
+  },
+  "checks": {
+    "fallback": {
+      "settings": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "reducedMotion": "reduce"
+      },
+      "screenshots": {
+        "fallback": "c687c7618a090253dda11b18d6886f0d649565348cfa86a1b30b760d54f7cf10",
+        "fallback-320": "b9372e4fc1d8776f1b2abea600ce00973a75d5ce1b9b5dcc8e29e5c7f4f8d189",
+        "fallback-640": "f9b7256dad7912d19b3388a41bf3dd3a77016ff5bd10f6f99c066d7ceffd5c88",
+        "fallback-1440": "3935650ec3107576ca952a5ea42fc4d500a799092d542e715a0d8961f7306245"
+      },
+      "samples": [],
+      "sizes": [
+        {
+          "width": 320,
+          "height": 844,
+          "box": [
+            320,
+            844
+          ],
+          "clipped": [],
+          "overlapping": []
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "box": [
+            390,
+            844
+          ],
+          "clipped": [],
+          "overlapping": []
+        },
+        {
+          "width": 640,
+          "height": 360,
+          "box": [
+            640,
+            360
+          ],
+          "clipped": [],
+          "overlapping": []
+        },
+        {
+          "width": 768,
+          "height": 844,
+          "box": [
+            768,
+            844
+          ],
+          "clipped": [],
+          "overlapping": []
+        },
+        {
+          "width": 844,
+          "height": 844,
+          "box": [
+            844,
+            844
+          ],
+          "clipped": [],
+          "overlapping": []
+        },
+        {
+          "width": 1120,
+          "height": 844,
+          "box": [
+            1120,
+            844
+          ],
+          "clipped": [],
+          "overlapping": []
+        },
+        {
+          "width": 1440,
+          "height": 844,
+          "box": [
+            1440,
+            844
+          ],
+          "clipped": [],
+          "overlapping": []
+        }
+      ],
+      "readback": [],
+      "end": {
+        "phase": "closed",
+        "shot": "pond",
+        "settled": false,
+        "hidden": false,
+        "alive": false,
+        "walking": false,
+        "position": {
+          "at": 0,
+          "pan": 0,
+          "zoom": 1
+        },
+        "bytes": 0,
+        "triangles": 0,
+        "geometries": 0,
+        "textures": 0,
+        "canvases": 0
+      },
+      "requests": [
+        {
+          "path": "/paint04/",
+          "size": 5152,
+          "cross": false
+        },
+        {
+          "path": "/paint04/script.woff",
+          "size": 13636,
+          "cross": false
+        },
+        {
+          "path": "/paint04/mural.css",
+          "size": 7862,
+          "cross": false
+        },
+        {
+          "path": "/paint04/seal.svg",
+          "size": 419,
+          "cross": false
+        },
+        {
+          "path": "/paint04/mural.js",
+          "size": 679422,
+          "cross": false
+        },
+        {
+          "path": "/paint04/assets/pond.webp",
+          "size": 82144,
+          "cross": false
+        },
+        {
+          "path": "/paint04/seal.svg",
+          "size": 419,
+          "cross": false
+        },
+        {
+          "path": "/paint04/assets/river.webp",
+          "size": 28324,
+          "cross": false
+        },
+        {
+          "path": "/paint04/outside.html",
+          "size": 6384,
+          "cross": false
+        },
+        {
+          "path": "/paint04/script.woff",
+          "size": 13636,
+          "cross": false
+        },
+        {
+          "path": "/paint04/folio.css",
+          "size": 13799,
+          "cross": false
+        },
+        {
+          "path": "/paint04/seal.svg",
+          "size": 419,
+          "cross": false
+        },
+        {
+          "path": "/paint04/folio.js",
+          "size": 679039,
+          "cross": false
+        },
+        {
+          "path": "/paint04/rosette.svg",
+          "size": 922,
+          "cross": false
+        },
+        {
+          "path": "/paint04/assets/a.webp",
+          "size": 34438,
+          "cross": false
+        },
+        {
+          "path": "/paint04/assets/o.webp",
+          "size": 20208,
+          "cross": false
+        },
+        {
+          "path": "/paint04/assets/b.webp",
+          "size": 60956,
+          "cross": false
+        },
+        {
+          "path": "/paint04/assets/n.webp",
+          "size": 12004,
+          "cross": false
+        },
+        {
+          "path": "/paint04/seal.svg",
+          "size": 419,
+          "cross": false
+        },
+        {
+          "path": "/paint04/",
+          "size": 5152,
+          "cross": false
+        },
+        {
+          "path": "/paint04/script.woff",
+          "size": 13636,
+          "cross": false
+        },
+        {
+          "path": "/paint04/mural.css",
+          "size": 7862,
+          "cross": false
+        },
+        {
+          "path": "/paint04/seal.svg",
+          "size": 419,
+          "cross": false
+        },
+        {
+          "path": "/paint04/mural.js",
+          "size": 679422,
+          "cross": false
+        },
+        {
+          "path": "/paint04/assets/pond.webp",
+          "size": 82144,
+          "cross": false
+        },
+        {
+          "path": "/paint04/seal.svg",
+          "size": 419,
+          "cross": false
+        }
+      ]
+    }
+  },
+  "ended": "2026-12-28T09:00:00.350Z"
+}

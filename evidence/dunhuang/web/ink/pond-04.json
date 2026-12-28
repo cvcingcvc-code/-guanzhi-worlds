@@ -1,0 +1,121 @@
+{
+  "sha256": "1311bdedda209e57d18030f844fd8e9b23f4a619a7ec3e24feca531df502c786",
+  "blend": "8591d09a236f2efca8890a34b5043b4073d2fa7a3da88b3b14b0588d3e3943f3",
+  "triangles": 570572,
+  "animations": 1,
+  "duration": 8.958333333333334,
+  "checks": {
+    "sampled": {
+      "frames": 74,
+      "projected": 296,
+      "points": 10656,
+      "maxPixelError": 0.00047065686303425573,
+      "maxPointErrorM": 0.0000030076815606330094
+    },
+    "interpolated": {
+      "frames": 11,
+      "projected": 44,
+      "points": 1584,
+      "maxPixelError": 0.0004909870102656355,
+      "maxPointErrorM": 0.004396364640814286
+    }
+  },
+  "nodes": {
+    "1": {
+      "name": "池面 · 殿影",
+      "method": "morph",
+      "sampled": 1.3358342487723718e-9,
+      "interpolated": 0.0004291385610912203
+    },
+    "2": {
+      "name": "荷盖 · 2.51",
+      "method": "TRS",
+      "sampled": 0.0000016493110820429666,
+      "interpolated": 0.0014894225724029766
+    },
+    "3": {
+      "name": "荷盖 · 2.65",
+      "method": "TRS",
+      "sampled": 0.0000012672900289475365,
+      "interpolated": 0.0023606631335735605
+    },
+    "4": {
+      "name": "荷盖 · 3.62",
+      "method": "TRS",
+      "sampled": 0.0000030076815606330094,
+      "interpolated": 0.0019428025000636211
+    },
+    "5": {
+      "name": "荷盖 · 4.44",
+      "method": "TRS",
+      "sampled": 0.00000225187358876497,
+      "interpolated": 0.0010862000665880452
+    },
+    "6": {
+      "name": "荷盖 · 5.33",
+      "method": "TRS",
+      "sampled": 0.0000027062346775572714,
+      "interpolated": 0.0016285331630226134
+    },
+    "7": {
+      "name": "莲华 · 0.0",
+      "method": "TRS",
+      "sampled": 0.0000021962369174023777,
+      "interpolated": 0.0012370622521567162
+    },
+    "8": {
+      "name": "莲华 · 1.22",
+      "method": "TRS",
+      "sampled": 0.000002312649830105194,
+      "interpolated": 0.002000573526020984
+    },
+    "9": {
+      "name": "莲华 · 2.43",
+      "method": "TRS",
+      "sampled": 0.0000024049641394529148,
+      "interpolated": 0.004396364640814286
+    },
+    "10": {
+      "name": "莲华 · 3.65",
+      "method": "TRS",
+      "sampled": 0.0000015914870247517903,
+      "interpolated": 0.002296671307898697
+    },
+    "11": {
+      "name": "莲华 · 4.86",
+      "method": "TRS",
+      "sampled": 0.0000017018594509659397,
+      "interpolated": 0.0010504822380303384
+    },
+    "12": {
+      "name": "莲华 · 6.08",
+      "method": "TRS",
+      "sampled": 0.0000012016312601961743,
+      "interpolated": 0.002552145593951848
+    },
+    "13": {
+      "name": "莲华 · 7.3",
+      "method": "TRS",
+      "sampled": 0.0000013858255645117285,
+      "interpolated": 0.0029854158305956547
+    },
+    "14": {
+      "name": "莲华 · 8.51",
+      "method": "TRS",
+      "sampled": 0.0000014138912530359765,
+      "interpolated": 0.0014915868669992582
+    },
+    "15": {
+      "name": "莲华 · 9.73",
+      "method": "TRS",
+      "sampled": 0.0000013654169243551388,
+      "interpolated": 0.001579927051569662
+    },
+    "16": {
+      "name": "风过 · 水纹皴线",
+      "method": "morph",
+      "sampled": 5.6292178696182305e-9,
+      "interpolated": 0.00046975318715016673
+    }
+  }
+}

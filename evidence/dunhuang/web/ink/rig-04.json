@@ -1,0 +1,163 @@
+{
+  "sha256": "9cdfaf00cc9e3697168bb870530a0b7cbb98bd36eadc93a3460f5cbb27b74ad6",
+  "blend": "4e7d3fe23b031b76e26d6af73dc2f09447a77e7943f7aab79105f0c66ad58074",
+  "triangles": 215050,
+  "animations": 1,
+  "duration": 11.958333333333334,
+  "checks": {
+    "sampled": {
+      "frames": 14,
+      "projected": 56,
+      "points": 2898,
+      "maxPixelError": 0.00005059615030263065,
+      "maxPointErrorM": 0.0007067982613952751
+    },
+    "interpolated": {
+      "frames": 2,
+      "projected": 8,
+      "points": 414,
+      "maxPixelError": 0.00005059615030263065,
+      "maxPointErrorM": 0.172290588304926
+    }
+  },
+  "nodes": {
+    "1": {
+      "name": "反弹 · 云绾",
+      "method": "skin",
+      "sampled": 3.134404001282765e-7,
+      "interpolated": 0.07460256655750146
+    },
+    "2": {
+      "name": "反弹 · 交领与束腰",
+      "method": "skin",
+      "sampled": 2.699633197932972e-7,
+      "interpolated": 0.05609238482441797
+    },
+    "3": {
+      "name": "反弹 · 四弦曲项",
+      "method": "skin",
+      "sampled": 3.8248079584352686e-7,
+      "interpolated": 0.14370056887252514
+    },
+    "4": {
+      "name": "反弹 · 回眸",
+      "method": "skin+morph",
+      "sampled": 0.0007067982613952751,
+      "interpolated": 0.07023473724964385
+    },
+    "5": {
+      "name": "反弹 · 宝花行缠 L",
+      "method": "skin",
+      "sampled": 8.177369772477876e-8,
+      "interpolated": 0.04624549777157694
+    },
+    "6": {
+      "name": "反弹 · 宝花行缠 R",
+      "method": "skin",
+      "sampled": 1.0592831018575775e-7,
+      "interpolated": 0.13512856423955813
+    },
+    "7": {
+      "name": "反弹 · 捻弦 L",
+      "method": "skin+morph",
+      "sampled": 0.0005755746309732136,
+      "interpolated": 0.12929699432294328
+    },
+    "8": {
+      "name": "反弹 · 捻弦 R",
+      "method": "skin+morph",
+      "sampled": 1.5133209491286765e-7,
+      "interpolated": 0.09826183874398663
+    },
+    "9": {
+      "name": "反弹 · 朱唇与花钿",
+      "method": "skin",
+      "sampled": 2.6706311669787636e-7,
+      "interpolated": 0.07123115443018911
+    },
+    "10": {
+      "name": "反弹 · 朱绫百褶 L",
+      "method": "skin",
+      "sampled": 1.3454326469628442e-7,
+      "interpolated": 0.04768485552105938
+    },
+    "11": {
+      "name": "反弹 · 朱绫百褶 R",
+      "method": "skin",
+      "sampled": 2.979343021246606e-7,
+      "interpolated": 0.172290588304926
+    },
+    "12": {
+      "name": "反弹 · 点趾 L",
+      "method": "skin",
+      "sampled": 8.120375745189856e-8,
+      "interpolated": 0.0013026661938969177
+    },
+    "13": {
+      "name": "反弹 · 点趾 R",
+      "method": "skin",
+      "sampled": 1.0368544068286204e-7,
+      "interpolated": 0.12967094277886018
+    },
+    "14": {
+      "name": "反弹 · 皓腕 L",
+      "method": "skin",
+      "sampled": 4.0942760939094635e-7,
+      "interpolated": 0.11559779814637837
+    },
+    "15": {
+      "name": "反弹 · 皓腕 R",
+      "method": "skin",
+      "sampled": 5.781285354994174e-7,
+      "interpolated": 0.10369061693097129
+    },
+    "16": {
+      "name": "反弹 · 缀珠花冠",
+      "method": "skin",
+      "sampled": 2.979551065557322e-7,
+      "interpolated": 0.09496892673173447
+    },
+    "17": {
+      "name": "反弹 · 耳珰 L",
+      "method": "skin",
+      "sampled": 0.000014545774964293798,
+      "interpolated": 0.07476504770166947
+    },
+    "18": {
+      "name": "反弹 · 耳珰 R",
+      "method": "skin",
+      "sampled": 2.989370998639825e-7,
+      "interpolated": 0.04739124709081733
+    },
+    "19": {
+      "name": "反弹 · 臂钏 L",
+      "method": "skin",
+      "sampled": 2.728394260311322e-7,
+      "interpolated": 0.059230823417051374
+    },
+    "20": {
+      "name": "反弹 · 臂钏 R",
+      "method": "skin",
+      "sampled": 2.3595911560567188e-7,
+      "interpolated": 0.0396462084514689
+    },
+    "21": {
+      "name": "反弹 · 蛤粉面",
+      "method": "skin",
+      "sampled": 2.451757625056927e-7,
+      "interpolated": 0.07423643813820169
+    },
+    "22": {
+      "name": "反弹 · 足弓 L",
+      "method": "skin",
+      "sampled": 7.431624727487857e-8,
+      "interpolated": 0.0037896328854234397
+    },
+    "23": {
+      "name": "反弹 · 足弓 R",
+      "method": "skin",
+      "sampled": 8.358305152178527e-8,
+      "interpolated": 0.14289356857078542
+    }
+  }
+}

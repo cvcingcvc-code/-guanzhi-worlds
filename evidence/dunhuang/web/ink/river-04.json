@@ -1,0 +1,79 @@
+{
+  "sha256": "d51bf17d437440f716899dc5a6ecf98fc1327773163cee4a5ae1d4d5f318d2bc",
+  "blend": "6543623e5b2fb3eccfc66179f0b80db73a81b3c2af8ab1de07c057db78a4ed2e",
+  "triangles": 236776,
+  "animations": 1,
+  "duration": 8.958333333333334,
+  "checks": {
+    "sampled": {
+      "frames": 74,
+      "projected": 296,
+      "points": 5994,
+      "maxPixelError": 0.0005729913678921571,
+      "maxPointErrorM": 0.0000019108563423396806
+    },
+    "interpolated": {
+      "frames": 11,
+      "projected": 44,
+      "points": 891,
+      "maxPixelError": 0.000290353414304342,
+      "maxPointErrorM": 0.0003656735255699317
+    }
+  },
+  "nodes": {
+    "1": {
+      "name": "水行 · 涌波 1",
+      "method": "morph",
+      "sampled": 0.0000018763686978656651,
+      "interpolated": 0.00017357778428837023
+    },
+    "2": {
+      "name": "水行 · 涌波 2",
+      "method": "morph",
+      "sampled": 0.0000019108563423396806,
+      "interpolated": 0.00024434236521712617
+    },
+    "3": {
+      "name": "水行 · 涌波 3",
+      "method": "morph",
+      "sampled": 0.0000018555149605897032,
+      "interpolated": 0.0002867769111412091
+    },
+    "4": {
+      "name": "长风 · 卷云 1",
+      "method": "TRS",
+      "sampled": 4.76837158203125e-7,
+      "interpolated": 0.00023085131154720884
+    },
+    "5": {
+      "name": "长风 · 卷云 2",
+      "method": "TRS",
+      "sampled": 9.5367431640625e-7,
+      "interpolated": 0.00025800654354313224
+    },
+    "6": {
+      "name": "长风 · 卷云 3",
+      "method": "TRS",
+      "sampled": 0.0000010127445193575113,
+      "interpolated": 0.0002851616979278049
+    },
+    "7": {
+      "name": "长风 · 卷云 4",
+      "method": "TRS",
+      "sampled": 9.5367431640625e-7,
+      "interpolated": 0.0003123168911152163
+    },
+    "8": {
+      "name": "长风 · 卷云 5",
+      "method": "TRS",
+      "sampled": 9.5367431640625e-7,
+      "interpolated": 0.000337564735673368
+    },
+    "9": {
+      "name": "长风 · 卷云 6",
+      "method": "TRS",
+      "sampled": 4.76837158203125e-7,
+      "interpolated": 0.0003656735255699317
+    }
+  }
+}
