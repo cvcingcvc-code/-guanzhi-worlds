@@ -62,3 +62,11 @@ python scripts/dunhuang.py dunes build/dunhuang/dailies/S06-balanced --blend sho
 ### D08
 
 同 D07 出图参数，1 线程。joinery 31.889 秒 / 819.5 MiB，bay-near 131.063 秒 / 848.7 MiB，bay 77.533 秒 / 850.6 MiB。程式和[记录](../../evidence/dunhuang/D08/)对应首次含本段的提交。近机 49 mm 保持，全景收为 31.2 mm。已审。独立层间检查[少一组接触](../../evidence/dunhuang/D08/joinery/contacts.json)，修复后重验。
+
+### D09
+
+同 D08 的尺寸、取景和采样，第 1 帧。joinery 36.553 秒 / 832.6 MiB，bay-near 75.989 秒 / 832.8 MiB。已复开、看图并检测两次装配，D08 预期失败，D09 通过。
+
+```sh
+python -m scenes.dunhuang.assembly_check build/dunhuang/D09/joinery/joinery.blend
+```

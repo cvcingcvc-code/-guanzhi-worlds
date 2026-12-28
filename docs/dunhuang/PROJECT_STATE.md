@@ -26,3 +26,7 @@ build/dh-env/bin/python scripts/dunhuang.py probe build/dunhuang/check00b --widt
 ## 07:55 UTC 更新
 
 远端 `24988d7` 协作协议和 `33d9f5f` 单间、日夜沙丘已核对。A0 独立复开[两份全长可编辑工程](../../showcase/dunhuang/projects/README.md)，查外链、活动相机、动作和触地。归夜确认两处高差恢复 20.75 / 20.84 mm。日沙已进正式段，在同一目录查回执续跑。A1 继续月牙泉，A4 近手和披帛，A7 场景切换与加载。A0 继续 D07 单间复拍和整楼。
+
+## 08:09 UTC 更新
+
+已从远端复核 `f5f2962` 的 S06 先导证据、`f2b262c` 的 O09 完整工程及 `d33cf13` 的 D08 复验入口。D09 托座验证通过。A1 完成外景和 D9-R1 独立审查。A4 在 F18 对 288 帧运动复核，A7 测 WebGL 拆解。A0 已启动 D10 整景三帧，S06 正式段保持单实例。未收到协调单。试验与正式拍摄目录、参数均随轮次写入[拍摄记录](RENDER_QUEUE.md)。

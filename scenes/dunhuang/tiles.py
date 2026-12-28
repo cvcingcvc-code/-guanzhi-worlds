@@ -48,6 +48,26 @@ def roof(a, t=STUDY, *, independent=False, broad=False):
                     for k in range(n+1)],m[colour],True)
     for frac,scale in ((.19,.93),(.47,1.04),(.75,1.),(.968,.93)):
         slab.tube([p(k*cell-w,frac*d,-.282*s) for k in range(n+1)],.104*s*scale,m['dark'],8)
+    # Each bracket receives a shaped saddle directly below the first purlin.
+    # Follow the slope and rising corner, including on the short upper storeys.
+    bearing = a.layers[4]
+    unit = min(1.,t.height/4.84)
+    seat_y = t.line-.665*t.overhang
+    seat_z = t.eave-.25*unit
+    axes = t.axes
+    for left,right in zip(t.axes,t.axes[1:]):
+        axes += [(left+right)/2]
+        if t.span>4.2:
+            axes += [.75*left+.25*right,.25*left+.75*right]
+    for x in sorted(axes):
+        q = p(x,.19*d,-.282*s)
+        near = min(q.y-.093*s,seat_y-.064*unit)
+        far = max(q.y+.093*s,seat_y+.064*unit)
+        base = min(seat_z-.03*unit,q.z-.116*s)
+        top = max(q.z-.044*s,seat_z+.043*unit)
+        course = [(near+.036*unit,base),(far-.036*unit,base),(far,top),
+                  (q.y+.082*s,top),(q.y,q.z-.072*s),(q.y-.082*s,top),(near,top)]
+        prism(bearing,[(x-.104*unit,y,z) for y,z in course],RIGHT*.208*unit,m['pine'])
     # Fly rafters and the frontmost row of visible end grain.
     for k in range(n):
         u = (k+.5)*cell-w
