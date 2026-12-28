@@ -1,0 +1,120 @@
+{
+  "browser": "156.0.8078.79",
+  "driver": "Chromium headless, ANGLE SwiftShader",
+  "prefix": "/w10b/",
+  "script": "f6f6b6025d168428f9a8b9a1aaa6570c4485d74198c93e43fbab74706e278113",
+  "assets": "23ce332c2ed9d5453760507d604d4588d2cca931c1dda4a8ac9df83713f726b3",
+  "checks": {
+    "noWebGL": {
+      "result": {
+        "posters": [
+          {
+            "path": "/w10b/assets/a.webp",
+            "width": 960,
+            "height": 540
+          },
+          {
+            "path": "/w10b/assets/o.webp",
+            "width": 736,
+            "height": 414
+          },
+          {
+            "path": "/w10b/assets/f.webp",
+            "width": 640,
+            "height": 360
+          },
+          {
+            "path": "/w10b/assets/n.webp",
+            "width": 640,
+            "height": 360
+          },
+          {
+            "path": "/w10b/assets/study.webp",
+            "width": 800,
+            "height": 450
+          }
+        ],
+        "end": {
+          "phase": "closed",
+          "shot": "study",
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "zoom": 0,
+            "split": 0,
+            "layer": -1
+          },
+          "running": false,
+          "moving": false,
+          "bytes": 0,
+          "triangles": 0,
+          "geometries": 0,
+          "textures": 0,
+          "canvases": 0
+        }
+      },
+      "requests": [
+        {
+          "path": "/w10b/",
+          "size": 6350,
+          "cross": false
+        },
+        {
+          "path": "/w10b/script.woff",
+          "size": 10056,
+          "cross": false
+        },
+        {
+          "path": "/w10b/folio.css",
+          "size": 12798,
+          "cross": false
+        },
+        {
+          "path": "/w10b/seal.svg",
+          "size": 419,
+          "cross": false
+        },
+        {
+          "path": "/w10b/folio.js",
+          "size": 674311,
+          "cross": false
+        },
+        {
+          "path": "/w10b/rosette.svg",
+          "size": 922,
+          "cross": false
+        },
+        {
+          "path": "/w10b/assets/a.webp",
+          "size": 34438,
+          "cross": false
+        },
+        {
+          "path": "/w10b/assets/o.webp",
+          "size": 20208,
+          "cross": false
+        },
+        {
+          "path": "/w10b/assets/f.webp",
+          "size": 36698,
+          "cross": false
+        },
+        {
+          "path": "/w10b/assets/n.webp",
+          "size": 12004,
+          "cross": false
+        },
+        {
+          "path": "/w10b/seal.svg",
+          "size": 419,
+          "cross": false
+        },
+        {
+          "path": "/w10b/assets/study.webp",
+          "size": 22584,
+          "cross": false
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,528 @@
+{
+  "source": "2e7278c7a023b280bfe8e827c67c42bcdd0337e2f8fa788122c629081e811705",
+  "path": "oasis.blend",
+  "frame": 1,
+  "camera": {
+    "name": "DH_oasis",
+    "lens": 31.200000762939453,
+    "xyz": [
+      9.399999618530273,
+      -172.39999389648438,
+      118.0
+    ],
+    "focus": 185.31292724609375,
+    "verticalShift": 0.0
+  },
+  "counts": {
+    "distinctTriangles": 2482608,
+    "distinctVertices": 1336315,
+    "objects": 1795,
+    "expandedTriangles": 5396062,
+    "expandedVertices": 4104486
+  },
+  "lights": [
+    {
+      "name": "晨曦",
+      "type": "SUN",
+      "power": 10.289999961853027
+    },
+    {
+      "name": "黄土 · 漫反照",
+      "type": "SUN",
+      "power": 1.0729999542236328
+    }
+  ],
+  "materialSources": {
+    "constant": 27,
+    "VERTEX_COLOR": 2
+  },
+  "packedImages": {
+    "天幕 · oasis": 578524
+  },
+  "groups": [
+    {
+      "name": "月湾 · 沙水交界",
+      "mesh": "月湾 · 沙水交界",
+      "family": false,
+      "vertices": 662940,
+      "triangles": 1322524,
+      "instances": 1,
+      "tier": null,
+      "layer": null,
+      "materials": 1
+    },
+    {
+      "name": "岸杨2",
+      "mesh": "岸杨2",
+      "family": true,
+      "vertices": 24134,
+      "triangles": 26214,
+      "instances": 27,
+      "tier": null,
+      "layer": null,
+      "materials": 5
+    },
+    {
+      "name": "岸杨1",
+      "mesh": "岸杨1",
+      "family": true,
+      "vertices": 24249,
+      "triangles": 26306,
+      "instances": 21,
+      "tier": null,
+      "layer": null,
+      "materials": 5
+    },
+    {
+      "name": "岸杨3",
+      "mesh": "岸杨3",
+      "family": true,
+      "vertices": 24224,
+      "triangles": 26286,
+      "instances": 21,
+      "tier": null,
+      "layer": null,
+      "materials": 5
+    },
+    {
+      "name": "月湾 · 四重行波",
+      "mesh": "月湾 · 四重行波",
+      "family": false,
+      "vertices": 201150,
+      "triangles": 400064,
+      "instances": 1,
+      "tier": null,
+      "layer": null,
+      "materials": 1
+    },
+    {
+      "name": "岸柳5",
+      "mesh": "岸柳5",
+      "family": true,
+      "vertices": 1105,
+      "triangles": 1066,
+      "instances": 150,
+      "tier": null,
+      "layer": null,
+      "materials": 6
+    },
+    {
+      "name": "岸苇4",
+      "mesh": "岸苇4",
+      "family": true,
+      "vertices": 495,
+      "triangles": 518,
+      "instances": 295,
+      "tier": null,
+      "layer": null,
+      "materials": 7
+    },
+    {
+      "name": "岸苇1",
+      "mesh": "岸苇1",
+      "family": true,
+      "vertices": 498,
+      "triangles": 496,
+      "instances": 276,
+      "tier": null,
+      "layer": null,
+      "materials": 4
+    },
+    {
+      "name": "岸柳4",
+      "mesh": "岸柳4",
+      "family": true,
+      "vertices": 1105,
+      "triangles": 1066,
+      "instances": 128,
+      "tier": null,
+      "layer": null,
+      "materials": 6
+    },
+    {
+      "name": "岸苇3",
+      "mesh": "岸苇3",
+      "family": true,
+      "vertices": 458,
+      "triangles": 464,
+      "instances": 294,
+      "tier": null,
+      "layer": null,
+      "materials": 4
+    },
+    {
+      "name": "岸苇5",
+      "mesh": "岸苇5",
+      "family": true,
+      "vertices": 505,
+      "triangles": 526,
+      "instances": 258,
+      "tier": null,
+      "layer": null,
+      "materials": 5
+    },
+    {
+      "name": "岸苇2",
+      "mesh": "岸苇2",
+      "family": true,
+      "vertices": 501,
+      "triangles": 474,
+      "instances": 284,
+      "tier": null,
+      "layer": null,
+      "materials": 6
+    },
+    {
+      "name": "岸柳1",
+      "mesh": "岸柳1",
+      "family": true,
+      "vertices": 25495,
+      "triangles": 27462,
+      "instances": 4,
+      "tier": null,
+      "layer": null,
+      "materials": 6
+    },
+    {
+      "name": "岸柳3",
+      "mesh": "岸柳3",
+      "family": true,
+      "vertices": 25650,
+      "triangles": 27586,
+      "instances": 3,
+      "tier": null,
+      "layer": null,
+      "materials": 6
+    },
+    {
+      "name": "岸柳2",
+      "mesh": "岸柳2",
+      "family": true,
+      "vertices": 25110,
+      "triangles": 27154,
+      "instances": 3,
+      "tier": null,
+      "layer": null,
+      "materials": 6
+    },
+    {
+      "name": "远丘 · 01",
+      "mesh": "远丘 · 01",
+      "family": false,
+      "vertices": 25536,
+      "triangles": 49654,
+      "instances": 1,
+      "tier": null,
+      "layer": null,
+      "materials": 1
+    },
+    {
+      "name": "远丘 · 02",
+      "mesh": "远丘 · 02",
+      "family": false,
+      "vertices": 25536,
+      "triangles": 49654,
+      "instances": 1,
+      "tier": null,
+      "layer": null,
+      "materials": 1
+    },
+    {
+      "name": "远丘 · 03",
+      "mesh": "远丘 · 03",
+      "family": false,
+      "vertices": 25536,
+      "triangles": 49654,
+      "instances": 1,
+      "tier": null,
+      "layer": null,
+      "materials": 1
+    },
+    {
+      "name": "远丘 · 04",
+      "mesh": "远丘 · 04",
+      "family": false,
+      "vertices": 25536,
+      "triangles": 49654,
+      "instances": 1,
+      "tier": null,
+      "layer": null,
+      "materials": 1
+    },
+    {
+      "name": "远丘 · 05",
+      "mesh": "远丘 · 05",
+      "family": false,
+      "vertices": 25536,
+      "triangles": 49654,
+      "instances": 1,
+      "tier": null,
+      "layer": null,
+      "materials": 1
+    },
+    {
+      "name": "远丘 · 06",
+      "mesh": "远丘 · 06",
+      "family": false,
+      "vertices": 25536,
+      "triangles": 49654,
+      "instances": 1,
+      "tier": null,
+      "layer": null,
+      "materials": 1
+    },
+    {
+      "name": "远丘 · 07",
+      "mesh": "远丘 · 07",
+      "family": false,
+      "vertices": 25536,
+      "triangles": 49654,
+      "instances": 1,
+      "tier": null,
+      "layer": null,
+      "materials": 1
+    },
+    {
+      "name": "照水楼 · 1重挑檐",
+      "mesh": "照水楼 · 1重挑檐",
+      "family": false,
+      "vertices": 18356,
+      "triangles": 33912,
+      "instances": 1,
+      "tier": null,
+      "layer": null,
+      "materials": 6
+    },
+    {
+      "name": "照水楼 · 2重挑檐",
+      "mesh": "照水楼 · 2重挑檐",
+      "family": false,
+      "vertices": 16068,
+      "triangles": 29688,
+      "instances": 1,
+      "tier": null,
+      "layer": null,
+      "materials": 6
+    },
+    {
+      "name": "照水楼 · 3重挑檐",
+      "mesh": "照水楼 · 3重挑檐",
+      "family": false,
+      "vertices": 14780,
+      "triangles": 27416,
+      "instances": 1,
+      "tier": null,
+      "layer": null,
+      "materials": 6
+    },
+    {
+      "name": "西院 · 瓦",
+      "mesh": "西院 · 瓦",
+      "family": false,
+      "vertices": 8226,
+      "triangles": 15652,
+      "instances": 1,
+      "tier": null,
+      "layer": null,
+      "materials": 4
+    },
+    {
+      "name": "西院后殿 · 瓦",
+      "mesh": "西院后殿 · 瓦",
+      "family": false,
+      "vertices": 7346,
+      "triangles": 13980,
+      "instances": 1,
+      "tier": null,
+      "layer": null,
+      "materials": 4
+    },
+    {
+      "name": "听沙阁 · 瓦",
+      "mesh": "听沙阁 · 瓦",
+      "family": false,
+      "vertices": 6626,
+      "triangles": 12612,
+      "instances": 1,
+      "tier": null,
+      "layer": null,
+      "materials": 4
+    },
+    {
+      "name": "照水楼 · 2层外廊",
+      "mesh": "照水楼 · 2层外廊",
+      "family": false,
+      "vertices": 6872,
+      "triangles": 10828,
+      "instances": 1,
+      "tier": null,
+      "layer": null,
+      "materials": 11
+    },
+    {
+      "name": "照水楼 · 3层外廊",
+      "mesh": "照水楼 · 3层外廊",
+      "family": false,
+      "vertices": 6872,
+      "triangles": 10828,
+      "instances": 1,
+      "tier": null,
+      "layer": null,
+      "materials": 10
+    },
+    {
+      "name": "照水楼 · 1层外廊",
+      "mesh": "照水楼 · 1层外廊",
+      "family": false,
+      "vertices": 6928,
+      "triangles": 10740,
+      "instances": 1,
+      "tier": null,
+      "layer": null,
+      "materials": 10
+    },
+    {
+      "name": "西院 · 廊",
+      "mesh": "西院 · 廊",
+      "family": false,
+      "vertices": 6817,
+      "triangles": 10550,
+      "instances": 1,
+      "tier": null,
+      "layer": null,
+      "materials": 11
+    },
+    {
+      "name": "东廊 · 瓦",
+      "mesh": "东廊 · 瓦",
+      "family": false,
+      "vertices": 5506,
+      "triangles": 10484,
+      "instances": 1,
+      "tier": null,
+      "layer": null,
+      "materials": 4
+    },
+    {
+      "name": "西廊 · 瓦",
+      "mesh": "西廊 · 瓦",
+      "family": false,
+      "vertices": 5186,
+      "triangles": 9876,
+      "instances": 1,
+      "tier": null,
+      "layer": null,
+      "materials": 4
+    },
+    {
+      "name": "谷底 · 接远山",
+      "mesh": "谷底 · 接远山",
+      "family": false,
+      "vertices": 4620,
+      "triangles": 8944,
+      "instances": 1,
+      "tier": null,
+      "layer": null,
+      "materials": 1
+    },
+    {
+      "name": "西门 · 瓦",
+      "mesh": "西门 · 瓦",
+      "family": false,
+      "vertices": 4546,
+      "triangles": 8660,
+      "instances": 1,
+      "tier": null,
+      "layer": null,
+      "materials": 4
+    },
+    {
+      "name": "听沙阁 · 廊",
+      "mesh": "听沙阁 · 廊",
+      "family": false,
+      "vertices": 5254,
+      "triangles": 8128,
+      "instances": 1,
+      "tier": null,
+      "layer": null,
+      "materials": 11
+    },
+    {
+      "name": "西院后殿 · 廊",
+      "mesh": "西院后殿 · 廊",
+      "family": false,
+      "vertices": 5254,
+      "triangles": 8128,
+      "instances": 1,
+      "tier": null,
+      "layer": null,
+      "materials": 11
+    },
+    {
+      "name": "照水楼 · 台和石磴",
+      "mesh": "照水楼 · 台和石磴",
+      "family": false,
+      "vertices": 2336,
+      "triangles": 3568,
+      "instances": 1,
+      "tier": null,
+      "layer": null,
+      "materials": 2
+    },
+    {
+      "name": "东廊 · 廊",
+      "mesh": "东廊 · 廊",
+      "family": false,
+      "vertices": 1999,
+      "triangles": 3054,
+      "instances": 1,
+      "tier": null,
+      "layer": null,
+      "materials": 8
+    },
+    {
+      "name": "西廊 · 廊",
+      "mesh": "西廊 · 廊",
+      "family": false,
+      "vertices": 1999,
+      "triangles": 3054,
+      "instances": 1,
+      "tier": null,
+      "layer": null,
+      "materials": 8
+    },
+    {
+      "name": "西门 · 廊",
+      "mesh": "西门 · 廊",
+      "family": false,
+      "vertices": 1999,
+      "triangles": 3054,
+      "instances": 1,
+      "tier": null,
+      "layer": null,
+      "materials": 8
+    },
+    {
+      "name": "小院 · 夯土墙",
+      "mesh": "小院 · 夯土墙",
+      "family": false,
+      "vertices": 1752,
+      "triangles": 2636,
+      "instances": 1,
+      "tier": null,
+      "layer": null,
+      "materials": 5
+    },
+    {
+      "name": "照水楼 · 铜刹",
+      "mesh": "照水楼 · 铜刹",
+      "family": false,
+      "vertices": 602,
+      "triangles": 1032,
+      "instances": 1,
+      "tier": null,
+      "layer": null,
+      "materials": 1
+    }
+  ]
+}

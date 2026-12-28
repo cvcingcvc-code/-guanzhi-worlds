@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob:; object-src 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#102426">
+  <title>千年敦煌 · 一梦飞天 | 观止·山河</title>
+  <link rel="icon" type="image/svg+xml" href="./seal.svg">
+  <link rel="preload" href="./script.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="./folio.css">
+</head>
+<body>
+  <svg aria-hidden="true" class="sprites" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="m4 3 0 6h6M4 9a8.2 8.2 0 1 1 .4 7"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8 0V5"/></symbol>
+    <symbol id="stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="hand" viewBox="0 0 24 24"><path d="M2 12h20M12 2v20m-4-4 4 4 4-4m0-12-4-4-4 4m10 2 4 4-4 4M6 8l-4 4 4 4"/></symbol>
+    <symbol id="note" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-3v-.5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  </svg>
+  <div class="page">
+    <header>
+      <div class="wordmark">
+        <img src="./seal.svg" alt="" width="43" height="43">
+        <div><span>观止 · 山河</span><small>卷三　/　一梦飞天</small></div>
+      </div>
+      <nav aria-label="观看方式">
+        <button id="visit" type="button" aria-pressed="true">入境观览</button>
+        <button id="study" type="button" aria-pressed="false">木构拆解</button>
+      </nav>
+      <button id="help" type="button" aria-label="操作与创作说明" aria-haspopup="dialog">
+        <svg aria-hidden="true"><use href="#note"/></svg><span>观览指南</span>
+      </button>
+    </header>
+    <main>
+      <h1>千年敦煌</h1>
+      <div id="exhibit" data-phase="loading" aria-busy="true">
+        <div id="stage">
+          <div id="screen">
+            <img class="poster" id="poster" alt="">
+            <div id="viewport"></div>
+            <div class="frame" aria-hidden="true"></div>
+          </div>
+          <div class="status" role="status" aria-live="polite">
+            <span id="progress">正在打开画卷</span>
+            <button type="button" id="retry" hidden>重新载入</button>
+          </div>
+          <div class="toolbar" role="group" aria-label="镜头控制">
+            <button type="button" id="playback" aria-pressed="false" data-control>
+              <svg aria-hidden="true"><use href="#play"/></svg><span>自动运镜</span>
+            </button>
+            <div class="zoom">
+              <button type="button" id="away" aria-label="拉远" title="拉远" data-control><svg aria-hidden="true"><use href="#minus"/></svg></button>
+              <input type="range" min="-100" max="100" value="0" step="1" id="zoom" aria-label="远近" data-control>
+              <button type="button" id="near" aria-label="推近" title="推近" data-control><svg aria-hidden="true"><use href="#plus"/></svg></button>
+            </div>
+            <button type="button" id="restore" aria-label="复位" title="复位" data-control><svg aria-hidden="true"><use href="#reset"/></svg><span>复位</span></button>
+          </div>
+          <button type="button" id="fullscreen" aria-label="全屏观览" title="全屏观览">
+            <svg aria-hidden="true"><use href="#expand"/></svg>
+          </button>
+        </div>
+        <aside aria-labelledby="name">
+          <div class="kicker"><span id="folio"></span><i></i></div>
+          <h2 id="name"></h2>
+          <p id="caption"></p>
+          <div class="body">
+            <p id="essay"></p>
+            <div id="assembly" hidden>
+              <div id="layers" role="group" aria-label="单独查看一层"></div>
+              <div class="explosion">
+                <button type="button" id="spread" data-control><svg aria-hidden="true"><use href="#stack"/></svg><span>拆开</span></button>
+                <input type="range" min="0" max="100" value="0" step="1" id="distance" aria-label="构件拆解程度" data-control>
+              </div>
+            </div>
+          </div>
+          <p id="hint"><svg aria-hidden="true"><use href="#hand"/></svg><span>拖动环顾，滑动滚轮推拉</span></p>
+        </aside>
+      </div>
+      <div id="shots" role="group" aria-label="选择画面"></div>
+      <noscript>请允许网页脚本，以便本机浏览器读取画面和三维模型。</noscript>
+    </main>
+    <footer>
+      <span>观止 · 山河</span><i></i><span>三维艺术重构</span>
+      <a href="./THIRD_PARTY.md">组件与字体许可</a>
+    </footer>
+  </div>
+  <dialog aria-labelledby="guide-title">
+    <form method="dialog"><button aria-label="关闭指南" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button></form>
+    <h2 id="guide-title">观览指南</h2>
+    <dl>
+      <dt>入境观览</dt>
+      <dd>选下方画面切镜。在画面上拖动改变视点，滚轮或双指捏合推拉。自动运镜在原机位附近缓行，触碰画面会停下。</dd>
+      <dt>木构拆解</dt>
+      <dd>左右拖动可绕木构一周，上下拖动看檐底和屋面。沿滑杆拆开或合拢，点层名专看一层，再点一次恢复整体。</dd>
+      <dt>键盘</dt>
+      <dd>用 Tab 聚焦画面。方向键移动，加减键推拉，Home 复位，空格切换自动运镜。按 Esc 退出全屏或关闭指南。</dd>
+      <dt>创作范围</dt>
+      <dd id="scope"></dd>
+    </dl>
+  </dialog>
+  <script type="module" src="./folio.js"></script>
+</body>
+</html>

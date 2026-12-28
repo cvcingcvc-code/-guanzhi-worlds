@@ -1,0 +1,432 @@
+{
+  "mode": "study",
+  "prefix": "/w09wood/",
+  "started": "2026-12-28T08:09:59.361Z",
+  "manifest": "cfed874e836c5b3616be7f111d17d3d6af97f0b15ac86b5dbee48219a9c469d7",
+  "models": {
+    "a": {
+      "name": "assets/a.glb",
+      "bytes": 3174328,
+      "frame": 108,
+      "layers": 1,
+      "study": false,
+      "stored": 220918,
+      "expanded": 220918
+    },
+    "n": {
+      "name": "assets/n.glb",
+      "bytes": 1944396,
+      "frame": 216,
+      "layers": 1,
+      "study": false,
+      "stored": 134900,
+      "expanded": 134900
+    },
+    "study": {
+      "name": "assets/study.glb",
+      "bytes": 4482348,
+      "frame": 1,
+      "layers": 8,
+      "study": true,
+      "stored": 164980,
+      "expanded": 164980
+    }
+  },
+  "browser": "156.0.8078.79",
+  "node": "v24.22.3",
+  "system": [
+    "linux",
+    "6.18.64",
+    "x64"
+  ],
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "method": "New browser contexts in one Chromium process, local HTTP. Ready after WebGL readPixels(1 × 1) at the first draw. No screenshot time included.",
+  "runs": [
+    {
+      "options": {
+        "viewport": {
+          "width": 1120,
+          "height": 768
+        }
+      },
+      "iteration": 1,
+      "views": [
+        {
+          "frame": {
+            "key": "study",
+            "submitMs": 37264.69999999972,
+            "readyMs": 45404.89999999991,
+            "gpuWaitMs": 8140.200000000186,
+            "rgba": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "hit": true,
+            "glError": 0,
+            "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+          },
+          "stats": {
+            "phase": "ready",
+            "shot": "study",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "zoom": 0,
+              "split": 0,
+              "layer": -1
+            },
+            "running": false,
+            "moving": false,
+            "key": "study",
+            "geometries": 45,
+            "textures": 3,
+            "bytes": 4482348,
+            "triangles": 164980,
+            "passes": 329960,
+            "calls": 90,
+            "canvas": [
+              688,
+              387
+            ],
+            "software": true,
+            "eye": [
+              8.846163243432315,
+              9.535063891142132,
+              17.142176507192435
+            ],
+            "frames": 1,
+            "layers": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "details": [
+            {
+              "state": {
+                "phase": "ready",
+                "shot": "study",
+                "pose": {
+                  "x": 0.3200000000000003,
+                  "y": -0.768,
+                  "zoom": 0,
+                  "split": 0,
+                  "layer": 6
+                },
+                "running": false,
+                "moving": false,
+                "key": "study",
+                "geometries": 45,
+                "textures": 3,
+                "bytes": 4482348,
+                "triangles": 20828,
+                "passes": 41656,
+                "calls": 8,
+                "canvas": [
+                  688,
+                  387
+                ],
+                "software": true,
+                "eye": [
+                  9.316953046560329,
+                  -8.830830481749128,
+                  0.7001647739338781
+                ],
+                "frames": 2,
+                "layers": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  0,
+                  null
+                ]
+              },
+              "screenshot": "7eae177798dbc2afc1594811e8dd846aa3c6b6a2d728f170ec59805f1f8b2115"
+            },
+            {
+              "state": {
+                "phase": "ready",
+                "shot": "study",
+                "pose": {
+                  "x": 0.3200000000000003,
+                  "y": -0.256,
+                  "zoom": 0,
+                  "split": 0,
+                  "layer": 6
+                },
+                "running": false,
+                "moving": false,
+                "key": "study",
+                "geometries": 45,
+                "textures": 3,
+                "bytes": 4482348,
+                "triangles": 20828,
+                "passes": 20828,
+                "calls": 4,
+                "canvas": [
+                  688,
+                  387
+                ],
+                "software": true,
+                "eye": [
+                  11.20415985918584,
+                  5.205472751197586,
+                  0.8931857959921075
+                ],
+                "frames": 3,
+                "layers": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  0,
+                  null
+                ]
+              },
+              "screenshot": "8db0f2d61b0b15bd72f03236ec977e6f15e836e9b24ff5c7f0a45b8bf35f3154"
+            },
+            {
+              "state": {
+                "phase": "ready",
+                "shot": "study",
+                "pose": {
+                  "x": 0,
+                  "y": -0.384,
+                  "zoom": 0,
+                  "split": 0,
+                  "layer": 6
+                },
+                "running": false,
+                "moving": false,
+                "key": "study",
+                "geometries": 45,
+                "textures": 3,
+                "bytes": 4482348,
+                "triangles": 20828,
+                "passes": 20828,
+                "calls": 4,
+                "canvas": [
+                  688,
+                  387
+                ],
+                "software": true,
+                "eye": [
+                  5.566754146026162,
+                  2.0561724350502253,
+                  10.883118971723919
+                ],
+                "frames": 4,
+                "layers": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  0,
+                  null
+                ]
+              },
+              "screenshot": "d832da997536bded486f03e0e137a753ec6f52799ed8b4ec77ff7c028f2b8491"
+            },
+            {
+              "state": {
+                "phase": "ready",
+                "shot": "study",
+                "pose": {
+                  "x": 0.3200000000000003,
+                  "y": -0.256,
+                  "zoom": 0,
+                  "split": 0,
+                  "layer": -1
+                },
+                "running": false,
+                "moving": false,
+                "key": "study",
+                "geometries": 45,
+                "textures": 3,
+                "bytes": 4482348,
+                "triangles": 164980,
+                "passes": 329960,
+                "calls": 90,
+                "canvas": [
+                  688,
+                  387
+                ],
+                "software": true,
+                "eye": [
+                  22.341495105845354,
+                  0.30813495730668405,
+                  1.7345540463189217
+                ],
+                "frames": 5,
+                "layers": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "screenshot": "3c06952e7ad6606834f80cad00f856c6e5b4678f5e91e4025fa38f649108dd6c"
+            },
+            {
+              "state": {
+                "phase": "ready",
+                "shot": "study",
+                "pose": {
+                  "x": 0.3200000000000003,
+                  "y": -0.256,
+                  "zoom": 0,
+                  "split": 0,
+                  "layer": 4
+                },
+                "running": false,
+                "moving": false,
+                "key": "study",
+                "geometries": 45,
+                "textures": 3,
+                "bytes": 4482348,
+                "triangles": 26824,
+                "passes": 53648,
+                "calls": 16,
+                "canvas": [
+                  688,
+                  387
+                ],
+                "software": true,
+                "eye": [
+                  7.276938539957931,
+                  4.2941042553588815,
+                  1.2629755839744048
+                ],
+                "frames": 6,
+                "layers": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  0,
+                  null,
+                  null,
+                  null
+                ]
+              },
+              "screenshot": "cdc1ea27a3de563f973c701c1bad22da38df0faf3bd398b1523aa21ce1602716"
+            }
+          ]
+        }
+      ],
+      "initial": {
+        "key": "study",
+        "uncompressed": 5252964,
+        "requests": [
+          {
+            "path": "/w09wood/",
+            "size": 6350,
+            "cross": false
+          },
+          {
+            "path": "/w09wood/script.woff",
+            "size": 8924,
+            "cross": false
+          },
+          {
+            "path": "/w09wood/folio.css",
+            "size": 12798,
+            "cross": false
+          },
+          {
+            "path": "/w09wood/seal.svg",
+            "size": 419,
+            "cross": false
+          },
+          {
+            "path": "/w09wood/folio.js",
+            "size": 671758,
+            "cross": false
+          },
+          {
+            "path": "/w09wood/rosette.svg",
+            "size": 922,
+            "cross": false
+          },
+          {
+            "path": "/w09wood/assets/n.webp",
+            "size": 12004,
+            "cross": false
+          },
+          {
+            "path": "/w09wood/assets/a.webp",
+            "size": 34438,
+            "cross": false
+          },
+          {
+            "path": "/w09wood/assets/study.webp",
+            "size": 22584,
+            "cross": false
+          },
+          {
+            "path": "/w09wood/assets/study.glb",
+            "size": 4482348,
+            "cross": false
+          },
+          {
+            "path": "/w09wood/seal.svg",
+            "size": 419,
+            "cross": false
+          }
+        ],
+        "transfer": 5256264
+      },
+      "end": {
+        "phase": "closed",
+        "shot": "study",
+        "pose": {
+          "x": 0.3200000000000003,
+          "y": -0.256,
+          "zoom": 0,
+          "split": 0,
+          "layer": 4
+        },
+        "running": false,
+        "moving": false,
+        "key": "",
+        "geometries": 0,
+        "textures": 0,
+        "bytes": 0,
+        "triangles": 0,
+        "passes": 0,
+        "calls": 0,
+        "canvas": [
+          688,
+          387
+        ],
+        "software": true,
+        "eye": [
+          7.276938539957931,
+          4.2941042553588815,
+          1.2629755839744048
+        ],
+        "frames": 0,
+        "layers": []
+      }
+    }
+  ],
+  "ended": "2026-12-28T08:11:41.528Z"
+}

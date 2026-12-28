@@ -1,0 +1,65 @@
+{
+  "source": {
+    "blend": "e1e476febd3ccbcddc2850d076d204c28831dae15e864ea6e79894f2212d0cb0",
+    "unit": "m",
+    "axis": "X Z -Y"
+  },
+  "camera": {
+    "name": "尺 · 透视",
+    "type": "perspective",
+    "perspective": {
+      "yfov": 0.46250534382348146,
+      "aspectRatio": 1.7777777777777777,
+      "znear": 0.10000000149011612,
+      "zfar": 1000
+    }
+  },
+  "scene": {
+    "frame": 1,
+    "sun": {
+      "direction": [
+        -0.42426422238349915,
+        0.7071067094802856,
+        0.5656853914260864
+      ],
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "energy": 4
+    },
+    "study": false,
+    "layers": 1,
+    "counts": {
+      "objects": 19,
+      "CAMERA": 1,
+      "LIGHT": 1,
+      "degenerate": 0,
+      "vertices": 5736,
+      "triangles": 2980
+    },
+    "rays": 24,
+    "radius": 0.4
+  },
+  "raw": {
+    "bytes": 186312,
+    "sha256": "e260899e101fc13bc1b68a2ad6eb6c9c24755f1b751ab6b6c437f2374ccce953",
+    "validator": "2.0.0-dev.3.10",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    }
+  },
+  "bytes": 114112,
+  "sha256": "1d78be68b00a76c4e3cb673158f8826ba3a2c1589337672379d69969f3730019",
+  "compression": "KHR_meshopt_compression",
+  "checkedTriangles": 2980,
+  "checkedViews": 28,
+  "textures": 0,
+  "materials": 7
+}

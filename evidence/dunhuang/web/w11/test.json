@@ -1,0 +1,2828 @@
+{
+  "browser": "156.0.8078.79",
+  "driver": "Chromium headless, ANGLE SwiftShader",
+  "prefix": "/dunhuang/",
+  "script": "8b411091156945a4a6fb5b2ad0a2f86d3818fb0281923ce718691a803aab2b93",
+  "assets": "569acebc1fe7bb3faa1966d54d876fad26cc48a6486e051a33ffec7c9a2f5635",
+  "checks": {
+    "desktop": {
+      "result": {
+        "first": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "firstReadyMs": 60103,
+          "entries": [
+            {
+              "file": "/dunhuang/script.woff",
+              "body": 10056,
+              "wire": 10356
+            },
+            {
+              "file": "/dunhuang/folio.css",
+              "body": 13376,
+              "wire": 13676
+            },
+            {
+              "file": "/dunhuang/seal.svg",
+              "body": 419,
+              "wire": 719
+            },
+            {
+              "file": "/dunhuang/folio.js",
+              "body": 674881,
+              "wire": 675181
+            },
+            {
+              "file": "/dunhuang/rosette.svg",
+              "body": 922,
+              "wire": 1222
+            },
+            {
+              "file": "/dunhuang/assets/a.glb",
+              "body": 3174328,
+              "wire": 3174628
+            },
+            {
+              "file": "/dunhuang/assets/a.webp",
+              "body": 34438,
+              "wire": 34738
+            },
+            {
+              "file": "/dunhuang/assets/o.webp",
+              "body": 20208,
+              "wire": 20508
+            },
+            {
+              "file": "/dunhuang/assets/f.webp",
+              "body": 36698,
+              "wire": 36998
+            },
+            {
+              "file": "/dunhuang/assets/n.webp",
+              "body": 12004,
+              "wire": 12304
+            },
+            {
+              "file": "/dunhuang/seal.svg",
+              "body": 419,
+              "wire": 719
+            }
+          ],
+          "models": 1,
+          "wire": 3987691
+        },
+        "initial": {
+          "phase": "ready",
+          "shot": "a",
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "zoom": 0,
+            "split": 0,
+            "layer": -1
+          },
+          "running": false,
+          "moving": false,
+          "key": "a",
+          "geometries": 21,
+          "textures": 4,
+          "bytes": 3174328,
+          "triangles": 220918,
+          "passes": 438764,
+          "calls": 41,
+          "canvas": [
+            880,
+            495
+          ],
+          "software": true,
+          "eye": [
+            -2.519627809524536,
+            2.99338960647583,
+            11.085721015930176
+          ],
+          "frames": 1,
+          "camera": {
+            "local": [
+              0,
+              0,
+              0
+            ],
+            "focus": 31.951684951782227,
+            "verticalFov": 28.409270478069214,
+            "yaw": 1.3306213900990208e-16,
+            "pitch": 4.513421407716477e-18
+          },
+          "bounds": [],
+          "layers": [
+            0
+          ]
+        },
+        "dimensions": {
+          "width": 1440,
+          "scroll": 1440,
+          "screen": [
+            83.515625,
+            205.65625,
+            876.96875,
+            493.28125
+          ],
+          "panel": [
+            1018.078125,
+            205.65625,
+            338.390625,
+            553.28125
+          ],
+          "strip": [
+            83.515625,
+            790.4375,
+            1272.953125,
+            121.953125
+          ],
+          "overflow": [],
+          "kind": "scene",
+          "buffer": [
+            880,
+            495
+          ]
+        },
+        "visits": [
+          {
+            "phase": "ready",
+            "shot": "a",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "zoom": 0,
+              "split": 0,
+              "layer": -1
+            },
+            "running": false,
+            "moving": false,
+            "key": "a",
+            "geometries": 21,
+            "textures": 4,
+            "bytes": 3174328,
+            "triangles": 220918,
+            "passes": 220918,
+            "calls": 21,
+            "canvas": [
+              880,
+              495
+            ],
+            "software": true,
+            "eye": [
+              -2.519627809524536,
+              2.99338960647583,
+              11.085721015930176
+            ],
+            "frames": 3,
+            "camera": {
+              "local": [
+                0,
+                0,
+                0
+              ],
+              "focus": 31.951684951782227,
+              "verticalFov": 28.409270478069214,
+              "yaw": 1.3306213900990208e-16,
+              "pitch": 4.513421407716477e-18
+            },
+            "bounds": [],
+            "layers": [
+              0
+            ]
+          },
+          {
+            "phase": "ready",
+            "shot": "o",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "zoom": 0,
+              "split": 0,
+              "layer": -1
+            },
+            "running": false,
+            "moving": false,
+            "key": "o",
+            "geometries": 33,
+            "textures": 4,
+            "bytes": 5572952,
+            "triangles": 538624,
+            "passes": 1074176,
+            "calls": 65,
+            "canvas": [
+              880,
+              495
+            ],
+            "software": true,
+            "eye": [
+              9.399999618530273,
+              118,
+              172.39999389648438
+            ],
+            "frames": 1,
+            "camera": {
+              "local": [
+                0,
+                0,
+                0
+              ],
+              "focus": 185.31292724609375,
+              "verticalFov": 35.95848492248487,
+              "yaw": -9.107021368681697e-12,
+              "pitch": 9.68478900505641e-13
+            },
+            "bounds": [],
+            "layers": [
+              0
+            ]
+          },
+          {
+            "phase": "ready",
+            "shot": "f",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "zoom": 0,
+              "split": 0,
+              "layer": -1
+            },
+            "running": false,
+            "moving": false,
+            "key": "f",
+            "geometries": 38,
+            "textures": 4,
+            "bytes": 6037216,
+            "triangles": 396086,
+            "passes": 396086,
+            "calls": 38,
+            "canvas": [
+              880,
+              495
+            ],
+            "software": true,
+            "eye": [
+              0.40637242794036865,
+              1.7552318572998047,
+              4.577093124389648
+            ],
+            "frames": 1,
+            "camera": {
+              "local": [
+                0,
+                0,
+                0
+              ],
+              "focus": 3.670750856399536,
+              "verticalFov": 22.036572744345516,
+              "yaw": -1.4032630573960978e-15,
+              "pitch": -1.9412565194479473e-17
+            },
+            "bounds": [],
+            "layers": [
+              0
+            ]
+          },
+          {
+            "phase": "ready",
+            "shot": "n",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "zoom": 0,
+              "split": 0,
+              "layer": -1
+            },
+            "running": false,
+            "moving": false,
+            "key": "n",
+            "geometries": 5,
+            "textures": 4,
+            "bytes": 1944396,
+            "triangles": 134900,
+            "passes": 266728,
+            "calls": 9,
+            "canvas": [
+              880,
+              495
+            ],
+            "software": true,
+            "eye": [
+              -2.002000093460083,
+              2.3929998874664307,
+              9.57699966430664
+            ],
+            "frames": 1,
+            "camera": {
+              "local": [
+                0,
+                0,
+                0
+              ],
+              "focus": 30.58431625366211,
+              "verticalFov": 32.26879930594392,
+              "yaw": -2.457630753621102e-16,
+              "pitch": -4.162053977696399e-16
+            },
+            "bounds": [],
+            "layers": [
+              0
+            ]
+          }
+        ],
+        "moved": {
+          "phase": "ready",
+          "shot": "a",
+          "pose": {
+            "x": 1,
+            "y": -1,
+            "zoom": 0.27,
+            "split": 0,
+            "layer": -1
+          },
+          "running": false,
+          "moving": false,
+          "key": "a",
+          "geometries": 21,
+          "textures": 4,
+          "bytes": 3174328,
+          "triangles": 220918,
+          "passes": 220918,
+          "calls": 21,
+          "canvas": [
+            880,
+            495
+          ],
+          "software": true,
+          "eye": [
+            -0.7507021207372968,
+            2.353388279615235,
+            10.746016035888124
+          ],
+          "frames": 6,
+          "camera": {
+            "local": [
+              1.7573426723480228,
+              -0.6390336990356443,
+              -0.3968399271011356
+            ],
+            "focus": 31.951684951782227,
+            "verticalFov": 28.409270478069214,
+            "yaw": -3.187606036199111,
+            "pitch": 1.158373758262083
+          },
+          "bounds": [],
+          "layers": [
+            0
+          ]
+        },
+        "keyed": {
+          "phase": "ready",
+          "shot": "a",
+          "pose": {
+            "x": 0.18,
+            "y": 0,
+            "zoom": 0.15,
+            "split": 0,
+            "layer": -1
+          },
+          "running": false,
+          "moving": false,
+          "key": "a",
+          "geometries": 21,
+          "textures": 4,
+          "bytes": 3174328,
+          "triangles": 220918,
+          "passes": 220918,
+          "calls": 21,
+          "canvas": [
+            880,
+            495
+          ],
+          "software": true,
+          "eye": [
+            -2.196516038823251,
+            2.992850974501507,
+            10.875332250430544
+          ],
+          "frames": 8,
+          "camera": {
+            "local": [
+              0.31632168102264396,
+              7.513859868503447e-17,
+              -0.22046662616729817
+            ],
+            "focus": 31.951684951782227,
+            "verticalFov": 28.409270478069214,
+            "yaw": -0.5711503660758939,
+            "pitch": 1.1944794021228151e-17
+          },
+          "bounds": [],
+          "layers": [
+            0
+          ]
+        },
+        "playback": {
+          "phase": "ready",
+          "shot": "a",
+          "pose": {
+            "x": 0.16700345112906093,
+            "y": 0.05252831158839165,
+            "zoom": 0.15,
+            "split": 0,
+            "layer": -1
+          },
+          "running": true,
+          "moving": false,
+          "key": "a",
+          "geometries": 21,
+          "textures": 4,
+          "bytes": 3174328,
+          "triangles": 220918,
+          "passes": 220918,
+          "calls": 21,
+          "canvas": [
+            560,
+            315
+          ],
+          "software": true,
+          "eye": [
+            -2.219341502409233,
+            3.026418235529639,
+            10.874530581474112
+          ],
+          "frames": 15,
+          "camera": {
+            "local": [
+              0.29348229109848634,
+              0.03356736125842683,
+              -0.22046662616729787
+            ],
+            "focus": 31.951684951782227,
+            "verticalFov": 28.409270478069214,
+            "yaw": -0.5299140111931281,
+            "pitch": -0.06060861374866313
+          },
+          "bounds": [],
+          "layers": [
+            0
+          ]
+        },
+        "end": {
+          "phase": "closed",
+          "shot": "a",
+          "pose": {
+            "x": 0.1963628212495671,
+            "y": 0.08358338215490009,
+            "zoom": 0.15,
+            "split": 0,
+            "layer": -1
+          },
+          "running": false,
+          "moving": false,
+          "key": "",
+          "geometries": 0,
+          "textures": 0,
+          "bytes": 0,
+          "triangles": 0,
+          "passes": 0,
+          "calls": 0,
+          "canvas": [
+            880,
+            495
+          ],
+          "software": true,
+          "eye": [
+            -2.167771122776964,
+            3.046263413029882,
+            10.876107931389676
+          ],
+          "frames": 0,
+          "camera": null,
+          "bounds": [],
+          "layers": [],
+          "canvases": 0
+        }
+      },
+      "requests": [
+        {
+          "path": "/dunhuang/",
+          "size": 6342,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/script.woff",
+          "size": 10056,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/folio.css",
+          "size": 13376,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/seal.svg",
+          "size": 419,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/folio.js",
+          "size": 674881,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/rosette.svg",
+          "size": 922,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/o.webp",
+          "size": 20208,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/f.webp",
+          "size": 36698,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/n.webp",
+          "size": 12004,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/a.webp",
+          "size": 34438,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/a.glb",
+          "size": 3174328,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/seal.svg",
+          "size": 419,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/o.glb",
+          "size": 5572952,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/f.glb",
+          "size": 6037216,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/n.glb",
+          "size": 1944396,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/a.glb",
+          "size": 3174328,
+          "cross": false
+        }
+      ]
+    },
+    "study": {
+      "result": {
+        "assembled": {
+          "phase": "ready",
+          "shot": "study",
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "zoom": 0,
+            "split": 0,
+            "layer": -1
+          },
+          "running": false,
+          "moving": false,
+          "key": "study",
+          "geometries": 45,
+          "textures": 3,
+          "bytes": 5073660,
+          "triangles": 185264,
+          "passes": 370528,
+          "calls": 90,
+          "canvas": [
+            880,
+            495
+          ],
+          "software": true,
+          "eye": [
+            8.846163243432315,
+            9.535063891142132,
+            17.142176507192435
+          ],
+          "frames": 1,
+          "camera": {
+            "local": [
+              0.007248366626286722,
+              0.011729355557679955,
+              -0.8198916797994891
+            ],
+            "focus": 21.021896362304688,
+            "verticalFov": 31.41727543550949,
+            "yaw": 0.5065181258049554,
+            "pitch": 0.8195844519238218
+          },
+          "bounds": [
+            [
+              0.32355605429846324,
+              0.6504452641666444,
+              0.6931441765599441,
+              0.9566210045662104
+            ],
+            [
+              0.3552832042493805,
+              0.23459821735024172,
+              0.6721434569656444,
+              0.8460849024132693
+            ],
+            [
+              0.42506467497364975,
+              0.28972667074220326,
+              0.6599919664278975,
+              0.7848302938963663
+            ],
+            [
+              0.35752652949988767,
+              0.1627651738718104,
+              0.669663529789615,
+              0.8636601006254812
+            ],
+            [
+              0.2963967012124172,
+              0.3203997886133876,
+              0.6644279976068048,
+              0.4992582499571132
+            ],
+            [
+              0.24331010404981995,
+              0.13278724230796485,
+              0.7392330425187695,
+              0.4444066335978506
+            ],
+            [
+              0.23303846535299083,
+              0.11951383174329855,
+              0.7446596393357205,
+              0.42651678277257865
+            ],
+            [
+              0.22671839713054442,
+              0.11323408562001325,
+              0.7486533525857731,
+              0.49474460489376554
+            ]
+          ],
+          "layers": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "split": {
+          "phase": "ready",
+          "shot": "study",
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "zoom": 0,
+            "split": 1,
+            "layer": -1
+          },
+          "running": false,
+          "moving": false,
+          "key": "study",
+          "geometries": 45,
+          "textures": 3,
+          "bytes": 5073660,
+          "triangles": 185264,
+          "passes": 370528,
+          "calls": 90,
+          "canvas": [
+            880,
+            495
+          ],
+          "software": true,
+          "eye": [
+            15.069286742405382,
+            13.4004074310978,
+            29.706799829447167
+          ],
+          "frames": 4,
+          "camera": {
+            "local": [
+              -0.17292375047107517,
+              -0.14115260763795956,
+              13.722531471381995
+            ],
+            "focus": 21.021896362304688,
+            "verticalFov": 31.41727543550949,
+            "yaw": 0.5065181258049672,
+            "pitch": 0.8195844519238243
+          },
+          "bounds": [
+            [
+              0.39936939173417585,
+              0.7672449662864624,
+              0.6151361446206517,
+              0.9566210045662102
+            ],
+            [
+              0.4188408201735747,
+              0.4791967249675674,
+              0.5993835239679053,
+              0.8443331229292003
+            ],
+            [
+              0.6353636464768586,
+              0.5403035351821787,
+              0.797671139795072,
+              0.8572631341976777
+            ],
+            [
+              0.26380358705352736,
+              0.39845549332839125,
+              0.4304108089715644,
+              0.7788330156908675
+            ],
+            [
+              0.3850867457863522,
+              0.42934743011567306,
+              0.5931482993342977,
+              0.5406024624761251
+            ],
+            [
+              0.3557265479259014,
+              0.2606309715780458,
+              0.6390572845241133,
+              0.4542791929307759
+            ],
+            [
+              0.3484434569523667,
+              0.1733612120949365,
+              0.6438085754278172,
+              0.34923046976725614
+            ],
+            [
+              0.3423501258820679,
+              0.06114390077051385,
+              0.648697846703131,
+              0.2542865554271754
+            ]
+          ],
+          "layers": [
+            -4.1,
+            -3,
+            -2.95,
+            -2.8,
+            -0.7,
+            0.35,
+            2,
+            4.2
+          ]
+        },
+        "back": {
+          "phase": "ready",
+          "shot": "study",
+          "pose": {
+            "x": 1.120000000000001,
+            "y": 0,
+            "zoom": 0,
+            "split": 1,
+            "layer": -1
+          },
+          "running": false,
+          "moving": false,
+          "key": "study",
+          "geometries": 45,
+          "textures": 3,
+          "bytes": 5073660,
+          "triangles": 185264,
+          "passes": 185264,
+          "calls": 45,
+          "canvas": [
+            880,
+            495
+          ],
+          "software": true,
+          "eye": [
+            -28.580273020452406,
+            14.61175431701276,
+            -26.08962084541934
+          ],
+          "frames": 5,
+          "camera": {
+            "local": [
+              -13.630772624572927,
+              20.212610690634442,
+              -52.79515498983149
+            ],
+            "focus": 21.021896362304688,
+            "verticalFov": 31.41727543550949,
+            "yaw": 156.37130957882434,
+            "pitch": -30.02560470091146
+          },
+          "bounds": [
+            [
+              0.39476471130875007,
+              0.7462439159812033,
+              0.5858173096172236,
+              0.9340277616995285
+            ],
+            [
+              0.4152843516247359,
+              0.484718229954391,
+              0.5648368597882745,
+              0.8324233965027104
+            ],
+            [
+              0.30910942247099027,
+              0.4805388799478526,
+              0.3885690328889046,
+              0.7530005049877153
+            ],
+            [
+              0.5341605823178124,
+              0.4977119446646547,
+              0.7148682612388991,
+              0.9566210045662104
+            ],
+            [
+              0.4451023656520835,
+              0.41374811443931186,
+              0.5995888732489001,
+              0.5225942390781018
+            ],
+            [
+              0.39016523565348804,
+              0.28016912386140125,
+              0.62528837650866,
+              0.46371486037355225
+            ],
+            [
+              0.3871231259518598,
+              0.2041711138874549,
+              0.6317715778808711,
+              0.37114398997126846
+            ],
+            [
+              0.3833468007010765,
+              0.10761579167115193,
+              0.6369830899583756,
+              0.2887938136008824
+            ]
+          ],
+          "layers": [
+            -4.1,
+            -3,
+            -2.95,
+            -2.8,
+            -0.7,
+            0.35,
+            2,
+            4.2
+          ]
+        },
+        "isolates": [
+          23364,
+          2192,
+          39448,
+          29284,
+          26824,
+          12908,
+          41112,
+          10132
+        ],
+        "side": {
+          "phase": "ready",
+          "shot": "study",
+          "pose": {
+            "x": 0.3200000000000003,
+            "y": -0.128,
+            "zoom": 0,
+            "split": 0,
+            "layer": -1
+          },
+          "running": false,
+          "moving": false,
+          "key": "study",
+          "geometries": 45,
+          "textures": 3,
+          "bytes": 5073660,
+          "triangles": 185264,
+          "passes": 185264,
+          "calls": 45,
+          "canvas": [
+            880,
+            495
+          ],
+          "software": true,
+          "eye": [
+            20.066161412847883,
+            5.1236359187824405,
+            1.501835919186425
+          ],
+          "frames": 19,
+          "camera": {
+            "local": [
+              17.118002363514808,
+              -1.7959750973945092,
+              -10.511311165782056
+            ],
+            "focus": 21.021896362304688,
+            "verticalFov": 31.41727543550949,
+            "yaw": -57.459208921168425,
+            "pitch": 5.97220131110203
+          },
+          "bounds": [
+            [
+              0.41568946261247336,
+              0.7334487732925041,
+              0.6858198669551613,
+              0.9566210045662099
+            ],
+            [
+              0.45374275845487033,
+              0.23550574646072048,
+              0.6294454639668843,
+              0.860516555252038
+            ],
+            [
+              0.5577391660094796,
+              0.3103743936001082,
+              0.6247865992451425,
+              0.8769408714090234
+            ],
+            [
+              0.45337567239295645,
+              0.1419918945284272,
+              0.6302731609021129,
+              0.8809505189831284
+            ],
+            [
+              0.3935517966870997,
+              0.3206861052862684,
+              0.5194643689362676,
+              0.41794236151307423
+            ],
+            [
+              0.36084182280625854,
+              0.07800991239334149,
+              0.6597674015419921,
+              0.3646357369057206
+            ],
+            [
+              0.3497168861909229,
+              0.05644216633921928,
+              0.6624679588609168,
+              0.34969297350093254
+            ],
+            [
+              0.3427754128661701,
+              0.04594899951420561,
+              0.6669149832776957,
+              0.3929404474631113
+            ]
+          ],
+          "layers": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "end": {
+          "phase": "closed",
+          "shot": "a",
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "zoom": 0,
+            "split": 0,
+            "layer": -1
+          },
+          "running": false,
+          "moving": false,
+          "key": "",
+          "geometries": 0,
+          "textures": 0,
+          "bytes": 0,
+          "triangles": 0,
+          "passes": 0,
+          "calls": 0,
+          "canvas": [
+            880,
+            495
+          ],
+          "software": true,
+          "eye": [
+            -2.519627809524536,
+            2.99338960647583,
+            11.085721015930176
+          ],
+          "frames": 0,
+          "camera": null,
+          "bounds": [],
+          "layers": [],
+          "canvases": 0
+        }
+      },
+      "requests": [
+        {
+          "path": "/dunhuang/",
+          "size": 6342,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/script.woff",
+          "size": 10056,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/folio.css",
+          "size": 13376,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/folio.js",
+          "size": 674881,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/seal.svg",
+          "size": 419,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/rosette.svg",
+          "size": 922,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/a.webp",
+          "size": 34438,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/o.webp",
+          "size": 20208,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/f.webp",
+          "size": 36698,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/n.webp",
+          "size": 12004,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/a.glb",
+          "size": 3174328,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/seal.svg",
+          "size": 419,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/study.webp",
+          "size": 24182,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/study.glb",
+          "size": 5073660,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/a.glb",
+          "size": 3174328,
+          "cross": false
+        }
+      ]
+    },
+    "touch": {
+      "result": {
+        "first": {
+          "width": 390,
+          "height": 844,
+          "dpr": 2,
+          "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "firstReadyMs": 16549,
+          "entries": [
+            {
+              "file": "/dunhuang/script.woff",
+              "body": 10056,
+              "wire": 10356
+            },
+            {
+              "file": "/dunhuang/folio.css",
+              "body": 13376,
+              "wire": 13676
+            },
+            {
+              "file": "/dunhuang/seal.svg",
+              "body": 419,
+              "wire": 719
+            },
+            {
+              "file": "/dunhuang/folio.js",
+              "body": 674881,
+              "wire": 675181
+            },
+            {
+              "file": "/dunhuang/rosette.svg",
+              "body": 922,
+              "wire": 1222
+            },
+            {
+              "file": "/dunhuang/assets/a.glb",
+              "body": 3174328,
+              "wire": 3174628
+            },
+            {
+              "file": "/dunhuang/assets/a.webp",
+              "body": 34438,
+              "wire": 34738
+            },
+            {
+              "file": "/dunhuang/assets/o.webp",
+              "body": 20208,
+              "wire": 20508
+            },
+            {
+              "file": "/dunhuang/assets/f.webp",
+              "body": 36698,
+              "wire": 36998
+            },
+            {
+              "file": "/dunhuang/assets/n.webp",
+              "body": 12004,
+              "wire": 12304
+            },
+            {
+              "file": "/dunhuang/seal.svg",
+              "body": 419,
+              "wire": 719
+            }
+          ],
+          "models": 1,
+          "wire": 3987691
+        },
+        "sizes": [
+          {
+            "width": 390,
+            "scroll": 390,
+            "screen": [
+              0,
+              136.1875,
+              389.984375,
+              219.359375
+            ],
+            "panel": [
+              16.765625,
+              407.546875,
+              356.453125,
+              196.765625
+            ],
+            "strip": [
+              16.765625,
+              614.3125,
+              356.453125,
+              103.9375
+            ],
+            "overflow": [],
+            "kind": "scene",
+            "buffer": [
+              784,
+              441
+            ]
+          },
+          {
+            "width": 390,
+            "scroll": 390,
+            "screen": [
+              0,
+              122.1875,
+              389.984375,
+              311.984375
+            ],
+            "panel": [
+              16.765625,
+              486.171875,
+              356.453125,
+              405.96875
+            ],
+            "strip": [
+              16.765625,
+              902.140625,
+              356.453125,
+              103.9375
+            ],
+            "overflow": [],
+            "kind": "study",
+            "buffer": [
+              784,
+              627
+            ]
+          },
+          {
+            "width": 320,
+            "scroll": 320,
+            "screen": [
+              0,
+              111.1875,
+              320,
+              256
+            ],
+            "panel": [
+              16,
+              419.1875,
+              288,
+              436.0625
+            ],
+            "strip": [
+              16,
+              865.25,
+              288,
+              103.9375
+            ],
+            "overflow": [],
+            "kind": "study",
+            "buffer": [
+              640,
+              512
+            ]
+          },
+          {
+            "width": 375,
+            "scroll": 375,
+            "screen": [
+              0,
+              111.1875,
+              375,
+              300
+            ],
+            "panel": [
+              16.125,
+              463.1875,
+              342.75,
+              405.96875
+            ],
+            "strip": [
+              16.125,
+              879.15625,
+              342.75,
+              103.9375
+            ],
+            "overflow": [],
+            "kind": "study",
+            "buffer": [
+              752,
+              602
+            ]
+          },
+          {
+            "width": 768,
+            "scroll": 768,
+            "screen": [
+              33.03125,
+              145.578125,
+              701.9375,
+              394.828125
+            ],
+            "panel": [
+              33.03125,
+              592.40625,
+              701.9375,
+              401.671875
+            ],
+            "strip": [
+              33.03125,
+              1022.078125,
+              701.9375,
+              138.4375
+            ],
+            "overflow": [],
+            "kind": "study",
+            "buffer": [
+              992,
+              558
+            ]
+          },
+          {
+            "width": 834,
+            "scroll": 834,
+            "screen": [
+              30.859375,
+              145.578125,
+              517.265625,
+              290.953125
+            ],
+            "panel": [
+              573.140625,
+              145.578125,
+              230,
+              445.0625
+            ],
+            "strip": [
+              30.859375,
+              618.640625,
+              772.28125,
+              143.5625
+            ],
+            "overflow": [],
+            "kind": "study",
+            "buffer": [
+              992,
+              558
+            ]
+          },
+          {
+            "width": 1024,
+            "scroll": 1024,
+            "screen": [
+              37.890625,
+              147.578125,
+              687.5,
+              386.71875
+            ],
+            "panel": [
+              756.109375,
+              147.578125,
+              230,
+              446.71875
+            ],
+            "strip": [
+              37.890625,
+              622.296875,
+              948.21875,
+              143.5625
+            ],
+            "overflow": [],
+            "kind": "study",
+            "buffer": [
+              992,
+              558
+            ]
+          },
+          {
+            "width": 1280,
+            "scroll": 1280,
+            "screen": [
+              74.234375,
+              135,
+              779.53125,
+              438.484375
+            ],
+            "panel": [
+              904.953125,
+              135,
+              300.796875,
+              489.484375
+            ],
+            "strip": [
+              74.234375,
+              640.484375,
+              1131.515625,
+              93.6875
+            ],
+            "overflow": [],
+            "kind": "study",
+            "buffer": [
+              992,
+              557
+            ]
+          }
+        ],
+        "pinch": {
+          "phase": "ready",
+          "shot": "a",
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "zoom": 0.7692307692307693,
+            "split": 0,
+            "layer": -1
+          },
+          "running": false,
+          "moving": false,
+          "key": "a",
+          "geometries": 21,
+          "textures": 4,
+          "bytes": 3174328,
+          "triangles": 220918,
+          "passes": 220918,
+          "calls": 21,
+          "canvas": [
+            784,
+            441
+          ],
+          "software": true,
+          "eye": [
+            -2.484001262190095,
+            2.990627387756667,
+            9.955687766706609
+          ],
+          "frames": 5,
+          "camera": {
+            "local": [
+              1.6687955267951057e-16,
+              -1.9573724389097043e-16,
+              -1.1305980829092177
+            ],
+            "focus": 31.951684951782227,
+            "verticalFov": 28.409270478069214,
+            "yaw": 1.3306213900990208e-16,
+            "pitch": 4.513421407716477e-18
+          },
+          "bounds": [],
+          "layers": [
+            0
+          ]
+        },
+        "drag": {
+          "phase": "ready",
+          "shot": "a",
+          "pose": {
+            "x": 0.40384615384615385,
+            "y": 0,
+            "zoom": 0.7692307692307693,
+            "split": 0,
+            "layer": -1
+          },
+          "running": false,
+          "moving": false,
+          "key": "a",
+          "geometries": 21,
+          "textures": 4,
+          "bytes": 3174328,
+          "triangles": 220918,
+          "passes": 220918,
+          "calls": 21,
+          "canvas": [
+            784,
+            441
+          ],
+          "software": true,
+          "eye": [
+            -1.774657621870389,
+            2.99062738927314,
+            9.97805123680044
+          ],
+          "frames": 7,
+          "camera": {
+            "local": [
+              0.7096960792174708,
+              1.215864973806713e-16,
+              -1.1305980829092177
+            ],
+            "focus": 31.951684951782227,
+            "verticalFov": 28.409270478069214,
+            "yaw": -1.3190776155085453,
+            "pitch": -1.3585762422823993e-17
+          },
+          "bounds": [],
+          "layers": [
+            0
+          ]
+        },
+        "touchLog": [
+          [
+            "pointerdown",
+            "CANVAS"
+          ],
+          [
+            "pointerdown",
+            "CANVAS"
+          ],
+          [
+            "pointerup",
+            "viewport"
+          ],
+          [
+            "pointerup",
+            "viewport"
+          ],
+          [
+            "pointerdown",
+            "CANVAS"
+          ],
+          [
+            "pointerup",
+            "viewport"
+          ],
+          [
+            "pointerdown",
+            "study"
+          ],
+          [
+            "pointerup",
+            "study"
+          ],
+          [
+            "click",
+            "study"
+          ],
+          [
+            "pointerdown",
+            "SPAN"
+          ],
+          [
+            "pointerup",
+            "SPAN"
+          ],
+          [
+            "click",
+            "SPAN"
+          ]
+        ],
+        "end": {
+          "phase": "closed",
+          "shot": "study",
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "zoom": 0,
+            "split": 1,
+            "layer": -1
+          },
+          "running": false,
+          "moving": false,
+          "key": "",
+          "geometries": 0,
+          "textures": 0,
+          "bytes": 0,
+          "triangles": 0,
+          "passes": 0,
+          "calls": 0,
+          "canvas": [
+            992,
+            557
+          ],
+          "software": true,
+          "eye": [
+            15.069286742405382,
+            13.4004074310978,
+            29.706799829447167
+          ],
+          "frames": 0,
+          "camera": null,
+          "bounds": [],
+          "layers": [],
+          "canvases": 0
+        }
+      },
+      "requests": [
+        {
+          "path": "/dunhuang/",
+          "size": 6342,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/script.woff",
+          "size": 10056,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/folio.css",
+          "size": 13376,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/seal.svg",
+          "size": 419,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/folio.js",
+          "size": 674881,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/rosette.svg",
+          "size": 922,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/a.webp",
+          "size": 34438,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/o.webp",
+          "size": 20208,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/f.webp",
+          "size": 36698,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/n.webp",
+          "size": 12004,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/a.glb",
+          "size": 3174328,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/seal.svg",
+          "size": 419,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/study.webp",
+          "size": 24182,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/study.glb",
+          "size": 5073660,
+          "cross": false
+        }
+      ]
+    },
+    "noWebGL": {
+      "result": {
+        "posters": [
+          {
+            "path": "/dunhuang/assets/a.webp",
+            "width": 960,
+            "height": 540
+          },
+          {
+            "path": "/dunhuang/assets/o.webp",
+            "width": 736,
+            "height": 414
+          },
+          {
+            "path": "/dunhuang/assets/f.webp",
+            "width": 640,
+            "height": 360
+          },
+          {
+            "path": "/dunhuang/assets/n.webp",
+            "width": 640,
+            "height": 360
+          },
+          {
+            "path": "/dunhuang/assets/study.webp",
+            "width": 800,
+            "height": 450
+          }
+        ],
+        "end": {
+          "phase": "closed",
+          "shot": "study",
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "zoom": 0,
+            "split": 0,
+            "layer": -1
+          },
+          "running": false,
+          "moving": false,
+          "bytes": 0,
+          "triangles": 0,
+          "geometries": 0,
+          "textures": 0,
+          "canvases": 0
+        }
+      },
+      "requests": [
+        {
+          "path": "/dunhuang/",
+          "size": 6342,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/script.woff",
+          "size": 10056,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/folio.css",
+          "size": 13376,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/seal.svg",
+          "size": 419,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/folio.js",
+          "size": 674881,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/rosette.svg",
+          "size": 922,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/a.webp",
+          "size": 34438,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/o.webp",
+          "size": 20208,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/n.webp",
+          "size": 12004,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/f.webp",
+          "size": 36698,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/seal.svg",
+          "size": 419,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/study.webp",
+          "size": 24182,
+          "cross": false
+        }
+      ]
+    },
+    "recovery": {
+      "result": {
+        "retry": {
+          "phase": "ready",
+          "shot": "a",
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "zoom": 0,
+            "split": 0,
+            "layer": -1
+          },
+          "running": false,
+          "moving": false,
+          "key": "a",
+          "geometries": 21,
+          "textures": 4,
+          "bytes": 3174328,
+          "triangles": 220918,
+          "passes": 438764,
+          "calls": 41,
+          "canvas": [
+            880,
+            495
+          ],
+          "software": true,
+          "eye": [
+            -2.519627809524536,
+            2.99338960647583,
+            11.085721015930176
+          ],
+          "frames": 1,
+          "camera": {
+            "local": [
+              0,
+              0,
+              0
+            ],
+            "focus": 31.951684951782227,
+            "verticalFov": 28.409270478069214,
+            "yaw": 1.3306213900990208e-16,
+            "pitch": 4.513421407716477e-18
+          },
+          "bounds": [],
+          "layers": [
+            0
+          ]
+        },
+        "restored": {
+          "phase": "ready",
+          "shot": "a",
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "zoom": 0,
+            "split": 0,
+            "layer": -1
+          },
+          "running": false,
+          "moving": false,
+          "key": "a",
+          "geometries": 21,
+          "textures": 4,
+          "bytes": 3174328,
+          "triangles": 220918,
+          "passes": 438764,
+          "calls": 41,
+          "canvas": [
+            880,
+            495
+          ],
+          "software": true,
+          "eye": [
+            -2.519627809524536,
+            2.99338960647583,
+            11.085721015930176
+          ],
+          "frames": 1,
+          "camera": {
+            "local": [
+              0,
+              0,
+              0
+            ],
+            "focus": 31.951684951782227,
+            "verticalFov": 28.409270478069214,
+            "yaw": 1.3306213900990208e-16,
+            "pitch": 4.513421407716477e-18
+          },
+          "bounds": [],
+          "layers": [
+            0
+          ]
+        },
+        "end": {
+          "phase": "closed",
+          "shot": "a",
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "zoom": 0,
+            "split": 0,
+            "layer": -1
+          },
+          "running": false,
+          "moving": false,
+          "key": "",
+          "geometries": 0,
+          "textures": 0,
+          "bytes": 0,
+          "triangles": 0,
+          "passes": 0,
+          "calls": 0,
+          "canvas": [
+            880,
+            495
+          ],
+          "software": true,
+          "eye": [
+            -2.519627809524536,
+            2.99338960647583,
+            11.085721015930176
+          ],
+          "frames": 0,
+          "camera": null,
+          "bounds": [],
+          "layers": [],
+          "canvases": 0
+        }
+      },
+      "requests": [
+        {
+          "path": "/dunhuang/",
+          "size": 6342,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/folio.css",
+          "size": 13376,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/seal.svg",
+          "size": 419,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/folio.js",
+          "size": 674881,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/script.woff",
+          "size": 10056,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/rosette.svg",
+          "size": 922,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/a.glb",
+          "status": 404
+        },
+        {
+          "path": "/dunhuang/assets/a.webp",
+          "size": 34438,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/o.webp",
+          "size": 20208,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/f.webp",
+          "size": 36698,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/n.webp",
+          "size": 12004,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/seal.svg",
+          "size": 419,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/a.glb",
+          "size": 3174328,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/a.glb",
+          "size": 3174328,
+          "cross": false
+        }
+      ]
+    },
+    "release": {
+      "result": {
+        "initial": {
+          "phase": "ready",
+          "shot": "a",
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "zoom": 0,
+            "split": 0,
+            "layer": -1
+          },
+          "running": false,
+          "moving": false,
+          "key": "a",
+          "geometries": 21,
+          "textures": 4,
+          "bytes": 3174328,
+          "triangles": 220918,
+          "passes": 438764,
+          "calls": 41,
+          "canvas": [
+            880,
+            495
+          ],
+          "software": true,
+          "eye": [
+            -2.519627809524536,
+            2.99338960647583,
+            11.085721015930176
+          ],
+          "frames": 1,
+          "camera": {
+            "local": [
+              0,
+              0,
+              0
+            ],
+            "focus": 31.951684951782227,
+            "verticalFov": 28.409270478069214,
+            "yaw": 1.3306213900990208e-16,
+            "pitch": 4.513421407716477e-18
+          },
+          "bounds": [],
+          "layers": [
+            0
+          ]
+        },
+        "history": [
+          {
+            "phase": "ready",
+            "shot": "o",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "zoom": 0,
+              "split": 0,
+              "layer": -1
+            },
+            "running": false,
+            "moving": false,
+            "key": "o",
+            "geometries": 33,
+            "textures": 4,
+            "bytes": 5572952,
+            "triangles": 538624,
+            "passes": 1074176,
+            "calls": 65,
+            "canvas": [
+              880,
+              495
+            ],
+            "software": true,
+            "eye": [
+              9.399999618530273,
+              118,
+              172.39999389648438
+            ],
+            "frames": 1,
+            "camera": {
+              "local": [
+                0,
+                0,
+                0
+              ],
+              "focus": 185.31292724609375,
+              "verticalFov": 35.95848492248487,
+              "yaw": -9.107021368681697e-12,
+              "pitch": 9.68478900505641e-13
+            },
+            "bounds": [],
+            "layers": [
+              0
+            ]
+          },
+          {
+            "phase": "ready",
+            "shot": "f",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "zoom": 0,
+              "split": 0,
+              "layer": -1
+            },
+            "running": false,
+            "moving": false,
+            "key": "f",
+            "geometries": 38,
+            "textures": 4,
+            "bytes": 6037216,
+            "triangles": 396086,
+            "passes": 396086,
+            "calls": 38,
+            "canvas": [
+              880,
+              495
+            ],
+            "software": true,
+            "eye": [
+              0.40637242794036865,
+              1.7552318572998047,
+              4.577093124389648
+            ],
+            "frames": 1,
+            "camera": {
+              "local": [
+                0,
+                0,
+                0
+              ],
+              "focus": 3.670750856399536,
+              "verticalFov": 22.036572744345516,
+              "yaw": -1.4032630573960978e-15,
+              "pitch": -1.9412565194479473e-17
+            },
+            "bounds": [],
+            "layers": [
+              0
+            ]
+          },
+          {
+            "phase": "ready",
+            "shot": "n",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "zoom": 0,
+              "split": 0,
+              "layer": -1
+            },
+            "running": false,
+            "moving": false,
+            "key": "n",
+            "geometries": 5,
+            "textures": 4,
+            "bytes": 1944396,
+            "triangles": 134900,
+            "passes": 266728,
+            "calls": 9,
+            "canvas": [
+              880,
+              495
+            ],
+            "software": true,
+            "eye": [
+              -2.002000093460083,
+              2.3929998874664307,
+              9.57699966430664
+            ],
+            "frames": 1,
+            "camera": {
+              "local": [
+                0,
+                0,
+                0
+              ],
+              "focus": 30.58431625366211,
+              "verticalFov": 32.26879930594392,
+              "yaw": -2.457630753621102e-16,
+              "pitch": -4.162053977696399e-16
+            },
+            "bounds": [],
+            "layers": [
+              0
+            ]
+          },
+          {
+            "phase": "ready",
+            "shot": "study",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "zoom": 0,
+              "split": 0,
+              "layer": -1
+            },
+            "running": false,
+            "moving": false,
+            "key": "study",
+            "geometries": 45,
+            "textures": 3,
+            "bytes": 5073660,
+            "triangles": 185264,
+            "passes": 370528,
+            "calls": 90,
+            "canvas": [
+              880,
+              495
+            ],
+            "software": true,
+            "eye": [
+              8.846163243432315,
+              9.535063891142132,
+              17.142176507192435
+            ],
+            "frames": 1,
+            "camera": {
+              "local": [
+                0.007248366626286722,
+                0.011729355557679955,
+                -0.8198916797994891
+              ],
+              "focus": 21.021896362304688,
+              "verticalFov": 31.41727543550949,
+              "yaw": 0.5065181258049554,
+              "pitch": 0.8195844519238218
+            },
+            "bounds": [
+              [
+                0.32355605429846324,
+                0.6504452641666444,
+                0.6931441765599441,
+                0.9566210045662104
+              ],
+              [
+                0.3552832042493805,
+                0.23459821735024172,
+                0.6721434569656444,
+                0.8460849024132693
+              ],
+              [
+                0.42506467497364975,
+                0.28972667074220326,
+                0.6599919664278975,
+                0.7848302938963663
+              ],
+              [
+                0.35752652949988767,
+                0.1627651738718104,
+                0.669663529789615,
+                0.8636601006254812
+              ],
+              [
+                0.2963967012124172,
+                0.3203997886133876,
+                0.6644279976068048,
+                0.4992582499571132
+              ],
+              [
+                0.24331010404981995,
+                0.13278724230796485,
+                0.7392330425187695,
+                0.4444066335978506
+              ],
+              [
+                0.23303846535299083,
+                0.11951383174329855,
+                0.7446596393357205,
+                0.42651678277257865
+              ],
+              [
+                0.22671839713054442,
+                0.11323408562001325,
+                0.7486533525857731,
+                0.49474460489376554
+              ]
+            ],
+            "layers": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": "ready",
+            "shot": "a",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "zoom": 0,
+              "split": 0,
+              "layer": -1
+            },
+            "running": false,
+            "moving": false,
+            "key": "a",
+            "geometries": 21,
+            "textures": 4,
+            "bytes": 3174328,
+            "triangles": 220918,
+            "passes": 438764,
+            "calls": 41,
+            "canvas": [
+              880,
+              495
+            ],
+            "software": true,
+            "eye": [
+              -2.519627809524536,
+              2.99338960647583,
+              11.085721015930176
+            ],
+            "frames": 1,
+            "camera": {
+              "local": [
+                0,
+                0,
+                0
+              ],
+              "focus": 31.951684951782227,
+              "verticalFov": 28.409270478069214,
+              "yaw": 1.3306213900990208e-16,
+              "pitch": 4.513421407716477e-18
+            },
+            "bounds": [],
+            "layers": [
+              0
+            ]
+          },
+          {
+            "phase": "ready",
+            "shot": "o",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "zoom": 0,
+              "split": 0,
+              "layer": -1
+            },
+            "running": false,
+            "moving": false,
+            "key": "o",
+            "geometries": 33,
+            "textures": 4,
+            "bytes": 5572952,
+            "triangles": 538624,
+            "passes": 1074176,
+            "calls": 65,
+            "canvas": [
+              880,
+              495
+            ],
+            "software": true,
+            "eye": [
+              9.399999618530273,
+              118,
+              172.39999389648438
+            ],
+            "frames": 1,
+            "camera": {
+              "local": [
+                0,
+                0,
+                0
+              ],
+              "focus": 185.31292724609375,
+              "verticalFov": 35.95848492248487,
+              "yaw": -9.107021368681697e-12,
+              "pitch": 9.68478900505641e-13
+            },
+            "bounds": [],
+            "layers": [
+              0
+            ]
+          },
+          {
+            "phase": "ready",
+            "shot": "f",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "zoom": 0,
+              "split": 0,
+              "layer": -1
+            },
+            "running": false,
+            "moving": false,
+            "key": "f",
+            "geometries": 38,
+            "textures": 4,
+            "bytes": 6037216,
+            "triangles": 396086,
+            "passes": 396086,
+            "calls": 38,
+            "canvas": [
+              880,
+              495
+            ],
+            "software": true,
+            "eye": [
+              0.40637242794036865,
+              1.7552318572998047,
+              4.577093124389648
+            ],
+            "frames": 1,
+            "camera": {
+              "local": [
+                0,
+                0,
+                0
+              ],
+              "focus": 3.670750856399536,
+              "verticalFov": 22.036572744345516,
+              "yaw": -1.4032630573960978e-15,
+              "pitch": -1.9412565194479473e-17
+            },
+            "bounds": [],
+            "layers": [
+              0
+            ]
+          },
+          {
+            "phase": "ready",
+            "shot": "n",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "zoom": 0,
+              "split": 0,
+              "layer": -1
+            },
+            "running": false,
+            "moving": false,
+            "key": "n",
+            "geometries": 5,
+            "textures": 4,
+            "bytes": 1944396,
+            "triangles": 134900,
+            "passes": 266728,
+            "calls": 9,
+            "canvas": [
+              880,
+              495
+            ],
+            "software": true,
+            "eye": [
+              -2.002000093460083,
+              2.3929998874664307,
+              9.57699966430664
+            ],
+            "frames": 1,
+            "camera": {
+              "local": [
+                0,
+                0,
+                0
+              ],
+              "focus": 30.58431625366211,
+              "verticalFov": 32.26879930594392,
+              "yaw": -2.457630753621102e-16,
+              "pitch": -4.162053977696399e-16
+            },
+            "bounds": [],
+            "layers": [
+              0
+            ]
+          },
+          {
+            "phase": "ready",
+            "shot": "study",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "zoom": 0,
+              "split": 0,
+              "layer": -1
+            },
+            "running": false,
+            "moving": false,
+            "key": "study",
+            "geometries": 45,
+            "textures": 3,
+            "bytes": 5073660,
+            "triangles": 185264,
+            "passes": 370528,
+            "calls": 90,
+            "canvas": [
+              880,
+              495
+            ],
+            "software": true,
+            "eye": [
+              8.846163243432315,
+              9.535063891142132,
+              17.142176507192435
+            ],
+            "frames": 1,
+            "camera": {
+              "local": [
+                0.007248366626286722,
+                0.011729355557679955,
+                -0.8198916797994891
+              ],
+              "focus": 21.021896362304688,
+              "verticalFov": 31.41727543550949,
+              "yaw": 0.5065181258049554,
+              "pitch": 0.8195844519238218
+            },
+            "bounds": [
+              [
+                0.32355605429846324,
+                0.6504452641666444,
+                0.6931441765599441,
+                0.9566210045662104
+              ],
+              [
+                0.3552832042493805,
+                0.23459821735024172,
+                0.6721434569656444,
+                0.8460849024132693
+              ],
+              [
+                0.42506467497364975,
+                0.28972667074220326,
+                0.6599919664278975,
+                0.7848302938963663
+              ],
+              [
+                0.35752652949988767,
+                0.1627651738718104,
+                0.669663529789615,
+                0.8636601006254812
+              ],
+              [
+                0.2963967012124172,
+                0.3203997886133876,
+                0.6644279976068048,
+                0.4992582499571132
+              ],
+              [
+                0.24331010404981995,
+                0.13278724230796485,
+                0.7392330425187695,
+                0.4444066335978506
+              ],
+              [
+                0.23303846535299083,
+                0.11951383174329855,
+                0.7446596393357205,
+                0.42651678277257865
+              ],
+              [
+                0.22671839713054442,
+                0.11323408562001325,
+                0.7486533525857731,
+                0.49474460489376554
+              ]
+            ],
+            "layers": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "phase": "ready",
+            "shot": "a",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "zoom": 0,
+              "split": 0,
+              "layer": -1
+            },
+            "running": false,
+            "moving": false,
+            "key": "a",
+            "geometries": 21,
+            "textures": 4,
+            "bytes": 3174328,
+            "triangles": 220918,
+            "passes": 438764,
+            "calls": 41,
+            "canvas": [
+              880,
+              495
+            ],
+            "software": true,
+            "eye": [
+              -2.519627809524536,
+              2.99338960647583,
+              11.085721015930176
+            ],
+            "frames": 1,
+            "camera": {
+              "local": [
+                0,
+                0,
+                0
+              ],
+              "focus": 31.951684951782227,
+              "verticalFov": 28.409270478069214,
+              "yaw": 1.3306213900990208e-16,
+              "pitch": 4.513421407716477e-18
+            },
+            "bounds": [],
+            "layers": [
+              0
+            ]
+          }
+        ],
+        "raced": {
+          "phase": "ready",
+          "shot": "a",
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "zoom": 0,
+            "split": 0,
+            "layer": -1
+          },
+          "running": false,
+          "moving": false,
+          "key": "a",
+          "geometries": 21,
+          "textures": 4,
+          "bytes": 3174328,
+          "triangles": 220918,
+          "passes": 438764,
+          "calls": 41,
+          "canvas": [
+            880,
+            495
+          ],
+          "software": true,
+          "eye": [
+            -2.519627809524536,
+            2.99338960647583,
+            11.085721015930176
+          ],
+          "frames": 1,
+          "camera": {
+            "local": [
+              0,
+              0,
+              0
+            ],
+            "focus": 31.951684951782227,
+            "verticalFov": 28.409270478069214,
+            "yaw": 1.3306213900990208e-16,
+            "pitch": 4.513421407716477e-18
+          },
+          "bounds": [],
+          "layers": [
+            0
+          ]
+        },
+        "end": {
+          "phase": "closed",
+          "shot": "a",
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "zoom": 0,
+            "split": 0,
+            "layer": -1
+          },
+          "running": false,
+          "moving": false,
+          "key": "",
+          "geometries": 0,
+          "textures": 0,
+          "bytes": 0,
+          "triangles": 0,
+          "passes": 0,
+          "calls": 0,
+          "canvas": [
+            880,
+            495
+          ],
+          "software": true,
+          "eye": [
+            -2.519627809524536,
+            2.99338960647583,
+            11.085721015930176
+          ],
+          "frames": 0,
+          "camera": null,
+          "bounds": [],
+          "layers": [],
+          "canvases": 0
+        }
+      },
+      "requests": [
+        {
+          "path": "/dunhuang/",
+          "size": 6342,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/script.woff",
+          "size": 10056,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/folio.css",
+          "size": 13376,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/seal.svg",
+          "size": 419,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/folio.js",
+          "size": 674881,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/rosette.svg",
+          "size": 922,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/a.webp",
+          "size": 34438,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/o.webp",
+          "size": 20208,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/f.webp",
+          "size": 36698,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/n.webp",
+          "size": 12004,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/a.glb",
+          "size": 3174328,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/seal.svg",
+          "size": 419,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/o.glb",
+          "size": 5572952,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/f.glb",
+          "size": 6037216,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/n.glb",
+          "size": 1944396,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/study.webp",
+          "size": 24182,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/study.glb",
+          "size": 5073660,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/a.glb",
+          "size": 3174328,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/o.glb",
+          "size": 5572952,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/f.glb",
+          "size": 6037216,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/n.glb",
+          "size": 1944396,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/study.webp",
+          "size": 24182,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/study.glb",
+          "size": 5073660,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/a.glb",
+          "size": 3174328,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/o.glb",
+          "size": 5572952,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/a.glb",
+          "size": 3174328,
+          "cross": false
+        },
+        {
+          "path": "/dunhuang/assets/study.glb",
+          "size": 5073660,
+          "cross": false
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,576 @@
+{
+  "source": {
+    "blend": "2e7278c7a023b280bfe8e827c67c42bcdd0337e2f8fa788122c629081e811705",
+    "unit": "m",
+    "axis": "X Z -Y"
+  },
+  "camera": {
+    "name": "DH_oasis",
+    "type": "perspective",
+    "perspective": {
+      "yfov": 0.6275939559260989,
+      "aspectRatio": 1.7777777777777777,
+      "znear": 0.03500000014901161,
+      "zfar": 3000
+    }
+  },
+  "scene": {
+    "frame": 1,
+    "terrain": {
+      "patches": [
+        {
+          "name": "月湾 · 沙水交界",
+          "grid": [
+            1044,
+            635
+          ],
+          "sampled": [
+            252,
+            168
+          ],
+          "before": 1322524,
+          "after": 83834,
+          "colors": [
+            "湿线"
+          ]
+        },
+        {
+          "name": "月湾 · 四重行波",
+          "grid": [
+            894,
+            225
+          ],
+          "sampled": [
+            299,
+            76
+          ],
+          "before": 400064,
+          "after": 44700,
+          "keys": {
+            "1 · 3.617 m · 正弦": 0.7269999980926514,
+            "1 · 3.617 m · 余弦": 4.451591249590081e-17,
+            "2 · 2.073 m · 正弦": 0.7294166088104248,
+            "2 · 2.073 m · 余弦": 4.4663885181319196e-17,
+            "3 · 1.27 m · 正弦": 0.7365602254867554,
+            "3 · 1.27 m · 余弦": 4.510130490668214e-17,
+            "4 · 0.94 m · 正弦": 0.7481169700622559,
+            "4 · 0.94 m · 余弦": 4.580895130327635e-17
+          },
+          "colors": [
+            "浅滩"
+          ]
+        },
+        {
+          "name": "远丘 · 01",
+          "grid": [
+            672,
+            38
+          ],
+          "sampled": [
+            169,
+            11
+          ],
+          "before": 49654,
+          "after": 3360
+        },
+        {
+          "name": "远丘 · 02",
+          "grid": [
+            672,
+            38
+          ],
+          "sampled": [
+            169,
+            11
+          ],
+          "before": 49654,
+          "after": 3360
+        },
+        {
+          "name": "远丘 · 03",
+          "grid": [
+            672,
+            38
+          ],
+          "sampled": [
+            169,
+            11
+          ],
+          "before": 49654,
+          "after": 3360
+        },
+        {
+          "name": "远丘 · 04",
+          "grid": [
+            672,
+            38
+          ],
+          "sampled": [
+            169,
+            11
+          ],
+          "before": 49654,
+          "after": 3360
+        },
+        {
+          "name": "远丘 · 05",
+          "grid": [
+            672,
+            38
+          ],
+          "sampled": [
+            169,
+            11
+          ],
+          "before": 49654,
+          "after": 3360
+        },
+        {
+          "name": "远丘 · 06",
+          "grid": [
+            672,
+            38
+          ],
+          "sampled": [
+            169,
+            11
+          ],
+          "before": 49654,
+          "after": 3360
+        },
+        {
+          "name": "远丘 · 07",
+          "grid": [
+            672,
+            38
+          ],
+          "sampled": [
+            169,
+            11
+          ],
+          "before": 49654,
+          "after": 3360
+        }
+      ],
+      "omittedDust": 0,
+      "feet": 0,
+      "maxHeightChangeM": null
+    },
+    "sun": {
+      "direction": [
+        -0.7894694805145264,
+        0.39323386549949646,
+        -0.47128036618232727
+      ],
+      "color": [
+        1,
+        0.5289999842643738,
+        0.2240000069141388
+      ],
+      "energy": 10.289999961853027
+    },
+    "fills": [
+      {
+        "direction": [
+          0.26099294424057007,
+          0.36973991990089417,
+          0.8917258381843567
+        ],
+        "color": [
+          1,
+          0.6209999918937683,
+          0.32100000977516174
+        ],
+        "energy": 1.0729999542236328
+      }
+    ],
+    "sky": {
+      "name": "天幕 · oasis",
+      "bytes": 578524,
+      "intensity": 6,
+      "size": [
+        2560,
+        1280
+      ]
+    },
+    "foliage": {
+      "plants": 1764,
+      "prototypes": [
+        {
+          "name": "岸杨1",
+          "count": 21,
+          "source": 26306,
+          "triangles": 638,
+          "maxMatrixError": 5.960464477539063e-8
+        },
+        {
+          "name": "岸杨2",
+          "count": 27,
+          "source": 26214,
+          "triangles": 638,
+          "maxMatrixError": 1.1920928955078125e-7
+        },
+        {
+          "name": "岸杨3",
+          "count": 21,
+          "source": 26286,
+          "triangles": 638,
+          "maxMatrixError": 1.1920928955078125e-7
+        },
+        {
+          "name": "岸柳1",
+          "count": 4,
+          "source": 27462,
+          "triangles": 606,
+          "maxMatrixError": 1.1920928955078125e-7
+        },
+        {
+          "name": "岸柳2",
+          "count": 3,
+          "source": 27154,
+          "triangles": 606,
+          "maxMatrixError": 2.9802322387695312e-8
+        },
+        {
+          "name": "岸柳3",
+          "count": 3,
+          "source": 27586,
+          "triangles": 606,
+          "maxMatrixError": 5.960464477539063e-8
+        },
+        {
+          "name": "岸柳4",
+          "count": 128,
+          "source": 1066,
+          "triangles": 39,
+          "maxMatrixError": 1.1920928955078125e-7
+        },
+        {
+          "name": "岸柳5",
+          "count": 150,
+          "source": 1066,
+          "triangles": 39,
+          "maxMatrixError": 1.1920928955078125e-7
+        },
+        {
+          "name": "岸苇1",
+          "count": 276,
+          "source": 496,
+          "triangles": 55,
+          "maxMatrixError": 1.1920928955078125e-7
+        },
+        {
+          "name": "岸苇2",
+          "count": 284,
+          "source": 474,
+          "triangles": 54,
+          "maxMatrixError": 1.1920928955078125e-7
+        },
+        {
+          "name": "岸苇3",
+          "count": 294,
+          "source": 464,
+          "triangles": 49,
+          "maxMatrixError": 1.1920928955078125e-7
+        },
+        {
+          "name": "岸苇4",
+          "count": 295,
+          "source": 518,
+          "triangles": 56,
+          "maxMatrixError": 1.1920928955078125e-7
+        },
+        {
+          "name": "岸苇5",
+          "count": 258,
+          "source": 526,
+          "triangles": 56,
+          "maxMatrixError": 1.1920928955078125e-7
+        }
+      ]
+    },
+    "study": false,
+    "layers": 1,
+    "counts": {
+      "CAMERA": 1,
+      "objects": 31,
+      "LIGHT": 2,
+      "degenerate": 140,
+      "vertices": 309517,
+      "triangles": 405890,
+      "sky": 3072,
+      "vegetation": 136814,
+      "prototypes": 4080
+    },
+    "rays": 0,
+    "radius": 0
+  },
+  "checkedInstances": 1764,
+  "raw": {
+    "bytes": 11517332,
+    "sha256": "8c15053c796c588a95e96c6eb7e434cd9be4b9540d286256734a8224f7fe25de",
+    "validator": "2.0.0-dev.3.10",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 41,
+      "numHints": 0,
+      "messages": [
+        {
+          "code": "UNSUPPORTED_EXTENSION",
+          "message": "Cannot validate an extension as it is not supported by the validator: 'EXT_mesh_gpu_instancing'.",
+          "severity": 2,
+          "pointer": "/extensionsUsed/0"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/67"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/68"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/69"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/74"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/75"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/76"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/81"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/82"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/83"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/88"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/89"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/90"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/95"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/96"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/97"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/102"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/103"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/104"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/109"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/110"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/111"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/116"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/117"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/118"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/123"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/124"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/125"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/130"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/131"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/132"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/137"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/138"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/139"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/144"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/145"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/146"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/151"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/152"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/153"
+        },
+        {
+          "code": "IMAGE_NPOT_DIMENSIONS",
+          "message": "Image has non-power-of-two dimensions: 2560x1280.",
+          "severity": 2,
+          "pointer": "/images/0"
+        }
+      ],
+      "truncated": false
+    }
+  },
+  "bytes": 5572952,
+  "sha256": "39f7d63b28f56aaaafb2e9e6707864d3ea3b51c3a804f89a028f799c04b9ef91",
+  "compression": "KHR_meshopt_compression",
+  "checkedTriangles": 405890,
+  "checkedViews": 154,
+  "textures": 1,
+  "materials": 21
+}

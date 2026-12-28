@@ -57,3 +57,9 @@ D5-F 交回。A0 独立重开随卷 F19，在 1、37、73、109、145、180、21
 | A1 · M1-L | `scenes/dunhuang/river/`、`RIVER.md` 与 river 证据 | 取意 217、23 窟山水。216 帧，弯河引路，留楼阁接口。A0 已看 R01b 三机位，指出水岸带重复和远山过齐。 |
 | A4 · M1-D | `scenes/dunhuang/revel/`、`REVEL.md` 与 revel 证据 | 取意 112 窟乐舞。新作 288 帧、反弹琵琶、勾线与身体协调。试拍再与 A0 水台整合。 |
 | A7 · D8-W | 原有 web 独占区不变 | 复用原 W11–12 检测，入场改成画内池台与山水乐舞，画外研究单独入口。检查画中实物、行进和隐题，不能用静帧代替三维。 |
+
+## D8-W · 第一批交还
+
+A7 于 09:02 UTC 交还独立的画外备查包。A0 逐件核对六个 GLB 的模型、原 Cycles 画格与 GLB 摘要，打开 W11 桌面、木构拆件、窄屏和 W12 飞天边缘实拍。从仓库根运行 `python web/dunhuang/rebuild.py` 做同源检查，`web/node_modules/.bin/tsc --noEmit -p web/dunhuang/tsconfig.json` 和 `node web/dunhuang/build.mjs build/dunhuang/web/a0-check-W12` 通过，19 个包内文件共 31,887,328 字节。后续同一构建入口接入画中正式几何后把原页移到画外。此提交仅保存历史试作与可复用组件。
+
+[W11 记录](../../evidence/dunhuang/web/w11/test.json)和[W12 机位边界](../../evidence/dunhuang/web/w12/edges.json)由 A7 在云端 Chromium 156.0.8078.79 软件渲染中采集。W11 有并行 Cycles 负载，桌面 1440 × 900 首次就绪实测约 60 秒，缓存、无并发负载与实际移动硬件的表现要分开看。画内包、首屏和旧六镜仍需最终复测。未公开部署。

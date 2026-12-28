@@ -1,0 +1,213 @@
+{
+  "source": {
+    "blend": "170ba4cca0618c21cb730e06431af0186761ced13f8c976f85896e073b610d6f",
+    "unit": "m",
+    "axis": "X Z -Y"
+  },
+  "camera": {
+    "name": "DH_night",
+    "type": "perspective",
+    "perspective": {
+      "yfov": 0.5631967935539824,
+      "aspectRatio": 1.7777777777777777,
+      "znear": 0.03500000014901161,
+      "zfar": 3000
+    }
+  },
+  "scene": {
+    "frame": 216,
+    "terrain": {
+      "patches": [
+        {
+          "name": "沙岗 · 近脊和商路",
+          "grid": [
+            590,
+            1061
+          ],
+          "sampled": [
+            174,
+            275
+          ],
+          "before": 1248680,
+          "after": 94804,
+          "keys": {
+            "风化 · 1": 1,
+            "风化 · 2": 1
+          }
+        },
+        {
+          "name": "远丘 · 01",
+          "grid": [
+            672,
+            38
+          ],
+          "sampled": [
+            169,
+            11
+          ],
+          "before": 49654,
+          "after": 3360
+        },
+        {
+          "name": "远丘 · 02",
+          "grid": [
+            672,
+            38
+          ],
+          "sampled": [
+            169,
+            11
+          ],
+          "before": 49654,
+          "after": 3360
+        },
+        {
+          "name": "远丘 · 03",
+          "grid": [
+            672,
+            38
+          ],
+          "sampled": [
+            169,
+            11
+          ],
+          "before": 49654,
+          "after": 3360
+        },
+        {
+          "name": "远丘 · 04",
+          "grid": [
+            672,
+            38
+          ],
+          "sampled": [
+            169,
+            11
+          ],
+          "before": 49654,
+          "after": 3360
+        },
+        {
+          "name": "远丘 · 05",
+          "grid": [
+            672,
+            38
+          ],
+          "sampled": [
+            169,
+            11
+          ],
+          "before": 49654,
+          "after": 3360
+        },
+        {
+          "name": "远丘 · 06",
+          "grid": [
+            672,
+            38
+          ],
+          "sampled": [
+            169,
+            11
+          ],
+          "before": 49654,
+          "after": 3360
+        },
+        {
+          "name": "远丘 · 07",
+          "grid": [
+            672,
+            38
+          ],
+          "sampled": [
+            169,
+            11
+          ],
+          "before": 49654,
+          "after": 3360
+        }
+      ],
+      "omittedDust": 48588,
+      "feet": 0,
+      "maxHeightChangeM": null
+    },
+    "sun": {
+      "direction": [
+        0.24500000476837158,
+        0.17599977552890778,
+        -0.9534143805503845
+      ],
+      "color": [
+        0.34700000286102295,
+        0.7329999804496765,
+        1
+      ],
+      "energy": 2.6500000953674316
+    },
+    "fills": [
+      {
+        "direction": [
+          -0.9874839782714844,
+          0.1410689651966095,
+          0.07053422927856445
+        ],
+        "color": [
+          0.33799999952316284,
+          0.5170000195503235,
+          1
+        ],
+        "energy": 0.29499998688697815
+      }
+    ],
+    "sky": {
+      "name": "天幕 · night",
+      "bytes": 664592,
+      "intensity": 4,
+      "size": [
+        2560,
+        1280
+      ]
+    },
+    "study": false,
+    "layers": 1,
+    "counts": {
+      "CAMERA": 1,
+      "objects": 13,
+      "hidden": 12,
+      "LIGHT": 2,
+      "degenerate": 0,
+      "vertices": 76220,
+      "triangles": 134900,
+      "sky": 3072
+    },
+    "rays": 0,
+    "radius": 0
+  },
+  "raw": {
+    "bytes": 3323288,
+    "sha256": "b3ff19c3b7603863b8eaf7e6eb3115ee7cf621244d5ec8b80387dde49f0552e8",
+    "validator": "2.0.0-dev.3.10",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 1,
+      "numHints": 0,
+      "messages": [
+        {
+          "code": "IMAGE_NPOT_DIMENSIONS",
+          "message": "Image has non-power-of-two dimensions: 2560x1280.",
+          "severity": 2,
+          "pointer": "/images/0"
+        }
+      ],
+      "truncated": false
+    }
+  },
+  "bytes": 1944396,
+  "sha256": "5bb5db4d86d913b26b54f1187c4a078459fe49028993873cb5c05220b669e03d",
+  "compression": "KHR_meshopt_compression",
+  "checkedTriangles": 134900,
+  "checkedViews": 16,
+  "textures": 1,
+  "materials": 5
+}

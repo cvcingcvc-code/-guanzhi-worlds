@@ -1,0 +1,110 @@
+{
+  "source": {
+    "blend": "555cf9a5c8bd78d25c6f50e39e3ee64b5ebeaf7698448241e3809dda2ebace85",
+    "unit": "m",
+    "axis": "X Z -Y"
+  },
+  "camera": {
+    "name": "D · 明间",
+    "type": "perspective",
+    "perspective": {
+      "yfov": 0.548334898355576,
+      "aspectRatio": 1.7777777777777777,
+      "znear": 0.03500000014901161,
+      "zfar": 3000
+    }
+  },
+  "scene": {
+    "frame": 1,
+    "sun": {
+      "direction": [
+        -0.6041662096977234,
+        0.5195829272270203,
+        0.6041661500930786
+      ],
+      "color": [
+        1,
+        0.7850000262260437,
+        0.5600000023841858
+      ],
+      "energy": 3.75
+    },
+    "lamps": [
+      {
+        "type": "AREA",
+        "position": [
+          -4.949999809265137,
+          6.800000190734863,
+          -6.230000019073486
+        ],
+        "color": [
+          0.6200000047683716,
+          0.8100000023841858,
+          1
+        ],
+        "energy": 630
+      },
+      {
+        "type": "AREA",
+        "position": [
+          -0.17000000178813934,
+          1.100000023841858,
+          3
+        ],
+        "color": [
+          1,
+          0.7300000190734863,
+          0.46000000834465027
+        ],
+        "energy": 180
+      },
+      {
+        "type": "AREA",
+        "position": [
+          4.300000190734863,
+          8.989999771118164,
+          9.680000305175781
+        ],
+        "color": [
+          1,
+          0.8199999928474426,
+          0.6700000166893005
+        ],
+        "energy": 925
+      }
+    ],
+    "study": true,
+    "layers": 8,
+    "counts": {
+      "CAMERA": 1,
+      "LIGHT": 4,
+      "objects": 8,
+      "degenerate": 536,
+      "vertices": 236104,
+      "triangles": 164980,
+      "repairedNormals": 880
+    },
+    "rays": 24,
+    "radius": 0.55
+  },
+  "raw": {
+    "bytes": 7641356,
+    "sha256": "b8af2c3b32fd2dc3595b408e7fdbf8c3e74a06aff8f925bb94671c0bb9a74d9a",
+    "validator": "2.0.0-dev.3.10",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0,
+      "messages": [],
+      "truncated": false
+    }
+  },
+  "bytes": 4482348,
+  "sha256": "bd4516600ed657e092d91e3ca350d9d18128040f1cdfbf5b2a4f08b0d3973a52",
+  "compression": "KHR_meshopt_compression",
+  "checkedTriangles": 164980,
+  "checkedViews": 180,
+  "textures": 0,
+  "materials": 17
+}

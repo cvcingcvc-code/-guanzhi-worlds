@@ -1,0 +1,482 @@
+{
+  "mode": "survey",
+  "prefix": "/w10/",
+  "started": "2026-12-28T08:14:56.837Z",
+  "manifest": "f895592f5ec7a1a1c057988e453823a89798ae800ebd3cb5848e6bf51e04dab9",
+  "models": {
+    "a": {
+      "name": "assets/a.glb",
+      "bytes": 3174328,
+      "frame": 108,
+      "layers": 1,
+      "study": false,
+      "stored": 220918,
+      "expanded": 220918
+    },
+    "o": {
+      "name": "assets/o.glb",
+      "bytes": 5572952,
+      "frame": 1,
+      "layers": 1,
+      "study": false,
+      "stored": 405890,
+      "expanded": 538624
+    },
+    "f": {
+      "name": "assets/f.glb",
+      "bytes": 6037216,
+      "frame": 85,
+      "layers": 1,
+      "study": false,
+      "face": [
+        -0.4173969477415085,
+        2.1346243619918823,
+        0.8435428440570831
+      ],
+      "stored": 396086,
+      "expanded": 396086
+    },
+    "n": {
+      "name": "assets/n.glb",
+      "bytes": 1944396,
+      "frame": 216,
+      "layers": 1,
+      "study": false,
+      "stored": 134900,
+      "expanded": 134900
+    },
+    "study": {
+      "name": "assets/study.glb",
+      "bytes": 4482348,
+      "frame": 1,
+      "layers": 8,
+      "study": true,
+      "stored": 164980,
+      "expanded": 164980
+    }
+  },
+  "browser": "156.0.8078.79",
+  "node": "v24.22.3",
+  "system": [
+    "linux",
+    "6.18.64",
+    "x64"
+  ],
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "method": "New browser contexts in one Chromium process, local HTTP. Ready after WebGL readPixels(1 × 1) at the first draw. No screenshot time included.",
+  "runs": [
+    {
+      "options": {
+        "viewport": {
+          "width": 1120,
+          "height": 768
+        }
+      },
+      "iteration": 1,
+      "views": [
+        {
+          "frame": {
+            "key": "f",
+            "submitMs": 42741,
+            "readyMs": 74759.90000000037,
+            "gpuWaitMs": 32018.900000000373,
+            "rgba": [
+              30,
+              35,
+              25,
+              255
+            ],
+            "hit": true,
+            "glError": 0,
+            "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+          },
+          "stats": {
+            "phase": "ready",
+            "shot": "f",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "zoom": 0,
+              "split": 0,
+              "layer": -1
+            },
+            "running": false,
+            "moving": false,
+            "key": "f",
+            "geometries": 38,
+            "textures": 4,
+            "bytes": 6037216,
+            "triangles": 396086,
+            "passes": 396086,
+            "calls": 38,
+            "canvas": [
+              688,
+              387
+            ],
+            "software": true,
+            "eye": [
+              0.40637242794036865,
+              1.7552318572998047,
+              4.577093124389648
+            ],
+            "frames": 1,
+            "layers": [
+              0
+            ]
+          },
+          "screenshot": "845f553e1a08f639d05cec973eab60f4fe080ffa8a66d40779592488515a14ce",
+          "close": {
+            "phase": "ready",
+            "shot": "f",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "zoom": 1,
+              "split": 0,
+              "layer": -1
+            },
+            "running": false,
+            "moving": false,
+            "key": "f",
+            "geometries": 38,
+            "textures": 4,
+            "bytes": 6037216,
+            "triangles": 396086,
+            "passes": 389010,
+            "calls": 33,
+            "canvas": [
+              688,
+              387
+            ],
+            "software": true,
+            "eye": [
+              -0.09996366503798626,
+              2.015240246777475,
+              2.6005630530536763
+            ],
+            "frames": 2,
+            "layers": [
+              0
+            ],
+            "screenshot": "a7240d7ec8cd17ca821bbe7faedd66be933e6a2e4712479bb05dbff5207be670"
+          }
+        },
+        {
+          "frame": {
+            "key": "a",
+            "submitMs": 9540.19999999972,
+            "readyMs": 40916.89999999991,
+            "gpuWaitMs": 31376.700000000186,
+            "rgba": [
+              174,
+              113,
+              61,
+              255
+            ],
+            "hit": true,
+            "glError": 0,
+            "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+          },
+          "stats": {
+            "phase": "ready",
+            "shot": "a",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "zoom": 0,
+              "split": 0,
+              "layer": -1
+            },
+            "running": false,
+            "moving": false,
+            "key": "a",
+            "geometries": 21,
+            "textures": 4,
+            "bytes": 3174328,
+            "triangles": 220918,
+            "passes": 438764,
+            "calls": 41,
+            "canvas": [
+              688,
+              387
+            ],
+            "software": true,
+            "eye": [
+              -2.519627809524536,
+              2.99338960647583,
+              11.085721015930176
+            ],
+            "frames": 1,
+            "layers": [
+              0
+            ]
+          },
+          "screenshot": "f2f2adf2f4740e49ffd36a21857ce4622b3b4c816cd5f9e7b8637716bedca2a2"
+        },
+        {
+          "frame": {
+            "key": "o",
+            "submitMs": 12653.899999999907,
+            "readyMs": 54923.59999999963,
+            "gpuWaitMs": 42269.69999999972,
+            "rgba": [
+              169,
+              132,
+              88,
+              255
+            ],
+            "hit": true,
+            "glError": 0,
+            "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+          },
+          "stats": {
+            "phase": "ready",
+            "shot": "o",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "zoom": 0,
+              "split": 0,
+              "layer": -1
+            },
+            "running": false,
+            "moving": false,
+            "key": "o",
+            "geometries": 33,
+            "textures": 4,
+            "bytes": 5572952,
+            "triangles": 538624,
+            "passes": 1074176,
+            "calls": 65,
+            "canvas": [
+              688,
+              387
+            ],
+            "software": true,
+            "eye": [
+              9.399999618530273,
+              118,
+              172.39999389648438
+            ],
+            "frames": 1,
+            "layers": [
+              0
+            ]
+          },
+          "screenshot": "092a677c0dba02b90e11cb3b41d8eb27ba3ea827a3579dec341785d3c400029e"
+        },
+        {
+          "frame": {
+            "key": "n",
+            "submitMs": 11809.5,
+            "readyMs": 29295.5,
+            "gpuWaitMs": 17486,
+            "rgba": [
+              45,
+              58,
+              77,
+              255
+            ],
+            "hit": true,
+            "glError": 0,
+            "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+          },
+          "stats": {
+            "phase": "ready",
+            "shot": "n",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "zoom": 0,
+              "split": 0,
+              "layer": -1
+            },
+            "running": false,
+            "moving": false,
+            "key": "n",
+            "geometries": 5,
+            "textures": 4,
+            "bytes": 1944396,
+            "triangles": 134900,
+            "passes": 266728,
+            "calls": 9,
+            "canvas": [
+              688,
+              387
+            ],
+            "software": true,
+            "eye": [
+              -2.002000093460083,
+              2.3929998874664307,
+              9.57699966430664
+            ],
+            "frames": 1,
+            "layers": [
+              0
+            ]
+          },
+          "screenshot": "ffeb8f60f479a7f7d78dfb34fd9112678da39113b15a21e2b8d033401c64fb5a"
+        },
+        {
+          "frame": {
+            "key": "study",
+            "submitMs": 8664.5,
+            "readyMs": 20041.5,
+            "gpuWaitMs": 11377,
+            "rgba": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "hit": true,
+            "glError": 0,
+            "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+          },
+          "stats": {
+            "phase": "ready",
+            "shot": "study",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "zoom": 0,
+              "split": 0,
+              "layer": -1
+            },
+            "running": false,
+            "moving": false,
+            "key": "study",
+            "geometries": 45,
+            "textures": 3,
+            "bytes": 4482348,
+            "triangles": 164980,
+            "passes": 329960,
+            "calls": 90,
+            "canvas": [
+              688,
+              387
+            ],
+            "software": true,
+            "eye": [
+              8.846163243432315,
+              9.535063891142132,
+              17.142176507192435
+            ],
+            "frames": 1,
+            "layers": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "screenshot": "62014348bfa78fe2e67b41b92f55c0bccacbd52cdb6c5614fc46f43ae1188265"
+        }
+      ],
+      "initial": {
+        "key": "f",
+        "uncompressed": 6845465,
+        "requests": [
+          {
+            "path": "/w10/",
+            "size": 6350,
+            "cross": false
+          },
+          {
+            "path": "/w10/script.woff",
+            "size": 10056,
+            "cross": false
+          },
+          {
+            "path": "/w10/folio.css",
+            "size": 12798,
+            "cross": false
+          },
+          {
+            "path": "/w10/seal.svg",
+            "size": 419,
+            "cross": false
+          },
+          {
+            "path": "/w10/folio.js",
+            "size": 673937,
+            "cross": false
+          },
+          {
+            "path": "/w10/rosette.svg",
+            "size": 922,
+            "cross": false
+          },
+          {
+            "path": "/w10/assets/a.webp",
+            "size": 34438,
+            "cross": false
+          },
+          {
+            "path": "/w10/assets/o.webp",
+            "size": 20208,
+            "cross": false
+          },
+          {
+            "path": "/w10/assets/f.webp",
+            "size": 36698,
+            "cross": false
+          },
+          {
+            "path": "/w10/assets/n.webp",
+            "size": 12004,
+            "cross": false
+          },
+          {
+            "path": "/w10/assets/f.glb",
+            "size": 6037216,
+            "cross": false
+          },
+          {
+            "path": "/w10/seal.svg",
+            "size": 419,
+            "cross": false
+          }
+        ],
+        "transfer": 6849065
+      },
+      "end": {
+        "phase": "closed",
+        "shot": "study",
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "zoom": 0,
+          "split": 0,
+          "layer": -1
+        },
+        "running": false,
+        "moving": false,
+        "key": "",
+        "geometries": 0,
+        "textures": 0,
+        "bytes": 0,
+        "triangles": 0,
+        "passes": 0,
+        "calls": 0,
+        "canvas": [
+          688,
+          387
+        ],
+        "software": true,
+        "eye": [
+          8.846163243432315,
+          9.535063891142132,
+          17.142176507192435
+        ],
+        "frames": 0,
+        "layers": []
+      }
+    }
+  ],
+  "ended": "2026-12-28T08:20:09.329Z"
+}

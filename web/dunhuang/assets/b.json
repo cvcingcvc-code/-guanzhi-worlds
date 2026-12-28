@@ -1,0 +1,216 @@
+{
+  "source": {
+    "blend": "f4be214a48504e0d3ea53bd093dca7a8ddad41e4550e7c4de69cbdbb13cfb643",
+    "unit": "m",
+    "axis": "X Z -Y"
+  },
+  "camera": {
+    "name": "B · 千窟",
+    "type": "perspective",
+    "perspective": {
+      "yfov": 0.6939551505331633,
+      "aspectRatio": 1.7777777777777777,
+      "znear": 0.03500000014901161,
+      "zfar": 3000
+    }
+  },
+  "scene": {
+    "frame": 108,
+    "sun": {
+      "direction": [
+        -0.7027742266654968,
+        0.4404052793979645,
+        0.5587054491043091
+      ],
+      "color": [
+        1,
+        0.753000020980835,
+        0.4699999988079071
+      ],
+      "energy": 5.710000038146973
+    },
+    "sky": {
+      "steps": [
+        [
+          0,
+          1.7100000381469727,
+          1.2419999837875366,
+          0.8180000185966492
+        ],
+        [
+          0.23100000619888306,
+          0.5199999809265137,
+          0.7730000019073486,
+          0.9710000157356262
+        ],
+        [
+          0.48899999260902405,
+          0.08799999952316284,
+          0.2849999964237213,
+          0.5860000252723694
+        ],
+        [
+          0.7730000019073486,
+          0.057999998331069946,
+          0.20399999618530273,
+          0.5070000290870667
+        ],
+        [
+          0.9900000095367432,
+          0.0860000029206276,
+          0.20399999618530273,
+          0.4580000042915344
+        ]
+      ],
+      "color": [
+        1.2300000190734863,
+        1.184000015258789,
+        1.0470000505447388
+      ],
+      "threshold": 0.5099999904632568,
+      "contrast": 3.6700000762939453,
+      "frequency": 1.4700000286102295,
+      "axis": [
+        1.600000023841858,
+        2.700000047683716,
+        8.399999618530273
+      ]
+    },
+    "foliage": {
+      "plants": 12,
+      "prototypes": [
+        {
+          "name": "迎风 · 主干和叶脉",
+          "count": 6,
+          "source": 26190,
+          "triangles": 26190,
+          "maxMatrixError": 1.1920928955078125e-7
+        },
+        {
+          "name": "迎风 · 主干和叶脉.001",
+          "count": 2,
+          "source": 27186,
+          "triangles": 27186,
+          "maxMatrixError": 0
+        },
+        {
+          "name": "迎风 · 主干和叶脉.002",
+          "count": 4,
+          "source": 26302,
+          "triangles": 26302,
+          "maxMatrixError": 1.1920928955078125e-7
+        }
+      ]
+    },
+    "tiers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "portals": 100,
+    "study": false,
+    "layers": 1,
+    "counts": {
+      "CAMERA": 1,
+      "LIGHT": 1,
+      "objects": 92,
+      "EMPTY": 12,
+      "degenerate": 3256,
+      "vertices": 605126,
+      "triangles": 648106,
+      "sky": 2,
+      "vegetation": 316720,
+      "prototypes": 79678
+    },
+    "rays": 0,
+    "radius": 0
+  },
+  "checkedInstances": 12,
+  "raw": {
+    "bytes": 20499520,
+    "sha256": "7123d91cfe179d4e2ee318d5a60900c086bbe6fc7bf1b80199bbdebb9c1731f7",
+    "validator": "2.0.0-dev.3.10",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 10,
+      "numHints": 0,
+      "messages": [
+        {
+          "code": "UNSUPPORTED_EXTENSION",
+          "message": "Cannot validate an extension as it is not supported by the validator: 'EXT_mesh_gpu_instancing'.",
+          "severity": 2,
+          "pointer": "/extensionsUsed/0"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/73"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/74"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/75"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/80"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/81"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/82"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/87"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/88"
+        },
+        {
+          "code": "UNUSED_OBJECT",
+          "message": "This object may be unused.",
+          "severity": 2,
+          "pointer": "/accessors/89"
+        }
+      ],
+      "truncated": false
+    }
+  },
+  "bytes": 9177152,
+  "sha256": "36ad1f92f9fbc06952560a2600a6638fe4dda2ba307d7eba5700178bb12230e8",
+  "compression": "KHR_meshopt_compression",
+  "checkedTriangles": 648106,
+  "checkedViews": 90,
+  "textures": 0,
+  "materials": 24
+}

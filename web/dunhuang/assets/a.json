@@ -1,0 +1,216 @@
+{
+  "source": {
+    "blend": "e9d51cef7720f108a122556560739ca9a0c424260d69df82b0eeb8e89ac7dcd8",
+    "unit": "m",
+    "axis": "X Z -Y"
+  },
+  "camera": {
+    "name": "DH_dunes",
+    "type": "perspective",
+    "perspective": {
+      "yfov": 0.4958353079319313,
+      "aspectRatio": 1.7777777777777777,
+      "znear": 0.03500000014901161,
+      "zfar": 3000
+    }
+  },
+  "scene": {
+    "frame": 108,
+    "terrain": {
+      "patches": [
+        {
+          "name": "沙岗 · 近脊和商路",
+          "grid": [
+            590,
+            1061
+          ],
+          "sampled": [
+            198,
+            299
+          ],
+          "before": 1248680,
+          "after": 117412
+        },
+        {
+          "name": "远丘 · 01",
+          "grid": [
+            672,
+            38
+          ],
+          "sampled": [
+            169,
+            11
+          ],
+          "before": 49654,
+          "after": 3360
+        },
+        {
+          "name": "远丘 · 02",
+          "grid": [
+            672,
+            38
+          ],
+          "sampled": [
+            169,
+            11
+          ],
+          "before": 49654,
+          "after": 3360
+        },
+        {
+          "name": "远丘 · 03",
+          "grid": [
+            672,
+            38
+          ],
+          "sampled": [
+            169,
+            11
+          ],
+          "before": 49654,
+          "after": 3360
+        },
+        {
+          "name": "远丘 · 04",
+          "grid": [
+            672,
+            38
+          ],
+          "sampled": [
+            169,
+            11
+          ],
+          "before": 49654,
+          "after": 3360
+        },
+        {
+          "name": "远丘 · 05",
+          "grid": [
+            672,
+            38
+          ],
+          "sampled": [
+            169,
+            11
+          ],
+          "before": 49654,
+          "after": 3360
+        },
+        {
+          "name": "远丘 · 06",
+          "grid": [
+            672,
+            38
+          ],
+          "sampled": [
+            169,
+            11
+          ],
+          "before": 49654,
+          "after": 3360
+        },
+        {
+          "name": "远丘 · 07",
+          "grid": [
+            672,
+            38
+          ],
+          "sampled": [
+            169,
+            11
+          ],
+          "before": 49654,
+          "after": 3360
+        }
+      ],
+      "omittedDust": 37632,
+      "feet": 20,
+      "maxHeightChangeM": 0
+    },
+    "sun": {
+      "direction": [
+        0.18900005519390106,
+        0.1469998061656952,
+        -0.970911979675293
+      ],
+      "color": [
+        1,
+        0.4650000035762787,
+        0.1550000011920929
+      ],
+      "energy": 12.399999618530273
+    },
+    "fills": [
+      {
+        "direction": [
+          0.5295227766036987,
+          0.29785647988319397,
+          0.7942840456962585
+        ],
+        "color": [
+          1,
+          0.6639999747276306,
+          0.42500001192092896
+        ],
+        "energy": 0.49000000953674316
+      }
+    ],
+    "penumbra": {
+      "samples": 24,
+      "radiusRad": 0.026,
+      "vertices": 59202,
+      "partial": 24496
+    },
+    "sky": {
+      "name": "天幕 · dunes",
+      "bytes": 726549,
+      "intensity": 6,
+      "size": [
+        2560,
+        1280
+      ]
+    },
+    "study": false,
+    "layers": 1,
+    "counts": {
+      "CAMERA": 1,
+      "objects": 119,
+      "LIGHT": 2,
+      "hidden": 9,
+      "degenerate": 4816,
+      "repairedNormals": 5,
+      "vertices": 133363,
+      "triangles": 220918,
+      "sky": 3072
+    },
+    "rays": 0,
+    "radius": 0
+  },
+  "raw": {
+    "bytes": 5522792,
+    "sha256": "5241d1a2721810fdce647418acd848986cf4d9868166d685f9147ce8456913b2",
+    "validator": "2.0.0-dev.3.10",
+    "issues": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 1,
+      "numHints": 0,
+      "messages": [
+        {
+          "code": "IMAGE_NPOT_DIMENSIONS",
+          "message": "Image has non-power-of-two dimensions: 2560x1280.",
+          "severity": 2,
+          "pointer": "/images/0"
+        }
+      ],
+      "truncated": false
+    }
+  },
+  "bytes": 3174328,
+  "sha256": "a101db26b8cd8a71b577e8184e553125d09f17a6f560277ec50f16027cf0e7fc",
+  "compression": "KHR_meshopt_compression",
+  "checkedTriangles": 220918,
+  "checkedViews": 65,
+  "textures": 1,
+  "materials": 21
+}

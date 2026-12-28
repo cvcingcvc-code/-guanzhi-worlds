@@ -1,0 +1,693 @@
+{
+  "mode": "study",
+  "prefix": "/w11/",
+  "started": "2026-12-28T08:21:22.049Z",
+  "manifest": "569acebc1fe7bb3faa1966d54d876fad26cc48a6486e051a33ffec7c9a2f5635",
+  "models": {
+    "a": {
+      "name": "assets/a.glb",
+      "bytes": 3174328,
+      "frame": 108,
+      "layers": 1,
+      "study": false,
+      "stored": 220918,
+      "expanded": 220918
+    },
+    "o": {
+      "name": "assets/o.glb",
+      "bytes": 5572952,
+      "frame": 1,
+      "layers": 1,
+      "study": false,
+      "stored": 405890,
+      "expanded": 538624
+    },
+    "f": {
+      "name": "assets/f.glb",
+      "bytes": 6037216,
+      "frame": 85,
+      "layers": 1,
+      "study": false,
+      "face": [
+        -0.4173969477415085,
+        2.1346243619918823,
+        0.8435428440570831
+      ],
+      "stored": 396086,
+      "expanded": 396086
+    },
+    "n": {
+      "name": "assets/n.glb",
+      "bytes": 1944396,
+      "frame": 216,
+      "layers": 1,
+      "study": false,
+      "stored": 134900,
+      "expanded": 134900
+    },
+    "study": {
+      "name": "assets/study.glb",
+      "bytes": 5073660,
+      "frame": 1,
+      "layers": 8,
+      "study": true,
+      "stored": 185264,
+      "expanded": 185264
+    }
+  },
+  "browser": "156.0.8078.79",
+  "node": "v24.22.3",
+  "system": [
+    "linux",
+    "6.18.64",
+    "x64"
+  ],
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "method": "New browser contexts in one Chromium process, local HTTP. Ready after WebGL readPixels(1 × 1) at the first draw. No screenshot time included.",
+  "runs": [
+    {
+      "options": {
+        "viewport": {
+          "width": 1120,
+          "height": 768
+        }
+      },
+      "iteration": 1,
+      "views": [
+        {
+          "frame": {
+            "key": "study",
+            "submitMs": 48341.89999999991,
+            "readyMs": 53210.299999999814,
+            "gpuWaitMs": 4868.399999999907,
+            "rgba": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "hit": true,
+            "glError": 0,
+            "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+          },
+          "stats": {
+            "phase": "ready",
+            "shot": "study",
+            "pose": {
+              "x": 0,
+              "y": 0,
+              "zoom": 0,
+              "split": 0,
+              "layer": -1
+            },
+            "running": false,
+            "moving": false,
+            "key": "study",
+            "geometries": 45,
+            "textures": 3,
+            "bytes": 5073660,
+            "triangles": 185264,
+            "passes": 370528,
+            "calls": 90,
+            "canvas": [
+              688,
+              387
+            ],
+            "software": true,
+            "eye": [
+              8.846163243432315,
+              9.535063891142132,
+              17.142176507192435
+            ],
+            "frames": 1,
+            "camera": {
+              "local": [
+                0.007248366626286722,
+                0.011729355557679955,
+                -0.8198916797994891
+              ],
+              "focus": 21.021896362304688,
+              "verticalFov": 31.41727543550949,
+              "yaw": 0.5065181258049554,
+              "pitch": 0.8195844519238218
+            },
+            "bounds": [
+              [
+                0.32327162472261173,
+                0.6504452641666444,
+                0.693455527091121,
+                0.9566210045662104
+              ],
+              [
+                0.35504991918725903,
+                0.23459821735024172,
+                0.6724209541064823,
+                0.8460849024132693
+              ],
+              [
+                0.42494387840775577,
+                0.28972667074220326,
+                0.6602498752327011,
+                0.7848302938963663
+              ],
+              [
+                0.35729686070267663,
+                0.1627651738718104,
+                0.6699370292606432,
+                0.8636601006254812
+              ],
+              [
+                0.2960684904614851,
+                0.3203997886133876,
+                0.6646930573425268,
+                0.4992582499571132
+              ],
+              [
+                0.24289631712196486,
+                0.13278724230796485,
+                0.7396186888074122,
+                0.4444066335978506
+              ],
+              [
+                0.2326081204308888,
+                0.11951383174329855,
+                0.7450540333579555,
+                0.42651678277257865
+              ],
+              [
+                0.22627786418914414,
+                0.11323408562001325,
+                0.7490541845175736,
+                0.49474460489376554
+              ]
+            ],
+            "layers": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "details": [
+            {
+              "state": {
+                "phase": "ready",
+                "shot": "study",
+                "pose": {
+                  "x": 0.3200000000000003,
+                  "y": -0.768,
+                  "zoom": 0,
+                  "split": 0,
+                  "layer": 6
+                },
+                "running": false,
+                "moving": false,
+                "key": "study",
+                "geometries": 45,
+                "textures": 3,
+                "bytes": 5073660,
+                "triangles": 41112,
+                "passes": 82224,
+                "calls": 8,
+                "canvas": [
+                  688,
+                  387
+                ],
+                "software": true,
+                "eye": [
+                  9.316953046560329,
+                  -8.830830481749128,
+                  0.7001647739338781
+                ],
+                "frames": 2,
+                "camera": {
+                  "local": [
+                    7.912647690629846,
+                    -13.661548632201741,
+                    -19.751706161978277
+                  ],
+                  "focus": 21.021896362304688,
+                  "verticalFov": 31.41727543550949,
+                  "yaw": -86.45556769815812,
+                  "pitch": 64.82103250883165
+                },
+                "bounds": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  [
+                    0.35170689918569664,
+                    0.043378995433790146,
+                    0.6865868145022799,
+                    0.8964920807623642
+                  ],
+                  null
+                ],
+                "layers": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  0,
+                  null
+                ]
+              },
+              "screenshot": "0958b4bdf59473a0601e488ab54e3ae716ffbb3fdfb57bbdd69b1fc63d515d01"
+            },
+            {
+              "state": {
+                "phase": "ready",
+                "shot": "study",
+                "pose": {
+                  "x": 0.3200000000000003,
+                  "y": -0.256,
+                  "zoom": 0,
+                  "split": 0,
+                  "layer": 6
+                },
+                "running": false,
+                "moving": false,
+                "key": "study",
+                "geometries": 45,
+                "textures": 3,
+                "bytes": 5073660,
+                "triangles": 41112,
+                "passes": 41112,
+                "calls": 4,
+                "canvas": [
+                  688,
+                  387
+                ],
+                "software": true,
+                "eye": [
+                  11.20415985918584,
+                  5.205472751197586,
+                  0.8931857959921075
+                ],
+                "frames": 3,
+                "camera": {
+                  "local": [
+                    9.50500289234242,
+                    -0.4545443717206199,
+                    -14.887956734773006
+                  ],
+                  "focus": 21.021896362304688,
+                  "verticalFov": 31.41727543550949,
+                  "yaw": -60.4905301296933,
+                  "pitch": 18.08366447996863
+                },
+                "bounds": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  [
+                    0.20183047333336335,
+                    0.04337899543378965,
+                    0.8958574046231569,
+                    0.7103060196115639
+                  ],
+                  null
+                ],
+                "layers": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  0,
+                  null
+                ]
+              },
+              "screenshot": "1ba39db9b822560e15fe0f11faee7bf6b68bd075bfa6a8c15e96fcf54e4677bc"
+            },
+            {
+              "state": {
+                "phase": "ready",
+                "shot": "study",
+                "pose": {
+                  "x": 0,
+                  "y": -0.384,
+                  "zoom": 0,
+                  "split": 0,
+                  "layer": 6
+                },
+                "running": false,
+                "moving": false,
+                "key": "study",
+                "geometries": 45,
+                "textures": 3,
+                "bytes": 5073660,
+                "triangles": 41112,
+                "passes": 41112,
+                "calls": 4,
+                "canvas": [
+                  688,
+                  387
+                ],
+                "software": true,
+                "eye": [
+                  5.566754146026162,
+                  2.0561724350502253,
+                  10.883118971723919
+                ],
+                "frames": 6,
+                "camera": {
+                  "local": [
+                    -0.06269294641181226,
+                    -5.227403261174893,
+                    -9.674875604635753
+                  ],
+                  "focus": 21.021896362304688,
+                  "verticalFov": 31.41727543550949,
+                  "yaw": 0.6184777879882988,
+                  "pitch": 38.2221278514211
+                },
+                "bounds": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  [
+                    0.11445687404862676,
+                    0.04337899543378981,
+                    0.8683580114019713,
+                    0.7727579783037369
+                  ],
+                  null
+                ],
+                "layers": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  0,
+                  null
+                ]
+              },
+              "screenshot": "90b1f8d2a60bb89cb1f23ea12b16eea15976be198274937f914cbd1842c33e1b"
+            },
+            {
+              "state": {
+                "phase": "ready",
+                "shot": "study",
+                "pose": {
+                  "x": 0.3200000000000003,
+                  "y": -0.256,
+                  "zoom": 0,
+                  "split": 0,
+                  "layer": -1
+                },
+                "running": false,
+                "moving": false,
+                "key": "study",
+                "geometries": 45,
+                "textures": 3,
+                "bytes": 5073660,
+                "triangles": 185264,
+                "passes": 370528,
+                "calls": 90,
+                "canvas": [
+                  688,
+                  387
+                ],
+                "software": true,
+                "eye": [
+                  22.341495105845354,
+                  0.30813495730668405,
+                  1.7345540463189217
+                ],
+                "frames": 7,
+                "camera": {
+                  "local": [
+                    19.037846187768697,
+                    -6.767562369148732,
+                    -10.644991160397211
+                  ],
+                  "focus": 21.021896362304688,
+                  "verticalFov": 31.41727543550949,
+                  "yaw": -60.4905301296933,
+                  "pitch": 18.083664479968633
+                },
+                "bounds": [
+                  [
+                    0.4211960592049862,
+                    0.7549494147026943,
+                    0.6688063855790594,
+                    0.8350532145908773
+                  ],
+                  [
+                    0.45757965921350413,
+                    0.22400502043231635,
+                    0.615173758111693,
+                    0.7717405546176914
+                  ],
+                  [
+                    0.5517710639155295,
+                    0.2937351813685687,
+                    0.611671874884463,
+                    0.7917734544924218
+                  ],
+                  [
+                    0.4572764358124641,
+                    0.15161265544576868,
+                    0.6159396990481476,
+                    0.7880002767533436
+                  ],
+                  [
+                    0.4058840113601264,
+                    0.279474795894074,
+                    0.5166257712064113,
+                    0.47650917893936506
+                  ],
+                  [
+                    0.38381493236124153,
+                    0.07156292358494559,
+                    0.6341092622339184,
+                    0.44169709585620937
+                  ],
+                  [
+                    0.37498109908938626,
+                    0.05283494538490274,
+                    0.6359278642182663,
+                    0.42968790649961935
+                  ],
+                  [
+                    0.36863265271565737,
+                    0.04337899543378998,
+                    0.6402732772682733,
+                    0.4682675715978718
+                  ]
+                ],
+                "layers": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "screenshot": "422661bcb3ad995389a4eeb0e46c9a10dd4e1325c5fa59df7ca3801ecbcfecd7"
+            },
+            {
+              "state": {
+                "phase": "ready",
+                "shot": "study",
+                "pose": {
+                  "x": 0.3200000000000003,
+                  "y": -0.256,
+                  "zoom": 0,
+                  "split": 0,
+                  "layer": 4
+                },
+                "running": false,
+                "moving": false,
+                "key": "study",
+                "geometries": 45,
+                "textures": 3,
+                "bytes": 5073660,
+                "triangles": 26824,
+                "passes": 53648,
+                "calls": 16,
+                "canvas": [
+                  688,
+                  387
+                ],
+                "software": true,
+                "eye": [
+                  7.276938539957931,
+                  4.2941042553588815,
+                  1.2629755839744048
+                ],
+                "frames": 8,
+                "camera": {
+                  "local": [
+                    5.840101960551477,
+                    -0.9280319530316379,
+                    -16.541654102228854
+                  ],
+                  "focus": 21.021896362304688,
+                  "verticalFov": 31.41727543550949,
+                  "yaw": -60.49053012969331,
+                  "pitch": 18.083664479968625
+                },
+                "bounds": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  [
+                    0.3215409303460085,
+                    0.04337899543378998,
+                    0.8393219899699877,
+                    0.6707583289067776
+                  ],
+                  null,
+                  null,
+                  null
+                ],
+                "layers": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  0,
+                  null,
+                  null,
+                  null
+                ]
+              },
+              "screenshot": "b935842acd73a5a3e0431f65210fa15b422cbe06c4318d648f0ca5c32c85c9f4"
+            }
+          ]
+        }
+      ],
+      "initial": {
+        "key": "study",
+        "uncompressed": 5907605,
+        "requests": [
+          {
+            "path": "/w11/",
+            "size": 6342,
+            "cross": false
+          },
+          {
+            "path": "/w11/script.woff",
+            "size": 10056,
+            "cross": false
+          },
+          {
+            "path": "/w11/folio.css",
+            "size": 13376,
+            "cross": false
+          },
+          {
+            "path": "/w11/seal.svg",
+            "size": 419,
+            "cross": false
+          },
+          {
+            "path": "/w11/folio.js",
+            "size": 674881,
+            "cross": false
+          },
+          {
+            "path": "/w11/rosette.svg",
+            "size": 922,
+            "cross": false
+          },
+          {
+            "path": "/w11/assets/a.webp",
+            "size": 34438,
+            "cross": false
+          },
+          {
+            "path": "/w11/assets/o.webp",
+            "size": 20208,
+            "cross": false
+          },
+          {
+            "path": "/w11/assets/f.webp",
+            "size": 36698,
+            "cross": false
+          },
+          {
+            "path": "/w11/assets/n.webp",
+            "size": 12004,
+            "cross": false
+          },
+          {
+            "path": "/w11/assets/study.webp",
+            "size": 24182,
+            "cross": false
+          },
+          {
+            "path": "/w11/seal.svg",
+            "size": 419,
+            "cross": false
+          },
+          {
+            "path": "/w11/assets/study.glb",
+            "size": 5073660,
+            "cross": false
+          }
+        ],
+        "transfer": 5911505
+      },
+      "end": {
+        "phase": "closed",
+        "shot": "study",
+        "pose": {
+          "x": 0.3200000000000003,
+          "y": -0.256,
+          "zoom": 0,
+          "split": 0,
+          "layer": 4
+        },
+        "running": false,
+        "moving": false,
+        "key": "",
+        "geometries": 0,
+        "textures": 0,
+        "bytes": 0,
+        "triangles": 0,
+        "passes": 0,
+        "calls": 0,
+        "canvas": [
+          688,
+          387
+        ],
+        "software": true,
+        "eye": [
+          7.276938539957931,
+          4.2941042553588815,
+          1.2629755839744048
+        ],
+        "frames": 0,
+        "camera": null,
+        "bounds": [],
+        "layers": []
+      }
+    }
+  ],
+  "ended": "2026-12-28T08:24:26.971Z"
+}
