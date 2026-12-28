@@ -1,0 +1,74 @@
+{
+  "analysis": [
+    192,
+    108
+  ],
+  "codec": "h264",
+  "events": {
+    "black": [],
+    "cut": [],
+    "flicker": [],
+    "motion_spike": [],
+    "near_repeat": [],
+    "possible_cut": [],
+    "repeat": []
+  },
+  "first": 1,
+  "fps": 24,
+  "frames": 216,
+  "last": 216,
+  "mean_range": [
+    101.908,
+    111.937
+  ],
+  "peaks": {
+    "delta": [
+      {
+        "frame": 54,
+        "value": 5.3531
+      },
+      {
+        "frame": 55,
+        "value": 5.3398
+      },
+      {
+        "frame": 56,
+        "value": 5.2955
+      }
+    ],
+    "flow95": [
+      {
+        "frame": 19,
+        "value": 1.6327
+      },
+      {
+        "frame": 32,
+        "value": 1.63
+      },
+      {
+        "frame": 20,
+        "value": 1.6193
+      }
+    ],
+    "residual": [
+      {
+        "frame": 55,
+        "value": 2.4304
+      },
+      {
+        "frame": 54,
+        "value": 2.4291
+      },
+      {
+        "frame": 58,
+        "value": 2.4179
+      }
+    ]
+  },
+  "sha256": "6b58b749710287acba3913d33db135745c0ae22c4cae06eed779e09ac341ea3e",
+  "size": [
+    768,
+    432
+  ],
+  "source": "build/dunhuang/inspect/S06/motion.mp4"
+}

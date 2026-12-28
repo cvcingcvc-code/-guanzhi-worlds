@@ -97,3 +97,7 @@ M1-S 的 190 个直达声与 8 层环境声由 A4 交回。A0 复核 M08 浮点�
 ## 10:02 UTC · D8-W 第四次交回
 
 A7 从 1be5b2b 的池台、乐舞工程和 W3 代码提取形变、分配视域和驻足动作，独占 web/dunhuang、INTERACTIVE.md 与 evidence/dunhuang/web/ink。A0 重新按 29 项摘要校验 paint12c 试站，池台 21,224,824 字节、乐舞 21,533,260 字节。横屏首版上下暗带压掉日轮和莲花，12b 已减薄。12c 竖屏可同时辨认屋顶前的白鹤和圆毯上的舞者。A0 查看[竖屏](../../evidence/dunhuang/web/ink/portrait-pond-12c.png)、[乐舞](../../evidence/dunhuang/web/ink/score-revel.png)与[测试记录](INTERACTIVE.md)。接收四景的代码与原始浏览器测量。独占计时、另三景、成站验收和包回读待做。
+
+## 2026-12-28 10:11 UTC · 应用户要求终止
+
+A0 已停 R11，A1 D9-E 仅交回未复验的检查脚本，A4 D5-I2 仅交回未运行的勾线试验源码。A7 已停 P05，W4 性能实测保留，W5 源码与两版未验几何另存。三个子任务均确认结束。[恢复入口](PROJECT_STATE.md)列明已验证范围。

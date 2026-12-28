@@ -1,5 +1,17 @@
 # 第三卷 · 千年敦煌 · 一梦飞天
 
+## 已按用户要求停止 · 2026-12-28 10:11 UTC
+
+本节覆盖下方历史进度。A0 已停止渲染，A1、A4、A7 均已交还，未设自动运行。[暂停清单](../../coordination/production.json)保留工作，待用户重新启动。本地 Orca 未接入。本次基准为 `97ccac3`。下一次先按 [DUNHUANG-START](../../DUNHUANG-START.md)核对身份、远端、现有成果和实际进程，用 `python coordination/relay.py check --phase resume` 检查新任务。先恢复暂停项的占用，再领新单，防止重复。
+
+**已保存**　[七个可编辑画中工程](../../showcase/dunhuang/projects/README.md)、[12.67 秒有声试剪](../../showcase/dunhuang/film/sketch.mp4)、[62 秒声音](SCORE.md)、四景交互阶段及[月灯恢复测试](RESTORE_TEST.md)。用户要的是进入敦煌壁画，山水、人物和楼阁保留矿彩与勾线。画外研究单列。完整 62 秒影片、高清套图、交互终版、制作短片与三卷作品集未完成。未获用户成片验收。
+
+**下次从白鹿第 13 帧接续**　原生 R11 已有 23 帧，含 1–12、56、86–93、108、216，余 193 帧。第 12 帧写入回执后终止。实拍分辨率 1920×1080。原云端 `build/dunhuang/dailies/R11-Master` 若在，先查 23 组 SHA-256，确认无锁后用[原参数](RENDER_QUEUE.md)和 `--frames 1:216` 续拍，已核验帧会跳过。若只有 Git，先恢复[无损存档](RECOVERY.md#本次停机存档)。静帧可看[白鹿第 108 帧](../../evidence/dunhuang/dailies/R11-pause/river-0108.png)。
+
+**尚未验收**　剪辑 `scripts/dunhuang_edit.py` 和 `scenes/dunhuang/cut.json` 已过七项基础测试，只有 R11 的 86–93 帧试编码成功。[八帧](../../evidence/dunhuang/checkpoint/R11-Sync02/picture.mp4)仅核格式，独立画音核验 `scripts/dunhuang_mastercheck.py` 中断。`scripts/dunhuang_cinema.py` 尚未跑。飞天着色实验 `scenes/dunhuang/flight_ink/` 仅草稿，未拍，仍使用 F19。Web W4 保持在工作树；W5 见[单独快照](../../evidence/dunhuang/checkpoint/W5.json)。后续完整七镜前先看[测时记录](INTERACTIVE.md)，纯软件三维行进不足 1 fps。
+
+---
+
 **现行主线 · 观众身处壁画**　用户于 08:37 UTC 明确采用画中人物、楼阁与山水共同活动的方向，并保留矿彩与勾线。见[创作方向](ART_DIRECTION.md)、[当前分工](AGENT_TASKS.md)、[云端任务占用](../../coordination/production.json)。以下按时间记录试拍。早期建筑与外景研究独立留存。
 
 2026-12-28 07:26 UTC。Codex Cloud 首次接管，空工作区内检出指定分支，起点和远端同为 `e3d4134`。初始工作树干净，第三卷此前只有任务书。未发现已开渲染或遗留子任务，起点的 push、workflow_dispatch、pull_request 三类运行查询均空。已读根入口与 V4 分支规则。根进度留给旧作。

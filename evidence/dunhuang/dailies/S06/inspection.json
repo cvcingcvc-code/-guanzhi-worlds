@@ -1,0 +1,80 @@
+{
+  "bounces": 2,
+  "cost_s": [
+    21.134,
+    37.2085,
+    74.136
+  ],
+  "first": 1,
+  "fps": 24,
+  "frames": 216,
+  "largest_changes": [
+    {
+      "change": 4.74523,
+      "frame": 54,
+      "luma": 111.766,
+      "p01": 33.95,
+      "p99": 201.845
+    },
+    {
+      "change": 4.7325,
+      "frame": 53,
+      "luma": 111.636,
+      "p01": 33.863,
+      "p99": 202.189
+    },
+    {
+      "change": 4.72729,
+      "frame": 56,
+      "luma": 112.015,
+      "p01": 32.977,
+      "p99": 201.845
+    },
+    {
+      "change": 4.71956,
+      "frame": 55,
+      "luma": 111.893,
+      "p01": 33.439,
+      "p99": 201.917
+    },
+    {
+      "change": 4.70653,
+      "frame": 51,
+      "luma": 111.361,
+      "p01": 34.04,
+      "p99": 202.477
+    },
+    {
+      "change": 4.69252,
+      "frame": 52,
+      "luma": 111.505,
+      "p01": 33.866,
+      "p99": 202.197
+    }
+  ],
+  "largest_step_m": 0.026653,
+  "last": 216,
+  "master": "e9d51cef7720f108a122556560739ca9a0c424260d69df82b0eeb8e89ac7dcd8",
+  "mean_luma_bounds": [
+    103.807,
+    113.681
+  ],
+  "peak_mib": 2162.6,
+  "render_s": 8345.233,
+  "samples": 6,
+  "seconds": 9.0,
+  "shot": "dunes",
+  "size": [
+    1920,
+    1080
+  ],
+  "unique": 216,
+  "video": {
+    "avg_frame_rate": "24/1",
+    "codec_name": "h264",
+    "height": 432,
+    "nb_read_frames": "216",
+    "sha256": "6b58b749710287acba3913d33db135745c0ae22c4cae06eed779e09ac341ea3e",
+    "width": 768
+  }
+}

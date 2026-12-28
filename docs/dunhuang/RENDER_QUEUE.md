@@ -249,3 +249,19 @@ python scripts/dunhuang_motioncheck.py N04-01 build/dunhuang/inspect/N04/motion.
 ```
 
 同名检查目录已经存在时直接读取记录，不覆盖。独立复核时只改检查目录和诊断名称。
+
+## D6-M1 · 原生段的工作方式
+
+基准 `97ccac3`，画中七景以[复开的最终资产](RESTORE_TEST.md)为输入。每镜先在同一目录拍首中尾和动作关键点，选定设置后拍短连续段。人工查看通过才补齐全段，已入账帧由拍摄入口复核后跳过。单一 1920×1080 任务，24 fps，固定 4 线程 CPU、种子 407、保留未加题字的 RGB。先试以自发矿彩和勾边为主的镜头 12 采样、0 或 1 次反弹，关闭去噪。飞天保留原光照，需要单测反弹及降噪。每镜重新估算用时、峰值内存和盘占用。试验改参另建目录，旧帧不混入。
+
+```sh
+python scripts/dunhuang.py river build/dunhuang/dailies/R11-Master --blend showcase/dunhuang/projects/river.blend --frames 1,108,216,56 --width 1920 --samples 12 --bounces 0 --film
+```
+
+只有首组通过才以相同设置换 `--frames 86:93`，再按实际记录决定 `--frames 1:216`。具体留用设置与进度以后文与回执为准。
+
+## 10:11 UTC · 已停机
+
+S06 画外镜头 216 帧已全部关闭，原生 1920×1080，累计 8,345.233 秒，峰值 2,162.6 MiB。[抽帧](../../evidence/dunhuang/dailies/S06/selected.jpg)及[九秒预览](../../evidence/dunhuang/dailies/S06/motion.mp4)均可查。A0 查看 16 处及 19、54、55、58 帧，驼队越过日轮，亮沙脊随摄影机移出。解码未报错帧。仅为画外资料。
+
+R11 首中尾与第 56 帧分别 8.428、7.383、8.224、8.342 秒。86–93 抬头时耳朵与柳叶局部相叠，瀑布石阶折角较硬，水面细线需要关注编码。肩和下颌移动连续、蹄位未滑。沿用 12 采样，已在同一目录补到 12 帧后按用户要求停，合计 23 帧。 [断点](RECOVERY.md#本次停机存档) 。未启动别的正式镜头。

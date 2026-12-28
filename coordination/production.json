@@ -1,17 +1,7 @@
 {
   "schema": 1,
-  "active": [
-    {
-      "id": "D8-W",
-      "owner": "A7",
-      "targets": [
-        "web"
-      ],
-      "kinds": [
-        "test"
-      ],
-      "record": "docs/dunhuang/AGENT_TASKS.md"
-    },
+  "active": [],
+  "completed": [
     {
       "id": "D6-S06",
       "owner": "A0",
@@ -21,23 +11,36 @@
       "kinds": [
         "render"
       ],
-      "record": "docs/dunhuang/RENDER_QUEUE.md"
+      "record": "docs/dunhuang/RENDER_QUEUE.md",
+      "state": "verified",
+      "scope": "216 native HD frames preserved outside the mural timeline, with 768px motion proof"
     },
     {
-      "id": "M1-E",
-      "owner": "A0+A4",
+      "id": "D9-M",
+      "owner": "A1",
       "targets": [
-        "film",
-        "making"
+        "dusk"
       ],
       "kinds": [
-        "edit"
+        "review"
       ],
-      "scope": "A0 edit and original score with M1-S synchronised foley by A4",
-      "record": "docs/dunhuang/AGENT_TASKS.md"
-    }
-  ],
-  "completed": [
+      "scope": "Clean restore and reproducibility of the light and lotus pose",
+      "state": "verified",
+      "record": "docs/dunhuang/RESTORE_TEST.md"
+    },
+    {
+      "id": "D9-H",
+      "owner": "A4",
+      "targets": [
+        "film"
+      ],
+      "kinds": [
+        "review"
+      ],
+      "scope": "Independent sound review and event timing",
+      "state": "verified",
+      "record": "docs/dunhuang/SCORE.md"
+    },
     {
       "id": "D9-C",
       "owner": "A1",
@@ -228,5 +231,50 @@
       "state": "study"
     }
   ],
-  "direction": "Enter the painted world. Retain the earlier architecture and cave studies separately."
+  "direction": "Enter the painted world. Retain the earlier architecture and cave studies separately.",
+  "paused": [
+    {
+      "id": "D8-W",
+      "owner": "A7",
+      "targets": [
+        "web"
+      ],
+      "kinds": [
+        "test"
+      ],
+      "record": "docs/dunhuang/AGENT_TASKS.md"
+    },
+    {
+      "id": "M1-E",
+      "owner": "A0+A4",
+      "targets": [
+        "film",
+        "making"
+      ],
+      "kinds": [
+        "edit"
+      ],
+      "scope": "A0 edit and original score with M1-S synchronised foley by A4",
+      "record": "docs/dunhuang/AGENT_TASKS.md"
+    },
+    {
+      "id": "D6-M1",
+      "owner": "A0",
+      "targets": [
+        "river",
+        "bloom",
+        "pond",
+        "procession",
+        "revel",
+        "flight",
+        "dusk"
+      ],
+      "kinds": [
+        "render"
+      ],
+      "scope": "Native Cycles film, contact checks and selected stills, one HD job at a time",
+      "record": "docs/dunhuang/RENDER_QUEUE.md"
+    }
+  ],
+  "pause_reason": "User requested project stop and repository sync on 2026-12-28. Review paused work before resuming. No worker is running."
 }
