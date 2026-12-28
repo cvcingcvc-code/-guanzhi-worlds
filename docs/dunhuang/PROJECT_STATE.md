@@ -18,3 +18,7 @@ build/dh-env/bin/python scripts/dunhuang.py probe build/dunhuang/check00b --widt
 ## 07:33 UTC 更新
 
 已核对远端 D00 `0000fc8` 和 D01 `a426479`。D01 三景和 D02–05 崖壁、楼层五轮均已打开实看。保留 D04 的侵蚀分布和 D05 的上密下疏。D04 已拍[两秒连续段](../../evidence/dunhuang/D04/track/rail.mp4)。[实图](VISUAL_REVIEW.md) · [命令](RENDER_QUEUE.md) · [恢复](RECOVERY.md) · [版本](CHANGELOG.md)。A0 继续单间近远试装。A1 沙漠、A4 人物、A7 展示正在各自工作区制作。
+
+## 07:50 UTC 更新
+
+已核对 D05 `7054f24`。新增[协作入口](../../coordination/README.md)和[在制登记](../../coordination/production.json)。开工、收工和恢复使用 `python coordination/relay.py check --phase start`、`end` 或 `resume`，先看队列再继续本卷任务。现有 A1、A4、A7 延续原分工。A0 已看 S06 驼队及 N04 回夜试帧、F11 离壁与 W04 窄屏拆解。S06 原生 1080p 试段在 `build/dunhuang/dailies/S06-balanced` 制作，先核对帧回执与活动进程。D06b 木构已出三机位，后续修正取景与材质。

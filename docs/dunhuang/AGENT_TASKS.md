@@ -26,3 +26,7 @@
 ### 指定命令复测
 
 07:26:59 在目标检出按追加指令依次执行 `orca status --json` 和 `orca skills get orchestration --full`。两次均为 `orca: command not found`，退出码 127。仓库未包含该程序，当前接口也没有 Orca 适配器。没有取得该版本的官方调度指南，未创建或冒称 Orca Worker，Orca 唤醒未验证。未安装不明同名包。继续使用上述已实测的原生代理。A0 是唯一调度入口。
+
+### 本地 Orca 预接入
+
+07:38 收到新增协作要求。A0 保留原生 A1、A4、A7，不新建同工单。07:45 三者均在执行。云端加入[收件与回传](../../coordination/README.md)，[离线验证](../../coordination/VERIFICATION.md)和实际空队列巡检已分开记录。远端只接受获授权协调者新增的惯例 JSON。每轮起止、提交前后和恢复时核对远端。A0 独占 `coordination/` 中除收件箱外的状态与代码。

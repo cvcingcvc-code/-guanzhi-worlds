@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "active": [
+    {
+      "id": "D3-S",
+      "owner": "A1+A2",
+      "targets": [
+        "dunes",
+        "oasis",
+        "night"
+      ],
+      "kinds": [
+        "model"
+      ],
+      "record": "docs/dunhuang/LANDSCAPE.md"
+    },
+    {
+      "id": "D3-B",
+      "owner": "A0",
+      "targets": [
+        "cliff",
+        "eaves",
+        "joinery",
+        "shrine",
+        "lotus"
+      ],
+      "kinds": [
+        "model"
+      ],
+      "record": "docs/dunhuang/VISUAL_REVIEW.md"
+    },
+    {
+      "id": "D5-F",
+      "owner": "A4",
+      "targets": [
+        "flight"
+      ],
+      "kinds": [
+        "model"
+      ],
+      "record": "docs/dunhuang/FLIGHT.md"
+    },
+    {
+      "id": "D8-W",
+      "owner": "A7",
+      "targets": [
+        "web"
+      ],
+      "kinds": [
+        "test"
+      ],
+      "record": "docs/dunhuang/AGENT_TASKS.md"
+    },
+    {
+      "id": "D6-S06",
+      "owner": "A0",
+      "targets": [
+        "dunes"
+      ],
+      "kinds": [
+        "render"
+      ],
+      "record": "docs/dunhuang/RENDER_QUEUE.md"
+    }
+  ]
+}

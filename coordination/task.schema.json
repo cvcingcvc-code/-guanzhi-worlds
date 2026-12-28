@@ -1,0 +1,305 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "千年敦煌 · 协作任务 v1",
+  "description": "仅做结构预检。动态范围、来源、父提交、依赖顺序和任务冲突由 A0 在云端验证。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "coordinator",
+    "base",
+    "kind",
+    "target",
+    "goal",
+    "frames",
+    "depends_on"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "coordinator": {
+      "const": "cvcingcvc-code"
+    },
+    "base": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "kind": {
+      "type": "string"
+    },
+    "target": {
+      "type": "string"
+    },
+    "goal": {
+      "type": "string"
+    },
+    "frames": {
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "depends_on": {
+      "type": "array",
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/id"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^DH-[0-9]{6}$",
+      "not": {
+        "const": "DH-000000"
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "kind": {
+          "const": "model"
+        },
+        "target": {
+          "enum": [
+            "dunes",
+            "oasis",
+            "cliff",
+            "eaves",
+            "shrine",
+            "lotus",
+            "flight",
+            "night",
+            "joinery"
+          ]
+        },
+        "goal": {
+          "enum": [
+            "geometry",
+            "materials",
+            "lighting",
+            "camera"
+          ]
+        },
+        "frames": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "kind": {
+          "const": "model"
+        },
+        "target": {
+          "enum": [
+            "dunes",
+            "flight"
+          ]
+        },
+        "goal": {
+          "enum": [
+            "rig"
+          ]
+        },
+        "frames": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "kind": {
+          "const": "render"
+        },
+        "target": {
+          "enum": [
+            "dunes",
+            "oasis",
+            "cliff",
+            "eaves",
+            "shrine",
+            "lotus",
+            "flight",
+            "night",
+            "joinery"
+          ]
+        },
+        "goal": {
+          "enum": [
+            "preview",
+            "still",
+            "uhd",
+            "sequence"
+          ]
+        },
+        "frames": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 288
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      }
+    },
+    {
+      "properties": {
+        "kind": {
+          "const": "review"
+        },
+        "target": {
+          "enum": [
+            "dunes",
+            "oasis",
+            "cliff",
+            "eaves",
+            "shrine",
+            "lotus",
+            "flight",
+            "night",
+            "joinery"
+          ]
+        },
+        "goal": {
+          "enum": [
+            "composition",
+            "movement",
+            "contact",
+            "lighting"
+          ]
+        },
+        "frames": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "kind": {
+          "const": "test"
+        },
+        "target": {
+          "enum": [
+            "web"
+          ]
+        },
+        "goal": {
+          "enum": [
+            "desktop",
+            "touch",
+            "retry",
+            "release",
+            "legacy"
+          ]
+        },
+        "frames": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "kind": {
+          "const": "verify"
+        },
+        "target": {
+          "enum": [
+            "dunes",
+            "oasis",
+            "cliff",
+            "eaves",
+            "shrine",
+            "lotus",
+            "flight",
+            "night",
+            "joinery"
+          ]
+        },
+        "goal": {
+          "enum": [
+            "reopen",
+            "rebuild"
+          ]
+        },
+        "frames": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "kind": {
+          "const": "verify"
+        },
+        "target": {
+          "enum": [
+            "film",
+            "making"
+          ]
+        },
+        "goal": {
+          "enum": [
+            "decode"
+          ]
+        },
+        "frames": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "kind": {
+          "const": "verify"
+        },
+        "target": {
+          "enum": [
+            "delivery"
+          ]
+        },
+        "goal": {
+          "enum": [
+            "manifest"
+          ]
+        },
+        "frames": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "kind": {
+          "const": "edit"
+        },
+        "target": {
+          "enum": [
+            "film",
+            "making"
+          ]
+        },
+        "goal": {
+          "enum": [
+            "timing",
+            "titles",
+            "sound"
+          ]
+        },
+        "frames": {
+          "type": "null"
+        }
+      }
+    }
+  ]
+}
