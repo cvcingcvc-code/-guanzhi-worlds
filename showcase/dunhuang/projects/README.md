@@ -1,0 +1,16 @@
+# 第三卷可编辑工程
+
+以 Codex Cloud 中的 Blender 4.5.17 LTS 复开。工程已压缩，贴图打包入 .blend。以各镜头的相机和独立坐标系剪接。只在[授权制作环境](../../../docs/dunhuang/RECOVERY.md)编辑和渲染。不要启用文件内脚本。原始整段 PNG 保留在云端生产目录。
+
+| 版本 | 内容 | 复开与抽样 | 动作检查 |
+| --- | --- | --- | --- |
+| [S06 · dunes](dunes.blend) | 1–216 帧，双峰驼、牵绳、迎风旗、沙纹、近地风沙 | [摘要与相机](../../../evidence/dunhuang/projects/dunes.json) | [触地](../../../evidence/dunhuang/projects/dunes-contact.json) |
+| [N04 · night](night.blend) | 1–216 帧，形态键填平蹄印、夜色与月牙 | [摘要与相机](../../../evidence/dunhuang/projects/night.json) | [回填](../../../evidence/dunhuang/projects/night-contact.json) |
+
+```sh
+python scripts/dunhuang_audit.py dunes night
+python -m scenes.dunhuang.landscape.check showcase/dunhuang/projects/dunes.blend
+python -m scenes.dunhuang.landscape.check showcase/dunhuang/projects/night.blend
+```
+
+[源码与逐版选择](../../../docs/dunhuang/LANDSCAPE.md) · [渲染与已拍段](../../../docs/dunhuang/RENDER_QUEUE.md)。工程里的出图预设供编辑。正式影片采用拍摄记录中的参数和每镜的 run.json。

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Build, reopen and film a self-contained Dunhuang shot with bpy 4.5.17."""
 import argparse
+from contextlib import ExitStack
+import fcntl
 from pathlib import Path
 import hashlib
 import json
@@ -8,6 +10,7 @@ import os
 import resource
 import sys
 import time
+import tempfile
 
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 os.environ.setdefault("OMP_NUM_THREADS", "4")
@@ -17,6 +20,7 @@ sys.path.insert(0, str(ROOT))
 import bpy
 from PIL import Image
 from scenes.dunhuang import stage
+from coordination.relay import guard
 
 
 def sha(path):
@@ -107,19 +111,39 @@ def frames(arg, sc):
     return list(dict.fromkeys(requested))
 
 
+def commit_log(path, data):
+    """Replacing one small manifest avoids partial JSON records after interruption."""
+    with tempfile.NamedTemporaryFile('w', dir=path.parent, delete=False) as tmp:
+        tmp.write(data)
+        tmp.flush()
+        os.fsync(tmp.fileno())
+    os.replace(tmp.name, path)
+
+
+def exclusive(stack, path):
+    fp = stack.enter_context(path.open("a+"))
+    try:
+        fcntl.flock(fp, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError as error:
+        raise RuntimeError(f"Render already active: {path}") from error
+
+
 def output(directory, sc, seq, meta):
     receipt = directory/'run.json'
     if receipt.exists():
         if json.loads(receipt.read_text()) != meta:
             raise ValueError("Use a new output directory for changed settings")
     else:
-        receipt.write_text(json.dumps(meta, indent=2, ensure_ascii=False)+'\n')
+        commit_log(receipt, json.dumps(meta, indent=2, ensure_ascii=False)+'\n')
     log = directory/'frames.jsonl'
     old = {}
     if log.exists():
         for row in log.read_text().splitlines():
             rec = json.loads(row)
-            old[rec['frame']] = rec
+            n = rec['frame']
+            if n in old or rec['file'] != f'{meta["shot"]}-{n:04d}.png':
+                raise ValueError("Frame records inconsistent")
+            old[n] = rec
     for f in seq:
         dest = directory/f'{meta["shot"]}-{f:04d}.png'
         if f in old:
@@ -132,6 +156,8 @@ def output(directory, sc, seq, meta):
         sc.frame_set(f)
         started = time.monotonic()
         tmp = directory/f'.{dest.stem}.working.png'
+        if tmp.exists():
+            raise FileExistsError(f'Preserve and inspect interrupted frame {tmp}')
         sc.render.filepath = str(tmp.resolve())
         bpy.ops.render.render(write_still=True)
         with Image.open(tmp) as im:
@@ -144,8 +170,8 @@ def output(directory, sc, seq, meta):
                    peak_mib=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024, 1),
                    camera=cam.name, eye=list(cam.location), euler=list(cam.rotation_euler),
                    focus=cam.data.dof.focus_distance, lens=cam.data.lens)
-        with log.open('a') as out:
-            print(json.dumps(row, ensure_ascii=False), file=out, flush=True)
+        old[f] = row
+        commit_log(log, ''.join(json.dumps(x, ensure_ascii=False)+'\n' for x in old.values()))
         print(f'{dest} · {row["seconds"]} s · peak {row["peak_mib"]} MiB', flush=True)
 
 
@@ -165,12 +191,30 @@ def main():
     ap.add_argument('--film', action='store_true',
                     help='Balanced CPU denoising and fast prefilter for motion')
     args = ap.parse_args()
+    guard()
+    # Keep both project and frame outputs in this checkout's private build tree.
+    if (not args.out.resolve().is_relative_to(ROOT/"build/dunhuang")
+            or Path(args.shot).name!=args.shot or args.shot in ('.','..')):
+        ap.error("Use a Dunhuang shot and a build/dunhuang/ output directory")
+    if args.blend and not any(args.blend.resolve().is_relative_to(base) for base in (
+            ROOT/'build/dunhuang', ROOT/'showcase/dunhuang/projects')):
+        ap.error("Use a project from the current Dunhuang workspace")
     if bpy.app.version != (4, 5, 17):
         ap.error("Use the project's bpy 4.5.17 environment")
     if args.width < 16 or args.width % 16 or min(args.threads, args.samples)<1:
         ap.error('Use a positive multiple of 16 and positive thread/sample counts')
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
+    with ExitStack() as stack:
+        exclusive(stack, out/'.render.lock')
+        if args.width>=1920:
+            lock_dir=ROOT/'build/dunhuang'
+            lock_dir.mkdir(parents=True, exist_ok=True)
+            exclusive(stack, lock_dir/'.cycles.lock')
+        shoot(args, out)
+
+
+def shoot(args, out):
     start = time.monotonic()
     path = args.blend
     if args.save:

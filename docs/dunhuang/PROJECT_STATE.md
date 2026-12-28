@@ -22,3 +22,7 @@ build/dh-env/bin/python scripts/dunhuang.py probe build/dunhuang/check00b --widt
 ## 07:50 UTC 更新
 
 已核对 D05 `7054f24`。新增[协作入口](../../coordination/README.md)和[在制登记](../../coordination/production.json)。开工、收工和恢复使用 `python coordination/relay.py check --phase start`、`end` 或 `resume`，先看队列再继续本卷任务。现有 A1、A4、A7 延续原分工。A0 已看 S06 驼队及 N04 回夜试帧、F11 离壁与 W04 窄屏拆解。S06 原生 1080p 试段在 `build/dunhuang/dailies/S06-balanced` 制作，先核对帧回执与活动进程。D06b 木构已出三机位，后续修正取景与材质。
+
+## 07:55 UTC 更新
+
+远端 `24988d7` 协作协议和 `33d9f5f` 单间、日夜沙丘已核对。A0 独立复开[两份全长可编辑工程](../../showcase/dunhuang/projects/README.md)，查外链、活动相机、动作和触地。归夜确认两处高差恢复 20.75 / 20.84 mm。日沙已进正式段，在同一目录查回执续跑。A1 继续月牙泉，A4 近手和披帛，A7 场景切换与加载。A0 继续 D07 单间复拍和整楼。

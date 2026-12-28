@@ -6,8 +6,8 @@ import json
 import os
 
 from PIL import Image
-import protocol as p
 import relay as r
+from coordination import protocol as p
 
 A="DH-000001"
 B="DH-000002"

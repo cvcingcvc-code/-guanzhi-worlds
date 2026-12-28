@@ -15,12 +15,14 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 
-from protocol import (BRANCH, ERRORS, MAX_BYTES, OWNER, REF, REPO, SHA, Refused,
-                      admit, candidates, canonical, decode, digest, hold, key, parse, receipt, require,
-                      signed, task_id, transition)
-
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
+if not __package__:
+    sys.path.insert(0,str(ROOT))
+from coordination.protocol import (BRANCH, ERRORS, MAX_BYTES, OWNER, REF, REPO, SHA, Refused,
+                                   admit, candidates, canonical, decode, digest, hold, key, parse,
+                                   receipt, require, signed, task_id, transition)
+
 TRACK = 'refs/remotes/origin/'+BRANCH
 CACHE = ROOT/'build/dunhuang/coordination'
 REMOTE = 'https://github.com/'+REPO
