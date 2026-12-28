@@ -26,8 +26,8 @@ def outdoor(sc, group, *, macro=False):
     sep = place(nt,'SeparateXYZ',-1200,180)
     link(incoming,sep.inputs[0])
     z = arithmetic(nt,'MULTIPLY',sep.outputs['Z'],-1.,-950,210)
-    colour = curve(nt,z,[(0,(1.96,1.35,.814)),(.231,(1.12,1.31,1.51)),
-                         (.489,(.34,.733,1.25)),(.773,(.092,.361,.789)),
+    colour = curve(nt,z,[(0,(1.71,1.242,.818)),(.231,(.52,.773,.971)),
+                         (.489,(.088,.285,.586)),(.773,(.058,.204,.507)),
                          (.99,(.086,.204,.458))],-660,290,'逆光色带')
     v = place(nt,'VectorMath',-1180,-208)
     v.operation = 'MULTIPLY'
@@ -39,7 +39,7 @@ def outdoor(sc, group, *, macro=False):
     cloud = place(nt,'MixRGB',-178,197,'向东吹开的云')
     link(cover,cloud.inputs[0])
     link(colour,cloud.inputs[1])
-    cloud.inputs[2].default_value = (1.96,1.606,1.392,1.)
+    cloud.inputs[2].default_value = (1.23,1.184,1.047,1.)
     rays = place(nt,'LightPath',-140,-187)
     mix = place(nt,'MixRGB',105,156)
     link(rays.outputs['Is Camera Ray'],mix.inputs[0])
@@ -49,7 +49,7 @@ def outdoor(sc, group, *, macro=False):
     bg.location = (372,126)
     nt.nodes['World Output'].location=(625,126)
     link(mix.outputs[0],bg.inputs[0])
-    key = sun(group,(-6.,-2.94,3.76),5.55,1.21,(1.,.753,.47))
+    key = sun(group,(-6.,-4.77,3.76),5.71,1.21,(1.,.753,.47))
     key.name='东面 · 斜阳'
     if macro:
         lamp(group,'照壁 · 反光',(-13.7,-14.4,3.58),(1.,.697,.442),316,6.,
@@ -76,4 +76,6 @@ def dust(mat, near=26., amount=.0035, tone=(.825,.605,.417)):
     link(emission.outputs[0],mix.inputs[2])
     output.location=(1028,80)
     link(mix.outputs[0],output.inputs[0])
+    # The camera-only airlight must not turn every cliff triangle into a mesh light.
+    mat.cycles.emission_sampling='NONE'
     return mat

@@ -1,6 +1,5 @@
 """Timber terraces against the escarpment, from the courtyard and from the eave."""
 from math import sin, cos, pi
-from random import Random
 
 from . import cliffside, spire, sunwash, chime
 from .stage import Mesh, V, camera, group, track
@@ -22,22 +21,7 @@ def retaining(k, t, i, m):
     k.block((0,(front+back+.36)/2,(low+top)/2),
             (2*x+.41,back-front-.36,top-low),core)
     for side in (-1,1):
-        if i<7:
-            extent = 15.443+(.165 if i==2 else 0.)
-            near = x+.23
-            far = near+max(.612,extent-near)
-            y0 = y+.39+.061*i
-            height = top+.54
-            # The ochre shoulder recedes toward the cliff, in interrupted courses.
-            edge = .87 if i not in (0,6) else .282
-            k.strip([[(side*u,v,z) for u,v in ((near,a),(b,a+.424),(b+.224,back),(near,back))]
-                     for z,b,a in ((low,far+.34,y0),(low+.27,far+.31,y0+.021),
-                                   (height-.19,far-edge,y0+.482),(height,far-edge-.138,y0+.633))],
-                    m['cheek'],True)
-            k.block((side*(near+far-edge)/2,(y0+back+.711)/2,height-.085),
-                    (far-edge-near+.171,back-y0-.711,.165),m['cheek'])
-            k.block((side*(near-.076),y0+.11,(sill+top)/2),(.321,.276,top-sill),m['plinth'])
-        else:
+        if i>=7:
             # Lattice return on the exposed side of the crown.
             for j in range(13):
                 v = y+(back-y)*(j+.5)/13
@@ -49,8 +33,47 @@ def retaining(k, t, i, m):
         k.block((0,y-.419,sill-.227), (2*x+.694,.137,.117),m['red'])
 
 
+def abutments(g,m):
+    """Continuous battered sidewalls with an inset edge at each change of column line."""
+    k=Mesh()
+    for side in (-1,1):
+        rows=[]
+        returns=[]
+        for i,t in enumerate(STACK[:7]):
+            prev=STACK[max(0,i-1)]
+            low=prev.eave+.273 if i else -.19
+            top=t.eave+.273
+            n=max(6,round((top-low)/.292))
+            for j in range(1 if i else 0,n+1):
+                z=low+(top-low)*j/n
+                join=min(1.,(z-low)/max(.38,t.sill-low))
+                inside=t.half+.119+(1-join)*(prev.half-t.half)
+                outside=16.36-.067*z-.0079*max(0.,z-26.)**2+.074*sin(.486*z)
+                edge=t.line+.612+(1-join)*(prev.line-t.line)
+                edge+=.029*sin(z*1.262+side)+.021*sin(z*7.6)
+                rim=-11.04+.211*z+.034*sin(z*2.04+side)
+                def knot(u):
+                    x=inside+(outside-inside)*u
+                    y=edge+(rim-edge)*u+.17*sin(pi*u)+.015*sin(7*u+z)
+                    return (side*x,y,z)
+                front=[knot(l/8) for l in range(9)]
+                rows.append(front if side>0 else front[::-1])
+                returns.append([(side*inside,edge,z),(side*inside,edge+2.73,z)])
+                edge_pt=front[-1]
+                row=[edge_pt]+[(side*(outside+.099*sin(l*.84)+.05*sin(z*.44)),
+                               rim+l*(7.85-rim)/8,z) for l in range(1,9)]
+                if len(rows)>1:
+                    k.strip([last,row],m['cheek'],smooth=True)
+                last=row
+        k.strip(rows,m['cheek'],smooth=True)
+        k.strip(returns,m['cheek'])
+        k.strip([rows[-1],[(x,7.85,z) for x,y,z in rows[-1]]],m['plinth'])
+    k.finish('夯土 · 连续收分的双耳墙',g)
+
+
 def tower(sc, m, *, near=False, preview=False):
     root=group('九重 · 窟前耳墙')
+    abutments(root,m)
     body=Mesh()
     hooks=[]
     for i,t in enumerate(STACK):
@@ -88,7 +111,7 @@ def setting(sc, *, macro, preview):
     m['cheek']=grains('覆土 · 耳墙','c19468',detail=int(not preview),rough=.9)
     if not macro:
         for mat in set(m.values()):
-            sunwash.dust(mat,near=37.,amount=.00226)
+            sunwash.dust(mat,near=56.,amount=.00148,tone=(.655,.526,.423))
     g=group('窟前 · 石坡与庭树')
     if macro:
         k=Mesh()

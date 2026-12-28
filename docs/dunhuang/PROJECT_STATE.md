@@ -30,3 +30,7 @@ build/dh-env/bin/python scripts/dunhuang.py probe build/dunhuang/check00b --widt
 ## 08:09 UTC 更新
 
 已从远端复核 `f5f2962` 的 S06 先导证据、`f2b262c` 的 O09 完整工程及 `d33cf13` 的 D08 复验入口。D09 托座验证通过。A1 完成外景和 D9-R1 独立审查。A4 在 F18 对 288 帧运动复核，A7 测 WebGL 拆解。A0 已启动 D10 整景三帧，S06 正式段保持单实例。未收到协调单。试验与正式拍摄目录、参数均随轮次写入[拍摄记录](RENDER_QUEUE.md)。
+
+## 08:23 UTC 更新
+
+已核对远端 `e2299d2`，四份[已归档工程的实收字节](../../evidence/dunhuang/projects/remote.jsonl)吻合。D12–13 整楼已看，处理首帧远端岩坡。S06 已有 52 帧回执，包含选出的先导帧，单实例继续。A0 另开 E01 檐下低采样近拍，绘制原创三兔藻井。A1 做龛内七身，A4 复验 F19 动态试段，A7 轻量化核对。GitHub 开收工核查暂无外部请求。

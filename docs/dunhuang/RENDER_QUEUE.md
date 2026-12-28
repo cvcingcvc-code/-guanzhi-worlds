@@ -82,3 +82,14 @@ B · 千窟，28 mm，固定首、中、尾构图比较。108、1、216 帧实�
 ### D11 与 J10
 
 D11 沿用 D10 命令、帧号、镜位与光线，另用 D11 输出目录。108、1、216 帧实测 90.265、75.104、46.283 秒，最高 990.2 MiB。[拍摄记录](../../evidence/dunhuang/D11/)。本轮中段有其他小样与测试同时执行。J10 是 D09 明间同位复拍，800 × 450、5 样、2 反弹、1 线程，50.760 秒，峰值 825.7 MiB。另从随卷 .blend 独立复验八层与瓦壳。
+
+### D12–13
+
+相同的 B · 千窟，28 mm。D12 第 108 和 216 帧 41.165 / 43.758 秒，最高 778.9 MiB。D13 第 108、1、216 帧 38.649 / 32.189 / 56.019 秒，峰值 921.4 MiB。均已看。单线程小样，低优先级和正式日沙同机。换光前后耗时还受并发影响。
+
+```sh
+python scripts/dunhuang.py cliff build/dunhuang/D12/cliff --save --preview --width 640 --samples 4 --bounces 2 --threads 1 --frames 108,216
+python scripts/dunhuang.py cliff build/dunhuang/D13/cliff --save --width 640 --samples 4 --bounces 2 --threads 1 --frames 108,1,216
+```
+
+[D12 回执](../../evidence/dunhuang/D12/frames.jsonl) · [D13 回执](../../evidence/dunhuang/D13/frames.jsonl) · [D13 工程摘要](../../evidence/dunhuang/D13/run.json)
