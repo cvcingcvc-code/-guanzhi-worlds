@@ -16,3 +16,17 @@ done
 ```
 
 灰模使用 Cycles CPU 四线程，种子 407，AgX Medium High Contrast，OpenImageDenoise。首次三张均成功。仅作为灰模实测，不外推为正式帧成本。
+
+### D02–05
+
+同 D01/b 设置。D02 先拍 108，再拍 1 和 216 帧，分别为 3.168、2.482、2.422 秒，峰值 668.8 MiB。D03、D04、D05 各拍 108 帧，分别 3.517、3.077、6.922 秒，峰值 666.4、661.4、664.7 MiB，墙钟含同时运行的轻量工作。无失帧。D04 复开后用 448 × 252、3 样连续拍 85–132，共 48 个不同 RGB，85.119 秒，峰值 551.2 MiB。转码后解码核对 24 fps、2 秒、48 帧。原序列只留在云端工作目录。
+
+```sh
+for i in 2 3 4 5; do
+  frames=108
+  if [ "$i" = 2 ]; then frames=108,1,216; fi
+  python scripts/dunhuang.py clay-b$i build/dunhuang/D0$i --save --frames "$frames"
+done
+python scripts/dunhuang.py clay-b4 build/dunhuang/D04-track --blend build/dunhuang/D04/clay-b4.blend --width 448 --samples 3 --frames 85:132
+ffmpeg -framerate 24 -start_number 85 -i build/dunhuang/D04-track/clay-b4-%04d.png -frames:v 48 -c:v libx264 -crf 14 -pix_fmt yuv420p -movflags +faststart build/dunhuang/D04-track/rail.mp4
+```

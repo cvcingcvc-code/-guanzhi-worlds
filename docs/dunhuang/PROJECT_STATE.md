@@ -14,3 +14,7 @@ build/dh-env/bin/python scripts/dunhuang.py probe build/dunhuang/check00b --widt
 ```
 
 已安装的本次环境在 `/workspace/dh-env/bin/python`。勿用系统 Blender 4.3.2 改写。旧的 `scripts/snapshot.py`、`scripts/cloud_clip.py` 及 `.github/workflows/palace-study.yml` 仍限定旧分支，不用于本卷。
+
+## 07:33 UTC 更新
+
+已核对远端 D00 `0000fc8` 和 D01 `a426479`。D01 三景和 D02–05 崖壁、楼层五轮均已打开实看。保留 D04 的侵蚀分布和 D05 的上密下疏。D04 已拍[两秒连续段](../../evidence/dunhuang/D04/track/rail.mp4)。[实图](VISUAL_REVIEW.md) · [命令](RENDER_QUEUE.md) · [恢复](RECOVERY.md) · [版本](CHANGELOG.md)。A0 继续单间近远试装。A1 沙漠、A4 人物、A7 展示正在各自工作区制作。

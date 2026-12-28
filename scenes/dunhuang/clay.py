@@ -53,34 +53,72 @@ def ledge(m, x, z, w, y, d, mat, rise=.86):
         m.tube([row[s] for row in rows], .14, mat)
 
 
+def silhouette(m, mat):
+    from .levels import STACK
+    for k, tier in enumerate(STACK):
+        w, y, z = tier.half, tier.line, tier.sill
+        cap = tier.eave
+        # Stepped earthen cheeks on either side of the timberwork.
+        setback = min(1.93, tier.height*.46)
+        m.block((0, (y+setback+7)/2, (cap+z)/2-.81),
+                (2*w+.62, 7-y-setback, tier.height+2.18), mat)
+        for side in (-1, 1):
+            if k<7:
+                m.block((side*(w+1.03), (y+7)/2+.16, (cap+z)*.5-.76),
+                        (1.69, 7-y, tier.height+1.96), mat)
+        for x in tier.axes:
+            m.rod((x,y,z-.14), (x,y,cap), .144+.08*(1-k/8), mat)
+        m.block((0,y,cap-.36),(2*w+.4, .45, .46), mat)
+        if k in (2,3,4,5):
+            m.block((0,y-.32,z+.82),(2*w,.085,.094),mat)
+            for j in range(-31,32):
+                m.rod((j*w/31,y-.32,z-.05), (j*w/31,y-.32,z+.82), .038, mat, 6)
+        def pt(u, v):
+            return ((w+tier.overhang-.49*v)*u, y-tier.overhang+v*(tier.overhang+.84),
+                    cap+tier.pitch*v**1.6+tier.rise*abs(u)**5*(1-.7*v))
+        rows = [[pt(j/25,i/9) for j in range(-25,26)] for i in range(10)]
+        m.strip(rows,mat,smooth=True)
+        m.tube(rows[0], .157, mat)
+        for side in (0,-1):
+            m.tube([r[side] for r in rows], .145, mat)
+    m.turn((0, 0, 43.48),[(.38,0), (.32,.49), (.15,.58), (.21,1.09), (.016,1.83)],mat)
+
+
 def cliff(sc, g, mat, version=1):
     m = Mesh()
     m.block((0, 3, -.55), (320, 240, 1.1), mat)
-    for j in range(-18, 19):
-        x = 6*j
-        y = 1.8*sin(j*1.7) + cos(j*3)
-        h = 38.5+2.9*sin(j*.61)+1.1*cos(j*2)
-        m.block((x, y+8, .5*h), (6.03, 9, h), mat)
-        for k in range(5):
-            z = k*6.35
-            w = 1.4+.37*sin(j*2+k*.86)
-            m.block((x, y+2, z+4.9), (6.04, 4.2, 3), mat)
-            for s in (-1, 1):
-                m.block((x+s*(3+w)*.5, y+2, z+1.69), (3-w, 4.2, 3.46), mat)
-            if abs(j)>2:
-                m.block((x, -.8, z+.13), (6.01, 3.05, .23), mat)
-        m.block((x, y+2, (h+31.72)/2), (6.02, 4.2, h-31.72), mat)
-    for k in range(9):
-        w = 14.8-.9*k
-        z = .16+4.79*k
-        y = -10.8+.67*k
-        m.block((0, (y+4)*.5+1, z+2.4), (2*w-1.2, 4-y-2, 4.8), mat)
-        m.block((0, y, z+.06), (2*w, 5, .42), mat)
-        for j in range(7):
-            x = (j-3)*(w-.38)/3
-            m.rod((x, y, z), (x, y, z+4.3), .22, mat)
-        m.block((0, y, z+3.87), (2*w+.2, .45, .51), mat)
-        ledge(m, 0, z+4.21, w+1.83, y-2.84, 4.86, mat)
+    if version >= 2:
+        from .escarpment import escarpment
+        escarpment(g, mat, eroded=min(2,version-2))
+    else:
+        for j in range(-18, 19):
+            x = 6*j
+            y = 1.8*sin(j*1.7) + cos(j*3)
+            h = 38.5+2.9*sin(j*.61)+1.1*cos(j*2)
+            m.block((x, y+8, .5*h), (6.03, 9, h), mat)
+            for k in range(5):
+                z = k*6.35
+                w = 1.4+.37*sin(j*2+k*.86)
+                m.block((x, y+2, z+4.9), (6.04, 4.2, 3), mat)
+                for s in (-1, 1):
+                    m.block((x+s*(3+w)*.5, y+2, z+1.69), (3-w, 4.2, 3.46), mat)
+                if abs(j)>2:
+                    m.block((x, -.8, z+.13), (6.01, 3.05, .23), mat)
+            m.block((x, y+2, (h+31.72)/2), (6.02, 4.2, h-31.72), mat)
+    if version == 5:
+        silhouette(m, mat)
+    else:
+        for k in range(9):
+            w = 14.8-.9*k
+            z = .16+4.79*k
+            y = -10.8+.67*k
+            m.block((0, (y+4)*.5+1, z+2.4), (2*w-1.2, 4-y-2, 4.8), mat)
+            m.block((0, y, z+.06), (2*w, 5, .42), mat)
+            for j in range(7):
+                x = (j-3)*(w-.38)/3
+                m.rod((x, y, z), (x, y, z+4.3), .22, mat)
+            m.block((0, y, z+3.87), (2*w+.2, .45, .51), mat)
+            ledge(m, 0, z+4.21, w+1.83, y-2.84, 4.86, mat)
     for j in range(6):
         m.block((0, -13.58-.3*j, .15-j*.026), (15, .35, .3-j*.052), mat)
     figure(m, (-5, -22, 0), mat)
@@ -141,4 +179,4 @@ def build(sc, shot):
     sky(sc, strength=.55)
     g = group("取景 · "+shot)
     mat = paint("中灰", (.48, .48, .48))
-    {"clay-a": desert, "clay-b": cliff, "clay-c": shrine}[shot](sc, g, mat)
+    {"clay-a": desert, "clay-b": cliff, "clay-b2": lambda *a: cliff(*a, version=2), "clay-b3": lambda *a: cliff(*a, version=3), "clay-b4": lambda *a: cliff(*a, version=4), "clay-b5": lambda *a: cliff(*a, version=5), "clay-c": shrine}[shot](sc, g, mat)
