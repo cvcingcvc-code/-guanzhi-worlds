@@ -200,7 +200,9 @@ def hall(g,m,name,x,y,z,s,*,tiers=1,kind='hall',fine=True):
         if j:
             terrace(k,m,(0,0,floor),a+.62,b+.59,.41)
             fence(k,m,(-a-.441,-b-.465,floor),(a+.441,-b-.465,floor),.689*sep,fine=fine)
-        storey(k,m,(0,0,floor),a,b,h,bays,closed=wide or not top,fine=fine)
+        storey(k,m,(0,0,floor),a,b,h,bays,closed=not wide and not top,fine=fine)
+        if wide:
+            storey(k,m,(0.,.707,floor),a*.858,b*.71,h*.912,bays,closed=True,fine=fine)
         rise=(2.59 if wide else 2.382)*sep*(1 if top else .87)
         hip(k,m,(0,0,floor+h+.297*sep),a+1.274*sep,b+1.056*sep,rise,
             'lake' if wide else ('jade' if top else 'blue'),finial=top and not wide,fine=fine)

@@ -97,7 +97,8 @@ def configure(sc, width, samples, bounces, threads):
     c.max_bounces = bounces
     c.diffuse_bounces = min(bounces, 2)
     c.glossy_bounces = min(bounces, 2)
-    c.use_denoising = True
+    # Mineral scenes use emissive pigments. Their thin contour lines are the signal.
+    c.use_denoising = not sc.get('dh_mural',False)
     c.denoiser = 'OPENIMAGEDENOISE'
     c.caustics_reflective = c.caustics_refractive = False
     c.sample_clamp_indirect = 5

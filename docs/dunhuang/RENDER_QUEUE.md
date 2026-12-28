@@ -132,3 +132,11 @@ do
 done
 python scripts/dunhuang.py pond build/dunhuang/within/M01/pond --save --preview --width 768 --samples 3 --bounces 1 --threads 1 --frames 108
 ```
+
+### M02
+
+```sh
+python scripts/dunhuang.py pond build/dunhuang/within/M02/pond --save --preview --width 768 --samples 4 --bounces 1 --threads 1 --frames 108,1,216
+```
+
+同样的 768 × 432 试拍。Std 色彩映射、关闭降噪，画内材质以手工色阶、墨线几何与少量反射为主。三帧 4.057、3.014、3.489 秒，峰值 540.8 MiB。与 M01 机位、采样和材质都不同，不能据此推断只关掉降噪能省多少时间。
