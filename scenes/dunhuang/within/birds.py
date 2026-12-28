@@ -123,7 +123,7 @@ def trail(sc,ob,j,size):
     back=np.maximum(0.,-a[:,0]*size-.096)
     times=frames(sc,6)
     for i,f in enumerate(times):
-        t=(f-1)/24.
+        t=(f-1+(143 if sc['dh_shot']=='pond' else 0))/24.
         yaw=.337*cos(.94*t)-.086*j
         before=t-back*cos(yaw)/.722
         delta=.268*(np.sin(.84*before)-sin(.84*t))+back*sin(yaw)
@@ -142,16 +142,16 @@ def pair(sc,g,m,*,bloom=False):
         body_,head,wake=duck(m,g,j==0)
         size=1.13-.166*j
         body_.scale=wake.scale=(size,)*3
-        if bloom:
+        if bloom or sc['dh_shot']=='pond':
             trail(sc,wake,j,size)
         for ob in [body_,head,wake]:
             ob['dh_motion']=1
         for f in frames(sc):
-            t=(f-1)/24.
+            t=(f-1+(143 if sc['dh_shot']=='pond' else 0))/24.
             beat=t*2.89+1.68*j
             x=-2.83+.742*t-1.416*j
             y=-6.939+.425*sin(.94*t)-.885*j+1.712*ease(t/6.1)
-            if bloom:
+            if bloom or sc['dh_shot']=='pond':
                 x=-2.04+.722*t-1.361*j
                 y=-7.89+.268*sin(.84*t)-.442*j
             yaw=.337*cos(.94*t)-.086*j

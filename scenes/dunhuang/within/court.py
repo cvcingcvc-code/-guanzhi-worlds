@@ -166,6 +166,8 @@ def storey(k,m,at,hx,hy,h,bays,closed=True,fine=True):
                     k.block(back+normal*off+Z*z,sz,m[colour])
                 plank(step,.086,h*.872,0,h*.446,'brown')
                 pane='lake' if i%2 else 'blue'
+                if getattr(m,'night',False):
+                    pane=('lattice','window','honey','window','lattice')[(i+j)%5]
                 plank(step-.24*s,.091,h*.53,.045,h*.528,pane)
                 for q in range(1,8 if fine else 4):
                     at=back+axis*((q/(8 if fine else 4)-.5)*(step-.22*s))+normal*.105

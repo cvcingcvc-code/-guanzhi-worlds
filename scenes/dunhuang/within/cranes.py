@@ -117,8 +117,15 @@ def pass_over(sc,m):
             x=-17.77+4.91*delay-.28*j
             y=-15.24+1.142*delay+1.525*sin(u)+j*3.855
             z=4.893+.857*delay+.885*sin(.63*delay)+.53*j-.101*cos(flap)*glide
+            # Lead bird climbs from just above the water. The following pair
+            # settle into a descending glide past the far side of the dais.
+            ascend=max(0.,min(1.,(t-2.091)/1.611))
+            descend=max(0.,min(1.,(t-5.131)/1.76))
+            z-=1.839*(1.-ease(ascend)) if j==0 else 2.732*ease(descend)
+            incline=(-.539*ascend*(1.-ascend) if j==0
+                     else 1.095*descend*(1.-descend))
             root.location=(x,y,z)
-            root.rotation_euler=(bank,-.136+.046*sin(flap)*glide+.047*sin(.4*t),
+            root.rotation_euler=(bank,-.136+incline+.046*sin(flap)*glide+.047*sin(.4*t),
                                  .223+.193*cos(u))
             root.keyframe_insert('location',frame=f)
             root.keyframe_insert('rotation_euler',frame=f)

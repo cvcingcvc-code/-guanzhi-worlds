@@ -19,9 +19,10 @@ def skywash(sc,m):
     zenith.operation='MULTIPLY'
     nt.links.new(sep.outputs['Z'],zenith.inputs[0])
     zenith.inputs[1].default_value=-1.
-    hue=curve(nt,zenith.outputs[0],[(0.,linear('e2b475')),(.19,linear('f0d2a0')),
-              (.32,linear('d1c498')),(.499,linear('739d88')),(.793,linear('20505e'))],
-              -357,142,'金霞与青霭')
+    night=getattr(m,'night',False)
+    stops=(((0.,'934839'),(.066,'a55c3b'),(.16,'343752'),(.29,'173246'),(.58,'0f1d34')) if night
+           else ((0.,'e2b475'),(.19,'f0d2a0'),(.32,'d1c498'),(.499,'739d88'),(.793,'20505e')))
+    hue=curve(nt,zenith.outputs[0],[(u,linear(c)) for u,c in stops],-357,142,'金霞与青霭')
     wash=noise(nt,geo.outputs['Incoming'],8.23,4.6,-542,-115,.532,.241)
     r=place(nt,'MapRange',-277,-167,'浅斑')
     nt.links.new(wash,r.inputs[0])
@@ -34,8 +35,12 @@ def skywash(sc,m):
 def mountains(m,g):
     rng=Random(271)
     far=[]
-    for j,colour in enumerate(('b59c76','c0aa86','dbc895','7d9c86','83af97','acd1ac',
-                              '528c82','68a689','8bb295','efd399','c07b52','944532')):
+    night=getattr(m,'night',False)
+    tints=(('394461','434f6c','596780','234959','325f68','54747a',
+            '193747','204856','385c61','2b2638','392837','724135') if night else
+           ('b59c76','c0aa86','dbc895','7d9c86','83af97','acd1ac',
+            '528c82','68a689','8bb295','efd399','c07b52','944532'))
+    for j,colour in enumerate(tints):
         far.append(paint('岱色'+str(j),colour,flat=True))
     for i,(y,peak) in enumerate(((93.,35.),(69.,24.),(46.,16.),(31.,7.36))):
         k=Mesh()
@@ -67,6 +72,8 @@ def mountains(m,g):
             line=[v-Y*.162 for v in rows[idx]]
             path(k,line,.064*factor,m['brown' if i<2 else 'pine'],.14)
         k.finish('群峰 · '+str(i+1),g)
+    if night:
+        return
     sun=Mesh()
     c=V((-34.,100.,32.83))
     for j,(r,key) in enumerate(((10.41,'plaster'),(10.23,'ivory'),(9.99,'earth'),

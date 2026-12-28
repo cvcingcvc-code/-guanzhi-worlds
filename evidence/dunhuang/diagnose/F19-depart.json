@@ -1,0 +1,74 @@
+{
+  "analysis": [
+    192,
+    108
+  ],
+  "codec": "h264",
+  "events": {
+    "black": [],
+    "cut": [],
+    "flicker": [],
+    "motion_spike": [],
+    "near_repeat": [],
+    "possible_cut": [],
+    "repeat": []
+  },
+  "first": 16,
+  "fps": 24,
+  "frames": 48,
+  "last": 63,
+  "mean_range": [
+    50.048,
+    56.06
+  ],
+  "peaks": {
+    "delta": [
+      {
+        "frame": 56,
+        "value": 4.3457
+      },
+      {
+        "frame": 61,
+        "value": 4.3112
+      },
+      {
+        "frame": 49,
+        "value": 4.2954
+      }
+    ],
+    "flow95": [
+      {
+        "frame": 59,
+        "value": 0.7657
+      },
+      {
+        "frame": 56,
+        "value": 0.7393
+      },
+      {
+        "frame": 55,
+        "value": 0.7121
+      }
+    ],
+    "residual": [
+      {
+        "frame": 49,
+        "value": 3.8549
+      },
+      {
+        "frame": 61,
+        "value": 3.7987
+      },
+      {
+        "frame": 56,
+        "value": 3.7783
+      }
+    ]
+  },
+  "sha256": "919b4b59c26c5b17cf16f8c838cda46cfcfebf45d07a5779b04bbdb27a778e03",
+  "size": [
+    320,
+    180
+  ],
+  "source": "evidence/dunhuang/flight/depart.mp4"
+}

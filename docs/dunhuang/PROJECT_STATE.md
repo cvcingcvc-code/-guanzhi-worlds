@@ -52,3 +52,9 @@ build/dh-env/bin/python scripts/dunhuang.py probe build/dunhuang/check00b --widt
 ## 09:28 UTC 更新
 
 新片工程已复开 R11、B05、T05、P05，四支均有动段。舞者源码在 `7bef555`，T05 用 R13，桥 P05 出发时接 M07 池畔驻足的终姿。待核对跨镜变换。D4-F 五态、M1-S 现场声、D8-W 画内交互仍在独立执行，A0 负责大景、暮色和交付。S06 仍是唯一高清进程，完成后安排一次无并行负载的交互计时，再测画内原生帧。未收到本地协调端任务，分支上项目队列与外部任务分开。
+
+## 09:52 UTC · 画中七景
+
+[山水入画](../../showcase/dunhuang/projects/river.blend)、[双鸳莲开](../../showcase/dunhuang/projects/bloom.blend)、[池台飞鹤](../../showcase/dunhuang/projects/pond.blend)、[桥上供花](../../showcase/dunhuang/projects/procession.blend)、[反弹琵琶](../../showcase/dunhuang/projects/revel.blend)、[一梦飞天](../../showcase/dunhuang/projects/flight.blend)、[归池月灯](../../showcase/dunhuang/projects/dusk.blend)全部已在云端制成并复开，按 216、144、216、168、288、288、168 帧顺接。24 帧每秒，全片 1,488 帧。H02 配乐在合成，M08 环境与动作声已交回。D9-C 有时间检测工具与七支试片实测，M10 另拍 72 帧。N04 还有连拍在运行。M10 与 N04 同步后需从 GitHub 回读。尚未将整段原生 1080p、静帧、交互、拆解和作品集标成完成。
+
+此前 S06 仍为唯一高清进程，已到约 190 帧，保留作制作资料。它完成后先留一次单独的浏览器计时，再开始画内镜头原生取样，优先核对 R11 水岸与白鹿。M1-A 模型的外部重复单先查工程记录与 Git，不另建同题资产。A0 与 A7 正在工作，A4 和 A1 已交回，无需用户建立新窗口。远端检查仍无任务。

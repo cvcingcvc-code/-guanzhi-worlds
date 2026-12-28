@@ -79,7 +79,7 @@ def bloom(sc,m,*,mini=False):
             lag=rng.random()*.115
             accent=rng.uniform(-.081,.081)
             for f in sorted(set(range(1,sc.frame_end+1,4))|{sc.frame_end}):
-                t=(f-1)/(sc.frame_end-1.)
+                t=1.+(f-1)/143. if mini else (f-1)/(sc.frame_end-1.)
                 opened=1. if mini else ease((t-.157-.071*l-lag)/(.572-.039*l))
                 lift=1.372-((1.218-.271*l)+accent)*opened+.018*sin(11.23*t+angle)
                 ob.rotation_euler=(.146*sin(l*3.11+j*.86)+.042*sin(angle-12.48*t),-lift,angle)

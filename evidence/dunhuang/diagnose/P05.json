@@ -1,0 +1,74 @@
+{
+  "analysis": [
+    192,
+    108
+  ],
+  "codec": "h264",
+  "events": {
+    "black": [],
+    "cut": [],
+    "flicker": [],
+    "motion_spike": [],
+    "near_repeat": [],
+    "possible_cut": [],
+    "repeat": []
+  },
+  "first": 112,
+  "fps": 24,
+  "frames": 24,
+  "last": 135,
+  "mean_range": [
+    107.719,
+    109.386
+  ],
+  "peaks": {
+    "delta": [
+      {
+        "frame": 119,
+        "value": 26.8879
+      },
+      {
+        "frame": 129,
+        "value": 26.7775
+      },
+      {
+        "frame": 120,
+        "value": 26.7595
+      }
+    ],
+    "flow95": [
+      {
+        "frame": 121,
+        "value": 3.7989
+      },
+      {
+        "frame": 122,
+        "value": 3.7665
+      },
+      {
+        "frame": 123,
+        "value": 3.7402
+      }
+    ],
+    "residual": [
+      {
+        "frame": 135,
+        "value": 8.4461
+      },
+      {
+        "frame": 117,
+        "value": 8.444
+      },
+      {
+        "frame": 134,
+        "value": 8.3968
+      }
+    ]
+  },
+  "sha256": "db2d71f36be5c45cc52c43c04b1a0af046b07529f2691bbf01df20a2e2cbffcc",
+  "size": [
+    448,
+    252
+  ],
+  "source": "evidence/dunhuang/within/P05/motion/motion.mp4"
+}

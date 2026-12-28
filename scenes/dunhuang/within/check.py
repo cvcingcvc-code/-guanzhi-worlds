@@ -24,7 +24,8 @@ def rect(ob,graph,proj):
     mesh.data.vertices.foreach_get('co',out)
     clip=np.asarray(proj@mesh.matrix_world)
     pts=out.reshape(-1,3)@clip[:,:3].T+clip[:,3]
-    require(pts[:,3].min()>0,'behind camera')
+    if pts[:,3].min()<=0:
+        return np.full(4,np.nan)
     a=.5+.5*pts[:,:2]/pts[:,3:]
     return np.r_[a.min(axis=0),a.max(axis=0)]
 
@@ -85,6 +86,10 @@ def inspect(path):
         geom['canopy']=[sc.objects['远听 · 1']]
         geom['fan']=[sc.objects['远听 · 2']]
         geom['flute']=[sc.objects['横笛 · 倾听']]
+        if shot=='pond':
+            for i,ob in enumerate(ob for ob in sc.objects if ob.name.startswith('丹顶 · 引颈')):
+                geom['crane_'+str(i)]=[ob]+list(ob.children)
+            geom['lotus']=[ob for ob in sc.objects if ob.parent and ob.parent.name=='莲房 · 逐风']
     bounds=defaultdict(list)
     lifts=defaultdict(list)
     prev={}
@@ -140,10 +145,26 @@ def inspect(path):
         a=np.array(values)
         m=np.c_[a[:,:2],1.-a[:,2:]].min(axis=1)
         centre=(a[:,:2]+a[:,2:])*.5
-        result['projections'][k]=dict(min_frame_margin=round(float(m.min()),5),
-            at=int(m.argmin())+1,clipped=intervals((np.flatnonzero(m<0)+1).tolist()),
-            peak_centre_speed_px_per_frame_1080=round(float(np.linalg.norm(
-                np.diff(centre,axis=0)*[1920,1080],axis=1).max()),3))
+        require(np.isfinite(m).all() or (shot=='pond' and k.startswith(('crane_','lotus'))),
+                'unexpected camera plane crossing for '+k)
+        visible=np.isfinite(m)&(a[:,:2]<1.).all(axis=1)&(a[:,2:]>0.).all(axis=1)
+        speed=np.linalg.norm(np.diff(centre,axis=0)*[1920,1080],axis=1)[visible[1:]&visible[:-1]]
+        result['projections'][k]=dict(min_frame_margin=round(float(np.nanmin(m)),5),
+            at=int(np.nanargmin(m))+1,clipped=intervals((np.flatnonzero(m<0)+1).tolist()),
+            peak_visible_centre_speed_px_per_frame_1080=round(float(speed.max(initial=0)),3))
+        if not np.isfinite(m).all():
+            result['projections'][k]['at_or_behind_eye']=intervals((np.flatnonzero(~np.isfinite(m))+1).tolist())
+    if shot=='pond':
+        result['cranes']={}
+        for k,values in bounds.items():
+            if k.startswith('crane_'):
+                a=np.array(values)
+                centre=(a[:,0]+a[:,2])*.5
+                enters=(centre>.05)&(centre<.95)
+                result['cranes'][k]=dict(in_central_width=intervals((np.flatnonzero(enters)+1).tolist()),
+                    top_loss=intervals((np.flatnonzero(enters&(a[:,3]>1))+1).tolist()),
+                    sampled_top={n:round(float(a[n-1,3]),4) for n in range(1,217,6)
+                                 if enters[n-1] and a[n-1,3]>.8})
     if foot:
         result.update(feet=len(foot),planks=24,support_probes=int(stance),cut=anchors,
             max_support_slide_mm=round(slip*1000,6),max_contact_mm=round(contact*1000,6),

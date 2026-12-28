@@ -11,7 +11,7 @@ from ..earth import place,linear
 from .court import terrace,fence
 
 
-def wave(ob,frames,amount=1.):
+def wave(ob,frames,amount=1.,origin=0):
     """Two weighted standing waves combine into a travelling ripple."""
     basis=ob.shape_key_add(name='镜',from_mix=False)
     arr=np.empty(len(basis.data)*3,'f')
@@ -29,7 +29,7 @@ def wave(ob,frames,amount=1.):
                            .00308*np.cos(.521*y+1.19*x+off))
         key.data.foreach_set('co',vals.ravel())
         for f in sorted(set(range(1,frames+1,3))|{frames}):
-            key.value=.884*cos(1.873*(f-1)/24.+off)
+            key.value=.884*cos(1.873*(f-1+origin)/24.+off)
             key.keyframe_insert('value',frame=f)
 
 
@@ -39,8 +39,11 @@ def pool(sc,m,g):
     out=nt.nodes.get('Material Output')
     emit=next(n for n in nt.nodes if n.type=='EMISSION')
     reflect=place(nt,'BsdfAnisotropic',448,-258,'水下复色')
-    close=sc['dh_shot']=='bloom'
+    close=sc['dh_shot'] in ('bloom','pond')
+    origin=143 if sc['dh_shot']=='pond' else 0
     reflect.inputs['Color'].default_value=(.196,.234,.219,1.) if close else (.234,.31,.286,1.)
+    if getattr(m,'night',False):
+        reflect.inputs['Color'].default_value=(.473,.446,.403,1.)
     reflect.inputs['Roughness'].default_value=.0
     mix=place(nt,'AddShader',695,186)
     nt.links.new(emit.outputs[0],mix.inputs[0])
@@ -53,7 +56,7 @@ def pool(sc,m,g):
     k.strip([[(x,y,0) for x in xs] for y in ys],material,smooth=True)
     obj=k.finish('池面 · 殿影',g,center=False)
     obj['dh_water']=True
-    wave(obj,sc.frame_end)
+    wave(obj,sc.frame_end,origin=origin)
 
     rng=Random(322)
     k=Mesh()
@@ -73,14 +76,14 @@ def pool(sc,m,g):
                              [4,2,1.2,3,5,.61,2])[0]
             path(k,points,rng.uniform(.008,.031)*(.437 if close else 1.),m[pen],.946,3)
     foam=k.finish('风过 · 水纹皴线',g,center=False)
-    wave(foam,sc.frame_end)
+    wave(foam,sc.frame_end,origin=origin)
 
 
 def key_sway(ob,sc,seed,span):
     ob['dh_motion']=1
     ob['dh_period']=span
     for f in sorted(set(range(1,sc.frame_end+1,6))|{sc.frame_end}):
-        t=(f-1)/24
+        t=(f-1+(143 if sc['dh_shot']=='pond' else 0))/24
         ob.rotation_euler=(.025*sin(seed+.82*t),span*(.61*sin(t*1.61+seed)+.382*cos(3.13*t+.6*seed)),
                            .066*sin(1.36*t+seed))
         ob.keyframe_insert('rotation_euler',frame=f)

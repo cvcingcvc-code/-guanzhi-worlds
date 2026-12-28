@@ -1,0 +1,79 @@
+{
+  "checked_equal": {
+    "mural.json": "3c03ccc335b94926d7bfe063f1c17a9bf9c7f1e0a28c7525d82b161066245341",
+    "mural.wav": "1776a730bd737073121f19259eaaf74960099d4bc75887566f9292010ad08bf4",
+    "objects.json": "b90a5837926bce88c3273d0ef26254e9faf5079f60f03ef40abdf4783e44728c",
+    "timeline.svg": "4c178c6c846de6aba643372db1d00ba6dd9b26814d3f4c50ea9a2b0b5f400961"
+  },
+  "event_counts": {
+    "banner": 8,
+    "breath": 1,
+    "carpet": 4,
+    "eddy": 5,
+    "falls": 5,
+    "flame": 1,
+    "hem": 10,
+    "lamp": 1,
+    "lift": 1,
+    "lotus": 1,
+    "petal": 4,
+    "plank": 66,
+    "sash": 9,
+    "silk": 30,
+    "sip": 1,
+    "wake": 14,
+    "willow": 3,
+    "wings": 26
+  },
+  "independent": {
+    "cuts_max_relative_jump": 0.955373,
+    "events_verified": 190,
+    "ffprobe": {
+      "bits_per_sample": 32,
+      "channels": 2,
+      "codec_name": "pcm_f32le",
+      "duration": "62.000000",
+      "duration_ts": 2976000,
+      "sample_fmt": "flt",
+      "sample_rate": "48000",
+      "time_base": "1/48000"
+    },
+    "frame_level_range_dbfs": [
+      [
+        -111.734517,
+        -110.533232
+      ],
+      [
+        -24.226624,
+        -22.70917
+      ]
+    ],
+    "max_pan": 0.79,
+    "min_pan": -0.79,
+    "minimum_frame_correlation": 0.070699,
+    "pcm_lr_sha256": [
+      "b9b64e7e18588729f2e84c21ad78d0485da5c0f46a87182b64bd31c6b0d45338",
+      "47e6f88aed858dbca20d89e5c02c7973236b7e5b4d253d98e4dcf28a4f965b73"
+    ],
+    "peak_levels_dbfs": [
+      -12.539131164550781,
+      -10.969452857971191
+    ],
+    "rebuilt_pcm_matches": true,
+    "sample_peaks": [
+      359278,
+      362199
+    ],
+    "stems": 8,
+    "wav": "1776a730bd737073121f19259eaaf74960099d4bc75887566f9292010ad08bf4",
+    "zero_frames": 0
+  },
+  "initial": "M08",
+  "marks": "M08-marks",
+  "replay": "M08-replay",
+  "tests": [
+    "M04",
+    "M05",
+    "M07"
+  ]
+}

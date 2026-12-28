@@ -1,0 +1,175 @@
+--- mural.py
++++ mural.py
+@@ -32,16 +31,0 @@
+-BRIDGE = {'pond':'M10', 'procession':'P05'}
+-
+-
+-def bridge_witness():
+-    """Both sides of the edit must preserve all feet, walkers and hand props."""
+-    refs = {}
+-    for key, take in BRIDGE.items():
+-        path = ROOT/'evidence/dunhuang/within'/take/'projection.json'
+-        record = read(path)
+-        if record['shot']!=key or record['feet']!=12 or record['frames']!=FPS*(CUTS[key][1]-CUTS[key][0]):
+-            raise ValueError('Unmatched bridge inspection')
+-        refs[key] = record, digest(path)
+-    a, b = (refs[k][0]['cut'] for k in BRIDGE)
+-    if not a or a!=b:
+-        raise ValueError('Unmatched bridge cut')
+-    return refs
+@@ -269,3 +252,0 @@
+-        ref, witness = bridge_witness()[self.shot]
+-        cut = ref['cut']
+-        assert all(ob.name in cut for ob in shoes)
+@@ -278,5 +258,0 @@
+-            if f==(1 if self.shot=='procession' else self.frames):
+-                for key, matrix in cut.items():
+-                    pose = self.sc.objects[key].matrix_world
+-                    if [rounded(x) for row in pose for x in row]!=matrix:
+-                        raise ValueError(f'Bridge pose at the cut changed for {key}')
+@@ -308,6 +284,8 @@
+-        landings = {(name,b+1) for name,windows in ref['flights'].items()
+-                    for a,b in windows if b < self.frames}
+-        assert len(footfalls)==len(landings) and set(footfalls)==landings
+-        assert ref['support_probes']==supports
+-        self.checks.update(reference_sha256=witness, matching_landings=len(landings),
+-                           matching_cut_transforms=len(cut))
++        if self.shot=='procession':
++            path = ROOT/'evidence/dunhuang/within/P05/projection.json'
++            ref = read(path)
++            landings = {(name,b+1) for name,windows in ref['flights'].items()
++                        for a,b in windows if b < self.frames}
++            assert len(footfalls)==len(landings) and set(footfalls)==landings
++            assert ref['support_probes']==supports
++            self.checks.update(reference_sha256=digest(path), matching_landings=len(landings))
+@@ -418,4 +395,0 @@
+-        outer = fire.data.polygons[0].material_index
+-        skin = np.unique([i for face in fire.data.polygons if face.material_index==outer
+-                          for i in face.vertices])
+-        heights = points[skin,2]
+@@ -424,3 +398,3 @@
+-            z = heights.max()*height
+-            nearest = heights[np.abs(heights-z).argmin()]
+-            centreline.append(skin[heights==nearest])
++            z = points[:,2].max()*height
++            nearest = points[np.abs(points[:,2]-z).argmin(),2]
++            centreline.append(points[points[:,2]==nearest].mean(axis=0))
+@@ -428 +402,2 @@
+-        clear, bend = [], []
++        centreline = [Vector(point) for point in centreline]
++        clear = []
+@@ -454 +428,0 @@
+-            bend.append(fire.data.shape_keys.key_blocks['微焰'].value if fire.data.shape_keys else 0.)
+@@ -458 +431,0 @@
+-                moving = xyz(fire.evaluated_get(graph))
+@@ -462,2 +435,2 @@
+-                for ring in centreline:
+-                    aim = fire.matrix_world @ Vector(moving[ring].mean(axis=0))
++                for point in centreline:
++                    aim = fire.matrix_world @ point
+@@ -480 +452,0 @@
+-        self.save('wick_bend',bend)
+@@ -531,2 +503,2 @@
+-    if shot in BRIDGE:
+-        assert reference==bridge_witness()[shot][0]['project_sha256']
++    if shot=='procession':
++        assert reference==read(ROOT/'evidence/dunhuang/within/P05/projection.json')['project_sha256']
+@@ -748 +720 @@
+-            wave = (sole+.56*board+.48*brush)*gate(t,rng.uniform(.0061,.0131),.091)
++            wave = (sole+.71*board+.48*brush)*gate(t,rng.uniform(.0061,.0131),.091)
+@@ -752,2 +723,0 @@
+-            else:
+-                gain *= .895
+@@ -832 +802 @@
+-            touch *= .855*np.exp(-21*t)*gate(t,.014,.154)
++            touch *= np.exp(-29*t)*gate(t,.008,.134)
+@@ -841 +811 @@
+-            for j,sec in enumerate((.006,.015,.031,.048,.084,.142,.196,.268)):
++            for j,sec in enumerate((.021,.038,.053,.071,.115,.163,.234,.308)):
+@@ -843 +813 @@
+-                radius = rng.uniform(.0023,.0047)*(1.15-.046*j)
++                radius = rng.uniform(.0028,.0057)*(1.35-.082*j)
+@@ -848,2 +818,2 @@
+-                pulse[start:start+len(u)] += fizz*(.484-.046*j)
+-            emit(a,e,pulse,.00417*distance_gain(e,3.68),echo=.118)
++                pulse[start:start+len(u)] += fizz*(.81-.083*j)
++            emit(a,e,pulse,.00456*distance_gain(e,3.68),echo=.118)
+@@ -853 +823 @@
+-            glow = .55*band(rng,len(t),235,584)+.371*band(rng,len(t),1842,3726)
++            glow = .55*band(rng,len(t),235,584)+.517*band(rng,len(t),1842,3726)
+@@ -867 +836,0 @@
+-    witnesses = bridge_witness()
+@@ -875,5 +843,0 @@
+-        if shot in witnesses:
+-            ref, witness = witnesses[shot]
+-            assert data['project_sha256']==ref['project_sha256']
+-            assert data['checks']['reference_sha256']==witness
+-            assert data['checks']['matching_cut_transforms']==len(ref['cut'])
+@@ -1073,58 +1036,0 @@
+-def verify(folder, area):
+-    """Read the saved parts in a separate pass and verify every output sample."""
+-    import json
+-    report = read(area/'mural.json')
+-    mix = area/'mural.wav'
+-    assert not report['provisional'] and digest(mix)==report['sha256']
+-    acc = np.zeros((COUNT,2),dtype='f')
+-    parts = ('wind','water','eddies','brush','feather','steps','cloth','lantern')
+-    for part in parts:
+-        rate, a = wavfile.read(area/(part+'.wav'))
+-        assert rate==RATE and a.dtype==np.float32 and a.shape==acc.shape
+-        assert sha256(a.tobytes()).hexdigest()==report['groups_before_gain'][part]['pcm_sha256']
+-        acc += a
+-    rebuilt = sosfilt(butter(2,33.,fs=RATE,btype='highpass',output='sos'),acc,axis=0)
+-    edge = round(.103*RATE)
+-    x = np.linspace(0.,1.,edge)
+-    env = x*x*(3.-2.*x)
+-    rebuilt[:edge] *= env[:,None]
+-    rebuilt[-edge:] *= env[::-1,None]
+-    reference = rebuilt.astype(np.float32)
+-    assert np.array_equal(reference,wavfile.read(area/'raw.wav')[1])
+-    reference *= np.float32(10**(report['gaindb']/20.))
+-    r,data = wavfile.read(mix)
+-    assert r==RATE and np.array_equal(data,reference) and np.isfinite(reference).all()
+-    probe = ['ffprobe','-v','error','-select_streams','a','-show_entries',
+-             'stream=codec_name,time_base,duration_ts,duration,channels,sample_rate,sample_fmt,bits_per_sample',
+-             '-of','json',str(mix)]
+-    audio, = json.loads(subprocess.check_output(probe))['streams']
+-    assert audio['codec_name']=='pcm_f32le' and audio['duration_ts']==COUNT
+-    assert audio['channels']==2 and int(audio['sample_rate'])==RATE
+-    shots = sorted(report['shots'].values(),key=lambda s:s['first_sample'])
+-    assert [s['first_sample'] for s in shots]==[s*RATE for s in (0,9,15,24,31,43,55)]
+-    hashes = [sha256(channel.tobytes()).hexdigest() for channel in data.T]
+-    assert hashes[0]!=hashes[1]
+-    marks = read(area/'objects.json')
+-    assert digest(area/'objects.json')==report['direct_sha256']
+-    assert report['objects']==len(marks)
+-    for e in marks:
+-        assert e['sample']%SPF==0 and 0<=e['first_60']<=e['peak_sample']<=e['last_60']<COUNT
+-        assert e['right_minus_left_samples']==-round(RATE*.00043*e['pan'])
+-        assert abs(e['pan'])<=.05 or e['right_minus_left_db']*e['pan']>0.
+-    frames = np.mean(np.square(data.reshape(-1,SPF,2),dtype=float),axis=1)
+-    levels = 10*np.log10(np.maximum(frames,1.e-15))
+-    cross = np.sum(np.multiply(data[:,0],data[:,1],dtype=float).reshape(-1,SPF),axis=1)
+-    corr = cross/(SPF*np.sqrt(np.prod(frames,axis=1)))
+-    assert np.isfinite(corr).all()
+-    proof = dict(wav=report['sha256'],ffprobe=audio,sample_peaks=np.abs(data).argmax(axis=0).tolist(),
+-                 peak_levels_dbfs=(20*np.log10(np.max(abs(data),axis=0))).round(6).tolist(),
+-                 pcm_lr_sha256=hashes,stems=len(parts),rebuilt_pcm_matches=True,events_verified=len(marks),
+-                 frame_level_range_dbfs=[levels.min(axis=0).round(6).tolist(),levels.max(axis=0).round(6).tolist()],
+-                 minimum_frame_correlation=rounded(corr.min()),
+-                 zero_frames=int(np.count_nonzero(frames.sum(axis=1)==0)),
+-                 cuts_max_relative_jump=max(max(e.get('jump_over_local_peak',[0])) for e in shots),
+-                 min_pan=min(e['pan'] for e in marks),max_pan=max(e['pan'] for e in marks))
+-    write(folder/'independent.json',proof)
+-    print(proof,flush=True)
+-
+-
+@@ -1136 +1041,0 @@
+-    parser.add_argument('--verify',help='Audit a full take created with --stems')
+@@ -1142,5 +1047 @@
+-    if args.verify:
+-        if args.measure or args.project or args.logs or args.stems or args.provisional or any(folder.iterdir()):
+-            parser.error('Use a fresh output and only --verify with the name of a take')
+-        verify(folder, output(args.verify))
+-    elif args.measure:
++    if args.measure:

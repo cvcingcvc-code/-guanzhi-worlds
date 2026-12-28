@@ -1,0 +1,76 @@
+{
+  "analysis": [
+    192,
+    108
+  ],
+  "codec": "h264",
+  "events": {
+    "black": [],
+    "cut": [],
+    "flicker": [],
+    "motion_spike": [
+      60
+    ],
+    "near_repeat": [],
+    "possible_cut": [],
+    "repeat": []
+  },
+  "first": 10,
+  "fps": 24,
+  "frames": 72,
+  "last": 81,
+  "mean_range": [
+    101.59,
+    131.151
+  ],
+  "peaks": {
+    "delta": [
+      {
+        "frame": 26,
+        "value": 27.8057
+      },
+      {
+        "frame": 27,
+        "value": 27.7206
+      },
+      {
+        "frame": 28,
+        "value": 27.4838
+      }
+    ],
+    "flow95": [
+      {
+        "frame": 19,
+        "value": 6.2471
+      },
+      {
+        "frame": 20,
+        "value": 6.2446
+      },
+      {
+        "frame": 21,
+        "value": 6.1813
+      }
+    ],
+    "residual": [
+      {
+        "frame": 42,
+        "value": 9.9266
+      },
+      {
+        "frame": 40,
+        "value": 9.8732
+      },
+      {
+        "frame": 41,
+        "value": 9.8713
+      }
+    ]
+  },
+  "sha256": "5ccbe27c5a49f9f4e55a683e19a450f9848435971e68083bfd0b8337eaeb1f45",
+  "size": [
+    448,
+    252
+  ],
+  "source": "build/dunhuang/inspect/M10/motion.mp4"
+}

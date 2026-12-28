@@ -1,0 +1,74 @@
+{
+  "analysis": [
+    192,
+    108
+  ],
+  "codec": "h264",
+  "events": {
+    "black": [],
+    "cut": [],
+    "flicker": [],
+    "motion_spike": [],
+    "near_repeat": [],
+    "possible_cut": [],
+    "repeat": []
+  },
+  "first": 248,
+  "fps": 24,
+  "frames": 32,
+  "last": 279,
+  "mean_range": [
+    27.996,
+    52.299
+  ],
+  "peaks": {
+    "delta": [
+      {
+        "frame": 254,
+        "value": 3.9698
+      },
+      {
+        "frame": 250,
+        "value": 3.9211
+      },
+      {
+        "frame": 249,
+        "value": 3.9143
+      }
+    ],
+    "flow95": [
+      {
+        "frame": 254,
+        "value": 0.6965
+      },
+      {
+        "frame": 259,
+        "value": 0.6929
+      },
+      {
+        "frame": 262,
+        "value": 0.656
+      }
+    ],
+    "residual": [
+      {
+        "frame": 250,
+        "value": 3.5465
+      },
+      {
+        "frame": 254,
+        "value": 3.5265
+      },
+      {
+        "frame": 255,
+        "value": 3.5259
+      }
+    ]
+  },
+  "sha256": "538d81f5ffdbc59247439b21f158820f5bb0e576e09458029d048102b6e91067",
+  "size": [
+    320,
+    180
+  ],
+  "source": "evidence/dunhuang/flight/return.mp4"
+}

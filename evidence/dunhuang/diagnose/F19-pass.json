@@ -1,0 +1,74 @@
+{
+  "analysis": [
+    192,
+    108
+  ],
+  "codec": "h264",
+  "events": {
+    "black": [],
+    "cut": [],
+    "flicker": [],
+    "motion_spike": [],
+    "near_repeat": [],
+    "possible_cut": [],
+    "repeat": []
+  },
+  "first": 78,
+  "fps": 24,
+  "frames": 16,
+  "last": 93,
+  "mean_range": [
+    51.072,
+    54.338
+  ],
+  "peaks": {
+    "delta": [
+      {
+        "frame": 93,
+        "value": 8.3182
+      },
+      {
+        "frame": 92,
+        "value": 8.1929
+      },
+      {
+        "frame": 91,
+        "value": 7.8898
+      }
+    ],
+    "flow95": [
+      {
+        "frame": 92,
+        "value": 1.6765
+      },
+      {
+        "frame": 93,
+        "value": 1.6647
+      },
+      {
+        "frame": 91,
+        "value": 1.5487
+      }
+    ],
+    "residual": [
+      {
+        "frame": 91,
+        "value": 4.4576
+      },
+      {
+        "frame": 92,
+        "value": 4.4471
+      },
+      {
+        "frame": 93,
+        "value": 4.4416
+      }
+    ]
+  },
+  "sha256": "a8b27d3ee205748babf0c3a9d965ccef1ba0f1aae076fef1f91f397fdfe8e3a8",
+  "size": [
+    320,
+    180
+  ],
+  "source": "evidence/dunhuang/flight/pass.mp4"
+}

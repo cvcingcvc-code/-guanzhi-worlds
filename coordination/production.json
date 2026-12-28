@@ -24,6 +24,47 @@
       "record": "docs/dunhuang/RENDER_QUEUE.md"
     },
     {
+      "id": "M1-E",
+      "owner": "A0+A4",
+      "targets": [
+        "film",
+        "making"
+      ],
+      "kinds": [
+        "edit"
+      ],
+      "scope": "A0 edit and original score with M1-S synchronised foley by A4",
+      "record": "docs/dunhuang/AGENT_TASKS.md"
+    }
+  ],
+  "completed": [
+    {
+      "id": "D9-C",
+      "owner": "A1",
+      "kinds": [
+        "review"
+      ],
+      "targets": [
+        "film"
+      ],
+      "scope": "seven motion trials and temporal checks",
+      "state": "study",
+      "record": "docs/dunhuang/MOTION_CHECK.md"
+    },
+    {
+      "id": "D4-F",
+      "owner": "A1",
+      "targets": [
+        "flight"
+      ],
+      "kinds": [
+        "review"
+      ],
+      "scope": "same-camera material and light comparison",
+      "record": "docs/dunhuang/PROCESS.md",
+      "state": "verified"
+    },
+    {
       "id": "M1-A",
       "owner": "A0",
       "targets": [
@@ -37,35 +78,16 @@
         "model"
       ],
       "scope": "lotus pond, birds, bridges, halls, ensemble and camera",
-      "record": "docs/dunhuang/AGENT_TASKS.md"
+      "record": "docs/dunhuang/RENDER_QUEUE.md",
+      "state": "verified",
+      "projects": {
+        "bloom": "showcase/dunhuang/projects/bloom.blend",
+        "pond": "showcase/dunhuang/projects/pond.blend",
+        "procession": "showcase/dunhuang/projects/procession.blend",
+        "revel": "showcase/dunhuang/projects/revel.blend",
+        "dusk": "showcase/dunhuang/projects/dusk.blend"
+      }
     },
-    {
-      "id": "M1-E",
-      "owner": "A0+A4",
-      "targets": [
-        "film",
-        "making"
-      ],
-      "kinds": [
-        "edit"
-      ],
-      "scope": "A0 edit and original score with M1-S synchronised foley by A4",
-      "record": "docs/dunhuang/AGENT_TASKS.md"
-    },
-    {
-      "id": "D4-F",
-      "owner": "A1",
-      "targets": [
-        "flight"
-      ],
-      "kinds": [
-        "review"
-      ],
-      "scope": "same-camera material and light comparison",
-      "record": "docs/dunhuang/AGENT_TASKS.md"
-    }
-  ],
-  "completed": [
     {
       "id": "M1-D",
       "owner": "A4",

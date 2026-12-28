@@ -1,0 +1,74 @@
+{
+  "analysis": [
+    192,
+    108
+  ],
+  "codec": "h264",
+  "events": {
+    "black": [],
+    "cut": [],
+    "flicker": [],
+    "motion_spike": [],
+    "near_repeat": [],
+    "possible_cut": [],
+    "repeat": []
+  },
+  "first": 153,
+  "fps": 24,
+  "frames": 64,
+  "last": 216,
+  "mean_range": [
+    180.904,
+    181.681
+  ],
+  "peaks": {
+    "delta": [
+      {
+        "frame": 165,
+        "value": 2.4853
+      },
+      {
+        "frame": 166,
+        "value": 2.4705
+      },
+      {
+        "frame": 162,
+        "value": 2.3553
+      }
+    ],
+    "flow95": [
+      {
+        "frame": 214,
+        "value": 1.0474
+      },
+      {
+        "frame": 164,
+        "value": 1.0019
+      },
+      {
+        "frame": 166,
+        "value": 0.9489
+      }
+    ],
+    "residual": [
+      {
+        "frame": 161,
+        "value": 1.9877
+      },
+      {
+        "frame": 205,
+        "value": 1.9722
+      },
+      {
+        "frame": 163,
+        "value": 1.9677
+      }
+    ]
+  },
+  "sha256": "e30c852d35c9435d6f25d7ca4a7e9215a16635accf7bb3783901895025088fb3",
+  "size": [
+    384,
+    216
+  ],
+  "source": "evidence/dunhuang/revel/turn.mp4"
+}

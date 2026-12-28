@@ -1,0 +1,427 @@
+--- mural.py
++++ mural.py
+@@ -32,16 +31,0 @@
+-BRIDGE = {'pond':'M10', 'procession':'P05'}
+-
+-
+-def bridge_witness():
+-    """Both sides of the edit must preserve all feet, walkers and hand props."""
+-    refs = {}
+-    for key, take in BRIDGE.items():
+-        path = ROOT/'evidence/dunhuang/within'/take/'projection.json'
+-        record = read(path)
+-        if record['shot']!=key or record['feet']!=12 or record['frames']!=FPS*(CUTS[key][1]-CUTS[key][0]):
+-            raise ValueError('Unmatched bridge inspection')
+-        refs[key] = record, digest(path)
+-    a, b = (refs[k][0]['cut'] for k in BRIDGE)
+-    if not a or a!=b:
+-        raise ValueError('Unmatched bridge cut')
+-    return refs
+@@ -83 +67 @@
+-        # Keep an object on its correct side as it passes behind the listener.
++        # The second bridge briefly falls behind us. Never mirror rear sources.
+@@ -92,36 +75,0 @@
+-
+-
+-def pond_surface(water, centre):
+-    """Vertical heights interpolated on the animated triangular pond mesh.
+-
+-    Waves change z only. Restrict the triangles to a patch around the first
+-    contact so that no full-resolution acceleration tree is needed per frame.
+-    """
+-    mesh = water.data
+-    mesh.calc_loop_triangles()
+-    faces = np.empty(3*len(mesh.loop_triangles),np.int32)
+-    mesh.loop_triangles.foreach_get('vertices',faces)
+-    faces = faces.reshape(-1,3)
+-    world = np.asarray(water.matrix_world)
+-    points = xyz(water) @ world[:3,:3].T + world[:3,3]
+-    local = np.abs(points[:,:2]-centre[:2]).max(axis=1)<1.17
+-    iv, tri = np.unique(faces[np.all(local[faces],axis=1)],return_inverse=True)
+-    tri = tri.reshape(-1,3)
+-    uv = points[iv[tri],:2]
+-    origin = uv[:,0]
+-    solve = np.linalg.inv(uv[:,1:]-origin[:,None])
+-
+-    def heights(ob, xy):
+-        relative = xy[:,None,:]-origin
+-        coeff = np.einsum('aji,jik->ajk',relative,solve)
+-        weights = np.concatenate((1.-coeff.sum(axis=-1,keepdims=True),coeff),axis=2)
+-        margin = np.min(weights,axis=2)
+-        choice = margin.argmax(axis=1)
+-        if margin.max(axis=1).min() < -1.e-5:
+-            raise ValueError('Lamp outside local surface patch')
+-        v = np.asarray([ob.data.vertices[int(j)].co[:] for j in iv]) @ world[:3,:3].T + world[:3,3]
+-        if np.max(np.abs(v[:,:2]-points[iv,:2]))>1.e-5:
+-            raise ValueError('Horizontal wave deformation')
+-        z = v[tri[choice],2]
+-        return np.sum(weights[np.arange(len(choice)),choice]*z,axis=1)
+-    return heights
+@@ -256 +203,0 @@
+-        self.checks['wake_end_m'] = {name:[rounded(x) for x in v[-1]] for name,v in wakes.items()}
+@@ -269,3 +215,0 @@
+-        ref, witness = bridge_witness()[self.shot]
+-        cut = ref['cut']
+-        assert all(ob.name in cut for ob in shoes)
+@@ -278,5 +221,0 @@
+-            if f==(1 if self.shot=='procession' else self.frames):
+-                for key, matrix in cut.items():
+-                    pose = self.sc.objects[key].matrix_world
+-                    if [rounded(x) for row in pose for x in row]!=matrix:
+-                        raise ValueError(f'Bridge pose at the cut changed for {key}')
+@@ -308,6 +247,8 @@
+-        landings = {(name,b+1) for name,windows in ref['flights'].items()
+-                    for a,b in windows if b < self.frames}
+-        assert len(footfalls)==len(landings) and set(footfalls)==landings
+-        assert ref['support_probes']==supports
+-        self.checks.update(reference_sha256=witness, matching_landings=len(landings),
+-                           matching_cut_transforms=len(cut))
++        if self.shot=='procession':
++            path = ROOT/'evidence/dunhuang/within/P05/projection.json'
++            ref = read(path)
++            landings = {(name,b+1) for name,windows in ref['flights'].items()
++                        for a,b in windows if b < self.frames}
++            assert len(footfalls)==len(landings) and set(footfalls)==landings
++            assert ref['support_probes']==supports
++            self.checks.update(reference_sha256=digest(path), matching_landings=len(landings))
+@@ -316 +256,0 @@
+-        from mathutils import Vector
+@@ -318,2 +257,0 @@
+-        ducks = [sc.objects['双游 · '+s] for s in ('鸳','鸯')]
+-        wakes = defaultdict(list)
+@@ -331,2 +268,0 @@
+-            for duck in ducks:
+-                wakes[duck.name].append(tuple(duck.matrix_world @ Vector((-.237, 0., .016))))
+@@ -341,3 +276,0 @@
+-        self.checks['wake_start_m'] = {name:[rounded(x) for x in v[0]] for name,v in wakes.items()}
+-        for name,path in wakes.items():
+-            self.sweep(name, path, 'wake', 5, 27, .005, -velocity(np.array(path)[:,2]))
+@@ -351,3 +284,2 @@
+-                e['arc_frames'] = [max(-i,-5), 0, min(5,self.frames-1-i)]
+-                e['pan_arc'] = [source(i+j+1, self.shot, p[i+j], self.cameras[i+j], 'wings', body)['pan']
+-                                for j in e['arc_frames']]
++                e['pan_arc'] = [source(k+1, self.shot, p[k], self.cameras[k], 'wings', body)['pan']
++                                for k in (max(i-5,0), i, min(i+5,self.frames-1))]
+@@ -404,92 +335,0 @@
+-    def dusk(self):
+-        sc = self.sc
+-        sc.frame_set(1)
+-        water = sc.objects['池面 · 殿影']
+-        cups = [obj for obj in sc.objects if obj.name.startswith('莲灯 · ') and obj.data.shape_keys]
+-        if len(cups)!=1:
+-            raise ValueError('Expected one opening lamp')
+-        cup, root = cups[0], cups[0].parent
+-        wicks = [child for child in root.children if child.name.startswith('心焰 · ')]
+-        assert len(wicks)==1
+-        fire = wicks[0]
+-        # Follow four heights on the outer flame's centre line. Test real
+-        # sightlines through the moving cup from the active camera.
+-        points = xyz(fire)
+-        outer = fire.data.polygons[0].material_index
+-        skin = np.unique([i for face in fire.data.polygons if face.material_index==outer
+-                          for i in face.vertices])
+-        heights = points[skin,2]
+-        centreline = []
+-        for height in (.48, .67, .84, 1.):
+-            z = heights.max()*height
+-            nearest = heights[np.abs(heights-z).argmin()]
+-            centreline.append(skin[heights==nearest])
+-        from mathutils import Vector
+-        clear, bend = [], []
+-        below = np.flatnonzero(xyz(cup)[:,2]<-.044)
+-        assert len(below)>=15
+-        rings = sorted((ob for ob in sc.objects if ob.name.startswith('触水 · ')),
+-                       key=lambda ob:ob.name)
+-        assert len(rings)==3
+-        ripples = []
+-        sample = pond_surface(water,np.array(root.matrix_world.translation))
+-        stem,tip,glow,delta,wet,folds = [],[],[],[],[],[]
+-        for f, graph in self.play():
+-            if f<=42:
+-                v = cup.evaluated_get(graph)
+-                world = np.asarray(v.matrix_world)
+-                rim = xyz(v)[below] @ world[:3,:3].T + world[:3,3]
+-                centres = np.asarray([ob.matrix_world.translation[:] for ob in rings])
+-                xy = np.vstack((rim[:,:2], centres[:,:2]))
+-                depths = sample(water.evaluated_get(graph),xy)
+-                ripples.append(centres[:,2]-depths[-len(rings):])
+-                surface = depths[:-len(rings)]
+-                gap = rim[:,2]-surface
+-                j = int(np.argmin(gap))
+-                delta.append(gap[j])
+-                wet.append((rim[j,0],rim[j,1],surface[j]))
+-            stem.append(tuple(root.matrix_world.translation))
+-            tip.append(tuple(fire.matrix_world.translation))
+-            glow.append(fire.scale.x)
+-            bend.append(fire.data.shape_keys.key_blocks['微焰'].value if fire.data.shape_keys else 0.)
+-            seen = 0
+-            if fire.scale.x>.02:
+-                mesh = cup.evaluated_get(graph)
+-                moving = xyz(fire.evaluated_get(graph))
+-                eye, projection = self.cameras[-1]
+-                local = mesh.matrix_world.inverted()
+-                origin = local @ eye
+-                for ring in centreline:
+-                    aim = fire.matrix_world @ Vector(moving[ring].mean(axis=0))
+-                    clip = projection @ aim.to_4d()
+-                    if clip.w<=0. or max(abs(clip.x),abs(clip.y))>=clip.w:
+-                        continue
+-                    ray = local @ aim-origin
+-                    hit,_,_,_ = mesh.ray_cast(origin,ray.normalized(),distance=ray.length-.0001)
+-                    seen += int(not hit)
+-            clear.append(seen)
+-            folds.append([ob.value for ob in cup.data.shape_keys.key_blocks[1:]])
+-        delta = np.array(delta)
+-        first = int(np.flatnonzero(delta<=0.)[0])
+-        assert first>0 and np.all(delta[:first]>0.)
+-        ripples = np.array(ripples)
+-        visible = [int(np.flatnonzero(v>0.)[0]) for v in ripples.T]
+-        self.save('ring_height_mm',ripples*1000)
+-        self.save('bottom_clearance_mm',delta*1000)
+-        self.save('wick_width_scale',glow)
+-        self.save('wick_bend',bend)
+-        self.save('closed_petals',folds)
+-        opening = -velocity(np.asarray(folds))
+-        centre = opening.mean(axis=1)
+-        flower = int(np.argmax(centre))
+-        peak = int(np.argmax(velocity(glow)))
+-        light = next(j for j in range(peak,self.frames-2) if min(clear[j:j+3])>=2)
+-        self.save('visible_wick_points',clear)
+-        self.checks.update(ring_frames=[j+1 for j in visible],cup_vertices=len(below), first_wet=first+1,
+-                           petal_peaks=(opening.argmax(axis=0)+1).tolist(),
+-                           wick_peak=peak+1, wick_frame=light+1)
+-        self.add(first, wet[first], 'lamp', cup.name, gap_mm=rounded(delta[first]*1000),
+-                 ripple_delay=max(0,visible[0]-first)*SPF)
+-        self.add(flower, stem[flower], 'lotus', cup.name, opening_rate=rounded(centre[flower]))
+-        self.add(light, tip[light], 'flame', fire.name, growth_rate=rounded(velocity(glow)[light]))
+-
+@@ -531,2 +370,0 @@
+-    if shot in BRIDGE:
+-        assert reference==bridge_witness()[shot][0]['project_sha256']
+@@ -560 +398 @@
+-        path = np.interp((np.arange(n)-lead)/SPF, event['arc_frames'], event['pan_arc'])
++        path = np.interp((np.arange(n)-lead)/SPF, [-5.,0.,5.], event['pan_arc'])
+@@ -670,2 +508,2 @@
+-    design = {'sip':(.386,.041,.00367,7), 'lift':(.426,.071,.00312,4),
+-              'eddy':(.72,.26,.0038,12), 'wake':(.536,.124,.00419,16),
++    design = {'sip':(.386,.041,.00417,7), 'lift':(.426,.071,.00332,4),
++              'eddy':(.72,.26,.00428,12), 'wake':(.536,.124,.00526,16),
+@@ -709 +547 @@
+-            noise[j:j+len(u)] += rng.uniform(.561,1.41)*x
++            noise[j:j+len(u)] += rng.uniform(.671,1.632)*x
+@@ -748 +586 @@
+-            wave = (sole+.56*board+.48*brush)*gate(t,rng.uniform(.0061,.0131),.091)
++            wave = (sole+.71*board+.48*brush)*gate(t,rng.uniform(.0061,.0131),.091)
+@@ -752,2 +589,0 @@
+-            else:
+-                gain *= .895
+@@ -786,4 +622 @@
+-            if e['kind']=='lotus':
+-                amp = .000812*distance_gain(e,3.4)*(.47+.46*e['opening_rate'])
+-            else:
+-                amp = .001843*distance_gain(e,5.12)*(.64+.782*e['angular_speed'])
++            amp = .001843*distance_gain(e,5.12)*(.64+.782*e['angular_speed'])
+@@ -825,40 +657,0 @@
+-def lantern(a,rng,events):
+-    """A soft floating cup breaks the surface. A small wick stirs in the air."""
+-    for e in events:
+-        if e['kind']=='lamp':
+-            t = seconds(.73)
+-            touch = (.72*band(rng,len(t),108,282)+.65*band(rng,len(t),316,754)
+-                     +.462*band(rng,len(t),876,2689))
+-            touch *= .855*np.exp(-21*t)*gate(t,.014,.154)
+-            ripples = .54*band(rng,len(t),167,639)+.27*band(rng,len(t),765,2286)
+-            rim = grains(rng,t,244,1360,4261,.0037)
+-            stress = gate(t,.076,.663)*wandering(rng,t,.067,.226)
+-            lag = e['ripple_delay']
+-            pulse = np.zeros(len(t)+lag)
+-            pulse[:len(t)] = touch
+-            pulse[lag:] += .396*(ripples+.198*rim)*stress
+-            # A few small air releases after the rim has parted the water.
+-            for j,sec in enumerate((.006,.015,.031,.048,.084,.142,.196,.268)):
+-                u = seconds(.104)
+-                radius = rng.uniform(.0023,.0047)*(1.15-.046*j)
+-                hz = np.sqrt(3.*1.4*101325./998.)/(TAU*radius)
+-                fizz = np.sin((TAU*hz)*(u-.00198*(1.-np.exp(-u*86))))
+-                fizz *= np.exp(-u*(39.+hz*.051))*gate(u,.00138,.017)
+-                start = lag+round((sec+rng.uniform(-.003,.007))*RATE)
+-                pulse[start:start+len(u)] += fizz*(.484-.046*j)
+-            emit(a,e,pulse,.00417*distance_gain(e,3.68),echo=.118)
+-        else:
+-            life = rng.uniform(.421,.65)
+-            t = seconds(life)
+-            glow = .55*band(rng,len(t),235,584)+.371*band(rng,len(t),1842,3726)
+-            heat = moving_band(rng,t,916.+233*np.sin(TAU*t/life),174.)
+-            air_noise = (glow+.216*heat)*gate(t,.122,life-.111)*wandering(rng,t,.037,.261)
+-            # A wick contracts a little unevenly. Each short grain dies unpitched.
+-            for sec in (.137,.228):
+-                u = seconds(.031)
+-                flare = band(rng,len(u),1300,5180)*gate(u,.00132,.012)*np.exp(-231*u)
+-                start = round((sec+rng.uniform(-.017,.021))*RATE)
+-                air_noise[start:start+len(u)] += rng.uniform(.31,1.08)*flare
+-            emit(a,e,air_noise,.00151*distance_gain(e,3.8),lead=round(.115*RATE))
+-
+-
+@@ -867 +659,0 @@
+-    witnesses = bridge_witness()
+@@ -875,5 +666,0 @@
+-        if shot in witnesses:
+-            ref, witness = witnesses[shot]
+-            assert data['project_sha256']==ref['project_sha256']
+-            assert data['checks']['reference_sha256']==witness
+-            assert data['checks']['matching_cut_transforms']==len(ref['cut'])
+@@ -889,5 +675,0 @@
+-    if not provisional:
+-        end = read(folder/'bloom.json')['checks']['wake_end_m']
+-        begin = read(folder/'pond.json')['checks']['wake_start_m']
+-        if max(np.linalg.norm(np.array(begin[n])-end[n]) for n in end)>.001:
+-            raise ValueError('Waterfowl moved across the cut')
+@@ -910,2 +692,2 @@
+-              brush:('willow','petal','lotus'), feather:('wings',), steps:('plank','carpet'),
+-              cloth:('hem','silk','sash','banner'), lantern:('lamp','flame')}
++              brush:('willow','petal'), feather:('wings',), steps:('plank','carpet'),
++              cloth:('hem','silk','sash','banner')}
+@@ -916,2 +697,0 @@
+-        if fn is lantern and 'dusk' not in records:
+-            continue
+@@ -924 +703,0 @@
+-        levels[label]['pcm_sha256'] = sha256(a.tobytes()).hexdigest()
+@@ -959,66 +737,0 @@
+-
+-
+-def timeline(folder, data, events):
+-    """Draw a time/azimuth map below smoothed left and right digital levels."""
+-    from html import escape
+-    pigments = ('#16747a','#54753d','#554877','#a45928','#a13e39','#c58a20')
+-    groups = [('水流与白鹿', ('eddy','wake','sip','lift','breath','falls')),
+-              ('柳丝与花瓣', ('willow','petal')), ('丹顶鹤', ('wings',)),
+-              ('履与足', ('carpet','plank')), ('衣料与幡', ('sash','silk','hem','banner')),
+-              ('灯与水', ('flame','lamp','lotus'))]
+-    sections = ('青绿山水','双鸳开莲','鹤入池台','桥上行列','反弹琵琶','持莲飞天','月下浮灯')
+-    svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="712" viewBox="0 0 1520 712">',
+-           '<title>千年敦煌 · 环境与动作声</title>',
+-           '<rect width="1520" height="712" fill="#f9f3e5"/>',
+-           '<g font-family="Noto Sans CJK SC, sans-serif" fill="#443027">']
+-    def text(x,y,s,k=17,align='middle'):
+-        svg.append(f'<text x="{x}" y="{y}" text-anchor="{align}" font-size="{k}">{escape(s)}</text>')
+-    def line(x1,y1,x2,y2,tone='#b5a38d',width=1):
+-        svg.append(f'<path d="M{x1} {y1}L{x2} {y2}" fill="none" stroke="{tone}" stroke-width="{width}"/>')
+-    def x(seconds):
+-        return 147+21.5*seconds
+-    text(29,42,'千年敦煌 · 环境与动作声',26,'start')
+-    text(1481,41,'48 kHz   /   双声道   /   24 帧每秒   /   62 秒',17,'end')
+-    for i,(a,b) in enumerate(CUTS.values()):
+-        if i%2==0:
+-            svg.append(f'<rect x="{x(a)}" y="64" width="{x(b)-x(a)}" height="557" fill="#f1e8d6"/>')
+-        text(x((a+b)/2.),89,sections[i],19)
+-        text(x(a),117,str(a),15)
+-        line(x(a),125,x(a),621)
+-    text(x(SPAN),117,str(SPAN),15)
+-    line(x(SPAN),125,x(SPAN),621)
+-    text(27,117,'秒',16,'start')
+-    for tick in range(SPAN):
+-        line(x(tick),125,x(tick),132)
+-    for db in (-20,-30,-40,-50):
+-        y = 146+3*(-db-20)
+-        line(x(0),y,x(SPAN),y,'#dacbb6')
+-        text(131,y+5,'−'+str(-db),14,'end')
+-    text(27,177,'电平',17,'start')
+-    text(27,201,'dBFS',15,'start')
+-    rms = np.mean(np.square(data.reshape(SPAN*20, RATE//20, 2),dtype=float),axis=1)
+-    db = np.clip(10.*np.log10(np.maximum(rms,1.e-12)),-54.,-14.)
+-    for c,name in enumerate(('左声道','右声道')):
+-        color = (pigments[0],pigments[4])[c]
+-        points = ' '.join(f'{x((i+.5)/20):.1f},{146+3*(-v-20):.1f}' for i,v in enumerate(db[:,c]))
+-        svg.append(f'<polyline points="{points}" fill="none" stroke="{color}" stroke-width="1.4"/>')
+-        line(28,259+c*24,51,259+c*24,color,3)
+-        text(59,264+c*24,name,14,'start')
+-    text(x(0),282,'上图是每 50 毫秒的均方根电平，下图按声音到达近耳的时刻标点。每行中线居中，向上偏右，向下偏左。',16,'start')
+-    for row,(heading,kinds) in enumerate(groups):
+-        y = 323+54*row
+-        text(27,y+6,heading,17,'start')
+-        line(x(0),y,x(SPAN),y,'#cdbca2')
+-        for e in events:
+-            if e['kind'] not in kinds:
+-                continue
+-            u,v = x(e['arrive']/RATE), y-23*e['pan']
+-            tip = f"{e['source']} · {e['frame']} 帧 · {e['arrive']/RATE:.5f} 秒 · {e['pan']:+.3f}"
+-            svg.append(f'<circle cx="{u:.2f}" cy="{v:.2f}" r="3.7" fill="{pigments[row]}" '
+-                       f'fill-opacity=".86"><title>{escape(tip)}</title></circle>')
+-    line(27,640,1481,640)
+-    text(27,673,'动作点取自工程与镜头投影。风、流水底声与反射持续变化，未单独画点。',16,'start')
+-    text(1481,673,f'{len(events)} 个动作点',16,'end')
+-    svg.append('</g></svg>')
+-    with (folder/'timeline.svg').open('x', encoding='utf-8') as fp:
+-        fp.write('\n'.join(svg)+'\n')
+@@ -1054 +766,0 @@
+-    timeline(folder, data, contacts)
+@@ -1067 +778,0 @@
+-                  timeline_sha256=digest(folder/'timeline.svg'),
+@@ -1071,58 +781,0 @@
+-
+-
+-def verify(folder, area):
+-    """Read the saved parts in a separate pass and verify every output sample."""
+-    import json
+-    report = read(area/'mural.json')
+-    mix = area/'mural.wav'
+-    assert not report['provisional'] and digest(mix)==report['sha256']
+-    acc = np.zeros((COUNT,2),dtype='f')
+-    parts = ('wind','water','eddies','brush','feather','steps','cloth','lantern')
+-    for part in parts:
+-        rate, a = wavfile.read(area/(part+'.wav'))
+-        assert rate==RATE and a.dtype==np.float32 and a.shape==acc.shape
+-        assert sha256(a.tobytes()).hexdigest()==report['groups_before_gain'][part]['pcm_sha256']
+-        acc += a
+-    rebuilt = sosfilt(butter(2,33.,fs=RATE,btype='highpass',output='sos'),acc,axis=0)
+-    edge = round(.103*RATE)
+-    x = np.linspace(0.,1.,edge)
+-    env = x*x*(3.-2.*x)
+-    rebuilt[:edge] *= env[:,None]
+-    rebuilt[-edge:] *= env[::-1,None]
+-    reference = rebuilt.astype(np.float32)
+-    assert np.array_equal(reference,wavfile.read(area/'raw.wav')[1])
+-    reference *= np.float32(10**(report['gaindb']/20.))
+-    r,data = wavfile.read(mix)
+-    assert r==RATE and np.array_equal(data,reference) and np.isfinite(reference).all()
+-    probe = ['ffprobe','-v','error','-select_streams','a','-show_entries',
+-             'stream=codec_name,time_base,duration_ts,duration,channels,sample_rate,sample_fmt,bits_per_sample',
+-             '-of','json',str(mix)]
+-    audio, = json.loads(subprocess.check_output(probe))['streams']
+-    assert audio['codec_name']=='pcm_f32le' and audio['duration_ts']==COUNT
+-    assert audio['channels']==2 and int(audio['sample_rate'])==RATE
+-    shots = sorted(report['shots'].values(),key=lambda s:s['first_sample'])
+-    assert [s['first_sample'] for s in shots]==[s*RATE for s in (0,9,15,24,31,43,55)]
+-    hashes = [sha256(channel.tobytes()).hexdigest() for channel in data.T]
+-    assert hashes[0]!=hashes[1]
+-    marks = read(area/'objects.json')
+-    assert digest(area/'objects.json')==report['direct_sha256']
+-    assert report['objects']==len(marks)
+-    for e in marks:
+-        assert e['sample']%SPF==0 and 0<=e['first_60']<=e['peak_sample']<=e['last_60']<COUNT
+-        assert e['right_minus_left_samples']==-round(RATE*.00043*e['pan'])
+-        assert abs(e['pan'])<=.05 or e['right_minus_left_db']*e['pan']>0.
+-    frames = np.mean(np.square(data.reshape(-1,SPF,2),dtype=float),axis=1)
+-    levels = 10*np.log10(np.maximum(frames,1.e-15))
+-    cross = np.sum(np.multiply(data[:,0],data[:,1],dtype=float).reshape(-1,SPF),axis=1)
+-    corr = cross/(SPF*np.sqrt(np.prod(frames,axis=1)))
+-    assert np.isfinite(corr).all()
+-    proof = dict(wav=report['sha256'],ffprobe=audio,sample_peaks=np.abs(data).argmax(axis=0).tolist(),
+-                 peak_levels_dbfs=(20*np.log10(np.max(abs(data),axis=0))).round(6).tolist(),
+-                 pcm_lr_sha256=hashes,stems=len(parts),rebuilt_pcm_matches=True,events_verified=len(marks),
+-                 frame_level_range_dbfs=[levels.min(axis=0).round(6).tolist(),levels.max(axis=0).round(6).tolist()],
+-                 minimum_frame_correlation=rounded(corr.min()),
+-                 zero_frames=int(np.count_nonzero(frames.sum(axis=1)==0)),
+-                 cuts_max_relative_jump=max(max(e.get('jump_over_local_peak',[0])) for e in shots),
+-                 min_pan=min(e['pan'] for e in marks),max_pan=max(e['pan'] for e in marks))
+-    write(folder/'independent.json',proof)
+-    print(proof,flush=True)
+@@ -1136 +788,0 @@
+-    parser.add_argument('--verify',help='Audit a full take created with --stems')
+@@ -1142,5 +794 @@
+-    if args.verify:
+-        if args.measure or args.project or args.logs or args.stems or args.provisional or any(folder.iterdir()):
+-            parser.error('Use a fresh output and only --verify with the name of a take')
+-        verify(folder, output(args.verify))
+-    elif args.measure:
++    if args.measure:
