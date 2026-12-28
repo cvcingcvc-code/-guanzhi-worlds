@@ -144,3 +144,12 @@ python scripts/dunhuang.py pond build/dunhuang/within/M02/pond --save --preview 
 ## M03、M04 · 云山与双游
 
 逐次用 M02 同一命令，仅换输出 `build/dunhuang/within/M03/pond` 与 `M04/pond`。保留各自工程回执和精选原帧。M03 可从 M04 源码略去 `birds.swim` 复作，M04 加两只鸳鸯。均从独立压缩工程复开，单线程 Cycles CPU。按 108、1、216 帧顺序，前者为 8.489、9.776、4.208 秒，峰值 575.0 MiB，后者为 8.055、10.891、14.701 秒，峰值 568.6 MiB。有单独旧片和角色、山水试作并行，不能用这些数直接乘高清帧数。
+
+## B01、B02、M05 · 水底机位与鹤群
+
+```sh
+python scripts/dunhuang.py bloom build/dunhuang/within/B02/bloom --save --preview --width 672 --samples 4 --bounces 1 --threads 1 --frames 1,72,144,36,108
+python scripts/dunhuang.py pond build/dunhuang/within/M05/pond --save --preview --width 768 --samples 4 --bounces 1 --threads 1 --frames 108,48,72,145,1,216
+```
+
+B01 是同样命令换输出，保留工作区 `build/dunhuang/within/B01/src` 原稿便于比较。B01 每帧 7.206–9.045 秒，峰值 579.7 MiB。B02 每帧 3.307–8.73 秒，579.1 MiB。M05 每帧 5.615–10.988 秒，577.4 MiB。帧收据含每张的实际焦距、机位与耗时。两路共用 M05 提交的 `within`，正式片尚未入队。

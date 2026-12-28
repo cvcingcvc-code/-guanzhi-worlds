@@ -67,29 +67,30 @@ def duck(m,g,male):
     k.ball((.227,0,.295),(.154,.139,.156),m['plum'] if male else back,16,8)
     root=k.finish('双游 · '+label,g,center=False)
     k=Mesh()
-    k.ball((0,0,.127),(.162,.139,.152),m['wine'] if male else m['clay'],18,12)
-    body(k,[(-.311,.019,.057,.009),(-.197,.087,.155,.086),(-.084,.134,.174,.109),
-            (.011,.138,.207,.078),(.131,.08,.188,.035),(.16,.01,.18,.01)],back)
+    k.ball((0,0,.127),(.162,.139,.151),m['wine'] if male else m['clay'],22,14)
+    body(k,[(-.302,.019,.093,.007),(-.203,.087,.154,.081),(-.084,.134,.173,.112),
+            (.011,.138,.213,.085),(.126,.082,.207,.045),(.16,.01,.19,.01)],back)
     body(k,[(.113,.053,.121,.038),(.167,.054,.094,.027),(.274,.049,.083,.018),
             (.3,.011,.084,.005)],m['red'] if male else m['brown'],12)
     for s in (-1,1):
         path(k,[(.138,s*.047,.103),(.218,s*.053,.083),(.291,s*.024,.088)],.007,dark,.24)
         for j in range(3):
-            p=V((.039,.083*s,.226-j*.026))
-            leaf(k,p,V((-.389,.027*s,.024-j*.076)),Z*.049,s*.032,
+            p=V((.012,.085*s,.208-j*.022))
+            leaf(k,p,V((-.318,.008*s,.008-j*.06)),Z*.042,s*.024,
                  [back,dark,m['amber']][j],m['ink'],m['gold'])
         if male:
             for j in range(7):
-                p=V((.085-.021*j,.092*s,.136))
-                leaf(k,p,V((-.052-j*.014,.099*s,-.174-j*.008)),V((.037,.01*s,-.014)),.005,
+                p=V((.085-.021*j,.092*s,.126))
+                leaf(k,p,V((-.042-j*.011,.069*s,-.171-j*.005)),V((.042,.01*s,-.011)),.005,
                      m['earth' if j%2 else 'coral'],m['wine'],m['sun'])
-        p=V((.068,.141*s,.149))
-        path(k,bez([(.16,.042*s,.135),(.086,.19*s,.161),(-.11,.186*s,.204),
-                    (-.28,.118*s,.114)],11),.043 if male else .013,m['ivory'],.79,7)
-        for r,hue in [(.042,'white'),(.031,'ink'),(.024,'gold'),(.019,'black')]:
-            k.ball(p,(r,r*.4,r),m[hue],10,6)
-            p.y+=.008*s
-        k.ball(p+V((.005,0,.008)),(.005,)*3,m['white'],7,4)
+        path(k,bez([(.152,.041*s,.168),(.07,.159*s,.201),(-.108,.147*s,.234),
+                    (-.253,.091*s,.124)],11),.029 if male else .009,m['ivory'],.81,7)
+        normal=V((.419,s*.904,.069))
+        p=V((.063,.123*s,.145))
+        for r,hue in [(.045,'white'),(.032,'ink'),(.025,'gold'),(.022,'black')]:
+            k.ball(p,(r,r*.543,r),m[hue],16,8)
+            p+=normal*.009
+        k.ball(p+V((.006,s*.001,.007)),(.006,)*3,m['white'],9,6)
     head=k.finish('回望 · '+label,g,center=False)
     head.parent=root
     head.location=(.265,0,.306)
@@ -101,7 +102,7 @@ def duck(m,g,male):
             b=V((.288-j*.172,s*(.434+j*.121),.024))
             c=V((-.575-j*.291,s*(.247+j*.079),.023))
             d=V((-1.34-j*.464,s*(.698+j*.172),.025))
-            path(k,bez([a,b,c,d]),.013-.0016*j,m[['white','green','sun'][j]],.956,3)
+            path(k,bez([a,b,c,d]),.0078-.0012*j,m[['white','green','sun'][j]],.956,3)
     wake=k.finish('分波 · '+label,g,center=False)
     return root,head,wake
 
@@ -116,11 +117,11 @@ def pair(sc,g,m,*,bloom=False):
         for f in frames(sc):
             t=(f-1)/24.
             beat=t*2.89+1.68*j
-            x=-2.83+.854*t-1.416*j
-            y=-7.05+.395*sin(.94*t)-.911*j
+            x=-2.83+.742*t-1.416*j
+            y=-6.939+.425*sin(.94*t)-.885*j+1.712*ease(t/6.1)
             if bloom:
                 x=-2.04+.722*t-1.361*j
-                y=-7.79+.42*sin(.84*t)-.783*j
+                y=-7.89+.268*sin(.84*t)-.442*j
             yaw=.337*cos(.94*t)-.086*j
             body_.location=(x,y,.014*sin(beat))
             wake.location=(x,y,.006*sin(beat))
@@ -129,8 +130,8 @@ def pair(sc,g,m,*,bloom=False):
             for ob in (body_,wake):
                 ob.keyframe_insert('location',frame=f)
                 ob.keyframe_insert('rotation_euler',frame=f)
-            head.rotation_euler=(.09*cos(.74*t+j),.05*sin(beat)+.72*max(0,sin(t*1.539+j))**9,
-                                 .327*cos(.524*t+j)-1.87*max(0,cos(t*1.106+j+2.69))**8)
+            head.rotation_euler=(.087*cos(.74*t+j),.044*sin(beat)+.61*max(0,sin(t*1.321+j))**9,
+                                 .172*cos(.524*t+j)-.32-1.22*max(0,cos(t*1.023+j+2.226))**8)
             head.keyframe_insert('rotation_euler',frame=f)
 
 

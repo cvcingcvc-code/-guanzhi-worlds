@@ -66,7 +66,7 @@ def create(shot, preview=False):
     elif shot in ('shrine','lotus'):
         from scenes.dunhuang import cavern
         cavern.build(sc, shot, preview=preview)
-    elif shot=='pond':
+    elif shot in ('pond','bloom'):
         from scenes.dunhuang import within
         within.build(sc,shot,preview=preview)
     elif shot in ('joinery','cliff','eaves') or shot.startswith('bay'):
