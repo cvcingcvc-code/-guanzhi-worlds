@@ -237,3 +237,15 @@ python -m scenes.dunhuang.within.check showcase/dunhuang/projects/pond.blend M10
 python -m scenes.dunhuang.within.sight P05-new
 python scripts/dunhuang_motioncheck.py M10-new build/dunhuang/inspect/M10/motion.mp4 --first 10
 ```
+
+## N04 触水与点灯连拍 · 09:56 UTC
+
+[第 23–78 帧](../../evidence/dunhuang/within/N04/motion/motion.mp4)逐帧用暮池归档拍摄，448×252，24 fps，4 采样，1 次反弹，1 线程。[拍摄日志](../../evidence/dunhuang/within/N04/motion/frames.jsonl)与[检查](../../evidence/dunhuang/within/N04/motion/inspection.json)共 56 帧，全部相异。A0 查看[24 宫格](../../evidence/dunhuang/within/N04/motion/selected.jpg)，第 23 帧灯托离水，第 25 帧已有接触，随后出三重弧波。第 49 帧莲瓣大开，第 59–64 帧火苗从瓣内探出。倒影被水波拉长，远处暖线较密。小画幅下铜线和倒影仍有细碎跳动，高清需复看。[单独解码](../../evidence/dunhuang/diagnose/N04.json)未报黑帧、重复、闪帧或突跳。独立重建只拍一张，见[恢复测试](RESTORE_TEST.md)。
+
+```sh
+python scripts/dunhuang.py dusk build/dunhuang/motion/N04 --blend showcase/dunhuang/projects/dusk.blend --frames 23:78 --width 448 --samples 4 --bounces 1 --threads 1 --film
+python scripts/dunhuang_review.py build/dunhuang/motion/N04 build/dunhuang/inspect/N04 --project showcase/dunhuang/projects/dusk.blend --proof 448 --thumbs 24
+python scripts/dunhuang_motioncheck.py N04-01 build/dunhuang/inspect/N04/motion.mp4 --first 23
+```
+
+同名检查目录已经存在时直接读取记录，不覆盖。独立复核时只改检查目录和诊断名称。

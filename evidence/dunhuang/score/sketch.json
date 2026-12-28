@@ -1,0 +1,158 @@
+{
+  "mix": "19c6fa5aed4497686ae936202eb200ce3d40d42f2d1add08a9cd10a7f5d6c48c",
+  "cuts": [
+    {
+      "shot": "river",
+      "source": "river/R11m-doe.mp4",
+      "sha256": "eec9a2ff20ea66412fa9db7f17642adf4cce965af7c85b1e2b0a8752a5e0e82b",
+      "first": 75,
+      "start_sample": 148000,
+      "end_exclusive": 196000,
+      "probe": {
+        "codec_name": "h264",
+        "width": 416,
+        "height": 234,
+        "avg_frame_rate": "24/1",
+        "duration": "1.000000",
+        "nb_read_frames": "24"
+      },
+      "start_frame": 1
+    },
+    {
+      "shot": "bloom",
+      "source": "within/B05/motion/motion.mp4",
+      "sha256": "faf4b34dde00cfe1eba741d36c1128c68bcad8c8ddc65d6d05bfe1656a137d31",
+      "first": 65,
+      "start_sample": 560000,
+      "end_exclusive": 608000,
+      "probe": {
+        "codec_name": "h264",
+        "width": 448,
+        "height": 252,
+        "avg_frame_rate": "24/1",
+        "duration": "1.000000",
+        "nb_read_frames": "24"
+      },
+      "start_frame": 25
+    },
+    {
+      "shot": "pond",
+      "source": "within/M10/motion/motion.mp4",
+      "sha256": "5ccbe27c5a49f9f4e55a683e19a450f9848435971e68083bfd0b8337eaeb1f45",
+      "first": 10,
+      "start_sample": 738000,
+      "end_exclusive": 882000,
+      "probe": {
+        "codec_name": "h264",
+        "width": 448,
+        "height": 252,
+        "avg_frame_rate": "24/1",
+        "duration": "3.000000",
+        "nb_read_frames": "72"
+      },
+      "start_frame": 49
+    },
+    {
+      "shot": "procession",
+      "source": "within/P05/motion/motion.mp4",
+      "sha256": "db2d71f36be5c45cc52c43c04b1a0af046b07529f2691bbf01df20a2e2cbffcc",
+      "first": 112,
+      "start_sample": 1374000,
+      "end_exclusive": 1422000,
+      "probe": {
+        "codec_name": "h264",
+        "width": 448,
+        "height": 252,
+        "avg_frame_rate": "24/1",
+        "duration": "1.000000",
+        "nb_read_frames": "24"
+      },
+      "start_frame": 121
+    },
+    {
+      "shot": "revel",
+      "source": "within/T05/motion/motion.mp4",
+      "sha256": "11529637ce6b3e1f7467d6e86212cb7434d6209d3e26383fb4f960d80d5349aa",
+      "first": 151,
+      "start_sample": 1788000,
+      "end_exclusive": 1836000,
+      "probe": {
+        "codec_name": "h264",
+        "width": 448,
+        "height": 252,
+        "avg_frame_rate": "24/1",
+        "duration": "1.000000",
+        "nb_read_frames": "24"
+      },
+      "start_frame": 145
+    },
+    {
+      "shot": "flight",
+      "source": "flight/depart.mp4",
+      "sha256": "919b4b59c26c5b17cf16f8c838cda46cfcfebf45d07a5779b04bbdb27a778e03",
+      "first": 16,
+      "start_sample": 2094000,
+      "end_exclusive": 2190000,
+      "probe": {
+        "codec_name": "h264",
+        "width": 320,
+        "height": 180,
+        "avg_frame_rate": "24/1",
+        "duration": "2.000000",
+        "nb_read_frames": "48"
+      },
+      "start_frame": 169
+    },
+    {
+      "shot": "flight",
+      "source": "flight/return.mp4",
+      "sha256": "538d81f5ffdbc59247439b21f158820f5bb0e576e09458029d048102b6e91067",
+      "first": 248,
+      "start_sample": 2558000,
+      "end_exclusive": 2622000,
+      "probe": {
+        "codec_name": "h264",
+        "width": 320,
+        "height": 180,
+        "avg_frame_rate": "24/1",
+        "duration": "1.333333",
+        "nb_read_frames": "32"
+      },
+      "start_frame": 217
+    },
+    {
+      "shot": "dusk",
+      "source": "within/N04/motion/motion.mp4",
+      "sha256": "94ff131077b7dc308bc28f2d98e35c0f74e3b642558414699fae36eabc64ed04",
+      "first": 23,
+      "start_sample": 2684000,
+      "end_exclusive": 2796000,
+      "probe": {
+        "codec_name": "h264",
+        "width": 448,
+        "height": 252,
+        "avg_frame_rate": "24/1",
+        "duration": "2.333333",
+        "nb_read_frames": "56"
+      },
+      "start_frame": 249
+    }
+  ],
+  "sha256": "8b6be72de309c4bd6317fa1a0244143c5dd11d9354bcc00220d32abc7fb11432",
+  "video": {
+    "codec_name": "h264",
+    "width": 448,
+    "height": 252,
+    "avg_frame_rate": "24/1",
+    "duration": "12.666667",
+    "nb_read_frames": "304"
+  },
+  "audio": {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "channels": 2,
+    "avg_frame_rate": "0/0",
+    "duration": "12.666000",
+    "nb_read_frames": "594"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "analysis": [
+    192,
+    108
+  ],
+  "codec": "h264",
+  "events": {
+    "black": [],
+    "cut": [],
+    "flicker": [],
+    "motion_spike": [],
+    "near_repeat": [],
+    "possible_cut": [],
+    "repeat": []
+  },
+  "first": 23,
+  "fps": 24,
+  "frames": 56,
+  "last": 78,
+  "mean_range": [
+    46.549,
+    68.544
+  ],
+  "peaks": {
+    "delta": [
+      {
+        "frame": 60,
+        "value": 12.6476
+      },
+      {
+        "frame": 61,
+        "value": 12.5951
+      },
+      {
+        "frame": 59,
+        "value": 12.558
+      }
+    ],
+    "flow95": [
+      {
+        "frame": 59,
+        "value": 9.0453
+      },
+      {
+        "frame": 58,
+        "value": 8.3739
+      },
+      {
+        "frame": 60,
+        "value": 7.7795
+      }
+    ],
+    "residual": [
+      {
+        "frame": 45,
+        "value": 8.021
+      },
+      {
+        "frame": 44,
+        "value": 7.9406
+      },
+      {
+        "frame": 46,
+        "value": 7.9141
+      }
+    ]
+  },
+  "sha256": "94ff131077b7dc308bc28f2d98e35c0f74e3b642558414699fae36eabc64ed04",
+  "size": [
+    448,
+    252
+  ],
+  "source": "build/dunhuang/inspect/N04/motion.mp4"
+}

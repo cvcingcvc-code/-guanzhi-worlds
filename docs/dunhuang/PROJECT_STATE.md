@@ -58,3 +58,7 @@ build/dh-env/bin/python scripts/dunhuang.py probe build/dunhuang/check00b --widt
 [山水入画](../../showcase/dunhuang/projects/river.blend)、[双鸳莲开](../../showcase/dunhuang/projects/bloom.blend)、[池台飞鹤](../../showcase/dunhuang/projects/pond.blend)、[桥上供花](../../showcase/dunhuang/projects/procession.blend)、[反弹琵琶](../../showcase/dunhuang/projects/revel.blend)、[一梦飞天](../../showcase/dunhuang/projects/flight.blend)、[归池月灯](../../showcase/dunhuang/projects/dusk.blend)全部已在云端制成并复开，按 216、144、216、168、288、288、168 帧顺接。24 帧每秒，全片 1,488 帧。H02 配乐在合成，M08 环境与动作声已交回。D9-C 有时间检测工具与七支试片实测，M10 另拍 72 帧。N04 还有连拍在运行。M10 与 N04 同步后需从 GitHub 回读。尚未将整段原生 1080p、静帧、交互、拆解和作品集标成完成。
 
 此前 S06 仍为唯一高清进程，已到约 190 帧，保留作制作资料。它完成后先留一次单独的浏览器计时，再开始画内镜头原生取样，优先核对 R11 水岸与白鹿。M1-A 模型的外部重复单先查工程记录与 Git，不另建同题资产。A0 与 A7 正在工作，A4 和 A1 已交回，无需用户建立新窗口。远端检查仍无任务。
+
+## 10:01 UTC · 七镜回读、独立复做与有声试剪
+
+基准 `1be5b2b`。七件画内工程从 GitHub 原始字节回读均通过。D9-M 从源码重建 N04 的[独立检查](RESTORE_TEST.md)通过，D9-H 已复听。[原创配乐、混合与试剪](SCORE.md)共用 62 秒时间表。试剪用八段低分辨率运动片，已解码并抽帧。L02 题签暂选。正式原生画面、剪辑、套图和成套展示仍在制作。画外 S06 保留且仍是唯一高清作业，已过 200 帧。下一项为 A7 单独计时、A0 原生镜头试拍。A1 与 A4 已交回。

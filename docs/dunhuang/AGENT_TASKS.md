@@ -87,3 +87,9 @@ A1 交回[飞天五态](PROCESS.md)与边环实测，A0 在 222 帧对照五张�
 D9-C 由 A1 独立核对 P05、T05、F19 与池景接镜，独占 scripts/dunhuang_motioncheck.py、MOTION_CHECK.md 和 evidence/dunhuang/diagnose/。A0 校验源码、七支小样与独立时序检查后收回，已亲自用在 M10。A1 提到的团扇与笛管遮挡，A0 对[近桥人脸](../../evidence/dunhuang/within/P05/sight.json)各取眼、鼻、唇四个位置，沿摄影机射线量到活动物体表面。扇面在 45–58 与 78–93 帧掩住单侧眼点，另一个眼点一直露出，掩面是转扇的动作。120–168 帧横笛所在的合奏组件遮住唇点，两眼和鼻尖都通。高清仍复看。
 
 M1-S 的 190 个直达声与 8 层环境声由 A4 交回。A0 复核 M08 浮点源 SHA-256 为 `1776a730bd737073121f19259eaaf74960099d4bc75887566f9292010ad08bf4`，48 kHz 双通道，每通道 2,976,000 个样点。设计、8 轨复加和再次合成见[M08](MURAL_SOUND.md)。M1-E 配乐与剪辑仍由 A0 负责，使用原工程的程序化合成方法创作新曲。
+
+## 09:54 至 10:01 UTC · D9-M、D9-H 与 M1-E 有声小样
+
+- D9-M，A1 独占 scripts/dunhuang_restore.py、RESTORE_TEST.md 与 evidence/dunhuang/restore。按 1be5b2b 从源码在全新目录只重拍 N04 第 61 帧。工件和两次重开对比已回收。A0 复核七件摘要目录、单帧两份 RGB 及核对报告。旧缓存目录的只读提示不影响复开。其他六件本次只查字节与既有回执。
+- D9-H，A4 只读听审，按 H02、M08、Mix01、Mix02 和人物相位复核。分段对照结果与未测范围见[声音页](SCORE.md)。A0 再听开篇和 22、30、43、55 秒附近，按复听保留 Mix02，改正脚本内关于白鹿呼气的注释。
+- M1-E，A0 独占 scripts/dunhuang_score.py、dunhuang_titles.py、dunhuang_sketch.py、showcase/dunhuang/film 与 evidence/dunhuang/score、titles。混合、乐谱、题签和首支试剪已制作。解码试剪 304 帧并取八处画幅，检查跳切与声音。其余剪辑仍在制。A1、A4 已无活动计算，A7 独占 web/dunhuang 及配套测试。

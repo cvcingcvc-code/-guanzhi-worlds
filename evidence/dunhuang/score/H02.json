@@ -1,0 +1,104 @@
+{
+  "take": "H02",
+  "source": "368c36885248be4fa821fd5a4b5b83e3735853b82daaab418870490f6e593568",
+  "hz": 48000,
+  "samples": 2976000,
+  "seed": 112172,
+  "shot_frames": {
+    "river": 216,
+    "bloom": 144,
+    "pond": 216,
+    "procession": 168,
+    "revel": 288,
+    "flight": 288,
+    "dusk": 168
+  },
+  "events": 228,
+  "sheet": "3c8f5b4a682881756b5728ee74e9a588c68a5d0a7cad610ddc05596ac9e5ed85",
+  "gain": {
+    "pre": {
+      "i": -24.59,
+      "tp": -7.2,
+      "lra": 6.9,
+      "thresh": -34.94
+    },
+    "ceiling": 0.3646575601606987,
+    "soft": {
+      "i": -24.79,
+      "tp": -10.35,
+      "lra": 6.7,
+      "thresh": -35.14
+    },
+    "gain_db": 2.69,
+    "post": {
+      "i": -22.1,
+      "tp": -7.66,
+      "lra": 6.7,
+      "thresh": -32.45
+    }
+  },
+  "wav": "e85b7670edcfa26225eccaea6ad9663fdf8f8982dee5690bbc6b61757b231b6a",
+  "flac": "8aec87d19c37594596f47c3b4980b96c6adc4d65edcf0899bd4785115f0983b9",
+  "flac_bytes": 3765233,
+  "decoded_pcm": "ce42a4c55268f56fa40c8f6f33e4778ecf34ba481b8b2e4c8f875ec44c1466cf",
+  "metrics": {
+    "all": {
+      "l": -24.535,
+      "r": -24.796,
+      "mono": -26.649,
+      "correlation": 0.26624,
+      "peak": 0.413881
+    },
+    "shots": {
+      "river": {
+        "l": -25.526,
+        "r": -26.103,
+        "mono": -27.998,
+        "correlation": 0.20754,
+        "peak": 0.24563
+      },
+      "bloom": {
+        "l": -27.308,
+        "r": -26.157,
+        "mono": -28.839,
+        "correlation": 0.22263,
+        "peak": 0.206535
+      },
+      "pond": {
+        "l": -24.993,
+        "r": -25.191,
+        "mono": -26.587,
+        "correlation": 0.41724,
+        "peak": 0.270768
+      },
+      "procession": {
+        "l": -24.174,
+        "r": -24.825,
+        "mono": -26.58,
+        "correlation": 0.23603,
+        "peak": 0.293914
+      },
+      "revel": {
+        "l": -21.588,
+        "r": -21.865,
+        "mono": -23.724,
+        "correlation": 0.26201,
+        "peak": 0.413881
+      },
+      "flight": {
+        "l": -25.114,
+        "r": -25.475,
+        "mono": -27.287,
+        "correlation": 0.26308,
+        "peak": 0.315926
+      },
+      "dusk": {
+        "l": -30.397,
+        "r": -30.349,
+        "mono": -32.931,
+        "correlation": 0.10979,
+        "peak": 0.199309
+      }
+    }
+  }
+}

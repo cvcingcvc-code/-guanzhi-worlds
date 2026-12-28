@@ -1,0 +1,325 @@
+{
+  "archive": {
+    "bytes": 17945429,
+    "frame": 1,
+    "lens": 55.70000076293945,
+    "sha256": "03ddd129d010ea475b8bbc55031d7ab5473c7de860c19444cfbbc43fbf888f99"
+  },
+  "archive_data": {
+    "animation": {
+      "camera": {
+        "bags": 2,
+        "curves": 8,
+        "lens_mm": [
+          [
+            1.0,
+            55.70000076293945
+          ],
+          [
+            33.0,
+            59.0
+          ],
+          [
+            61.0,
+            61.400001525878906
+          ],
+          [
+            92.0,
+            46.0
+          ],
+          [
+            139.0,
+            30.700000762939453
+          ],
+          [
+            168.0,
+            28.743999481201172
+          ]
+        ],
+        "owners": [
+          "一灯 · 归池",
+          "一灯 · 归池/lens"
+        ],
+        "points": 608,
+        "sha256": "cb1e81ca5b5ef6325b0ee04cbd7c585131b700037faaa4e20559baf4a83adba9"
+      },
+      "material": {
+        "bags": 9,
+        "curves": 12,
+        "owners": [
+          "画中 · darkwater",
+          "画中 · 入夜 · brass",
+          "画中 · 入夜 · burnt",
+          "画中 · 入夜 · cream",
+          "画中 · 入夜 · edge",
+          "画中 · 入夜 · inner",
+          "画中 · 入夜 · pearlpink",
+          "画中 · 入夜 · petal",
+          "画中 · 入夜 · seal"
+        ],
+        "petal_gain": [
+          [
+            1.0,
+            0.41200000047683716
+          ],
+          [
+            23.0,
+            0.5740000009536743
+          ],
+          [
+            46.0,
+            0.75
+          ],
+          [
+            64.0,
+            1.0640000104904175
+          ],
+          [
+            77.0,
+            1.0
+          ],
+          [
+            168.0,
+            1.0
+          ]
+        ],
+        "points": 276,
+        "sha256": "b36e59a83eb94f5a14f69c71b541380ffe20d95e8571affc7c9d2346d810b0a8"
+      },
+      "object": {
+        "bags": 81,
+        "curves": 513,
+        "points": 17133,
+        "sha256": "b93314f07eb0550e69be363cf8e606fd9b3d13f432ce4c048ee547bf9cf29138"
+      },
+      "shape": {
+        "bags": 8,
+        "curves": 16,
+        "points": 1024,
+        "sha256": "fe020a367ce85faab835961e7bbb818055a56c4cc9d88dfe7da99e9021dfda67"
+      }
+    },
+    "auto_scripts": 0,
+    "external_files": 0,
+    "geometry": {
+      "faces": 645211,
+      "shape_blocks": 24,
+      "shape_sets": 8,
+      "shape_sha256": "ca9f541bfadbd782b7d9a987ac2a4903ffc605da770bb9b2f4256119d6cdbbf3",
+      "topology_slots_sha256": "adacbbc0ca6cc40b008a9fac1310480225d5733b94602b9af0a3a8a33df72a80",
+      "vertex_sha256": "48d049a6eed6d5d6d0d45a0b23e6d9cb107dae3b7e91521c97c65199df9e3618"
+    },
+    "libraries": 0,
+    "sampled": {
+      "deformed_meshes": 8,
+      "frames": [
+        1,
+        26,
+        46,
+        57,
+        61,
+        76,
+        83,
+        106,
+        118,
+        132,
+        148,
+        168
+      ],
+      "pose_and_colour_sha256": "a26aeae0d854445ad2ae2f88a3079600e2a329b318f4fe6532c0d36c58732ac7",
+      "sample_61": {
+        "camera": {
+          "camera": "一灯 · 归池",
+          "euler": [
+            1.212079644203186,
+            0.00588824599981308,
+            -0.12323044240474701
+          ],
+          "eye": [
+            3.2901992797851562,
+            -14.911301612854004,
+            1.218342900276184
+          ],
+          "focus": 2.5999999046325684,
+          "lens": 61.400001525878906
+        },
+        "deformed_vertices_sha256": "b6c1865f7427ea66e3d69adb6e2d42170bc2849b9f265903abd1c459963008a5",
+        "material_inputs_sha256": "6fd4da3c06e829c5bcbc08de6249ab1ddcda23a52c3c98c7730e0ea675570272",
+        "object_sha256": "d4c32cb595ac55ec151441c775d31410d9d8aa0c68afb387b293c97627df0b0e"
+      }
+    },
+    "signature": {
+      "actions": 98,
+      "armatures": 0,
+      "camera": "一灯 · 归池",
+      "engine": "CYCLES",
+      "fps": 24,
+      "frames": [
+        1,
+        168
+      ],
+      "lens": 61.400001525878906,
+      "materials": 65,
+      "meshes": 172,
+      "name": "敦煌 · dusk",
+      "objects": 202,
+      "shot": "dusk",
+      "textures": 0,
+      "vertices": 793852
+    }
+  },
+  "catalogue": {
+    "bloom": {
+      "bytes": 16369085,
+      "camera": "花底 · 随双鸳",
+      "fps": 24,
+      "frames": [
+        1,
+        144
+      ],
+      "sha256": "03bf728ab5b896985303a717a34ceb8ef19df48d063935af33a5a35847675cbd"
+    },
+    "dusk": {
+      "bytes": 17945429,
+      "camera": "一灯 · 归池",
+      "fps": 24,
+      "frames": [
+        1,
+        168
+      ],
+      "sha256": "03ddd129d010ea475b8bbc55031d7ab5473c7de860c19444cfbbc43fbf888f99"
+    },
+    "flight": {
+      "bytes": 23259689,
+      "camera": "F · 花欲离枝",
+      "fps": 24,
+      "frames": [
+        1,
+        288
+      ],
+      "sha256": "69f750544cd2743b23334fd25042b7f1efc532687ed94529d5a7a2395f70e4f6"
+    },
+    "pond": {
+      "bytes": 34340416,
+      "camera": "画内 · 穿莲入台",
+      "fps": 24,
+      "frames": [
+        1,
+        216
+      ],
+      "sha256": "695e9dce3e71d617e47afac5fc8322344c60a98e7bd4563b339a6b65631a4653"
+    },
+    "procession": {
+      "bytes": 33652735,
+      "camera": "曲桥 · 捧花入乐",
+      "fps": 24,
+      "frames": [
+        1,
+        168
+      ],
+      "sha256": "4f3d556ec76ec6de370b09c286e435b7691969220730d66b520c6e7dddeac686"
+    },
+    "revel": {
+      "bytes": 32467168,
+      "camera": "乐舞 · 近看反弹",
+      "fps": 24,
+      "frames": [
+        1,
+        288
+      ],
+      "sha256": "8ef3352219273864c395f7df627f299c12180a1294064140574a8560d2895549"
+    },
+    "river": {
+      "bytes": 7365566,
+      "camera": "DH_青绿游春",
+      "fps": 24,
+      "frames": [
+        1,
+        216
+      ],
+      "sha256": "1af3ba6c4f46bbeaaf1b704c4be3863d2b7d65a6946f2dbd305c58ef76eba25a"
+    }
+  },
+  "current_sources": {
+    "changed": [],
+    "current_sha256": "f1a3a77843a245e4d405bd6a290436ad8a3fbede0a3223733710233d1a1f9dfb",
+    "entry_sha256": "0b0c935be02969bfc16b5e4355c8fd5d74bedaa6f43ad4b60afca02e5c834c02",
+    "index_sha256": "f1a3a77843a245e4d405bd6a290436ad8a3fbede0a3223733710233d1a1f9dfb",
+    "modules": 14
+  },
+  "differences": [],
+  "frame": 61,
+  "passed": true,
+  "pixels": {
+    "changed_pixels": 0,
+    "max_channel_error": 0,
+    "mean_channel_error": 0.0,
+    "rebuild_png": "d071075aafc8813a16f4b3961e4d2c5a0ddfc62616fa9fdd11abee6c8a4aa426",
+    "rebuild_rgb": "e71ca2f42d3633473e35444bb0c6a31a755ebee5a816efba6d2937242c8d62c4",
+    "reference_png": "fb835026b440498f6eb9780dcd3eb29d137fe48c1164f5887bf3d39022adaeaf",
+    "reference_rgb": "e71ca2f42d3633473e35444bb0c6a31a755ebee5a816efba6d2937242c8d62c4",
+    "size": [
+      704,
+      396
+    ]
+  },
+  "rebuild_capture": {
+    "camera": "一灯 · 归池",
+    "euler": [
+      1.212079644203186,
+      0.00588824599981308,
+      -0.12323044240474701
+    ],
+    "eye": [
+      3.2901992797851562,
+      -14.911301612854004,
+      1.218342900276184
+    ],
+    "file": "dusk-0061.png",
+    "focus": 2.5999999046325684,
+    "frame": 61,
+    "lens": 61.400001525878906,
+    "peak_mib": 734.9,
+    "rgb": "e71ca2f42d3633473e35444bb0c6a31a755ebee5a816efba6d2937242c8d62c4",
+    "seconds": 34.088,
+    "sha256": "d071075aafc8813a16f4b3961e4d2c5a0ddfc62616fa9fdd11abee6c8a4aa426"
+  },
+  "rebuilt": {
+    "bytes": 17941287,
+    "frame": 61,
+    "lens": 61.400001525878906,
+    "sha256": "5ca3c6153f6e46030d2c80d82600ed6e4b47580caae5372f6962c5c8c3330202"
+  },
+  "settings": {
+    "actions": 98,
+    "armatures": 0,
+    "blender": "4.5.17 LTS",
+    "bounces": 1,
+    "build": "2f5ec98689b8",
+    "camera": "一灯 · 归池",
+    "colour": [
+      "Standard",
+      "None",
+      0.0
+    ],
+    "denoiser": "NONE",
+    "engine": "CYCLES",
+    "fps": 24,
+    "frames": [
+      1,
+      168
+    ],
+    "height": 396,
+    "materials": 65,
+    "meshes": 172,
+    "name": "敦煌 · dusk",
+    "objects": 202,
+    "samples": 4,
+    "seed": 407,
+    "shot": "dusk",
+    "textures": 0,
+    "threads": 1,
+    "vertices": 793852,
+    "width": 704
+  }
+}
