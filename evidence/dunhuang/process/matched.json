@@ -1,0 +1,1011 @@
+{
+  "executor": "Codex Cloud",
+  "priority": 10,
+  "tests": [
+    {
+      "version": "C01",
+      "common": {
+        "name": "敦煌 · flight",
+        "shot": "flight",
+        "objects": 39,
+        "camera": "F · 花欲离枝",
+        "lens": 52.0,
+        "frames": [
+          1,
+          288
+        ],
+        "fps": 24,
+        "engine": "CYCLES",
+        "materials": 8,
+        "actions": 25,
+        "meshes": 32,
+        "vertices": 375891,
+        "textures": 4,
+        "armatures": 1,
+        "frame": 222,
+        "source_sha256": "80fd8124720a60d2dd46a25bb3c6daeee5bfd691dc2c5731e9da920663d4e146",
+        "project": "showcase/dunhuang/projects/flight.blend",
+        "blend_sha256": "69f750544cd2743b23334fd25042b7f1efc532687ed94529d5a7a2395f70e4f6",
+        "blender": "4.5.17 LTS",
+        "build": "2f5ec98689b8",
+        "width": 448,
+        "height": 252,
+        "threads": 1,
+        "samples": 2,
+        "bounces": 2,
+        "seed": 407,
+        "colour": [
+          "AgX",
+          "AgX - Medium High Contrast",
+          0.0
+        ],
+        "lights": {
+          "光 · 西窗": [
+            "AREA",
+            140.80258178710938,
+            [
+              1.0,
+              0.6800000071525574,
+              0.38999998569488525
+            ]
+          ],
+          "光 · 石壁漫反射": [
+            "AREA",
+            59.0,
+            [
+              0.47999998927116394,
+              0.75,
+              1.0
+            ]
+          ],
+          "光 · 轮廓": [
+            "AREA",
+            89.22773742675781,
+            [
+              1.0,
+              0.5400000214576721,
+              0.20999999344348907
+            ]
+          ]
+        },
+        "key": "光 · 西窗",
+        "capture": {
+          "meshes": 32,
+          "vertices": 375891,
+          "faces": 420986,
+          "bones": 25,
+          "frame": 222,
+          "pose": "bbc6539d969b72f6611141eecc91fcfabe78efcb7b196aa7c09755abc23ab54c",
+          "geometry": "66f33c651a8e73664bb1eefc8ecc720ce471e604e394e25e028528e5dc158df0",
+          "actions": 25,
+          "action_ranges": "490c232ce7ed2fc0036875dd7c4dda86784d60b3ec1bb753dd6ba6c32f373a52",
+          "camera": "F · 花欲离枝",
+          "matrix": [
+            [
+              0.9850597381591797,
+              0.0006257457425817847,
+              -0.17221178114414215,
+              -0.5494595170021057
+            ],
+            [
+              -0.17221291363239288,
+              0.003579401411116123,
+              -0.9850532412528992,
+              -4.562140464782715
+            ],
+            [
+              2.2212205408322916e-08,
+              0.9999933838844299,
+              0.003633685875684023,
+              1.7101713418960571
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "lens": 52.0,
+          "sensor": [
+            36.0,
+            24.0
+          ],
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "dof": true,
+          "focus": 3.754981517791748,
+          "fstop": 1.2405421733856201
+        }
+      },
+      "stages": {
+        "final": {
+          "stage": "final",
+          "denoiser": "OPENIMAGEDENOISE",
+          "frame": 222,
+          "file": "flight-0222.png",
+          "sha256": "cc315cd3f258564cff9c3f2a30c901c738fcae33eb891f1c25dc75676b901d68",
+          "rgb": "461a514b5dcbac6a6486f2fb19d2a5937ce0802512b18503da0313ac45e88f71",
+          "seconds": 68.878,
+          "peak_mib": 825.0,
+          "camera": "F · 花欲离枝",
+          "eye": [
+            -0.5494595170021057,
+            -4.562140464782715,
+            1.7101713418960571
+          ],
+          "euler": [
+            1.5671626329421997,
+            -2.2212205408322916e-08,
+            -0.17307570576667786
+          ],
+          "focus": 3.754981517791748,
+          "lens": 52.0,
+          "evidence": "evidence/dunhuang/process/C01-final.png"
+        },
+        "wire": {
+          "stage": "wire",
+          "denoiser": "NONE",
+          "frame": 222,
+          "file": "flight-0222.png",
+          "sha256": "a4f1ea391023391029ce99cb0bb8f4512fcf2f49418fa3f8ea0697027965e1dc",
+          "rgb": "d167cc9477b2044d1a9c5e2e2d1f55d16ccff4bc3f26d5f8f9c619ed62f6d304",
+          "seconds": 20.213,
+          "peak_mib": 852.8,
+          "camera": "F · 花欲离枝",
+          "eye": [
+            -0.5494595170021057,
+            -4.562140464782715,
+            1.7101713418960571
+          ],
+          "euler": [
+            1.5671626329421997,
+            -2.2212205408322916e-08,
+            -0.17307570576667786
+          ],
+          "focus": 3.754981517791748,
+          "lens": 52.0,
+          "evidence": "evidence/dunhuang/process/C01-wire.png"
+        },
+        "clay": {
+          "stage": "clay",
+          "denoiser": "OPENIMAGEDENOISE",
+          "frame": 222,
+          "file": "flight-0222.png",
+          "sha256": "2c6cbd499d80f97bda0c92b7b4addb0b6c75d783bca97f83fdec8110a00d61f4",
+          "rgb": "0533a3777f46d4556eb18c0e1d693c035950a13f41fcb45703c303bd9c1958cb",
+          "seconds": 29.036,
+          "peak_mib": 852.8,
+          "camera": "F · 花欲离枝",
+          "eye": [
+            -0.5494595170021057,
+            -4.562140464782715,
+            1.7101713418960571
+          ],
+          "euler": [
+            1.5671626329421997,
+            -2.2212205408322916e-08,
+            -0.17307570576667786
+          ],
+          "focus": 3.754981517791748,
+          "lens": 52.0,
+          "evidence": "evidence/dunhuang/process/C01-clay.png"
+        }
+      }
+    },
+    {
+      "version": "C02",
+      "common": {
+        "name": "敦煌 · flight",
+        "shot": "flight",
+        "objects": 39,
+        "camera": "F · 花欲离枝",
+        "lens": 52.0,
+        "frames": [
+          1,
+          288
+        ],
+        "fps": 24,
+        "engine": "CYCLES",
+        "materials": 8,
+        "actions": 25,
+        "meshes": 32,
+        "vertices": 375891,
+        "textures": 4,
+        "armatures": 1,
+        "frame": 222,
+        "source_sha256": "c66f5d114b5b955024e833b1226805efd88e76f4bf882b6c648e23f27c2efa8c",
+        "project": "showcase/dunhuang/projects/flight.blend",
+        "blend_sha256": "69f750544cd2743b23334fd25042b7f1efc532687ed94529d5a7a2395f70e4f6",
+        "blender": "4.5.17 LTS",
+        "build": "2f5ec98689b8",
+        "width": 448,
+        "height": 252,
+        "threads": 1,
+        "samples": 2,
+        "bounces": 2,
+        "seed": 407,
+        "colour": [
+          "AgX",
+          "AgX - Medium High Contrast",
+          0.0
+        ],
+        "lights": {
+          "光 · 西窗": [
+            "AREA",
+            140.80258178710938,
+            [
+              1.0,
+              0.6800000071525574,
+              0.38999998569488525
+            ]
+          ],
+          "光 · 石壁漫反射": [
+            "AREA",
+            59.0,
+            [
+              0.47999998927116394,
+              0.75,
+              1.0
+            ]
+          ],
+          "光 · 轮廓": [
+            "AREA",
+            89.22773742675781,
+            [
+              1.0,
+              0.5400000214576721,
+              0.20999999344348907
+            ]
+          ]
+        },
+        "key": "光 · 西窗",
+        "capture": {
+          "meshes": 32,
+          "vertices": 375891,
+          "faces": 420986,
+          "bones": 25,
+          "frame": 222,
+          "pose": "bbc6539d969b72f6611141eecc91fcfabe78efcb7b196aa7c09755abc23ab54c",
+          "geometry": "66f33c651a8e73664bb1eefc8ecc720ce471e604e394e25e028528e5dc158df0",
+          "actions": 25,
+          "action_ranges": "490c232ce7ed2fc0036875dd7c4dda86784d60b3ec1bb753dd6ba6c32f373a52",
+          "camera": "F · 花欲离枝",
+          "matrix": [
+            [
+              0.9850597381591797,
+              0.0006257457425817847,
+              -0.17221178114414215,
+              -0.5494595170021057
+            ],
+            [
+              -0.17221291363239288,
+              0.003579401411116123,
+              -0.9850532412528992,
+              -4.562140464782715
+            ],
+            [
+              2.2212205408322916e-08,
+              0.9999933838844299,
+              0.003633685875684023,
+              1.7101713418960571
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "lens": 52.0,
+          "sensor": [
+            36.0,
+            24.0
+          ],
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "dof": true,
+          "focus": 3.754981517791748,
+          "fstop": 1.2405421733856201
+        }
+      },
+      "stages": {
+        "wire": {
+          "stage": "wire",
+          "denoiser": "NONE",
+          "edges": {
+            "持莲 · 脸": {
+              "source": 55698,
+              "selected": 8113,
+              "edge_sha256": "4a0a42eaec7e8f9d23a387313c959e3318c170051baf932ad46930718cb3c5ec"
+            },
+            "持莲 · 眉眼与唇": {
+              "source": 12197,
+              "selected": 452,
+              "edge_sha256": "d4f44df0a1f3fddaffd273217e43eae3b87ff0581d5f309158819f020f677720"
+            },
+            "持莲 · 双环髻": {
+              "source": 51083,
+              "selected": 10833,
+              "edge_sha256": "6c55186899721cf75ff89b8df521765ddbe4d5a917b202ed1bc586166833ec3b"
+            },
+            "持莲 · 花钿与耳坠": {
+              "source": 29480,
+              "selected": 3661,
+              "edge_sha256": "5a52f10f9f1afec9398ec3103181cea6c77623943b62e9b62b2350dad10a4de0"
+            },
+            "持莲 · 结": {
+              "source": 1716,
+              "selected": 251,
+              "edge_sha256": "6cbc30537a24df4cd6d882885dafaeeb213dab8e1353489a2edea3254df845ce"
+            },
+            "持莲 · 斜襟": {
+              "source": 8712,
+              "selected": 3012,
+              "edge_sha256": "d3520c862c6f4ae180cc293637cc1c24d3998912e808bdc7ec439629a4b32420"
+            },
+            "持莲 · 璎珞与束带": {
+              "source": 31261,
+              "selected": 4600,
+              "edge_sha256": "7cbb5b467659859f76c39596e9bad25e77472e4e01e0705ebf506b4fc36d59de"
+            },
+            "持莲 · 石绿领": {
+              "source": 1156,
+              "selected": 452,
+              "edge_sha256": "6cc1bad8ce74feb7ad87cb6e08561c799cba4597b2933a70bc95de1b87fb183e"
+            },
+            "持莲 · 颈": {
+              "source": 3066,
+              "selected": 960,
+              "edge_sha256": "0dad4795c4ed779ae68b056afd3970eb87307ef6476aaaad12d28c36f71a0f53"
+            },
+            "持莲 · 手臂与指 R": {
+              "source": 113809,
+              "selected": 6079,
+              "edge_sha256": "a93a4ce7fe9d8326b18595cba2116cf48901b0ae58f5e50284ed7995318d17e3"
+            },
+            "持莲 · 短袖 R": {
+              "source": 2700,
+              "selected": 1002,
+              "edge_sha256": "c776577655e3fc52d3927cfb0c939f8fa1480bb03dec62485ad04a3776386526"
+            },
+            "持莲 · 臂钏 R": {
+              "source": 9881,
+              "selected": 1999,
+              "edge_sha256": "69e128762d5ac27ecf1eb6411fafaa67cfdb5838e359f0f15d0b926dbd95f40c"
+            },
+            "持莲 · 手臂与指 L": {
+              "source": 154359,
+              "selected": 7993,
+              "edge_sha256": "d557973cef4951df0c9c18c6a100c0d5595f1b40c1bb667bce89cad90648b9ee"
+            },
+            "持莲 · 短袖 L": {
+              "source": 2700,
+              "selected": 1002,
+              "edge_sha256": "c776577655e3fc52d3927cfb0c939f8fa1480bb03dec62485ad04a3776386526"
+            },
+            "持莲 · 臂钏 L": {
+              "source": 9881,
+              "selected": 2141,
+              "edge_sha256": "e50b13b1e2ffc104bfeff9ea6c42dfa1b2fca4741303d45883278ab15c9db1ef"
+            },
+            "持莲 · 初华": {
+              "source": 10925,
+              "selected": 3233,
+              "edge_sha256": "75b19dddd627238d657a6aae653fd14e981bed2f16dcb28f1fc05ab991cff2a1"
+            },
+            "持莲 · 足 R": {
+              "source": 102197,
+              "selected": 6799,
+              "edge_sha256": "398ac2587dff57e6f31f930fefb2d9181cb3a251b3f0576d60f22ccb309a7089"
+            },
+            "持莲 · 足钏 R": {
+              "source": 2576,
+              "selected": 547,
+              "edge_sha256": "b37e9c98080ce72f9fadfbf77153a138470e8e08ec9c09a6be1eeae01affe6c6"
+            },
+            "持莲 · 足 L": {
+              "source": 100831,
+              "selected": 7021,
+              "edge_sha256": "5ef9301e3c8b79a95cd8061f90212be1453b6542f8b44ef58de000b0310ed573"
+            },
+            "持莲 · 足钏 L": {
+              "source": 2576,
+              "selected": 591,
+              "edge_sha256": "d5c0c1d3d13417befc4a9583691dc6f03c66680bbaf341cb34f5526dc0ffd271"
+            },
+            "持莲 · 十四褶长裙": {
+              "source": 16464,
+              "selected": 8417,
+              "edge_sha256": "a0f55e959707c8a886cc24800131397008a74063e5fd0c361d98eff0fd0e75e3"
+            },
+            "披帛 · 绯霞": {
+              "source": 4277,
+              "selected": 1582,
+              "edge_sha256": "4a508f5e1ab90a956ddb003fa591895a135892e457e762130f5cddac995fa8d6"
+            },
+            "披帛 · 碧烟": {
+              "source": 4277,
+              "selected": 1582,
+              "edge_sha256": "4a508f5e1ab90a956ddb003fa591895a135892e457e762130f5cddac995fa8d6"
+            },
+            "披帛 · 檀金": {
+              "source": 4277,
+              "selected": 1582,
+              "edge_sha256": "4a508f5e1ab90a956ddb003fa591895a135892e457e762130f5cddac995fa8d6"
+            },
+            "画壁 · 设色": {
+              "source": 56237,
+              "selected": 11670,
+              "edge_sha256": "f689195b900ef3aa5cb2e0066c1b93c6eeffb414051cd30b0da216514fbbee8c"
+            },
+            "散华 · 01": {
+              "source": 436,
+              "selected": 99,
+              "edge_sha256": "1c51a686cc1ec558dd36bc7951e16301294bec5d57c2766225eed0e169212822"
+            },
+            "散华 · 02": {
+              "source": 436,
+              "selected": 97,
+              "edge_sha256": "514dca40f83f3ea3a00f3e7240f094d0d672b9557bf6b559deff68c2d42ac5c3"
+            },
+            "散华 · 03": {
+              "source": 436,
+              "selected": 120,
+              "edge_sha256": "5921ee76fb0f8f8c57d61b145e51c00f5247b5bd97aeb4c29f936d3fea4dba20"
+            },
+            "散华 · 04": {
+              "source": 436,
+              "selected": 107,
+              "edge_sha256": "fbf5a68cfe098ebcd6456798d7878e1d6d90379a452ef26dad41f40b59b09660"
+            },
+            "散华 · 05": {
+              "source": 436,
+              "selected": 85,
+              "edge_sha256": "52db78160fab38257129c709e3159c79baf230062a1b0602e3dd1355c144d7db"
+            },
+            "散华 · 06": {
+              "source": 436,
+              "selected": 121,
+              "edge_sha256": "82337518a7f29afb6dfd2fffbbb7c222cae14ac03a10fe05a1fd7fe1cf926d75"
+            },
+            "散华 · 07": {
+              "source": 436,
+              "selected": 87,
+              "edge_sha256": "d524ab529798fd5ce10dd8dd8a505ac8006a343be7c6eba63504d1ea22744c96"
+            }
+          },
+          "selected_edges": 96290,
+          "available_edges": 795388,
+          "frame": 222,
+          "file": "flight-0222.png",
+          "sha256": "58756bcf397c4b352baa2b2c1d4a199fc6df58808473f2ccace50482eac747e4",
+          "rgb": "a28a88f34f7ad0a25d779d3d7eb0bd821a4084a19a219f6ed74ac38a4bf0c8ef",
+          "seconds": 26.804,
+          "peak_mib": 836.7,
+          "camera": "F · 花欲离枝",
+          "eye": [
+            -0.5494595170021057,
+            -4.562140464782715,
+            1.7101713418960571
+          ],
+          "euler": [
+            1.5671626329421997,
+            -2.2212205408322916e-08,
+            -0.17307570576667786
+          ],
+          "focus": 3.754981517791748,
+          "lens": 52.0,
+          "evidence": "evidence/dunhuang/process/C02-wire.png"
+        }
+      }
+    },
+    {
+      "version": "C03",
+      "common": {
+        "name": "敦煌 · flight",
+        "shot": "flight",
+        "objects": 39,
+        "camera": "F · 花欲离枝",
+        "lens": 52.0,
+        "frames": [
+          1,
+          288
+        ],
+        "fps": 24,
+        "engine": "CYCLES",
+        "materials": 8,
+        "actions": 25,
+        "meshes": 32,
+        "vertices": 375891,
+        "textures": 4,
+        "armatures": 1,
+        "frame": 222,
+        "source_sha256": "fc8b2d3943244756c3e561c842274a3be2c3852ff963c83770ea83a8ecb50158",
+        "project": "showcase/dunhuang/projects/flight.blend",
+        "blend_sha256": "69f750544cd2743b23334fd25042b7f1efc532687ed94529d5a7a2395f70e4f6",
+        "blender": "4.5.17 LTS",
+        "build": "2f5ec98689b8",
+        "width": 640,
+        "height": 360,
+        "threads": 1,
+        "samples": 4,
+        "bounces": 2,
+        "seed": 407,
+        "colour": [
+          "AgX",
+          "AgX - Medium High Contrast",
+          0.0
+        ],
+        "lights": {
+          "光 · 西窗": [
+            "AREA",
+            140.80258178710938,
+            [
+              1.0,
+              0.6800000071525574,
+              0.38999998569488525
+            ]
+          ],
+          "光 · 石壁漫反射": [
+            "AREA",
+            59.0,
+            [
+              0.47999998927116394,
+              0.75,
+              1.0
+            ]
+          ],
+          "光 · 轮廓": [
+            "AREA",
+            89.22773742675781,
+            [
+              1.0,
+              0.5400000214576721,
+              0.20999999344348907
+            ]
+          ]
+        },
+        "key": "光 · 西窗",
+        "capture": {
+          "meshes": 32,
+          "vertices": 375891,
+          "faces": 420986,
+          "bones": 25,
+          "frame": 222,
+          "pose": "bbc6539d969b72f6611141eecc91fcfabe78efcb7b196aa7c09755abc23ab54c",
+          "geometry": "66f33c651a8e73664bb1eefc8ecc720ce471e604e394e25e028528e5dc158df0",
+          "actions": 25,
+          "action_ranges": "490c232ce7ed2fc0036875dd7c4dda86784d60b3ec1bb753dd6ba6c32f373a52",
+          "camera": "F · 花欲离枝",
+          "matrix": [
+            [
+              0.9850597381591797,
+              0.0006257457425817847,
+              -0.17221178114414215,
+              -0.5494595170021057
+            ],
+            [
+              -0.17221291363239288,
+              0.003579401411116123,
+              -0.9850532412528992,
+              -4.562140464782715
+            ],
+            [
+              2.2212205408322916e-08,
+              0.9999933838844299,
+              0.003633685875684023,
+              1.7101713418960571
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "lens": 52.0,
+          "sensor": [
+            36.0,
+            24.0
+          ],
+          "shift": [
+            0.0,
+            0.0
+          ],
+          "dof": true,
+          "focus": 3.754981517791748,
+          "fstop": 1.2405421733856201
+        }
+      },
+      "stages": {
+        "colour": {
+          "stage": "colour",
+          "denoiser": "NONE",
+          "active_lights": [
+            "光 · 西窗",
+            "光 · 石壁漫反射",
+            "光 · 轮廓"
+          ],
+          "world": "窟内 · 石青天光",
+          "frame": 222,
+          "file": "flight-0222.png",
+          "sha256": "b2164f874c674bc17478e4c191260e366c1bc4a3f24fecbfe3eff28792c44dab",
+          "rgb": "06edf514091fcdff540f194f8326343f2156a2a001f364398de4077ffe5e29ba",
+          "seconds": 25.283,
+          "peak_mib": 692.3,
+          "camera": "F · 花欲离枝",
+          "eye": [
+            -0.5494595170021057,
+            -4.562140464782715,
+            1.7101713418960571
+          ],
+          "euler": [
+            1.5671626329421997,
+            -2.2212205408322916e-08,
+            -0.17307570576667786
+          ],
+          "focus": 3.754981517791748,
+          "lens": 52.0,
+          "evidence": "evidence/dunhuang/process/C03-colour.png"
+        },
+        "light": {
+          "stage": "light",
+          "denoiser": "OPENIMAGEDENOISE",
+          "active_lights": [
+            "光 · 西窗"
+          ],
+          "world": "只有主光",
+          "frame": 222,
+          "file": "flight-0222.png",
+          "sha256": "daf0372217df81bd970597b077c9defb3a0eece9cdae6cc62432a37e435cb474",
+          "rgb": "a85cdb42cfe3cc25fd458a2b64da9cf035c70830bbef747c8f3259e6123ea161",
+          "seconds": 125.246,
+          "peak_mib": 1028.9,
+          "camera": "F · 花欲离枝",
+          "eye": [
+            -0.5494595170021057,
+            -4.562140464782715,
+            1.7101713418960571
+          ],
+          "euler": [
+            1.5671626329421997,
+            -2.2212205408322916e-08,
+            -0.17307570576667786
+          ],
+          "focus": 3.754981517791748,
+          "lens": 52.0,
+          "evidence": "evidence/dunhuang/process/C03-light.png"
+        },
+        "wire": {
+          "stage": "wire",
+          "denoiser": "NONE",
+          "active_lights": [
+            "光 · 西窗",
+            "光 · 石壁漫反射",
+            "光 · 轮廓"
+          ],
+          "world": "窟内 · 石青天光",
+          "edges": {
+            "持莲 · 脸": {
+              "source": 55698,
+              "selected": 6350,
+              "edge_sha256": "731c276d4451d8b545b8f1b0dd93d3dfbc32753772bd185b2ec8fb9c5d43613b",
+              "pitch_m": 0.02749703753430909
+            },
+            "持莲 · 眉眼与唇": {
+              "source": 12197,
+              "selected": 493,
+              "edge_sha256": "76a1a68143ba46cab7c69c84e3cd24ad2c35407a741fb3714e4a772d26039d98",
+              "pitch_m": 0.027026825152099053
+            },
+            "持莲 · 双环髻": {
+              "source": 51083,
+              "selected": 12658,
+              "edge_sha256": "d8e9d43b330be8624b0e6820bcbdbce58bd594544968f8599bec84d0c356dca3",
+              "pitch_m": 0.027481350125612626
+            },
+            "持莲 · 花钿与耳坠": {
+              "source": 29480,
+              "selected": 4147,
+              "edge_sha256": "59fcf7c34181c726b40742b66d530dcb8a57626fac2223300ce844d54d42c825",
+              "pitch_m": 0.027153615378648077
+            },
+            "持莲 · 结": {
+              "source": 1716,
+              "selected": 391,
+              "edge_sha256": "92813f9984d346a6b3296dc3bd7f073aa5a72859a4510980854c40fc16a42458",
+              "pitch_m": 0.02821496301771053
+            },
+            "持莲 · 斜襟": {
+              "source": 8712,
+              "selected": 3012,
+              "edge_sha256": "d3520c862c6f4ae180cc293637cc1c24d3998912e808bdc7ec439629a4b32420",
+              "pitch_m": 0.028578034214917926
+            },
+            "持莲 · 璎珞与束带": {
+              "source": 31261,
+              "selected": 5245,
+              "edge_sha256": "23e84692b21d7ab943612d39ffe5935a6c3f2b24d1e2d816c3afb86ec348861b",
+              "pitch_m": 0.028374521864081115
+            },
+            "持莲 · 石绿领": {
+              "source": 1156,
+              "selected": 499,
+              "edge_sha256": "fefc6664d1f5ae552091599dccdd5e5c195911cdc64fa859574c8800c8158731",
+              "pitch_m": 0.027996588463103326
+            },
+            "持莲 · 颈": {
+              "source": 3066,
+              "selected": 960,
+              "edge_sha256": "0dad4795c4ed779ae68b056afd3970eb87307ef6476aaaad12d28c36f71a0f53",
+              "pitch_m": 0.027895651666427213
+            },
+            "持莲 · 手臂与指 R": {
+              "source": 113809,
+              "selected": 7165,
+              "edge_sha256": "d8dfef2d49b1cbc0131f727d41a4da0af9082fdcce07ab777d762c0d39dab38c",
+              "pitch_m": 0.027930558723941713
+            },
+            "持莲 · 短袖 R": {
+              "source": 2700,
+              "selected": 1002,
+              "edge_sha256": "c776577655e3fc52d3927cfb0c939f8fa1480bb03dec62485ad04a3776386526",
+              "pitch_m": 0.028755263705756602
+            },
+            "持莲 · 臂钏 R": {
+              "source": 9881,
+              "selected": 2446,
+              "edge_sha256": "8a3604cbdf13e993eead20556fb9a4816c17a5bffc6fc0ecbe1fb213493018e2",
+              "pitch_m": 0.02802289424459541
+            },
+            "持莲 · 手臂与指 L": {
+              "source": 154359,
+              "selected": 9617,
+              "edge_sha256": "6435b9ec880aa7208f62746cbde8958914a2d4c809cfc0638b4edf63e6b61220",
+              "pitch_m": 0.027060196069507526
+            },
+            "持莲 · 短袖 L": {
+              "source": 2700,
+              "selected": 1002,
+              "edge_sha256": "c776577655e3fc52d3927cfb0c939f8fa1480bb03dec62485ad04a3776386526",
+              "pitch_m": 0.027622000254419393
+            },
+            "持莲 · 臂钏 L": {
+              "source": 9881,
+              "selected": 2422,
+              "edge_sha256": "82c320d5abd1ee2de203c7ad2a4a27b4813894dbc541d3d2febd92acbcd899df",
+              "pitch_m": 0.02713610678444348
+            },
+            "持莲 · 初华": {
+              "source": 10925,
+              "selected": 3333,
+              "edge_sha256": "5cfbf97161c36d8ed1b23f0b2f0d0f698926bc4b3b4e078a27bbebf6186f3a41",
+              "pitch_m": 0.02703128223243908
+            },
+            "持莲 · 足 R": {
+              "source": 102197,
+              "selected": 8315,
+              "edge_sha256": "fd421921e16b6ee0ac04849be6d7dab7a2e6024610f7dd58174f765f0a2695bb",
+              "pitch_m": 0.030528531014781965
+            },
+            "持莲 · 足钏 R": {
+              "source": 2576,
+              "selected": 583,
+              "edge_sha256": "9806acb341b86c8132eac8c314c792f6ca955e2f422bd00aa65ec95607606d13",
+              "pitch_m": 0.03175874483232823
+            },
+            "持莲 · 足 L": {
+              "source": 100831,
+              "selected": 8418,
+              "edge_sha256": "c18da806284d1e601a5afe1c042e9e4ac55e96ddb19646a2db7f450ed74740c7",
+              "pitch_m": 0.02937807602859904
+            },
+            "持莲 · 足钏 L": {
+              "source": 2576,
+              "selected": 665,
+              "edge_sha256": "19cfcaf21d1865b06266ec26512ed204e9c27db3c26903c2f7a66bbc0accb34a",
+              "pitch_m": 0.030127488535254883
+            },
+            "持莲 · 十四褶长裙": {
+              "source": 16464,
+              "selected": 8417,
+              "edge_sha256": "a0f55e959707c8a886cc24800131397008a74063e5fd0c361d98eff0fd0e75e3",
+              "pitch_m": 0.029825883169174762
+            },
+            "披帛 · 绯霞": {
+              "source": 4277,
+              "selected": 1582,
+              "edge_sha256": "4a508f5e1ab90a956ddb003fa591895a135892e457e762130f5cddac995fa8d6",
+              "pitch_m": 0.03137966944804083
+            },
+            "披帛 · 碧烟": {
+              "source": 4277,
+              "selected": 1582,
+              "edge_sha256": "4a508f5e1ab90a956ddb003fa591895a135892e457e762130f5cddac995fa8d6",
+              "pitch_m": 0.027538975319832133
+            },
+            "披帛 · 檀金": {
+              "source": 4277,
+              "selected": 1582,
+              "edge_sha256": "4a508f5e1ab90a956ddb003fa591895a135892e457e762130f5cddac995fa8d6",
+              "pitch_m": 0.028072418283938506
+            },
+            "画壁 · 设色": {
+              "source": 56237,
+              "selected": 11670,
+              "edge_sha256": "f689195b900ef3aa5cb2e0066c1b93c6eeffb414051cd30b0da216514fbbee8c",
+              "pitch_m": 0.034981893497639485
+            },
+            "散华 · 01": {
+              "source": 436,
+              "selected": 116,
+              "edge_sha256": "5545e2db22d0206603a453483eeb4a629612f50d14a34d634c6b8c947250213b",
+              "pitch_m": 0.02393131139350497
+            },
+            "散华 · 02": {
+              "source": 436,
+              "selected": 116,
+              "edge_sha256": "89fe685c956480e39de3798157124bba16ceae5580ae9598b09b88ebba7efd4c",
+              "pitch_m": 0.023772217779566392
+            },
+            "散华 · 03": {
+              "source": 436,
+              "selected": 115,
+              "edge_sha256": "e80e73a64447526acea2d849eba437f0a4b09b3ee925fbca619f773c1d8b2baa",
+              "pitch_m": 0.0236115855902669
+            },
+            "散华 · 04": {
+              "source": 436,
+              "selected": 117,
+              "edge_sha256": "e99989d783018c7d40745aeb122a5207097743a77e3f3692cb368f7fe318e666",
+              "pitch_m": 0.024202258097518577
+            },
+            "散华 · 05": {
+              "source": 436,
+              "selected": 110,
+              "edge_sha256": "96cbb8865b176ae1ac5357c9e564f69d08891ea386feeabdc6c1339df134d9d5",
+              "pitch_m": 0.023416503196506146
+            },
+            "散华 · 06": {
+              "source": 436,
+              "selected": 85,
+              "edge_sha256": "cf3da2b9043d1a6aa5ff81c4b3cb4a236090cfa2d9751529f999b5fc07361b20",
+              "pitch_m": 0.0239093386236511
+            },
+            "散华 · 07": {
+              "source": 436,
+              "selected": 98,
+              "edge_sha256": "e49f2522c68297691df22c461098e83e5601d67b21548c2633e321d670b844c4",
+              "pitch_m": 0.023249468676320325
+            }
+          },
+          "selected_edges": 104313,
+          "available_edges": 795388,
+          "frame": 222,
+          "file": "flight-0222.png",
+          "sha256": "b59d3a8d29135ad09e54d00889a6b1ac25c54d97d4711e4f8dd5a2abd67daa6e",
+          "rgb": "b22c780cf56ab8266e8cc5faf3204f953513f992f18e7c1f6edccad9cf96c313",
+          "seconds": 26.426,
+          "peak_mib": 1028.9,
+          "camera": "F · 花欲离枝",
+          "eye": [
+            -0.5494595170021057,
+            -4.562140464782715,
+            1.7101713418960571
+          ],
+          "euler": [
+            1.5671626329421997,
+            -2.2212205408322916e-08,
+            -0.17307570576667786
+          ],
+          "focus": 3.754981517791748,
+          "lens": 52.0,
+          "evidence": "evidence/dunhuang/process/C03-wire.png"
+        },
+        "clay": {
+          "stage": "clay",
+          "denoiser": "OPENIMAGEDENOISE",
+          "active_lights": [
+            "光 · 西窗",
+            "光 · 石壁漫反射",
+            "光 · 轮廓"
+          ],
+          "world": "窟内 · 石青天光",
+          "frame": 222,
+          "file": "flight-0222.png",
+          "sha256": "effe4f2bf5225af7b1bc6af3ae32d2d2b78fda02a51a49599dddc60d474f5d16",
+          "rgb": "c8f9886bb0084fbd796946a1eeeeb392c0baf0ea5fb549d238ab0046e91f2b54",
+          "seconds": 101.487,
+          "peak_mib": 1041.6,
+          "camera": "F · 花欲离枝",
+          "eye": [
+            -0.5494595170021057,
+            -4.562140464782715,
+            1.7101713418960571
+          ],
+          "euler": [
+            1.5671626329421997,
+            -2.2212205408322916e-08,
+            -0.17307570576667786
+          ],
+          "focus": 3.754981517791748,
+          "lens": 52.0,
+          "evidence": "evidence/dunhuang/process/C03-clay.png"
+        },
+        "final": {
+          "stage": "final",
+          "denoiser": "OPENIMAGEDENOISE",
+          "active_lights": [
+            "光 · 西窗",
+            "光 · 石壁漫反射",
+            "光 · 轮廓"
+          ],
+          "world": "窟内 · 石青天光",
+          "frame": 222,
+          "file": "flight-0222.png",
+          "sha256": "417659f646409af84ca6659bf643a48d992c15ad86dd82b722dd6b0f716d15af",
+          "rgb": "9a1a7c386b745097bb2b7eb54a80bc4640a6c1610424d4f15240d7a4a528072a",
+          "seconds": 77.571,
+          "peak_mib": 1146.9,
+          "camera": "F · 花欲离枝",
+          "eye": [
+            -0.5494595170021057,
+            -4.562140464782715,
+            1.7101713418960571
+          ],
+          "euler": [
+            1.5671626329421997,
+            -2.2212205408322916e-08,
+            -0.17307570576667786
+          ],
+          "focus": 3.754981517791748,
+          "lens": 52.0,
+          "evidence": "evidence/dunhuang/process/C03-final.png"
+        }
+      },
+      "head": "7bef5555e09a622e13e071e544e9f111a7a5a010",
+      "shared_ref": "9ddcd895d88243fb61ed1f98287bed09b764d4c6",
+      "source_files": {
+        "scenes/dunhuang/process/__init__.py": "bc8227329bf9e7d98e395179c079b07499566ea7598d705a156ad622328c2a19",
+        "scenes/dunhuang/process/__main__.py": "688c2e697d616e48cb1265e6c2044f61b0dca250b20248a426913759bea144da",
+        "scenes/dunhuang/process/edges.py": "ce925e5c4bb68fb4db54d72e91ba79ff22298ce10fedacb2f628762fe9ee6de8",
+        "scripts/dunhuang.py": "f7964a66b9b4f9ce17172ea34e7d26256ce004bde5b1b2486fa485556185339a",
+        "scenes/dunhuang/access.py": "91d19123577105c13742ca175a01264808834342f5fc5b26ac0907acfabbe468"
+      },
+      "mean_absolute_rgb_difference_light_vs_final": 26.633428819444443,
+      "mean_absolute_rgb_difference_colour_vs_final": 16.903600983796295,
+      "mean_rgb": {
+        "colour": [
+          43.28672743055556,
+          50.996006944444446,
+          36.14177517361111
+        ],
+        "light": [
+          30.672434895833334,
+          23.649175347222222,
+          8.011098090277779
+        ],
+        "wire": [
+          26.38911892361111,
+          44.736644965277776,
+          46.85382378472222
+        ],
+        "clay": [
+          103.25231336805555,
+          94.61698350694445,
+          86.81845052083334
+        ],
+        "final": [
+          53.544383680555555,
+          52.85516493055555,
+          35.693359375
+        ]
+      }
+    }
+  ]
+}

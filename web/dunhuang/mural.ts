@@ -1,5 +1,5 @@
 import { Gallery, type Painting } from './painting'
-import { bounded, start } from './trail'
+import { bounded, ease, gate, start, subjectAt } from './trail'
 
 declare const __MURAL__:{paintings:Painting[],scope:string}
 const {paintings,scope} = __MURAL__
@@ -13,6 +13,7 @@ const range=element<HTMLInputElement>('route')
 const wind=element<HTMLButtonElement>('wind')
 const cruise=element<HTMLButtonElement>('cruise')
 const full=element<HTMLButtonElement>('fullscreen')
+const swipe=element('swipe')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const events=new AbortController(), listener={signal:events.signal}
 const hands = new Map<number,{x:number,y:number}>()
@@ -24,12 +25,14 @@ let gallery:Gallery|undefined, loading:AbortController|undefined
 let position=start()
 let walking=false, alive=!reduced.matches
 let hidden=false, closed=false, tapped=false
-let firstX=0,firstY=0
+let firstX=0,firstY=0,horizontal=false
+let resume:{anchor:number,pan:number,t:number}|undefined
 let frame=0, last=0, changed=true, settled=false
 let releaseTimer=0
 const ready=()=>!closed && book.dataset.phase==='ready'
 
 function phase(state:'loading'|'ready'|'failed'|'closed',note='') {
+  if (state!=='ready') settled=false
   book.dataset.phase=state
   world.setAttribute('aria-busy',String(state==='loading'))
   element('status').textContent=note
@@ -41,12 +44,12 @@ function phase(state:'loading'|'ready'|'failed'|'closed',note='') {
 function sync() {
   cruise.setAttribute('aria-pressed',String(walking))
   cruise.querySelector('span')!.textContent=walking?'停步':'自动行进'
-  cruise.title=walking?'停步':'自动行进'
+  label(cruise,walking?'停步':'自动行进')
   icon(cruise,walking?'pause':'play')
   wind.hidden=!gallery?.motion
   wind.setAttribute('aria-pressed',String(alive))
   icon(wind,alive?'breeze':'quiet')
-  label(wind,alive?'暂停画中动作':'恢复画中动作')
+  label(wind,alive?'暂停驻足时的动作':'恢复驻足时的动作')
 }
 function cancel() {
   cancelAnimationFrame(frame)
@@ -60,6 +63,7 @@ function queue() {
 function revise(manual=false) {
   changed=true
   if (manual) {
+    swipe.hidden=true
     if (walking) {walking=false;sync()}
     if (releaseTimer) clearTimeout(releaseTimer)
     releaseTimer=window.setTimeout(()=>{releaseTimer=0;revise()},174)
@@ -81,6 +85,14 @@ function nextFrame(now:number) {
   last=now
   if(walking) {
     position.at=bounded(position.at+elapsed/(painting.travelSeconds??gallery.seconds*1.8))
+    if (resume) {
+      resume.t=bounded(resume.t+elapsed/1.2)
+      const t=ease(resume.t)
+      const aim=gallery.subject(painting,{...position,anchor:undefined})
+      position.pan=resume.pan*(1-t)
+      position.anchor=resume.anchor*(1-t)+aim*t
+      if (t===1) {delete position.anchor; resume=undefined}
+    }
     if(position.at>=1) {
       const following=paintings[paintings.indexOf(painting)+1]
       if(following) {void select(following,true);return}
@@ -88,7 +100,9 @@ function nextFrame(now:number) {
       sync()
     }
   }
-  gallery.draw(painting,position,moving?elapsed:0,walking || hands.size>0 || !!releaseTimer)
+  gallery.draw(painting,position,moving?elapsed:0,walking || hands.size>0 || !!releaseTimer,walking)
+  // A synchronous listener can sample the current drawing buffer before the browser swaps it.
+  window.dispatchEvent(new CustomEvent('dh:draw',{detail:{shot:painting.key,walking,moving,at:position.at}}))
   range.value=String(Math.round(position.at*1000))
   range.setAttribute('aria-valuetext',painting.title+'，'+Math.round(position.at*100)+'%')
   changed=false
@@ -118,8 +132,10 @@ async function select(item:Painting,continueWalk=false) {
   settled=false
   painting=item
   walking=continueWalk
+  resume=undefined
   position=start()
   poster.alt=painting.title+'静帧'
+  poster.style.objectPosition=gate(subjectAt(painting.subjects,1),world.clientWidth/world.clientHeight*9/16)*100+'% 50%'
   poster.src='./assets/'+painting.poster
   element('guide').textContent=painting.title+'　'+painting.caption
   element('essay').textContent=painting.essay
@@ -155,6 +171,7 @@ function travel(distance:number) {
   revise(true)
 }
 function lean(distance:number) {
+  if (gallery) position.anchor??=gallery.subject(painting,position)
   position.pan=bounded(position.pan+distance,-1,1)
   revise(true)
 }
@@ -164,14 +181,17 @@ function zoom(distance:number) {
 }
 function reset() {
   walking=false
+  resume=undefined
   position=start()
   sync()
   revise()
 }
 function toggle() {
   if(!ready()) return
+  swipe.hidden=true
   if(position.at>=1) position.at=0
   walking=!walking
+  resume=walking && position.anchor!==undefined?{anchor:position.anchor,pan:position.pan,t:0}:undefined
   last=0
   sync()
   revise()
@@ -182,6 +202,7 @@ for (const item of paintings) {
   button.type='button'
   button.dataset.key=item.key
   button.textContent=item.title
+  label(button,item.title+' · '+item.caption)
   button.addEventListener('click',()=>{
     if (item===painting && ready()) reset()
     else void select(item)
@@ -190,7 +211,6 @@ for (const item of paintings) {
   chapters.append(button)
 }
 element('scope').textContent=scope
-if(matchMedia('(pointer:coarse)').matches) element('hint').firstElementChild!.textContent='上滑前行'
 range.addEventListener('input',()=>{position.at=range.valueAsNumber/1000;revise(true)},listener)
 cruise.addEventListener('click',toggle,listener)
 wind.addEventListener('click',()=>{alive=!alive;last=0;sync();revise()},listener)
@@ -219,6 +239,7 @@ world.addEventListener('pointerdown',event=>{
   world.setPointerCapture(event.pointerId)
   const x=firstX=event.clientX,y=firstY=event.clientY
   hands.set(event.pointerId,{x,y})
+  horizontal=false
   tapped=hands.size===1
   walking=false
   sync()
@@ -229,7 +250,9 @@ world.addEventListener('pointermove',event=>{
   const x=event.clientX,y=event.clientY
   if(Math.hypot(x-firstX,y-firstY)>5) tapped=false
   if(hands.size===1) {
-    lean((base.x-x)*2/world.clientWidth)
+    const dx=Math.abs(x-firstX)
+    if(dx>6 && dx>.48*Math.abs(y-firstY)) horizontal=true
+    if (horizontal) lean((base.x-x)*2/world.clientWidth)
     travel((base.y-y)*.87/world.clientHeight)
   } else {
     const other=[...hands].find(([id])=>id!==event.pointerId)![1]

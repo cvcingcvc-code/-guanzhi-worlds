@@ -36,7 +36,8 @@ for number in sorted(frames):
         ob = sc.objects[item['name']].evaluated_get(deps)
         mesh = ob.data if ob.type=='MESH' else ob.to_mesh()
         try:
-            ids = [int((len(mesh.vertices)-1)*j/8) for j in range(9)]
+            ids = item.get('sourceSamples',[int((len(mesh.vertices)-1)*j/8) for j in range(9)])
+            assert len(ids)==9 and all(0<=i<len(mesh.vertices) for i in ids)
             motion[str(item['node'])] = [list(ob.matrix_world @ mesh.vertices[i].co) for i in ids]
         finally:
             if ob.type!='MESH':

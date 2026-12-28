@@ -40,6 +40,17 @@ for (const entry of entries) {
     const {trail,motion} = report.scene.mural
     assert.ok(trail.length>=2 && motion.some(m=>m.method!=='static'),key+' needs motion')
     assert.ok(trail.every((p,i)=>p.length===10 && p.every(Number.isFinite) && (!i || p[0]===trail[i-1][0]+1)))
+    if (entry.subjects) {
+      const frames=entry.subjects
+      assert.ok(frames.length>=2 && frames[0][0]===trail[0][0] && frames.at(-1)[0]===trail.at(-1)[0])
+      assert.ok(frames.every(([frame,x,v=0],i)=>Number.isInteger(frame) && (!i || frames[i-1][0]<frame) &&
+        Number.isFinite(x) && x>=0 && x<=1 && Number.isFinite(v)))
+    }
+    if (entry.waterTint) assert.ok(entry.waterTint.length===3 && entry.waterTint.every(v=>Number.isFinite(v) && v>=0 && v<=1))
+    if (entry.minimumWidth!==undefined) {
+      assert.ok(!report.scene.mural.visibility,'A taller view requires the untrimmed set')
+      assert.ok(Number.isFinite(entry.minimumWidth) && entry.minimumWidth>0 && entry.minimumWidth<=1)
+    }
     assert.equal(report.raw.issues.numWarnings,0)
   }
   if (entry.offsets) {

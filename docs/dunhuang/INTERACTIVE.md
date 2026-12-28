@@ -279,3 +279,49 @@ node web/dunhuang/check-mural.mjs "$d/river.glb" "$d/river-truth.json" "$d/river
 node web/dunhuang/test-mural.mjs build/dunhuang/web/readback-check/readback/dunhuang build/dunhuang/web/pond-small sample fallback
 node web/dunhuang/test-mural.mjs build/dunhuang/web/readback-check/readback/dunhuang build/dunhuang/web/pond-full desktop touch recovery
 ```
+
+## 窄屏与驻足
+
+山水的[试拍与归档对照](../../evidence/dunhuang/web/ink/river-07-sources.json)覆盖原始和压缩两份 GLB。R11 试拍改用正式出片预设后，工程摘要从 `fa5c5655…` 变为 `1af3ba6c…`。除源工程摘要外，两个版本的说明数据和二进制区逐字节相同。正式模型为 4,788,528 字节、466,551 个三角形。导出时剔除 5,331 个面积退化的三角形。[逐帧检查](../../evidence/dunhuang/web/ink/river-07.json)涵盖 216 帧、864 个投影点、73,872 个运动点。投影最大误差 0.000554 像素，运动点最大误差 0.02268 毫米。
+
+居中截取会让抬头饮水的白鹿在窄屏上消失。第 56 至 108 帧的 53 张画面中，390 × 844 的取景窗全部漏掉鹿头中心。[第一次修正](../../evidence/dunhuang/web/ink/river-framing-a.json)沿水岸左移，在 320 × 844 上仍有 4 帧截断。[第二次修正](../../evidence/dunhuang/web/ink/river-framing-b.json)从原画的 27% 处向两边取景，五种宽度都能留住鹿头。320 和 390 像素宽时最小水平余量分别为 6.72% 与 14.49%。1920 × 1080 保持原摄影机矩阵。
+
+[Trail](../../web/dunhuang/trail.ts) 在原画内以三次曲线插值，按观者所在帧重取视野。手动水平拖动会记住接管时的取景中心，前行和回退都沿用这个选择。复位或再次启动自动行进才交还取景权。自动行进用 1.2 秒接回引导线。测试在接管后继续推进，五种宽度的水平漂移均为零。
+
+[两路动作检查](../../evidence/dunhuang/web/ink/river-clocks.json)将鹿和两组水纹绑定到旅程，其余 35 件风物可在停步时继续运动。交替固定各路时间，固定组的最大漂移均为零。运动组实测最大位移分别约 1.63 米和 2.85 米。莲池也按此划分。雄鸟、雌鸟、尾浪、花瓣与莲房共 40 件随行进动作，云、水、叶等 26 件可独立往复。打开系统的减弱动态偏好，初始即暂停独立运动。视窗不可见时暂停提交图形。
+
+### 乐舞人物的第二轮核对
+
+[角色 R13](../../evidence/dunhuang/web/ink/rig-08.json) 为 26 件网格、220,674 个三角形，20 根骨的保体积动作由 31 组实际权重承担。用 `--stride 1 --tolerance .00025` 导出后，独立角色为 10,320,516 字节。保留衣裙的 44 个形变目标、两条披帛的 70 和 57 个目标及两根裙绦的 65 和 60 个目标。回眸留 6 个目标，两手各留 6 和 4 个。对 288 帧、67,392 个样点和 1,152 个投影点回读，最大误差分别为 0.20159 毫米和 0.000051 像素。此项只检查单人，合景另验。
+
+新材质按原作的入射角范围绘出勾线，背面采用赭色裙里。衣带两面依靠变形前后的局部切平面转换法线。此处和水面均为实时近似。乐舞中手动前行、回退会按原时间取舞姿，即使关掉环境动态也能逐段看拨弦和落足。
+
+### 近看莲华
+
+[B05 全景导出](../../evidence/dunhuang/web/ink/bloom-09.json)为 14,806,188 字节、1,137,164 个三角形，含 66 件运动物体。镜头先从 43 毫米退至 39 毫米，之后推到 65 毫米。144 帧的焦距和位姿逐帧求值，576 个投影点最大误差 0.000916 像素，85,536 个动作点最大误差 0.00318 毫米。倒影按原材质中的线性 RGB 比例 `[0.196, 0.234, 0.219]` 与水色叠加。调宽倒影视野，在贴图边缘衰减，避免反向卷边。
+
+[第一轮跟随](../../evidence/dunhuang/web/ink/bloom-framing-a.json)在 390 × 844 仍有 26 帧截断雄鸟头部。第 62 帧前后开始从鸟身向花心移动。此处检验雄鸟的头羽、眼睛和喙，后段检验莲房。窄屏特写中尾羽与花瓣可以越出画边。
+
+[第二轮](../../evidence/dunhuang/web/ink/bloom-framing-b.json)在最窄机位的第 3 帧仍缺少 0.235% 画幅。[第三轮](../../evidence/dunhuang/web/ink/bloom-framing-c.json)在第 3 和第 7 帧修正转向速度。第 1 至 62 帧的头部投影在 320 与 390 像素宽的屏幕上分别至少有 1.76% 和 10.42% 边距。
+
+### 对没有入画的三角形逐一核查
+
+近莲特写沿用整座庭院，机位贴近池水，大部分檐廊仅见倒影。[mural_bounds.py](../../web/dunhuang/mural_bounds.py) 按每六帧的区间建立保守视域。计入中间运动、摄影机侧移和转向，倒影按镜面翻转并保留扩出的视野。仅当所有视口都看不到整个三角形包围盒，才移除这个三角形。随风摇动、行走及蒙皮部件始终完整。两块由相对形态键驱动的大水面各额外保留 100 毫米空间，逐帧累加各形态键的最大位移上界，实测不超过 35.53 毫米。
+
+[独立复核](../../evidence/dunhuang/web/ink/bloom-compare.json)对照两个尚未压缩的 GLB。保留的三角形按顶点逐项比对颜色、位置和所有变形目标，记录逐字节相同。另将删去的 519,916 个三角形向 144 个机位各投影六次，覆盖左、中、右三处侧移和相应倒影。在这 864 个视口里未检出入画的删减面。保留 617,248 个三角形。[压缩后回读](../../evidence/dunhuang/web/ink/bloom-10.json)为 8,893,376 字节，比原版少 39.93%。双路动作均无驻足漂移。
+
+复核命令沿用前面的环境和导出步骤。对同一源工程先按 `--stride 1` 生成全景，再加 `--crop` 生成裁减版。裁减版沿用全部 144 帧。以下示例中的 `full` 和 `trimmed` 是前后两次的输出目录，`book` 是展卷目录文件。
+
+```sh
+"$py" web/dunhuang/check_bounds.py "$full/bloom-raw.glb" "$trimmed/bloom-raw.glb" "$trimmed/compare.json"
+node web/dunhuang/framing.mjs "$trimmed/bloom.glb" "$book" "$trimmed/drake.json" "回望 · 鸳" 1 62
+node web/dunhuang/framing.mjs "$trimmed/bloom.glb" "$book" "$trimmed/heart.json" "莲房 · 逐风" 88 144 .44
+```
+
+[莲房整件](../../evidence/dunhuang/web/ink/bloom-framing-lotus.json)还含入水的长梗。第 124 至 144 帧，长梗底端在原机位及窄屏均进入画幅以外。保留这一原构图。另按[建模位置](../../scenes/dunhuang/within/blossom.py)在首帧选取高于池面 0.44 米的 3,985 个顶点，逐帧验证[花心](../../evidence/dunhuang/web/ink/bloom-framing-heart.json)。第 88 至 144 帧在 320 与 390 像素宽时最小边距分别为 6.49% 和 14.30%。
+
+| Blender 首帧 | 浏览器首帧，完整与裁减结果相同 |
+|---|---|
+| ![原机位](../../evidence/dunhuang/within/B05/bloom-0001.png) | ![WebGL 莲池近景](../../evidence/dunhuang/web/ink/bloom-web-09.png) |
+
+浏览器窗口为 640 × 360。此时沿用池台试样作为另一个可选景，镜目和正式版有别。只加载本次受测的近莲模型。[完整几何](../../evidence/dunhuang/web/ink/browser-09.json)和[裁减几何](../../evidence/dunhuang/web/ink/browser-10.json)的首帧 PNG 摘要同为 `2361cd24c56090f7608cf3290194fa4db789081388835d39b4304181a895644a`，两份图逐字节相同。算上反射通道，提交三角形数从 1,701,982 降为 903,742。二者与 Blender 对照，眼睛、尾羽和两道白浪的位置相合。实时倒影较方，水纹高光更稀疏，底部的题记渐暗层会压暗部分倒影，可以按 H 隐去。两次试验并行运行于其他镜头渲染期间，不作为加载性能成绩。

@@ -60,6 +60,8 @@ section{bottom:var(--bottom);display:grid;align-items:center;grid-template-colum
 #chapters i,#hint i{display:inline-block;height:1px;width:clamp(15px,1.85vw,39px);margin:0 clamp(6px,1.14vw,23px);background:#f1ce9180}
 #hint{display:flex;align-items:center;justify-self:end;font-size:13px;letter-spacing:.16em;color:#ecdab9;grid-column:3;grid-row:1}
 #hint i{width:16px;margin:0 13px}
+#swipe{display:none;position:absolute;bottom:calc(100% + 11px);left:50%;transform:translateX(-50%);align-items:center;gap:3px;flex-direction:column;letter-spacing:.22em;text-indent:.22em;font-size:13px;white-space:nowrap;text-shadow:0 0 5px #10231f,0 1px 8px #10231f}
+#swipe svg{width:18px;height:14px;stroke-width:1.4}
 #loading{display:flex;align-items:center;gap:22px;font-size:14px;letter-spacing:.07em;grid-column:1;grid-row:1}
 #retry{color:var(--gold);text-decoration:underline;text-underline-offset:.4em}
 dialog{color:var(--paper);background:radial-gradient(ellipse at 15% 0%,#314e47,transparent 70%),#0e2829;
@@ -74,7 +76,10 @@ dt{font:700 15px/1.8 var(--serif);letter-spacing:.15em;color:#eccc8f}
 dd{font-size:14px;line-height:1.9;color:#ded7bc}
 dialog a{font-size:12px;color:var(--gold);text-decoration:underline;text-underline-offset:.4em}
 noscript{position:absolute;inset:0;display:grid;place-items:center;padding:25px}
-@media(pointer:coarse){#hint{display:none}}
+@media(pointer:coarse){
+  #hint{display:none}
+  [data-phase=ready] #swipe{display:flex}
+}
 @media(max-width:1150px){
   section{grid-template-columns:1fr max-content}
   #hint{display:none}
@@ -101,6 +106,9 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;padding:25px}
   #outside svg{display:none}
   #chapters button{font-size:17px}
   #chapters i{width:12px;margin:0 8px}
+  #chapters:has(button:nth-of-type(6)) i{width:clamp(3px,calc(15vw - 45px),14px);margin:0 1px}
+  #chapters:has(button:nth-of-type(7)) button{min-width:38px;letter-spacing:.04em}
+  #chapters:has(button:nth-of-type(7)) i{width:4px;margin:0}
   .tools button{min-width:37px}
   #loading{font-size:13px}
 }
@@ -120,8 +128,9 @@ noscript{position:absolute;inset:0;display:grid;place-items:center;padding:25px}
   #chapters button{letter-spacing:.08em;font-size:15px}
   #chapters i{width:10px;margin:0 4px}
   .console{gap:1px;max-width:270px}
+  #swipe{gap:6px;flex-direction:row;font-size:12px;bottom:calc(100% + 4px)}
 }
-@media(max-width:570px) and (max-height:500px) {
+@media(max-width:626px) and (max-height:500px) {
   section{grid-template-columns:1fr;justify-items:center;gap:0}
   #chapters{grid-column:1;grid-row:1}
   .console,#loading{grid-column:1;grid-row:2;width:100%;justify-content:center}

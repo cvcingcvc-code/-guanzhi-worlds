@@ -1,0 +1,249 @@
+{
+  "command": "nice -n 10 python -m scenes.dunhuang.process.tests",
+  "script": "scenes/dunhuang/process/tests/__main__.py",
+  "script_sha256": "cab61011c9b6fd691ce654ca8319802a42ad68b1dff726bab710f2ee4aaecdc0",
+  "checks": [
+    {
+      "shot": "flight",
+      "frame": 222,
+      "blend_sha256": "69f750544cd2743b23334fd25042b7f1efc532687ed94529d5a7a2395f70e4f6",
+      "capture": {
+        "meshes": 32,
+        "vertices": 375891,
+        "faces": 420986,
+        "bones": 25,
+        "frame": 222,
+        "pose": "bbc6539d969b72f6611141eecc91fcfabe78efcb7b196aa7c09755abc23ab54c",
+        "geometry": "66f33c651a8e73664bb1eefc8ecc720ce471e604e394e25e028528e5dc158df0",
+        "actions": 25,
+        "action_ranges": "490c232ce7ed2fc0036875dd7c4dda86784d60b3ec1bb753dd6ba6c32f373a52",
+        "camera": "F · 花欲离枝",
+        "matrix": [
+          [
+            0.9850597381591797,
+            0.0006257457425817847,
+            -0.17221178114414215,
+            -0.5494595170021057
+          ],
+          [
+            -0.17221291363239288,
+            0.003579401411116123,
+            -0.9850532412528992,
+            -4.562140464782715
+          ],
+          [
+            2.2212205408322916e-08,
+            0.9999933838844299,
+            0.003633685875684023,
+            1.7101713418960571
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "lens": 52.0,
+        "sensor": [
+          36.0,
+          24.0
+        ],
+        "shift": [
+          0.0,
+          0.0
+        ],
+        "dof": true,
+        "focus": 3.754981517791748,
+        "fstop": 1.2405421733856201
+      },
+      "actions": {
+        "curves": 218,
+        "keyframes": 10533,
+        "sha256": "877e32e05b2a37eb934cdde33ee3eb1dfb56364a548a15c11385bfcaaf1f9be4"
+      },
+      "preparations": {
+        "clay": {
+          "lamps": [
+            "光 · 西窗",
+            "光 · 石壁漫反射",
+            "光 · 轮廓"
+          ],
+          "overlays": 0,
+          "surface_types": [
+            "BSDF_DIFFUSE"
+          ]
+        },
+        "wire": {
+          "lamps": [
+            "光 · 西窗",
+            "光 · 石壁漫反射",
+            "光 · 轮廓"
+          ],
+          "overlays": 3,
+          "surface_types": [
+            "EMISSION"
+          ],
+          "source": 795388,
+          "selected": 104313,
+          "max_endpoint_pair_error_m": 1.3209039630785784e-06
+        },
+        "colour": {
+          "lamps": [
+            "光 · 西窗",
+            "光 · 石壁漫反射",
+            "光 · 轮廓"
+          ],
+          "overlays": 0,
+          "surface_types": [
+            "EMISSION"
+          ]
+        },
+        "light": {
+          "lamps": [
+            "光 · 西窗"
+          ],
+          "overlays": 0,
+          "surface_types": [
+            "BSDF_PRINCIPLED",
+            "MIX_SHADER"
+          ]
+        },
+        "final": {
+          "lamps": [
+            "光 · 西窗",
+            "光 · 石壁漫反射",
+            "光 · 轮廓"
+          ],
+          "overlays": 0,
+          "surface_types": [
+            "BSDF_PRINCIPLED",
+            "MIX_SHADER"
+          ]
+        }
+      }
+    },
+    {
+      "shot": "joinery",
+      "frame": 1,
+      "blend_sha256": "a7efaf3d5bfea463e91e0c3f84edce65ee450fbadeae6b2b28138c3ea17b75b4",
+      "capture": {
+        "meshes": 8,
+        "vertices": 99153,
+        "faces": 91549,
+        "bones": 0,
+        "frame": 1,
+        "pose": "3a7d7ecac2c589d1a6f211e45e2af610c484acba977d2e2f3a04306a9806fd1d",
+        "geometry": "b9aea3f7ba1282764b1c5c8fb00493d6fe9e3335dc574aa77039a373da624ffe",
+        "actions": 0,
+        "action_ranges": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "camera": "D · 明间",
+        "matrix": [
+          [
+            0.8903321623802185,
+            -0.12562157213687897,
+            0.4376389980316162,
+            9.199999809265137
+          ],
+          [
+            0.4553115963935852,
+            0.2456449419260025,
+            -0.855774462223053,
+            -17.850000381469727
+          ],
+          [
+            -7.348378261440303e-08,
+            0.9611856341362,
+            0.27590253949165344,
+            9.75
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "lens": 36.0,
+        "sensor": [
+          36.0,
+          24.0
+        ],
+        "shift": [
+          0.0,
+          0.0
+        ],
+        "dof": false,
+        "focus": 21.021896362304688,
+        "fstop": 2.799999952316284
+      },
+      "actions": {
+        "curves": 0,
+        "keyframes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "preparations": {
+        "clay": {
+          "lamps": [
+            "侧日",
+            "篷光 · 正面",
+            "冷边 · 西面",
+            "地面 · 返光"
+          ],
+          "overlays": 0,
+          "surface_types": [
+            "BSDF_DIFFUSE"
+          ]
+        },
+        "wire": {
+          "lamps": [
+            "侧日",
+            "篷光 · 正面",
+            "冷边 · 西面",
+            "地面 · 返光"
+          ],
+          "overlays": 1,
+          "surface_types": [
+            "EMISSION"
+          ],
+          "source": 186577,
+          "selected": 58490,
+          "max_endpoint_pair_error_m": 5.498216443606551e-06
+        },
+        "colour": {
+          "lamps": [
+            "侧日",
+            "篷光 · 正面",
+            "冷边 · 西面",
+            "地面 · 返光"
+          ],
+          "overlays": 0,
+          "surface_types": [
+            "EMISSION"
+          ]
+        },
+        "light": {
+          "lamps": [
+            "篷光 · 正面"
+          ],
+          "overlays": 0,
+          "surface_types": [
+            "BSDF_PRINCIPLED"
+          ]
+        },
+        "final": {
+          "lamps": [
+            "侧日",
+            "篷光 · 正面",
+            "冷边 · 西面",
+            "地面 · 返光"
+          ],
+          "overlays": 0,
+          "surface_types": [
+            "BSDF_PRINCIPLED"
+          ]
+        }
+      }
+    }
+  ]
+}

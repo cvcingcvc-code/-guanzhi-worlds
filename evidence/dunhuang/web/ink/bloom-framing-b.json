@@ -1,0 +1,519 @@
+{
+  "key": "bloom",
+  "source": "612b71c8696c0bef7030e7156dd391b1bbf06bc8c62024957c55a480493a980a",
+  "frames": [
+    1,
+    144
+  ],
+  "projected": [
+    1,
+    62
+  ],
+  "subjects": [
+    [
+      1,
+      0.74,
+      0.0057
+    ],
+    [
+      13,
+      0.799,
+      0.0036
+    ],
+    [
+      22,
+      0.818
+    ],
+    [
+      28,
+      0.811,
+      -0.0029
+    ],
+    [
+      35,
+      0.779,
+      -0.0055
+    ],
+    [
+      43,
+      0.735,
+      -0.0048
+    ],
+    [
+      55,
+      0.69,
+      -0.003
+    ],
+    [
+      62,
+      0.675,
+      -0.002
+    ],
+    [
+      88,
+      0.588,
+      -0.0038
+    ],
+    [
+      123,
+      0.5
+    ],
+    [
+      144,
+      0.5
+    ]
+  ],
+  "subject": "回望 · 鸳",
+  "views": {
+    "320": {
+      "screen": [
+        320,
+        844
+      ],
+      "maxShift": 0.005729687500000025,
+      "maxLockDrift": 0,
+      "tracked": {
+        "cropped": 1,
+        "centresOutside": 0,
+        "worst": {
+          "frame": 3,
+          "margin": -0.002347,
+          "left": -0.002347,
+          "right": 0.952669
+        }
+      },
+      "centred": {
+        "cropped": 62,
+        "centresOutside": 62,
+        "worst": {
+          "frame": 20,
+          "margin": -1.440799,
+          "left": 1.535188,
+          "right": 2.440799
+        }
+      }
+    },
+    "390": {
+      "screen": [
+        390,
+        844
+      ],
+      "maxShift": 0.005729687500000136,
+      "maxLockDrift": 0,
+      "tracked": {
+        "cropped": 0,
+        "centresOutside": 0,
+        "worst": {
+          "frame": 3,
+          "margin": 0.087817,
+          "left": 0.087817,
+          "right": 0.871421
+        }
+      },
+      "centred": {
+        "cropped": 62,
+        "centresOutside": 62,
+        "worst": {
+          "frame": 20,
+          "margin": -1.09245,
+          "left": 1.349385,
+          "right": 2.09245
+        }
+      }
+    },
+    "768": {
+      "screen": [
+        768,
+        1024
+      ],
+      "maxShift": 0.004476318359375009,
+      "maxLockDrift": 0,
+      "tracked": {
+        "cropped": 0,
+        "centresOutside": 0,
+        "worst": {
+          "frame": 16,
+          "margin": 0.100624,
+          "left": 0.426345,
+          "right": 0.899376
+        }
+      },
+      "centred": {
+        "cropped": 62,
+        "centresOutside": 48,
+        "worst": {
+          "frame": 20,
+          "margin": -0.48113,
+          "left": 1.023318,
+          "right": 1.48113
+        }
+      }
+    },
+    "1440": {
+      "screen": [
+        1440,
+        900
+      ],
+      "maxShift": 0.0007742820945945972,
+      "maxLockDrift": 0,
+      "tracked": {
+        "cropped": 0,
+        "centresOutside": 0,
+        "worst": {
+          "frame": 20,
+          "margin": 0.08767,
+          "left": 0.697731,
+          "right": 0.91233
+        }
+      },
+      "centred": {
+        "cropped": 0,
+        "centresOutside": 0,
+        "worst": {
+          "frame": 20,
+          "margin": 0.040095,
+          "left": 0.745305,
+          "right": 0.959905
+        }
+      }
+    },
+    "1920": {
+      "screen": [
+        1920,
+        1080
+      ],
+      "maxShift": 0,
+      "maxLockDrift": 0,
+      "tracked": {
+        "cropped": 0,
+        "centresOutside": 0,
+        "worst": {
+          "frame": 20,
+          "margin": 0.086086,
+          "left": 0.720775,
+          "right": 0.913914
+        }
+      },
+      "centred": {
+        "cropped": 0,
+        "centresOutside": 0,
+        "worst": {
+          "frame": 20,
+          "margin": 0.086086,
+          "left": 0.720775,
+          "right": 0.913914
+        }
+      }
+    }
+  },
+  "samples": [
+    {
+      "frame": 1,
+      "anchor": 0.74,
+      "landmark": [
+        0.637958,
+        0.841628
+      ],
+      "viewport": [
+        0.610039,
+        0.869961
+      ]
+    },
+    {
+      "frame": 7,
+      "anchor": 0.77265,
+      "landmark": [
+        0.671172,
+        0.874165
+      ],
+      "viewport": [
+        0.642689,
+        0.902611
+      ]
+    },
+    {
+      "frame": 13,
+      "anchor": 0.799,
+      "landmark": [
+        0.698611,
+        0.899882
+      ],
+      "viewport": [
+        0.669039,
+        0.928961
+      ]
+    },
+    {
+      "frame": 19,
+      "anchor": 0.815474,
+      "landmark": [
+        0.718168,
+        0.913613
+      ],
+      "viewport": [
+        0.685513,
+        0.945436
+      ]
+    },
+    {
+      "frame": 22,
+      "anchor": 0.818,
+      "landmark": [
+        0.725032,
+        0.911391
+      ],
+      "viewport": [
+        0.688039,
+        0.947961
+      ]
+    },
+    {
+      "frame": 25,
+      "anchor": 0.816675,
+      "landmark": [
+        0.731154,
+        0.902625
+      ],
+      "viewport": [
+        0.686714,
+        0.946636
+      ]
+    },
+    {
+      "frame": 28,
+      "anchor": 0.811,
+      "landmark": [
+        0.730371,
+        0.890431
+      ],
+      "viewport": [
+        0.681039,
+        0.940961
+      ]
+    },
+    {
+      "frame": 31,
+      "anchor": 0.799605,
+      "landmark": [
+        0.717501,
+        0.880493
+      ],
+      "viewport": [
+        0.669644,
+        0.929567
+      ]
+    },
+    {
+      "frame": 35,
+      "anchor": 0.779,
+      "landmark": [
+        0.687965,
+        0.868934
+      ],
+      "viewport": [
+        0.649039,
+        0.908961
+      ]
+    },
+    {
+      "frame": 37,
+      "anchor": 0.767738,
+      "landmark": [
+        0.672981,
+        0.861042
+      ],
+      "viewport": [
+        0.637776,
+        0.897699
+      ]
+    },
+    {
+      "frame": 43,
+      "anchor": 0.735,
+      "landmark": [
+        0.639001,
+        0.831162
+      ],
+      "viewport": [
+        0.605039,
+        0.864961
+      ]
+    },
+    {
+      "frame": 49,
+      "anchor": 0.7098,
+      "landmark": [
+        0.613495,
+        0.806048
+      ],
+      "viewport": [
+        0.579839,
+        0.839761
+      ]
+    },
+    {
+      "frame": 55,
+      "anchor": 0.69,
+      "landmark": [
+        0.592986,
+        0.787528
+      ],
+      "viewport": [
+        0.560039,
+        0.819961
+      ]
+    },
+    {
+      "frame": 61,
+      "anchor": 0.676933,
+      "landmark": [
+        0.577453,
+        0.775042
+      ],
+      "viewport": [
+        0.546971,
+        0.806894
+      ]
+    },
+    {
+      "frame": 62,
+      "anchor": 0.675,
+      "landmark": [
+        0.575372,
+        0.773592
+      ],
+      "viewport": [
+        0.545039,
+        0.804961
+      ]
+    },
+    {
+      "frame": 67,
+      "anchor": 0.663013,
+      "viewport": [
+        0.533051,
+        0.792974
+      ]
+    },
+    {
+      "frame": 73,
+      "anchor": 0.644339,
+      "viewport": [
+        0.514378,
+        0.774301
+      ]
+    },
+    {
+      "frame": 79,
+      "anchor": 0.622604,
+      "viewport": [
+        0.492642,
+        0.752565
+      ]
+    },
+    {
+      "frame": 85,
+      "anchor": 0.599516,
+      "viewport": [
+        0.469555,
+        0.729478
+      ]
+    },
+    {
+      "frame": 88,
+      "anchor": 0.588,
+      "viewport": [
+        0.458039,
+        0.717961
+      ]
+    },
+    {
+      "frame": 91,
+      "anchor": 0.576642,
+      "viewport": [
+        0.44668,
+        0.706603
+      ]
+    },
+    {
+      "frame": 97,
+      "anchor": 0.554663,
+      "viewport": [
+        0.424702,
+        0.684625
+      ]
+    },
+    {
+      "frame": 103,
+      "anchor": 0.534752,
+      "viewport": [
+        0.404791,
+        0.664714
+      ]
+    },
+    {
+      "frame": 109,
+      "anchor": 0.518208,
+      "viewport": [
+        0.388247,
+        0.648169
+      ]
+    },
+    {
+      "frame": 115,
+      "anchor": 0.506331,
+      "viewport": [
+        0.376369,
+        0.636292
+      ]
+    },
+    {
+      "frame": 121,
+      "anchor": 0.50042,
+      "viewport": [
+        0.370458,
+        0.630381
+      ]
+    },
+    {
+      "frame": 123,
+      "anchor": 0.5,
+      "viewport": [
+        0.370039,
+        0.629961
+      ]
+    },
+    {
+      "frame": 127,
+      "anchor": 0.5,
+      "viewport": [
+        0.370039,
+        0.629961
+      ]
+    },
+    {
+      "frame": 133,
+      "anchor": 0.5,
+      "viewport": [
+        0.370039,
+        0.629961
+      ]
+    },
+    {
+      "frame": 139,
+      "anchor": 0.5,
+      "viewport": [
+        0.370039,
+        0.629961
+      ]
+    },
+    {
+      "frame": 144,
+      "anchor": 0.5,
+      "viewport": [
+        0.370039,
+        0.629961
+      ]
+    }
+  ]
+}

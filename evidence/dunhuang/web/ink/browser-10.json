@@ -1,0 +1,193 @@
+{
+  "started": "2026-12-28T09:32:10.130Z",
+  "browser": "156.0.8078.79",
+  "node": "v24.22.3",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "platform": [
+    "linux",
+    "6.18.64"
+  ],
+  "manifest": "e4a90327bd71be71f0a349873d6a714b3243d8e3f901dc002fea1ef851636a9d",
+  "models": {
+    "pond": {
+      "bytes": 7984684,
+      "triangles": 570572,
+      "parts": 16,
+      "frames": 216
+    },
+    "bloom": {
+      "bytes": 8893376,
+      "triangles": 617248,
+      "parts": 66,
+      "frames": 144
+    },
+    "river": {
+      "bytes": 4788528,
+      "triangles": 466551,
+      "parts": 38,
+      "frames": 216
+    }
+  },
+  "checks": {
+    "sample-bloom": {
+      "settings": {
+        "viewport": {
+          "width": 640,
+          "height": 360
+        },
+        "reducedMotion": "reduce"
+      },
+      "screenshots": {
+        "sample-bloom": "2361cd24c56090f7608cf3290194fa4db789081388835d39b4304181a895644a"
+      },
+      "samples": [],
+      "initial": {
+        "phase": "ready",
+        "shot": "bloom",
+        "settled": true,
+        "hidden": false,
+        "alive": false,
+        "walking": false,
+        "position": {
+          "at": 0,
+          "pan": 0,
+          "zoom": 1
+        },
+        "key": "bloom",
+        "bytes": 8893376,
+        "triangles": 617248,
+        "geometries": 19,
+        "textures": 6,
+        "draws": 1,
+        "visiblePasses": 903742,
+        "eye": [
+          -1.934000015258789,
+          1.7690000534057617,
+          11.836000442504883
+        ],
+        "time": 0,
+        "frame": 1,
+        "poseSeconds": 0,
+        "pathSeconds": 0,
+        "pathTracks": 122,
+        "seconds": 5.958333333333333,
+        "motion": true,
+        "water": true,
+        "software": true,
+        "canvas": [
+          640,
+          360
+        ]
+      },
+      "layout": {
+        "width": 640,
+        "height": 360,
+        "box": [
+          640,
+          360
+        ],
+        "clipped": [],
+        "overlapping": []
+      },
+      "payload": 9675525,
+      "transfer": 9677925,
+      "readback": [
+        {
+          "shot": "bloom",
+          "submitMs": 43557.60000000056,
+          "readyMs": 64617.800000000745,
+          "center": [
+            63,
+            35,
+            37,
+            255
+          ],
+          "error": 0,
+          "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+        }
+      ],
+      "end": {
+        "phase": "closed",
+        "shot": "bloom",
+        "settled": false,
+        "hidden": false,
+        "alive": false,
+        "walking": false,
+        "position": {
+          "at": 0,
+          "pan": 0,
+          "zoom": 1
+        },
+        "key": "",
+        "bytes": 0,
+        "triangles": 0,
+        "geometries": 0,
+        "textures": 0,
+        "draws": 0,
+        "visiblePasses": 0,
+        "eye": [
+          -1.934000015258789,
+          1.7690000534057617,
+          11.836000442504883
+        ],
+        "time": 0,
+        "frame": 0,
+        "poseSeconds": 0,
+        "pathSeconds": 0,
+        "pathTracks": 0,
+        "seconds": 1,
+        "motion": false,
+        "water": false,
+        "software": true,
+        "canvas": [
+          640,
+          360
+        ],
+        "canvases": 0
+      },
+      "requests": [
+        {
+          "path": "/paint10/",
+          "size": 5409,
+          "cross": false
+        },
+        {
+          "path": "/paint10/script.woff",
+          "size": 14256,
+          "cross": false
+        },
+        {
+          "path": "/paint10/mural.css",
+          "size": 8556,
+          "cross": false
+        },
+        {
+          "path": "/paint10/seal.svg",
+          "size": 419,
+          "cross": false
+        },
+        {
+          "path": "/paint10/mural.js",
+          "size": 687246,
+          "cross": false
+        },
+        {
+          "path": "/paint10/assets/bloom.webp",
+          "size": 65844,
+          "cross": false
+        },
+        {
+          "path": "/paint10/assets/bloom.glb",
+          "size": 8893376,
+          "cross": false
+        },
+        {
+          "path": "/paint10/seal.svg",
+          "size": 419,
+          "cross": false
+        }
+      ]
+    }
+  },
+  "ended": "2026-12-28T09:33:24.733Z"
+}

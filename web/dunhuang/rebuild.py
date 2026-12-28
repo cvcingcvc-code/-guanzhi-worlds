@@ -21,6 +21,9 @@ INPUTS = {
     'n': ('night', 'landscape/N04-night-0216.png', 216, ['--landscape']),
     'f': ('flight', 'flight/flight-0085.png', 85, ['--flight']),
     'river': ('river', 'river/R11-0001.png', 1, ['--mural','--stride','1']),
+    'bloom': ('bloom', 'within/B05/bloom-0001.png', 1, ['--mural','--stride','1','--crop']),
+    'revel': ('revel', 'within/T05/revel-0001.png', 1, ['--mural','--stride','1','--tolerance','.00025']),
+    'procession': ('procession', 'within/P05/procession-0001.png', 1, ['--mural','--stride','1','--crop']),
     'study': ('joinery', 'J10/joinery-0001.png', 1,
               ['--study','--rays','24','--radius','.55']),
 }

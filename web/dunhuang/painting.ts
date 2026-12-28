@@ -1,16 +1,16 @@
 import {
-  AnimationMixer, Color, Data3DTexture, Group, LinearFilter, LinearMipmapLinearFilter, LoopPingPong,
+  Color, Data3DTexture, Group, LinearFilter, LinearMipmapLinearFilter,
   Matrix4, Mesh, MeshBasicMaterial, NoToneMapping, PerspectiveCamera, RedFormat, RepeatWrapping,
   BackSide, Scene, ShaderMaterial, SkinnedMesh, SphereGeometry, Vector3, Vector4, WebGLRenderer, WebGLRenderTarget
 } from 'three'
 import { GLTFLoader, type GLTF } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'meshoptimizer/decoder'
 import { download, release } from './stage'
-import { Trail, type Mural, type Position } from './trail'
+import { Playhead, Poses, Trail, type Mural, type Position, type Subject } from './trail'
 
 export type Painting = {
   key:string, title:string, caption:string, essay:string, poster:string,
-  bytes:number, centre?:number, travelSeconds?:number
+  bytes:number, subjects?:Subject[], minimumWidth?:number, travelSeconds?:number, waterTint?:[number,number,number]
 }
 
 // A small tileable field sampled at physical scale on the underlying geometry.
@@ -48,8 +48,10 @@ class Pool {
   readonly projection = new Matrix4()
   readonly mirror = {value:false}
   readonly surface:Mesh
-  constructor(surface:Mesh) {
+  readonly tint:Vector3
+  constructor(surface:Mesh,tint:[number,number,number]=[.234,.31,.286]) {
     this.surface=surface
+    this.tint=new Vector3(...tint)
   }
   update(renderer:WebGLRenderer,scene:Scene,camera:PerspectiveCamera,time:number,software:boolean) {
     const image = new Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)
@@ -133,25 +135,26 @@ function skywash(field:Data3DTexture, horizon:NonNullable<Mural['horizon']>) {
   return sky
 }
 
-function mineral(mat:MeshBasicMaterial, field:Data3DTexture, pool:Pool|undefined, water:boolean, portrait:boolean, grains:boolean) {
+function mineral(mat:MeshBasicMaterial, field:Data3DTexture, pool:Pool|undefined, water:boolean, portrait:boolean, grains:boolean, drape:boolean) {
   mat.toneMapped = false
-  mat.customProgramCacheKey=()=>'mineral-'+water+'-'+portrait+'-'+!!pool+'-'+grains
+  mat.customProgramCacheKey=()=>'mineral-'+water+'-'+portrait+'-'+!!pool+'-'+grains+'-'+drape
   mat.onBeforeCompile=shader=>{
     shader.uniforms.dhField={value:field}
     shader.uniforms.dhBelow=pool?.mirror ?? {value:false}
     if (water && pool) {
       shader.uniforms.dhReflection={value:pool.target.texture}
       shader.uniforms.dhPlane={value:pool.projection}
+      shader.uniforms.dhTint={value:pool.tint}
     }
     const fields=`
       varying vec3 dhWorld;
       varying vec3 dhLocal;
       varying float dhWash;
-      ${portrait?'varying vec3 dhNormal; varying vec2 dhEdge;':''}
+      ${portrait?'varying vec3 dhNormal; varying vec4 dhEdge;':''}
     `
     shader.vertexShader = fields+`
       attribute float _dh_wash;
-      ${portrait?'attribute vec2 _dh_ink;':''}
+      ${portrait?'attribute vec4 _dh_ink;':''}
     `+shader.vertexShader.replace('#include <project_vertex>',`
       #include <project_vertex>
       dhWorld=(modelMatrix*vec4(transformed,1.)).xyz;
@@ -169,7 +172,19 @@ function mineral(mat:MeshBasicMaterial, field:Data3DTexture, pool:Pool|undefined
     shader.fragmentShader = fields+`
       uniform highp sampler3D dhField;
       uniform bool dhBelow;
-      ${water?'uniform sampler2D dhReflection; uniform mat4 dhPlane;':''}
+      ${drape?`
+      // Reorient the smooth bind normal using the same surface patch before
+      // and after deformation. No precomputed screen-space edge is used.
+      mat3 clothFrame(vec3 p) {
+        vec3 s=dFdx(p);
+        vec3 face=cross(s,dFdy(p));
+        if(dot(s,s)<1.e-24 || dot(face,face)<1.e-28) return mat3(1.);
+        s=normalize(s);
+        face=normalize(face);
+        return mat3(s,cross(face,s),face);
+      }
+      `:''}
+      ${water?'uniform sampler2D dhReflection; uniform mat4 dhPlane; uniform vec3 dhTint;':''}
     `+shader.fragmentShader.replace('#include <color_fragment>',`
       #include <color_fragment>
       if (dhBelow && dhWorld.y<0.) discard;
@@ -191,15 +206,20 @@ function mineral(mat:MeshBasicMaterial, field:Data3DTexture, pool:Pool|undefined
         diffuseColor.rgb*=dhWash < 0. ? mix(.627,1.327,n) : dhWash*mix(.57,1.32,n);
       }
       ${portrait?`
+      vec3 dhSurface=dhNormal;
+      ${drape?'dhSurface=clothFrame(dhWorld)*transpose(clothFrame(dhLocal))*dhSurface;':''}
       if (dhEdge.x>0.) {
-        vec3 n=normalize(dhNormal);
+        vec3 n=normalize(dhSurface);
+        if (!gl_FrontFacing) n=-n;
         vec3 view=normalize(cameraPosition-dhWorld);
         float direct=.5+.5*dot(n,vec3(-.482,.684,.548));
         vec3 tint=mix(vec3(.63,.445,.399),vec3(.822,.66,.583),smoothstep(0.,.467,direct));
         tint=mix(tint,vec3(.935,.889,.841),smoothstep(.467,.529,direct));
         tint=mix(tint,vec3(1.044,1.028,.98),smoothstep(.529,.91,direct));
-        float stroke=smoothstep(.52*dhEdge.x,dhEdge.x,abs(dot(n,view)));
+        float begin=dhEdge.w<dhEdge.x ? dhEdge.w : .72*dhEdge.x;
+        float stroke=smoothstep(begin,dhEdge.x,abs(dot(n,view)));
         diffuseColor.rgb=mix(vec3(.04667,.01444,.01444),diffuseColor.rgb*mix(vec3(1.),tint,dhEdge.y),stroke);
+        if (!gl_FrontFacing && dhEdge.z>.5) diffuseColor.rgb*=vec3(.395,.278,.236);
       }
       `:''}
       ${water?`
@@ -209,7 +229,7 @@ function mineral(mat:MeshBasicMaterial, field:Data3DTexture, pool:Pool|undefined
         v+=vec2(slope.x,-slope.z)*.35;
         vec2 limit=smoothstep(vec2(0.),vec2(.024),min(v,1.-v));
         vec3 reflection=texture2D(dhReflection,clamp(v,.001,.999)).rgb;
-        diffuseColor.rgb+=reflection*vec3(.234,.31,.286)*limit.x*limit.y;
+        diffuseColor.rgb+=reflection*dhTint*limit.x*limit.y;
       `:''}
     `)
   }
@@ -233,13 +253,15 @@ export class Gallery {
   private track?:Trail
   private pool?:Pool
   private sky?:Mesh<SphereGeometry,ShaderMaterial>
-  private mixer?:AnimationMixer
+  private mixer?:Poses
+  private playhead=new Playhead()
   private key=''
   private bytes=0
   private triangles=0
   private count=0
   private frame=0
   private time=0
+  private path=0
   private disposed=false
 
   constructor(host:HTMLElement, onLoss:()=>void) {
@@ -272,7 +294,7 @@ export class Gallery {
       return false
     }
     try {
-      this.place(gltf)
+      this.place(gltf,painting)
       this.key=painting.key
       this.bytes=bytes.byteLength
       return true
@@ -282,7 +304,7 @@ export class Gallery {
     }
   }
 
-  private place(gltf:GLTF) {
+  private place(gltf:GLTF,painting:Painting) {
     this.work=gltf.scene
     const source=gltf.cameras[0]
     if (!(source instanceof PerspectiveCamera) || gltf.cameras.length!==1) throw Error('画卷缺少透视相机')
@@ -293,7 +315,7 @@ export class Gallery {
     this.scene.add(this.work)
     if(mural.horizon) this.scene.add(this.sky=skywash(this.field,mural.horizon))
     this.work.traverse(node=>{
-      if (node instanceof Mesh && node.userData.dh_water) this.pool=new Pool(node)
+      if (node instanceof Mesh && node.userData.dh_water) this.pool=new Pool(node,painting.waterTint)
     })
     const palettes=new Map<string,MeshBasicMaterial>()
     this.work.traverse(node=>{
@@ -302,38 +324,42 @@ export class Gallery {
         throw Error('缺少矿彩或勾线')
       this.triangles+=node.geometry.index!.count/3
       const water=node===this.pool?.surface, portrait=!!node.geometry.attributes._dh_ink
-      const signature=[water,portrait].join('-')
+      const drape=portrait && !!node.geometry.morphAttributes.position && !(node instanceof SkinnedMesh)
+      const signature=[water,portrait,drape].join('-')
       let mat=palettes.get(signature)
       if (!mat) {
         mat=node.material.clone() as MeshBasicMaterial
-        mineral(mat,this.field,this.pool,water,portrait,!!mural.grains)
+        mineral(mat,this.field,this.pool,water,portrait,!!mural.grains,drape)
         palettes.set(signature,mat)
       }
       node.material=mat
     })
     if (this.triangles!==this.work.userData.counts.triangles) throw Error('网格不完整')
-    if (gltf.animations.length) {
-      this.mixer=new AnimationMixer(this.work)
-      for (const clip of gltf.animations)
-        this.mixer.clipAction(clip).setLoop(LoopPingPong,Infinity).play()
-      this.mixer.update(0)
-    }
+    if (gltf.animations.length) this.mixer=new Poses(gltf)
   }
 
   get seconds(){return this.track?.seconds ?? 1}
-  get motion(){return !!this.mixer}
+  get motion(){return !!this.mixer?.moving}
+  subject(painting:Painting,position:Position) {
+    return this.track?.subject(position,painting.subjects)??.5
+  }
 
-  draw(painting:Painting,position:Position,delta:number,travelling:boolean) {
+  draw(painting:Painting,position:Position,delta:number,travelling:boolean,guided=false) {
     if(this.disposed || !this.track || this.key!==painting.key) return
     const w=Math.max(1,this.host.clientWidth),h=Math.max(1,this.host.clientHeight)
     const cap=this.software?(travelling?608:1016):(travelling?1600:2304)
     const ratio=Math.min(devicePixelRatio,2,cap/Math.max(w,h))
     const width=Math.max(1,Math.round(w*ratio)), height=Math.max(1,Math.round(h*ratio))
     if(this.canvas.width!==width || this.canvas.height!==height) this.renderer.setSize(width,height,false)
-    this.frame=this.track.set(this.camera,position,w/h,painting.centre)
-    if(this.mixer && delta>0) {
+    this.frame=this.track.set(this.camera,position,w/h,painting.subjects,painting.minimumWidth)
+    if(this.mixer && (delta>0 || this.path!==position.at*this.track.seconds)) {
       this.time+=delta
-      this.mixer.update(delta)
+      const score=painting.key==='revel' && this.path!==position.at*this.track.seconds && (!guided || !delta)
+      this.path=position.at*this.track.seconds
+      // Scrubbing the dance follows the score exactly, even with reduced motion.
+      // When the visitor rests, the musician can keep playing in the same spot.
+      this.mixer.setTime(score?this.playhead.seek(this.path):
+        this.playhead.advance(delta,this.track.seconds,guided?position.at:undefined),this.path)
     }
     this.renderer.info.reset()
     this.pool?.update(this.renderer,this.scene,this.camera,this.time,this.software)
@@ -347,11 +373,9 @@ export class Gallery {
     this.sky=undefined
     this.pool?.target.dispose()
     this.pool=undefined
-    this.mixer?.stopAllAction()
-    if(this.work) {
-      this.mixer?.uncacheRoot(this.work)
-      discard(this.work)
-    }
+    this.mixer?.dispose()
+    this.playhead=new Playhead()
+    if(this.work) discard(this.work)
     this.field.dispose()
     this.field=pigment()
     this.mixer=undefined
@@ -361,14 +385,15 @@ export class Gallery {
     this.scene.background=null
     this.renderer.renderLists.dispose()
     this.key=''
-    this.time=this.frame=this.count=this.bytes=this.triangles=0
+    this.path=this.time=this.frame=this.count=this.bytes=this.triangles=0
   }
 
   stats() {
     const {memory,render}=this.renderer.info
     return {key:this.key,bytes:this.bytes,triangles:this.triangles,...memory,draws:this.count,
       visiblePasses:this.work?render.triangles:0,eye:this.camera.position.toArray(),time:this.time,
-      frame:this.frame,seconds:this.seconds,motion:this.motion,water:!!this.pool,
+      frame:this.frame,poseSeconds:this.playhead.time,pathSeconds:this.path,pathTracks:this.mixer?.pathTracks??0,
+      seconds:this.seconds,motion:this.motion,water:!!this.pool,
       software:this.software,canvas:[this.canvas.width,this.canvas.height]}
   }
   destroy() {

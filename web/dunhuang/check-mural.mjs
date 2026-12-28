@@ -2,10 +2,10 @@
 import assert from 'node:assert/strict'
 import {readFile,writeFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
-import {AnimationMixer,LoopOnce,MeshBasicMaterial,Vector3} from 'three'
+import {MeshBasicMaterial,Vector3} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'meshoptimizer/decoder'
-import {Trail,start} from './trail.ts'
+import {Poses,Trail,start} from './trail.ts'
 
 const [asset,samples,out] = process.argv.slice(2)
 const bytes = await readFile(asset)
@@ -15,12 +15,7 @@ const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
   .parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'')
 const mural = gltf.scene.userData.mural
 const trail = new Trail(mural)
-const mixer = new AnimationMixer(gltf.scene)
-for (const clip of gltf.animations) {
-  const action=mixer.clipAction(clip)
-  action.clampWhenFinished=true
-  action.setLoop(LoopOnce,1).play()
-}
+const mixer = new Poses(gltf)
 const camera = gltf.cameras[0].clone()
 const objects = new Map()
 let triangles=0
@@ -79,8 +74,39 @@ for (const sample of truth.frames) {
     }
   }
 }
+// A route-bound mesh must remain at its current pose while time passes on the
+// water and leaves. The inverse must hold if a visitor pauses wind and scrubs.
+const clocks=info.clocks={pathTracks:mixer.pathTracks,ambient:mixer.moving,
+  onPath:{parts:mixer.linked.size,movedM:0,heldDriftM:0},
+  atRest:{parts:mural.motion.length-mixer.linked.size,movedM:0,heldDriftM:0}}
+function positions(free,path) {
+  mixer.setTime(free,path)
+  gltf.scene.updateMatrixWorld()
+  const result=new Map()
+  for (const [node,ids] of matches) {
+    const object=objects.get(node)
+    result.set(object,ids.map(i=>object.getVertexPosition(i,new Vector3()).applyMatrix4(object.matrixWorld)))
+  }
+  return result
+}
+const atStart=positions(0,0)
+for (const scale of [1/7,1/3,1/2,4/5,1]) {
+  const t=scale*trail.seconds
+  for(const follow of [false,true]) for(const [node,values] of positions(follow?0:t,follow?t:0)) {
+    const linked=mixer.linked.has(node)
+    const section=linked?clocks.onPath:clocks.atRest
+    const field=linked===follow?'movedM':'heldDriftM'
+    for(const [i,value] of values.entries())
+      section[field]=Math.max(section[field],value.distanceTo(atStart.get(node)[i]))
+  }
+}
+mixer.dispose()
 await writeFile(out,JSON.stringify(info,null,2)+'\n',{flag:'wx'})
 console.log(info.checks)
+console.log(clocks)
+for (const section of [clocks.onPath,clocks.atRest]) assert.ok(section.heldDriftM<.000001)
+if (clocks.pathTracks) assert.ok(clocks.onPath.movedM>0)
+if (clocks.ambient) assert.ok(clocks.atRest.movedM>0)
 assert.ok(info.checks.sampled.maxPixelError<.02)
 if (mural.motionFrames) assert.ok(info.checks.interpolated.maxPixelError<.02)
 assert.ok(info.checks.sampled.maxPointErrorM<mural.toleranceM+.00005)

@@ -1,4 +1,6 @@
-import { MathUtils, PerspectiveCamera, Quaternion, Vector3 } from 'three'
+import { AnimationClip, AnimationMixer, MathUtils, PerspectiveCamera, Quaternion, Vector3,
+  type AnimationAction, type Object3D } from 'three'
+import type { GLTF } from 'three/addons/loaders/GLTFLoader.js'
 
 export type MotionPart = {
   name:string, node:number, vertices:number, peakM:number,
@@ -10,9 +12,109 @@ export type Mural = {
   horizon?:{steps:[number,number,number,number][],scale:number,low:number,high:number}
   grains?:boolean
 }
-export type Position = {at:number, pan:number, zoom:number}
+export type Subject = [frame:number,horizontal:number,velocity?:number]
+export type Position = {at:number, pan:number, zoom:number, anchor?:number}
 export const start = ():Position=>({at:0,pan:0,zoom:1})
 export const bounded = (v:number, min=0, max=1)=>MathUtils.clamp(v,min,max)
+export const ease = (t:number)=>t*t*(3-2*t)
+
+// Subject positions are authored as fractions of the original widescreen frame.
+// A horizontal gesture pins the current centre. Scrubbing never undoes this choice.
+export function subjectAt(keys:Subject[]|undefined,frame:number) {
+  if (!keys?.length) return .5
+  if (frame<=keys[0][0]) return keys[0][1]
+  for (let i=1;i<keys.length;i++) {
+    const a=keys[i-1],b=keys[i]
+    if (frame<=b[0]) {
+      const span=b[0]-a[0],t=(frame-a[0])/span
+      const v=span*t*(1-t)*((1-t)*(a[2]??0)-t*(b[2]??0))
+      return bounded(MathUtils.lerp(a[1],b[1],ease(t))+v)
+    }
+  }
+  return keys[keys.length-1][1]
+}
+
+export function gate(subject:number,width:number) {
+  // Use a smaller adjustment as the viewport approaches 16:9. A full-width
+  // view still uses exactly the source camera, including at all authored offsets.
+  const span=bounded(width,0,.26)
+  return bounded((subject-.5*span)/(1-span))
+}
+
+/** Free motion reverses at the ends. On a guided walk, gently regain the authored
+ * relationship between the camera and the action without jumping poses. */
+export class Playhead {
+  time=0
+  private speed=1
+  seek(time:number) {
+    this.time=time
+    this.speed=1
+    return time
+  }
+  advance(delta:number,duration:number,guide?:number) {
+    if (guide!==undefined) {
+      const step=delta*1.36
+      this.time=bounded(bounded(guide)*duration,this.time-step,this.time+step)
+      this.speed=1
+    } else {
+      const t=((this.speed>0?this.time:2*duration-this.time)+delta)%(2*duration)
+      this.speed=t>duration?-1:1
+      this.time=t>duration?2*duration-t:t
+    }
+    return this.time
+  }
+}
+
+// Keep the birds, their wakes and wings, the opening lotus, the doe and the
+// bridge procession at the position authored for the camera. A free-running
+// clock would carry them out of frame while a visitor stops to look around.
+const onPath=/^(绽|莲房|双游|回望|分波|丹顶|鹤羽|履|后帛|彩裙|远听|捧莲|持盖|执扇|团扇|白鹿|饮水)( · |\.|$)/
+
+/** Use the same explicit clip time in the browser and the offline vertex checks.
+ * Paused actions stay enabled, including when the last pose is visited twice. */
+export class Poses {
+  private mixer:AnimationMixer
+  private actions:{clip:AnimationAction,route:boolean}[]=[]
+  readonly linked=new Set<Object3D>()
+  readonly moving:boolean
+  readonly pathTracks:number
+  constructor({scene,animations,parser}:GLTF) {
+    this.mixer=new AnimationMixer(scene)
+    const mural:Mural=scene.userData.mural
+    const ids=new Set(mural.motion.filter(p=>onPath.test(p.name)).map(p=>p.node))
+    const names=new Set<string>()
+    scene.traverse(node=>{
+      const id=parser.associations.get(node)?.nodes
+      if(id===undefined || !ids.has(id)) return
+      this.linked.add(node)
+      names.add(node.name)
+    })
+    const tied=(name:string)=>names.has(name.slice(0,name.lastIndexOf('.')))
+    let count=0
+    for (const source of animations) for (const route of [false,true]) {
+      const tracks=source.tracks.filter(t=>tied(t.name)===route)
+      if (!tracks.length) continue
+      if (route) count+=tracks.length
+      const clip=this.mixer.clipAction(new AnimationClip(source.name,source.duration,tracks)).play()
+      clip.paused=true
+      this.actions.push({clip,route})
+    }
+    this.pathTracks=count
+    this.moving=this.actions.some(a=>!a.route)
+    if(ids.size && (names.size!==ids.size || !count)) throw Error('行进动作有缺失')
+    this.setTime(0)
+  }
+  setTime(time:number,path=time) {
+    for (const {clip,route} of this.actions) clip.time=bounded(route?path:time,0,clip.getClip().duration)
+    this.mixer.update(0)
+  }
+  dispose() {
+    this.mixer.stopAllAction()
+    this.mixer.uncacheRoot(this.mixer.getRoot())
+    this.linked.clear()
+    this.actions=[]
+  }
+}
 
 type Stop = {frame:number,eye:Vector3,rotation:Quaternion,fov:number,focus:number}
 
@@ -38,7 +140,12 @@ export class Trail {
     this.seconds = (this.last-this.first)/mural.fps
   }
 
-  set(camera:PerspectiveCamera, position:Position, aspect:number, centre=.5) {
+  subject(position:Position,subjects?:Subject[]) {
+    const frame = this.first+(this.last-this.first)*bounded(position.at)
+    return position.anchor??subjectAt(subjects,frame)
+  }
+
+  set(camera:PerspectiveCamera, position:Position, aspect:number, subjects?:Subject[],minimumWidth=0) {
     const frame = this.first+(this.last-this.first)*bounded(position.at)
     let lo=0,hi=this.keys.length-1
     while (lo+1<hi) {
@@ -61,9 +168,11 @@ export class Trail {
 
     // Crop the camera gate, never scale a finished picture. A portrait frame can
     // pan from one edge of the original field of view to the other.
-    const width = Math.min(1600,900*aspect)/bounded(position.zoom,1,1.8)
+    // A complete stage can open the vertical aperture for a lute held across
+    // the dancer's shoulders. Reduced sets always stay inside the source gate.
+    const width = MathUtils.clamp(900*aspect,1600*minimumWidth,1600)/bounded(position.zoom,1,1.8)
     const height = width/aspect
-    const target = bounded(centre)
+    const target = gate(this.subject(position,subjects),width/1600)
     const x = pan>=0 ? target+pan*(1-target) : target*(1+pan)
     camera.setViewOffset(1600,900,(1600-width)*x,(900-height)*.5,width,height)
     camera.updateMatrixWorld()

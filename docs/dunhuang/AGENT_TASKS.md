@@ -77,3 +77,7 @@ A1 独立对看 B03 的 7 帧、T03 的 8 帧与两处研究图。A0 已在 B04 
 - D4-F 由 A1 接手 F19，第 222 帧为首选。只在 `scenes/dunhuang/process/`、`docs/dunhuang/PROCESS.md` 和 `evidence/dunhuang/process/` 做同机五态比较。试渲一线程。检查遮挡、原网格抽边、固定姿态和相机，不改飞天源文件。
 - M1-D 由 A4 交还 R13，A0 核对[连续短样](../../evidence/dunhuang/revel/turn.mp4)、[动作检查](../../evidence/dunhuang/revel/audit-288.json)、集成试片和原文件。角色造型冻结，尚须合景验收。保存[试验全表](../../evidence/dunhuang/revel/takes.json)。M1-A 的乐师、舞台、过桥队列和合景摄影仍由 A0 独占。
 - M1-S 在 M1-E 下由 A4 接下 62 秒非音乐声部，输入为 P03 声源、R11、B05、M06、P03 过桥、R13 舞姿和 F19。独占 `scenes/dunhuang/foley/mural.py`、`docs/dunhuang/MURAL_SOUND.md` 与 `evidence/dunhuang/foley/mural/`。检查 48 kHz 双声道、桥上脚步与抬膝时刻、声像、极值和复生。A0 作曲剪辑再混录。
+
+## 09:34 UTC · D4-F 与 D8-W3
+
+A1 交回[飞天五态](PROCESS.md)与边环实测，A0 在 222 帧对照五张缩图。同一只手、肩帛、屈腿与下方花纹位置一致。线框为实际拓扑抽边，小幅仍会丢失细线。D4-F 低清自检完成，正式套图与制作短片待排。A7 交回 W3 的摄影视域、双时钟、回读和移动尺寸试验。A0 查看[双鸳首帧](../../evidence/dunhuang/web/ink/bloom-web-09.png)，涟漪衔接尾羽，浏览器近处羽尖块面比电影明显。摄像机行进中保留两只头的位置。窄屏测试有数值投影和人工接管检查，还需最终浏览器验收。未发布，正式模型包另交。

@@ -93,7 +93,7 @@ def base(obj, motion, palette, counts):
         xyz = transform(points, matrix)
         # One vertex per position/colour/wash. Keep distinct source IDs on animated parts.
         dye = mesh.color_attributes.get('Dye')
-        raw = np.zeros((len(loops),13 if dye else 8), dtype='<f4')
+        raw = np.zeros((len(loops),15 if dye else 8), dtype='<f4')
         raw[:,:3] = xyz[loops]
         if dye:
             if dye.domain!='POINT':
@@ -120,8 +120,14 @@ def base(obj, motion, palette, counts):
                 for shader in material.node_tree.nodes:
                     if shader.type=='MAP_RANGE' and shader.interpolation_type=='SMOOTHSTEP':
                         raw[where,11]=shader.inputs['From Max'].default_value
+                        raw[where,14]=shader.inputs['From Min'].default_value
                     elif shader.type=='MIX_RGB' and shader.blend_type=='MULTIPLY':
-                        raw[where,12]=shader.inputs[0].default_value
+                        if shader.label=='裙里 · 赭影':
+                            if not np.allclose(shader.inputs[2].default_value[:3],(.395,.278,.236)):
+                                raise ValueError('Unexpected lining tint on '+material.name)
+                            raw[where,13]=1.
+                        elif not shader.inputs[0].is_linked:
+                            raw[where,12]=shader.inputs[0].default_value
             raw[where,6] = gain if light is None else gain + normal[where] @ light
         if not np.isfinite(raw).all():
             raise ValueError('Nonfinite vertices on '+obj.name)
@@ -163,8 +169,8 @@ def add_piece(model, counts, name, parts):
     attrs = dict(POSITION=model.attribute(data[:,:3],'POSITION'),
                  COLOR_0=model.attribute(colour,'COLOR_0'),
                  _DH_WASH=model.attribute(data[:,6],'_DH_WASH'))
-    if data.shape[1]==12:
-        attrs.update(NORMAL=model.attribute(data[:,7:10],'NORMAL'),_DH_INK=model.attribute(data[:,10:12],'_DH_INK'))
+    if data.shape[1]==14:
+        attrs.update(NORMAL=model.attribute(data[:,7:10],'NORMAL'),_DH_INK=model.attribute(data[:,10:14],'_DH_INK'))
     prim = dict(attributes=attrs,indices=model.attribute(idx,'indices'),material=0)
     item = dict(name=name,primitives=[prim])
     mesh = len(model.doc['meshes'])
@@ -197,9 +203,17 @@ def shape_deltas(ob,part):
     def coords(key):
         p = np.empty((len(key.data),3),dtype='<f4')
         key.data.foreach_get('co',p.ravel())
-        return p[part['refs']]
-    targets = [(coords(key)-coords(key.relative_key)) @ part['basis'][:3,:3].T
-               for key in keys.key_blocks[1:]]
+        return p if 'waterBounds' in part else p[part['refs']]
+    targets,radii=[],[]
+    for key in keys.key_blocks[1:]:
+        delta=(coords(key)-coords(key.relative_key)) @ part['basis'][:3,:3].T
+        if 'waterBounds' in part:
+            # Measure the entire source mesh including the rejected geometry.
+            radii.append(float(np.linalg.norm(delta,axis=1).max()))
+            delta=delta[part['refs']]
+        targets.append(delta)
+    if radii:
+        part['radii']=radii
     part.update(relative=targets,weightSamples=[],residual=0.,maxMove=0.)
 
 
@@ -210,6 +224,12 @@ def sample_mesh(obj, part):
         weights = np.array([k.value for k in obj.data.shape_keys.key_blocks[1:]],dtype='<f4')
         part['weightSamples'].append(weights)
         values = weights-part['weightSamples'][0]
+        if 'waterBounds' in part:
+            bounds=part['waterBounds']
+            value=float(np.abs(values)@part['radii'])
+            if not np.array_equal(matrix,part['basis']) or value>bounds['radiusM']:
+                raise ValueError('Water moved outside the reduction envelope')
+            bounds['maxBoundM']=max(value,bounds['maxBoundM'])
         diff = sum(v*d for v,d in zip(values,part['relative']))
         actual = transform(point_cloud(obj.data)[part['refs']],matrix)
         transform_to_frame = matrix.astype('f8') @ np.linalg.inv(part['basis'].astype('f8'))
@@ -343,7 +363,7 @@ class Motion:
         return dict(**report,method='morph',targets=len(basis),keys=len(points),maxSampleErrorM=worst)
 
 
-def extract(blend, output, frame, stride, tolerance):
+def extract(blend, output, frame, stride, tolerance, crop=False):
     if bpy.app.version != (4,5,17):
         raise ValueError('Requires Blender 4.5.17')
     begin = time.monotonic()
@@ -358,6 +378,15 @@ def extract(blend, output, frame, stride, tolerance):
         raise ValueError('Check mural colour management')
     if not sc.frame_start<=frame<sc.frame_end or stride<=0 or tolerance<=0:
         raise ValueError('Invalid frame range or sampling precision')
+    bounds=None
+    if crop:
+        from mural_bounds import ViewBounds
+        cameras=[]
+        for number in range(frame,sc.frame_end+1):
+            sc.frame_set(number)
+            deps=bpy.context.evaluated_depsgraph_get()
+            cameras.append(sample_camera(deps,sc.camera,number))
+        bounds=ViewBounds(cameras,any(o.get('dh_water') for o in sc.objects))
     sc.frame_set(frame)
     deps = bpy.context.evaluated_depsgraph_get()
     model = Model(sc.name,sha(blend),frame)
@@ -387,6 +416,11 @@ def extract(blend, output, frame, stride, tolerance):
         part = base(ob.evaluated_get(deps),dynamic,palette,counts)
         if part is None:
             continue
+        if bounds:
+            if not dynamic and not bounds.trim(part):
+                continue
+            if dynamic and (ob.get('dh_water') or ob.name=='风过 · 水纹皴线'):
+                bounds.trim(part,.10)
         counts['objects'] += 1
         if dynamic:
             node, mesh = add_piece(model,counts,ob.name,[part])
@@ -398,6 +432,8 @@ def extract(blend, output, frame, stride, tolerance):
                 rigs[rig].attach(ob,part,model)
             else:
                 shape_deltas(ob,part)
+                if 'waterBounds' in part and 'radii' not in part:
+                    raise ValueError('A trimmed surface must have fixed relative keys')
                 if ob.get('dh_water'):
                     model.doc['nodes'][node]['extras']=dict(dh_water=True)
                 animated.append(part)
@@ -426,6 +462,10 @@ def extract(blend, output, frame, stride, tolerance):
                 raise ValueError('Keyed visibility requires an independent clip on '+ob.name)
             sample_mesh(ob.evaluated_get(deps),part)
     movement = [animation.add(part,tolerance) for part in animated]
+    for part,report in zip(animated,movement):
+        if 'waterBounds' in part:
+            refs=part['refs']
+            report['sourceSamples']=[int(refs[(len(refs)-1)*i//8]) for i in range(9)]
     skin_records=[]
     for skin in rigs.values():
         pieces,record=skin.finish(animation,tolerance)
@@ -437,6 +477,10 @@ def extract(blend, output, frame, stride, tolerance):
                  palette=sc.get('dh_palette',''))
     if skin_records:
         mural['skins']=skin_records
+    if bounds:
+        if bounds.trail!=trail:
+            raise ValueError('Camera evaluation changed between passes')
+        mural['visibility']=bounds.record
     if horizon:
         mural['horizon']=horizon
     if any(m.use_nodes and any(n.label=='矿粉与脱色' for n in m.node_tree.nodes) for m in palette):
@@ -454,4 +498,5 @@ if __name__ == '__main__':
     cli.add_argument('--frame',type=int,default=1)
     cli.add_argument('--stride',type=int,default=3)
     cli.add_argument('--tolerance',type=float,default=.001,help='Maximum residual at sampled frames, metres')
+    cli.add_argument('--crop',action='store_true',help='Keep the full viewing envelope and reflection, remove unseen static triangles')
     extract(**vars(cli.parse_args()))
