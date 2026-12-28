@@ -1,0 +1,16 @@
+# 第三卷 · 千年敦煌 · 一梦飞天
+
+2026-12-28 07:26 UTC。Codex Cloud 首次接管，空工作区内检出指定分支，起点和远端同为 `e3d4134`。初始工作树干净，第三卷此前只有任务书。未发现已开渲染或遗留子任务，起点的 push、workflow_dispatch、pull_request 三类运行查询均空。已读根入口与 V4 分支规则。根进度留给旧作。
+
+- D00 完成。云端 Python 3.11.18，bpy 4.5.17 LTS 构建 `2f5ec98689b8`，Cycles CPU。第一次保存再打开和第二个进程复开实渲，480 × 270 RGB 相同。见[原图](../../evidence/dunhuang/D00/probe-0001.png)、[首次](../../evidence/dunhuang/D00/frames.jsonl)及[复开](../../evidence/dunhuang/D00/reopened.jsonl)。
+- [调度](AGENT_TASKS.md)已验证原生子代理。Orca 无可用接口。研究、地貌、人物与展示并行制作，尚未集成。A0 下一步比较三套灰模，选取景别，实拍运动。
+- 仅内部制作验证。成片、交互、正式归档和用户验收均未完成。
+
+```sh
+uv venv --python 3.11 build/dh-env
+uv pip install --python build/dh-env/bin/python -r scenes/dunhuang/requirements.txt
+build/dh-env/bin/python scripts/dunhuang.py probe build/dunhuang/check00 --width 480 --samples 5 --save
+build/dh-env/bin/python scripts/dunhuang.py probe build/dunhuang/check00b --width 480 --samples 5 --blend build/dunhuang/check00/probe.blend
+```
+
+已安装的本次环境在 `/workspace/dh-env/bin/python`。勿用系统 Blender 4.3.2 改写。旧的 `scripts/snapshot.py`、`scripts/cloud_clip.py` 及 `.github/workflows/palace-study.yml` 仍限定旧分支，不用于本卷。
