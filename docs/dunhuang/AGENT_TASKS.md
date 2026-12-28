@@ -22,3 +22,7 @@
 | D5-F，A4，07:24:19 | P2、独立人物镜 | `scenes/dunhuang/flight/`、`docs/dunhuang/FLIGHT.md`、同名试算和证据子目录 | 进行中。看托莲手势、解剖、飘带与骨骼连续段，在重开工程中核对。 |
 
 试算根为 `build/dunhuang`，证据根为 `evidence/dunhuang`。子代理只做轻量试渲，正式帧段由 A0 排队。完整验收另交给没有制作对应镜头的评审者。
+
+### 指定命令复测
+
+07:26:59 在目标检出按追加指令依次执行 `orca status --json` 和 `orca skills get orchestration --full`。两次均为 `orca: command not found`，退出码 127。仓库未包含该程序，当前接口也没有 Orca 适配器。没有取得该版本的官方调度指南，未创建或冒称 Orca Worker，Orca 唤醒未验证。未安装不明同名包。继续使用上述已实测的原生代理。A0 是唯一调度入口。
