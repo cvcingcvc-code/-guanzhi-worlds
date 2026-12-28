@@ -70,3 +70,11 @@ python scripts/dunhuang.py dunes build/dunhuang/dailies/S06-balanced --blend sho
 ```sh
 python -m scenes.dunhuang.assembly_check build/dunhuang/D09/joinery/joinery.blend
 ```
+
+### D10
+
+```sh
+python scripts/dunhuang.py cliff build/dunhuang/D10/cliff --save --preview --width 640 --samples 4 --bounces 2 --threads 1 --frames 108,1,216
+```
+
+B · 千窟，28 mm，固定首、中、尾构图比较。108、1、216 帧实测 49.046、41.640、61.499 秒，最高 984.5 MiB，含低优先级并发等候。该版只作[问题对照](../../evidence/dunhuang/D10/)，未排全段。

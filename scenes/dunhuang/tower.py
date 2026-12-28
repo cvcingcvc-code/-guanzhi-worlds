@@ -72,4 +72,7 @@ def trial(sc, shot, *, preview=False):
 def build(sc, shot, *, preview=False):
     if shot=='joinery' or shot.startswith('bay'):
         return trial(sc,shot,preview=preview)
+    if shot in ('cliff','eaves'):
+        from . import facade
+        return facade.build(sc,shot,preview)
     raise ValueError(shot)
