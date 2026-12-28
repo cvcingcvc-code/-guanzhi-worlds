@@ -1,0 +1,845 @@
+{
+  "renderer": "Cycles CPU",
+  "fps": 24,
+  "seed": 407,
+  "bounces": 2,
+  "threads": 2,
+  "colour": "AgX Medium High Contrast",
+  "denoise": "OpenImageDenoise",
+  "paths": "Recorded trial paths, including unarchived working copies. See FLIGHT.md.",
+  "takes": [
+    {
+      "take": "F01",
+      "head": "0000fc87166ad7cc88f39b4b72127ac392c89cde",
+      "source_sha256": "e175d22812705685313d2fbc06158ff3b582c55e2116f6dc09ca8d01d3102bb9",
+      "command": "python -m scenes.dunhuang.flight.study F01 145 --view face --width 720 --samples 6",
+      "camera": "F · 花欲离枝",
+      "folder": "build/dunhuang/flight/F01",
+      "size": [
+        720,
+        405
+      ],
+      "samples": 6,
+      "build_or_reopen_s": 0.762,
+      "captured": [
+        145
+      ],
+      "total_frame_s": 5.489,
+      "range_s": [
+        5.489,
+        5.489
+      ],
+      "peak_mib": 675.5
+    },
+    {
+      "take": "F02",
+      "head": "0000fc87166ad7cc88f39b4b72127ac392c89cde",
+      "source_sha256": "51e1f60a8fd1f89cd077e8ec37760ed3a5ddfafbf960cb05855ee3886a13334e",
+      "command": "python -m scenes.dunhuang.flight.study F02 145 --view face --width 720 --samples 6",
+      "camera": "F · 花欲离枝",
+      "folder": "build/dunhuang/flight/F02",
+      "size": [
+        720,
+        405
+      ],
+      "samples": 6,
+      "build_or_reopen_s": 0.998,
+      "captured": [
+        145
+      ],
+      "total_frame_s": 5.647,
+      "range_s": [
+        5.647,
+        5.647
+      ],
+      "peak_mib": 678.8
+    },
+    {
+      "take": "F03",
+      "head": "0000fc87166ad7cc88f39b4b72127ac392c89cde",
+      "source_sha256": "b6594350f002ad9e34ac18eb4645b2ba6a0dc5a10ec292293ed7a78a658b1962",
+      "command": "python -m scenes.dunhuang.flight.study F03 145 --view face --width 720 --samples 6",
+      "camera": "F · 花欲离枝",
+      "folder": "build/dunhuang/flight/F03",
+      "size": [
+        720,
+        405
+      ],
+      "samples": 6,
+      "build_or_reopen_s": 0.903,
+      "captured": [
+        145
+      ],
+      "total_frame_s": 5.799,
+      "range_s": [
+        5.799,
+        5.799
+      ],
+      "peak_mib": 671.7
+    },
+    {
+      "take": "F04",
+      "head": "a4264795532a7ba0a9d16ae0ac853c0df56588d0",
+      "source_sha256": "b85fb6cd2fe017738f4d6531996374a9bfaede59122c951c36dbf77f5d44314e",
+      "command": "python -m scenes.dunhuang.flight.study F04 145 1 85 217 --width 640 --samples 4",
+      "camera": "F · 花欲离枝",
+      "folder": "build/dunhuang/flight/F04",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "build_or_reopen_s": 1.163,
+      "captured": [
+        145,
+        1,
+        85,
+        217
+      ],
+      "total_frame_s": 10.394,
+      "range_s": [
+        2.396,
+        2.925
+      ],
+      "peak_mib": 693.4
+    },
+    {
+      "take": "F05",
+      "head": "a4264795532a7ba0a9d16ae0ac853c0df56588d0",
+      "source_sha256": "ce27e84ed46bf68c510e80064929a4001312e400b03357ab0b0c69d4c46f3608",
+      "command": "python -m scenes.dunhuang.flight.study F05 145 1 85 217 --width 640 --samples 4",
+      "camera": "F · 花欲离枝",
+      "folder": "build/dunhuang/flight/F05",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "build_or_reopen_s": 3.489,
+      "captured": [
+        145,
+        1,
+        85,
+        217
+      ],
+      "total_frame_s": 33.521,
+      "range_s": [
+        7.29,
+        8.992
+      ],
+      "peak_mib": 719.4,
+      "geometry_samples": 17
+    },
+    {
+      "take": "F06b",
+      "head": "a4264795532a7ba0a9d16ae0ac853c0df56588d0",
+      "source_sha256": "e26000afa6e205954ffb7fb1dfd3a27fca18fa9e1da4ee21368f6994cab8b72b",
+      "command": "python -m scenes.dunhuang.flight.study F06b 145 1 85 217 193 --width 640 --samples 4 --save",
+      "camera": "F · 花欲离枝",
+      "folder": "build/dunhuang/flight/F06b",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "build_or_reopen_s": 1.536,
+      "captured": [
+        145,
+        1,
+        85,
+        217,
+        193
+      ],
+      "total_frame_s": 17.771,
+      "range_s": [
+        3.04,
+        4.022
+      ],
+      "peak_mib": 725.1,
+      "geometry_samples": 49
+    },
+    {
+      "take": "F07",
+      "head": "7054f24e6268f7ab9cdcbc6b90547ee378e98654",
+      "source_sha256": "0c8790678b92bf523a931d7ceccf535f0edcec4d029fb5d6e44d025ef4538347",
+      "command": "python -m scenes.dunhuang.flight.study F07 145 1 85 217 193 --width 640 --samples 4 --save",
+      "camera": "F · 花欲离枝",
+      "folder": "build/dunhuang/flight/F07",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "build_or_reopen_s": 1.962,
+      "captured": [
+        145,
+        1,
+        85,
+        217,
+        193
+      ],
+      "total_frame_s": 16.633,
+      "range_s": [
+        2.938,
+        3.79
+      ],
+      "peak_mib": 743.4,
+      "geometry_samples": 13
+    },
+    {
+      "take": "F07-ankles",
+      "head": "7054f24e6268f7ab9cdcbc6b90547ee378e98654",
+      "source_sha256": "e88feb2f1698ccc6cc4b63b5234200edeab428a4c8f440fe89f005d994e86c0c",
+      "command": "python -m scenes.dunhuang.flight.study F07-ankles 145 --view ankles --width 640 --samples 4 --reopen build/dunhuang/flight/F07/study.blend",
+      "camera": "F · 花欲离枝",
+      "folder": "build/dunhuang/flight/F07-ankles",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "build_or_reopen_s": 0.208,
+      "captured": [
+        145
+      ],
+      "total_frame_s": 4.412,
+      "range_s": [
+        4.412,
+        4.412
+      ],
+      "peak_mib": 673.2
+    },
+    {
+      "take": "F07-face",
+      "head": "7054f24e6268f7ab9cdcbc6b90547ee378e98654",
+      "source_sha256": "e88feb2f1698ccc6cc4b63b5234200edeab428a4c8f440fe89f005d994e86c0c",
+      "command": "python -m scenes.dunhuang.flight.study F07-face 145 --view face --width 640 --samples 4 --reopen build/dunhuang/flight/F07/study.blend",
+      "camera": "F · 花欲离枝",
+      "folder": "build/dunhuang/flight/F07-face",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "build_or_reopen_s": 0.249,
+      "captured": [
+        145
+      ],
+      "total_frame_s": 7.054,
+      "range_s": [
+        7.054,
+        7.054
+      ],
+      "peak_mib": 673.5
+    },
+    {
+      "take": "F07-flower",
+      "head": "7054f24e6268f7ab9cdcbc6b90547ee378e98654",
+      "source_sha256": "e88feb2f1698ccc6cc4b63b5234200edeab428a4c8f440fe89f005d994e86c0c",
+      "command": "python -m scenes.dunhuang.flight.study F07-flower 145 --view flower --width 640 --samples 4 --reopen build/dunhuang/flight/F07/study.blend",
+      "camera": "F · 花欲离枝",
+      "folder": "build/dunhuang/flight/F07-flower",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "build_or_reopen_s": 0.242,
+      "captured": [
+        145
+      ],
+      "total_frame_s": 5.298,
+      "range_s": [
+        5.298,
+        5.298
+      ],
+      "peak_mib": 670.9
+    },
+    {
+      "take": "F07-hands",
+      "head": "7054f24e6268f7ab9cdcbc6b90547ee378e98654",
+      "source_sha256": "e88feb2f1698ccc6cc4b63b5234200edeab428a4c8f440fe89f005d994e86c0c",
+      "command": "python -m scenes.dunhuang.flight.study F07-hands 145 --view hands --width 640 --samples 4 --reopen build/dunhuang/flight/F07/study.blend",
+      "camera": "F · 花欲离枝",
+      "folder": "build/dunhuang/flight/F07-hands",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "build_or_reopen_s": 0.162,
+      "captured": [
+        145
+      ],
+      "total_frame_s": 6.706,
+      "range_s": [
+        6.706,
+        6.706
+      ],
+      "peak_mib": 672.0
+    },
+    {
+      "take": "F08b",
+      "head": "7054f24e6268f7ab9cdcbc6b90547ee378e98654",
+      "source_sha256": "2273bad7a835db83d014acc75cd8f62a83e9b2e5eea70d9a4dfb591d3c4d851c",
+      "command": "python -m scenes.dunhuang.flight.study F08b 145 217 1 --width 640 --samples 4 --save",
+      "camera": "F · 花欲离枝",
+      "folder": "build/dunhuang/flight/F08b",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "build_or_reopen_s": 12.769,
+      "captured": [
+        145,
+        217,
+        1
+      ],
+      "total_frame_s": 25.932,
+      "range_s": [
+        3.484,
+        14.813
+      ],
+      "peak_mib": 909.0
+    },
+    {
+      "take": "F08b-ankles",
+      "head": "7054f24e6268f7ab9cdcbc6b90547ee378e98654",
+      "source_sha256": "2273bad7a835db83d014acc75cd8f62a83e9b2e5eea70d9a4dfb591d3c4d851c",
+      "command": "python -m scenes.dunhuang.flight.study F08b-ankles 145 --view ankles --width 640 --samples 4 --reopen build/dunhuang/flight/F08b/study.blend",
+      "camera": "F · 花欲离枝",
+      "folder": "build/dunhuang/flight/F08b-ankles",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "build_or_reopen_s": 0.451,
+      "captured": [
+        145
+      ],
+      "total_frame_s": 7.001,
+      "range_s": [
+        7.001,
+        7.001
+      ],
+      "peak_mib": 800.2
+    },
+    {
+      "take": "F08b-face",
+      "head": "7054f24e6268f7ab9cdcbc6b90547ee378e98654",
+      "source_sha256": "2273bad7a835db83d014acc75cd8f62a83e9b2e5eea70d9a4dfb591d3c4d851c",
+      "command": "python -m scenes.dunhuang.flight.study F08b-face 145 --view face --width 640 --samples 4 --reopen build/dunhuang/flight/F08b/study.blend",
+      "camera": "F · 花欲离枝",
+      "folder": "build/dunhuang/flight/F08b-face",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "build_or_reopen_s": 0.825,
+      "captured": [
+        145
+      ],
+      "total_frame_s": 21.355,
+      "range_s": [
+        21.355,
+        21.355
+      ],
+      "peak_mib": 804.8
+    },
+    {
+      "take": "F08b-flower",
+      "head": "7054f24e6268f7ab9cdcbc6b90547ee378e98654",
+      "source_sha256": "2273bad7a835db83d014acc75cd8f62a83e9b2e5eea70d9a4dfb591d3c4d851c",
+      "command": "python -m scenes.dunhuang.flight.study F08b-flower 145 --view flower --width 640 --samples 4 --reopen build/dunhuang/flight/F08b/study.blend",
+      "camera": "F · 花欲离枝",
+      "folder": "build/dunhuang/flight/F08b-flower",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "build_or_reopen_s": 0.528,
+      "captured": [
+        145
+      ],
+      "total_frame_s": 4.016,
+      "range_s": [
+        4.016,
+        4.016
+      ],
+      "peak_mib": 801.0
+    },
+    {
+      "take": "F08b-hands",
+      "head": "7054f24e6268f7ab9cdcbc6b90547ee378e98654",
+      "source_sha256": "2273bad7a835db83d014acc75cd8f62a83e9b2e5eea70d9a4dfb591d3c4d851c",
+      "command": "python -m scenes.dunhuang.flight.study F08b-hands 145 --view hands --width 640 --samples 4 --reopen build/dunhuang/flight/F08b/study.blend",
+      "camera": "F · 花欲离枝",
+      "folder": "build/dunhuang/flight/F08b-hands",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "build_or_reopen_s": 0.456,
+      "captured": [
+        145
+      ],
+      "total_frame_s": 4.782,
+      "range_s": [
+        4.782,
+        4.782
+      ],
+      "peak_mib": 805.6
+    },
+    {
+      "take": "F09",
+      "head": "7054f24e6268f7ab9cdcbc6b90547ee378e98654",
+      "source_sha256": "7b607895a3e074e2b8703f27485bcf02dd3fa148e6d87439d2cb257781ff453f",
+      "command": "python -m scenes.dunhuang.flight.study F09 145 217 1 --width 640 --samples 4 --save",
+      "camera": "F · 花欲离枝",
+      "folder": "build/dunhuang/flight/F09",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "build_or_reopen_s": 5.636,
+      "captured": [
+        145,
+        217,
+        1
+      ],
+      "total_frame_s": 15.763,
+      "range_s": [
+        3.517,
+        6.65
+      ],
+      "peak_mib": 920.0
+    },
+    {
+      "take": "F09-motion",
+      "head": "7054f24e6268f7ab9cdcbc6b90547ee378e98654",
+      "source_sha256": "7b607895a3e074e2b8703f27485bcf02dd3fa148e6d87439d2cb257781ff453f",
+      "command": "python -m scenes.dunhuang.flight.study F09-motion 137:172 --width 384 --samples 2 --threads 2 --reopen build/dunhuang/flight/F09/study.blend",
+      "camera": "F · 花欲离枝",
+      "folder": "build/dunhuang/flight/F09-motion",
+      "size": [
+        384,
+        216
+      ],
+      "samples": 2,
+      "build_or_reopen_s": 1.142,
+      "captured": "137-172",
+      "total_frame_s": 126.304,
+      "range_s": [
+        1.274,
+        7.8
+      ],
+      "peak_mib": 763.0
+    },
+    {
+      "take": "F10",
+      "head": "7054f24e6268f7ab9cdcbc6b90547ee378e98654",
+      "source_sha256": "2dd6f3c59fe9df766224fc96d98d60a04ddfc4bb693482d5731b17ef89bcf093",
+      "command": "python -m scenes.dunhuang.flight.study F10 145 1 217 --width 640 --samples 4 --save",
+      "camera": "F · 花欲离枝",
+      "folder": "build/dunhuang/flight/F10",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "build_or_reopen_s": 7.384,
+      "captured": [
+        145,
+        1,
+        217
+      ],
+      "total_frame_s": 21.229,
+      "range_s": [
+        6.782,
+        7.518
+      ],
+      "peak_mib": 919.7
+    },
+    {
+      "take": "F11",
+      "head": "7054f24e6268f7ab9cdcbc6b90547ee378e98654",
+      "source_sha256": "0a5810ba2423a285955815146cc067f1bd352c57be573e25874e804a81612aca",
+      "command": "python -m scenes.dunhuang.flight.study F11 1 145 217 85 --width 640 --samples 4 --save",
+      "camera": "F · 花欲离枝",
+      "folder": "build/dunhuang/flight/F11",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "build_or_reopen_s": 12.648,
+      "captured": [
+        1,
+        145,
+        217,
+        85
+      ],
+      "total_frame_s": 47.781,
+      "range_s": [
+        10.742,
+        13.299
+      ],
+      "peak_mib": 1052.7
+    },
+    {
+      "take": "F12",
+      "head": "7054f24e6268f7ab9cdcbc6b90547ee378e98654",
+      "source_sha256": "ceb953242fa2bb635af2c4c6d1e13c2e45dfa9f6679d3f841665f14c128f2e85",
+      "command": "python -m scenes.dunhuang.flight.study F12 1 31 145 288 --width 640 --samples 4 --save",
+      "camera": "F · 花欲离枝",
+      "folder": "build/dunhuang/flight/F12",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "build_or_reopen_s": 17.428,
+      "captured": [
+        1,
+        31,
+        145,
+        288
+      ],
+      "total_frame_s": 50.224,
+      "range_s": [
+        10.508,
+        14.665
+      ],
+      "peak_mib": 1013.4
+    },
+    {
+      "take": "F13",
+      "head": "7054f24e6268f7ab9cdcbc6b90547ee378e98654",
+      "source_sha256": "7cd7690cd821e6833950f2da682ac1119976978164c96320d05d5c36b6c97223",
+      "command": "python -m scenes.dunhuang.flight.study F13 145 1 31 85 217 288 115 181 --width 640 --samples 4 --save",
+      "camera": "F · 花欲离枝",
+      "folder": "build/dunhuang/flight/F13",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "build_or_reopen_s": 19.163,
+      "captured": [
+        145,
+        1,
+        31,
+        85,
+        217,
+        288,
+        115,
+        181
+      ],
+      "total_frame_s": 123.325,
+      "range_s": [
+        12.504,
+        18.311
+      ],
+      "peak_mib": 1057.1,
+      "geometry_samples": 25
+    },
+    {
+      "take": "F14b",
+      "head": "33d9f5f6949e41dfcfeef92a7293a8377347058b",
+      "source_sha256": "3919d89b60036f32eec5d89e491432bd099a1322f825f4cdb891add747f06b17",
+      "command": "python -m scenes.dunhuang.flight.study F14b 145 157 217 1 288 31 85 --width 640 --samples 4 --save",
+      "camera": "F · 花欲离枝",
+      "folder": "build/dunhuang/flight/F14b",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "build_or_reopen_s": 16.578,
+      "captured": [
+        145,
+        157,
+        217,
+        1,
+        288,
+        31,
+        85
+      ],
+      "total_frame_s": 93.505,
+      "range_s": [
+        6.153,
+        21.484
+      ],
+      "peak_mib": 1049.8
+    },
+    {
+      "take": "F15",
+      "head": "33d9f5f6949e41dfcfeef92a7293a8377347058b",
+      "source_sha256": "cfc90b923615adb6cd538d3588aec6e81057f4d9e9bfb581829b394e356f6e0f",
+      "command": "python -m scenes.dunhuang.flight.study F15 145 157 181 120 --width 640 --samples 4 --save",
+      "camera": "F · 花欲离枝",
+      "folder": "build/dunhuang/flight/F15",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "build_or_reopen_s": 19.192,
+      "captured": [
+        145,
+        157,
+        181,
+        120
+      ],
+      "total_frame_s": 73.162,
+      "range_s": [
+        15.197,
+        20.889
+      ],
+      "peak_mib": 1025.5
+    },
+    {
+      "take": "F15-crop-face",
+      "head": "33d9f5f6949e41dfcfeef92a7293a8377347058b",
+      "source_sha256": "b752a07d6c69e666501cebae67fbc6f6aac252e51a3021f02cb4a87c5f298230",
+      "command": "python -m scenes.dunhuang.flight.study F15-crop-face 145 --view face --crop --width 480 --samples 3 --reopen build/dunhuang/flight/F15/study.blend",
+      "camera": "F · 花欲离枝",
+      "folder": "build/dunhuang/flight/F15-crop-face",
+      "size": [
+        480,
+        270
+      ],
+      "samples": 3,
+      "build_or_reopen_s": 2.102,
+      "captured": [
+        145
+      ],
+      "total_frame_s": 18.771,
+      "range_s": [
+        18.771,
+        18.771
+      ],
+      "peak_mib": 854.9
+    },
+    {
+      "take": "F15-crop-flower",
+      "head": "33d9f5f6949e41dfcfeef92a7293a8377347058b",
+      "source_sha256": "35fa2c77037a62353b57e3ca6a832eca77d6a7f4404e821748b710b0586b62ce",
+      "command": "python -m scenes.dunhuang.flight.study F15-crop-flower 145 --view flower --crop --width 480 --samples 3 --reopen build/dunhuang/flight/F15/study.blend",
+      "camera": "F · 花欲离枝",
+      "folder": "build/dunhuang/flight/F15-crop-flower",
+      "size": [
+        480,
+        270
+      ],
+      "samples": 3,
+      "build_or_reopen_s": 3.014,
+      "captured": [
+        145
+      ],
+      "total_frame_s": 14.345,
+      "range_s": [
+        14.345,
+        14.345
+      ],
+      "peak_mib": 862.1
+    },
+    {
+      "take": "F15-crop-hands",
+      "head": "33d9f5f6949e41dfcfeef92a7293a8377347058b",
+      "source_sha256": "35fa2c77037a62353b57e3ca6a832eca77d6a7f4404e821748b710b0586b62ce",
+      "command": "python -m scenes.dunhuang.flight.study F15-crop-hands 145 --view hands --crop --width 480 --samples 3 --reopen build/dunhuang/flight/F15/study.blend",
+      "camera": "F · 花欲离枝",
+      "folder": "build/dunhuang/flight/F15-crop-hands",
+      "size": [
+        480,
+        270
+      ],
+      "samples": 3,
+      "build_or_reopen_s": 1.432,
+      "captured": [
+        145
+      ],
+      "total_frame_s": 11.024,
+      "range_s": [
+        11.024,
+        11.024
+      ],
+      "peak_mib": 858.2
+    },
+    {
+      "take": "F16",
+      "head": "ed406f1bffe52eabf587813263cc5533da3f836d",
+      "source_sha256": "9519a57fa1fe16ae035e804bf43453ae3ccac2e42b4dffd140210abc211db969",
+      "command": "python -m scenes.dunhuang.flight.study F16 145 157 217 --width 640 --samples 4 --save",
+      "camera": "F · 花欲离枝",
+      "folder": "build/dunhuang/flight/F16",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "build_or_reopen_s": 18.318,
+      "captured": [
+        145,
+        157,
+        217
+      ],
+      "total_frame_s": 49.96,
+      "range_s": [
+        16.317,
+        16.884
+      ],
+      "peak_mib": 1023.0,
+      "geometry_samples": 25
+    },
+    {
+      "take": "F16-crop-face",
+      "head": "ed406f1bffe52eabf587813263cc5533da3f836d",
+      "source_sha256": "9519a57fa1fe16ae035e804bf43453ae3ccac2e42b4dffd140210abc211db969",
+      "command": "python -m scenes.dunhuang.flight.study F16-crop-face 145 --view face --crop --width 480 --samples 3 --reopen build/dunhuang/flight/F16/study.blend",
+      "camera": "F · 花欲离枝",
+      "folder": "build/dunhuang/flight/F16-crop-face",
+      "size": [
+        480,
+        270
+      ],
+      "samples": 3,
+      "build_or_reopen_s": 2.315,
+      "captured": [
+        145
+      ],
+      "total_frame_s": 15.963,
+      "range_s": [
+        15.963,
+        15.963
+      ],
+      "peak_mib": 854.9
+    },
+    {
+      "take": "F16-crop-flower",
+      "head": "ed406f1bffe52eabf587813263cc5533da3f836d",
+      "source_sha256": "9519a57fa1fe16ae035e804bf43453ae3ccac2e42b4dffd140210abc211db969",
+      "command": "python -m scenes.dunhuang.flight.study F16-crop-flower 145 --view flower --crop --width 480 --samples 3 --reopen build/dunhuang/flight/F16/study.blend",
+      "camera": "F · 花欲离枝",
+      "folder": "build/dunhuang/flight/F16-crop-flower",
+      "size": [
+        480,
+        270
+      ],
+      "samples": 3,
+      "build_or_reopen_s": 1.659,
+      "captured": [
+        145
+      ],
+      "total_frame_s": 15.391,
+      "range_s": [
+        15.391,
+        15.391
+      ],
+      "peak_mib": 859.1
+    },
+    {
+      "take": "F16-crop-hands",
+      "head": "ed406f1bffe52eabf587813263cc5533da3f836d",
+      "source_sha256": "9519a57fa1fe16ae035e804bf43453ae3ccac2e42b4dffd140210abc211db969",
+      "command": "python -m scenes.dunhuang.flight.study F16-crop-hands 145 --view hands --crop --width 480 --samples 3 --reopen build/dunhuang/flight/F16/study.blend",
+      "camera": "F · 花欲离枝",
+      "folder": "build/dunhuang/flight/F16-crop-hands",
+      "size": [
+        480,
+        270
+      ],
+      "samples": 3,
+      "build_or_reopen_s": 1.673,
+      "captured": [
+        145
+      ],
+      "total_frame_s": 12.444,
+      "range_s": [
+        12.444,
+        12.444
+      ],
+      "peak_mib": 856.0
+    },
+    {
+      "take": "F17",
+      "head": "ed406f1bffe52eabf587813263cc5533da3f836d",
+      "source_sha256": "8bc970dc8a515967fe550fc98083f3ec17fb821628cc93017c21a629515b9eb0",
+      "command": "python -m scenes.dunhuang.flight.study F17 145 85 121 157 --width 640 --samples 4 --save",
+      "camera": "F · 花欲离枝",
+      "folder": "build/dunhuang/flight/F17",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "build_or_reopen_s": 20.478,
+      "captured": [
+        145,
+        85,
+        121,
+        157
+      ],
+      "total_frame_s": 78.145,
+      "range_s": [
+        12.053,
+        24.09
+      ],
+      "peak_mib": 1027.3,
+      "geometry_samples": 49
+    },
+    {
+      "take": "F17-crop-flower",
+      "head": "f5f29624479d468ef5125f50ed3b6c23ff9ca768",
+      "source_sha256": "8bc970dc8a515967fe550fc98083f3ec17fb821628cc93017c21a629515b9eb0",
+      "command": "python -m scenes.dunhuang.flight.study F17-crop-flower 145 --view flower --crop --width 480 --samples 3 --reopen build/dunhuang/flight/F17/study.blend",
+      "camera": "F · 花欲离枝",
+      "folder": "build/dunhuang/flight/F17-crop-flower",
+      "size": [
+        480,
+        270
+      ],
+      "samples": 3,
+      "build_or_reopen_s": 1.356,
+      "captured": [
+        145
+      ],
+      "total_frame_s": 11.716,
+      "range_s": [
+        11.716,
+        11.716
+      ],
+      "peak_mib": 855.4
+    },
+    {
+      "take": "F17-crop-hands",
+      "head": "f5f29624479d468ef5125f50ed3b6c23ff9ca768",
+      "source_sha256": "8bc970dc8a515967fe550fc98083f3ec17fb821628cc93017c21a629515b9eb0",
+      "command": "python -m scenes.dunhuang.flight.study F17-crop-hands 145 --view hands --crop --width 480 --samples 3 --reopen build/dunhuang/flight/F17/study.blend",
+      "camera": "F · 花欲离枝",
+      "folder": "build/dunhuang/flight/F17-crop-hands",
+      "size": [
+        480,
+        270
+      ],
+      "samples": 3,
+      "build_or_reopen_s": 4.237,
+      "captured": [
+        145
+      ],
+      "total_frame_s": 17.806,
+      "range_s": [
+        17.806,
+        17.806
+      ],
+      "peak_mib": 857.8
+    }
+  ]
+}

@@ -1,0 +1,780 @@
+{
+  "head": "2b89b20cb7470c026ebe48ace10c44fc3657c47e",
+  "source_sha256": "efe57c582cdb090a1d003e3bb297793564405d688d4f8720bff3366283edfd63",
+  "source_path": "scenes/dunhuang/flight",
+  "project": "build/dunhuang/flight/F19/flight.blend",
+  "runs": [
+    {
+      "command": "python scripts/dunhuang.py flight build/dunhuang/flight/F19 --save --frames 85,60,100,145 --width 640 --samples 4 --bounces 2 --threads 2",
+      "renderer": {
+        "name": "敦煌 · flight",
+        "shot": "flight",
+        "objects": 39,
+        "camera": "F · 花欲离枝",
+        "lens": 52.0,
+        "frames": [
+          1,
+          288
+        ],
+        "fps": 24,
+        "engine": "CYCLES",
+        "materials": 8,
+        "actions": 25,
+        "meshes": 32,
+        "vertices": 375891,
+        "textures": 4,
+        "armatures": 1,
+        "build": "2f5ec98689b8",
+        "blender": "4.5.17 LTS",
+        "width": 640,
+        "height": 360,
+        "samples": 4,
+        "bounces": 2,
+        "seed": 407,
+        "colour": [
+          "AgX",
+          "AgX - Medium High Contrast",
+          0.0
+        ],
+        "blend_sha256": "69f750544cd2743b23334fd25042b7f1efc532687ed94529d5a7a2395f70e4f6",
+        "threads": 2,
+        "denoiser": "OPENIMAGEDENOISE"
+      },
+      "count": 4,
+      "seconds": 62.882,
+      "unique_rgb": 4,
+      "peak_mib": 1041.6,
+      "per_frame": [
+        {
+          "frame": 85,
+          "file": "flight-0085.png",
+          "sha256": "bdb414ccc94edb696b5f0388bf95a5c9cd5ade7f5775aa63b7d80eeb671c5ecd",
+          "rgb": "5941204da30b3f938d65d7190569af3956a4156e93d8b97e5341f7e905e5b1e7",
+          "seconds": 16.019,
+          "peak_mib": 1022.2,
+          "camera": "F · 花欲离枝",
+          "eye": [
+            0.40637242794036865,
+            -4.577093124389648,
+            1.7552318572998047
+          ],
+          "euler": [
+            1.573736548423767,
+            1.9346302337908128e-09,
+            0.10313962399959564
+          ],
+          "focus": 3.670750856399536,
+          "lens": 52.0
+        },
+        {
+          "frame": 60,
+          "file": "flight-0060.png",
+          "sha256": "92aa8564a2a5458acfe9af253380edd7a397c29621ebe460b58352747a03121d",
+          "rgb": "145bca3235f3bd137e463c3b646ff114640282e0d590101b7d472b13b6474a13",
+          "seconds": 13.758,
+          "peak_mib": 1031.3,
+          "camera": "F · 花欲离枝",
+          "eye": [
+            0.5964110493659973,
+            -4.5251145362854,
+            1.7302861213684082
+          ],
+          "euler": [
+            1.5653276443481445,
+            3.280117955029027e-09,
+            0.11423753947019577
+          ],
+          "focus": 3.9149270057678223,
+          "lens": 52.0
+        },
+        {
+          "frame": 100,
+          "file": "flight-0100.png",
+          "sha256": "70bd3a18195e9ce35702b739eb07eedf55f6a006d15d6e323a70027e696a9276",
+          "rgb": "49e27c7f035790551ec47bea90bee2ab0374a0111b9f9ee49e6f60608772d952",
+          "seconds": 18.02,
+          "peak_mib": 1041.5,
+          "camera": "F · 花欲离枝",
+          "eye": [
+            -0.23043866455554962,
+            -4.223618984222412,
+            1.7909342050552368
+          ],
+          "euler": [
+            1.57147216796875,
+            -2.9139095580887897e-09,
+            -0.013333947397768497
+          ],
+          "focus": 3.269134759902954,
+          "lens": 52.0
+        },
+        {
+          "frame": 145,
+          "file": "flight-0145.png",
+          "sha256": "a7724dc5f62196ec490fee35d4ab78d586c6c50c307802f671afca5a035147ad",
+          "rgb": "d2bb08e2205cde14008b7fd7ad40d11eb242d6f672996d5b3c0f464a206b86bd",
+          "seconds": 15.085,
+          "peak_mib": 1041.6,
+          "camera": "F · 花欲离枝",
+          "eye": [
+            -1.5771572589874268,
+            -3.0426361560821533,
+            1.8042415380477905
+          ],
+          "euler": [
+            1.5484001636505127,
+            -5.407462566608956e-08,
+            -0.384799599647522
+          ],
+          "focus": 2.2114856243133545,
+          "lens": 52.0
+        }
+      ]
+    },
+    {
+      "command": "python scripts/dunhuang.py flight build/dunhuang/flight/F19-reopen --blend build/dunhuang/flight/F19/flight.blend --frames 145,1,288 --width 640 --samples 4 --bounces 2 --threads 2",
+      "renderer": {
+        "name": "敦煌 · flight",
+        "shot": "flight",
+        "objects": 39,
+        "camera": "F · 花欲离枝",
+        "lens": 52.0,
+        "frames": [
+          1,
+          288
+        ],
+        "fps": 24,
+        "engine": "CYCLES",
+        "materials": 8,
+        "actions": 25,
+        "meshes": 32,
+        "vertices": 375891,
+        "textures": 4,
+        "armatures": 1,
+        "build": "2f5ec98689b8",
+        "blender": "4.5.17 LTS",
+        "width": 640,
+        "height": 360,
+        "samples": 4,
+        "bounces": 2,
+        "seed": 407,
+        "colour": [
+          "AgX",
+          "AgX - Medium High Contrast",
+          0.0
+        ],
+        "blend_sha256": "69f750544cd2743b23334fd25042b7f1efc532687ed94529d5a7a2395f70e4f6",
+        "threads": 2,
+        "denoiser": "OPENIMAGEDENOISE"
+      },
+      "count": 3,
+      "seconds": 56.231,
+      "unique_rgb": 3,
+      "peak_mib": 955.5,
+      "per_frame": [
+        {
+          "frame": 145,
+          "file": "flight-0145.png",
+          "sha256": "6504e7863f1e9a0c63c7108205ac57e9d80f4af1afedf735f557a7a8513d7b8c",
+          "rgb": "d2bb08e2205cde14008b7fd7ad40d11eb242d6f672996d5b3c0f464a206b86bd",
+          "seconds": 25.513,
+          "peak_mib": 922.6,
+          "camera": "F · 花欲离枝",
+          "eye": [
+            -1.5771572589874268,
+            -3.0426361560821533,
+            1.8042415380477905
+          ],
+          "euler": [
+            1.5484001636505127,
+            -5.407462566608956e-08,
+            -0.384799599647522
+          ],
+          "focus": 2.2114856243133545,
+          "lens": 52.0
+        },
+        {
+          "frame": 1,
+          "file": "flight-0001.png",
+          "sha256": "477778458d24b6901604863ad0ea802cd0458ab5383d16eee5c0e1aeccf54b9a",
+          "rgb": "cf4c382b41ec27e897d62871a6dfac9b83a2c018d18e29ce4cc3f98635fc1ba1",
+          "seconds": 15.452,
+          "peak_mib": 952.0,
+          "camera": "F · 花欲离枝",
+          "eye": [
+            0.09700000286102295,
+            -4.247000217437744,
+            1.6660000085830688
+          ],
+          "euler": [
+            1.5521222352981567,
+            -0.0,
+            0.0
+          ],
+          "focus": 4.230737686157227,
+          "lens": 52.0
+        },
+        {
+          "frame": 288,
+          "file": "flight-0288.png",
+          "sha256": "91ca9ef8a98fcfd36ef92b804a87a63521d49512d8233ef95b4abb102f857681",
+          "rgb": "c4af503f4ddd37128dacb8ecce3444031f31b0293b90689fc20504cdc2f48928",
+          "seconds": 15.266,
+          "peak_mib": 955.5,
+          "camera": "F · 花欲离枝",
+          "eye": [
+            0.09700000286102295,
+            -4.502000331878662,
+            1.6660000085830688
+          ],
+          "euler": [
+            1.5531840324401855,
+            -0.0,
+            0.0
+          ],
+          "focus": 4.485695838928223,
+          "lens": 52.0
+        }
+      ]
+    },
+    {
+      "command": "python scripts/dunhuang.py flight build/dunhuang/flight/F19-motion --blend build/dunhuang/flight/F19/flight.blend --frames 16:63,78:93,248:279 --width 320 --samples 2 --bounces 2 --threads 2 --film",
+      "renderer": {
+        "name": "敦煌 · flight",
+        "shot": "flight",
+        "objects": 39,
+        "camera": "F · 花欲离枝",
+        "lens": 52.0,
+        "frames": [
+          1,
+          288
+        ],
+        "fps": 24,
+        "engine": "CYCLES",
+        "materials": 8,
+        "actions": 25,
+        "meshes": 32,
+        "vertices": 375891,
+        "textures": 4,
+        "armatures": 1,
+        "build": "2f5ec98689b8",
+        "blender": "4.5.17 LTS",
+        "width": 320,
+        "height": 180,
+        "samples": 2,
+        "bounces": 2,
+        "seed": 407,
+        "colour": [
+          "AgX",
+          "AgX - Medium High Contrast",
+          0.0
+        ],
+        "blend_sha256": "69f750544cd2743b23334fd25042b7f1efc532687ed94529d5a7a2395f70e4f6",
+        "threads": 2,
+        "denoiser": "OPENIMAGEDENOISE",
+        "prefilter": "FAST",
+        "quality": "BALANCED"
+      },
+      "count": 96,
+      "seconds": 294.837,
+      "unique_rgb": 96,
+      "peak_mib": 817.4,
+      "per_frame": [
+        {
+          "frame": 16,
+          "seconds": 4.742,
+          "rgb": "3c1614877e38601c823c8a9c532456d0e68b3d6133aa947a7aef29305c710f3f"
+        },
+        {
+          "frame": 17,
+          "seconds": 2.664,
+          "rgb": "7db84d336492daef15296a2fd9eca8704150c7e7031e11cf4ee4eb708c1ba485"
+        },
+        {
+          "frame": 18,
+          "seconds": 4.112,
+          "rgb": "8810d924620735552b8fb9890f0edad8fc7c9efc9824ef4e4ea4082ec24270f5"
+        },
+        {
+          "frame": 19,
+          "seconds": 3.601,
+          "rgb": "f7686f66a2e054769927d36065f2eefb856c4cebb56a6f65cd7039ba90456bcf"
+        },
+        {
+          "frame": 20,
+          "seconds": 2.425,
+          "rgb": "f4729b6390a0a4a30516dd29073fea2f224314e558340bd64ebd191bafa52dd8"
+        },
+        {
+          "frame": 21,
+          "seconds": 1.829,
+          "rgb": "54b42a11e8920ab3a03b319b0b303b721693699c189733afd59effca2afb9254"
+        },
+        {
+          "frame": 22,
+          "seconds": 3.916,
+          "rgb": "9651fa16dc0ebf58d4170f2d73aeabe0745fe100560c65fcd9d17fb37ff1988f"
+        },
+        {
+          "frame": 23,
+          "seconds": 3.832,
+          "rgb": "ad443ec1c4c3bc0bac2757239967b907e42e661482706798fcdd895028f0bb39"
+        },
+        {
+          "frame": 24,
+          "seconds": 3.152,
+          "rgb": "3e42b771739c2afbfb5ff88dc7b96aa405bed546a2bc22c7a537ff7b0dfaf0ab"
+        },
+        {
+          "frame": 25,
+          "seconds": 3.469,
+          "rgb": "9ae6f0f22c3b45225ea3573845e4d8dc5566dcc5388ff13ba542293dfadf627a"
+        },
+        {
+          "frame": 26,
+          "seconds": 2.839,
+          "rgb": "ac47729a02bdaa7ca58f58e64339136c2c1adc6b825fc6ca31d187cacd66123f"
+        },
+        {
+          "frame": 27,
+          "seconds": 2.144,
+          "rgb": "4adbe2a29e9d18537c5fb592731f1cd328c429faac41b2476b571e3e41e6e6c7"
+        },
+        {
+          "frame": 28,
+          "seconds": 2.801,
+          "rgb": "4dedf0efff81eea53d821b6258df99fd2289446d2c096baabd513c15cbb4c388"
+        },
+        {
+          "frame": 29,
+          "seconds": 2.356,
+          "rgb": "6ecb77419e8130a4a5072e5cd20278f73003d349b65dccb5f7810bfe458bda5a"
+        },
+        {
+          "frame": 30,
+          "seconds": 2.669,
+          "rgb": "e7b52be552d72696b54b3eaf998a6604fc37654c418afd287bc3fb655ee0316c"
+        },
+        {
+          "frame": 31,
+          "seconds": 2.474,
+          "rgb": "22914f8f570594fa6f5f5d6d079bf025cb0813ec37dbf65f004c7403da9f012f"
+        },
+        {
+          "frame": 32,
+          "seconds": 2.477,
+          "rgb": "6658c0acb7a5a17fb6ba94247d922835d42cea84cd357a15684dcbfc485b0713"
+        },
+        {
+          "frame": 33,
+          "seconds": 3.282,
+          "rgb": "93284d84a77d8a295198d927a25332d6ff8e55e9c37f1dae4e39f6bbd3b69a46"
+        },
+        {
+          "frame": 34,
+          "seconds": 3.263,
+          "rgb": "851a4be11ed4cdde5293002f4237d0b42ca669633b749daf42eb0c018b11a553"
+        },
+        {
+          "frame": 35,
+          "seconds": 3.396,
+          "rgb": "452d31540d1adb5a2ac3c3984eede9d43fdbe1196cc76a29de4e651179d4c6cd"
+        },
+        {
+          "frame": 36,
+          "seconds": 2.63,
+          "rgb": "629434bf6bd956d7b973629b7b4cb6d5d5256ee09601ed76ad614d2d4c673e28"
+        },
+        {
+          "frame": 37,
+          "seconds": 3.77,
+          "rgb": "55566dfc88dfc40bcdd8370eefd4d83f6509047190f9303a29559ca8d2791a15"
+        },
+        {
+          "frame": 38,
+          "seconds": 3.967,
+          "rgb": "2e76344d159af26aaed7ee5a6fbd71c8c59de1c9683ab25e342374ef7cce18c2"
+        },
+        {
+          "frame": 39,
+          "seconds": 2.583,
+          "rgb": "a88b7354f77cce5f4326911f2b156a1525becc73a971feb8bca736a790ba4416"
+        },
+        {
+          "frame": 40,
+          "seconds": 2.904,
+          "rgb": "c8421d3bb3200af40664d61cf54ba68db425920820fe5eb674655f6e175d95ec"
+        },
+        {
+          "frame": 41,
+          "seconds": 3.12,
+          "rgb": "de303969a41d24cebbbe8f52829620e7267808649ac8f6f7ef22b25e903f6281"
+        },
+        {
+          "frame": 42,
+          "seconds": 3.106,
+          "rgb": "d641726781ffef2535e92bc0783f9ffe097c46a4891adf4daab7d3a84449c962"
+        },
+        {
+          "frame": 43,
+          "seconds": 2.642,
+          "rgb": "db5bfb990afd2dce16b61fd6c391313afea38db9d512e5e19a530a1375da7979"
+        },
+        {
+          "frame": 44,
+          "seconds": 3.42,
+          "rgb": "c1511a4fec73b8e225109cd7c1dfb9ac2d0a80887e9c36373e2dfb22bf986eec"
+        },
+        {
+          "frame": 45,
+          "seconds": 1.703,
+          "rgb": "6237218dd278e89cd4b2e1895169d58b3b35191bafef1495f9b5730f64a1139e"
+        },
+        {
+          "frame": 46,
+          "seconds": 1.978,
+          "rgb": "6cf4ec4627a12c09f47ea32274e0d9d71a031027219785da3e004b9f3738f3b7"
+        },
+        {
+          "frame": 47,
+          "seconds": 2.305,
+          "rgb": "ccdb0165fc4c26733a025afe2c7fbfd79254f4ee5bab22a62491a50579544adc"
+        },
+        {
+          "frame": 48,
+          "seconds": 2.39,
+          "rgb": "7e42830748021ecdd77b16b70d4d208db1f2f7e4aa8a933c9f7249a1ec854feb"
+        },
+        {
+          "frame": 49,
+          "seconds": 2.534,
+          "rgb": "a204df6c7f49f0b1c2953d0cc41025b24a350a75fab1b54f966ed0a6e5c168ef"
+        },
+        {
+          "frame": 50,
+          "seconds": 2.372,
+          "rgb": "9e05c6617c36d8c532d29cfa3bc734ce2447097a454a1bdb99cfdea378314741"
+        },
+        {
+          "frame": 51,
+          "seconds": 2.619,
+          "rgb": "9b39d5793054f71322f0c6a0b37e6d29f7fddd70044dde62753573066a8eba0d"
+        },
+        {
+          "frame": 52,
+          "seconds": 2.572,
+          "rgb": "5c80c646280b90185ba5ecf196948d8db5d675a78ccd6bd05b927b532ee84df1"
+        },
+        {
+          "frame": 53,
+          "seconds": 2.721,
+          "rgb": "28f59766ca44b6375fbbe5a28843a0db8e1dab674ff884489f45b6faf558dd03"
+        },
+        {
+          "frame": 54,
+          "seconds": 3.224,
+          "rgb": "10a460555b5eb6569a6153502c265657630cedf10d616194aa65650b0cddb433"
+        },
+        {
+          "frame": 55,
+          "seconds": 3.178,
+          "rgb": "4ab6f31854e4fc25bf2378b7c3fb4860b8c7dd1e683826fce48625f101083f19"
+        },
+        {
+          "frame": 56,
+          "seconds": 2.403,
+          "rgb": "99046cd619eca4bfbd7fee1da6cad41d349614f204be3ef97c61e2ad5a562b95"
+        },
+        {
+          "frame": 57,
+          "seconds": 5.68,
+          "rgb": "f1f1f34a13bae388a0cd7888f5073ec31e7bec8b1ebb92cf525c7329528bf7f6"
+        },
+        {
+          "frame": 58,
+          "seconds": 4.547,
+          "rgb": "dd44af35a5234e1ab49fb1270ce201ee8711f22e4bb79af86769a85b0b73b0ca"
+        },
+        {
+          "frame": 59,
+          "seconds": 3.809,
+          "rgb": "ec60011e3da4b080d7321915f2e3aa5ba1e35320a1917c66bf84c15c48686000"
+        },
+        {
+          "frame": 60,
+          "seconds": 2.878,
+          "rgb": "a16fd7d2852d81baf3535e0e10760bd223d996eea1ed2cb6d8a6f684db8ab2cb"
+        },
+        {
+          "frame": 61,
+          "seconds": 3.295,
+          "rgb": "28911b9e5f5e15658d3c6c9743be109171cae30058d8f204b5eae4be7c935405"
+        },
+        {
+          "frame": 62,
+          "seconds": 3.096,
+          "rgb": "82fd199e19acfcae1d3ca61e0d2be144af3ec6b95a2e3130dfa78be98e73fdb7"
+        },
+        {
+          "frame": 63,
+          "seconds": 3.144,
+          "rgb": "4d9f7c1d10e59cd71c94e2d7710c73cfc0b20f9ca49a6de055acea803263d117"
+        },
+        {
+          "frame": 78,
+          "seconds": 5.789,
+          "rgb": "8f2644acab322828ed5c35ca2cc03573a6773276e896e65ce1f0f32b33caec06"
+        },
+        {
+          "frame": 79,
+          "seconds": 4.139,
+          "rgb": "5bcf2b83a5a8e9d433269eb4d1069382b6669808855e19b25da7c945abd922e5"
+        },
+        {
+          "frame": 80,
+          "seconds": 4.003,
+          "rgb": "cb9c7448ce7e1085bb56d9faafe004150caa3dd9bf3dec5fc24dedbdd8da4b3e"
+        },
+        {
+          "frame": 81,
+          "seconds": 3.47,
+          "rgb": "2ebab6196ad144e1c2ad73e233ce2b26e3e9dc535f027f7e4412f6cc7840eb57"
+        },
+        {
+          "frame": 82,
+          "seconds": 2.068,
+          "rgb": "917b9147e2b5253e70439186b6d532038a505b2c4d0aa5d54b1b5628e607f2e0"
+        },
+        {
+          "frame": 83,
+          "seconds": 3.599,
+          "rgb": "7abc04518dff8553dc029705d97fda91e912af5d05e1ad151004333774dc7717"
+        },
+        {
+          "frame": 84,
+          "seconds": 3.427,
+          "rgb": "ca64cc1dbb8355ad95c1c3578f52d9a37eabae135fcee481aa7eb41975a1004f"
+        },
+        {
+          "frame": 85,
+          "seconds": 3.99,
+          "rgb": "f718786da8a777bf2a9d08b25de8fbefa3e423bb85de80bc85dbe1943dc5116f"
+        },
+        {
+          "frame": 86,
+          "seconds": 4.885,
+          "rgb": "e44e27bef3d3db9b6df560cb3a9ca7d31bc26b0aa1011edf635da488a603d1a4"
+        },
+        {
+          "frame": 87,
+          "seconds": 4.091,
+          "rgb": "df7bf36162779b0aa656aaeebc71324687e14bc4026b63c089649e792b72ca66"
+        },
+        {
+          "frame": 88,
+          "seconds": 4.369,
+          "rgb": "9fb6d2f38bf7a8166797c0e499baf39979992f3ad78ceedf9d9d1ee7ad2a30fa"
+        },
+        {
+          "frame": 89,
+          "seconds": 4.576,
+          "rgb": "e0a8ef7fcc30860287120809523eb79a3fd38bb492b292e9f35e354c3fcc3e8e"
+        },
+        {
+          "frame": 90,
+          "seconds": 4.007,
+          "rgb": "aa971f7bc0d331ff66595c1210cd4086c20379f4cc3cffb9f89ab0e8f8b0762a"
+        },
+        {
+          "frame": 91,
+          "seconds": 3.473,
+          "rgb": "ad9d6c83ca39043c7b7106ba2023074bb5eef4239c2c5cc81e277e9e019a9702"
+        },
+        {
+          "frame": 92,
+          "seconds": 1.961,
+          "rgb": "170970d7ffdc18487b440d22308cfbd4a0c7c526a414611ac8e6083a0e2ee27a"
+        },
+        {
+          "frame": 93,
+          "seconds": 3.632,
+          "rgb": "36def4dd9854b47867ee27f9cc43d758c02e2bfe16517f84c5eb93cc26148ffe"
+        },
+        {
+          "frame": 248,
+          "seconds": 3.575,
+          "rgb": "5ba4e9fb8db800c73da5623fc385045786b2e91d54d14fc3a27bac8a345d8446"
+        },
+        {
+          "frame": 249,
+          "seconds": 2.814,
+          "rgb": "2310ad0507e9fa4143aa24f55b4bd983e2b1d78528babb63efe091939897753c"
+        },
+        {
+          "frame": 250,
+          "seconds": 3.197,
+          "rgb": "7a3c95c168e81eca651348f9081619e238e1da4838bb6e7d0646995be7f2ef13"
+        },
+        {
+          "frame": 251,
+          "seconds": 2.474,
+          "rgb": "eabebfc8608c7430aa447e0f6ac589740faa4e5541ed4c5ec965c8955f430d94"
+        },
+        {
+          "frame": 252,
+          "seconds": 2.603,
+          "rgb": "57eb37c8026d2c952eb06597a0f86e13aa53c4a3370ce2045cc1ceadbd1d181a"
+        },
+        {
+          "frame": 253,
+          "seconds": 2.822,
+          "rgb": "b3b6173c21159c81503306a9588fe8c305adc210511e75b084b41771a637510f"
+        },
+        {
+          "frame": 254,
+          "seconds": 2.594,
+          "rgb": "5a2dc59a77cb6a2b863701e0fda691fcdddf1ef3355b0a78717c7352c27629cf"
+        },
+        {
+          "frame": 255,
+          "seconds": 3.254,
+          "rgb": "392e9812e52ab3b9d6b29ed0486222b9f0491ad4776428e1ae50aa1d74bbeedd"
+        },
+        {
+          "frame": 256,
+          "seconds": 3.415,
+          "rgb": "0f9d49d1463c790917d1dcf850ba7358578a47381ce79014a7252a081f0c8931"
+        },
+        {
+          "frame": 257,
+          "seconds": 2.731,
+          "rgb": "ae105fe3c30269d3e09fa79e6d1fc88d6a2e476578c532d0ecee0d032608b037"
+        },
+        {
+          "frame": 258,
+          "seconds": 2.698,
+          "rgb": "9904fd24a731caa42eadb32d5ff680c488ba872cc55c8ea81fc8fb2cb87aa7ad"
+        },
+        {
+          "frame": 259,
+          "seconds": 2.745,
+          "rgb": "e7d699d0178787aaf7d483b82643caa13acb6b9b4c1fb309262591aa7aa2d351"
+        },
+        {
+          "frame": 260,
+          "seconds": 1.687,
+          "rgb": "094a186dc393f6c4ce12c106cf49f8fcc29616bfc26c623d63009ffa18dc0884"
+        },
+        {
+          "frame": 261,
+          "seconds": 1.659,
+          "rgb": "25ba8c7452d6ad1e01a263b83b56286779c3c03559bcaf9572675eb276a085cf"
+        },
+        {
+          "frame": 262,
+          "seconds": 2.01,
+          "rgb": "ac93aab2d3227fdc9174079a32cff8a30b69c591e901df3fa1ff9394f7ac7b2b"
+        },
+        {
+          "frame": 263,
+          "seconds": 1.656,
+          "rgb": "af2c359a32478021e12d72038c0422e85fd1241209d08f1db5d282aab79a62a2"
+        },
+        {
+          "frame": 264,
+          "seconds": 1.406,
+          "rgb": "1b74afc253407acf582c3c63b65e41ed3ed5485349032e7251428dd96eede6e1"
+        },
+        {
+          "frame": 265,
+          "seconds": 3.457,
+          "rgb": "4e6b5d60e1f603b46f85117cd4075b1fa1e738e165a717b5a0488d94579b0af0"
+        },
+        {
+          "frame": 266,
+          "seconds": 4.142,
+          "rgb": "8fc4a10fde07f0019b1be3c5ee36735e01e122b330cee996d39a3ec1c6b52c00"
+        },
+        {
+          "frame": 267,
+          "seconds": 3.037,
+          "rgb": "80331afc015206b9e851553b642da63c5a07ce513bf27999665c1e0cb5abf7f9"
+        },
+        {
+          "frame": 268,
+          "seconds": 3.596,
+          "rgb": "7cbb82f20a042969b393c99bc38c7ea4f933fd2072eda4be892df6782a867759"
+        },
+        {
+          "frame": 269,
+          "seconds": 3.124,
+          "rgb": "3a197a9669cd34f959c96d087374b2a8dd03c4464af301b1321044390583497f"
+        },
+        {
+          "frame": 270,
+          "seconds": 2.485,
+          "rgb": "8241acea77576fb475d1b68a4f33d6beec3f6b5c4f553be096ad9dba2553c97f"
+        },
+        {
+          "frame": 271,
+          "seconds": 3.162,
+          "rgb": "ac4f7d235e68bdede1f80dbb4ac637b03a549215adaf2ffe006ac07682e6c9ab"
+        },
+        {
+          "frame": 272,
+          "seconds": 2.706,
+          "rgb": "cccede0ee564744f097619dd1fcb7cbcd5be372784a4c13c148212355f58df26"
+        },
+        {
+          "frame": 273,
+          "seconds": 2.342,
+          "rgb": "aff71fe533129ffa363ea6c89343032005cecbd7e5d73fef16438eeac31423ed"
+        },
+        {
+          "frame": 274,
+          "seconds": 3.921,
+          "rgb": "25ae7e060ce8addf64b0c05969ef43e63ac543a5c93c4b3be7dd77e99c696a05"
+        },
+        {
+          "frame": 275,
+          "seconds": 4.045,
+          "rgb": "c2f3fa2d37ca15146f0bdb3e61ed91cc2b1e9076b12108102480511f6f12aab4"
+        },
+        {
+          "frame": 276,
+          "seconds": 2.106,
+          "rgb": "4dfcdd1a3b07b702765045d75d067acee2ecfb1ae1feed9a64c84a0cb484a5ef"
+        },
+        {
+          "frame": 277,
+          "seconds": 1.719,
+          "rgb": "60406d10a9e29384c674d94d58ff56c374101766e508e5bd8c3a7ac7675a7f4c"
+        },
+        {
+          "frame": 278,
+          "seconds": 1.994,
+          "rgb": "89974a06bd13604bea937694d223118e501509cb7a74f5b6b533502aac1bb220"
+        },
+        {
+          "frame": 279,
+          "seconds": 2.149,
+          "rgb": "87657deeed52990f3a2e006695d0f644fe4ca1cb9687ffab3b39533b1882faff"
+        }
+      ]
+    }
+  ],
+  "source_files": [
+    "__init__.py",
+    "blossom.py",
+    "figure.py",
+    "fit.py",
+    "form.py",
+    "fresco.py",
+    "head.py",
+    "ink.py",
+    "pose.py",
+    "silk.py",
+    "skin.py",
+    "study.py"
+  ]
+}

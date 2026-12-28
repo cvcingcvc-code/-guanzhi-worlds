@@ -29,17 +29,6 @@
       "record": "docs/dunhuang/AGENT_TASKS.md"
     },
     {
-      "id": "D5-F",
-      "owner": "A4",
-      "targets": [
-        "flight"
-      ],
-      "kinds": [
-        "model"
-      ],
-      "record": "docs/dunhuang/FLIGHT.md"
-    },
-    {
       "id": "D8-W",
       "owner": "A7",
       "targets": [
@@ -60,6 +49,18 @@
         "render"
       ],
       "record": "docs/dunhuang/RENDER_QUEUE.md"
+    },
+    {
+      "id": "D7-A",
+      "owner": "A4",
+      "targets": [
+        "film"
+      ],
+      "kinds": [
+        "edit"
+      ],
+      "scope": "foley and ambience",
+      "record": "docs/dunhuang/AGENT_TASKS.md"
     }
   ],
   "completed": [
@@ -95,6 +96,21 @@
       "state": "verified",
       "projects": {
         "joinery": "showcase/dunhuang/projects/joinery.blend"
+      }
+    },
+    {
+      "id": "D5-F",
+      "owner": "A4",
+      "targets": [
+        "flight"
+      ],
+      "kinds": [
+        "model"
+      ],
+      "record": "docs/dunhuang/FLIGHT.md",
+      "state": "verified",
+      "projects": {
+        "flight": "showcase/dunhuang/projects/flight.blend"
       }
     }
   ]

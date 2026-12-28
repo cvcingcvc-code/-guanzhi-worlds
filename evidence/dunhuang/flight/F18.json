@@ -1,0 +1,149 @@
+{
+  "head": "f5f29624479d468ef5125f50ed3b6c23ff9ca768",
+  "source_sha256": "08a64f5c54a543758aebdec4d53c5fe62597831bc9dd3daaffc5f6e1a44bd9d1",
+  "source_path": "scenes/dunhuang/flight",
+  "project": "build/dunhuang/flight/F18/flight.blend",
+  "runs": [
+    {
+      "command": "python scripts/dunhuang.py flight build/dunhuang/flight/F18 --save --frames 1,145,85,288 --width 640 --samples 4 --bounces 2 --threads 2",
+      "renderer": {
+        "name": "敦煌 · flight",
+        "shot": "flight",
+        "objects": 39,
+        "camera": "F · 花欲离枝",
+        "lens": 52.0,
+        "frames": [
+          1,
+          288
+        ],
+        "fps": 24,
+        "engine": "CYCLES",
+        "materials": 8,
+        "actions": 25,
+        "meshes": 32,
+        "vertices": 375891,
+        "textures": 4,
+        "armatures": 1,
+        "build": "2f5ec98689b8",
+        "blender": "4.5.17 LTS",
+        "width": 640,
+        "height": 360,
+        "samples": 4,
+        "bounces": 2,
+        "seed": 407,
+        "colour": [
+          "AgX",
+          "AgX - Medium High Contrast",
+          0.0
+        ],
+        "blend_sha256": "1834c1e04c0c1e1749262fdebb7f09bf3c99abab919568366f1de670253208ab",
+        "threads": 2,
+        "denoiser": "OPENIMAGEDENOISE"
+      },
+      "count": 4,
+      "seconds": 64.11,
+      "unique_rgb": 4,
+      "peak_mib": 1041.5,
+      "per_frame": [
+        {
+          "frame": 1,
+          "file": "flight-0001.png",
+          "sha256": "44000ebfb849a611969431b0030d5e1ad1a882cb13539124d904d2ebec04c8fe",
+          "rgb": "cf4c382b41ec27e897d62871a6dfac9b83a2c018d18e29ce4cc3f98635fc1ba1",
+          "seconds": 18.322,
+          "peak_mib": 996.6,
+          "camera": "F · 花欲离枝",
+          "eye": [
+            0.09700000286102295,
+            -4.247000217437744,
+            1.6660000085830688
+          ],
+          "euler": [
+            1.5521222352981567,
+            -0.0,
+            0.0
+          ],
+          "focus": 4.230737686157227,
+          "lens": 52.0
+        },
+        {
+          "frame": 145,
+          "file": "flight-0145.png",
+          "sha256": "239da1cf09cebd3bef7500e836422de7cabf6a075443ef9fc7d53ae72ff0930a",
+          "rgb": "d2bb08e2205cde14008b7fd7ad40d11eb242d6f672996d5b3c0f464a206b86bd",
+          "seconds": 16.861,
+          "peak_mib": 1025.1,
+          "camera": "F · 花欲离枝",
+          "eye": [
+            -1.5771572589874268,
+            -3.0426361560821533,
+            1.8042415380477905
+          ],
+          "euler": [
+            1.5484001636505127,
+            -5.407462566608956e-08,
+            -0.384799599647522
+          ],
+          "focus": 2.2114856243133545,
+          "lens": 52.0
+        },
+        {
+          "frame": 85,
+          "file": "flight-0085.png",
+          "sha256": "5f67270b4286e35bc54c1cc8a99deb438976164661625eec10a71df5b1164dc3",
+          "rgb": "4744a974ecf39dd40a4e333aa947495273d53da6928c4a4636b5c0c0a66cbce1",
+          "seconds": 15.779,
+          "peak_mib": 1034.6,
+          "camera": "F · 花欲离枝",
+          "eye": [
+            0.40637242794036865,
+            -4.577093124389648,
+            1.7552318572998047
+          ],
+          "euler": [
+            1.573736548423767,
+            1.9346302337908128e-09,
+            0.10313962399959564
+          ],
+          "focus": 3.670750856399536,
+          "lens": 52.0
+        },
+        {
+          "frame": 288,
+          "file": "flight-0288.png",
+          "sha256": "8da7984fa96c41162caac0e1aafe75b628815e8c4e5600d52835f8e93a68caac",
+          "rgb": "c4af503f4ddd37128dacb8ecce3444031f31b0293b90689fc20504cdc2f48928",
+          "seconds": 13.148,
+          "peak_mib": 1041.5,
+          "camera": "F · 花欲离枝",
+          "eye": [
+            0.09700000286102295,
+            -4.502000331878662,
+            1.6660000085830688
+          ],
+          "euler": [
+            1.5531840324401855,
+            -0.0,
+            0.0
+          ],
+          "focus": 4.485695838928223,
+          "lens": 52.0
+        }
+      ]
+    }
+  ],
+  "source_files": [
+    "__init__.py",
+    "blossom.py",
+    "figure.py",
+    "fit.py",
+    "form.py",
+    "fresco.py",
+    "head.py",
+    "ink.py",
+    "pose.py",
+    "silk.py",
+    "skin.py",
+    "study.py"
+  ]
+}

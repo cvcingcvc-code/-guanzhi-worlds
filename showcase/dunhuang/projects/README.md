@@ -7,10 +7,11 @@
 | [J10 · joinery](joinery.blend) | 第 1 帧，含八层独立构件与闭合筒板瓦 | [工程](../../../evidence/dunhuang/projects/joinery.json) | [交界](../../../evidence/dunhuang/J10/contacts.json) |
 | [S06 · dunes](dunes.blend) | 1–216 帧，双峰驼、牵绳、迎风旗、沙纹、近地风沙 | [摘要与相机](../../../evidence/dunhuang/projects/dunes.json) | [触地](../../../evidence/dunhuang/projects/dunes-contact.json) |
 | [O09 · oasis](oasis.blend) | 1–216 帧，水面、两岸三院、13 个随风原型与 1,764 处植被 | [摘要与相机](../../../evidence/dunhuang/projects/oasis.json) | [岸线与镜位](../../../evidence/dunhuang/projects/oasis-contact.json) |
+| [F19 · flight](flight.blend) | 1–288 帧，25 骨、莲花、三条披帛、四张内嵌图案 | [摘要与相机](../../../evidence/dunhuang/projects/flight.json) | [全段](../../../evidence/dunhuang/flight/fit-288.json) · [三段试拍](../../../docs/dunhuang/FLIGHT.md) |
 | [N04 · night](night.blend) | 1–216 帧，形态键填平蹄印、夜色与月牙 | [摘要与相机](../../../evidence/dunhuang/projects/night.json) | [回填](../../../evidence/dunhuang/projects/night-contact.json) |
 
 ```sh
-python scripts/dunhuang_audit.py joinery dunes oasis night
+python scripts/dunhuang_audit.py joinery dunes oasis flight night
 python -m scenes.dunhuang.assembly_check showcase/dunhuang/projects/joinery.blend
 python -m scenes.dunhuang.landscape.check showcase/dunhuang/projects/dunes.blend
 python -m scenes.dunhuang.landscape.check showcase/dunhuang/projects/oasis.blend
