@@ -7,14 +7,26 @@
       "targets": [
         "cliff",
         "eaves",
-        "joinery",
         "shrine",
         "lotus"
       ],
       "kinds": [
         "model"
       ],
-      "record": "docs/dunhuang/VISUAL_REVIEW.md"
+      "record": "docs/dunhuang/VISUAL_REVIEW.md",
+      "scope": "tower, grotto, ceiling, light and camera"
+    },
+    {
+      "id": "D3-P",
+      "owner": "A1",
+      "targets": [
+        "shrine"
+      ],
+      "kinds": [
+        "model"
+      ],
+      "scope": "sculpture only",
+      "record": "docs/dunhuang/AGENT_TASKS.md"
     },
     {
       "id": "D5-F",
@@ -68,6 +80,21 @@
         "dunes": "showcase/dunhuang/projects/dunes.blend",
         "oasis": "showcase/dunhuang/projects/oasis.blend",
         "night": "showcase/dunhuang/projects/night.blend"
+      }
+    },
+    {
+      "id": "D3-J",
+      "owner": "A0",
+      "targets": [
+        "joinery"
+      ],
+      "kinds": [
+        "model"
+      ],
+      "record": "docs/dunhuang/VISUAL_REVIEW.md",
+      "state": "verified",
+      "projects": {
+        "joinery": "showcase/dunhuang/projects/joinery.blend"
       }
     }
   ]

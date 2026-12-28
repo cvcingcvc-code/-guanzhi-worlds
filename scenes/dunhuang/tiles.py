@@ -24,6 +24,23 @@ class Pitch:
         return V((u*(1.-.035*b*wing),self.front+v-.24*wing*(1-b),z+lift))
 
 
+def tile_shell(mesh, face, back, colour, core, *, smooth=True):
+    """A fired piece with shared vertices around the entire rim, including both lap edges."""
+    a = len(mesh.v)
+    n = len(face[0])
+    for row in (*face,*back):
+        if len(row)!=n:
+            raise ValueError("unmatched tile profiles")
+        mesh.v.extend(tuple(v) for v in row)
+    b = a+2*n
+    for j in range(n-1):
+        mesh.face((a+j,a+j+1,a+j+1+n,a+j+n),colour,smooth)
+        mesh.face((b+j,b+j+n,b+j+n+1,b+j+1),core,smooth)
+    loop=list(range(a,a+n))+list(range(b-1,a+n-1,-1))
+    for p,q in zip(loop,loop[1:]+loop[:1]):
+        mesh.face((q,p,p+2*n,q+2*n),core,False)
+
+
 def roof(a, t=STUDY, *, independent=False, broad=False):
     pitch = Pitch(t,independent=independent)
     m = a.m
@@ -82,12 +99,13 @@ def roof(a, t=STUDY, *, independent=False, broad=False):
     radius = .29*cell
     segments = (4,6,10)[a.lod]
     courses = max(4,round(d/.398)) if a.lod>=2 else (4 if a.lod==0 else 7)
-    def tile(v, u, i, j, raised):
+    def tile(v, u, i, j, raised, inner=False):
         if raised:
             ang = j*pi/segments
-            return p(u-radius*cos(ang),v,.077*s+sin(ang)*radius+.011*i)
+            r = radius-(.024*s if inner else 0)
+            return p(u-r*cos(ang),v,(.072 if inner else .077)*s+sin(ang)*r+.011*i)
         dx = j*.5
-        return p(u+.5*cell*dx,v,.013*s+.059*s*dx*dx+.008*i)
+        return p(u+.5*cell*dx,v,(-.015 if inner else .013)*s+.059*s*dx*dx+.008*i)
     for k in range(n+1):
         u = k*cell-w
         if a.lod>=2:
@@ -95,14 +113,14 @@ def roof(a, t=STUDY, *, independent=False, broad=False):
                 v1 = -.091+l*d/courses
                 v2 = v1+d/courses+.074
                 colour = rng.choices(['tile','ceramic','ash'],[.51,.39,.10])[0]
-                band = [[tile(v,u,i,j,True) for j in range(segments+1)]
-                        for i,v in ((1,v1),(-1,v2))]
-                tiles.strip(band,m[colour],smooth=True)
-                tiles.strip([[q-UP*.028 for q in band[0]],band[0]],m['tile'],smooth=True)
+                ends = ((1,v1),(-1,v2))
+                bands = [[[tile(v,u,i,j,True,inner) for j in range(segments+1)]
+                          for i,v in ends] for inner in (False,True)]
+                tile_shell(tiles,*bands,m[colour],m['pan'])
                 if k<n:
-                    pan = [[tile(v+.076,u+cell*.5,i,j,False) for j in (-2,-1,0,1,2)]
-                           for i,v in ((1,v1),(-1,v2))]
-                    tiles.strip(pan,m[rng.choice(['pan','pan','tile'])],smooth=True)
+                    pans = [[[tile(v+.076,u+cell*.5,i,j,False,inner) for j in (-2,-1,0,1,2)]
+                             for i,v in ends] for inner in (False,True)]
+                    tile_shell(tiles,*pans,m[rng.choice(['pan','pan','tile'])],m['pan'])
         else:
             vs = [-.082+j*(d+.082)/courses for j in range(courses+1)]
             tiles.strip([[tile(v,u,0,j,True) for j in range(segments+1)] for v in vs],
