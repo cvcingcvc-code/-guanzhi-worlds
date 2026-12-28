@@ -15,3 +15,14 @@
 ## 本卷真实证据链
 
 08:01 UTC。固定远端提交 `f5f29624479d468ef5125f50ed3b6c23ff9ca768` 后，以 relay 的 evidence 路径读取 [S06 真实先导回执](../evidence/dunhuang/production/S06/pilot.jsonl)，核对远端 Git blob、本地摘要、原工程记录、拍摄设置及 11 张原始 1920 × 1080 PNG 的文件与解码 RGB。全部通过，见[结果](verification/S06-proof.json)。该操作未创建任务或改变队列。S06 工程另经 [GitHub 字节回读](../evidence/dunhuang/projects/remote.jsonl)。没有以已拍产物冒充本地协调者下发。
+
+## C2 · 09:11 UTC 交叉检查
+
+A1 静态复核来源、去重和断点恢复，补充 10 项内存队列测试。A0 增加状态来源与实物核对。以下用例在隔离环境运行。
+
+```sh
+python coordination/test_relay.py -v
+python coordination/test_decisions.py -v
+```
+
+其中包括本地来源字段被替换、缓存缺失时复查、新旧工程不匹配、配置未推送、伪造原始拍摄行、无工程基线的来源一致性、跨编号依赖和同目标互斥。真实资料另经 C2 复验，见[新核对记录](verification/C2-S06-proof.json)。固定 `a28fb6b`，回查 S06 原工程内容、同目录配置、11 行先导数据与云端 PNG。未将这项核对写成工单。仍未收到外部协调请求。

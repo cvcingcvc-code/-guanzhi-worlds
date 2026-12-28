@@ -234,6 +234,46 @@ class IsolatedHistory(TestCase):
         with self.assertRaises(p.Refused):
             r.atomic(self.card,{})
 
+    def test_unpublished_authority_needs_recheck(self):
+        tip=self.task()
+        items={}
+        with mock.patch.object(r,"authenticate",return_value="push:31"):
+            r.read_inbox(tip,items,NOW)
+        r.publish_view(items,[])
+        # File alone must not authorize execution even with the correct owner text.
+        with mock.patch.object(r,"authenticate",side_effect=p.Refused("unverified")) as check:
+            with self.assertRaises(p.Refused):
+                r.read_inbox(tip,r.records_on_disk(),NOW)
+            check.assert_called_once_with(tip,self.base)
+
+    def test_bound_authority_and_recovery(self):
+        tip=self.task()
+        items={}
+        with mock.patch.object(r,"authenticate",return_value="push:32"):
+            r.read_inbox(tip,items,NOW)
+        step(items,"claim")
+        r.publish_view(items,[])
+        published=self.commit()
+        with mock.patch.object(r,"authenticate",side_effect=p.Refused("offline")) as auth:
+            restored={}
+            r.read_inbox(published,restored,NOW)
+            self.assertEqual(items,restored)
+            auth.assert_not_called()
+            for field,value in (("authority","push:124"),("completed",[3]),
+                                ("attempt",2),("commit","5"*40),("sha256","6"*64)):
+                local=r.records_on_disk()
+                local[A][field]=value
+                with self.assertRaises(p.Refused):
+                    r.read_inbox(published,local,NOW)
+            witness=r.CACHE/"verified"/(A+".json")
+            r.atomic(witness,{**r.load(witness),"parent":"7"*40})
+            with self.assertRaises(p.Refused):
+                r.read_inbox(published,restored,NOW)
+            witness.unlink()
+            with self.assertRaises(p.Refused):
+                r.read_inbox(published,restored,NOW)
+            auth.assert_called_once_with(tip,self.base)
+
     def test_mixed_commit(self):
         (self.root/"unexpected").write_text("fixture")
         with self.assertRaises(p.Refused):
@@ -299,10 +339,15 @@ class IsolatedHistory(TestCase):
         with self.assertRaises(p.Refused):
             r.blob_at(self.commit(),self.rel)
 
-    def test_git_and_pixels(self):
+    def render_fixture(self):
         base=self.root/"build/dunhuang/shots"
         base.mkdir(parents=True)
-        cfg=dict(shot="dunes",fps=24,engine="CYCLES",width=16,height=9,blend_sha256="a"*64)
+        project=self.root/"showcase/dunhuang/projects/dunes.blend"
+        project.parent.mkdir(parents=True)
+        project.write_bytes(b"offline test marker, no executable content")
+        parent=self.commit()
+        cfg=dict(shot="dunes",fps=24,engine="CYCLES",width=16,height=9,
+                 blend_sha256=p.digest(project.read_bytes()))
         r.atomic(base/"run.json",cfg)
         img=Image.new("RGB",(16,9),"#224466")
         frame=base/"dunes-0001.png"
@@ -312,9 +357,18 @@ class IsolatedHistory(TestCase):
         log=self.root/path
         log.parent.mkdir(parents=True)
         log.write_bytes(p.canonical(row)+b"\n")
+        (base/"frames.jsonl").write_bytes(log.read_bytes())
+        r.atomic(log.parent/"run.json",cfg)
         tip=self.commit()
-        q=request(goal="preview",frames=[1,1])
-        self.assertEqual(r.evidence(tip,[path],q,base)[0]["frames"],[1])
+        q=request(goal="preview",frames=[1,1],base=parent)
+        return base,frame,path,log,tip,q
+
+    def test_git_and_pixels(self):
+        base,frame,path,log,tip,q=self.render_fixture()
+        record=r.evidence(tip,[path],q,base)[0]
+        self.assertEqual(record["frames"],[1])
+        self.assertEqual(record["origin"]["ref"],q["base"])
+        self.assertEqual(record["settings"],"evidence/dunhuang/run.json")
         for loc in ("../fixture.jsonl","evidence/dunhuang/../../outside","/tmp/out","scripts/dunhuang-other"):
             with self.assertRaises(p.Refused):
                 r.evidence(tip,[loc],q,base)
@@ -326,6 +380,42 @@ class IsolatedHistory(TestCase):
         log.write_bytes(b"changed")
         with self.assertRaises(p.Refused):
             r.evidence(tip,[path],q,base)
+
+    def test_unpublished_run_and_altered_capture(self):
+        base,frame,path,log,tip,q=self.render_fixture()
+        capture=base/"frames.jsonl"
+        capture.write_bytes(log.read_bytes()*2)
+        with self.assertRaises(p.Refused):
+            r.evidence(tip,[path],q,base)
+        capture.write_bytes(p.canonical({**r.load(log),"seconds":0})+b"\n")
+        with self.assertRaises(p.Refused):
+            r.evidence(tip,[path],q,base)
+        capture.write_bytes(log.read_bytes())
+        r.atomic(base/"run.json",{**r.load(base/"run.json"),"samples":18})
+        with self.assertRaises(p.Refused):
+            r.evidence(tip,[path],q,base)
+
+    def test_archived_base_is_binding(self):
+        base,frame,path,log,tip,q=self.render_fixture()
+        new=b"different inert input"
+        (self.root/"showcase/dunhuang/projects/dunes.blend").write_bytes(new)
+        alternate={**r.load(base/"run.json"),"blend_sha256":p.digest(new)}
+        r.atomic(base/"run.json",alternate)
+        r.atomic(log.parent/"run.json",alternate)
+        changed=self.commit()
+        with self.assertRaises(p.Refused):
+            r.evidence(changed,[path],q,base)
+
+    def test_new_master_needs_matching_source(self):
+        base,frame,path,log,tip,q=self.render_fixture()
+        q["base"]=self.base
+        record=r.evidence(tip,[path],q,base)[0]
+        self.assertEqual(record["origin"]["ref"],tip)
+        src=self.root/"scenes/dunhuang/landscape/new.py"
+        src.parent.mkdir(parents=True)
+        src.write_text("# source changed")
+        with self.assertRaises(p.Refused):
+            r.evidence(self.commit(),[path],q,base)
 
 
 if __name__=="__main__":

@@ -12,6 +12,7 @@ import sys
 import tempfile
 import urllib.error
 import urllib.request
+from functools import lru_cache
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 
@@ -138,10 +139,10 @@ def blob_at(ref, path, limit=MAX_BYTES):
     return git('cat-file','blob',key)
 
 
-def revision(req):
+def revision(req, *, source_only=False):
     """Ignore queue/docs churn when deciding whether work is identical."""
     target = req['target']
-    if req['kind'] in ('render','review') or req['goal']=='reopen':
+    if not source_only and (req['kind'] in ('render','review') or req['goal']=='reopen'):
         archive='showcase/dunhuang/projects/'+target+'.blend'
         entries=list(tree(req['base'],archive))
         if entries:
@@ -159,6 +160,8 @@ def revision(req):
                   'scenes/dunhuang/earth.py','scenes/dunhuang/ornament/']
         if target in ('revel','dusk','pond','procession'):
             paths += ['scenes/dunhuang/revel/']
+        if target in ('revel','dusk','pond','procession','river'):
+            paths += ['scenes/dunhuang/flight/']
     elif target=='web':
         paths += ['web/dunhuang/','web/package-lock.json']
     elif target in ('film','making','delivery'):
@@ -166,6 +169,53 @@ def revision(req):
     else:
         paths += ['scenes/dunhuang/']
     return digest(git('ls-tree','-rz',req['base'],'--',*paths))
+
+
+@lru_cache(maxsize=128)
+def verified_here(resolver, commit, parent):
+    """Coalesce repeated checks in one call. The cache never crosses processes."""
+    return resolver(commit,parent)
+
+
+def provenance(tip,req,commit,raw,records):
+    """Bind the first GitHub decision to immutable request data and any published status."""
+    i=req['id']
+    parent=req['base']
+    token=revision(req)
+    identity=dict(request=req,commit=commit,sha256=digest(raw),revision=token,key=key(req,token))
+    path='coordination/status/'+i+'.json'
+    public=decode(blob_at(tip,path,2**22)) if list(tree(tip,path)) else None
+    local=records.get(i)
+    for prior in (public,local):
+        if prior is None:
+            continue
+        require(all(prior[k]==v for k,v in identity.items()) and prior['history'] and
+                prior['history'][-1]['state']==prior['state'], 'changed task identity or record')
+    if public and local:
+        n=len(public['history'])
+        require(public['authority']==local['authority'] and
+                local['history'][:n]==public['history'], 'unpublished authority or rollback')
+        if n==len(local['history']):
+            require(public==local,'status differs from published history')
+    # A cold checkout and a local-only status have no trusted GitHub decision.
+    # The private witness is written only after the coordinator was checked.
+    witness=CACHE/'verified'/(i+'.json')
+    bounds=dict(repo=REPO,ref=REF,owner=OWNER,commit=commit,parent=parent,
+                id=i,sha256=identity['sha256'])
+    if public and witness.is_file():
+        proof=public['authority']
+        require(load(witness)==dict(**bounds,authority=proof), 'GitHub witness changed')
+    else:
+        proof=verified_here(authenticate,commit,parent)
+    require(proof=='verified:'+OWNER or re.fullmatch(r'push:[0-9]+',proof),
+            'unrecognized GitHub witness')
+    require(all(row is None or row['authority']==proof for row in (public,local)),
+            'incorrect coordinator proof')
+    if not public or not witness.is_file():
+        atomic(witness,dict(**bounds,authority=proof))
+    if public and local is None:
+        records[i]=public
+    return proof,token
 
 
 def read_inbox(tip, records, now):
@@ -189,16 +239,11 @@ def read_inbox(tip, records, now):
         names = git('diff-tree','-r','--no-renames','--name-status','-z',parent,commit)
         require(names==b'A\0'+path.encode()+b'\0','task must be the only new file in its commit')
         req = parse(raw,i,parent)
-        old=records.get(i)
-        if old:
-            require(old['revision']==revision(req) and old['key']==key(req,old['revision'])
-                    and (old['authority']=='verified:'+OWNER or
-                         re.fullmatch(r'push:[0-9]+',old['authority'])), 'corrupt authority record')
-        proof=old['authority'] if old else authenticate(commit,parent)
-        incoming.append((req,commit,raw,proof))
+        proof,token=provenance(tip,req,commit,raw,records)
+        incoming.append((req,commit,raw,proof,token))
     require(set(records)<=set(found),'inbox deletion or rollback')
-    for req,commit,raw,proof in sorted(incoming,key=lambda v:v[0]['id']):
-        admit(records,req,commit,raw,proof,revision(req),now)
+    for req,commit,raw,proof,token in sorted(incoming,key=lambda v:v[0]['id']):
+        admit(records,req,commit,raw,proof,token,now)
     return found
 
 
@@ -235,7 +280,7 @@ def records_on_disk():
     for f in sorted((HERE/'status').glob("*.json")):
         i=task_id(f.stem)
         obj=load(f)
-        require(obj['request']['id']==i and obj['history'][-1]['state']==obj['state'],
+        require(obj['request']['id']==i and obj['history'] and obj['history'][-1]['state']==obj['state'],
                 'status mismatch')
         out[i]=obj
     return out
@@ -248,6 +293,22 @@ def confirm_publication(tip, i):
             'publish and verify the prior state before work')
 
 
+def render_origin(tip,req,config):
+    """Read the approved scene bytes. A newly built master needs the same source tree."""
+    target=req['target']
+    archive='showcase/dunhuang/projects/'+target+'.blend'
+    ref=req['base']
+    require(git('merge-base',ref,tip).decode().strip()==ref, 'unrelated render input')
+    if not list(tree(ref,archive)):
+        original=revision(req,source_only=True)
+        require(original==revision(dict(req,base=tip),source_only=True),
+                'new master has different source inputs')
+        ref=tip
+    data=blob_at(ref,archive,100*1024*1024)
+    require(data and digest(data)==config['blend_sha256'], 'render from a different project')
+    return dict(path=archive,ref=ref,blob=next(tree(ref,archive))[3],sha256=config['blend_sha256'])
+
+
 def evidence(tip, rels, req, frames_dir):
     """Pin each real proof to its committed blob. Frame sequences stay on Cloud."""
     require(0<len(rels)<=16, 'evidence required')
@@ -255,7 +316,7 @@ def evidence(tip, rels, req, frames_dir):
     for rel in rels:
         p=PurePosixPath(rel)
         require(p.as_posix()==rel and not p.is_absolute() and '..' not in p.parts and
-                (rel.startswith(PROOF_ROOTS) or rel=='scripts/dunhuang.py')
+                (rel.startswith(PROOF_ROOTS) or re.fullmatch(r'scripts/dunhuang(?:_[a-z0-9_]+)?\.py',rel))
                 and not re.search(r'[\x00-\x1f\\]',rel), 'invalid proof')
         file=ROOT/rel
         require(file.resolve()==file and file.is_file() and file.stat().st_size>0,
@@ -275,19 +336,32 @@ def evidence(tip, rels, req, frames_dir):
             require(base.resolve()==base and base.is_relative_to(ROOT/'build/dunhuang')
                     and base.is_dir(), 'frame directory')
             config = load(base/'run.json')
+            config_path=p.with_name('run.json').as_posix()
+            require(decode(blob_at(tip,config_path,2**22))==config,
+                    'unpublished or different run settings')
             width=config['width']
             require(config['shot']==req['target'] and config['engine']=='CYCLES' and config['fps']==24
                     and SHA256.fullmatch(config.get('blend_sha256') or '')
-                    and config['height']==width*9//16 and width%16==0
+                    and type(width) is int and config['height']==width*9//16 and width%16==0
                     and ((req['goal']=='preview' and 0<width<=1920)
                          or (req['goal']=='uhd' and width==3840)
                          or (req['goal'] in ('still','sequence') and width==1920)), 'wrong render')
-            require(file.stat().st_size<=2**22,'oversize frame record')
+            origin=render_origin(tip,req,config)
+            original=base/'frames.jsonl'
+            require(original.resolve()==original and original.is_file()
+                    and 0<original.stat().st_size<=2**22 and file.stat().st_size<=2**22,
+                    'missing or oversize frame record')
+            receipts={}
+            for saved in original.read_bytes().splitlines():
+                capture=decode(saved)
+                n=capture['frame']
+                require(type(n) is int and n not in receipts, 'duplicate capture')
+                receipts[n]=capture
             frames=[]
             for line in file.read_bytes().splitlines():
                 row=decode(line)
                 f=row['frame']
-                require(type(f) is int and f not in frames and
+                require(type(f) is int and f not in frames and receipts.get(f)==row and
                         row['file']==f"{req['target']}-{f:04d}.png", 'invalid frame record')
                 image=base/row['file']
                 require(image.resolve()==image and image.is_file() and
@@ -298,7 +372,7 @@ def evidence(tip, rels, req, frames_dir):
                 frames.append(f)
             require(frames,'no verified frames')
             record.update(frames=frames,width=width,blend=config['blend_sha256'],
-                          run=digest(canonical(config)))
+                          run=digest(canonical(config)),origin=origin,settings=config_path)
         proofs.append(record)
     return proofs
 

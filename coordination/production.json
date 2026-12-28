@@ -40,18 +40,6 @@
       "record": "docs/dunhuang/AGENT_TASKS.md"
     },
     {
-      "id": "M1-L",
-      "owner": "A1",
-      "targets": [
-        "river"
-      ],
-      "kinds": [
-        "model"
-      ],
-      "scope": "mountain passage, river, deer and camera",
-      "record": "docs/dunhuang/AGENT_TASKS.md"
-    },
-    {
       "id": "M1-D",
       "owner": "A4",
       "targets": [
@@ -78,6 +66,22 @@
     }
   ],
   "completed": [
+    {
+      "id": "M1-L",
+      "owner": "A1",
+      "targets": [
+        "river"
+      ],
+      "kinds": [
+        "model"
+      ],
+      "scope": "mountain passage, river, deer and camera",
+      "record": "docs/dunhuang/RIVER.md",
+      "state": "verified",
+      "projects": {
+        "river": "showcase/dunhuang/projects/river.blend"
+      }
+    },
     {
       "id": "D3-S",
       "owner": "A1+A2",

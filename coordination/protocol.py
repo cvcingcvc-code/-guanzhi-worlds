@@ -133,19 +133,21 @@ def equivalent(a, b):
     return a['key']==b['key']
 
 
+def _same_target_conflict(first, second):
+    return first==second or 'model' in (first,second)
+
+
 def conflicts(a, b):
     """Same effort already in progress, or an overlapping frame range."""
     p, q = a['request'], b['request']
     if p['target']!=q['target']:
         return False
-    if 'model' in (p['kind'],q['kind']):
-        return True
     if p['kind']==q['kind']=='render':
         if p['goal']!=q['goal']:
             return True
         x,y=p['frames'],q['frames']
         return x[0]<=y[1] and y[0]<=x[1]
-    return p['kind']==q['kind']
+    return _same_target_conflict(p['kind'],q['kind'])
 
 
 def event(record, phase, now, **details):
@@ -153,20 +155,42 @@ def event(record, phase, now, **details):
     record['history'].append(dict(at=now, state=phase, attempt=record['attempt'], **details))
 
 
+def _waiting_on(records, req):
+    return next((dep for dep in req['depends_on']
+                 if original(records,dep).get('state')!='done'), None)
+
+
+def _mark_duplicate(records, r, now):
+    """A later request must clear its own dependencies before referring to earlier work."""
+    req = r['request']
+    if _waiting_on(records,req):
+        return False
+    for j, other in sorted(records.items()):
+        if j==req['id'] or other['state']=='duplicate' or not equivalent(r,other):
+            continue
+        # Simultaneously released requests follow the first id. On replay a
+        # higher id may already own the work, but it must not be waiting on us.
+        if j>req['id'] and other['state']=='queued' and (
+                req['id'] in records or _waiting_on(records,other['request'])):
+            continue
+        r['duplicate_of'] = j
+        event(r,'duplicate',now,original=j)
+        return True
+    return False
+
+
 def admit(records, req, commit, raw, proof, revision, now):
     i = req['id']
     if i in records:
         old=records[i]
         require(old['commit']==commit and old['sha256']==digest(raw) and old['request']==req, "id reused")
+        # A restart may see the completed dependency before the deferred receipt.
+        if old['state']=='queued' and req['depends_on']:
+            _mark_duplicate(records,old,now)
         return False
     r = dict(request=req, commit=commit, sha256=digest(raw), authority=proof, revision=revision,
              key=key(req, revision), attempt=0, history=[], completed=[], worker=None)
-    duplicate = next((j for j in sorted(records) if equivalent(r,records[j])
-                      and records[j]['state']!='duplicate'), None)
-    if duplicate:
-        r['duplicate_of'] = duplicate
-        event(r,'duplicate',now,original=duplicate)
-    else:
+    if not _mark_duplicate(records,r,now):
         event(r,'queued',now)
     records[i] = r
     return True
@@ -182,15 +206,14 @@ def hold(records, i, active):
     p = r['request']
     if r['state'] not in ('queued','retry'):
         return r['state']
-    for dep in p['depends_on']:
-        if original(records,dep).get('state')!='done':
-            return 'dependency:'+dep
+    dep = _waiting_on(records,p)
+    if dep:
+        return 'dependency:'+dep
     for item in active:
         if p['kind']=='render' and 'render' in item['kinds']:
             return 'renderer:'+item['id']
-        if p['kind']=='render' and p['target'] in item['targets'] and 'model' in item['kinds']:
-            return 'production:'+item['id']
-        if p['target'] in item['targets'] and p['kind'] in item['kinds']:
+        if p['target'] in item['targets'] and any(
+                _same_target_conflict(p['kind'],kind) for kind in item['kinds']):
             return 'production:'+item['id']
     for j, other in records.items():
         if j==i or other['state']=='duplicate':
@@ -274,4 +297,9 @@ def transition(records, i, action, now, *, active=(), reason=None, evidence=None
     else:
         raise Refused("unknown transition")
     records[i] = r
+    if action=='finish':
+        # Dependencies always have smaller ids. Resolve a whole chain in one pass.
+        for j, other in sorted(records.items()):
+            if j>i and other['state']=='queued' and other['request']['depends_on']:
+                _mark_duplicate(records,other,now)
     return r
