@@ -188,6 +188,37 @@ def capital(a, t, x, head=True):
         if a.lod:
             mesh.block(p(0,end+.077,h+.061),(.166*s,.03*s,.108*s),m['cinnabar'])
             mesh.rod(p(0,end+.08,h+.059),p(0,end+.095,h+.059),.05*s,m['gold'],8)
+            if a.lod>1:
+                for side in (-1,1):
+                    center = p(side*(span-.147),f-.1,h+.091)+OUT*.207*s
+                    mesh.rod(center,center+OUT*.007*s,.062*s,m['jade'],12)
+                    florets(mesh,center+OUT*.008*s,RIGHT,OUT,.055*s,m['cream'],6)
+
+
+def honeysuckle(mesh, c, sign, span, s, m):
+    """Paired vines, narrowing stems and split leaf ends in a recessed frieze."""
+    def pt(t, z=0., d=0.):
+        return c+RIGHT*(sign*(.155*s+t*span))+s*(UP*(.056*sin(3*pi*t)+z)+OUT*d)
+    mesh.tube([pt(i/64) for i in range(65)],
+              [s*(.004+.007*(1-i/64)) for i in range(65)],m['gold'],6)
+    for j in range(7):
+        f = .115+.127*j
+        side = (-1. if sin(3*pi*f)>0 else 1.)
+        for turn in (-1.,1.):
+            axis = [pt(f+turn*(.014+.06*u),side*(.104*u),.006)
+                    for u in (0.,.17,.36,.56,.79,.91,1.)]
+            widths = (.002,.009,.018,.024,.015,.006,.0008)
+            leaf = []
+            for a,w in zip(axis,widths):
+                edge = (RIGHT*sign*(-turn*.36)+UP*side)*s*w
+                leaf.append([a-edge,a+OUT*.01*s,a+edge])
+            mesh.strip(leaf,m['jade' if turn<0 else 'cream'])
+        if j%2==0:
+            p = pt(f,side*.057,.023)
+            mesh.rod(p,p+OUT*.006,.034*s,m['cinnabar'],10)
+    end = pt(.966,0,.008)
+    mesh.rod(end,end+OUT*.006,.078*s,m['jade'],18)
+    florets(mesh,end+OUT*.007,RIGHT,OUT,.068*s,m['gold'])
 
 
 def lintel(a, t, x, at, rear=False):
@@ -218,12 +249,7 @@ def lintel(a, t, x, at, rear=False):
         florets(mesh,p+OUT*.047,RIGHT,OUT,.114*s,m['gold'])
     if a.lod>=2:
         for sign in (-1,1):
-            pts = []
-            for i in range(35):
-                u = i/34
-                pts.append((x+sign*(.16+(w*.34-.18)*u),at-.189*s,
-                            z+s*(-1.359+.063*sin(u*pi*3))))
-            mesh.tube(pts,[s*(.008+.007*sin(i/34*pi)) for i in range(35)],m['gold'],6)
+            honeysuckle(mesh,V((x,at-.197*s,z-1.36*s)),sign,w*.405-.18*s,s,m)
 
 
 def balcony(a, t, x):
@@ -250,6 +276,21 @@ def timber(a, t=STUDY, level=0, *, independent=False):
     if independent:
         for i, (dz, dx, dy, thick) in enumerate(((.073,.7,1.1,.146),(.262,.565,.965,.234),(.44,.672,1.07,.12))):
             p.block((0,back*.5,dz),(2*(w+dx),back+2*dy,thick),m['base' if i==1 else 'plinth'])
+        # Connect the taller rear line into the inclined soffit above the transom.
+        screen_top = t.eave-1.19*s
+        frieze = t.eave+.03
+        a.layers[2].block((0,back+.083,(screen_top+frieze)/2),
+                          (2*w,.118,frieze-screen_top),m['door'])
+        for i in range(-7,8):
+            a.layers[2].block((i*w/8,back,(screen_top+frieze)/2),
+                              (.058,.105,frieze-screen_top),m['pine'])
+        for x in (-w,0,w):
+            a.layers[3].block((x,back,t.eave+1.04),(.206,.236,1.174),m['red'])
+            a.layers[3].tube([(x,back,t.eave+.71),(x,back-.86,t.eave+1.03)],
+                             .113,m['pine'],8)
+            a.layers[3].tube([(x,y+.01,t.eave-.77),(x,back,t.eave+.66)],
+                             .108,m['dark'],8)
+        a.layers[5].block((0,back,t.eave+1.364),(2*w+1.35,.223,.223),m['pine'])
     else:
         p.block((0,(back+y)/2,z-.11*s),(2*w+.55,back-y+1.12,.22*s),m['red' if level else 'base'])
     for x in t.axes:

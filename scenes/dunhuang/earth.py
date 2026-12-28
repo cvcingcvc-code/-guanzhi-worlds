@@ -58,8 +58,8 @@ def grains(label, key, kind='mud', *, rough=.74, metal=0., detail=1):
     tex = place(tree,'TexCoord',-1280,210)
     # Raw object coordinates retain physical frequencies when a piece moves.
     axis, rate, bump, var = {
-        'wood': ((.34, 4.2, 7.8), 2.45, .003, .55),
-        'post': ((6.7, 5.7, .35), 2.85, .0037, .46),
+        'wood': ((.53, 4.2, 7.8), 2.65, .005, .71),
+        'post': ((6.7, 5.7, .53), 2.85, .0047, .63),
         'metal': ((1, 1, 1), 12.8, .00048, .42),
         'tile': ((2.6, .63, 3.), 5., .0025, .37),
         'mud': ((1, 1., 1.4), .98, .006, .36),
@@ -77,6 +77,15 @@ def grains(label, key, kind='mud', *, rough=.74, metal=0., detail=1):
     if kind=='metal':
         worn = linear('357568')
     steps = [(.24, tint(rgb,1-var)), (.51, rgb), (.68, tint(rgb,1+var)), (.78, worn)]
+    if kind in ('wood','post'):
+        steps = [(.31,tint(rgb,.35)),(.47,tint(rgb,.82)),(.573,tint(rgb,1.31)),
+                 (.63,tint(rgb,.74)),(.653,linear('684a37')),(.72,linear('c59661'))]
+    elif kind=='metal':
+        steps=[(.32,tint(rgb,.35)),(.466,rgb),(.573,tint(rgb,1.13)),
+               (.641,linear('59412b')),(.682,worn)]
+    elif kind=='rock':
+        steps=[(.30,tint(rgb,.33)),(.471,tint(rgb,.86)),(.572,tint(rgb,1.19)),
+               (.619,linear('ad835a')),(.67,linear('dec494'))]
     ramp = curve(tree, val, steps, -516,224, '本色 · 落髹')
     tree.links.new(ramp,main.inputs['Base Color'])
     gloss = place(tree,'MapRange',-453,-13, '磨蚀处散光')
@@ -101,16 +110,16 @@ def grains(label, key, kind='mud', *, rough=.74, metal=0., detail=1):
 
 def palette(detail=1, clay=False):
     stems = {
-        'red': ('枣木 · 燕脂','973b25','wood', .53),
-        'post': ('檐柱 · 赭朱','a4492c','post', .49),
-        'cinnabar': ('飞头 · 朱砂','c2512d','wood', .49),
+        'red': ('枣木 · 燕脂','85392b','wood', .65),
+        'post': ('檐柱 · 赭朱','924630','post', .58),
+        'cinnabar': ('飞头 · 朱砂','b15131','wood', .57),
         'dark': ('旧木 · 深栗','4b221b','wood', .66),
         'door': ('门扇 · 栗壳','743421','post', .55),
         'pine': ('杉木 · 椽','77412a','wood', .69),
         'indigo': ('石青 · 黛','224247','wood', .6),
-        'jade': ('青绿 · 灰绿','42736b','wood', .64),
+        'jade': ('青绿 · 灰绿','488577','wood', .64),
         'gold': ('鎏金 · 旧','d39a4f','metal', .38,.67),
-        'copper': ('风铎 · 熟铜','aa6630','metal', .33,.81),
+        'copper': ('风铎 · 熟铜','a86b43','metal', .41,.74),
         'ceramic': ('灰陶 · 当','82786a','tile', .73),
         'tile': ('筒瓦 · 柴灰','685f56','tile', .67),
         'pan': ('板瓦 · 灰青','4d4f50','tile', .74),
@@ -119,7 +128,7 @@ def palette(detail=1, clay=False):
         'plinth': ('砂石 · 台基','b99977','mud', .79),
         'base': ('青灰石 · 柱础','827669','mud', .74),
         'back': ('洞影 · 深褐','392824','mud', .96),
-        'bed': ('含砾 · 崖','bf8e56','rock', .86),
+        'bed': ('含砾 · 崖','aa855e','rock', .86),
         'paving': ('尘沙 · 院','c5a172','ground', .89),
         'cloth': ('穗 · 丹黄','d18032','silk', .61),
         'silk': ('行者 · 石青','255258','silk', .72)
@@ -132,8 +141,21 @@ def palette(detail=1, clay=False):
 
 
 def studio(sc, g, target=(0.,0.,2.85)):
-    sky(sc, (.73, .81, 1.), .48)
+    world = sky(sc, (.73, .81, 1.), .48)
+    nt = world.node_tree
+    backdrop = nt.nodes.new('ShaderNodeBackground')
+    backdrop.inputs[0].default_value = (*linear('26535a'),1)
+    camera = nt.nodes.new('ShaderNodeLightPath')
+    mix = nt.nodes.new('ShaderNodeMixShader')
+    nt.links.new(camera.outputs['Is Camera Ray'],mix.inputs[0])
+    nt.links.new(nt.nodes['Background'].outputs[0],mix.inputs[1])
+    nt.links.new(backdrop.outputs[0],mix.inputs[2])
+    nt.links.new(mix.outputs[0],nt.nodes['World Output'].inputs[0])
+    camera.location=(-415,330)
+    backdrop.location=(-422,-216)
+    mix.location=(48,83)
+    nt.nodes['World Output'].location=(340,83)
     sun(g,(-5,-5,4.3), 3.75, 6., (1.,.785,.56))
-    lamp(g,'篷光 · 正面',(4.3,-4.68,5.99), (1.,.76,.54), 710, 5., target)
-    lamp(g,'冷边 · 西面',(-2.95,3.23,5.8), (.62,.81,1.), 460, 4., target)
+    lamp(g,'篷光 · 正面',(4.3,-9.68,8.99), (1.,.82,.67), 925, 8., target)
+    lamp(g,'冷边 · 西面',(-4.95,6.23,6.8), (.62,.81,1.), 630, 5., target)
     lamp(g,'地面 · 返光',(-.17,-3.,1.1), (1.,.73,.46), 180, 4.4, (0,0,5))

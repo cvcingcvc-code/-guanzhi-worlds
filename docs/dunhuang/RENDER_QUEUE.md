@@ -52,3 +52,9 @@ python scripts/dunhuang.py dunes build/dunhuang/dailies/S06-balanced --blend sho
 ```
 
 原始 S06 与随卷保存的工程相同。只在确认无活动进程后使用该行续跑。
+
+### D07
+
+相同 800 × 450、5 样、2 反弹、1 帧。D06 的近远相机保持，孤件 36 mm。将上面的目录改成 D07 并用 1 线程，系统低优先级让位正式出片。bay-near 212.766 秒、832.8 MiB，joinery 54.878 秒、828.2 MiB，bay 136.613 秒、841.9 MiB。与多项云端工作交错，墙钟不能直接推算独占耗时。三张均已看。[原图、相机和回执](../../evidence/dunhuang/D07/)。
+
+[日沙先导 11 帧](../../evidence/dunhuang/production/S06/pilot.jsonl)与[第 108 帧原图](../../evidence/dunhuang/production/S06/dunes-0108.png)已单独提取，影片仍沿用同一批原始帧。
