@@ -11,3 +11,7 @@
 ## 首次真实任务的核对点
 
 只从活跃轮次收到任务。按号检查唯一父提交与来源证据，再检查正在制作的镜头和已有结果。逐次推送、回读 claimed 与 running，完成后以原始作品证据回传结果，核对本地协调者能否读到同一条记录。记录在本文件，禁止把离线用例记作本地 Orca 实测。
+
+## 本卷真实证据链
+
+08:01 UTC。固定远端提交 `f5f29624479d468ef5125f50ed3b6c23ff9ca768` 后，以 relay 的 evidence 路径读取 [S06 真实先导回执](../evidence/dunhuang/production/S06/pilot.jsonl)，核对远端 Git blob、本地摘要、原工程记录、拍摄设置及 11 张原始 1920 × 1080 PNG 的文件与解码 RGB。全部通过，见[结果](verification/S06-proof.json)。该操作未创建任务或改变队列。S06 工程另经 [GitHub 字节回读](../evidence/dunhuang/projects/remote.jsonl)。没有以已拍产物冒充本地协调者下发。

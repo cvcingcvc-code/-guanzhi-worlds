@@ -1,0 +1,1695 @@
+[
+  {
+    "name": "敦煌 · oasis",
+    "shot": "oasis",
+    "objects": 12,
+    "camera": "DH_oasis",
+    "lens": 31.200000762939453,
+    "frames": [
+      1,
+      216
+    ],
+    "fps": 24,
+    "engine": "CYCLES",
+    "materials": 4,
+    "actions": 3,
+    "meshes": 10,
+    "vertices": 453477,
+    "textures": 1,
+    "armatures": 0,
+    "source": "cc00fd4db7d10a6a3fe9d764c3f6a5a1e1bfbc95c89fd35ea64bf22da4ff27b2",
+    "width": 480,
+    "samples": 3,
+    "preview": 1,
+    "threads": 1,
+    "bounces": 2,
+    "seed": 407,
+    "exposure": 0.0,
+    "version": "O01",
+    "workdir": "build/dunhuang/landscape/O01",
+    "base_commit": "7054f24",
+    "command": "python build/dunhuang/landscape/trial.py O01 oasis 1,216,108 480 3 1",
+    "samples_read": [
+      {
+        "frame": 1,
+        "file": "oasis-0001.png",
+        "sha256": "0addbad24ce60bb05f2cfa4bfcd5d3e2cf92d8c5750b58b66d1cbc2f6e058d29",
+        "rgb": "0ec720793c49f6acc2b311752b635a86218a05e9b172545b559954fe9760c79b",
+        "seconds": 10.264,
+        "peak_mib": 725.5,
+        "camera": "DH_oasis",
+        "eye": [
+          46.0,
+          -176.0,
+          109.0
+        ],
+        "euler": [
+          0.9974872469902039,
+          6.984330447323828e-09,
+          0.2990844249725342
+        ],
+        "focus": 194.316162109375,
+        "lens": 31.200000762939453,
+        "evidence": "O01-oasis-0001.png"
+      },
+      {
+        "frame": 216,
+        "file": "oasis-0216.png",
+        "sha256": "c5dcbf9efe91c7f8fe4865d9504ab171fcfb1aa7b30fe13bc2227e4474d5ba62",
+        "rgb": "f2d27762f0e8bc5d0f930b71775f133a95ddc1b97544f82ed47752ecd252cd4f",
+        "seconds": 10.297,
+        "peak_mib": 736.5,
+        "camera": "DH_oasis",
+        "eye": [
+          21.0,
+          -95.80999755859375,
+          17.899999618530273
+        ],
+        "euler": [
+          1.4659430980682373,
+          -1.3464180881328502e-08,
+          0.18330998718738556
+        ],
+        "focus": 82.74311065673828,
+        "lens": 31.200000762939453
+      },
+      {
+        "frame": 108,
+        "file": "oasis-0108.png",
+        "sha256": "ad27d28ab8e1d3861b393f4814f1165fabd7b3bea3ad4070915f059c32bb6a53",
+        "rgb": "8f3f12e14623e5083b228d7892687637065e47ed36c478963f760dc1f87a4ac9",
+        "seconds": 11.276,
+        "peak_mib": 764.2,
+        "camera": "DH_oasis",
+        "eye": [
+          39.695709228515625,
+          -136.1483612060547,
+          63.72647476196289
+        ],
+        "euler": [
+          1.139449119567871,
+          -1.5853153456646396e-08,
+          0.30811062455177307
+        ],
+        "focus": 137.10658264160156,
+        "lens": 31.200000762939453
+      }
+    ]
+  },
+  {
+    "name": "敦煌 · oasis",
+    "shot": "oasis",
+    "objects": 29,
+    "camera": "DH_oasis",
+    "lens": 31.200000762939453,
+    "frames": [
+      1,
+      216
+    ],
+    "fps": 24,
+    "engine": "CYCLES",
+    "materials": 19,
+    "actions": 3,
+    "meshes": 27,
+    "vertices": 560560,
+    "textures": 1,
+    "armatures": 0,
+    "source": "0e25e8e8872d672bcd6d3aeb8efd01791100d501bb559509979e9235296b9790",
+    "width": 480,
+    "samples": 3,
+    "preview": 1,
+    "threads": 1,
+    "bounces": 2,
+    "seed": 407,
+    "exposure": 0.0,
+    "version": "O02",
+    "workdir": "build/dunhuang/landscape/O02",
+    "base_commit": "7054f24",
+    "command": "python build/dunhuang/landscape/trial.py O02 oasis 1,216,108 480 3 1",
+    "samples_read": [
+      {
+        "frame": 1,
+        "file": "oasis-0001.png",
+        "sha256": "c419c0d09d4c3e68abc9ebc9a0d23f213df97ef2ace2d94ed09d96708ba7841a",
+        "rgb": "286db31fc52f8e2260c0370ebfabe7758942e645b28f29136fc606670ba8bf33",
+        "seconds": 9.105,
+        "peak_mib": 774.7,
+        "camera": "DH_oasis",
+        "eye": [
+          46.0,
+          -176.0,
+          109.0
+        ],
+        "euler": [
+          0.9974872469902039,
+          6.984330447323828e-09,
+          0.2990844249725342
+        ],
+        "focus": 194.316162109375,
+        "lens": 31.200000762939453
+      },
+      {
+        "frame": 216,
+        "file": "oasis-0216.png",
+        "sha256": "b411184ab02b0593f8f783aa7690a57ffa7c8faaa11a9497a7a186dbf8bf9213",
+        "rgb": "56ae5304ae3530b59297f010ad349ba8d5ab505d9f52ef7e7322fd9f4ad66b48",
+        "seconds": 13.798,
+        "peak_mib": 786.0,
+        "camera": "DH_oasis",
+        "eye": [
+          21.0,
+          -95.80999755859375,
+          17.899999618530273
+        ],
+        "euler": [
+          1.4659430980682373,
+          -1.3464180881328502e-08,
+          0.18330998718738556
+        ],
+        "focus": 82.74311065673828,
+        "lens": 31.200000762939453,
+        "evidence": "O02-oasis-0216.png"
+      },
+      {
+        "frame": 108,
+        "file": "oasis-0108.png",
+        "sha256": "ed5de74ee288c2c089a5adffd573c5b1a3fe837d6a4dfdebf9900ea839531909",
+        "rgb": "3db461075cec4dff6ef9ecfb475ee984ee8699cdc728aea1f5f0fd493cb5e090",
+        "seconds": 16.502,
+        "peak_mib": 787.1,
+        "camera": "DH_oasis",
+        "eye": [
+          39.695709228515625,
+          -136.1483612060547,
+          63.72647476196289
+        ],
+        "euler": [
+          1.139449119567871,
+          -1.5853153456646396e-08,
+          0.30811062455177307
+        ],
+        "focus": 137.10658264160156,
+        "lens": 31.200000762939453
+      }
+    ]
+  },
+  {
+    "name": "敦煌 · oasis",
+    "shot": "oasis",
+    "objects": 34,
+    "camera": "DH_oasis",
+    "lens": 31.200000762939453,
+    "frames": [
+      1,
+      216
+    ],
+    "fps": 24,
+    "engine": "CYCLES",
+    "materials": 19,
+    "actions": 3,
+    "meshes": 31,
+    "vertices": 576161,
+    "textures": 1,
+    "armatures": 0,
+    "source": "0883e87ff5cd0d288ca9b526d998a9e9cf2d52b2e3044d313ed9db79f6ca0c9a",
+    "width": 480,
+    "samples": 3,
+    "preview": 1,
+    "threads": 1,
+    "bounces": 2,
+    "seed": 407,
+    "exposure": 0.0,
+    "version": "O03",
+    "workdir": "build/dunhuang/landscape/O03",
+    "base_commit": "7054f24",
+    "command": "python build/dunhuang/landscape/trial.py O03 oasis 216,1,108 480 3 1",
+    "samples_read": [
+      {
+        "frame": 216,
+        "file": "oasis-0216.png",
+        "sha256": "e1f56ff255f4481c73206e65dbea0135f464db6a07c219685ac3e88965e0fac4",
+        "rgb": "765a05094e3cc2cc17fe6401f86db8d894f0793fcc90b5ecb028f6fccb5afe4e",
+        "seconds": 9.157,
+        "peak_mib": 776.7,
+        "camera": "DH_oasis",
+        "eye": [
+          34.599998474121094,
+          -79.4000015258789,
+          8.460000038146973
+        ],
+        "euler": [
+          1.550625205039978,
+          -2.691674083621365e-08,
+          0.5166767835617065
+        ],
+        "focus": 75.36045837402344,
+        "lens": 31.200000762939453,
+        "evidence": "O03-oasis-0216.png"
+      },
+      {
+        "frame": 1,
+        "file": "oasis-0001.png",
+        "sha256": "4d39fa02c47e340a1104391ea13ee3b77cea9ece4deb8bc12335e143d61ef9ac",
+        "rgb": "65418dc5624172a67335f09eefdb9b09e1335900c8c249fec6896743603823dd",
+        "seconds": 10.597,
+        "peak_mib": 787.6,
+        "camera": "DH_oasis",
+        "eye": [
+          44.0,
+          -181.0,
+          106.0
+        ],
+        "euler": [
+          1.0219980478286743,
+          -2.3971860940719125e-08,
+          0.2788737416267395
+        ],
+        "focus": 196.29562377929688,
+        "lens": 31.200000762939453
+      },
+      {
+        "frame": 108,
+        "file": "oasis-0108.png",
+        "sha256": "7145778d64b9453eee09d17149a9fce00044b545b94bba692b12c38c6ee1e6fe",
+        "rgb": "7d0436908f14b35e4d4830de5143635547d09dd4a4936e744f62321e508cb6bd",
+        "seconds": 15.676,
+        "peak_mib": 789.8,
+        "camera": "DH_oasis",
+        "eye": [
+          45.45087814331055,
+          -130.53550720214844,
+          57.55210494995117
+        ],
+        "euler": [
+          1.1694530248641968,
+          9.598101868846243e-09,
+          0.3984481990337372
+        ],
+        "focus": 133.8600311279297,
+        "lens": 31.200000762939453
+      }
+    ]
+  },
+  {
+    "name": "敦煌 · oasis",
+    "shot": "oasis",
+    "objects": 743,
+    "camera": "DH_oasis",
+    "lens": 31.200000762939453,
+    "frames": [
+      1,
+      216
+    ],
+    "fps": 24,
+    "engine": "CYCLES",
+    "materials": 29,
+    "actions": 14,
+    "meshes": 42,
+    "vertices": 727480,
+    "textures": 1,
+    "armatures": 0,
+    "source": "1c00e0b938cfc94b82957725c1d092c865c0c3ae62bf7d199b5727090d63254e",
+    "width": 480,
+    "samples": 3,
+    "preview": 1,
+    "threads": 1,
+    "bounces": 2,
+    "seed": 407,
+    "exposure": 0.0,
+    "version": "O04",
+    "workdir": "build/dunhuang/landscape/O04",
+    "base_commit": "7054f24",
+    "command": "python build/dunhuang/landscape/trial.py O04 oasis 216,1,108 480 3 1",
+    "samples_read": [
+      {
+        "frame": 216,
+        "file": "oasis-0216.png",
+        "sha256": "d861e6a30d04f95a83c173ab4a4f0ddfeb2d28f9a47c4c3aa2e561ee7ecc7fb0",
+        "rgb": "8ab0d590d8087479b309fd55bdfb3f2b277041eab8f4f013b89173367c96b3ed",
+        "seconds": 26.078,
+        "peak_mib": 1382.5,
+        "camera": "DH_oasis",
+        "eye": [
+          34.599998474121094,
+          -79.4000015258789,
+          8.460000038146973
+        ],
+        "euler": [
+          1.550625205039978,
+          -2.691674083621365e-08,
+          0.5166767835617065
+        ],
+        "focus": 75.36045837402344,
+        "lens": 31.200000762939453,
+        "evidence": "O04-oasis-0216.png"
+      },
+      {
+        "frame": 1,
+        "file": "oasis-0001.png",
+        "sha256": "73a2b20ed54f2c1def2736f38f30109d358cd32621034cfcfff8ca7927b95588",
+        "rgb": "5d55bc5743d8d031cd08f6b2ea1db2e9281f401214bc3fc5e437183dd1dc09bb",
+        "seconds": 21.395,
+        "peak_mib": 1463.3,
+        "camera": "DH_oasis",
+        "eye": [
+          44.0,
+          -181.0,
+          106.0
+        ],
+        "euler": [
+          1.0219980478286743,
+          -2.3971860940719125e-08,
+          0.2788737416267395
+        ],
+        "focus": 196.29562377929688,
+        "lens": 31.200000762939453
+      },
+      {
+        "frame": 108,
+        "file": "oasis-0108.png",
+        "sha256": "bb31ae3a275f6fbacdec815996ea697486ac3cf0899b934fb552c4ed4790c2cf",
+        "rgb": "41b544c320c9904642c43efafa4b7fbc43dffffd9e30659d7ca0792a0afffdd3",
+        "seconds": 18.715,
+        "peak_mib": 1472.0,
+        "camera": "DH_oasis",
+        "eye": [
+          45.45087814331055,
+          -130.53550720214844,
+          57.55210494995117
+        ],
+        "euler": [
+          1.1694530248641968,
+          9.598101868846243e-09,
+          0.3984481990337372
+        ],
+        "focus": 133.8600311279297,
+        "lens": 31.200000762939453
+      }
+    ]
+  },
+  {
+    "name": "敦煌 · oasis",
+    "shot": "oasis",
+    "objects": 1603,
+    "camera": "DH_oasis",
+    "lens": 31.200000762939453,
+    "frames": [
+      1,
+      216
+    ],
+    "fps": 24,
+    "engine": "CYCLES",
+    "materials": 29,
+    "actions": 14,
+    "meshes": 42,
+    "vertices": 727480,
+    "textures": 1,
+    "armatures": 0,
+    "source": "b24d8063e837162b7d69ec208c6b7143ea4bb6cf4fbb5b3d8dfd33b0e19f82f4",
+    "width": 480,
+    "samples": 3,
+    "preview": 1,
+    "threads": 1,
+    "bounces": 2,
+    "seed": 407,
+    "exposure": 0.0,
+    "version": "O05",
+    "workdir": "build/dunhuang/landscape/O05",
+    "base_commit": "33d9f5f",
+    "command": "python build/dunhuang/landscape/trial.py O05 oasis 216,1,108 480 3 1",
+    "samples_read": [
+      {
+        "frame": 216,
+        "file": "oasis-0216.png",
+        "sha256": "8e5d1df7d2aca06cf0c1f4a7c4333bb358e93207c15fd73b1161f026278e46da",
+        "rgb": "3c3eee4bfc7510b8a0c2d543a0bcd711c09b84c301f97d481ea202b8d0d4be7b",
+        "seconds": 25.118,
+        "peak_mib": 910.6,
+        "camera": "DH_oasis",
+        "eye": [
+          34.599998474121094,
+          -79.4000015258789,
+          8.460000038146973
+        ],
+        "euler": [
+          1.550625205039978,
+          -2.691674083621365e-08,
+          0.5166767835617065
+        ],
+        "focus": 75.36045837402344,
+        "lens": 31.200000762939453
+      },
+      {
+        "frame": 1,
+        "file": "oasis-0001.png",
+        "sha256": "858bc49f0e88654aa0fd57f2081e328387d002232ff8b882b3f9d06656d19330",
+        "rgb": "e8d56f5281bba975ecdfec0b97b84f360091bdf745822e30b7a851399adf48f0",
+        "seconds": 20.431,
+        "peak_mib": 927.5,
+        "camera": "DH_oasis",
+        "eye": [
+          44.0,
+          -181.0,
+          106.0
+        ],
+        "euler": [
+          1.0219980478286743,
+          -2.3971860940719125e-08,
+          0.2788737416267395
+        ],
+        "focus": 196.29562377929688,
+        "lens": 31.200000762939453,
+        "evidence": "O05-oasis-0001.png"
+      },
+      {
+        "frame": 108,
+        "file": "oasis-0108.png",
+        "sha256": "76e07e19ffdf9eaa19f0ed17b1cccaa0942369f4c51499c087697993343bfa77",
+        "rgb": "a485322dd27eca14e9cac1dcf9f8efe75222bd4756a7a469360f8a8437438b32",
+        "seconds": 19.771,
+        "peak_mib": 928.2,
+        "camera": "DH_oasis",
+        "eye": [
+          45.45087814331055,
+          -130.53550720214844,
+          57.55210494995117
+        ],
+        "euler": [
+          1.1694530248641968,
+          9.598101868846243e-09,
+          0.3984481990337372
+        ],
+        "focus": 133.8600311279297,
+        "lens": 31.200000762939453
+      }
+    ]
+  },
+  {
+    "name": "敦煌 · oasis",
+    "shot": "oasis",
+    "objects": 1753,
+    "camera": "DH_oasis",
+    "lens": 31.200000762939453,
+    "frames": [
+      1,
+      216
+    ],
+    "fps": 24,
+    "engine": "CYCLES",
+    "materials": 29,
+    "actions": 16,
+    "meshes": 44,
+    "vertices": 729690,
+    "textures": 1,
+    "armatures": 0,
+    "source": "47ce7c128e63fb977bf9da751648cf6648a84a0798990f9212cfe0c977c3d029",
+    "width": 480,
+    "samples": 3,
+    "preview": 1,
+    "threads": 1,
+    "bounces": 2,
+    "seed": 407,
+    "exposure": 0.0,
+    "version": "O06",
+    "workdir": "build/dunhuang/landscape/O06",
+    "base_commit": "33d9f5f",
+    "command": "python build/dunhuang/landscape/trial.py O06 oasis 1,216,108 480 3 1",
+    "samples_read": [
+      {
+        "frame": 1,
+        "file": "oasis-0001.png",
+        "sha256": "3593dba33ef2286e5e18997d634b3a9881724214fdafbe5f1ae3c978d08a28ad",
+        "rgb": "b8191f90c402021141791b4c3566c660c251748777a38577b01d746d83b9a6a5",
+        "seconds": 26.589,
+        "peak_mib": 920.9,
+        "camera": "DH_oasis",
+        "eye": [
+          44.0,
+          -181.0,
+          106.0
+        ],
+        "euler": [
+          1.0219980478286743,
+          -2.3971860940719125e-08,
+          0.2788737416267395
+        ],
+        "focus": 196.29562377929688,
+        "lens": 31.200000762939453,
+        "evidence": "O06-oasis-0001.png"
+      },
+      {
+        "frame": 216,
+        "file": "oasis-0216.png",
+        "sha256": "f1c26ddc1a3d98f5d6467809b69082dc11ed2eae062b6d2079d0bb7bc2a43c87",
+        "rgb": "dc10b726d22605fd2788a4d670e8e54a21dc90c6483ba090d175e4214099229d",
+        "seconds": 24.103,
+        "peak_mib": 934.8,
+        "camera": "DH_oasis",
+        "eye": [
+          34.599998474121094,
+          -79.4000015258789,
+          8.460000038146973
+        ],
+        "euler": [
+          1.550625205039978,
+          -2.691674083621365e-08,
+          0.5166767835617065
+        ],
+        "focus": 75.36045837402344,
+        "lens": 31.200000762939453
+      },
+      {
+        "frame": 108,
+        "file": "oasis-0108.png",
+        "sha256": "6265f368cb3f4edb0022b548b740c43e16b45f005e050de9663fba1fd9bab831",
+        "rgb": "241e41137b3233ddbec87925375da48e3a25416eb8f06777cce7165bbd822cfc",
+        "seconds": 25.391,
+        "peak_mib": 936.8,
+        "camera": "DH_oasis",
+        "eye": [
+          45.45087814331055,
+          -130.53550720214844,
+          57.55210494995117
+        ],
+        "euler": [
+          1.1694530248641968,
+          9.598101868846243e-09,
+          0.3984481990337372
+        ],
+        "focus": 133.8600311279297,
+        "lens": 31.200000762939453
+      }
+    ]
+  },
+  {
+    "name": "敦煌 · oasis",
+    "shot": "oasis",
+    "objects": 1753,
+    "camera": "DH_oasis",
+    "lens": 31.200000762939453,
+    "frames": [
+      1,
+      216
+    ],
+    "fps": 24,
+    "engine": "CYCLES",
+    "materials": 29,
+    "actions": 16,
+    "meshes": 44,
+    "vertices": 729690,
+    "textures": 1,
+    "armatures": 0,
+    "source": "b5e38cfa3d1380630d40286721cf2bd906ba0239bec427307b0de8fd537691b5",
+    "width": 480,
+    "samples": 3,
+    "preview": 1,
+    "threads": 1,
+    "bounces": 2,
+    "seed": 407,
+    "exposure": 0.0,
+    "version": "O07",
+    "workdir": "build/dunhuang/landscape/O07",
+    "base_commit": "33d9f5f",
+    "command": "python build/dunhuang/landscape/trial.py O07 oasis 1,216,108 480 3 1 --save",
+    "samples_read": [
+      {
+        "frame": 1,
+        "file": "oasis-0001.png",
+        "sha256": "2c83aba32a5c9b5847d02fb0b234237da6d0713b4cbaf5f0b0171f08b3bdd1f9",
+        "rgb": "d755765a7db72a7ad7e80ade30632ef6a66927a89165c0ee305f526037c9133f",
+        "seconds": 12.283,
+        "peak_mib": 930.1,
+        "camera": "DH_oasis",
+        "eye": [
+          9.399999618530273,
+          -172.39999389648438,
+          118.0
+        ],
+        "euler": [
+          0.9054469466209412,
+          3.414522886657778e-09,
+          0.07277360558509827
+        ],
+        "focus": 185.31292724609375,
+        "lens": 31.200000762939453,
+        "evidence": "O07-oasis-0001.png"
+      },
+      {
+        "frame": 216,
+        "file": "oasis-0216.png",
+        "sha256": "ed414f7d91aaa45380c65ac58cc498a5d010fb5cd0484cc71bf4116532d7d99a",
+        "rgb": "4d0a59b5a9cb9da0da67acfb72272e7b8e09ee2a40cbf73323384a26dd9a9e78",
+        "seconds": 17.998,
+        "peak_mib": 943.0,
+        "camera": "DH_oasis",
+        "eye": [
+          34.599998474121094,
+          -79.4000015258789,
+          8.460000038146973
+        ],
+        "euler": [
+          1.550625205039978,
+          -2.691674083621365e-08,
+          0.5166767835617065
+        ],
+        "focus": 75.36045837402344,
+        "lens": 31.200000762939453,
+        "evidence": "O07-oasis-0216.png"
+      },
+      {
+        "frame": 108,
+        "file": "oasis-0108.png",
+        "sha256": "ff216746887ef2edc85da983a777d5598cf9e0f70e91a10d1f3202eff6dc1d5d",
+        "rgb": "56049f6f86b41ac93038d0ee71c27fdf190d2749509ff595699865687a613357",
+        "seconds": 17.684,
+        "peak_mib": 945.4,
+        "camera": "DH_oasis",
+        "eye": [
+          29.736574172973633,
+          -126.20711517333984,
+          63.59173583984375
+        ],
+        "euler": [
+          1.0845283269882202,
+          -1.212798750316324e-10,
+          0.2908165752887726
+        ],
+        "focus": 124.8214340209961,
+        "lens": 31.200000762939453
+      }
+    ],
+    "geometry_check": {
+      "shot": "oasis",
+      "frames": 216,
+      "min_camera_clearance_m": 7.086846351623535,
+      "min_tower_frame_margin": 0.11617529392242432,
+      "court_ground_ranges_m": [
+        [
+          1.241485595703125,
+          1.5794219970703125
+        ],
+        [
+          0.2874298095703125,
+          1.5884246826171875
+        ],
+        [
+          0.3575897216796875,
+          1.6280975341796875
+        ]
+      ],
+      "max_root_elevation_error_m": 0.037410736083984375,
+      "plants": {
+        "苇": 1362,
+        "柳": 288,
+        "杨": 69
+      },
+      "wind_probes": 18,
+      "water_excursion_m": [
+        0.06311928853392601,
+        0.07020820304751396,
+        0.06635024771094322
+      ],
+      "leaf_x_range_local_m": {
+        "岸杨1": 0.6230944991111755,
+        "岸杨2": 0.6023938655853271,
+        "岸杨3": 0.6064224243164062,
+        "岸柳1": 0.6915081739425659,
+        "岸柳2": 0.6999084949493408,
+        "岸柳3": 0.6902389526367188,
+        "岸柳4": 0.6862083673477173,
+        "岸柳5": 0.7054232358932495,
+        "岸苇1": 0.359707236289978,
+        "岸苇2": 0.35957252979278564,
+        "岸苇3": 0.3453525900840759,
+        "岸苇4": 0.3625137209892273,
+        "岸苇5": 0.3645690381526947
+      },
+      "blend_bytes": 29282596,
+      "blend_sha256": "8ce2270fab5fd5859b3850163a9acccfec72c6fff61d41c2e7c82b8b09201dc9"
+    }
+  },
+  {
+    "name": "敦煌 · oasis",
+    "shot": "oasis",
+    "objects": 1753,
+    "camera": "DH_oasis",
+    "lens": 31.200000762939453,
+    "frames": [
+      1,
+      216
+    ],
+    "fps": 24,
+    "engine": "CYCLES",
+    "materials": 29,
+    "actions": 16,
+    "meshes": 44,
+    "vertices": 729690,
+    "textures": 1,
+    "armatures": 0,
+    "build": "2f5ec98689b8",
+    "blender": "4.5.17 LTS",
+    "width": 320,
+    "height": 180,
+    "samples": 2,
+    "bounces": 2,
+    "seed": 407,
+    "colour": [
+      "AgX",
+      "AgX - Medium High Contrast",
+      0.0
+    ],
+    "blend_sha256": "8ce2270fab5fd5859b3850163a9acccfec72c6fff61d41c2e7c82b8b09201dc9",
+    "threads": 1,
+    "denoiser": "OPENIMAGEDENOISE",
+    "prefilter": "FAST",
+    "quality": "BALANCED",
+    "version": "O08",
+    "workdir": "build/dunhuang/landscape/O08",
+    "source": "b5e38cfa3d1380630d40286721cf2bd906ba0239bec427307b0de8fd537691b5",
+    "base_commit": "ed406f1bffe52eabf587813263cc5533da3f836d",
+    "command": "python scripts/dunhuang.py oasis build/dunhuang/landscape/O08 --threads 1 --bounces 2 --width 320 --samples 2 --frames 176:199 --film --blend build/dunhuang/landscape/O07/oasis.blend",
+    "samples_read": [
+      {
+        "frame": 176,
+        "file": "oasis-0176.png",
+        "sha256": "641ca4f75ffbc29215e1dcca766a7733661547b26365e3b0f6a656466f600122",
+        "rgb": "b04cce8adc7a59bb7053bac8df8243ab857dc775cfb1ff8ab29e3852a2c3e3a8",
+        "seconds": 8.386,
+        "peak_mib": 772.4,
+        "camera": "DH_oasis",
+        "eye": [
+          36.23926544189453,
+          -89.27420806884766,
+          20.090333938598633
+        ],
+        "euler": [
+          1.4104597568511963,
+          1.7933349027998702e-08,
+          0.4819893538951874
+        ],
+        "focus": 84.59069061279297,
+        "lens": 31.200000762939453,
+        "evidence": "O08-oasis-0176.png"
+      },
+      {
+        "frame": 177,
+        "file": "oasis-0177.png",
+        "sha256": "4d8b911406c9fb7c6e365cc6950be9e5ef133700d59f887420b18c61118b444f",
+        "rgb": "756d8f9c84736977761dba5c0e04b3525d0c277bcb2071fc9c2979e1f465e2f5",
+        "seconds": 4.898,
+        "peak_mib": 785.3,
+        "camera": "DH_oasis",
+        "eye": [
+          36.25086975097656,
+          -88.87805938720703,
+          19.623729705810547
+        ],
+        "euler": [
+          1.4155396223068237,
+          1.7933349027998702e-08,
+          0.48407283425331116
+        ],
+        "focus": 84.22559356689453,
+        "lens": 31.200000762939453
+      },
+      {
+        "frame": 178,
+        "file": "oasis-0178.png",
+        "sha256": "1cfebdca8c758796db1e2ace1b69dc859b626b131618f4054944d814d27efe38",
+        "rgb": "abd7cd672628b6ca70875eba6d196f754a349d9132de35d038ab4df2498737cd",
+        "seconds": 5.086,
+        "peak_mib": 787.1,
+        "camera": "DH_oasis",
+        "eye": [
+          36.25975799560547,
+          -88.48837280273438,
+          19.164735794067383
+        ],
+        "euler": [
+          1.420578122138977,
+          4.929374952666876e-08,
+          0.4861104488372803
+        ],
+        "focus": 83.86780548095703,
+        "lens": 31.200000762939453
+      },
+      {
+        "frame": 179,
+        "file": "oasis-0179.png",
+        "sha256": "e2200fe08bc20cea22fab689ea26acbe5bfa50622988535c891aaae72d5cfbed",
+        "rgb": "bf135e06ae2bd16f9a5d75a55ba802f964279ea0855d6acc61f91c9b2e6dadc9",
+        "seconds": 4.398,
+        "peak_mib": 787.5,
+        "camera": "DH_oasis",
+        "eye": [
+          36.265907287597656,
+          -88.10523986816406,
+          18.713464736938477
+        ],
+        "euler": [
+          1.4255725145339966,
+          4.929374952666876e-08,
+          0.48810094594955444
+        ],
+        "focus": 83.51729583740234,
+        "lens": 31.200000762939453
+      },
+      {
+        "frame": 180,
+        "file": "oasis-0180.png",
+        "sha256": "72a477cea9b2aea786e1443e1739e9612f9b36615e7c7a1ee9e976a3ec1e8724",
+        "rgb": "a00c3ef2f9cec38a408404ed21e004d895ade21d0fa93361de69505620a10c3b",
+        "seconds": 4.642,
+        "peak_mib": 793.6,
+        "camera": "DH_oasis",
+        "eye": [
+          36.26946258544922,
+          -87.728759765625,
+          18.2700252532959
+        ],
+        "euler": [
+          1.4305195808410645,
+          4.929374952666876e-08,
+          0.49004295468330383
+        ],
+        "focus": 83.1740493774414,
+        "lens": 31.200000762939453
+      },
+      {
+        "frame": 181,
+        "file": "oasis-0181.png",
+        "sha256": "b2667f6f4fb5ba5e15168075861b420e1fc5e009609c69395dc87bc7e1ec0b2d",
+        "rgb": "662290c1b149fef92e6f50d1681d04e365e5cee9384453c6ff0e589773564076",
+        "seconds": 5.502,
+        "peak_mib": 793.7,
+        "camera": "DH_oasis",
+        "eye": [
+          36.27061080932617,
+          -87.35902404785156,
+          17.834531784057617
+        ],
+        "euler": [
+          1.435416340827942,
+          1.0322267485207703e-08,
+          0.4919351637363434
+        ],
+        "focus": 82.8380355834961,
+        "lens": 31.200000762939453
+      },
+      {
+        "frame": 182,
+        "file": "oasis-0182.png",
+        "sha256": "913815a019108844775c61eaeb03656a2e4ac5ac72b88becb2abed02489b6279",
+        "rgb": "8b0a2369bc96693a85451e62c56e720825fcf523d7a58cc7bc31393826cfdea6",
+        "seconds": 4.063,
+        "peak_mib": 793.9,
+        "camera": "DH_oasis",
+        "eye": [
+          36.26908493041992,
+          -86.99612426757812,
+          17.40709114074707
+        ],
+        "euler": [
+          1.4402598142623901,
+          1.0322267485207703e-08,
+          0.4937762916088104
+        ],
+        "focus": 82.50921630859375,
+        "lens": 31.200000762939453
+      },
+      {
+        "frame": 183,
+        "file": "oasis-0183.png",
+        "sha256": "6f3673ccac6958051794cabb0baeabfa6e862ef5ecd4a6f0b7eb8b4c904526bd",
+        "rgb": "41a2d72b1349adaf962b0e82bdd18ca8aee675a7cab9e8c250527ba96aaa3141",
+        "seconds": 4.766,
+        "peak_mib": 793.9,
+        "camera": "DH_oasis",
+        "eye": [
+          36.26462936401367,
+          -86.6401596069336,
+          16.987815856933594
+        ],
+        "euler": [
+          1.4450466632843018,
+          1.0322267485207703e-08,
+          0.4955649673938751
+        ],
+        "focus": 82.18756866455078,
+        "lens": 31.200000762939453
+      },
+      {
+        "frame": 184,
+        "file": "oasis-0184.png",
+        "sha256": "6049d215139448c0ced94b96e52622580deda0b2cf680d75491d6d1cad57d878",
+        "rgb": "e7990fc1e99967ee2b62de0c4b8235f2782b39717152e629073eb2c6e05d0cbf",
+        "seconds": 6.501,
+        "peak_mib": 793.9,
+        "camera": "DH_oasis",
+        "eye": [
+          36.25743103027344,
+          -86.29122161865234,
+          16.576818466186523
+        ],
+        "euler": [
+          1.449773907661438,
+          -1.4057519592824974e-08,
+          0.4972998797893524
+        ],
+        "focus": 81.87305450439453,
+        "lens": 31.200000762939453
+      },
+      {
+        "frame": 185,
+        "file": "oasis-0185.png",
+        "sha256": "d7180d09087b14eb30e15cf58488e79cb163f91df3c1a726da2b4fdb62d383a2",
+        "rgb": "f55278ada40576b19d9449eaae3f67cadc31b43eac8e00b1208217fd9bcff755",
+        "seconds": 4.531,
+        "peak_mib": 793.9,
+        "camera": "DH_oasis",
+        "eye": [
+          36.24762725830078,
+          -85.94940185546875,
+          16.174209594726562
+        ],
+        "euler": [
+          1.454438328742981,
+          -1.4057519592824974e-08,
+          0.49897974729537964
+        ],
+        "focus": 81.56564331054688,
+        "lens": 31.200000762939453
+      },
+      {
+        "frame": 186,
+        "file": "oasis-0186.png",
+        "sha256": "5a58f7f875156c4131d075e8982087ba5c0b0eb7ea417d90941567da6fa0428f",
+        "rgb": "ba8a043bb16c4bb7dc016d59c198e6b247f1d5ac43c4697de4da218ee9a5b227",
+        "seconds": 4.461,
+        "peak_mib": 793.9,
+        "camera": "DH_oasis",
+        "eye": [
+          36.23520278930664,
+          -85.61479949951172,
+          15.780098915100098
+        ],
+        "euler": [
+          1.4590365886688232,
+          -1.4057519592824974e-08,
+          0.500603199005127
+        ],
+        "focus": 81.26529693603516,
+        "lens": 31.200000762939453
+      },
+      {
+        "frame": 187,
+        "file": "oasis-0187.png",
+        "sha256": "23c4f13a69e068809aa8f26d61e23d7f4c2d23e180ec7e6e8f09e1c3f50c90a5",
+        "rgb": "8dc606ec8501e982c30faa294fa2dcc89e63d99819f679f6644a7a4b53b232b1",
+        "seconds": 6.882,
+        "peak_mib": 793.9,
+        "camera": "DH_oasis",
+        "eye": [
+          36.22011184692383,
+          -85.28750610351562,
+          15.394599914550781
+        ],
+        "euler": [
+          1.463565707206726,
+          -3.1132714184423094e-09,
+          0.5021690130233765
+        ],
+        "focus": 80.97196960449219,
+        "lens": 31.200000762939453
+      },
+      {
+        "frame": 188,
+        "file": "oasis-0188.png",
+        "sha256": "c16fc9dc664735202dd2798e511c849992b8f2287fd75084b9ad1959ab9830d5",
+        "rgb": "c2759d14fcc448001d29e21a0644039349cca729a810260ee52515f21ffcc0b6",
+        "seconds": 4.802,
+        "peak_mib": 793.9,
+        "camera": "DH_oasis",
+        "eye": [
+          36.20230484008789,
+          -84.96762084960938,
+          15.017821311950684
+        ],
+        "euler": [
+          1.4680224657058716,
+          -3.1132714184423094e-09,
+          0.5036757588386536
+        ],
+        "focus": 80.68563079833984,
+        "lens": 31.200000762939453
+      },
+      {
+        "frame": 189,
+        "file": "oasis-0189.png",
+        "sha256": "66cf90206ffcc0bc03defbb894171833d2865073b3ed11d2f0bfcb850e0966cc",
+        "rgb": "4a85b00f3bcfda3d4b931176778907a5e64c98bf2d9b9026a24661662afa1e1d",
+        "seconds": 5.39,
+        "peak_mib": 793.9,
+        "camera": "DH_oasis",
+        "eye": [
+          36.181785583496094,
+          -84.65523529052734,
+          14.64987564086914
+        ],
+        "euler": [
+          1.472403883934021,
+          -3.1132714184423094e-09,
+          0.5051221251487732
+        ],
+        "focus": 80.40624237060547,
+        "lens": 31.200000762939453
+      },
+      {
+        "frame": 190,
+        "file": "oasis-0190.png",
+        "sha256": "9b66eeb450927f14183d3825b758f4822e426ee50daef8776ccf44fb5124477c",
+        "rgb": "fca09d6977cbbbf842a9af46911601dac1e344267a747129c11a81f71d61485b",
+        "seconds": 5.316,
+        "peak_mib": 793.9,
+        "camera": "DH_oasis",
+        "eye": [
+          36.15856170654297,
+          -84.3504409790039,
+          14.290873527526855
+        ],
+        "euler": [
+          1.4767063856124878,
+          -2.304360968707897e-08,
+          0.5065067410469055
+        ],
+        "focus": 80.13375854492188,
+        "lens": 31.200000762939453,
+        "evidence": "O08-oasis-0190.png"
+      },
+      {
+        "frame": 191,
+        "file": "oasis-0191.png",
+        "sha256": "64c43c86b0386517b7eccc0481af20787698413f932286644b5f4e8e78e21949",
+        "rgb": "a7edc7f5a1ad2b420bc91b0aeaa47d1dcac086b15d6286dbe6d64975c9a8713a",
+        "seconds": 5.342,
+        "peak_mib": 793.9,
+        "camera": "DH_oasis",
+        "eye": [
+          36.13264083862305,
+          -84.05333709716797,
+          13.940925598144531
+        ],
+        "euler": [
+          1.4809269905090332,
+          -2.304360968707897e-08,
+          0.5078282356262207
+        ],
+        "focus": 79.8681411743164,
+        "lens": 31.200000762939453
+      },
+      {
+        "frame": 192,
+        "file": "oasis-0192.png",
+        "sha256": "2c3c519fa74c4299053b5f30de4317d856c44dcdffc0c9670967ab630d675b45",
+        "rgb": "e33743b9c8cd74002306947d7ba39e0cbdcde49bf3020694b68b32e591ef9281",
+        "seconds": 9.602,
+        "peak_mib": 793.9,
+        "camera": "DH_oasis",
+        "eye": [
+          36.10401916503906,
+          -83.7640151977539,
+          13.600143432617188
+        ],
+        "euler": [
+          1.4850624799728394,
+          -2.304360968707897e-08,
+          0.5090852379798889
+        ],
+        "focus": 79.6093521118164,
+        "lens": 31.200000762939453
+      },
+      {
+        "frame": 193,
+        "file": "oasis-0193.png",
+        "sha256": "f0c6f326f62243f2f87118c01b3b6bfd3f111f5978d14a4dbe25b5fc240b99a2",
+        "rgb": "333bbf8011f4a150405596396f17ac2bb8227f1196e2b8b17bf89ee433649625",
+        "seconds": 7.769,
+        "peak_mib": 793.9,
+        "camera": "DH_oasis",
+        "eye": [
+          36.072689056396484,
+          -83.48255920410156,
+          13.268640518188477
+        ],
+        "euler": [
+          1.4891095161437988,
+          3.7551586729023256e-08,
+          0.5102766156196594
+        ],
+        "focus": 79.35733795166016,
+        "lens": 31.200000762939453
+      },
+      {
+        "frame": 194,
+        "file": "oasis-0194.png",
+        "sha256": "b848b4b4b71cf78dbb05e8342f4075a7d9f1b40bdf7d98920ebc70339228c26c",
+        "rgb": "43ed36e0f437add42e531465e4636d2aae809d16e9a8bcf0a7f2a8b70238ba27",
+        "seconds": 10.089,
+        "peak_mib": 793.9,
+        "camera": "DH_oasis",
+        "eye": [
+          36.03865432739258,
+          -83.2090835571289,
+          12.946527481079102
+        ],
+        "euler": [
+          1.4930649995803833,
+          3.7551586729023256e-08,
+          0.5114009976387024
+        ],
+        "focus": 79.11206817626953,
+        "lens": 31.200000762939453
+      },
+      {
+        "frame": 195,
+        "file": "oasis-0195.png",
+        "sha256": "090ad9acbdb04be96bf1c546ec89f963ae1e4985f9047a40fb5634fee48b35d1",
+        "rgb": "668f36d4f7b58adca5fca778c60e47495937e8d5bad6075097da69f50e677591",
+        "seconds": 8.02,
+        "peak_mib": 793.9,
+        "camera": "DH_oasis",
+        "eye": [
+          36.00189971923828,
+          -82.94367218017578,
+          12.6339111328125
+        ],
+        "euler": [
+          1.4969255924224854,
+          3.7551586729023256e-08,
+          0.5124570727348328
+        ],
+        "focus": 78.87349700927734,
+        "lens": 31.200000762939453
+      },
+      {
+        "frame": 196,
+        "file": "oasis-0196.png",
+        "sha256": "962d03cecd222b17f2c053ebb363474310fb52ed6ef6929f6cdfef35514db966",
+        "rgb": "bbd99024520da91feef2895cfd60a7945a92d1c98e6636fda900b873aea97f97",
+        "seconds": 6.862,
+        "peak_mib": 793.9,
+        "camera": "DH_oasis",
+        "eye": [
+          35.96242141723633,
+          -82.68640899658203,
+          12.330899238586426
+        ],
+        "euler": [
+          1.5006881952285767,
+          -2.9190999839556753e-08,
+          0.5134434700012207
+        ],
+        "focus": 78.6415786743164,
+        "lens": 31.200000762939453
+      },
+      {
+        "frame": 197,
+        "file": "oasis-0197.png",
+        "sha256": "be59a114d45e765bb99212b2fc7fea9c2fcf88334cfda96d488cf44a5c50f794",
+        "rgb": "2f703fdb6d280a49a78aa6f8062164adec3c734f337e9ec5d3afb018989ff7dc",
+        "seconds": 7.15,
+        "peak_mib": 793.9,
+        "camera": "DH_oasis",
+        "eye": [
+          35.92021942138672,
+          -82.43739318847656,
+          12.03760051727295
+        ],
+        "euler": [
+          1.504349708557129,
+          -2.9190999839556753e-08,
+          0.5143588185310364
+        ],
+        "focus": 78.4162826538086,
+        "lens": 31.200000762939453
+      },
+      {
+        "frame": 198,
+        "file": "oasis-0198.png",
+        "sha256": "5aa8d35e774bbf2a277f334c9e1404a57fab1878ede4d28921244a2d3816cd6f",
+        "rgb": "4e707e9c5c36a2504aeaccebef78c4357619a588bff8d8d8e8174317731ccef3",
+        "seconds": 4.025,
+        "peak_mib": 793.9,
+        "camera": "DH_oasis",
+        "eye": [
+          35.87530517578125,
+          -82.19673919677734,
+          11.754141807556152
+        ],
+        "euler": [
+          1.5079067945480347,
+          -2.9190999839556753e-08,
+          0.5152019262313843
+        ],
+        "focus": 78.19757843017578,
+        "lens": 31.200000762939453
+      },
+      {
+        "frame": 199,
+        "file": "oasis-0199.png",
+        "sha256": "6ed35ebee935ab2a747c1d40d07b13a7cff6b37016d5400000b7143615ef7e85",
+        "rgb": "ee41b07d47ce32dcc1e804179705fc59ab7e7d7e052a26beef1299d1889fe157",
+        "seconds": 6.363,
+        "peak_mib": 794.4,
+        "camera": "DH_oasis",
+        "eye": [
+          35.827701568603516,
+          -81.96454620361328,
+          11.480649948120117
+        ],
+        "euler": [
+          1.511355996131897,
+          -7.044889116514241e-10,
+          0.5159717202186584
+        ],
+        "focus": 77.98546600341797,
+        "lens": 31.200000762939453,
+        "evidence": "O08-oasis-0199.png"
+      }
+    ],
+    "motion": {
+      "file": "O08-oasis.mp4",
+      "encoded_bytes": 1813775,
+      "sha256": "ca2cf733e12c576d64d06e70e8bd6e6a5181c027b374de7aac513fdadf2a5a93",
+      "first_frame": 176,
+      "last_frame": 199,
+      "encoded_count": 24,
+      "decoded_count": 24,
+      "rgb24_lossless": true,
+      "rate": 24,
+      "encoding": [
+        "ffmpeg",
+        "-nostdin",
+        "-loglevel",
+        "error",
+        "-n",
+        "-threads",
+        "1",
+        "-framerate",
+        "24",
+        "-start_number",
+        "176",
+        "-i",
+        "build/dunhuang/landscape/O08/oasis-%04d.png",
+        "-an",
+        "-frames:v",
+        "24",
+        "-c:v",
+        "libx264rgb",
+        "-preset",
+        "medium",
+        "-pix_fmt",
+        "rgb24",
+        "-threads",
+        "1",
+        "-qp",
+        "0",
+        "-movflags",
+        "+faststart",
+        "evidence/dunhuang/landscape/O08-oasis.mp4"
+      ],
+      "stats_order": [
+        "min",
+        "median",
+        "max"
+      ],
+      "brightness_8bit": [
+        105.21976,
+        106.80782,
+        107.41116
+      ],
+      "between_frame_mean_absolute_difference_8bit": [
+        4.01342,
+        4.18899,
+        4.38432
+      ],
+      "brightness_step_8bit": [
+        0.00215,
+        0.10894,
+        0.44047
+      ],
+      "building_median_lucas_kanade_step_px": [
+        0.22943,
+        0.2921,
+        0.39718
+      ],
+      "accepted_track_count": [
+        144.0,
+        149.0,
+        150.0
+      ],
+      "camera_step_m": [
+        0.36191,
+        0.49458,
+        0.6122
+      ],
+      "elapsed_s": 144.846,
+      "task_peak_mib": 794.4
+    }
+  },
+  {
+    "name": "敦煌 · oasis",
+    "shot": "oasis",
+    "objects": 1798,
+    "camera": "DH_oasis",
+    "lens": 31.200000762939453,
+    "frames": [
+      1,
+      216
+    ],
+    "fps": 24,
+    "engine": "CYCLES",
+    "materials": 29,
+    "actions": 16,
+    "meshes": 44,
+    "vertices": 1336315,
+    "textures": 1,
+    "armatures": 0,
+    "build": "2f5ec98689b8",
+    "blender": "4.5.17 LTS",
+    "width": 736,
+    "height": 414,
+    "samples": 4,
+    "bounces": 2,
+    "seed": 407,
+    "colour": [
+      "AgX",
+      "AgX - Medium High Contrast",
+      0.0
+    ],
+    "blend_sha256": "2e7278c7a023b280bfe8e827c67c42bcdd0337e2f8fa788122c629081e811705",
+    "threads": 1,
+    "denoiser": "OPENIMAGEDENOISE",
+    "version": "O09",
+    "workdir": "build/dunhuang/landscape/O09",
+    "source": "c24b7d2d764da1855e50b877bdd082719dd703da06b1b58cc84da772435333e3",
+    "base_commit": "ed406f1bffe52eabf587813263cc5533da3f836d",
+    "command": "python scripts/dunhuang.py oasis build/dunhuang/landscape/O09 --threads 1 --bounces 2 --width 736 --samples 4 --frames 1,216,108,190 --save",
+    "samples_read": [
+      {
+        "frame": 1,
+        "file": "oasis-0001.png",
+        "sha256": "87c828e388a96e484ddd25adfd0fc6560ddb43a62eaf5e6da8986450e6c5d70d",
+        "rgb": "36c2634e8609a01f0d4e25250ed5461e7e937ad0f08bf15168d1d7910ebcd090",
+        "seconds": 48.308,
+        "peak_mib": 1419.5,
+        "camera": "DH_oasis",
+        "eye": [
+          9.399999618530273,
+          -172.39999389648438,
+          118.0
+        ],
+        "euler": [
+          0.9054469466209412,
+          3.414522886657778e-09,
+          0.07277360558509827
+        ],
+        "focus": 185.31292724609375,
+        "lens": 31.200000762939453,
+        "evidence": "O09-oasis-0001.png"
+      },
+      {
+        "frame": 216,
+        "file": "oasis-0216.png",
+        "sha256": "e332fba0f665529b42b80a519745652cb60c379cf5dbddf214b3abc792b21108",
+        "rgb": "de4c8e31e5148542ca5137c6661612810ee9c92ad7c53053607bdd12749a7a1a",
+        "seconds": 77.437,
+        "peak_mib": 1444.8,
+        "camera": "DH_oasis",
+        "eye": [
+          34.599998474121094,
+          -79.4000015258789,
+          8.460000038146973
+        ],
+        "euler": [
+          1.550625205039978,
+          -2.691674083621365e-08,
+          0.5166767835617065
+        ],
+        "focus": 75.36045837402344,
+        "lens": 31.200000762939453,
+        "evidence": "O09-oasis-0216.png"
+      },
+      {
+        "frame": 108,
+        "file": "oasis-0108.png",
+        "sha256": "82b8c67a8ea09e00f5e4f2f82a2e18a3c6670593ea7e9fb36f9be920900a1ce0",
+        "rgb": "c074d1d13cc7af494e44f3976463aa996936066f05f8252784fc410eade7770a",
+        "seconds": 48.458,
+        "peak_mib": 1447.8,
+        "camera": "DH_oasis",
+        "eye": [
+          29.736574172973633,
+          -126.20711517333984,
+          63.59173583984375
+        ],
+        "euler": [
+          1.0845283269882202,
+          -1.212798750316324e-10,
+          0.2908165752887726
+        ],
+        "focus": 124.8214340209961,
+        "lens": 31.200000762939453,
+        "evidence": "O09-oasis-0108.png"
+      },
+      {
+        "frame": 190,
+        "file": "oasis-0190.png",
+        "sha256": "6530adbf71f7a99b615701e4cd8d1460da9212595d4126e45e05605c4aff6fc0",
+        "rgb": "e4e6beeb6ebfb651d42537e4e1fd523a6e96d2aadf489eafc7449ed1db2bf7ed",
+        "seconds": 57.236,
+        "peak_mib": 1447.8,
+        "camera": "DH_oasis",
+        "eye": [
+          36.14855194091797,
+          -84.3504409790039,
+          14.290873527526855
+        ],
+        "euler": [
+          1.476700782775879,
+          5.3734567018182133e-08,
+          0.5063969492912292
+        ],
+        "focus": 80.1289291381836,
+        "lens": 31.200000762939453,
+        "evidence": "O09-oasis-0190.png"
+      }
+    ],
+    "geometry_check": {
+      "shot": "oasis",
+      "frames": 216,
+      "min_camera_clearance_m": 7.086785316467285,
+      "min_tower_frame_margin": 0.11617529392242432,
+      "yaw_step_deg": [
+        0.004214226717898839,
+        0.17285159732551492
+      ],
+      "court_ground_ranges_m": [
+        [
+          1.2415924072265625,
+          1.5806427001953125
+        ],
+        [
+          0.2863006591796875,
+          1.5891265869140625
+        ],
+        [
+          0.3574066162109375,
+          1.6259918212890625
+        ]
+      ],
+      "max_root_elevation_error_m": 0.030544281005859375,
+      "plants": {
+        "苇": 1407,
+        "柳": 288,
+        "杨": 69
+      },
+      "wind_probes": 18,
+      "water_excursion_m": [
+        0.064106784760952,
+        0.059266649186611176,
+        0.0595551822334528
+      ],
+      "leaf_x_range_local_m": {
+        "岸杨1": 0.6230800747871399,
+        "岸杨2": 0.6024409532546997,
+        "岸杨3": 0.6064248085021973,
+        "岸柳1": 0.6915081739425659,
+        "岸柳2": 0.6999084949493408,
+        "岸柳3": 0.6902389526367188,
+        "岸柳4": 0.6856753826141357,
+        "岸柳5": 0.7050825357437134,
+        "岸苇1": 0.359707236289978,
+        "岸苇2": 0.35957252979278564,
+        "岸苇3": 0.3453525900840759,
+        "岸苇4": 0.3625137209892273,
+        "岸苇5": 0.3645690381526947
+      },
+      "blend_bytes": 63204079,
+      "blend_sha256": "2e7278c7a023b280bfe8e827c67c42bcdd0337e2f8fa788122c629081e811705"
+    }
+  },
+  {
+    "name": "敦煌 · oasis",
+    "shot": "oasis",
+    "objects": 1798,
+    "camera": "DH_oasis",
+    "lens": 31.200000762939453,
+    "frames": [
+      1,
+      216
+    ],
+    "fps": 24,
+    "engine": "CYCLES",
+    "materials": 29,
+    "actions": 16,
+    "meshes": 44,
+    "vertices": 1336315,
+    "textures": 1,
+    "armatures": 0,
+    "build": "2f5ec98689b8",
+    "blender": "4.5.17 LTS",
+    "width": 320,
+    "height": 180,
+    "samples": 2,
+    "bounces": 2,
+    "seed": 407,
+    "colour": [
+      "AgX",
+      "AgX - Medium High Contrast",
+      0.0
+    ],
+    "blend_sha256": "2e7278c7a023b280bfe8e827c67c42bcdd0337e2f8fa788122c629081e811705",
+    "threads": 1,
+    "denoiser": "OPENIMAGEDENOISE",
+    "prefilter": "FAST",
+    "quality": "BALANCED",
+    "version": "O10",
+    "workdir": "build/dunhuang/landscape/O10",
+    "source": "c24b7d2d764da1855e50b877bdd082719dd703da06b1b58cc84da772435333e3",
+    "base_commit": "f5f29624479d468ef5125f50ed3b6c23ff9ca768",
+    "command": "python scripts/dunhuang.py oasis build/dunhuang/landscape/O10 --threads 1 --bounces 2 --width 320 --samples 2 --frames 189:191 --film --blend build/dunhuang/landscape/O09/oasis.blend",
+    "samples_read": [
+      {
+        "frame": 189,
+        "file": "oasis-0189.png",
+        "sha256": "7a52c868d95cbe2c76a8c7ac4f25543731d4b0db997370ac6051d9034171bfcd",
+        "rgb": "5aaf2c1599a3548285a9e8512f28f57367637d003156daad3b6f4f3a095b6880",
+        "seconds": 14.723,
+        "peak_mib": 1125.4,
+        "camera": "DH_oasis",
+        "eye": [
+          36.178306579589844,
+          -84.65523529052734,
+          14.64987564086914
+        ],
+        "euler": [
+          1.472401738166809,
+          -3.1132714184423094e-09,
+          0.5050841569900513
+        ],
+        "focus": 80.40457153320312,
+        "lens": 31.200000762939453
+      },
+      {
+        "frame": 190,
+        "file": "oasis-0190.png",
+        "sha256": "338ca22d3731162db8db30e0877b3a89815b068b87bed69807ac2f588f33b1ed",
+        "rgb": "59944d0dc28ba506e82668ddaf4de024c7e0136554b3513df08f8dcf74e86469",
+        "seconds": 8.763,
+        "peak_mib": 1150.4,
+        "camera": "DH_oasis",
+        "eye": [
+          36.14855194091797,
+          -84.3504409790039,
+          14.290873527526855
+        ],
+        "euler": [
+          1.476700782775879,
+          5.3734567018182133e-08,
+          0.5063969492912292
+        ],
+        "focus": 80.1289291381836,
+        "lens": 31.200000762939453,
+        "evidence": "O10-oasis-0190.png"
+      },
+      {
+        "frame": 191,
+        "file": "oasis-0191.png",
+        "sha256": "9f2389dfea0a833ec488be99e6f45f376fcb9a6763c76ffc63d50afd88c28e39",
+        "rgb": "4a3c476d699c00d3ed15efcf5c6bc811849a78461be814c6e43a266d92638b50",
+        "seconds": 8.897,
+        "peak_mib": 1169.8,
+        "camera": "DH_oasis",
+        "eye": [
+          36.111061096191406,
+          -84.05333709716797,
+          13.940925598144531
+        ],
+        "euler": [
+          1.4809153079986572,
+          5.3734567018182133e-08,
+          0.5075909495353699
+        ],
+        "focus": 79.8576889038086,
+        "lens": 31.200000762939453
+      }
+    ],
+    "motion": {
+      "O08": {
+        "frames": [
+          189,
+          190,
+          191
+        ],
+        "rgb_unique": 3,
+        "mean_8bit": [
+          106.91854095458984,
+          106.97978973388672,
+          107.15676879882812
+        ],
+        "mean_absolute_step_8bit": [
+          4.18916654586792,
+          4.253333568572998
+        ],
+        "bottom_46_rows_luma_over_244_pixels": [
+          404,
+          394,
+          372
+        ]
+      },
+      "O10": {
+        "frames": [
+          189,
+          190,
+          191
+        ],
+        "rgb_unique": 3,
+        "mean_8bit": [
+          107.91773986816406,
+          108.07168579101562,
+          108.23310852050781
+        ],
+        "mean_absolute_step_8bit": [
+          4.707378387451172,
+          4.655520915985107
+        ],
+        "bottom_46_rows_luma_over_244_pixels": [
+          553,
+          589,
+          552
+        ]
+      }
+    }
+  }
+]

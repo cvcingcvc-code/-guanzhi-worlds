@@ -19,8 +19,87 @@ def height(ground, world):
     return hit.z
 
 
+def verify_oasis(scene):
+    """Measure the metrical water, tree bends, peak framing and ground clearance."""
+    from collections import Counter
+    from math import degrees
+    ground = scene.objects['月湾 · 沙水交界']
+    spring = scene.objects['月湾 · 四重行波']
+    finial = scene.objects['照水楼 · 铜刹']
+    summit = max((finial.matrix_world @ p.co for p in finial.data.vertices), key=lambda v:v.z)
+    base = V((summit.x,summit.y,2.29))
+    camera = scene.camera
+    assert len(spring.data.shape_keys.key_blocks)==9
+    probes = [len(spring.data.vertices)//2+i for i in (0,7,65)]
+    grove = [ob for ob in scene.objects if ob.get('plant')]
+    kinds = Counter(ob['plant'] for ob in grove)
+    assert set(kinds)==set('杨柳苇')
+    assert all(ob.instance_type=='COLLECTION' and min(ob.scale)>0. for ob in grove)
+    worst_root = max(abs(ob.location.z-height(ground,ob.location)) for ob in grove)
+    courts = []
+    for x,y,w,d in [(-24.06,-4.31,28.253,27.21),(2.85,-5.44,25.61,26.358),
+                    (27.88,1.82,25.36,22.365)]:
+        levels = [height(ground,V((x+w*(i/20.-.5),y+d*(j/20.-.5),0.)))
+                  for i in range(21) for j in range(21)]
+        courts.append([min(levels),max(levels)])
+    clearance = 1e3
+    margin = 1.
+    levels = []
+    crowns = {}
+    instances = {}
+    feature = {}
+    heading = []
+    for f in range(scene.frame_start, scene.frame_end+1):
+        scene.frame_set(f)
+        eye = camera.matrix_world.translation
+        heading.append(degrees(camera.rotation_euler.z))
+        clearance = min(clearance, eye.z-height(ground,eye))
+        for point in (summit,base):
+            v = world_to_camera_view(scene, camera, point)
+            assert v.z>0.
+            margin = min(margin,v.x,1.-v.x,v.y,1.-v.y)
+        if (f-1)%13 and f!=216:
+            continue
+        graph = bpy.context.evaluated_depsgraph_get()
+        water = spring.evaluated_get(graph)
+        levels.append([water.data.vertices[i].co.z for i in probes])
+        count = Counter()
+        sampled = set()
+        for item in graph.object_instances:
+            if not item.is_instance:
+                continue
+            ob = item.object
+            name = ob.name
+            if not ob.get('plant'):
+                continue
+            count[ob['plant']] += 1
+            if name in sampled:
+                continue
+            if name not in feature:
+                feature[name] = max(ob.data.vertices, key=lambda v:v.co.z).index
+            crowns.setdefault(name, []).append(ob.data.vertices[feature[name]].co.x)
+            sampled.add(name)
+        assert count==kinds, (count,kinds)
+        instances[f] = sum(count.values())
+    delta = [b-a for a,b in zip(heading,heading[1:])]
+    result = dict(shot='oasis',frames=scene.frame_end-scene.frame_start+1,
+                  min_camera_clearance_m=clearance, min_tower_frame_margin=margin,
+                  yaw_step_deg=[min(delta),max(delta)], court_ground_ranges_m=courts, max_root_elevation_error_m=worst_root,
+                  plants=dict(kinds),
+                  wind_probes=len(instances), water_excursion_m=[max(p)-min(p) for p in zip(*levels)],
+                  leaf_x_range_local_m={n:max(q)-min(q) for n,q in sorted(crowns.items())})
+    assert clearance>.41 and margin>.03 and worst_root<.075, result
+    assert 0.<min(delta)<max(delta)<.3, result
+    assert all(-.458<lo<hi<1.755 for lo,hi in courts), result
+    assert all(.005<r<.099 for r in result['water_excursion_m']), result
+    assert min(result['leaf_x_range_local_m'].values())>.02, result
+    return result
+
+
 def verify(scene):
     shot = scene['dh_shot']
+    if shot=='oasis':
+        return verify_oasis(scene)
     result = dict(shot=shot, frames=scene.frame_end-scene.frame_start+1)
     ground = scene.objects['沙岗 · 近脊和商路']
     camera = scene.camera

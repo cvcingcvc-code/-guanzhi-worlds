@@ -5,11 +5,13 @@
 | 版本 | 内容 | 复开与抽样 | 动作检查 |
 | --- | --- | --- | --- |
 | [S06 · dunes](dunes.blend) | 1–216 帧，双峰驼、牵绳、迎风旗、沙纹、近地风沙 | [摘要与相机](../../../evidence/dunhuang/projects/dunes.json) | [触地](../../../evidence/dunhuang/projects/dunes-contact.json) |
+| [O09 · oasis](oasis.blend) | 1–216 帧，水面、两岸三院、13 个随风原型与 1,764 处植被 | [摘要与相机](../../../evidence/dunhuang/projects/oasis.json) | [岸线与镜位](../../../evidence/dunhuang/projects/oasis-contact.json) |
 | [N04 · night](night.blend) | 1–216 帧，形态键填平蹄印、夜色与月牙 | [摘要与相机](../../../evidence/dunhuang/projects/night.json) | [回填](../../../evidence/dunhuang/projects/night-contact.json) |
 
 ```sh
-python scripts/dunhuang_audit.py dunes night
+python scripts/dunhuang_audit.py dunes oasis night
 python -m scenes.dunhuang.landscape.check showcase/dunhuang/projects/dunes.blend
+python -m scenes.dunhuang.landscape.check showcase/dunhuang/projects/oasis.blend
 python -m scenes.dunhuang.landscape.check showcase/dunhuang/projects/night.blend
 ```
 

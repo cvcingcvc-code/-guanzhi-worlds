@@ -2,19 +2,6 @@
   "schema": 1,
   "active": [
     {
-      "id": "D3-S",
-      "owner": "A1+A2",
-      "targets": [
-        "dunes",
-        "oasis",
-        "night"
-      ],
-      "kinds": [
-        "model"
-      ],
-      "record": "docs/dunhuang/LANDSCAPE.md"
-    },
-    {
       "id": "D3-B",
       "owner": "A0",
       "targets": [
@@ -61,6 +48,27 @@
         "render"
       ],
       "record": "docs/dunhuang/RENDER_QUEUE.md"
+    }
+  ],
+  "completed": [
+    {
+      "id": "D3-S",
+      "owner": "A1+A2",
+      "targets": [
+        "dunes",
+        "oasis",
+        "night"
+      ],
+      "kinds": [
+        "model"
+      ],
+      "record": "docs/dunhuang/LANDSCAPE.md",
+      "state": "verified",
+      "projects": {
+        "dunes": "showcase/dunhuang/projects/dunes.blend",
+        "oasis": "showcase/dunhuang/projects/oasis.blend",
+        "night": "showcase/dunhuang/projects/night.blend"
+      }
     }
   ]
 }
