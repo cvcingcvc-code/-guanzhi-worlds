@@ -1,0 +1,2542 @@
+{
+  "blender": "4.5.17",
+  "cycles": "CPU",
+  "threads": 1,
+  "seed": 407,
+  "bounces": 0,
+  "denoise": false,
+  "view_transform": [
+    "Standard",
+    "None",
+    0.0
+  ],
+  "fps": 24,
+  "working_copy": "HEAD at time of study plus the source hash of the uncommitted working copy.",
+  "takes": [
+    {
+      "take": "R01",
+      "command": "python -m scenes.dunhuang.revel.study R01 1 53 177 193 --view head --width 640 --samples 4",
+      "head": "8dafaed9a091bf9c1e8416fd689b0e4c59a0b765",
+      "source": "aa49c313ce4d0ec81af07aaa164594aa26f90329597be13aa2e7e28869f4d4f9",
+      "project_sha256": null,
+      "camera": "R · 踏节",
+      "view": "head",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "mesh_vertices": 37926,
+      "bones": 20,
+      "build_or_load_s": 7.1,
+      "render_s": 7.863,
+      "frames": [
+        1,
+        53,
+        177,
+        193
+      ],
+      "lens_mm": 69,
+      "frame_eye_xyz_m": [
+        [
+          -0.037837,
+          -1.078964,
+          1.481765
+        ],
+        [
+          -0.044093,
+          -1.127849,
+          1.476814
+        ],
+        [
+          -0.0117,
+          -1.198001,
+          1.452015
+        ],
+        [
+          -0.0246,
+          -1.164257,
+          1.437112
+        ]
+      ],
+      "rotation_xyz_rad": [
+        [
+          1.5139959,
+          -0.0,
+          0.0058823
+        ],
+        [
+          1.5139959,
+          -0.0,
+          0.0058823
+        ],
+        [
+          1.5139959,
+          -0.0,
+          0.0058823
+        ],
+        [
+          1.5139959,
+          -0.0,
+          0.0058823
+        ]
+      ],
+      "folder": "build/dunhuang/revel/R01",
+      "report_sha256": "d16502d7eb004272925e295f6cd47c6a1d8103b2f794a78a8a58999a8f6e68cd"
+    },
+    {
+      "take": "R02",
+      "command": "python -m scenes.dunhuang.revel.study R02 1 53 177 193 17 137 --view head --width 640 --samples 4 --save",
+      "head": "1ca9c3c3a494a6fbf4f2c27e965c2c4f665059b2",
+      "source": "e884e3a2133fd4e7631a56d6d5fd0ff26e00307f6d9b45f28ab2e0ad2d5e9c61",
+      "project_sha256": "851551992eafe6571f2ac79a115e6f2349c15e5840ed78d353566aae7a48b0a7",
+      "camera": "R · 踏节",
+      "view": "head",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "mesh_vertices": 42964,
+      "bones": 20,
+      "build_or_load_s": 7.146,
+      "render_s": 9.917,
+      "frames": [
+        1,
+        53,
+        177,
+        193,
+        17,
+        137
+      ],
+      "lens_mm": 69,
+      "frame_eye_xyz_m": [
+        [
+          -0.037837,
+          -1.078964,
+          1.481765
+        ],
+        [
+          -0.044093,
+          -1.127849,
+          1.476814
+        ],
+        [
+          -0.0117,
+          -1.198001,
+          1.452015
+        ],
+        [
+          -0.0246,
+          -1.164257,
+          1.437112
+        ],
+        [
+          -0.028972,
+          -1.137591,
+          1.422266
+        ],
+        [
+          -0.108111,
+          -1.11294,
+          1.426989
+        ]
+      ],
+      "rotation_xyz_rad": [
+        [
+          1.5139959,
+          -0.0,
+          0.0058823
+        ],
+        [
+          1.5139959,
+          -0.0,
+          0.0058823
+        ],
+        [
+          1.5139959,
+          -0.0,
+          0.0058823
+        ],
+        [
+          1.5139959,
+          -0.0,
+          0.0058823
+        ],
+        [
+          1.5139959,
+          -0.0,
+          0.0058823
+        ],
+        [
+          1.5139959,
+          -0.0,
+          0.0058823
+        ]
+      ],
+      "folder": "build/dunhuang/revel/R02",
+      "report_sha256": "6e937fba7220d916278045d0d72840f6a337a7be08419bfd0d257079014aa8a4"
+    },
+    {
+      "take": "R03",
+      "command": "python -m scenes.dunhuang.revel.study R03 177 1 53 105 137 245 --width 640 --samples 4 --save",
+      "head": "1ca9c3c3a494a6fbf4f2c27e965c2c4f665059b2",
+      "source": "a095fa3a3f33f8a8386dd7000854245d06b6a816c12cab9535033d512a1ea224",
+      "project_sha256": "4e7d3fe23b031b76e26d6af73dc2f09447a77e7943f7aab79105f0c66ad58074",
+      "camera": "R · 踏节",
+      "view": "wide",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "mesh_vertices": 109627,
+      "bones": 20,
+      "build_or_load_s": 13.198,
+      "render_s": 9.808,
+      "frames": [
+        177,
+        1,
+        53,
+        105,
+        137,
+        245
+      ],
+      "lens_mm": 50,
+      "frame_eye_xyz_m": [
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ]
+      ],
+      "rotation_xyz_rad": [
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ]
+      ],
+      "folder": "build/dunhuang/revel/R03",
+      "report_sha256": "fe986bc53f0879072bf99a94313753285017a6e8eecb0369d58f2814e89185ba"
+    },
+    {
+      "take": "R03-close",
+      "command": "python -m scenes.dunhuang.revel.study R03-close 177 53 1 105 --width 800 --samples 4 --view portrait --reopen build/dunhuang/revel/R03/revel.blend",
+      "head": "1ca9c3c3a494a6fbf4f2c27e965c2c4f665059b2",
+      "source": "c527ebae02ca07db9a14098516ae8bf50aa6106b11434fc368b2606c596fb510",
+      "project_sha256": "4e7d3fe23b031b76e26d6af73dc2f09447a77e7943f7aab79105f0c66ad58074",
+      "camera": "R · 踏节",
+      "view": "portrait",
+      "size": [
+        800,
+        450
+      ],
+      "samples": 4,
+      "mesh_vertices": 109627,
+      "bones": 20,
+      "build_or_load_s": 1.494,
+      "render_s": 17.807,
+      "frames": [
+        177,
+        53,
+        1,
+        105
+      ],
+      "lens_mm": 48,
+      "frame_eye_xyz_m": [
+        [
+          0.0323,
+          -2.428001,
+          1.327015
+        ],
+        [
+          -9.3e-05,
+          -2.357849,
+          1.351814
+        ],
+        [
+          0.006163,
+          -2.308964,
+          1.356765
+        ],
+        [
+          0.044121,
+          -2.321327,
+          1.361795
+        ]
+      ],
+      "rotation_xyz_rad": [
+        [
+          1.5374837,
+          0.0,
+          0.0222186
+        ],
+        [
+          1.5374837,
+          -0.0,
+          0.0222186
+        ],
+        [
+          1.5374837,
+          -0.0,
+          0.0222186
+        ],
+        [
+          1.5374837,
+          -0.0,
+          0.0222186
+        ]
+      ],
+      "folder": "build/dunhuang/revel/R03-close",
+      "report_sha256": "2a4d182ed2f94e917b5ba25e90ba234c8a73199960c79eb80c5ba21fa24d558a"
+    },
+    {
+      "take": "R04",
+      "command": "python -m scenes.dunhuang.revel.study R04 177 1 53 105 137 245 --width 640 --samples 4 --save",
+      "head": "031e72257f3b05800a02cd16c7be908550f954d0",
+      "source": "bdf42bee1489578d6cd6b740133f1d58e971f1e807e18cff8c7fb37404957e32",
+      "project_sha256": "951aae4a5212abde101bc0b754bafb36c3cfbf09f59197ae85f83c6e218319c1",
+      "camera": "R · 踏节",
+      "view": "wide",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "mesh_vertices": 109627,
+      "bones": 20,
+      "build_or_load_s": 20.749,
+      "render_s": 10.477,
+      "frames": [
+        177,
+        1,
+        53,
+        105,
+        137,
+        245
+      ],
+      "lens_mm": 50,
+      "frame_eye_xyz_m": [
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ]
+      ],
+      "rotation_xyz_rad": [
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ]
+      ],
+      "folder": "build/dunhuang/revel/R04",
+      "report_sha256": "e15fdfe469d663e1c5e4f91da33a825e0dd440ae08d8d6ac99e53ae7db63fafc"
+    },
+    {
+      "take": "R05",
+      "command": "python -m scenes.dunhuang.revel.study R05 177 1 53 105 137 245 --width 640 --samples 4 --save",
+      "head": "031e72257f3b05800a02cd16c7be908550f954d0",
+      "source": "99be0babbe4bad61d9baffa94df45f00500021b76319bb89809fdfef5bce49fb",
+      "project_sha256": "b0311e582b05574b0d93780a0bea63bf2cf8ebde6f2db2f3aca90bffa6c09681",
+      "camera": "R · 踏节",
+      "view": "wide",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "mesh_vertices": 111899,
+      "bones": 20,
+      "build_or_load_s": 15.486,
+      "render_s": 8.777,
+      "frames": [
+        177,
+        1,
+        53,
+        105,
+        137,
+        245
+      ],
+      "lens_mm": 50,
+      "frame_eye_xyz_m": [
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ]
+      ],
+      "rotation_xyz_rad": [
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ]
+      ],
+      "folder": "build/dunhuang/revel/R05",
+      "report_sha256": "7936a23b33a7e62efc0975201aafa14d9174b1328cb82c8fc13035d9dd05e235"
+    },
+    {
+      "take": "R05-close",
+      "command": "python -m scenes.dunhuang.revel.study R05-close 177 53 1 105 --width 800 --samples 4 --view portrait --reopen build/dunhuang/revel/R05/revel.blend",
+      "head": "031e72257f3b05800a02cd16c7be908550f954d0",
+      "source": "e7a94736d7521a4e0370f20271e0a2b83d75afeb54a354d29ee2122c35167205",
+      "project_sha256": "b0311e582b05574b0d93780a0bea63bf2cf8ebde6f2db2f3aca90bffa6c09681",
+      "camera": "R · 踏节",
+      "view": "portrait",
+      "size": [
+        800,
+        450
+      ],
+      "samples": 4,
+      "mesh_vertices": 111899,
+      "bones": 20,
+      "build_or_load_s": 0.339,
+      "render_s": 11.768,
+      "frames": [
+        177,
+        53,
+        1,
+        105
+      ],
+      "lens_mm": 48,
+      "frame_eye_xyz_m": [
+        [
+          0.0323,
+          -2.428001,
+          1.327015
+        ],
+        [
+          -9.3e-05,
+          -2.357849,
+          1.351814
+        ],
+        [
+          0.006163,
+          -2.308964,
+          1.356765
+        ],
+        [
+          0.044121,
+          -2.321327,
+          1.361795
+        ]
+      ],
+      "rotation_xyz_rad": [
+        [
+          1.5374837,
+          0.0,
+          0.0222186
+        ],
+        [
+          1.5374837,
+          -0.0,
+          0.0222186
+        ],
+        [
+          1.5374837,
+          -0.0,
+          0.0222186
+        ],
+        [
+          1.5374837,
+          -0.0,
+          0.0222186
+        ]
+      ],
+      "folder": "build/dunhuang/revel/R05-close",
+      "report_sha256": "2a5b96b1dc76dd0c1dcfa9e5b3c2c283f04aff13c4df73bc906823cbf19613e9"
+    },
+    {
+      "take": "R06",
+      "command": "python -m scenes.dunhuang.revel.study R06 177 1 53 105 137 245 --width 640 --samples 4 --save",
+      "head": "031e72257f3b05800a02cd16c7be908550f954d0",
+      "source": "7db117405da6898e6ca26f360b45a96e2ab049126db731363fd579891a27e52c",
+      "project_sha256": "6ba653fed53319e7f6208f855669c907a9ea0960bc16d862d941340031e8e7a9",
+      "camera": "R · 踏节",
+      "view": "wide",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "mesh_vertices": 117787,
+      "bones": 20,
+      "build_or_load_s": 11.759,
+      "render_s": 8.816,
+      "frames": [
+        177,
+        1,
+        53,
+        105,
+        137,
+        245
+      ],
+      "lens_mm": 50,
+      "frame_eye_xyz_m": [
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ]
+      ],
+      "rotation_xyz_rad": [
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ]
+      ],
+      "folder": "build/dunhuang/revel/R06",
+      "report_sha256": "99957dc3a3207ba4cbc0f283c75b8ab0cb3ace5aaf22671586a28e61fc3f3f0d"
+    },
+    {
+      "take": "R07",
+      "command": "python -m scenes.dunhuang.revel.study R07 177 1 53 105 137 245 --width 640 --samples 4 --save",
+      "head": "81c905884216c5190ed3ebb32249992d381128c9",
+      "source": "73f165d617ad6ed1ea66620360bd2d29cd6936db86b742a11d17a5c2ce25d0b6",
+      "project_sha256": "1dc1b1374e2fcb8f4483767fae49214e66440ae065730344baa5c8e31310ac0e",
+      "camera": "R · 踏节",
+      "view": "wide",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "mesh_vertices": 123419,
+      "bones": 20,
+      "build_or_load_s": 30.985,
+      "render_s": 16.186,
+      "frames": [
+        177,
+        1,
+        53,
+        105,
+        137,
+        245
+      ],
+      "lens_mm": 50,
+      "frame_eye_xyz_m": [
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ]
+      ],
+      "rotation_xyz_rad": [
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ]
+      ],
+      "folder": "build/dunhuang/revel/R07",
+      "report_sha256": "6ed07c685179b12d4bee382478c7e16c31390fd99635444c5fc4fb80be87ffc9"
+    },
+    {
+      "take": "R08",
+      "command": "python -m scenes.dunhuang.revel.study R08 177 1 53 105 137 245 --width 640 --samples 4 --save",
+      "head": "81c905884216c5190ed3ebb32249992d381128c9",
+      "source": "7b1d7b743e789f0431330c2552f81100337623b7d19e16a5c91ead0959894994",
+      "project_sha256": "973a0a14c796302a05e2c051112797cbca04347b9e8ded6fff4007570482d3c3",
+      "camera": "R · 踏节",
+      "view": "wide",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "mesh_vertices": 107909,
+      "bones": 20,
+      "build_or_load_s": 16.71,
+      "render_s": 9.806,
+      "frames": [
+        177,
+        1,
+        53,
+        105,
+        137,
+        245
+      ],
+      "lens_mm": 50,
+      "frame_eye_xyz_m": [
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ]
+      ],
+      "rotation_xyz_rad": [
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ]
+      ],
+      "folder": "build/dunhuang/revel/R08",
+      "report_sha256": "bb70580326699f7ead19e402230db66ace743f6ebbce347d69ccd0dab30c6373"
+    },
+    {
+      "take": "R08b",
+      "command": "python -m scenes.dunhuang.revel.study R08b 177 1 53 105 137 245 --width 640 --samples 4 --save",
+      "head": "c728becef83dd5e16124c27b61a86e61795d1556",
+      "source": "5b897feb0d4d91e69a423e47e56da9e221ab316896e5e2cf7103ef50b229547e",
+      "project_sha256": "773b63f908e8edab0477a2b3d5e3f56ab9af01923a81897ce73fd1e2985ccf07",
+      "camera": "R · 踏节",
+      "view": "wide",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "mesh_vertices": 107909,
+      "bones": 20,
+      "build_or_load_s": 17.18,
+      "render_s": 15.956,
+      "frames": [
+        177,
+        1,
+        53,
+        105,
+        137,
+        245
+      ],
+      "lens_mm": 50,
+      "frame_eye_xyz_m": [
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ]
+      ],
+      "rotation_xyz_rad": [
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ]
+      ],
+      "folder": "build/dunhuang/revel/R08b",
+      "report_sha256": "0c0e633854c2391710f8744634fbc54711f6adba173fca094b194d4733b56624"
+    },
+    {
+      "take": "R09",
+      "command": "python -m scenes.dunhuang.revel.study R09 177 1 53 105 137 245 17 --width 640 --samples 4 --save",
+      "head": "4aead71e3f8d99e6d053ac6513fe74f99ff9dd85",
+      "source": "9c989a315b91bcb9f298ce4bc262ed3e43b1d94fa24e48e497c8cdad7fc98a02",
+      "project_sha256": "af851df6386463ea76bf70352b506bcd90986ce6b8ad6a024ff794ef2dc12f98",
+      "camera": "R · 踏节",
+      "view": "wide",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "mesh_vertices": 112178,
+      "bones": 20,
+      "build_or_load_s": 13.849,
+      "render_s": 12.255,
+      "frames": [
+        177,
+        1,
+        53,
+        105,
+        137,
+        245,
+        17
+      ],
+      "lens_mm": 50,
+      "frame_eye_xyz_m": [
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ]
+      ],
+      "rotation_xyz_rad": [
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ]
+      ],
+      "folder": "build/dunhuang/revel/R09",
+      "report_sha256": "12295bb376c937b9eba3a7d134a59bb7536e4d93e5fbe8d6ca7f567a59f71a49"
+    },
+    {
+      "take": "R09-close",
+      "command": "python -m scenes.dunhuang.revel.study R09-close 177 1 17 105 --view portrait --reopen build/dunhuang/revel/R09/revel.blend --width 800 --samples 4",
+      "head": "4aead71e3f8d99e6d053ac6513fe74f99ff9dd85",
+      "source": "9cb21c56ee0dc0e92071f2de146ad07c55ad352cf235814ad88119ca55993a72",
+      "project_sha256": "af851df6386463ea76bf70352b506bcd90986ce6b8ad6a024ff794ef2dc12f98",
+      "camera": "R · 踏节",
+      "view": "portrait",
+      "size": [
+        800,
+        450
+      ],
+      "samples": 4,
+      "mesh_vertices": 112178,
+      "bones": 20,
+      "build_or_load_s": 0.767,
+      "render_s": 24.264,
+      "frames": [
+        177,
+        1,
+        17,
+        105
+      ],
+      "lens_mm": 48,
+      "frame_eye_xyz_m": [
+        [
+          0.0323,
+          -2.428001,
+          1.327015
+        ],
+        [
+          0.006163,
+          -2.308964,
+          1.356765
+        ],
+        [
+          0.015028,
+          -2.367591,
+          1.297266
+        ],
+        [
+          0.044121,
+          -2.321326,
+          1.361795
+        ]
+      ],
+      "rotation_xyz_rad": [
+        [
+          1.5374837,
+          0.0,
+          0.0222186
+        ],
+        [
+          1.5374837,
+          -0.0,
+          0.0222186
+        ],
+        [
+          1.5374837,
+          -0.0,
+          0.0222186
+        ],
+        [
+          1.5374837,
+          -0.0,
+          0.0222186
+        ]
+      ],
+      "folder": "build/dunhuang/revel/R09-close",
+      "report_sha256": "a176b51a3d1f1c2b8abc0acb14adcfbcffaf4da921a5863f05c77f82da4eeb95"
+    },
+    {
+      "take": "R10",
+      "command": "python -m scenes.dunhuang.revel.study R10 177 1 53 105 137 245 17 81 --width 640 --samples 4 --save",
+      "head": "4aead71e3f8d99e6d053ac6513fe74f99ff9dd85",
+      "source": "48ab827fe3b913daf6f776be5f229d28d24bf6309853a05e816675afb813d058",
+      "project_sha256": "cf98d46e7f2916435112cd71a3a961b85706fe6026008dcb83d4361fd2b16c8b",
+      "camera": "R · 踏节",
+      "view": "wide",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "mesh_vertices": 113090,
+      "bones": 20,
+      "build_or_load_s": 12.952,
+      "render_s": 11.195,
+      "frames": [
+        177,
+        1,
+        53,
+        105,
+        137,
+        245,
+        17,
+        81
+      ],
+      "lens_mm": 50,
+      "frame_eye_xyz_m": [
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ]
+      ],
+      "rotation_xyz_rad": [
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ]
+      ],
+      "folder": "build/dunhuang/revel/R10",
+      "report_sha256": "c92a8d557edf8896179d39e563316f71927316c5e5379c1cec3d8ae118bf6e81"
+    },
+    {
+      "take": "R11",
+      "command": "python -m scenes.dunhuang.revel.study R11 177 157 1 53 105 137 245 17 81 --width 640 --samples 4 --save",
+      "head": "6e29235801ca07eda48fe145721d63ec78c3a84b",
+      "source": "fae9c2c53e1617b348d12e728bbe60048d4b8e1db15c4bd438539bc3e53e0381",
+      "project_sha256": "3cd4ab9ade2110e28b971a94b0cbd5a1b9b748f3c67dc3f7c968347f0dd9f914",
+      "camera": "R · 踏节",
+      "view": "wide",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "mesh_vertices": 113090,
+      "bones": 20,
+      "build_or_load_s": 14.189,
+      "render_s": 12.319,
+      "frames": [
+        177,
+        157,
+        1,
+        53,
+        105,
+        137,
+        245,
+        17,
+        81
+      ],
+      "lens_mm": 50,
+      "frame_eye_xyz_m": [
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ]
+      ],
+      "rotation_xyz_rad": [
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ]
+      ],
+      "folder": "build/dunhuang/revel/R11",
+      "report_sha256": "9457460aed6accdd38258a7ab3f36cf1a6a6b55ba84afb030a5df25680149daa"
+    },
+    {
+      "take": "R12",
+      "command": "python -m scenes.dunhuang.revel.study R12 177 157 1 53 105 137 245 17 81 --width 640 --samples 4 --save",
+      "head": "6e29235801ca07eda48fe145721d63ec78c3a84b",
+      "source": "da10966b7602b9cec42f1c0b06b440539596be09c9e272a6e09594317012c90e",
+      "project_sha256": "a3677e97d22cebfa162ee8b734d14d65f60920528818bcb1ea6588c875f6360a",
+      "camera": "R · 踏节",
+      "view": "wide",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "mesh_vertices": 113090,
+      "bones": 20,
+      "build_or_load_s": 19.559,
+      "render_s": 29.905,
+      "frames": [
+        177,
+        157,
+        1,
+        53,
+        105,
+        137,
+        245,
+        17,
+        81
+      ],
+      "lens_mm": 50,
+      "frame_eye_xyz_m": [
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ]
+      ],
+      "rotation_xyz_rad": [
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ]
+      ],
+      "folder": "build/dunhuang/revel/R12",
+      "report_sha256": "e7cd2369a438c635f35ff3716d109a7d3c3e5de43d46d763b678333e7e80b411"
+    },
+    {
+      "take": "R13",
+      "command": "python -m scenes.dunhuang.revel.study R13 177 157 1 53 105 137 245 17 81 --width 640 --samples 4 --save",
+      "head": "fe2ac0fa7fc53333a74644a74053ab4d59aaa12e",
+      "source": "36ac7c94c7d9f8d4f609f1d55aad49669d9c90f15520378415c23d17661acc14",
+      "project_sha256": "30e3b5002103abbe5c739152953ea54b0cdbe8f7108e3c3b4342caf8bf691bd0",
+      "camera": "R · 踏节",
+      "view": "wide",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "mesh_vertices": 113090,
+      "bones": 20,
+      "build_or_load_s": 11.51,
+      "render_s": 12.806,
+      "frames": [
+        177,
+        157,
+        1,
+        53,
+        105,
+        137,
+        245,
+        17,
+        81
+      ],
+      "lens_mm": 50,
+      "frame_eye_xyz_m": [
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ]
+      ],
+      "rotation_xyz_rad": [
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ]
+      ],
+      "folder": "build/dunhuang/revel/R13",
+      "report_sha256": "b584d625e6f06eea9b5a18a12efe70b96e94bf275579b73f10ad3109473ae049"
+    },
+    {
+      "take": "R13-again",
+      "command": "python -m scenes.dunhuang.revel.study R13-again 177 157 --width 640 --samples 4 --reopen build/dunhuang/revel/R13/revel.blend",
+      "head": "9b4f1efa824abdf17dedf85876c21b68c4ecd917",
+      "source": "36ac7c94c7d9f8d4f609f1d55aad49669d9c90f15520378415c23d17661acc14",
+      "project_sha256": "30e3b5002103abbe5c739152953ea54b0cdbe8f7108e3c3b4342caf8bf691bd0",
+      "camera": "R · 踏节",
+      "view": "wide",
+      "size": [
+        640,
+        360
+      ],
+      "samples": 4,
+      "mesh_vertices": 113090,
+      "bones": 20,
+      "build_or_load_s": 0.719,
+      "render_s": 3.084,
+      "frames": [
+        177,
+        157
+      ],
+      "lens_mm": 50,
+      "frame_eye_xyz_m": [
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ]
+      ],
+      "rotation_xyz_rad": [
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ]
+      ],
+      "folder": "build/dunhuang/revel/R13-again",
+      "report_sha256": "a747342bca9a1375f80eba75eb38ec3500b1bff1be51928f7f7b3926246f6107"
+    },
+    {
+      "take": "R13-close",
+      "command": "python -m scenes.dunhuang.revel.study R13-close 177 1 17 105 --view portrait --width 800 --samples 4 --reopen build/dunhuang/revel/R13/revel.blend",
+      "head": "9b4f1efa824abdf17dedf85876c21b68c4ecd917",
+      "source": "36ac7c94c7d9f8d4f609f1d55aad49669d9c90f15520378415c23d17661acc14",
+      "project_sha256": "30e3b5002103abbe5c739152953ea54b0cdbe8f7108e3c3b4342caf8bf691bd0",
+      "camera": "R · 踏节",
+      "view": "portrait",
+      "size": [
+        800,
+        450
+      ],
+      "samples": 4,
+      "mesh_vertices": 113090,
+      "bones": 20,
+      "build_or_load_s": 0.461,
+      "render_s": 15.619,
+      "frames": [
+        177,
+        1,
+        17,
+        105
+      ],
+      "lens_mm": 48,
+      "frame_eye_xyz_m": [
+        [
+          0.0323,
+          -2.428001,
+          1.327015
+        ],
+        [
+          0.006163,
+          -2.308964,
+          1.356765
+        ],
+        [
+          0.015028,
+          -2.367591,
+          1.297266
+        ],
+        [
+          0.044121,
+          -2.321326,
+          1.361795
+        ]
+      ],
+      "rotation_xyz_rad": [
+        [
+          1.5374837,
+          0.0,
+          0.0222186
+        ],
+        [
+          1.5374837,
+          -0.0,
+          0.0222186
+        ],
+        [
+          1.5374837,
+          -0.0,
+          0.0222186
+        ],
+        [
+          1.5374837,
+          -0.0,
+          0.0222186
+        ]
+      ],
+      "folder": "build/dunhuang/revel/R13-close",
+      "report_sha256": "e38dd4efc196289fecd95054f0bcc7f646bca35fb5c90ac2337a3b544b199959"
+    },
+    {
+      "take": "R13-neck",
+      "command": "python -m scenes.dunhuang.revel.study R13-neck 1 105 --view hands --width 704 --samples 4 --reopen build/dunhuang/revel/R13/revel.blend",
+      "head": "9b4f1efa824abdf17dedf85876c21b68c4ecd917",
+      "source": "36ac7c94c7d9f8d4f609f1d55aad49669d9c90f15520378415c23d17661acc14",
+      "project_sha256": "30e3b5002103abbe5c739152953ea54b0cdbe8f7108e3c3b4342caf8bf691bd0",
+      "camera": "R · 踏节",
+      "view": "hands",
+      "size": [
+        704,
+        396
+      ],
+      "samples": 4,
+      "mesh_vertices": 113090,
+      "bones": 20,
+      "build_or_load_s": 2.864,
+      "render_s": 12.145,
+      "frames": [
+        1,
+        105
+      ],
+      "lens_mm": 61,
+      "frame_eye_xyz_m": [
+        [
+          -0.181608,
+          2.229585,
+          1.743968
+        ],
+        [
+          -0.10219,
+          2.164243,
+          1.771933
+        ]
+      ],
+      "rotation_xyz_rad": [
+        [
+          1.415341,
+          0.0,
+          -3.0484054
+        ],
+        [
+          1.4153408,
+          0.0,
+          -3.0484054
+        ]
+      ],
+      "folder": "build/dunhuang/revel/R13-neck",
+      "report_sha256": "aba91d33455bb811b9ae6603a9430b10ac67b5f61fd2ad75884ea49087706c2c"
+    },
+    {
+      "take": "R13-play",
+      "command": "python -m scenes.dunhuang.revel.study R13-play 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182 183 184 185 186 187 188 189 190 191 192 193 194 195 196 197 198 199 200 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215 216 --width 384 --samples 2 --reopen build/dunhuang/revel/R13/revel.blend",
+      "head": "fe2ac0fa7fc53333a74644a74053ab4d59aaa12e",
+      "source": "36ac7c94c7d9f8d4f609f1d55aad49669d9c90f15520378415c23d17661acc14",
+      "project_sha256": "30e3b5002103abbe5c739152953ea54b0cdbe8f7108e3c3b4342caf8bf691bd0",
+      "camera": "R · 踏节",
+      "view": "wide",
+      "size": [
+        384,
+        216
+      ],
+      "samples": 2,
+      "mesh_vertices": 113090,
+      "bones": 20,
+      "build_or_load_s": 1.591,
+      "render_s": 40.779,
+      "frames": [
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216
+      ],
+      "lens_mm": 50,
+      "frame_eye_xyz_m": [
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ],
+        [
+          0.24,
+          -5.45,
+          1.325
+        ]
+      ],
+      "rotation_xyz_rad": [
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ],
+        [
+          1.5049008,
+          0.0,
+          0.0440083
+        ]
+      ],
+      "folder": "build/dunhuang/revel/R13-play",
+      "report_sha256": "c6c8b41214a0d68297dd1c5262ea7ed282b2924cf6be04891cf254ce9e8fc131"
+    }
+  ]
+}

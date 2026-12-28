@@ -1,0 +1,44 @@
+{
+  "project_sha256": "30e3b5002103abbe5c739152953ea54b0cdbe8f7108e3c3b4342caf8bf691bd0",
+  "source": "36ac7c94c7d9f8d4f609f1d55aad49669d9c90f15520378415c23d17661acc14",
+  "size": [
+    640,
+    360
+  ],
+  "frames": [
+    {
+      "frame": 177,
+      "sha256_rgb": [
+        "a46b0e14d892e2264995532efb1434b7d4c82c27377ff0340aa2b911cfc4b14a",
+        "a46b0e14d892e2264995532efb1434b7d4c82c27377ff0340aa2b911cfc4b14a"
+      ],
+      "different_channels": 0
+    },
+    {
+      "frame": 157,
+      "sha256_rgb": [
+        "13c96a692f9cb215d5581a744126744b2f525f3871bf8489d1882dda3b6a4dcc",
+        "13c96a692f9cb215d5581a744126744b2f525f3871bf8489d1882dda3b6a4dcc"
+      ],
+      "different_channels": 0
+    }
+  ],
+  "files": {
+    "scenes/dunhuang/revel/__init__.py": "b0d1d2032038c80bfd9e5518b18b6308e88cc676c01bfffa6c5d11cf605f56d5",
+    "scenes/dunhuang/revel/audit.py": "fb091470fa90e3173a88683ab0e555ccc8d6b01794be894e738c2fc57d452f48",
+    "scenes/dunhuang/revel/dance.py": "cfe3209e2e5aa9bf9e640595df358fa61958c0c3dc58980a88b3f69f5531fb23",
+    "scenes/dunhuang/revel/drape.py": "f2bcd861a9aa9ac5c7286990e98120a63815ade6c8c85a13962d6c3094e7b9fc",
+    "scenes/dunhuang/revel/dress.py": "6a8863ff56db2fcc672c9111d435c6e66e8c7a7d41be4e29da1482115d9dbe3a",
+    "scenes/dunhuang/revel/face.py": "8ed1e80ce83412b194873d38785ef87a878c7e29f84557a39e343d7b9689783f",
+    "scenes/dunhuang/revel/lute.py": "ec31ac8f593cdaa4b0e0c7866fa75716e0c5dc35550a9034c07ed9d92d801ad5",
+    "scenes/dunhuang/revel/paint.py": "449efc4a7fd6693f4a64bb24c0ede5c21060445a3b8db6b7a85d981f261709e6",
+    "scenes/dunhuang/revel/study.py": "479f4d7394bf6033c940239a64b3fbb77d00c28613ff23693a7a2b3157e20739"
+  },
+  "direct_dependencies": {
+    "scenes/dunhuang/access.py": "91d19123577105c13742ca175a01264808834342f5fc5b26ac0907acfabbe468",
+    "scenes/dunhuang/within/colour.py": "525e358e2074bab24c3a961f13b2dc25c3ef37d60eb02648af78236f5d1089bc",
+    "scenes/dunhuang/flight/head.py": "524b10ad953cf03ed8e89ac0b9ac3999d40d6fde99c20ebba6bdf7ac852a918b",
+    "scenes/dunhuang/flight/form.py": "11f0fd8c3177373ee6b73051ab2d47b76e7bf472438c372b0736e810fa72b50f",
+    "scenes/dunhuang/flight/silk.py": "9bc4e35496f752851829cbb6320d690a2d5c574379537bb8328af781b0d912ef"
+  }
+}

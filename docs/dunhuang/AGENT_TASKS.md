@@ -71,3 +71,9 @@ A1 交还 R11 源码、13 次试拍登记和[抬头段](../../evidence/dunhuang/
 ## D9-R2 与 C2 · 09:11 UTC
 
 A1 独立对看 B03 的 7 帧、T03 的 8 帧与两处研究图。A0 已在 B04 调后花、近叶和尾波，在 T04 把特写提前、远近排座错开并还原提足，A4 重新绘出环带。实际留用待动段。A1 静态提出来源、回执、跨单依赖和同目标资源互斥四项问题，09:06 至 09:10 临时获分配 `coordination/protocol.py` 和 `test_decisions.py`，按 C2-P 完成后已交还。A0 处理 `relay.py` 的身份与回执，执行隔离及真实证据复查。
+
+## 09:13 至 09:22 UTC · 角色交接、拆解和近水声
+
+- D4-F 由 A1 接手 F19，第 222 帧为首选。只在 `scenes/dunhuang/process/`、`docs/dunhuang/PROCESS.md` 和 `evidence/dunhuang/process/` 做同机五态比较。试渲一线程。检查遮挡、原网格抽边、固定姿态和相机，不改飞天源文件。
+- M1-D 由 A4 交还 R13，A0 核对[连续短样](../../evidence/dunhuang/revel/turn.mp4)、[动作检查](../../evidence/dunhuang/revel/audit-288.json)、集成试片和原文件。角色造型冻结，尚须合景验收。保存[试验全表](../../evidence/dunhuang/revel/takes.json)。M1-A 的乐师、舞台、过桥队列和合景摄影仍由 A0 独占。
+- M1-S 在 M1-E 下由 A4 接下 62 秒非音乐声部，输入为 P03 声源、R11、B05、M06、P03 过桥、R13 舞姿和 F19。独占 `scenes/dunhuang/foley/mural.py`、`docs/dunhuang/MURAL_SOUND.md` 与 `evidence/dunhuang/foley/mural/`。检查 48 kHz 双声道、桥上脚步与抬膝时刻、声像、极值和复生。A0 作曲剪辑再混录。
