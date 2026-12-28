@@ -153,3 +153,11 @@ python scripts/dunhuang.py pond build/dunhuang/within/M05/pond --save --preview 
 ```
 
 B01 是同样命令换输出，保留工作区 `build/dunhuang/within/B01/src` 原稿便于比较。B01 每帧 7.206–9.045 秒，峰值 579.7 MiB。B02 每帧 3.307–8.73 秒，579.1 MiB。M05 每帧 5.615–10.988 秒，577.4 MiB。帧收据含每张的实际焦距、机位与耗时。两路共用 M05 提交的 `within`，正式片尚未入队。
+
+## B03 · 颜料与露珠
+
+```sh
+python scripts/dunhuang.py bloom build/dunhuang/within/B03/bloom --save --preview --width 672 --samples 4 --bounces 1 --threads 1 --frames 1,72,144,36,108,62,88
+```
+
+[复开实收](../../evidence/dunhuang/within/B03/frames.jsonl)。每帧 9.139–13.917 秒，峰值 591.2 MiB。首尾焦距 43 和 65 mm，中途 39 和 48 mm。

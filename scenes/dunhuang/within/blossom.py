@@ -91,12 +91,12 @@ def close(sc,g):
         a=ease(t*1.42-.103)
         b=ease((t-.36)*1.58)
         eye=(-1.934+3.065*t,-11.836+.912*t+.719*b,1.769+1.342*b)
-        target=(-2.552+1.268*t+1.966*a+.069*sin(pi*t),-8.15+1.655*a,
-                .29+.397*a+.122*b)
+        target=(-2.552+1.268*t+1.966*a+.281*sin(pi*t),-8.15+1.655*a,
+                .29+.397*a+.122*b-.047*sin(pi*t))
         return eye,target,.021*sin(4.53*t-.79)
     cam=camera(sc,g,'花底 · 随双鸳',*rail(0.)[:2],49)
     track(sc,cam,rail,step=3)
     for f in (1,47,96,144):
-        cam.data.lens={1:43.,47:43.,96:51.,144:65.}[f]
+        cam.data.lens={1:43.,47:39.,96:48.,144:65.}[f]
         cam.data.keyframe_insert('lens',frame=f)
     sc.frame_set(1)

@@ -2,7 +2,7 @@
 from math import sin,cos,pi
 import bpy
 from ..stage import sky,Mesh,V
-from ..earth import linear,place,noise
+from ..earth import linear,place,noise,curve
 
 COLOURS = {
  'ink':'3f2325','black':'202b32','deep':'192e3a','blue':'244955','lake':'2d686a',
@@ -43,6 +43,13 @@ def paint(name,code,*,wash=True,flat=False):
     if wash:
         # A thin pigment wash swims with the stone or cloth, never with the camera.
         tc=place(nt,'TexCoord',-1000,126)
+        # A broken wash over the ochre ground. The grain remains fixed on each
+        # individual feather, petal or plank through all rigid-body animation.
+        pitted=noise(nt,tc.outputs['Object'],43.8,2.66,-771,618,.695,.133)
+        speckle=curve(nt,pitted,[(.254,linear('c78c62')),(.317,tuple(v*.793 for v in rgb)),
+                      (.536,rgb),(.712,tuple(v*1.182 for v in rgb)),(.766,linear('edcf96'))],
+                      -471,637,'矿粉与脱色')
+        nt.links.new(speckle,emission.inputs[0])
         colour=noise(nt,tc.outputs['Object'],2.24,3.6,-766,146,.612,.155)
         range_=place(nt,'MapRange',-497,185,'罩染')
         range_.inputs['To Min'].default_value=.57

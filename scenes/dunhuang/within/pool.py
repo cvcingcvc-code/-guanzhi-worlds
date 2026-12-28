@@ -39,7 +39,8 @@ def pool(sc,m,g):
     out=nt.nodes.get('Material Output')
     emit=next(n for n in nt.nodes if n.type=='EMISSION')
     reflect=place(nt,'BsdfAnisotropic',448,-258,'水下复色')
-    reflect.inputs['Color'].default_value=(.234,.31,.286,1.)
+    close=sc['dh_shot']=='bloom'
+    reflect.inputs['Color'].default_value=(.196,.234,.219,1.) if close else (.234,.31,.286,1.)
     reflect.inputs['Roughness'].default_value=.0
     mix=place(nt,'AddShader',695,186)
     nt.links.new(emit.outputs[0],mix.inputs[0])
@@ -70,7 +71,7 @@ def pool(sc,m,g):
                     for t in ((j-5)*.2 for j in range(11))]
             pen=rng.choices(['lake','malachite','foam','green','rill','sun','blue'],
                              [4,2,1.2,3,5,.61,2])[0]
-            path(k,points,rng.uniform(.008,.031),m[pen],.946,3)
+            path(k,points,rng.uniform(.008,.031)*(.437 if close else 1.),m[pen],.946,3)
     foam=k.finish('风过 · 水纹皴线',g,center=False)
     wave(foam,sc.frame_end)
 
@@ -106,6 +107,15 @@ def lily(m,g,at,r,height,angle,sc,*,flower=False,white=False,near=False,moving=F
         for phi in ts[::2]:
             points=[curve(phi,i/7)+Z*r*.011 for i in range(1,8)]
             path(k,points,.0068*r,m['foam'],.882,3)
+        if near and sc['dh_shot']=='bloom':
+            # Dew sits at the same parametric point on the moving leaf.
+            for i in range(5):
+                phi=(.598+.21*i+.062*sin(i*1.57)+angle)%TWO
+                size=r*(.044-.0069*i)
+                p=curve(phi,.394+.126*cos(i*1.07))+.58*size*Z
+                k.ball(p,(size,size,.759*size),m['pine'],10,6)
+                k.ball(p+Z*.183*size,(.916*size,.916*size,.687*size),m['malachite'],10,6)
+                k.ball(p+.312*size*(Y-X)+.73*size*Z,.277*size,m['white'],7,5)
     else:
         fill=(('coral','peach','pink'),('plaster','rose','ivory'))[white]
         outline='wine' if not white else 'brown'

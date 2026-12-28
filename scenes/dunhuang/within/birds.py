@@ -87,9 +87,9 @@ def duck(m,g,male):
                     (-.253,.091*s,.124)],11),.029 if male else .009,m['ivory'],.81,7)
         normal=V((.419,s*.904,.069))
         p=V((.063,.123*s,.145))
-        for r,hue in [(.045,'white'),(.032,'ink'),(.025,'gold'),(.022,'black')]:
-            k.ball(p,(r,r*.543,r),m[hue],16,8)
-            p+=normal*.009
+        for r,hue in [(.037,'ivory'),(.029,'ink'),(.024,'gold'),(.021,'black')]:
+            k.ball(p,(r*1.081,r*.543,r*.879),m[hue],16,8)
+            p+=normal*.007
         k.ball(p+V((.006,s*.001,.007)),(.006,)*3,m['white'],9,6)
     head=k.finish('回望 · '+label,g,center=False)
     head.parent=root
